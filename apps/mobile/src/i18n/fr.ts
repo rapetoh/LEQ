@@ -138,7 +138,6 @@ export const fr = {
     silencesTenus: '{{tenus}} tenus',
     silencesDetail: 'Un silence tenu dure une seconde ou plus. Il donne du poids à ce qui suit.',
     duree: 'de parole',
-    note: 'La grille de Rebecca arrive bientôt. Elle dira quoi travailler en premier.',
     garder: 'Garder mon profil',
   },
   compte: {
@@ -219,9 +218,6 @@ export const fr = {
       socialDetail: "Verdict d'un duel, résultat de l'Arène",
       annonces: 'Les annonces de Rebecca',
       annoncesDetail: 'Deux par mois au plus, selon ta région',
-      note: 'Les rappels arriveront avec le parcours. Tes choix sont déjà enregistrés.',
-      noteRappels:
-        "Les événements sociaux et les annonces arriveront avec l'Arène et les ateliers.",
     },
     confort: {
       titre: 'Confort',
@@ -301,7 +297,7 @@ export const fr = {
     },
     parcoursTermine: {
       titre: 'Tu as traversé tout le chemin.',
-      corps: "La suite arrive avec Rebecca. En attendant, l'Arène et tes progrès restent ouverts.",
+      corps: "L'Arène et tes progrès restent ouverts.",
     },
     aucuneEtape: {
       titre: 'Ton parcours est en préparation.',
@@ -412,14 +408,6 @@ export const fr = {
     sujetSemaine: 'Sujet de la semaine',
     avecRebecca: 'Avec Rebecca, ce mois-ci',
     toutVoir: 'Tout voir',
-    areneBientotTitre: 'Bientôt ici',
-    areneBientot:
-      "L'Arène ouvre bientôt : un sujet public chaque semaine, et des duels entre amis. On te préviendra.",
-    placeholderDefi:
-      'Ton défi du jour arrivera avec le parcours. Ta prise de départ établit déjà ton profil.',
-    placeholderConseil: 'Le conseil du jour arrivera avec le retour de Bulle.',
-    placeholderPoints: 'Tes points apparaîtront ici après ta première prise.',
-    placeholderSujet: "Le sujet de la semaine arrivera avec l'Arène.",
     aucunSujet: 'Le prochain sujet arrive bientôt.',
     atelierEnDirect: 'Atelier collectif · en direct',
     atelierEnSalle: 'Atelier · {{lieu}}',
@@ -753,8 +741,6 @@ export const fr = {
   },
   defis: {
     titre: 'Défis',
-    placeholder:
-      'La carte des actes arrivera avec le parcours : trois actes, Poser sa voix, Tenir sa ligne, Emporter la salle.',
   },
   progres: {
     titre: 'Progrès',
@@ -805,7 +791,6 @@ export const fr = {
     },
     cap: {
       titre: 'Le cap du mois',
-      placeholder: 'Le cap du mois arrivera avec la grille de Rebecca.',
     },
     recompenses: 'Mes récompenses',
     erreur: "On n'a pas pu charger tes progrès. Vérifie ta connexion, puis réessaie.",

@@ -269,16 +269,7 @@ export default function Aujourdhui() {
             )}
           </View>
         </Pressable>
-      ) : (
-        <Carte teinte="douce" style={{ gap: espaces.xs }}>
-          <Text style={[typographie.titreCarte, { color: theme.texte }]}>
-            {t('aujourdhui.areneBientotTitre')}
-          </Text>
-          <Text style={[typographie.corps, { color: theme.texteSecondaire }]}>
-            {t('aujourdhui.areneBientot')}
-          </Text>
-        </Carte>
-      )}
+      ) : null}
 
       {enAvant ? (
         <Pressable

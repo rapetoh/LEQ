@@ -104,8 +104,6 @@ export default function Profil() {
         </View>
       ) : null}
 
-      <Text style={[typographie.petit, { color: theme.texteTertiaire }]}>{t('profil.note')}</Text>
-
       <View style={styles.actions}>
         <Bouton libelle={t('profil.garder')} onPress={() => router.push('/accueil/compte')} />
       </View>

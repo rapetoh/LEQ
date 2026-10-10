@@ -376,9 +376,6 @@ export default function Reglages() {
             </Text>
           ) : null}
         </Carte>
-        <Text style={[styles.detail, { color: theme.texteTertiaire }]}>
-          {t('reglages.rituel.noteRappels')}
-        </Text>
       </View>
 
       <View style={styles.section}>
