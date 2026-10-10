@@ -24,6 +24,12 @@ describe('evolutionAppuis', () => {
     expect(moinsDAppuis(evolutionAppuis(semaines))).toBe(true)
   })
 
+  it('gives no before while every take sits in the same week', () => {
+    const uneSemaine = [{ semaine: '2026-10-05', prises: 2, par_type: { 'du coup': 2 } }]
+    expect(evolutionAppuis(uneSemaine)).toEqual([{ mot: 'du coup', avant: null, apres: 1 }])
+    expect(moinsDAppuis(evolutionAppuis(uneSemaine))).toBe(false)
+  })
+
   it('is empty without an analysed take', () => {
     expect(evolutionAppuis([])).toEqual([])
     expect(moinsDAppuis([])).toBe(false)

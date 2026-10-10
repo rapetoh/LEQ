@@ -243,6 +243,13 @@ function Recompense({
               {recompense.sous_titre}
             </Text>
           ) : null}
+          {/* Under the title with the subtitle, where every card carries its words: below the
+              bar it read as a different kind of card. */}
+          {recompense.description ? (
+            <Text style={[typographie.petit, { color: theme.texteSecondaire }]}>
+              {recompense.description}
+            </Text>
+          ) : null}
         </View>
         {cout !== null && !distinction ? (
           <View style={[styles.pilule, { backgroundColor: theme.accentDoux }]}>
@@ -264,11 +271,6 @@ function Recompense({
             ]}
           />
         </View>
-      ) : null}
-      {recompense.description ? (
-        <Text style={[typographie.corps, { color: theme.texteSecondaire }]}>
-          {recompense.description}
-        </Text>
       ) : null}
       <View style={styles.ligne}>
         <Text style={[typographie.petit, { color: theme.texteTertiaire, flex: 1 }]}>

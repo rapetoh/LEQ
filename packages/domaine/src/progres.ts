@@ -206,6 +206,8 @@ export type ResumeProgres = z.output<typeof ResumeProgresSchema>
 
 /** "2 h 14" for the month's talk time; under an hour, "38 min". */
 export function formaterDureeLongue(secondes: number): string {
+  // Under a minute it says the seconds: two short takes read « 0 min de parole » otherwise.
+  if (secondes < 60) return `${Math.round(secondes)} s`
   const minutes = Math.round(secondes / 60)
   if (minutes < 60) return `${minutes} min`
   const heures = Math.floor(minutes / 60)

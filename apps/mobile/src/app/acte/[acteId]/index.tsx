@@ -1,5 +1,5 @@
 import { useLocalSearchParams, useRouter } from 'expo-router'
-import { ScrollView, StyleSheet, Text, View } from 'react-native'
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { EcranChargement, EcranErreur } from '@/components/EcransEtat'
@@ -105,8 +105,22 @@ function Ligne({ etape }: { etape: EtapeCarte }) {
         })
       : null
 
+  const router = useRouter()
+  // A challenge done opens its feedback; the one of the day opens its brief.
+  const destination =
+    etape.statut === 'validee' && etape.tentative_validante_id
+      ? `/retour/${etape.tentative_validante_id}`
+      : etape.statut === 'disponible'
+        ? `/defi/${etape.id}`
+        : null
+
   return (
-    <View style={styles.ligne}>
+    <Pressable
+      accessibilityRole={destination ? 'button' : undefined}
+      disabled={!destination}
+      onPress={() => (destination ? router.push(destination) : undefined)}
+      style={styles.ligne}
+    >
       <View
         style={[
           styles.rond,
@@ -129,7 +143,15 @@ function Ligne({ etape }: { etape: EtapeCarte }) {
           </Text>
         </View>
       ) : null}
-    </View>
+      {destination ? (
+        <Icone
+          sf="chevron.right"
+          material="chevron-right"
+          taille={14}
+          couleur={theme.texteTertiaire}
+        />
+      ) : null}
+    </Pressable>
   )
 }
 

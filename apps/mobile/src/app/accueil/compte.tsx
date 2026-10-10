@@ -38,6 +38,12 @@ import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
 
 type Etape = 'choix' | 'email' | 'code' | 'prenom'
 
+function messageEnvoi(code: string | undefined): string {
+  if (code === 'otp_disabled') return t('compte.erreurInconnue')
+  if (code === 'over_email_send_rate_limit') return t('compte.erreurTropTot')
+  return t('compte.erreurReseau')
+}
+
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const NOMS: Record<Fournisseur, string> = { apple: 'Apple', google: 'Google' }
 
@@ -53,6 +59,9 @@ export default function Compte() {
   const [etape, setEtape] = useState<Etape>('choix')
   const [email, setEmail] = useState('')
   const [code, setCode] = useState('')
+  // How the code was sent: to attach the address to this phone's profile, or to sign in to the
+  // account that already owns it.
+  const [typeCode, setTypeCode] = useState<'email_change' | 'email'>('email_change')
   const [prenom, setPrenom] = useState('')
   const [erreur, setErreur] = useState<string | null>(null)
   const [enCours, setEnCours] = useState(false)
@@ -70,6 +79,19 @@ export default function Compte() {
     else router.replace('/(onglets)/aujourdhui')
   }
 
+  /** The first name the signed-in account already has, if any. */
+  const prenomDuCompte = async (): Promise<string | null> => {
+    const { data } = await supabase.auth.getSession()
+    const id = data.session?.user.id
+    if (!id) return null
+    const { data: profil } = await supabase
+      .from('profils')
+      .select('prenom')
+      .eq('id', id)
+      .maybeSingle()
+    return (profil as { prenom?: string | null } | null)?.prenom?.trim() || null
+  }
+
   const envoyerCode = async () => {
     const adresse = email.trim().toLowerCase()
     if (!EMAIL.test(adresse)) {
@@ -78,14 +100,35 @@ export default function Compte() {
     }
     setErreur(null)
     setEnCours(true)
-    // An anonymous user becomes permanent by attaching an e-mail (ADR-004); Supabase
-    // sends a code to confirm it.
-    const { error } = await supabase.auth.updateUser({ email: adresse })
+    // Keeping a new profile: the anonymous user becomes permanent by attaching the address
+    // (ADR-004), and Supabase sends a code to confirm it.
+    if (!connexion) {
+      const { error } = await supabase.auth.updateUser({ email: adresse })
+      if (!error) {
+        setEnCours(false)
+        setTypeCode('email_change')
+        setEtape('code')
+        return
+      }
+      if (error.code !== 'email_exists') {
+        setEnCours(false)
+        setErreur(messageEnvoi(error.code))
+        return
+      }
+    }
+    // « J'ai déjà un compte », or an address that already has one: a code to sign in to it.
+    // Attaching the address here used to fail, so nobody who signed up by e-mail could get back
+    // in on another phone, and the screen blamed their connection.
+    const { error } = await supabase.auth.signInWithOtp({
+      email: adresse,
+      options: { shouldCreateUser: false },
+    })
     setEnCours(false)
     if (error) {
-      setErreur(t('compte.erreurReseau'))
+      setErreur(messageEnvoi(error.code))
       return
     }
+    setTypeCode('email')
     setEtape('code')
   }
 
@@ -95,14 +138,21 @@ export default function Compte() {
     const { error } = await supabase.auth.verifyOtp({
       email: email.trim().toLowerCase(),
       token: code.trim(),
-      type: 'email_change',
+      type: typeCode,
     })
-    setEnCours(false)
     if (error) {
+      setEnCours(false)
       setErreur(t('compte.erreurCode'))
       return
     }
     compter('compte_connexion', { methode: 'email' })
+    // Back in an existing account: it already has a first name, so the app opens.
+    if (typeCode === 'email' && (await prenomDuCompte())) {
+      setEnCours(false)
+      terminer()
+      return
+    }
+    setEnCours(false)
     setEtape('prenom')
   }
 
@@ -117,13 +167,7 @@ export default function Compte() {
       const { data } = await supabase.auth.getSession()
       const id = data.session?.user.id
       if (id) {
-        const { data: profil } = await supabase
-          .from('profils')
-          .select('prenom')
-          .eq('id', id)
-          .maybeSingle()
-        const dejaLa = (profil as { prenom?: string | null } | null)?.prenom?.trim()
-        if (dejaLa) {
+        if (await prenomDuCompte()) {
           terminer()
           return
         }
@@ -254,6 +298,7 @@ export default function Compte() {
                   {t('compte.emailChamp')}
                 </Text>
                 <TextInput
+                  accessibilityLabel={t('compte.emailChamp')}
                   style={champ}
                   value={email}
                   onChangeText={setEmail}
@@ -294,6 +339,7 @@ export default function Compte() {
                   {t('compte.codeChamp')}
                 </Text>
                 <TextInput
+                  accessibilityLabel={t('compte.codeChamp')}
                   style={[champ, styles.champCode]}
                   value={code}
                   onChangeText={setCode}
@@ -359,7 +405,13 @@ export default function Compte() {
           ) : null}
         </View>
 
-        {etape === 'choix' ? (
+        {etape === 'choix' && connexion ? (
+          <View style={styles.pied}>
+            <Pressable accessibilityRole="button" onPress={() => router.back()} hitSlop={8}>
+              <Text style={[styles.plusTard, { color: theme.lien }]}>{t('commun.retour')}</Text>
+            </Pressable>
+          </View>
+        ) : etape === 'choix' ? (
           <View style={styles.pied}>
             <Pressable accessibilityRole="button" onPress={terminer} hitSlop={8}>
               <Text style={[styles.plusTard, { color: theme.lien }]}>{t('compte.plusTard')}</Text>

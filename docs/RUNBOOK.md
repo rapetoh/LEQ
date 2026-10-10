@@ -513,7 +513,7 @@ count is lower than the number of files.
 
 ### An account with data, for the simulator
 
-`node supabase/tests/compte-ecrans.mjs` creates (or tops up) `ecrans.simulateur@liebeneloquence.com`:
+`node supabase/tests/compte-ecrans.mjs` creates (or tops up) `ecrans.simulateur@example.com`:
 onboarding answers, a first recording and one challenge recording, spoken by the Mac's French
 voice and analysed by the deployed server. On the simulator, « J'ai déjà un compte », that address,
 then the six digits printed by `node supabase/tests/compte-ecrans.mjs --code` (the address

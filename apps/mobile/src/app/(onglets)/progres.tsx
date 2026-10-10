@@ -182,7 +182,9 @@ function Progression({ resume }: { resume: ResumeProgres }) {
             <View key={appui.mot} style={styles.ligne}>
               <Text style={[styles.mot, { color: theme.texte, flex: 1 }]}>« {appui.mot} »</Text>
               <Text style={[styles.mot, { color: theme.texte }]}>
-                {t('progres.appuis.evolution', { avant: appui.avant, apres: appui.apres })}
+                {appui.avant === null
+                  ? String(appui.apres)
+                  : t('progres.appuis.evolution', { avant: appui.avant, apres: appui.apres })}
               </Text>
             </View>
           ))

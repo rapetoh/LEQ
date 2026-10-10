@@ -135,7 +135,11 @@ export default function Aujourdhui() {
           {serie.data ? (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={`${serie.data.courante} ${t('aujourdhui.serieLibelle')}`}
+              accessibilityLabel={
+                serie.data.courante === 1
+                  ? t('aujourdhui.serieLibelleUn')
+                  : t('aujourdhui.serieLibelle', { jours: serie.data.courante })
+              }
               onPress={() => router.push('/(onglets)/progres')}
               style={({ pressed }) => [
                 styles.compteur,
@@ -217,7 +221,9 @@ export default function Aujourdhui() {
         </Pressable>
       </View>
 
-      {areneActive ? (
+      {/* The week's subject, when there is one: with none, the card led to an Arena with nothing
+          to speak on. */}
+      {areneActive && sujet.data ? (
         <Pressable
           accessibilityRole="button"
           onPress={() => router.push('/(onglets)/arene')}

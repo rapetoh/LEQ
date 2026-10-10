@@ -2,7 +2,8 @@
 // on screen. Tested without React.
 import type { ResumeProgres } from '@leq/domaine'
 
-export type EvolutionAppui = { mot: string; avant: number; apres: number }
+/** `avant` is null while every take sits in one week: there is no before to compare with yet. */
+export type EvolutionAppui = { mot: string; avant: number | null; apres: number }
 
 /**
  * The crutch words over the six weeks: for each of the three most used words, the average per
@@ -27,12 +28,17 @@ export function evolutionAppuis(
   return [...totaux.entries()]
     .sort((a, b) => b[1] - a[1])
     .slice(0, maximum)
-    .map(([mot]) => ({ mot, avant: parPrise(premiere, mot), apres: parPrise(derniere, mot) }))
+    .map(([mot]) => ({
+      mot,
+      avant: premiere === derniere ? null : parPrise(premiere, mot),
+      apres: parPrise(derniere, mot),
+    }))
 }
 
 /** True when the person places fewer crutch words per take than at the start. */
 export function moinsDAppuis(evolutions: readonly EvolutionAppui[]): boolean {
-  const avant = evolutions.reduce((t, e) => t + e.avant, 0)
+  if (evolutions.some((e) => e.avant === null)) return false
+  const avant = evolutions.reduce((t, e) => t + (e.avant ?? 0), 0)
   const apres = evolutions.reduce((t, e) => t + e.apres, 0)
   return evolutions.length > 0 && apres < avant
 }

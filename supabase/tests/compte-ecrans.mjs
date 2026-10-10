@@ -20,7 +20,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createClient } from '@supabase/supabase-js'
 
-const EMAIL = 'ecrans.simulateur@liebeneloquence.com'
+const EMAIL = 'ecrans.simulateur@example.com'
 const PRENOM = 'Camille'
 const ATTENTE_MAX_MS = 240_000
 

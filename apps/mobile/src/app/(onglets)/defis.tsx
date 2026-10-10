@@ -59,7 +59,7 @@ export default function Defis() {
         droite={
           releves ? (
             <Text style={[typographie.etiquette, { color: theme.texteSecondaire }]}>
-              {t('carte.releves', releves)}
+              {t(releves.faits <= 1 ? 'carte.releve' : 'carte.releves', releves)}
             </Text>
           ) : undefined
         }
@@ -138,6 +138,7 @@ function ActeTraverse({ acte }: { acte: ActeCarte }) {
 
 /** The current act: a land with the winding path and one node per step. */
 function Contree({ acte }: { acte: ActeCarte }) {
+  const router = useRouter()
   const [largeur, setLargeur] = useState(0)
   const objectifs = useObjectifsActes()
   const objectif = objectifs.data?.get(acte.ordre) ?? null
@@ -176,20 +177,33 @@ function Contree({ acte }: { acte: ActeCarte }) {
           },
         ]}
       />
-      <View style={styles.contreeTitres}>
+      {/* The act's own page: every challenge of it, with what each take measured. */}
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => router.push(`/acte/${acte.id}`)}
+        style={styles.contreeTitres}
+      >
         <Text style={[typographie.etiquette, styles.majuscules, { color: '#4a7fd4' }]}>
           {t('carte.enCoursMajuscules', { acte: chiffreRomain(acte.ordre) })}
         </Text>
-        <Text style={[typographie.titreCarte, { color: couleurs.bleu }]}>
-          {acte.sous_titre ?? acte.titre}
-        </Text>
+        <View style={styles.titreActe}>
+          <Text style={[typographie.titreCarte, { color: couleurs.bleu }]}>
+            {acte.sous_titre ?? acte.titre}
+          </Text>
+          <Icone sf="chevron.right" material="chevron-right" taille={16} couleur={couleurs.bleu} />
+        </View>
         {objectif ? (
           <Text style={[typographie.petit, { color: couleurs.bleu }]}>{objectif}</Text>
         ) : null}
-      </View>
+      </Pressable>
       {largeur > 0 && points.length > 0 ? (
         <>
-          <Svg width={largeur} height={hauteur} style={StyleSheet.absoluteFill}>
+          <Svg
+            width={largeur}
+            height={hauteur}
+            style={StyleSheet.absoluteFill}
+            pointerEvents="none"
+          >
             <Path
               d={tracer(points)}
               stroke="#aebfdd"
@@ -238,18 +252,25 @@ function Noeud({
   const courant = etape.statut === 'disponible'
   const fait = etape.statut === 'validee'
   const rayon = courant ? RAYON_COURANT : RAYON_NOEUD
+  // A challenge already done opens its feedback: the map was the one place it could not be
+  // found again.
+  const retour = fait && etape.tentative_validante_id ? etape.tentative_validante_id : null
+  const ouvrable = destination !== 'aucune' || retour !== null
   const ouvrir = () => {
-    if (destination === 'aucune') return
-    router.push(destination === 'rattrapage' ? `/defi/${etape.id}/rattrapage` : `/defi/${etape.id}`)
+    if (retour) router.push(`/retour/${retour}`)
+    else if (destination !== 'aucune')
+      router.push(
+        destination === 'rattrapage' ? `/defi/${etape.id}/rattrapage` : `/defi/${etape.id}`,
+      )
   }
   return (
     <View
       style={[styles.noeud, { left: gaucheEtiquette(x, largeur, 220), top: y - rayon, width: 220 }]}
     >
       <Pressable
-        accessibilityRole={destination === 'aucune' ? undefined : 'button'}
+        accessibilityRole={ouvrable ? 'button' : undefined}
         accessibilityLabel={etape.defi.titre}
-        disabled={destination === 'aucune'}
+        disabled={!ouvrable}
         onPress={ouvrir}
         style={[
           styles.pastille,
@@ -289,6 +310,7 @@ function Noeud({
 }
 
 const styles = StyleSheet.create({
+  titreActe: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   contenu: {},
   sections: { paddingHorizontal: espaces.xl, gap: espaces.s },
   bloc: { gap: espaces.m },
