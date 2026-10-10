@@ -136,8 +136,8 @@ export default function Aujourdhui() {
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={
-                serie.data.courante === 1
-                  ? t('aujourdhui.serieLibelleUn')
+                serie.data.courante <= 1
+                  ? t('aujourdhui.serieLibelleUn', { jours: serie.data.courante })
                   : t('aujourdhui.serieLibelle', { jours: serie.data.courante })
               }
               onPress={() => router.push('/(onglets)/progres')}

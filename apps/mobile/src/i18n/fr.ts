@@ -79,7 +79,7 @@ export const fr = {
   questions: {
     compteur: 'Question {{numero}} sur {{total}}',
     continuer: 'Continuer',
-    note: 'Tes réponses personnalisent ton retour',
+    note: 'Tes réponses construisent ton parcours',
   },
   prise: {
     surtitre: 'Ta prise de départ',
@@ -161,7 +161,7 @@ export const fr = {
     apple: 'Continuer avec Apple',
     google: 'Continuer avec Google',
     email: 'Continuer avec mon e-mail',
-    emailTitre: 'Reçois ton code par e-\u2060mail',
+    emailTitre: 'Reçois ton code par e\u2011mail',
     emailIntro: 'Il arrive en quelques secondes.',
     emailChamp: 'Ton adresse e-mail',
     emailEnvoyer: 'Recevoir un code',
@@ -415,7 +415,7 @@ export const fr = {
     voirCarte: 'Voir la carte des actes',
     serieJours: '{{jours}}',
     serieLibelle: '{{jours}} jours de suite',
-    serieLibelleUn: '1 jour de suite',
+    serieLibelleUn: '{{jours}} jour de suite',
     defiFait: 'Défi du jour relevé',
     defiFaitDemain: 'Le suivant se débloque demain.',
     defiFaitEnchainer: 'Enchaîner un autre défi',
