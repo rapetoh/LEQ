@@ -1636,7 +1636,7 @@ au-dessus des meilleures applications du monde, pour chaque écran et chaque ét
   (`assets/rebecca/`). La carte d'Aujourd'hui est une grande carte photo ; sa page s'ouvre sur la
   scène en plein écran, l'heure en tête-à-tête porte son portrait, chaque annonce montre sa photo.
 
-**Build 45 est envoyé** avec ces changements. Prochain numéro : 46.
+**Build 45 est envoyé** (Organizer, la ligne de commande ayant perdu le compte) avec ces changements. Prochain numéro : 46.
 
 ## Next
 
