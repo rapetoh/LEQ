@@ -1618,6 +1618,26 @@ Ce qui reste, et à qui :
 
 **Build 44 est envoyé** (2026-10-10, 17 h 21, ligne de commande) avec toutes ces corrections. Prochain numéro : 45.
 
+## Le chargement, Rebecca, et ses annonces (2026-10-10, soir)
+
+Roch : l'Arène qui affiche « Chargement » (-5/10), la page « Avec Rebecca » (-20/10, la photo de
+son annonce absente), un « R » à la place du visage de Rebecca. La barre est désormais écrite :
+au-dessus des meilleures applications du monde, pour chaque écran et chaque état.
+
+- **Plus aucun « Chargement » à l'écran.** Les données de chaque onglet sont demandées dès que
+  l'application s'ouvre (`components/Prechargement.tsx`), et ce qui doit encore attendre montre
+  la forme du contenu qui arrive, en douce pulsation, immobile si la personne a réduit les
+  animations (`components/ui/Squelette.tsx`), après 140 ms pour ne jamais clignoter.
+- **L'Arène restait plusieurs secondes en chargement** sans sujet ouvert : la base répond alors une
+  ligne dont tous les champs sont nuls, l'application la prenait pour une erreur et réessayait.
+  Corrigé (`premiereLigne`), et le podium de la semaine qui vient de finir s'affiche entre deux
+  sujets.
+- **Rebecca a un visage** : son portrait et sa photo au Pont du Gard, tirés de liebeneloquence.com
+  (`assets/rebecca/`). La carte d'Aujourd'hui est une grande carte photo ; sa page s'ouvre sur la
+  scène en plein écran, l'heure en tête-à-tête porte son portrait, chaque annonce montre sa photo.
+
+**Build 45 est envoyé** avec ces changements. Prochain numéro : 46.
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites sont levées sur le projet hébergé pour

@@ -1,6 +1,7 @@
 import { Tabs } from 'expo-router'
 
 import { BarreOnglets, type DefinitionOnglet } from '@/components/BarreOnglets'
+import { Prechargement } from '@/components/Prechargement'
 import { t } from '@/i18n/fr'
 import { useDrapeaux } from '@/services/configuration'
 import { useTheme } from '@/theme/ThemeProvider'
@@ -23,22 +24,25 @@ export default function OngletsLayout() {
   const visibles = ONGLETS.filter((o) => o.nom !== 'arene' || areneActive)
 
   return (
-    <Tabs
-      screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: theme.fond } }}
-      tabBar={(props) => (
-        <BarreOnglets state={props.state} navigation={props.navigation} onglets={visibles} />
-      )}
-    >
-      {ONGLETS.map((onglet) => (
-        <Tabs.Screen
-          key={onglet.nom}
-          name={onglet.nom}
-          options={{
-            title: onglet.titre,
-            ...(onglet.nom === 'arene' && !areneActive ? { href: null } : {}),
-          }}
-        />
-      ))}
-    </Tabs>
+    <>
+      <Prechargement />
+      <Tabs
+        screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: theme.fond } }}
+        tabBar={(props) => (
+          <BarreOnglets state={props.state} navigation={props.navigation} onglets={visibles} />
+        )}
+      >
+        {ONGLETS.map((onglet) => (
+          <Tabs.Screen
+            key={onglet.nom}
+            name={onglet.nom}
+            options={{
+              title: onglet.titre,
+              ...(onglet.nom === 'arene' && !areneActive ? { href: null } : {}),
+            }}
+          />
+        ))}
+      </Tabs>
+    </>
   )
 }

@@ -205,7 +205,7 @@ export default function MonCompte() {
           >
             <Text style={[styles.photoAction, { color: theme.lien }]}>
               {photoEnCours
-                ? t('commun.chargement')
+                ? t('moi.monCompte.photoEnvoi')
                 : profil.data?.avatar_chemin
                   ? t('moi.monCompte.changerPhoto')
                   : t('moi.monCompte.ajouterPhoto')}

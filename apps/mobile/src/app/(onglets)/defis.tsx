@@ -9,6 +9,7 @@ import { CarteVide } from '@/components/CarteVide'
 import { EnteteEcran } from '@/components/EnteteEcran'
 import { Bouton } from '@/components/ui/Bouton'
 import { Carte } from '@/components/ui/Carte'
+import { Os, Squelette } from '@/components/ui/Squelette'
 import { Degrade } from '@/components/ui/Degrade'
 import { Icone } from '@/components/ui/Icone'
 import { t } from '@/i18n/fr'
@@ -66,9 +67,10 @@ export default function Defis() {
       />
       <View style={styles.sections}>
         {carte.isPending ? (
-          <Text style={[typographie.corps, { color: theme.texteSecondaire }]}>
-            {t('commun.chargement')}
-          </Text>
+          <Squelette style={styles.sections}>
+            <Os hauteur={56} rayon={rayons.pilule} />
+            <Os hauteur={560} rayon={rayons.hero} />
+          </Squelette>
         ) : carte.isError ? (
           <Carte style={styles.bloc}>
             <Text style={[typographie.corps, { color: theme.texteSecondaire }]}>

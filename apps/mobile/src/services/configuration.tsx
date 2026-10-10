@@ -2,7 +2,7 @@ import { lireConfiguration, type Configuration } from '@leq/domaine'
 import { useQuery, useQueryClient, type UseQueryResult } from '@tanstack/react-query'
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 
-import { EcranChargement, EcranErreur } from '@/components/EcransEtat'
+import { EcranDemarrage, EcranErreur } from '@/components/EcransEtat'
 import { t } from '@/i18n/fr'
 import { CLES, ecrireBooleen, ecrireJson, lireBooleen, lireJson } from '@/services/stockage'
 import { supabase, useSession } from '@/services/supabase'
@@ -154,7 +154,7 @@ export function FournisseurDemarrage({ children }: { children: ReactNode }) {
         />
       )
     }
-    return <EcranChargement />
+    return <EcranDemarrage />
   }
 
   return <Contexte.Provider value={valeur}>{children}</Contexte.Provider>

@@ -355,13 +355,11 @@ function Siege({
             libelle={moi ? t('duel.ecouterMaReponse') : t('duel.ecouterSaReponse')}
           />
           <Text style={[styles.ecouteTexte, { color: encre, flex: 1 }]} numberOfLines={1}>
-            {enLecture && ecoute?.etat === 'chargement'
-              ? t('commun.chargement')
-              : enLecture
-                ? t('duel.arreter')
-                : moi
-                  ? t('duel.ecouterMaReponse')
-                  : t('duel.ecouterSaReponse')}
+            {enLecture
+              ? t('duel.arreter')
+              : moi
+                ? t('duel.ecouterMaReponse')
+                : t('duel.ecouterSaReponse')}
           </Text>
         </View>
       ) : null}

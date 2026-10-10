@@ -14,6 +14,7 @@ import { MarqueRetor } from '@/components/MarqueRetor'
 import { EnteteEcran } from '@/components/EnteteEcran'
 import { Bouton } from '@/components/ui/Bouton'
 import { Carte } from '@/components/ui/Carte'
+import { CarteSquelette, Os, Squelette } from '@/components/ui/Squelette'
 import { Degrade } from '@/components/ui/Degrade'
 import { Icone } from '@/components/ui/Icone'
 import { Titre } from '@/components/ui/Titre'
@@ -207,21 +208,28 @@ function Sujet() {
 
   if (sujet.isPending) {
     return (
-      <Text style={[typographie.corps, { color: theme.texteSecondaire }]}>
-        {t('commun.chargement')}
-      </Text>
+      <Squelette style={styles.squelette}>
+        <Os hauteur={236} rayon={rayons.hero} />
+        <Os largeur={140} hauteur={14} />
+        <CarteSquelette lignes={2} />
+        <CarteSquelette lignes={2} />
+      </Squelette>
     )
   }
   if (!sujet.data) {
+    // Between two subjects, the week that just ended is still worth opening.
     return (
-      <Carte teinte="douce" style={styles.bloc}>
-        <Text style={[typographie.titreCarte, { color: theme.texte }]}>
-          {t('arene.aucunSujetTitre')}
-        </Text>
-        <Text style={[typographie.corps, { color: theme.texteSecondaire }]}>
-          {t('arene.aucunSujetCorps')}
-        </Text>
-      </Carte>
+      <View style={styles.squelette}>
+        <Carte teinte="douce" style={styles.bloc}>
+          <Text style={[typographie.titreCarte, { color: theme.texte }]}>
+            {t('arene.aucunSujetTitre')}
+          </Text>
+          <Text style={[typographie.corps, { color: theme.texteSecondaire }]}>
+            {t('arene.aucunSujetCorps')}
+          </Text>
+        </Carte>
+        <PodiumPasse />
+      </View>
     )
   }
 
@@ -308,11 +316,7 @@ function Sujet() {
                       surFondSombre
                       style={{ flex: 1 }}
                       libelle={
-                        ecoute?.prise === prise.id
-                          ? ecoute.etat === 'chargement'
-                            ? t('commun.chargement')
-                            : t('arene.arreter')
-                          : t('arene.reecouter')
+                        ecoute?.prise === prise.id ? t('arene.arreter') : t('arene.reecouter')
                       }
                       onPress={() => void ecouter(prise.id, prise.chemin_audio!)}
                     />
@@ -649,9 +653,11 @@ function Duels() {
 
   if (duels.isPending) {
     return (
-      <Text style={[typographie.corps, { color: theme.texteSecondaire }]}>
-        {t('commun.chargement')}
-      </Text>
+      <Squelette style={styles.squelette}>
+        <Os hauteur={56} rayon={rayons.pilule} />
+        <CarteSquelette lignes={2} />
+        <CarteSquelette lignes={2} />
+      </Squelette>
     )
   }
   const liste = duels.data ?? []
@@ -794,6 +800,7 @@ function LigneDuel({ duel, premiere }: { duel: DuelVue; premiere: boolean }) {
 }
 
 const styles = StyleSheet.create({
+  squelette: { gap: espaces.m },
   contenu: {},
   sections: { paddingHorizontal: espaces.xl, gap: espaces.m },
   section: { gap: espaces.s },

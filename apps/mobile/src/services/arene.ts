@@ -82,11 +82,20 @@ function echouer(message: string): never {
 }
 
 /** The subject of the week, or null when the bank is empty. */
+/**
+ * The subject a function answered, or null. With no subject open, Postgres answers a row whose
+ * every field is null rather than no row: parsing it threw, the query retried for seconds, and
+ * the Arena showed its loading state all that time before saying there was no subject.
+ */
+export function premiereLigne(data: unknown): SujetArene | null {
+  const ligne = (Array.isArray(data) ? (data[0] ?? null) : data) as { id?: unknown } | null
+  return ligne && ligne.id ? SujetAreneSchema.parse(ligne) : null
+}
+
 export async function chargerSujet(): Promise<SujetArene | null> {
   const { data, error } = await supabase.rpc('sujet_arene_actif')
   if (error) echouer(error.message)
-  const ligne = Array.isArray(data) ? (data[0] ?? null) : data
-  return ligne ? SujetAreneSchema.parse(ligne) : null
+  return premiereLigne(data)
 }
 
 /**
@@ -142,8 +151,7 @@ export async function chargerSujetParId(sujetId: string): Promise<SujetArene | n
 export async function chargerDernierSujetClos(): Promise<SujetArene | null> {
   const { data, error } = await supabase.rpc('dernier_sujet_arene_clos')
   if (error) echouer(error.message)
-  const ligne = Array.isArray(data) ? (data[0] ?? null) : data
-  return ligne ? SujetAreneSchema.parse(ligne) : null
+  return premiereLigne(data)
 }
 
 export async function chargerPaire(): Promise<PaireAVoter> {

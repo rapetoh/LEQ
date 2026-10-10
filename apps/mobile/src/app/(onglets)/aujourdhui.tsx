@@ -6,8 +6,10 @@ import { formaterEntier } from '@/app/(onglets)/moi'
 import { AnneauProgression } from '@/components/AnneauProgression'
 import { useEspaceBarreOnglets } from '@/components/BarreOnglets'
 import { Bouton } from '@/components/ui/Bouton'
+import { CarteRebeccaAccueil } from '@/components/CarteRebeccaAccueil'
 import { useLienReservation } from '@/components/CarteTeteATete'
 import { Carte } from '@/components/ui/Carte'
+import { Os, Squelette } from '@/components/ui/Squelette'
 import { Degrade } from '@/components/ui/Degrade'
 import { Icone } from '@/components/ui/Icone'
 import { PorteCompte } from '@/components/PorteCompte'
@@ -307,68 +309,10 @@ export default function Aujourdhui() {
       ) : null}
 
       {accrocheRebecca ? (
-        <Carte style={styles.rebecca}>
-          <View style={styles.rebeccaEntete}>
-            <View
-              style={[
-                styles.portrait,
-                { backgroundColor: theme.voixDoux, borderColor: couleurs.or },
-              ]}
-            >
-              <Text style={[styles.portraitLettre, { color: theme.texte }]}>R</Text>
-            </View>
-            <View style={{ flex: 1, gap: 1 }}>
-              <Text style={[styles.rebeccaTitre, { color: theme.texte }]}>
-                {t('aujourdhui.avecRebecca')}
-              </Text>
-              <Text
-                style={[styles.rebeccaSousTitre, { color: theme.texteSecondaire }]}
-                numberOfLines={1}
-              >
-                {accrocheRebecca}
-              </Text>
-            </View>
-            <Pressable
-              accessibilityRole="button"
-              onPress={() => router.push('/aujourdhui/rebecca')}
-              hitSlop={8}
-            >
-              <Text style={[styles.toutVoir, { color: theme.lien }]}>
-                {t('aujourdhui.toutVoir')}
-              </Text>
-            </Pressable>
-          </View>
-          {prochainAtelier ? (
-            <View style={styles.rebeccaActions}>
-              <Pressable
-                accessibilityRole="button"
-                onPress={() => router.push('/aujourdhui/rebecca')}
-                style={({ pressed }) => [
-                  styles.petitBouton,
-                  { backgroundColor: couleurs.orange },
-                  pressed && styles.presse,
-                ]}
-              >
-                <Text style={[styles.petitBoutonTexte, { color: couleurs.blanc }]}>
-                  {t('aujourdhui.garderPlace')}
-                </Text>
-              </Pressable>
-              <Pressable
-                accessibilityRole="button"
-                onPress={() => router.push('/rebecca')}
-                style={({ pressed }) => [
-                  styles.petitBouton,
-                  { backgroundColor: theme.carteDouce },
-                  pressed && styles.presse,
-                ]}
-              >
-                <Text style={[styles.petitBoutonTexte, { color: theme.lien }]}>
-                  {t('rebecca.titre')}
-                </Text>
-              </Pressable>
-            </View>
-          ) : null}
-        </Carte>
+        <CarteRebeccaAccueil
+          accroche={accrocheRebecca}
+          onOuvrir={() => router.push('/aujourdhui/rebecca')}
+        />
       ) : null}
     </ScrollView>
   )
@@ -387,14 +331,9 @@ export function CarteDuJour() {
 
   if (jour.isPending) {
     return (
-      <Carte teinte="orange" style={styles.defiAttente}>
-        <Text style={[typographie.etiquette, { color: theme.texteSecondaire }]}>
-          {t('aujourdhui.defiDuJour', { minutes: 2 })}
-        </Text>
-        <Text style={[typographie.corps, { color: theme.texteSecondaire }]}>
-          {t('commun.chargement')}
-        </Text>
-      </Carte>
+      <Squelette>
+        <Os hauteur={300} rayon={rayons.hero} />
+      </Squelette>
     )
   }
 
@@ -804,28 +743,4 @@ const styles = StyleSheet.create({
   },
   duelTitre: { fontFamily: polices.extraBold, fontSize: 14, lineHeight: 18 },
   duelDetail: { fontFamily: polices.semiBold, fontSize: 12, lineHeight: 16 },
-  rebecca: { gap: 10, paddingVertical: 14, paddingHorizontal: espaces.m },
-  rebeccaEntete: { flexDirection: 'row', alignItems: 'center', gap: espaces.s },
-  portrait: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    borderWidth: 2,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  portraitLettre: { fontFamily: polices.extraBold, fontSize: 18, lineHeight: 22 },
-  rebeccaTitre: { fontFamily: polices.extraBold, fontSize: 13.5, lineHeight: 18 },
-  rebeccaSousTitre: { fontFamily: polices.semiBold, fontSize: 11.5, lineHeight: 15 },
-  toutVoir: { fontFamily: polices.extraBold, fontSize: 11.5, lineHeight: 15 },
-  rebeccaActions: { flexDirection: 'row', gap: 9 },
-  petitBouton: {
-    flex: 1,
-    height: 44,
-    borderRadius: rayons.m,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: espaces.s,
-  },
-  petitBoutonTexte: { fontFamily: polices.extraBold, fontSize: 13, lineHeight: 17 },
 })

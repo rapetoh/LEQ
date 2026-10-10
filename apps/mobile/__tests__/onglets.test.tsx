@@ -23,6 +23,9 @@ jest.mock('expo-router', () => {
 jest.mock('@/components/ui/Icone', () => ({ Icone: () => null }))
 
 jest.mock('@/services/configuration', () => ({ useDrapeaux: jest.fn() }))
+// The tabs' data is fetched ahead by a component that renders nothing; it is not what this
+// test is about.
+jest.mock('@/components/Prechargement', () => ({ Prechargement: () => null }))
 
 const useDrapeauxMock = useDrapeaux as jest.Mock
 

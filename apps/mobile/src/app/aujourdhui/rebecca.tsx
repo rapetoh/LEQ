@@ -1,23 +1,32 @@
+import type { Annonce } from '@leq/domaine'
 import { useRouter } from 'expo-router'
-import { RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native'
+import { useState } from 'react'
+import { Image, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { CarteAtelier } from '@/components/CarteAtelier'
 import { CarteTeteATete } from '@/components/CarteTeteATete'
-import { Bouton } from '@/components/ui/Bouton'
+import { ImageMedia } from '@/components/ImageMedia'
+import { SCENE_REBECCA, Voile } from '@/components/Rebecca'
 import { Carte } from '@/components/ui/Carte'
-import { Titre } from '@/components/ui/Titre'
+import { Icone } from '@/components/ui/Icone'
 import { t } from '@/i18n/fr'
 import { useActualisation } from '@/services/actualisation'
 import { useBoutique } from '@/services/progres'
 import { useAnnonces, useAteliers } from '@/services/rebecca'
 import { ilYA } from '@/services/rythme'
 import { useTheme } from '@/theme/ThemeProvider'
-import { espaces, typographie } from '@/theme/tokens'
+import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
 
-// B1b · Avec Rebecca, le détail. Her workshops, the hour with her, then her announcements. Each
-// block shows only when it has something in it: an empty one used to say « En construction ».
-// The announcements live after the défi, never before: first you speak, then you are invited.
+// B1b · Avec Rebecca, ce mois-ci. Rebecca on stage across the top of the page, then what she has
+// for the person: her workshops, the hour with her, her announcements with their pictures. Each
+// block shows only when it holds something.
+//
+// It was a column of white cards under a plain title, and the picture Roch published with his
+// announcement was never shown (2026-10-10).
+
+const HAUTEUR_SCENE = 380
+const RATIO_SCENE = 797 / 1080
 
 export default function AvecRebecca() {
   const theme = useTheme()
@@ -27,9 +36,11 @@ export default function AvecRebecca() {
   const ateliers = useAteliers()
   const annonces = useAnnonces()
   const boutique = useBoutique()
+  const [largeur, setLargeur] = useState(0)
   const couts = new Map(
     (boutique.data?.recompenses ?? []).map((r) => [r.id, r.cout_points] as const),
   )
+  const listeAnnonces = annonces.data ?? []
 
   return (
     <ScrollView
@@ -37,66 +48,125 @@ export default function AvecRebecca() {
         <RefreshControl
           refreshing={actualisation}
           onRefresh={() => void actualiser()}
-          tintColor={theme.lien}
+          tintColor={couleurs.blanc}
         />
       }
       style={{ backgroundColor: theme.fond }}
-      contentContainerStyle={[
-        styles.contenu,
-        { paddingTop: insets.top + espaces.xl, paddingBottom: insets.bottom + espaces.xl },
-      ]}
+      contentContainerStyle={{ paddingBottom: insets.bottom + espaces.xxl }}
+      onLayout={(e) => setLargeur(e.nativeEvent.layout.width)}
     >
-      <Titre niveau="ecran">{t('rebecca.detailTitre')}</Titre>
-
-      {(ateliers.data ?? []).map((atelier) => (
-        <CarteAtelier
-          key={atelier.id}
-          atelier={atelier}
-          coutPlace={atelier.recompense_id ? (couts.get(atelier.recompense_id) ?? null) : null}
-        />
-      ))}
-
-      <CarteTeteATete />
-
-      {annonces.data && annonces.data.length > 0 ? (
-        <View style={styles.section}>
-          <Titre niveau="section">{t('rebecca.annonces')}</Titre>
-          <Carte style={styles.liste}>
-            {annonces.data.map((annonce, index) => (
-              <View
-                key={annonce.id}
-                style={[
-                  styles.annonce,
-                  index > 0 && {
-                    borderTopWidth: StyleSheet.hairlineWidth,
-                    borderTopColor: theme.bordure,
-                  },
-                ]}
-              >
-                <Text style={[typographie.corpsFort, { color: theme.texte }]}>{annonce.titre}</Text>
-                <Text style={[typographie.corps, { color: theme.texteSecondaire }]}>
-                  {annonce.corps}
-                </Text>
-                <Text style={[typographie.petit, { color: theme.texteTertiaire }]}>
-                  {ilYA(annonce.envoyee_le)}
-                </Text>
-              </View>
-            ))}
-          </Carte>
+      <View style={[styles.scene, { height: HAUTEUR_SCENE + insets.top }]}>
+        {largeur > 0 ? (
+          <Image
+            source={SCENE_REBECCA}
+            style={{
+              position: 'absolute',
+              left: 0,
+              top: 0,
+              width: largeur,
+              height: Math.max(HAUTEUR_SCENE + insets.top, largeur / RATIO_SCENE),
+            }}
+            resizeMode="cover"
+          />
+        ) : null}
+        <Voile id="rebecca-scene" depart={0.35} opaciteBas={0.96} />
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('commun.retour')}
+          onPress={() => router.back()}
+          hitSlop={8}
+          style={[styles.retour, { top: insets.top + espaces.s }]}
+        >
+          <Icone sf="chevron.left" material="arrow-back" taille={20} couleur={couleurs.bleuNuit} />
+        </Pressable>
+        <View style={styles.titres}>
+          <Text style={styles.surtitre}>{t('rebecca.ceMois')}</Text>
+          <Text style={styles.titre}>{t('rebecca.avec')}</Text>
         </View>
-      ) : null}
+      </View>
 
-      <View style={styles.actions}>
-        <Bouton libelle={t('rebecca.retour')} variante="texte" onPress={() => router.back()} />
+      <View style={[styles.feuille, { backgroundColor: theme.fond }]}>
+        {(ateliers.data ?? []).map((atelier) => (
+          <CarteAtelier
+            key={atelier.id}
+            atelier={atelier}
+            coutPlace={atelier.recompense_id ? (couts.get(atelier.recompense_id) ?? null) : null}
+          />
+        ))}
+
+        <CarteTeteATete />
+
+        {listeAnnonces.length > 0 ? (
+          <View style={styles.section}>
+            <Text style={[typographie.titreSection, { color: theme.texte }]}>
+              {t('rebecca.annonces')}
+            </Text>
+            {listeAnnonces.map((annonce) => (
+              <CarteAnnonce key={annonce.id} annonce={annonce} />
+            ))}
+          </View>
+        ) : null}
       </View>
     </ScrollView>
   )
 }
 
+function CarteAnnonce({ annonce }: { annonce: Annonce }) {
+  const theme = useTheme()
+  return (
+    <Carte style={styles.annonce}>
+      {annonce.image_chemin ? (
+        <ImageMedia chemin={annonce.image_chemin} ratio={4 / 3} style={styles.annonceImage} />
+      ) : null}
+      <View style={styles.annonceTexte}>
+        <Text style={[typographie.etiquette, styles.majuscules, { color: theme.lien }]}>
+          {ilYA(annonce.envoyee_le)}
+        </Text>
+        <Text style={[styles.annonceTitre, { color: theme.texte }]}>{annonce.titre}</Text>
+        <Text style={[typographie.corps, { color: theme.texteSecondaire }]}>{annonce.corps}</Text>
+      </View>
+    </Carte>
+  )
+}
+
 const styles = StyleSheet.create({
-  contenu: { flexGrow: 1, paddingHorizontal: espaces.xl, gap: espaces.m },
-  section: { gap: espaces.s },
-  liste: { paddingVertical: 0 },
-  annonce: { gap: 2, paddingVertical: espaces.m },
-  actions: { marginTop: 'auto', paddingTop: espaces.l },
+  scene: {
+    overflow: 'hidden',
+    backgroundColor: couleurs.bleuNuit,
+    justifyContent: 'flex-end',
+  },
+  retour: {
+    position: 'absolute',
+    left: espaces.l,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: 'rgba(255, 255, 255, 0.92)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  titres: { paddingHorizontal: espaces.xl, paddingBottom: espaces.xxl + espaces.m, gap: 4 },
+  surtitre: {
+    fontFamily: polices.extraBold,
+    fontSize: 12,
+    letterSpacing: 1.4,
+    textTransform: 'uppercase',
+    color: couleurs.or,
+  },
+  titre: { ...typographie.titreHero, color: couleurs.blanc },
+  // The content rises over the bottom of the photo, as a sheet: the page reads as one surface.
+  feuille: {
+    marginTop: -espaces.xl,
+    borderTopLeftRadius: rayons.hero + 4,
+    borderTopRightRadius: rayons.hero + 4,
+    paddingTop: espaces.xl,
+    paddingHorizontal: espaces.xl,
+    gap: espaces.l,
+  },
+  section: { gap: espaces.m },
+  annonce: { padding: 0, overflow: 'hidden' },
+  annonceImage: { borderRadius: 0 },
+  annonceTexte: { padding: espaces.l, gap: espaces.xs },
+  annonceTitre: { fontFamily: polices.extraBold, fontSize: 20, lineHeight: 26 },
+  majuscules: { textTransform: 'uppercase', letterSpacing: 1 },
 })

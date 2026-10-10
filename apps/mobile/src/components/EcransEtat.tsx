@@ -2,23 +2,27 @@ import { StyleSheet, Text, View } from 'react-native'
 
 import { Bulle } from '@/components/Bulle'
 import { Bouton } from '@/components/ui/Bouton'
+import { EcranSquelette } from '@/components/ui/Squelette'
 import { t } from '@/i18n/fr'
 import { useTheme } from '@/theme/ThemeProvider'
 import { espaces, typographie } from '@/theme/tokens'
 
-// Full-screen states used by the startup gate: Bulle waits, or explains what failed.
+// Full-screen states. A screen whose data is on the way shows its shape (EcranSquelette); the
+// startup gate shows Bulle waiting, as the splash does. Neither says « Chargement ».
 
 export function EcranChargement() {
+  return <EcranSquelette />
+}
+
+export function EcranDemarrage() {
   const theme = useTheme()
   return (
     <View
       style={[styles.conteneur, { backgroundColor: theme.fond }]}
       accessibilityRole="progressbar"
+      accessibilityLabel={t('commun.chargement')}
     >
       <Bulle taille="moyenne" visage="attend" />
-      <Text style={[typographie.corps, styles.texte, { color: theme.texteSecondaire }]}>
-        {t('commun.chargement')}
-      </Text>
     </View>
   )
 }
