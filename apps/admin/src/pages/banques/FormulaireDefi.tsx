@@ -378,6 +378,21 @@ export function FormulaireDefi({
         </>
       ) : null}
 
+      <div className={styles.interrupteurLigne}>
+        <Interrupteur
+          id={`${id}-obligatoire`}
+          actif={saisie.obligatoire}
+          libelle={c.obligatoire}
+          onChange={(v) => changer('obligatoire', v)}
+        />
+        <div>
+          <label htmlFor={`${id}-obligatoire`} className="etiquette" style={{ marginBottom: 0 }}>
+            {c.obligatoire}
+          </label>
+          <p className={styles.aide}>{c.obligatoireAide}</p>
+        </div>
+      </div>
+
       <div className={styles.piedFormulaire}>
         <div>
           <button type="submit" className="bouton bouton-principal" disabled={enregistrement}>

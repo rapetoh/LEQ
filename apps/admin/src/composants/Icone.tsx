@@ -12,6 +12,7 @@ export type NomIcone =
   | 'configuration'
   | 'drapeaux'
   | 'defis'
+  | 'parcours'
   | 'exercices'
   | 'recompenses'
   | 'echanges'
@@ -27,6 +28,15 @@ export type NomIcone =
   | 'abonnements'
 
 const CHEMINS: Record<NomIcone, React.ReactNode> = {
+  // A path that forks: one common start, and the branch a rule sends someone down.
+  parcours: (
+    <>
+      <path d="M6 20V13c0-2.5 2-4 4-4h8" />
+      <path d="M6 13V4" />
+      <path d="M15 6l3 3-3 3" />
+      <circle cx="6" cy="20" r="1.6" />
+    </>
+  ),
   // A dashboard: the panels of what is going on.
   accueil: (
     <>

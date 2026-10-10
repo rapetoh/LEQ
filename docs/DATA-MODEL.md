@@ -306,7 +306,20 @@ The challenge bank. Every step of a path points at one défi.
 - `texte_a_lire text`, `duree_lecture_s integer` (format texte), `duree_preparation_s integer` (format long)
 - `duree_max_s integer not null`, `points integer not null`, `competence text not null` (the skill code the step introduces), `seuil_reussite numeric(5,2) not null` (the score of the grid that validates the step; rises along the path)
 - `provisoire boolean not null default true` (content from the mockup, awaiting Rebecca; the admin turns it off), `actif boolean not null default true`
+- `obligatoire boolean not null default true` (for everyone; false: the défi enters a path only when a path rule brings it in. Migration `20261010000000_les_regles_du_parcours`)
 - RLS: authenticated read where `actif`; admin read and write everything.
+
+### regles_parcours
+
+Rebecca's path rules (cahier chapter 4), written in the admin (`/parcours`). A rule reads one onboarding answer or one diagnostic measure and brings one défi into the path, or brings it in and puts it first in its act.
+
+- `id uuid pk`, `defi_id uuid not null references defis(id) on delete cascade`
+- `source text not null check (source in ('reponse','mesure'))`
+- answer rule: `question text check (question in ('contexte','blocage','objectif'))`, `valeur text` (one of the codes of `reponses_accueil` for that question, checked)
+- measure rule: `mesure text` (one of `debit.mots_par_minute`, `debit.stabilite`, `mots_bequilles.par_minute`, `silences.tenus`, `volume.ratio_chutes`, `hauteur.plage_demi_tons`, `repetitions.total`, `phrases.longueur_moyenne_mots`, `temps_avant_demarrage_s`; a path into `analyses.mesures`), `comparaison text check (comparaison in ('au_dessus','en_dessous'))`, `seuil numeric`
+- `effet text not null check (effet in ('inclure','avancer'))`, `actif boolean not null default true`, `cree_le`, `modifie_le`
+- Checks: an answer rule carries no measure field and the reverse.
+- RLS: admin only.
 
 ### exercices
 
@@ -317,7 +330,7 @@ Remediation bank (screen X5): a shorter exercise proposed after two failures on 
 
 ### parcours, actes, etapes
 
-One path per person, built once (`obtenir_parcours()`), never rewritten behind the person's back.
+One path per person, built once (`obtenir_parcours()`), never rewritten behind the person's back. Since `20261010000000_les_regles_du_parcours` new paths are `source = 'genere'`, composed from the rules; `version_regles` holds `{"regles": [rule ids that fired], "diagnostic": bool}`. Paths built before stay `statique`.
 
 - `parcours`: `id uuid pk`, `utilisateur_id uuid not null unique references profils(id) on delete cascade`, `source text not null check (source in ('statique','genere'))`, `version_regles text`, `genere_le timestamptz not null default now()`.
 - `actes`: `id uuid pk`, `parcours_id uuid not null references parcours(id) on delete cascade`, `ordre integer not null`, `titre text not null`, `sous_titre text`, `statut text not null check (statut in ('a_venir','en_cours','traverse'))`, `traverse_le timestamptz`, `unique (parcours_id, ordre)`.
@@ -343,7 +356,9 @@ The money side, apart from the tier (ADR-009: a ledger, not a counter). One row 
 
 ### Functions
 
-- `obtenir_parcours() returns uuid` (security definer, authenticated): returns the caller's path id, building it on first call from `modeles_actes` and the active `defis` in order: the first act `en_cours`, its first step `disponible`, everything else locked or `a_venir`. An act with no défi is `a_venir` with no step.
+- `obtenir_parcours() returns uuid` (security definer, authenticated): returns the caller's path id, building it on first call from `modeles_actes` and `composer_parcours(reponses_accueil, latest diagnostic mesures)`: every act in order, the first act with steps `en_cours`, its first step `disponible`, everything else locked or `a_venir`. An act with no défi is `a_venir` with no step. One rebuild only: a `genere` path built without the diagnostic is rebuilt once the diagnostic is analysed, if no attempt points at its steps and none is validated.
+- `composer_parcours(p_reponses jsonb, p_mesures jsonb) returns table (ordre_acte, defi_id, rang, regles uuid[])` (security definer, no client grant): the active défis that are `obligatoire` or brought in by a matching active rule; inside an act, the ones a rule puts first (`avancer`), then bank order. An act the rules leave empty while it has active défis gets all of them. A measure missing from the diagnostic never matches.
+- `apercu_parcours(p_contexte, p_blocage, p_objectif, p_mesures jsonb) returns table (ordre_acte, titre_acte, defi_id, titre, rang, obligatoire, regles)` (admin only): the path these answers would give, through the same composition.
 - `etape_du_jour() returns table(...)` (security definer, authenticated): the caller's first `disponible` step joined with its défi and act, plus the rhythm: `etapes_validees_aujourdhui`, `essais_aujourdhui` (step attempts recorded today in the person's timezone, `profils.fuseau_horaire`, default `Europe/Paris`), `limite_etapes` and `limite_essais` (configuration `etapes_par_jour_gratuit` or `etapes_par_jour_complet`, `essais_max_etape_par_jour`; 0 means no limit), `peut_enregistrer`, `raison` in (`ok`, `limite_jour`, `limite_essais`, `aucune_etape`, `parcours_termine`).
 - `appliquer_resultat(p_tentative_id uuid) returns text` (security definer, service role only): for a `type = 'etape'` attempt with an evaluation whose `note_totale` is not null: at or above the step's `seuil_reussite` the step becomes `validee` (with `validee_le`, `tentative_validante_id`), the next step `disponible`, the act `traverse` when it was its last step and the next act `en_cours`; below, `nombre_echecs + 1` and `rattrapage_propose = true` from the second failure. Writes `tentatives.resultat`. Returns `null` only when nothing applies (not a step, already validated).
 

@@ -51,6 +51,7 @@ function defi(surcharges: Partial<Defi>): Defi {
     seuil_reussite: 18,
     provisoire: true,
     actif: true,
+    obligatoire: true,
     cree_le: '2026-09-06T00:00:00Z',
     modifie_le: '2026-09-06T00:00:00Z',
     ...surcharges,

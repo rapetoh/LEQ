@@ -84,6 +84,8 @@ export const DefiSchema = z.object({
   seuil_reussite: PgNumericSchema,
   provisoire: z.boolean(),
   actif: z.boolean(),
+  /** For everyone. False: the défi enters a path only when a path rule asks for it. */
+  obligatoire: z.boolean().default(true),
   cree_le: IsoTimestampSchema,
   modifie_le: IsoTimestampSchema,
 })
@@ -199,6 +201,7 @@ export const EtapeDuJourSchema = z.object({
     ordre_acte: true,
     ordre: true,
     actif: true,
+    obligatoire: true,
     seuil_reussite: true,
     cree_le: true,
     modifie_le: true,
@@ -212,3 +215,103 @@ export const NOMS_FORMAT: Readonly<Record<FormatDefi, string>> = {
   texte: 'Défi texte',
   long: 'Grand format',
 }
+
+// ---------------------------------------------------------------------------------------------
+// Table `regles_parcours`: Rebecca's path rules (cahier chapter 4). If an onboarding answer, or a
+// measure of the diagnostic, then add a défi to the path, or add it and put it first in its act.
+// ---------------------------------------------------------------------------------------------
+
+/** The diagnostic measures a rule may read. A subset of CHEMINS_MESURES_V1, checked in SQL too. */
+export const MESURES_REGLE = [
+  'debit.mots_par_minute',
+  'debit.stabilite',
+  'mots_bequilles.par_minute',
+  'silences.tenus',
+  'volume.ratio_chutes',
+  'hauteur.plage_demi_tons',
+  'repetitions.total',
+  'phrases.longueur_moyenne_mots',
+  'temps_avant_demarrage_s',
+] as const
+export const MesureRegleSchema = z.enum(MESURES_REGLE)
+export type MesureRegle = z.infer<typeof MesureRegleSchema>
+
+export const QUESTIONS_REGLE = ['contexte', 'blocage', 'objectif'] as const
+export const QuestionRegleSchema = z.enum(QUESTIONS_REGLE)
+export type QuestionRegle = z.infer<typeof QuestionRegleSchema>
+
+export const EFFETS_REGLE = ['inclure', 'avancer'] as const
+export const EffetRegleSchema = z.enum(EFFETS_REGLE)
+export type EffetRegle = z.infer<typeof EffetRegleSchema>
+
+export const COMPARAISONS_REGLE = ['au_dessus', 'en_dessous'] as const
+export const ComparaisonRegleSchema = z.enum(COMPARAISONS_REGLE)
+export type ComparaisonRegle = z.infer<typeof ComparaisonRegleSchema>
+
+const RegleBase = {
+  id: UuidSchema,
+  defi_id: UuidSchema,
+  effet: EffetRegleSchema,
+  actif: z.boolean(),
+  cree_le: IsoTimestampSchema,
+  modifie_le: IsoTimestampSchema,
+}
+
+export const RegleParcoursSchema = z.discriminatedUnion('source', [
+  z.object({
+    ...RegleBase,
+    source: z.literal('reponse'),
+    question: QuestionRegleSchema,
+    valeur: z.string().min(1),
+    mesure: z.null(),
+    comparaison: z.null(),
+    seuil: z.null(),
+  }),
+  z.object({
+    ...RegleBase,
+    source: z.literal('mesure'),
+    question: z.null(),
+    valeur: z.null(),
+    mesure: MesureRegleSchema,
+    comparaison: ComparaisonRegleSchema,
+    seuil: PgNumericSchema,
+  }),
+])
+export type RegleParcours = z.output<typeof RegleParcoursSchema>
+
+/** What the admin writes for a rule. */
+export type RegleParcoursEditable =
+  | {
+      defi_id: string
+      source: 'reponse'
+      question: QuestionRegle
+      valeur: string
+      mesure: null
+      comparaison: null
+      seuil: null
+      effet: EffetRegle
+      actif: boolean
+    }
+  | {
+      defi_id: string
+      source: 'mesure'
+      question: null
+      valeur: null
+      mesure: MesureRegle
+      comparaison: ComparaisonRegle
+      seuil: number
+      effet: EffetRegle
+      actif: boolean
+    }
+
+/** One line of `apercu_parcours`: the path a person would get, act by act. */
+export const LigneApercuParcoursSchema = z.object({
+  ordre_acte: z.int().positive(),
+  titre_acte: z.string(),
+  defi_id: UuidSchema,
+  titre: z.string(),
+  rang: z.int().positive(),
+  obligatoire: z.boolean(),
+  regles: z.array(UuidSchema),
+})
+export type LigneApercuParcours = z.output<typeof LigneApercuParcoursSchema>

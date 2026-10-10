@@ -56,6 +56,7 @@ function defi(surcharges: Partial<Defi>): Defi {
     seuil_reussite: 18,
     provisoire: true,
     actif: true,
+    obligatoire: true,
     cree_le: 'x',
     modifie_le: 'x',
     ...surcharges,

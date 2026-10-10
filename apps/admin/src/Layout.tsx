@@ -34,6 +34,7 @@ const LIENS = [
     fin: false,
   },
   { vers: '/echanges', libelle: fr.navigation.echanges, icone: 'echanges' as NomIcone, fin: false },
+  { vers: '/parcours', libelle: fr.navigation.parcours, icone: 'parcours' as NomIcone, fin: false },
   { vers: '/grille', libelle: fr.navigation.grille, icone: 'grille' as NomIcone, fin: false },
   { vers: '/annonces', libelle: fr.navigation.annonces, icone: 'annonces' as NomIcone, fin: false },
   { vers: '/ateliers', libelle: fr.navigation.ateliers, icone: 'ateliers' as NomIcone, fin: false },

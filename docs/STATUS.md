@@ -1544,6 +1544,29 @@ sa fenêtre depuis l'app delegate. Rien dans notre code : le modèle natif d'Exp
 Vérifié : l'app construite en Release démarre sur un simulateur iOS 27.0 et affiche l'accueil ; 148
 tests mobiles et le reste verts. La preuve sur le téléphone de Roch passe par le build 43.
 
+## Les règles du parcours, dans l'espace de Rebecca (2026-10-10)
+
+Le parcours se construisait dans l'ordre de la banque, le même pour tout le monde : le générateur
+attendait des règles qui n'existaient nulle part. Rebecca les écrit maintenant elle-même, page
+« Règles du parcours ».
+
+- `defis.obligatoire` (« Pour tout le monde », vrai par défaut) : décoché, un défi n'entre dans un
+  parcours que si une règle l'ajoute. L'interrupteur est dans la fiche du défi, le badge « Réservé
+  aux règles » dans la liste.
+- `regles_parcours` : si une réponse de l'accueil, ou une mesure du diagnostic au-dessus ou en
+  dessous d'une valeur, alors ajouter le défi, ou l'ajouter en tête de son acte.
+- `obtenir_parcours()` compose désormais le parcours (`composer_parcours`) ; l'aperçu de la page
+  (`apercu_parcours`) passe par la même fonction, donc ce que Rebecca voit est ce qu'une personne
+  reçoit. La page signale un défi réservé qu'aucune règle n'ajoute et un acte sans défi pour tout
+  le monde.
+- La forme des règles est une décision à moi, notée dans `docs/OPEN-INPUTS.md`.
+
+Vérifié : `supabase/tests/regles_parcours.sql` 24/24 sur le projet hébergé (règle de réponse, règle
+de mesure, acte jamais vide, reconstruction unique quand le diagnostic arrive, parcours en cours
+intact, aucune lecture pour une personne), `npm run check` vert, page déployée et relue sur Fly.
+`supabase/tests/parcours.sql` échoue sur trois lignes tant que les limites de test sont levées
+(une étape par jour, trois essais) : c'est attendu, et ça repasse avec `--eteindre`.
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites sont levées sur le projet hébergé pour
@@ -1570,7 +1593,7 @@ inputs that were never ours to invent, and the accounts that gate the release.
    - the Supabase plan's backup retention, which the dashboard shows and the API would not tell
      me: on the free plan there is no automated backup at all, and that is a decision, not an
      oversight. The schema itself is safe either way, being the migrations in git.
-2. **Rebecca, through Roch (chapter 14).** The grid and its criteria, the path generator rules,
+2. **Rebecca, through Roch (chapter 14).** The grid and its criteria, the path rules (her page exists since 2026-10-10),
    the challenge and exercise banks, the Arena subjects, the offers and prices, the points rates.
    Every one of these has a screen in the admin space waiting for it, and every provisional row
    is badged `provisoire` in the app so nobody mistakes a placeholder for her work.

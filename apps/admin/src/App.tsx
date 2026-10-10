@@ -20,6 +20,7 @@ import { DemandesExport } from './pages/utilisateurs/DemandesExport'
 import { Moderation } from './pages/arene/Moderation'
 import { Sujets } from './pages/arene/Sujets'
 import { Theses } from './pages/debat/Theses'
+import { Parcours } from './pages/parcours/Parcours'
 import { Utilisateurs } from './pages/utilisateurs/Utilisateurs'
 
 /** Every page except the login sits behind a session and the admin role. */
@@ -47,6 +48,7 @@ export function App() {
         <Route path="exercices" element={<Exercices />} />
         <Route path="recompenses" element={<Recompenses />} />
         <Route path="echanges" element={<Echanges />} />
+        <Route path="parcours" element={<Parcours />} />
         <Route path="grille" element={<Grille />} />
         <Route path="annonces" element={<Annonces />} />
         <Route path="ateliers" element={<Ateliers />} />

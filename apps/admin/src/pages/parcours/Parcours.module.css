@@ -1,0 +1,104 @@
+.section {
+  margin-bottom: 8px;
+}
+
+.titreDefi {
+  font-size: 16px;
+  margin: 0;
+}
+
+.ligne {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--ligne);
+}
+
+.ligne:last-child {
+  border-bottom: 0;
+}
+
+.condition {
+  color: var(--texte);
+  font-weight: 600;
+}
+
+/* What would make the rules miss: said where Rebecca sets them, before the list. */
+.alertes {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  border: 1px solid var(--or);
+  border-radius: 12px;
+  background: var(--or-clair);
+  color: #7c3a06;
+}
+
+.alerte {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.alerte p {
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.apercu {
+  display: grid;
+  gap: 18px;
+  padding: 20px;
+  margin-top: 28px;
+}
+
+/* The answers are whole sentences: a column wide enough to read them without a cut. */
+.reponses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+}
+
+.apercu h2 {
+  margin: 0;
+}
+
+.diagnostic {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.diagnostic > p {
+  margin-bottom: 12px;
+}
+
+.resultat {
+  display: grid;
+  gap: 14px;
+}
+
+.etapes {
+  margin: 6px 0 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 6px;
+}
+
+.etapes li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 760px) {
+  .ligne {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

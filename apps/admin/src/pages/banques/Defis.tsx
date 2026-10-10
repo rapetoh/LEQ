@@ -255,6 +255,9 @@ function Acte({
               ) : (
                 <span className={styles.badgeValide}>{fr.banques.badges.valide}</span>
               )}
+              {defi.obligatoire ? null : (
+                <span className={styles.badgeInactif}>{fr.banques.badges.reserve}</span>
+              )}
               {defi.actif ? null : (
                 <span className={styles.badgeInactif}>{fr.banques.badges.inactif}</span>
               )}

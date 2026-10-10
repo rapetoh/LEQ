@@ -55,6 +55,7 @@ export type SaisieDefi = {
   seuil_reussite: string
   provisoire: boolean
   actif: boolean
+  obligatoire: boolean
 }
 
 const DUREE_PAR_FORMAT: Record<FormatDefi, number> = { standard: 120, texte: 180, long: 300 }
@@ -93,6 +94,7 @@ export function saisieVierge(ordreActe: number, ordre: number, points = 25): Sai
     seuil_reussite: '',
     provisoire: true,
     actif: true,
+    obligatoire: true,
   }
 }
 
@@ -115,6 +117,7 @@ export function saisieDepuisDefi(defi: Defi): SaisieDefi {
     seuil_reussite: String(defi.seuil_reussite).replace('.', ','),
     provisoire: defi.provisoire,
     actif: defi.actif,
+    obligatoire: defi.obligatoire,
   }
 }
 
@@ -205,6 +208,7 @@ export function validerDefi(saisie: SaisieDefi): ResultatValidation<DefiEditable
     seuil_reussite: nombres.seuil_reussite,
     provisoire: saisie.provisoire,
     actif: saisie.actif,
+    obligatoire: saisie.obligatoire,
   }
   const lu = DefiEditableSchema.safeParse(candidat)
   if (!lu.success) {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { EtapeDuJourSchema } from './parcours.js'
+import { EtapeDuJourSchema, RegleParcoursSchema } from './parcours.js'
 
 describe('EtapeDuJourSchema', () => {
   it('parses the answer of etape_du_jour() with a step and without one', () => {
@@ -66,5 +66,54 @@ describe('EtapeDuJourSchema', () => {
       defi: null,
     })
     expect(sans.rythme.raison).toBe('parcours_termine')
+  })
+})
+
+describe('RegleParcoursSchema', () => {
+  const base = {
+    id: '00000000-0000-4000-8000-0000000000f1',
+    defi_id: '00000000-0000-4000-8000-00000000000b',
+    effet: 'avancer',
+    actif: true,
+    cree_le: '2026-10-10T00:00:00Z',
+    modifie_le: '2026-10-10T00:00:00Z',
+  }
+
+  it('reads an answer rule and a measure rule as the database returns them', () => {
+    expect(
+      RegleParcoursSchema.parse({
+        ...base,
+        source: 'reponse',
+        question: 'blocage',
+        valeur: 'trac',
+        mesure: null,
+        comparaison: null,
+        seuil: null,
+      }).source,
+    ).toBe('reponse')
+    const mesure = RegleParcoursSchema.parse({
+      ...base,
+      source: 'mesure',
+      question: null,
+      valeur: null,
+      mesure: 'debit.mots_par_minute',
+      comparaison: 'au_dessus',
+      seuil: '160',
+    })
+    expect(mesure.source === 'mesure' && mesure.seuil).toBe(160)
+  })
+
+  it('refuses a measure the path builder does not read', () => {
+    expect(
+      RegleParcoursSchema.safeParse({
+        ...base,
+        source: 'mesure',
+        question: null,
+        valeur: null,
+        mesure: 'volume.moyen_db',
+        comparaison: 'au_dessus',
+        seuil: 1,
+      }).success,
+    ).toBe(false)
   })
 })
