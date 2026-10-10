@@ -521,6 +521,15 @@ receives no e-mail; the code comes from the admin API). `--supprimer` deletes th
 
 ### Seeing it rendered, when layout is in question
 
+Taps without touching the Mac's screen (Roch may be using it): `idb` drives the simulator headless.
+`brew install facebook/fb/idb-companion`, then `fb-idb` in a Python venv; `idb ui describe-all
+--udid <UDID>` lists every element with its label and frame, `idb ui tap --udid <UDID> x y` taps
+(integers, in points), `idb ui text` types (it drops « @ »: tap the key instead), `idb ui swipe`
+scrolls, and a swipe from x = 2 goes back. The « Open in LEQ? » sheet of a dev-client link is an
+element like any other, so `leq://expo-development-client/?url=http%3A%2F%2Flocalhost%3A8082`
+reloads the app on a fresh bundler without a click on the screen.
+
+
 Only layout faults need pixels: truncation, overflow, a line clamped mid-word. `simctl` does it
 without the GUI session, so it works while the Mac is locked:
 

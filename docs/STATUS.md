@@ -1585,6 +1585,37 @@ Vérifié sur Fly : une voix française jouée dans le micro de Chrome donne les
 la bonne mesure et le bon seuil ; « réservé aux règles » vient toujours avec la règle qui donne le
 défi (3 essais sur 3).
 
+## Le passage écran par écran, avec un compte qui a des prises (2026-10-10)
+
+Roch a montré « Avec Rebecca » avec une carte « En construction » et une heure en tête-à-tête qui
+ne menait nulle part, après que je lui avais dit l'application construite. Construit voulait dire
+« ça marche », pas « ça se livre ». Chaque écran a été repris, d'abord par le texte
+(`npm run ecrans`), puis sur le simulateur avec `compte-ecrans.mjs`, un compte qui a une prise de
+départ et un défi analysés par le serveur déployé.
+
+Corrigé :
+- **Connexion par e-mail sur un nouveau téléphone** : « J'ai déjà un compte » attachait l'adresse au
+  profil anonyme du téléphone, ce que Supabase refuse pour une adresse déjà inscrite. Personne
+  inscrit par e-mail ne pouvait revenir, et l'écran accusait la connexion. Le code de connexion
+  part maintenant vers le compte existant (`signInWithOtp`, `shouldCreateUser: false`), une adresse
+  inconnue le dit, et « Garder mon profil » avec une adresse déjà prise mène au compte qui l'a.
+- Plus aucune promesse à l'écran : « En construction », « bientôt », « arrivera avec Rebecca »,
+  « On te préviendra », la puce « Bientôt » de la formule Complet (qui ne s'achète pas encore).
+- L'heure en tête-à-tête se réserve (`lien_reservation_rebecca`, son site par défaut).
+- Défis : un défi relevé ouvre son retour, le titre de l'acte ouvre sa page et chaque ligne de
+  celle-ci ouvre son retour ou son brief.
+- Aujourd'hui : plus de carte « Pas de sujet cette semaine » ; Progrès : « 29 s de parole » au
+  lieu de « 0 min », pas de « 1 → 1 » sur une seule semaine ; Récompenses : la description sous
+  le titre ; pluriels (« 1 relevé », « 1 jour de suite ») ; « e-mail » ne se coupe plus.
+- « Tes réponses personnalisent ton retour » était faux : elles construisent le parcours.
+
+Ce qui reste, et à qui :
+- **Rebecca** : de nouveaux sujets d'Arène (les quatre provisoires sont épuisés depuis le
+  2026-10-10 03:05, l'Arène est vide), sa grille (sans elle, pas de note ni de vainqueur de duel),
+  valider ses défis (« Consigne provisoire » partout), ses récompenses, sa photo à la place du « R ».
+- **Roch** : RevenueCat, pour que la formule Complet s'achète et que sa carte revienne.
+- **Moi** : proposer des sujets au duel au lieu d'un champ vide ; la passe Android.
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites sont levées sur le projet hébergé pour
