@@ -33,6 +33,7 @@ export const CLES_CONFIGURATION = [
   'duree_face_a_face_complet_s',
   'reprise_debat_minutes',
   'silence_fin_tour_debat_ms',
+  'lien_reservation_rebecca',
 ] as const
 export type CleConfiguration = (typeof CLES_CONFIGURATION)[number]
 export const CleConfigurationSchema = z.enum(CLES_CONFIGURATION)
@@ -69,6 +70,14 @@ export interface DefinitionConfigurationTypee<T extends TypeConfiguration> {
 export type DefinitionConfiguration = {
   [T in TypeConfiguration]: DefinitionConfigurationTypee<T>
 }[TypeConfiguration]
+
+function texte(
+  valeur: string,
+  description: string,
+  schema: z.ZodType<string> = z.string(),
+): DefinitionConfigurationTypee<'texte'> {
+  return { type: 'texte', valeur, description, schema }
+}
 
 function nombre(
   valeur: number,
@@ -125,6 +134,11 @@ export const DEFINITIONS_CONFIGURATION = {
   silence_fin_tour_debat_ms: nombre(
     2200,
     'Silence qui donne la parole à Rétor dans un face-à-face, en millisecondes',
+  ),
+  lien_reservation_rebecca: texte(
+    'https://liebeneloquence.com/',
+    "Adresse où l'on réserve une heure en tête-à-tête avec toi. Vide, la carte disparaît de l'application.",
+    z.union([z.literal(''), z.url({ protocol: /^https?$/ })]),
   ),
 } as const satisfies Record<CleConfiguration, DefinitionConfiguration>
 

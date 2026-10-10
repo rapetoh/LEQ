@@ -131,6 +131,7 @@ export const fr = {
       arene: 'Arène et duels',
       faceAFace: 'Face-à-face',
       annonces: 'Annonces',
+      rebecca: 'Tes séances individuelles',
       nettoyage: 'Nettoyage',
       autres: 'Autres',
     },

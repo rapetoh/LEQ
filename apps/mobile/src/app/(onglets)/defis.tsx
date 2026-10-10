@@ -5,7 +5,7 @@ import Svg, { Path } from 'react-native-svg'
 
 import { useEspaceBarreOnglets } from '@/components/BarreOnglets'
 import { Bulle } from '@/components/Bulle'
-import { CartePlaceholder } from '@/components/CartePlaceholder'
+import { CarteVide } from '@/components/CarteVide'
 import { EnteteEcran } from '@/components/EnteteEcran'
 import { Bouton } from '@/components/ui/Bouton'
 import { Carte } from '@/components/ui/Carte'
@@ -81,7 +81,7 @@ export default function Defis() {
             />
           </Carte>
         ) : actes.length === 0 ? (
-          <CartePlaceholder phrase={t('carte.vide')} />
+          <CarteVide phrase={t('carte.vide')} />
         ) : (
           actes.map((acte) =>
             acte.statut === 'a_venir' ? (

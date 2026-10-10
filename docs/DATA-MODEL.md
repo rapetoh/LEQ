@@ -69,6 +69,7 @@ Typed key/value edited by Rebecca, read by the app at startup.
 | duree_face_a_face_complet_s  | nombre | 480      | Durée maximale d'un face-à-face (Complet)                                                                              |
 | silence_fin_tour_debat_ms    | nombre | 2200     | Silence qui donne la parole à Rétor dans un face-à-face, en millisecondes                                              |
 | reprise_debat_minutes        | nombre | 30       | Fenêtre de reprise d'un débat interrompu                                                                               |
+| lien_reservation_rebecca     | texte  | https://liebeneloquence.com/ | Adresse où l'on réserve une heure en tête-à-tête avec Rebecca ; vide, la carte disparaît de l'application (2026-10-10) |
 
 ### drapeaux
 

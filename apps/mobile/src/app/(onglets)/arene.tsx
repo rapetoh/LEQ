@@ -7,7 +7,7 @@ import { Alert, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } 
 import { Avatar, AvatarsDuel } from '@/components/Avatar'
 import { PorteCompte } from '@/components/PorteCompte'
 import { useEspaceBarreOnglets } from '@/components/BarreOnglets'
-import { CartePlaceholder } from '@/components/CartePlaceholder'
+import { CarteVide } from '@/components/CarteVide'
 import { ControleLecture } from '@/components/ControleLecture'
 import { Couronne } from '@/components/Couronne'
 import { MarqueRetor } from '@/components/MarqueRetor'
@@ -666,7 +666,7 @@ function Duels() {
       />
       {anonyme ? <PorteCompte raison="duel" /> : null}
       {liste.length === 0 ? (
-        <CartePlaceholder phrase={t('duel.aucun')} />
+        <CarteVide phrase={t('duel.aucun')} />
       ) : (
         <>
           {enCours.length > 0 ? (

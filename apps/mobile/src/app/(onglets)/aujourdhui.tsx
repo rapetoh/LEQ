@@ -6,6 +6,7 @@ import { formaterEntier } from '@/app/(onglets)/moi'
 import { AnneauProgression } from '@/components/AnneauProgression'
 import { useEspaceBarreOnglets } from '@/components/BarreOnglets'
 import { Bouton } from '@/components/ui/Bouton'
+import { useLienReservation } from '@/components/CarteTeteATete'
 import { Carte } from '@/components/ui/Carte'
 import { Degrade } from '@/components/ui/Degrade'
 import { Icone } from '@/components/ui/Icone'
@@ -21,7 +22,7 @@ import { useEtapeDuJour, useRetour, useCarte } from '@/services/parcours'
 import { useDerniereMesure, useProfil } from '@/services/profil'
 import { etatSemaine } from '@/services/pointsVue'
 import { usePoints, useSerie } from '@/services/progres'
-import { useAteliers } from '@/services/rebecca'
+import { useAnnonces, useAteliers } from '@/services/rebecca'
 import { etatAujourdhui, minutesDe, positionDefi, rythmeDeFormule } from '@/services/rythme'
 import { useTheme } from '@/theme/ThemeProvider'
 import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
@@ -63,6 +64,22 @@ export default function Aujourdhui() {
   const semaine = etatSemaine(points.data)
   const ateliers = useAteliers()
   const prochainAtelier = ateliers.data?.[0] ?? null
+  const annonces = useAnnonces()
+  const lienReservation = useLienReservation()
+  // What the Rebecca card leads with: her next workshop, else her latest announcement, else the
+  // hour with her. With none of the three the card is not shown, since it would open on nothing.
+  const accrocheRebecca = prochainAtelier
+    ? [
+        prochainAtelier.titre,
+        prochainAtelier.places === null
+          ? null
+          : prochainAtelier.places === 1
+            ? t('rebecca.place')
+            : t('rebecca.places', { places: prochainAtelier.places }),
+      ]
+        .filter(Boolean)
+        .join(' · ')
+    : (annonces.data?.[0]?.titre ?? (lienReservation !== '' ? t('rebecca.individuelCourt') : null))
   const espaceBarre = useEspaceBarreOnglets()
   const profil = useProfil()
   const prenom = profil.data?.prenom?.trim()
@@ -292,74 +309,70 @@ export default function Aujourdhui() {
         </Pressable>
       ) : null}
 
-      <Carte style={styles.rebecca}>
-        <View style={styles.rebeccaEntete}>
-          <View
-            style={[styles.portrait, { backgroundColor: theme.voixDoux, borderColor: couleurs.or }]}
-          >
-            <Text style={[styles.portraitLettre, { color: theme.texte }]}>R</Text>
-          </View>
-          <View style={{ flex: 1, gap: 1 }}>
-            <Text style={[styles.rebeccaTitre, { color: theme.texte }]}>
-              {t('aujourdhui.avecRebecca')}
-            </Text>
-            <Text
-              style={[styles.rebeccaSousTitre, { color: theme.texteSecondaire }]}
-              {...(prochainAtelier ? { numberOfLines: 1 } : {})}
+      {accrocheRebecca ? (
+        <Carte style={styles.rebecca}>
+          <View style={styles.rebeccaEntete}>
+            <View
+              style={[
+                styles.portrait,
+                { backgroundColor: theme.voixDoux, borderColor: couleurs.or },
+              ]}
             >
-              {prochainAtelier
-                ? [
-                    prochainAtelier.titre,
-                    prochainAtelier.places === null
-                      ? null
-                      : prochainAtelier.places === 1
-                        ? t('rebecca.place')
-                        : t('rebecca.places', { places: prochainAtelier.places }),
-                  ]
-                    .filter(Boolean)
-                    .join(' · ')
-                : t('aujourdhui.placeholderRebecca')}
-            </Text>
-          </View>
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => router.push('/aujourdhui/rebecca')}
-            hitSlop={8}
-          >
-            <Text style={[styles.toutVoir, { color: theme.lien }]}>{t('aujourdhui.toutVoir')}</Text>
-          </Pressable>
-        </View>
-        {prochainAtelier ? (
-          <View style={styles.rebeccaActions}>
+              <Text style={[styles.portraitLettre, { color: theme.texte }]}>R</Text>
+            </View>
+            <View style={{ flex: 1, gap: 1 }}>
+              <Text style={[styles.rebeccaTitre, { color: theme.texte }]}>
+                {t('aujourdhui.avecRebecca')}
+              </Text>
+              <Text
+                style={[styles.rebeccaSousTitre, { color: theme.texteSecondaire }]}
+                numberOfLines={1}
+              >
+                {accrocheRebecca}
+              </Text>
+            </View>
             <Pressable
               accessibilityRole="button"
               onPress={() => router.push('/aujourdhui/rebecca')}
-              style={({ pressed }) => [
-                styles.petitBouton,
-                { backgroundColor: couleurs.orange },
-                pressed && styles.presse,
-              ]}
+              hitSlop={8}
             >
-              <Text style={[styles.petitBoutonTexte, { color: couleurs.blanc }]}>
-                {t('aujourdhui.garderPlace')}
-              </Text>
-            </Pressable>
-            <Pressable
-              accessibilityRole="button"
-              onPress={() => router.push('/rebecca')}
-              style={({ pressed }) => [
-                styles.petitBouton,
-                { backgroundColor: theme.carteDouce },
-                pressed && styles.presse,
-              ]}
-            >
-              <Text style={[styles.petitBoutonTexte, { color: theme.lien }]}>
-                {t('rebecca.titre')}
+              <Text style={[styles.toutVoir, { color: theme.lien }]}>
+                {t('aujourdhui.toutVoir')}
               </Text>
             </Pressable>
           </View>
-        ) : null}
-      </Carte>
+          {prochainAtelier ? (
+            <View style={styles.rebeccaActions}>
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => router.push('/aujourdhui/rebecca')}
+                style={({ pressed }) => [
+                  styles.petitBouton,
+                  { backgroundColor: couleurs.orange },
+                  pressed && styles.presse,
+                ]}
+              >
+                <Text style={[styles.petitBoutonTexte, { color: couleurs.blanc }]}>
+                  {t('aujourdhui.garderPlace')}
+                </Text>
+              </Pressable>
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => router.push('/rebecca')}
+                style={({ pressed }) => [
+                  styles.petitBouton,
+                  { backgroundColor: theme.carteDouce },
+                  pressed && styles.presse,
+                ]}
+              >
+                <Text style={[styles.petitBoutonTexte, { color: theme.lien }]}>
+                  {t('rebecca.titre')}
+                </Text>
+              </Pressable>
+            </View>
+          ) : null}
+        </Carte>
+      ) : null}
     </ScrollView>
   )
 }

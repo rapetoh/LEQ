@@ -3,7 +3,7 @@ import { RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { CarteAtelier } from '@/components/CarteAtelier'
-import { CartePlaceholder } from '@/components/CartePlaceholder'
+import { CarteTeteATete } from '@/components/CarteTeteATete'
 import { Bouton } from '@/components/ui/Bouton'
 import { Carte } from '@/components/ui/Carte'
 import { Titre } from '@/components/ui/Titre'
@@ -15,8 +15,9 @@ import { ilYA } from '@/services/rythme'
 import { useTheme } from '@/theme/ThemeProvider'
 import { espaces, typographie } from '@/theme/tokens'
 
-// B1b · Avec Rebecca, le détail. Her workshops, then her announcements. The announcements
-// live after the défi, never before: first you speak, then you are invited. A door, not a sale.
+// B1b · Avec Rebecca, le détail. Her workshops, the hour with her, then her announcements. Each
+// block shows only when it has something in it: an empty one used to say « En construction ».
+// The announcements live after the défi, never before: first you speak, then you are invited.
 
 export default function AvecRebecca() {
   const theme = useTheme()
@@ -47,34 +48,19 @@ export default function AvecRebecca() {
     >
       <Titre niveau="ecran">{t('rebecca.detailTitre')}</Titre>
 
-      {ateliers.isPending ? (
-        <Text style={[typographie.corps, { color: theme.texteSecondaire }]}>
-          {t('commun.chargement')}
-        </Text>
-      ) : !ateliers.data || ateliers.data.length === 0 ? (
-        <CartePlaceholder titre={t('rebecca.ateliers')} phrase={t('rebecca.ateliersPlaceholder')} />
-      ) : (
-        ateliers.data.map((atelier) => (
-          <CarteAtelier
-            key={atelier.id}
-            atelier={atelier}
-            coutPlace={atelier.recompense_id ? (couts.get(atelier.recompense_id) ?? null) : null}
-          />
-        ))
-      )}
+      {(ateliers.data ?? []).map((atelier) => (
+        <CarteAtelier
+          key={atelier.id}
+          atelier={atelier}
+          coutPlace={atelier.recompense_id ? (couts.get(atelier.recompense_id) ?? null) : null}
+        />
+      ))}
 
-      <Carte style={styles.bloc}>
-        <Text style={[typographie.titreCarte, { color: theme.texte }]}>
-          {t('rebecca.individuelCourt')}
-        </Text>
-        <Text style={[typographie.corps, { color: theme.texteSecondaire }]}>
-          {t('rebecca.individuelDetail')}
-        </Text>
-      </Carte>
+      <CarteTeteATete />
 
-      <View style={styles.section}>
-        <Titre niveau="section">{t('rebecca.annonces')}</Titre>
-        {annonces.data && annonces.data.length > 0 ? (
+      {annonces.data && annonces.data.length > 0 ? (
+        <View style={styles.section}>
+          <Titre niveau="section">{t('rebecca.annonces')}</Titre>
           <Carte style={styles.liste}>
             {annonces.data.map((annonce, index) => (
               <View
@@ -97,14 +83,8 @@ export default function AvecRebecca() {
               </View>
             ))}
           </Carte>
-        ) : (
-          <Text style={[typographie.corps, { color: theme.texteSecondaire }]}>
-            {t('rebecca.aucuneAnnonce')}
-          </Text>
-        )}
-      </View>
-
-      <Text style={[typographie.petit, { color: theme.texteTertiaire }]}>{t('rebecca.porte')}</Text>
+        </View>
+      ) : null}
 
       <View style={styles.actions}>
         <Bouton libelle={t('rebecca.retour')} variante="texte" onPress={() => router.back()} />
@@ -115,7 +95,6 @@ export default function AvecRebecca() {
 
 const styles = StyleSheet.create({
   contenu: { flexGrow: 1, paddingHorizontal: espaces.xl, gap: espaces.m },
-  bloc: { gap: espaces.xs },
   section: { gap: espaces.s },
   liste: { paddingVertical: 0 },
   annonce: { gap: 2, paddingVertical: espaces.m },

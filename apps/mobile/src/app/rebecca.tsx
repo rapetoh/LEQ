@@ -3,9 +3,8 @@ import { RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { CarteAtelier } from '@/components/CarteAtelier'
-import { CartePlaceholder } from '@/components/CartePlaceholder'
+import { CarteTeteATete } from '@/components/CarteTeteATete'
 import { Bouton } from '@/components/ui/Bouton'
-import { Carte } from '@/components/ui/Carte'
 import { Titre } from '@/components/ui/Titre'
 import { t } from '@/i18n/fr'
 import { useActualisation } from '@/services/actualisation'
@@ -14,8 +13,8 @@ import { useAteliers } from '@/services/rebecca'
 import { useTheme } from '@/theme/ThemeProvider'
 import { espaces, typographie } from '@/theme/tokens'
 
-// F1 · Le pont vers Rebecca. Reached from a victory or from G1, never by a popup. The
-// workshops arrive with Phase 6 (announcements); until then the card says so.
+// F1 · Le pont vers Rebecca. Reached from a victory or from G1, never by a popup: her next
+// workshop when there is one, and the hour with her.
 
 export default function Rebecca() {
   const theme = useTheme()
@@ -48,20 +47,9 @@ export default function Rebecca() {
       </Text>
       <Titre niveau="ecran">{t('rebecca.corps')}</Titre>
 
-      {prochain ? (
-        <CarteAtelier atelier={prochain} coutPlace={cout} />
-      ) : (
-        <CartePlaceholder titre={t('rebecca.ateliers')} phrase={t('rebecca.ateliersPlaceholder')} />
-      )}
+      {prochain ? <CarteAtelier atelier={prochain} coutPlace={cout} /> : null}
 
-      <Carte style={styles.bloc}>
-        <Text style={[typographie.titreCarte, { color: theme.texte }]}>
-          {t('rebecca.individuel')}
-        </Text>
-        <Text style={[typographie.corps, { color: theme.texteSecondaire }]}>
-          {t('rebecca.individuelDetail')}
-        </Text>
-      </Carte>
+      <CarteTeteATete />
 
       <View style={styles.actions}>
         <Bouton
@@ -77,7 +65,6 @@ export default function Rebecca() {
 
 const styles = StyleSheet.create({
   contenu: { flexGrow: 1, paddingHorizontal: espaces.xl, gap: espaces.m },
-  bloc: { gap: espaces.xs },
   majuscules: { textTransform: 'uppercase', letterSpacing: 1 },
   actions: { marginTop: 'auto', gap: espaces.s, paddingTop: espaces.l },
 })

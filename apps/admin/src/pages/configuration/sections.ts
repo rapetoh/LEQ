@@ -9,6 +9,7 @@ export const SECTIONS = [
   'arene',
   'faceAFace',
   'annonces',
+  'rebecca',
   'nettoyage',
   'autres',
 ] as const
@@ -37,6 +38,7 @@ const CLES_PAR_SECTION: Record<Exclude<Section, 'autres'>, readonly string[]> = 
     'reprise_debat_minutes',
   ],
   annonces: ['plafond_annonces_par_mois'],
+  rebecca: ['lien_reservation_rebecca'],
   nettoyage: ['purge_anonymes_heures', 'expiration_file_locale_jours', 'balayage_audio_heures'],
 }
 
