@@ -1616,6 +1616,8 @@ Ce qui reste, et à qui :
 - **Roch** : RevenueCat, pour que la formule Complet s'achète et que sa carte revienne.
 - **Moi** : proposer des sujets au duel au lieu d'un champ vide ; la passe Android.
 
+**Build 44 est envoyé** (2026-10-10, 17 h 21, ligne de commande) avec toutes ces corrections. Prochain numéro : 45.
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites sont levées sur le projet hébergé pour
