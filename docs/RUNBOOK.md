@@ -511,6 +511,14 @@ expression can judge.
 A screen that renders nothing but groups or formatted values is not listed, which is why the
 count is lower than the number of files.
 
+### An account with data, for the simulator
+
+`node supabase/tests/compte-ecrans.mjs` creates (or tops up) `ecrans.simulateur@liebeneloquence.com`:
+onboarding answers, a first recording and one challenge recording, spoken by the Mac's French
+voice and analysed by the deployed server. On the simulator, « J'ai déjà un compte », that address,
+then the six digits printed by `node supabase/tests/compte-ecrans.mjs --code` (the address
+receives no e-mail; the code comes from the admin API). `--supprimer` deletes the account.
+
 ### Seeing it rendered, when layout is in question
 
 Only layout faults need pixels: truncation, overflow, a line clamped mid-word. `simctl` does it
