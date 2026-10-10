@@ -23,6 +23,19 @@ export const MESSAGE_DEBAT_INDISPONIBLE = {
   message: 'Le face-à-face arrive plus tard.',
 } as const
 
+/** What Rebecca's dictation needs (admin, /parcours). Absent without an OpenAI key. */
+export interface DependancesDictee {
+  /** True when the token is a signed-in admin's. */
+  estAdmin(jeton: string): Promise<boolean>
+  dicter(entree: {
+    audio: { octets: Uint8Array; typeMime: string } | null
+    texte: string
+  }): Promise<unknown>
+}
+
+/** Whisper takes up to 25 MB; five minutes of browser opus is far under it. */
+const TAILLE_MAX_DICTEE = 20 * 1024 * 1024
+
 /** What /debat needs to run a session. Absent on a worker, and on a server without a database. */
 export interface DependancesDebat {
   creerConduite(canal: Canal): Conduite
@@ -33,8 +46,35 @@ export function creerApplication(
   dossierWeb?: string,
   debat?: DependancesDebat,
   dossierAdmin?: string,
+  dictee?: DependancesDictee,
 ): Hono {
   const app = new Hono()
+
+  // Rebecca's dictation: her voice or her text in, suggested path rules out. Nothing is written
+  // here; the admin saves what she keeps, under its own row-level security.
+  if (processus === 'temps-reel') {
+    app.post('/admin-api/dicter-regles', async (c) => {
+      if (!dictee) return c.json({ ok: false, erreur: 'indisponible' }, 503)
+      const jeton = (c.req.header('authorization') ?? '').replace(/^Bearer\s+/i, '')
+      if (jeton === '' || !(await dictee.estAdmin(jeton)))
+        return c.json({ ok: false, erreur: 'interdit' }, 403)
+      const taille = Number(c.req.header('content-length') ?? '0')
+      if (taille > TAILLE_MAX_DICTEE) return c.json({ ok: false, erreur: 'trop_long' }, 413)
+      const formulaire = await c.req.formData()
+      const fichier = formulaire.get('audio')
+      const texte = formulaire.get('texte')
+      const audio =
+        fichier instanceof File && fichier.size > 0
+          ? {
+              octets: new Uint8Array(await fichier.arrayBuffer()),
+              typeMime: fichier.type || 'audio/webm',
+            }
+          : null
+      const ecrit = typeof texte === 'string' ? texte.trim() : ''
+      if (!audio && ecrit === '') return c.json({ ok: false, erreur: 'vide' }, 400)
+      return c.json(await dictee.dicter({ audio, texte: ecrit }))
+    })
+  }
 
   app.get('/sante', (c) => c.json({ ok: true, processus }))
 
@@ -135,8 +175,15 @@ export function demarrerHttp(
   config: Pick<Config, 'port' | 'processus' | 'dossierWeb' | 'dossierAdmin'>,
   log: Logger,
   debat?: DependancesDebat,
+  dictee?: DependancesDictee,
 ): ServeurHttp {
-  const app = creerApplication(config.processus, config.dossierWeb, debat, config.dossierAdmin)
+  const app = creerApplication(
+    config.processus,
+    config.dossierWeb,
+    debat,
+    config.dossierAdmin,
+    dictee,
+  )
   const wss = new WebSocketServer({ noServer: true })
   // ws types `options.noServer` as `boolean | undefined`; Hono wants `noServer?: boolean`. Same
   // runtime shape, so the cast only bridges exactOptionalPropertyTypes.

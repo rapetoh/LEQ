@@ -9,9 +9,11 @@ import {
   choisirVoix,
   type Canal,
 } from './debat/index.js'
-import { attendreFermeturesDebats, demarrerHttp } from './http.js'
+import { attendreFermeturesDebats, demarrerHttp, type DependancesDictee } from './http.js'
 import { creerHandlers } from './jobs/index.js'
 import { creerLogger } from './log.js'
+import { TranscripteurOpenAI } from './openai/transcripteur.js'
+import { lirePropositions, ProposeurOpenAI, roleDuJeton, type DefiDictee } from './regles/dicter.js'
 import { creerClientSupabase, creerComptes, creerStockage } from './stockage.js'
 import { Worker } from './worker.js'
 
@@ -30,6 +32,7 @@ async function principal(): Promise<void> {
 
   // The public process runs the face-à-face: one session per socket, over its own pool.
   let debat: { creerConduite(canal: Canal): Conduite } | undefined
+  let dictee: DependancesDictee | undefined
   if (config.processus === 'temps-reel') {
     const pool = creerPool(config.databaseUrl)
     const supabase = creerClientSupabase(config.supabaseUrl, config.supabaseSecretKey)
@@ -68,6 +71,35 @@ async function principal(): Promise<void> {
         ),
     }
     fermetures.push(() => pool.end())
+
+    // Rebecca's dictation in the admin. Same key as the rest; without one, the route says so.
+    if (config.openai) {
+      const transcripteur = new TranscripteurOpenAI(config.openai)
+      const proposeur = new ProposeurOpenAI(config.openai)
+      dictee = {
+        estAdmin: async (jeton) => {
+          // getUser checks the token with Supabase; the role is then read from that same token,
+          // where the access-token hook puts it (the stored user does not carry it).
+          const { error } = await supabase.auth.getUser(jeton)
+          return !error && roleDuJeton(jeton) === 'admin'
+        },
+        dicter: async ({ audio, texte }) => {
+          const dit = audio
+            ? (await transcripteur.transcrire({ ...audio, langue: 'fr' })).texte
+            : ''
+          const tout = [dit, texte].filter((x) => x !== '').join('\n')
+          if (tout.trim() === '') return { texte: '', propositions: [], incompris: [] }
+          const { rows } = await pool.query<DefiDictee>(
+            `select d.id, d.cle, d.ordre_acte, m.titre as titre_acte, d.titre, d.consigne,
+                    d.focus, d.competence, d.obligatoire
+               from public.defis d join public.modeles_actes m on m.ordre = d.ordre_acte
+              where d.actif order by d.ordre_acte, d.ordre`,
+          )
+          const brut = await proposeur.proposer(tout, rows)
+          return { texte: tout, ...lirePropositions(brut, rows) }
+        },
+      }
+    }
     log.info(
       {
         transcripteur: config.transcripteurFlux,
@@ -78,7 +110,7 @@ async function principal(): Promise<void> {
     )
   }
 
-  const http = demarrerHttp(config, log, debat)
+  const http = demarrerHttp(config, log, debat, dictee)
   // Order matters on the way out: close the sockets, let every debate finish writing its
   // outcome, and only then end the pool. The other way round charged a session to everyone who
   // was mid-debate during a deploy.

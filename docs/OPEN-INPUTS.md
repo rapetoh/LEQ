@@ -133,3 +133,5 @@ hers. The shape of a rule is mine, and Roch decides whether it stands.
 - **The diagnostic can arrive late.** A path built before the diagnostic is analysed is rebuilt
   once when it is, as long as the person has done nothing on it.
 - **A rule applies to paths built after it.** A path in progress is never rewritten.
+- **Dictation suggests, Rebecca decides.** Spoken rules are suggestions she ticks; nothing reaches
+  a path before she saves it, and a suggestion goes through the same checks as a rule built by hand.

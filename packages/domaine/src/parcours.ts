@@ -315,3 +315,50 @@ export const LigneApercuParcoursSchema = z.object({
   regles: z.array(UuidSchema),
 })
 export type LigneApercuParcours = z.output<typeof LigneApercuParcoursSchema>
+
+// ---------------------------------------------------------------------------------------------
+// Dictation: Rebecca says what she knows out loud, the server turns it into suggested rules, and
+// she keeps the ones she agrees with. Nothing is saved before she does.
+// ---------------------------------------------------------------------------------------------
+
+const RegleProposeeSchema = z.discriminatedUnion('source', [
+  z.object({
+    defi_id: UuidSchema,
+    source: z.literal('reponse'),
+    question: QuestionRegleSchema,
+    valeur: z.string().min(1),
+    mesure: z.null(),
+    comparaison: z.null(),
+    seuil: z.null(),
+    effet: EffetRegleSchema,
+    actif: z.literal(true),
+  }),
+  z.object({
+    defi_id: UuidSchema,
+    source: z.literal('mesure'),
+    question: z.null(),
+    valeur: z.null(),
+    mesure: MesureRegleSchema,
+    comparaison: ComparaisonRegleSchema,
+    seuil: z.number().min(0),
+    effet: EffetRegleSchema,
+    actif: z.literal(true),
+  }),
+])
+
+export const PropositionRegleSchema = z.discriminatedUnion('type', [
+  /** A rule to add. `citation` is her own words, as transcribed. */
+  z.object({ type: z.literal('regle'), regle: RegleProposeeSchema, citation: z.string() }),
+  /** A défi to take off « Pour tout le monde », because she said only some people need it. */
+  z.object({ type: z.literal('reserver'), defi_id: UuidSchema, citation: z.string() }),
+])
+export type PropositionRegle = z.output<typeof PropositionRegleSchema>
+
+export const ReponseDicteeSchema = z.object({
+  /** What she said, as transcribed, so she can check it was heard right. */
+  texte: z.string(),
+  propositions: z.array(PropositionRegleSchema),
+  /** Her sentences that no rule can express, quoted as she said them. */
+  incompris: z.array(z.string()),
+})
+export type ReponseDictee = z.output<typeof ReponseDicteeSchema>

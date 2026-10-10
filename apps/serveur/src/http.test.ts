@@ -133,3 +133,64 @@ describe('the public pages', () => {
     expect((await app.request('/confidentialite')).status).toBe(404)
   })
 })
+
+describe('POST /admin-api/dicter-regles', () => {
+  const formulaire = (texte: string) => {
+    const corps = new FormData()
+    corps.append('texte', texte)
+    return corps
+  }
+  const dictee = {
+    estAdmin: async (jeton: string) => jeton === 'admin',
+    dicter: async ({ texte }: { texte: string }) => ({ texte, propositions: [], incompris: [] }),
+  }
+
+  it('says it is unavailable without a key', async () => {
+    const app = creerApplication('temps-reel')
+    const r = await app.request('/admin-api/dicter-regles', {
+      method: 'POST',
+      body: formulaire('x'),
+    })
+    expect(r.status).toBe(503)
+  })
+
+  it('refuses anyone who is not the admin', async () => {
+    const app = creerApplication('temps-reel', undefined, undefined, undefined, dictee)
+    const sans = await app.request('/admin-api/dicter-regles', {
+      method: 'POST',
+      body: formulaire('x'),
+    })
+    expect(sans.status).toBe(403)
+    const autre = await app.request('/admin-api/dicter-regles', {
+      method: 'POST',
+      headers: { authorization: 'Bearer quelquun' },
+      body: formulaire('x'),
+    })
+    expect(autre.status).toBe(403)
+  })
+
+  it('answers the admin with what the dictation gave', async () => {
+    const app = creerApplication('temps-reel', undefined, undefined, undefined, dictee)
+    const r = await app.request('/admin-api/dicter-regles', {
+      method: 'POST',
+      headers: { authorization: 'Bearer admin' },
+      body: formulaire('le trac commence par la respiration'),
+    })
+    expect(r.status).toBe(200)
+    expect(await r.json()).toEqual({
+      texte: 'le trac commence par la respiration',
+      propositions: [],
+      incompris: [],
+    })
+  })
+
+  it('asks for something to read', async () => {
+    const app = creerApplication('temps-reel', undefined, undefined, undefined, dictee)
+    const r = await app.request('/admin-api/dicter-regles', {
+      method: 'POST',
+      headers: { authorization: 'Bearer admin' },
+      body: formulaire('   '),
+    })
+    expect(r.status).toBe(400)
+  })
+})

@@ -840,6 +840,45 @@ export const fr = {
       actif: 'Active',
       actifAide: "Une règle inactive ne s'applique plus aux nouveaux parcours.",
     },
+    dictee: {
+      ouvrir: 'Dicter des règles',
+      titre: 'Dicter des règles',
+      intro:
+        "Dis à qui donner quels défis, comme tu l'expliquerais à une collègue. Tu choisis ensuite les règles à garder.",
+      parler: 'Parler',
+      arreter: 'Arrêter',
+      enCours: (duree: string) => `Enregistrement en cours · ${duree}`,
+      pret: (duree: string) => `Enregistrement de ${duree}`,
+      effacer: "Effacer l'enregistrement",
+      ouEcrire: 'Ou écris-le',
+      exemple: "Quelqu'un qui a le trac commence par la respiration basse.",
+      proposer: 'Proposer des règles',
+      analyse: 'Analyse de ta dictée',
+      micRefuse: "Le navigateur n'a pas accès au micro. Autorise-le, ou écris ton texte.",
+      erreur: "Les propositions n'ont pas pu être préparées. Réessaie dans un instant.",
+      ceQueTuAsDit: 'Ce que tu as dit',
+      aucune: 'Aucune règle trouvée dans ce que tu as dit. Précise le défi et à qui le donner.',
+      nombre: (n: number) => (n === 1 ? '1 proposition' : `${n} propositions`),
+      reserver: (titre: string) => `\u00ab\u202f${titre}\u202f\u00bb devient réservé aux règles`,
+      dejaLa: 'Déjà dans tes règles',
+      garder: 'Garder',
+      incompris: 'Pas transformé en règle',
+      enregistrer: (n: number) =>
+        n === 0
+          ? 'Aucune proposition choisie'
+          : n === 1
+            ? 'Enregistrer la proposition choisie'
+            : `Enregistrer les ${n} propositions choisies`,
+      recommencer: 'Recommencer',
+      enregistre: (n: number) =>
+        n === 1 ? 'Proposition enregistrée.' : `${n} propositions enregistrées.`,
+      erreurEnregistrement: (n: number) =>
+        n === 0
+          ? "Rien n'a pu être enregistré."
+          : n === 1
+            ? "1 proposition enregistrée, les autres n'ont pas pu l'être."
+            : `${n} propositions enregistrées, les autres n'ont pas pu l'être.`,
+    },
     apercu: {
       titre: 'Aperçu',
       intro: "Choisis des réponses pour voir le parcours qu'elles donnent.",

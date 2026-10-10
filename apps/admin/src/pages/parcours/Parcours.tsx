@@ -2,9 +2,6 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useId, useState } from 'react'
 import { Link } from 'react-router'
 import {
-  LIBELLES_BLOCAGE,
-  LIBELLES_CONTEXTE,
-  LIBELLES_OBJECTIF,
   QUESTIONS_REGLE,
   type Defi,
   type LigneApercuParcours,
@@ -27,7 +24,6 @@ import {
   reglesParDefi,
   saisieDepuisRegle,
   saisieRegleVierge,
-  seuilLisible,
   validerRegle,
   VALEURS_PAR_QUESTION,
   type MesureRegle,
@@ -50,35 +46,12 @@ import {
   supprimerRegle,
 } from '../../services/parcours'
 import { Champ, Nombre } from '../banques/FormulaireDefi'
+import { Dictee } from './Dictee'
+import { condition, libelleReponse } from './phrases'
 import styles from '../banques/Banques.module.css'
 import local from './Parcours.module.css'
 
 const t = fr.parcours
-
-/** The label a person picked on the phone, for a code of the onboarding. */
-function libelleReponse(question: QuestionRegle, valeur: string): string {
-  const libelles: Record<string, string> =
-    question === 'contexte'
-      ? LIBELLES_CONTEXTE
-      : question === 'blocage'
-        ? LIBELLES_BLOCAGE
-        : LIBELLES_OBJECTIF
-  return libelles[valeur] ?? valeur
-}
-
-function condition(regle: RegleParcours): string {
-  if (regle.source === 'reponse')
-    return t.conditionReponse(
-      t.questions[regle.question],
-      libelleReponse(regle.question, regle.valeur),
-    )
-  const mesure = t.mesures[regle.mesure]
-  return t.conditionMesure(
-    mesure.nom,
-    t.comparaisons[regle.comparaison],
-    t.valeur(seuilLisible(regle.mesure, Number(regle.seuil)), mesure.unite),
-  )
-}
 
 /**
  * Rebecca's path rules: which défis a person gets beyond the ones for everyone, from what they
@@ -91,6 +64,7 @@ export function Parcours() {
   const actes = useQuery({ queryKey: cleRequeteActes, queryFn: chargerModelesActes })
   const defis = useQuery({ queryKey: cleRequeteDefis, queryFn: chargerDefis })
   const regles = useQuery({ queryKey: cleRequeteRegles, queryFn: chargerRegles })
+  const [dictee, setDictee] = useState(false)
   const [edition, setEdition] = useState<{ id: string | null; defiId?: string } | null>(null)
   const [aSupprimer, setASupprimer] = useState<RegleParcours | null>(null)
 
@@ -138,14 +112,24 @@ export function Parcours() {
             {t.reserver} <Link to="/defis">{t.versDefis}</Link>
           </p>
         </div>
-        <button
-          type="button"
-          className="bouton bouton-principal"
-          disabled={chargement || Boolean(erreur)}
-          onClick={() => setEdition({ id: null })}
-        >
-          {t.creer}
-        </button>
+        <div className={local.boutonsEntete}>
+          <button
+            type="button"
+            className="bouton bouton-secondaire"
+            disabled={chargement || Boolean(erreur)}
+            onClick={() => setDictee(true)}
+          >
+            {t.dictee.ouvrir}
+          </button>
+          <button
+            type="button"
+            className="bouton bouton-principal"
+            disabled={chargement || Boolean(erreur)}
+            onClick={() => setEdition({ id: null })}
+          >
+            {t.creer}
+          </button>
+        </div>
       </header>
 
       {chargement ? (
@@ -234,6 +218,26 @@ export function Parcours() {
             enregistrement={enregistrement.isPending}
             onEnregistrer={(valeur) => enregistrement.mutate({ id: edition.id, valeur })}
             onAnnuler={() => setEdition(null)}
+          />
+        ) : null}
+      </DialogueEdition>
+
+      <DialogueEdition
+        ouvert={dictee}
+        titre={t.dictee.titre}
+        large
+        onFermer={() => setDictee(false)}
+      >
+        {dictee ? (
+          <Dictee
+            defis={listeDefis}
+            regles={listeRegles}
+            onEnregistre={(n) => {
+              void invalider()
+              void clientRequetes.invalidateQueries({ queryKey: cleRequeteDefis })
+              notifier({ type: 'succes', message: t.dictee.enregistre(n) })
+              setDictee(false)
+            }}
           />
         ) : null}
       </DialogueEdition>

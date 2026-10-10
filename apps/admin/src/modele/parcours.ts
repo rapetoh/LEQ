@@ -198,3 +198,21 @@ export function mesuresEnJson(
   }
   return une ? racine : null
 }
+
+/** True when an identical rule is already saved: the dictation then shows it as already there. */
+export function regleExisteDeja(
+  regle: RegleParcoursEditable,
+  regles: readonly RegleParcours[],
+): boolean {
+  return regles.some(
+    (r) =>
+      r.defi_id === regle.defi_id &&
+      r.source === regle.source &&
+      r.effet === regle.effet &&
+      r.question === regle.question &&
+      r.valeur === regle.valeur &&
+      r.mesure === regle.mesure &&
+      r.comparaison === regle.comparaison &&
+      (r.seuil === null ? regle.seuil === null : Number(r.seuil) === regle.seuil),
+  )
+}

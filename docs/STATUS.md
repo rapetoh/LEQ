@@ -1567,6 +1567,24 @@ intact, aucune lecture pour une personne), `npm run check` vert, page déployée
 `supabase/tests/parcours.sql` échoue sur trois lignes tant que les limites de test sont levées
 (une étape par jour, trois essais) : c'est attendu, et ça repasse avec `--eteindre`.
 
+## Rebecca dicte ses règles (2026-10-10)
+
+Deuxième façon d'écrire une règle, à côté du formulaire : « Dicter des règles ». Rebecca parle (ou
+écrit) comme elle l'expliquerait à une collègue ; le serveur transcrit (Whisper), puis `gpt-4.1`
+traduit chaque phrase en règle sur sa banque de défis, avec ses mots cités. Elle coche ce qu'elle
+garde ; rien n'est écrit avant. Ce qu'aucune règle ne sait dire revient cité sous « Pas transformé
+en règle ».
+
+- Serveur : `POST /admin-api/dicter-regles` (processus temps-reel), réservé au rôle admin du jeton,
+  `apps/serveur/src/regles/dicter.ts`. Chaque proposition est vérifiée contre la banque et le
+  contrat d'une règle avant d'être montrée ; une règle identique à une règle enregistrée est
+  marquée « Déjà dans tes règles ».
+- Admin : `apps/admin/src/pages/parcours/Dictee.tsx`, micro du navigateur (5 min au plus).
+
+Vérifié sur Fly : une voix française jouée dans le micro de Chrome donne les bonnes règles, avec
+la bonne mesure et le bon seuil ; « réservé aux règles » vient toujours avec la règle qui donne le
+défi (3 essais sur 3).
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites sont levées sur le projet hébergé pour

@@ -15,6 +15,7 @@ vi.mock('../../services/defis', () => ({
   cleRequeteDefis: ['defis'],
   chargerModelesActes: vi.fn(),
   chargerDefis: vi.fn(),
+  modifierDefi: vi.fn(),
 }))
 vi.mock('../../services/parcours', () => ({
   cleRequeteRegles: ['regles_parcours'],
@@ -23,6 +24,7 @@ vi.mock('../../services/parcours', () => ({
   modifierRegle: vi.fn(),
   supprimerRegle: vi.fn(),
   apercuParcours: vi.fn(),
+  dicterRegles: vi.fn(),
 }))
 
 const ACTES: ModeleActe[] = [1, 2].map((ordre) => ({
@@ -195,5 +197,71 @@ describe('Parcours', () => {
       objectif: 'stress',
       mesures: null,
     })
+  })
+
+  it('turns a dictation into suggestions she ticks, and saves only the ticked ones', async () => {
+    rendre()
+    vi.mocked(parcours.dicterRegles).mockResolvedValue({
+      texte: 'Le trac commence par la respiration. Ralentir, seulement si on parle vite.',
+      propositions: [
+        {
+          type: 'regle',
+          regle: { ...REGLE, actif: true },
+          citation: 'Le trac commence par la respiration',
+        },
+        {
+          type: 'regle',
+          citation: 'Ralentir, seulement si on parle vite',
+          regle: {
+            defi_id: '00000000-0000-4000-8000-00000000000c',
+            source: 'mesure',
+            question: null,
+            valeur: null,
+            mesure: 'debit.mots_par_minute',
+            comparaison: 'au_dessus',
+            seuil: 170,
+            effet: 'inclure',
+            actif: true,
+          },
+        },
+        {
+          type: 'reserver',
+          defi_id: '00000000-0000-4000-8000-00000000000a',
+          citation: 'Le premier bonjour, seulement pour les timides',
+        },
+      ],
+      incompris: ['les étudiants passent moins de temps sur l acte deux'],
+    })
+    vi.mocked(defis.modifierDefi).mockResolvedValue()
+    await userEvent.click(await screen.findByRole('button', { name: 'Dicter des règles' }))
+    const dialogue = await screen.findByRole('dialog')
+    await userEvent.type(
+      within(dialogue).getByLabelText('Ou écris-le'),
+      'Le trac commence par la respiration.',
+    )
+    await userEvent.click(within(dialogue).getByRole('button', { name: 'Proposer des règles' }))
+
+    expect(await within(dialogue).findByText('3 propositions')).toBeInTheDocument()
+    expect(within(dialogue).getByText('Déjà dans tes règles')).toBeInTheDocument()
+    expect(
+      within(dialogue).getByText('Diagnostic : débit au-dessus de 170 mots/min'),
+    ).toBeInTheDocument()
+    expect(
+      within(dialogue).getByText('« Le premier bonjour » devient réservé aux règles'),
+    ).toBeInTheDocument()
+    expect(within(dialogue).getByText('Pas transformé en règle')).toBeInTheDocument()
+
+    const cases = within(dialogue).getAllByRole('checkbox', { name: 'Garder' })
+    expect(cases[0]).toBeDisabled()
+    await userEvent.click(cases[2]!)
+    await userEvent.click(
+      within(dialogue).getByRole('button', { name: 'Enregistrer la proposition choisie' }),
+    )
+    await waitFor(() => expect(parcours.creerRegle).toHaveBeenCalledTimes(1))
+    expect(parcours.creerRegle).toHaveBeenCalledWith(
+      expect.objectContaining({ defi_id: '00000000-0000-4000-8000-00000000000c', seuil: 170 }),
+    )
+    expect(defis.modifierDefi).not.toHaveBeenCalled()
+    expect(await screen.findByText('Proposition enregistrée.')).toBeInTheDocument()
   })
 })

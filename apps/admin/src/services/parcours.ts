@@ -2,9 +2,11 @@ import { z } from 'zod'
 import {
   LigneApercuParcoursSchema,
   RegleParcoursSchema,
+  ReponseDicteeSchema,
   type LigneApercuParcours,
   type RegleParcours,
   type RegleParcoursEditable,
+  type ReponseDictee,
 } from '@leq/domaine'
 import { supabase } from './supabase'
 
@@ -58,4 +60,26 @@ export async function apercuParcours(demande: DemandeApercu): Promise<LigneAperc
   })
   if (error) throw new Error(error.message)
   return z.array(LigneApercuParcoursSchema).parse(data)
+}
+
+/** The server that turns Rebecca's dictation into suggestions. Same host in production. */
+const SERVEUR = (import.meta.env.VITE_SERVEUR_URL ?? '').replace(/\/$/, '')
+
+export async function dicterRegles(entree: {
+  audio: Blob | null
+  texte: string
+}): Promise<ReponseDictee> {
+  const { data } = await supabase.auth.getSession()
+  const jeton = data.session?.access_token
+  if (!jeton) throw new Error('Session expirée.')
+  const corps = new FormData()
+  if (entree.audio) corps.append('audio', entree.audio, 'dictee')
+  if (entree.texte.trim() !== '') corps.append('texte', entree.texte.trim())
+  const reponse = await fetch(`${SERVEUR}/admin-api/dicter-regles`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${jeton}` },
+    body: corps,
+  })
+  if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`)
+  return ReponseDicteeSchema.parse(await reponse.json())
 }
