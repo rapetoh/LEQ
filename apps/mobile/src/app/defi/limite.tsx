@@ -9,7 +9,7 @@ import { Titre } from '@/components/ui/Titre'
 import { t } from '@/i18n/fr'
 import { useDrapeaux } from '@/services/configuration'
 import { useTheme } from '@/theme/ThemeProvider'
-import { espaces, rayons, typographie } from '@/theme/tokens'
+import { espaces, typographie } from '@/theme/tokens'
 
 // H5 · Le défi du jour est fait, and H5b when the Arena is off. The limit is told as a
 // full day, never as a punishment. The Complet door is there, discreet; the offers
@@ -39,22 +39,6 @@ export default function Limite() {
           {t('defi.termine.corps')}
         </Text>
       </View>
-
-      <Carte teinte="orange" style={styles.bloc}>
-        <View style={styles.ligne}>
-          <Text style={[typographie.titreCarte, { color: theme.texte, flex: 1 }]}>
-            {t('defi.termine.enchainer')}
-          </Text>
-          <View style={[styles.puce, { backgroundColor: theme.carte }]}>
-            <Text style={[typographie.etiquette, { color: theme.texteSecondaire }]}>
-              {t('commun.bientot')}
-            </Text>
-          </View>
-        </View>
-        <Text style={[typographie.corps, { color: theme.texteSecondaire }]}>
-          {t('defi.termine.enchainerDetail')}
-        </Text>
-      </Carte>
 
       <Carte teinte="douce" style={styles.bloc}>
         <Text style={[typographie.titreCarte, { color: theme.texte }]}>
@@ -90,11 +74,5 @@ const styles = StyleSheet.create({
   centre: { alignItems: 'center', gap: espaces.m, marginBottom: espaces.s },
   texteCentre: { textAlign: 'center' },
   bloc: { gap: espaces.xs },
-  ligne: { flexDirection: 'row', alignItems: 'center', gap: espaces.s },
-  puce: {
-    paddingHorizontal: espaces.xs,
-    paddingVertical: espaces.xxs,
-    borderRadius: rayons.pilule,
-  },
   actions: { marginTop: 'auto', gap: espaces.s, paddingTop: espaces.l },
 })

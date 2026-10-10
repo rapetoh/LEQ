@@ -20,7 +20,6 @@ export const fr = {
     plusTard: 'Plus tard',
     fermer: 'Fermer',
     chargement: 'Chargement',
-    bientot: 'Bientôt',
     pret: 'Je suis prêt·e',
     bulle: 'Bulle',
   },
@@ -280,8 +279,6 @@ export const fr = {
     termine: {
       titre: 'Ton défi du jour est fait.',
       corps: 'Le suivant se débloque demain.',
-      enchainer: 'Enchaîner les défis',
-      enchainerDetail: 'La formule Complet : défis illimités, duels privés compris',
       enAttendant: 'En attendant',
       enAttendantDetail:
         'Ton retour du jour est disponible, et la carte des actes montre la suite.',
@@ -301,7 +298,7 @@ export const fr = {
     },
     aucuneEtape: {
       titre: 'Ton parcours est en préparation.',
-      corps: 'Les défis arriveront avec le parcours. Ta prise de départ établit déjà ton profil.',
+      corps: 'Ta prise de départ établit déjà ton profil.',
     },
     rattrapage: {
       titre: "Un exercice plus court, d'abord.",
@@ -339,7 +336,7 @@ export const fr = {
       corps: '{{nb}} défis relevés. Un acte entier derrière toi.',
       corpsUn: 'Un défi relevé, et un acte entier derrière toi.',
       decouvrir: "Découvrir l'acte {{acte}} · {{titre}}",
-      fin: 'Tu as traversé tout le chemin. La suite arrive avec Rebecca.',
+      fin: 'Tu as traversé tout le chemin.',
       plusTard: 'Plus tard',
       objectif: '« {{objectif}} »',
       depuisLeDepart: 'Du premier défi au dernier',
@@ -408,7 +405,7 @@ export const fr = {
     sujetSemaine: 'Sujet de la semaine',
     avecRebecca: 'Avec Rebecca, ce mois-ci',
     toutVoir: 'Tout voir',
-    aucunSujet: 'Le prochain sujet arrive bientôt.',
+    aucunSujet: 'Pas de sujet cette semaine.',
     atelierEnDirect: 'Atelier collectif · en direct',
     atelierEnSalle: 'Atelier · {{lieu}}',
     garderPlace: 'Voir la place',
@@ -465,7 +462,7 @@ export const fr = {
     seulPassage: "Ton passage est le seul pour l'instant.",
     encoreUnPassage: 'Encore un passage, et les votes ouvrent.',
     aucunSujetTitre: 'Pas de sujet cette semaine.',
-    aucunSujetCorps: 'Le prochain sujet arrivera avec Rebecca. Ton défi du jour reste ouvert.',
+    aucunSujetCorps: 'Ton défi du jour reste ouvert.',
     parleDAbordTitre: "Parle d'abord.",
     parleDAbordCorps: "Les passages des autres restent masqués tant que tu n'as pas parlé.",
     rienAComparerTitre: 'Tu as tout écouté.',
@@ -822,7 +819,7 @@ export const fr = {
     mesRecompenses: 'Mes récompenses',
     monAbonnement: 'Mon abonnement',
     reglages: 'Réglages et confidentialité',
-    ateliers: "Les ateliers de Rebecca, hors de l'application",
+    ateliers: 'Aller plus loin avec Rebecca',
     identite: {
       titre: 'Tes mesures',
       derniere: 'Dernière prise {{quand}}',
