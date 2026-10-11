@@ -1669,7 +1669,7 @@ parties est en ligne, et « Le sujet » seul disparaît) ; un changement n'arriv
 lancement ou en tirant l'accueil vers le bas (les tables `drapeaux` et `configuration` sont dans la
 publication temps réel, l'application recharge dès qu'une ligne change, mesuré à 227 ms, et relit
 les deux au retour au premier plan). Configuration : chaque réglage dans les mots de Rebecca, 25
-mots béquilles. **Build 49.**
+mots béquilles. **Build 49 est envoyé.** Prochain numéro : 50.
 
 ## Next
 
