@@ -1883,8 +1883,8 @@ défi » sur la page Défis (opération `defi` de `POST /admin-api/assistant/:op
 Essayé en local puis sur le serveur déployé (un jeu des mots qui tombent pour l'acte 1, un
 défi vocal sur les silences), sans rien créer dans la banque de Rebecca.
 
-**Build 53** (les défis redessinés) est archivé ; l'envoi passe par l'Organizer de Xcode, qui
-ne peut pas tourner tant que l'écran du Mac est verrouillé.
+**Build 53** (les défis redessinés) est envoyé (2026-10-11, archive depuis un worktree propre,
+envoi par l'Organizer une fois le Mac déverrouillé). Prochain numéro : 54.
 
 ## La coquille de l'admin, refaite (2026-10-11)
 
