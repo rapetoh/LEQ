@@ -1793,6 +1793,21 @@ toutes les pages de contenu, les défis dictés avec questions de relance, « Pr
 sujets et les thèses. La suite de pgTAP `serie_points.sql` échoue sur « more than one row returned
 by a subquery » avec ou sans mes migrations : une dérive des données de production, à reprendre.
 
+## Un acte vide se supprime (2026-10-11)
+
+Roch : un acte sans défi doit pouvoir être supprimé. Sur « Défis », chaque acte a une corbeille,
+grisée tant qu'il contient des défis (la raison au survol : les déplacer d'abord), active quand il
+est vide, avec une confirmation. `supprimer_modele_acte` (migration
+`20261011150000_supprimer_un_acte_vide`, test `supabase/tests/actes.sql`, 8 ok) est réservée à
+l'admin et refuse un acte qui contient encore un défi.
+
+Rien n'est renuméroté : `modeles_actes.ordre` reste l'identité de l'acte, puisque les parcours
+déjà construits et `completer_parcours` relient la banque à leurs copies par ce numéro. Une copie
+vide de l'acte quitte les parcours ; une copie qui contient des étapes reste. Le numéro affiché
+est la place de l'acte : dans l'admin dès maintenant, dans l'application avec le build 52 (carte,
+page d'un acte, acte traversé, brief, aujourd'hui). Pas encore parcouru sur le simulateur : à faire
+avant le build 52.
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites sont levées sur le projet hébergé pour
