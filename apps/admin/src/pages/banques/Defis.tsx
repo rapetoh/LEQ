@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { DialogueEdition } from '../../composants/DialogueEdition'
+import { Squelette } from '../../composants/Etats'
 import { useNotifier } from '../../composants/toastContext'
 import { fr } from '../../fr'
 import {
@@ -24,6 +25,7 @@ import {
   type ModeleActeEditable,
 } from '../../services/defis'
 import styles from './Banques.module.css'
+import local from './Defis.module.css'
 
 /** The bank of défis, act by act: reorder, rename an act, open a défi, create one. */
 export function Defis() {
@@ -98,9 +100,7 @@ export function Defis() {
       </header>
 
       {chargement ? (
-        <p className="etat" role="status">
-          {fr.commun.chargement}
-        </p>
+        <Squelette lignes={6} />
       ) : erreur ? (
         <div className="etat etat-erreur" role="alert">
           <p>{fr.defis.erreurChargement}</p>
@@ -142,11 +142,7 @@ export function Defis() {
               onAnnuler={() => setNouvelActe(false)}
             />
           ) : (
-            <button
-              type="button"
-              className="bouton bouton-secondaire"
-              onClick={() => setNouvelActe(true)}
-            >
+            <button type="button" className={local.nouvelActe} onClick={() => setNouvelActe(true)}>
               {fr.defis.ajouterActe}
             </button>
           )}
@@ -177,6 +173,11 @@ export function Defis() {
   )
 }
 
+/** The colours of the acts, in order: the app paints its map with the same family. */
+const TEINTES_ACTES = ['#114da8', '#ff5e01', '#d99a2b', '#001636', '#1b7f4b']
+
+const CHIFFRES = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X']
+
 function Acte({
   groupe,
   noteMax,
@@ -201,10 +202,15 @@ function Acte({
   onRenommer: (valeur: ModeleActeEditable) => void
 }) {
   const { acte, defis } = groupe
+  const teinte = TEINTES_ACTES[(acte.ordre - 1) % TEINTES_ACTES.length]
   return (
-    <section className={styles.acte} aria-labelledby={`acte-${acte.ordre}`}>
-      <div className={styles.acteEntete}>
-        {renommage ? (
+    <section
+      className={local.acte}
+      style={{ '--teinte': teinte } as React.CSSProperties}
+      aria-labelledby={`acte-${acte.ordre}`}
+    >
+      {renommage ? (
+        <div className={local.acteEdition}>
           <FormulaireActe
             acte={acte}
             ordre={acte.ordre}
@@ -212,102 +218,171 @@ function Acte({
             onEnregistrer={onRenommer}
             onAnnuler={onFermerRenommage}
           />
-        ) : (
-          <>
-            <div className={styles.acteTitres}>
-              <span className={styles.acteNumero}>{fr.defis.acte(acte.ordre)}</span>
-              <h2 id={`acte-${acte.ordre}`}>{acte.titre}</h2>
-              {acte.sous_titre ? (
-                <span className={styles.acteSousTitre}>{acte.sous_titre}</span>
-              ) : null}
-              {acte.objectif ? (
-                <span className={styles.acteObjectif}>
-                  {fr.defis.acteObjectifLigne(acte.objectif)}
-                </span>
-              ) : null}
-              <span className={styles.compte}>{fr.defis.nombreDefis(defis.length)}</span>
-            </div>
-            <div className={styles.acteActions}>
-              {/* An acte with no way to fill it is an empty shelf. This is where a challenge is
-                  added: the page's own button at the top opens on whichever acte comes first. */}
-              <Link to={`/defis/nouveau?acte=${acte.ordre}`} className="bouton bouton-secondaire">
-                {fr.defis.ajouterDefiIci}
-              </Link>
-              <button type="button" className="bouton bouton-discret" onClick={onOuvrirRenommage}>
-                {fr.defis.modifierActe}
-              </button>
-            </div>
-          </>
-        )}
-      </div>
-      <div className={`carte ${styles.liste}`}>
-        {defis.length === 0 ? <p className={styles.vide}>{fr.defis.aucunDefi}</p> : null}
-        {defis.map((defi, index) => (
-          <div
-            key={defi.id}
-            className={`${styles.ligne} ${defi.actif ? '' : styles.ligneInactive}`}
-          >
-            {/* The place in the act, as the person meets it: the stored order can skip numbers. */}
-            <span className={styles.ordre}>{index + 1}</span>
-            <div>
-              <Link to={`/defis/${defi.id}`} className={styles.titre}>
-                {defi.titre}
-              </Link>
-              <p className={styles.detail}>
-                {[
-                  fr.banques.formats[defi.format],
-                  fr.defis.resume(minutesDe(defi.duree_max_s), defi.points),
-                  fr.defis.seuil(String(defi.seuil_reussite).replace('.', ','), noteMax),
-                ].join(' · ')}
-              </p>
-            </div>
-            <div className={styles.badges}>
-              {defi.provisoire ? (
-                <span className={styles.badge}>{fr.banques.badges.provisoire}</span>
-              ) : (
-                <span className={styles.badgeValide}>{fr.banques.badges.valide}</span>
-              )}
-              {defi.obligatoire ? null : (
-                <span className={styles.badgeInactif}>{fr.banques.badges.reserve}</span>
-              )}
-              {defi.actif ? null : (
-                <span className={styles.badgeInactif}>{fr.banques.badges.inactif}</span>
-              )}
-            </div>
-            <div className={styles.actions}>
-              <button
-                type="button"
-                className="bouton bouton-discret"
-                aria-label={fr.defis.monter(defi.titre)}
-                disabled={enCours || index === 0}
-                onClick={() => onDeplacer(defi, 'haut')}
-              >
-                ↑
-              </button>
-              <button
-                type="button"
-                className="bouton bouton-discret"
-                aria-label={fr.defis.descendre(defi.titre)}
-                disabled={enCours || index === defis.length - 1}
-                onClick={() => onDeplacer(defi, 'bas')}
-              >
-                ↓
-              </button>
-              <button
-                type="button"
-                className="bouton bouton-discret"
-                onClick={() => onDupliquer(defi)}
-              >
-                {fr.defis.dupliquer}
-              </button>
-              <Link to={`/defis/${defi.id}`} className="bouton bouton-secondaire">
-                {fr.defis.modifier}
-              </Link>
-            </div>
+        </div>
+      ) : (
+        <header className={local.acteEntete}>
+          <span className={local.medaillon} aria-hidden="true">
+            {CHIFFRES[acte.ordre - 1] ?? acte.ordre}
+          </span>
+          <div className={local.acteTextes}>
+            <span className={local.surtitre}>
+              {fr.defis.acte(acte.ordre)} · {fr.defis.nombreDefis(defis.length)}
+            </span>
+            <h2 id={`acte-${acte.ordre}`} className={local.acteTitre}>
+              {acte.titre}
+            </h2>
+            {acte.sous_titre ? <p className={local.acteSousTitre}>{acte.sous_titre}</p> : null}
+            {acte.objectif ? (
+              <p className={local.acteObjectif}>{fr.defis.acteObjectifLigne(acte.objectif)}</p>
+            ) : null}
           </div>
-        ))}
-      </div>
+          <div className={local.acteActions}>
+            <Link to={`/defis/nouveau?acte=${acte.ordre}`} className="bouton bouton-principal">
+              {fr.defis.ajouterDefiIci}
+            </Link>
+            <button type="button" className="bouton bouton-discret" onClick={onOuvrirRenommage}>
+              {fr.defis.modifierActe}
+            </button>
+          </div>
+        </header>
+      )}
+
+      {defis.length === 0 ? (
+        <div className={local.vide}>
+          <p>{fr.defis.aucunDefi}</p>
+          <Link to={`/defis/nouveau?acte=${acte.ordre}`} className="bouton bouton-secondaire">
+            {fr.defis.premierDefi}
+          </Link>
+        </div>
+      ) : (
+        <ol className={local.chemin}>
+          {defis.map((defi, index) => (
+            <li key={defi.id} className={`${local.etape} ${defi.actif ? '' : local.etapeInactive}`}>
+              <span className={local.noeud} aria-hidden="true">
+                {index + 1}
+              </span>
+              <div className={local.carte}>
+                <div className={local.corps}>
+                  <Link to={`/defis/${defi.id}`} className={local.titre}>
+                    {defi.titre}
+                  </Link>
+                  <div className={local.puces}>
+                    <span className={local.puce}>
+                      <Picto nom="format" />
+                      {fr.banques.formats[defi.format]}
+                    </span>
+                    <span className={local.puce}>
+                      <Picto nom="duree" />
+                      {fr.defis.minutes(minutesDe(defi.duree_max_s))}
+                    </span>
+                    <span className={local.puce}>
+                      <Picto nom="points" />
+                      {fr.defis.points(defi.points)}
+                    </span>
+                    <span className={local.puce}>
+                      <Picto nom="seuil" />
+                      {fr.defis.seuil(String(defi.seuil_reussite).replace('.', ','), noteMax)}
+                    </span>
+                  </div>
+                </div>
+                <div className={local.etats}>
+                  {defi.provisoire ? (
+                    <span className={styles.badge}>{fr.banques.badges.provisoire}</span>
+                  ) : (
+                    <span className={styles.badgeValide}>{fr.banques.badges.valide}</span>
+                  )}
+                  {defi.obligatoire ? null : (
+                    <span className={styles.badgeInactif}>{fr.banques.badges.reserve}</span>
+                  )}
+                  {defi.actif ? null : (
+                    <span className={styles.badgeInactif}>{fr.banques.badges.inactif}</span>
+                  )}
+                </div>
+                <div className={local.outils}>
+                  <button
+                    type="button"
+                    className={local.icone}
+                    title={fr.defis.monter(defi.titre)}
+                    aria-label={fr.defis.monter(defi.titre)}
+                    disabled={enCours || index === 0}
+                    onClick={() => onDeplacer(defi, 'haut')}
+                  >
+                    <Picto nom="haut" />
+                  </button>
+                  <button
+                    type="button"
+                    className={local.icone}
+                    title={fr.defis.descendre(defi.titre)}
+                    aria-label={fr.defis.descendre(defi.titre)}
+                    disabled={enCours || index === defis.length - 1}
+                    onClick={() => onDeplacer(defi, 'bas')}
+                  >
+                    <Picto nom="bas" />
+                  </button>
+                  <button
+                    type="button"
+                    className={local.icone}
+                    title={fr.defis.dupliquer}
+                    aria-label={`${fr.defis.dupliquer} ${defi.titre}`}
+                    onClick={() => onDupliquer(defi)}
+                  >
+                    <Picto nom="copie" />
+                  </button>
+                  <Link to={`/defis/${defi.id}`} className="bouton bouton-secondaire">
+                    {fr.defis.modifier}
+                  </Link>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      )}
     </section>
+  )
+}
+
+type NomPicto = 'format' | 'duree' | 'points' | 'seuil' | 'haut' | 'bas' | 'copie'
+
+/** Small line icons, one stroke weight, drawn for this page's tags and tools. */
+function Picto({ nom }: { nom: NomPicto }) {
+  const traits: Record<NomPicto, React.ReactNode> = {
+    format: <path d="M4 5h12M4 10h12M4 15h7" />,
+    duree: (
+      <>
+        <circle cx="10" cy="10" r="7" />
+        <path d="M10 6v4l2.5 2" />
+      </>
+    ),
+    points: <path d="M11 2 4 11h5l-1 7 7-9h-5z" />,
+    seuil: (
+      <>
+        <circle cx="10" cy="10" r="7" />
+        <circle cx="10" cy="10" r="3" />
+      </>
+    ),
+    haut: <path d="m5 12 5-5 5 5" />,
+    bas: <path d="m5 8 5 5 5-5" />,
+    copie: (
+      <>
+        <rect x="7" y="7" width="10" height="10" rx="2" />
+        <path d="M13 4H5a1.5 1.5 0 0 0-1.5 1.5V13" />
+      </>
+    ),
+  }
+  return (
+    <svg
+      width="15"
+      height="15"
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.7}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {traits[nom]}
+    </svg>
   )
 }
 

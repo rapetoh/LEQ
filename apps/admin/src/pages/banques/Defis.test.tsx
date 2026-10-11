@@ -106,13 +106,16 @@ describe('Defis', () => {
     expect(await screen.findByText('Le premier bonjour')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Poser sa voix' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Tenir sa ligne' })).toBeInTheDocument()
-    expect(
-      await screen.findByText('Grand format · 5 min · 50 points · validé à 18 sur 30'),
-    ).toBeInTheDocument()
+    // Each challenge carries its tags: format, duration, points, and the threshold out of the
+    // score every take is marked on.
+    expect(screen.getByText('Grand format')).toBeInTheDocument()
+    expect(screen.getByText('5 min')).toBeInTheDocument()
+    expect(screen.getByText('50 points')).toBeInTheDocument()
+    expect(await screen.findAllByText('validé à 18 sur 30')).not.toHaveLength(0)
     expect(screen.getAllByText('Provisoire')).toHaveLength(2)
     expect(screen.getByText('Validé')).toBeInTheDocument()
     expect(screen.getByText('Inactif')).toBeInTheDocument()
-    expect(screen.getByText('2 défis')).toBeInTheDocument()
+    expect(screen.getByText(/2 défis/)).toBeInTheDocument()
   })
 
   it('swaps a défi with its neighbour and disables the arrows at the edges', async () => {
