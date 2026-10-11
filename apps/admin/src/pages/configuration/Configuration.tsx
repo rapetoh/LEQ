@@ -135,6 +135,9 @@ export function Configuration() {
   }
 
   const visibles = lignes.filter((ligne) => correspond(ligne, recherche))
+  // A threshold reads « 18 sur 30 »: the 30 is what every take is scored on.
+  const valeurNoteMax = parCle.get('note_max_prestation')?.valeur
+  const noteMax = typeof valeurNoteMax === 'number' ? valeurNoteMax : null
 
   return (
     <div className="page">
@@ -173,6 +176,9 @@ export function Configuration() {
                   <LigneConfiguration
                     key={ligne.cle}
                     ligne={ligne}
+                    {...(ligne.cle === 'seuil_reussite_defaut' && noteMax !== null
+                      ? { unite: fr.configuration.surNote(noteMax) }
+                      : {})}
                     saisie={modifications[ligne.cle]}
                     desactive={enregistrement.isPending}
                     onSaisie={changer}

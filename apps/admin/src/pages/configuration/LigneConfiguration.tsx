@@ -12,6 +12,8 @@ type Props = {
   /** The value being edited, or undefined when the row is untouched. */
   saisie: Saisie | undefined
   desactive: boolean
+  /** A unit that depends on another setting (« sur 30 »), in place of the fixed one. */
+  unite?: string
   onSaisie: (cle: string, saisie: Saisie | undefined) => void
 }
 
@@ -22,7 +24,13 @@ type Props = {
  * The row holds no save button. Editing many settings and pressing save twenty-four times was
  * the shape of the old page; the bar at the bottom of the page saves them together.
  */
-export function LigneConfiguration({ ligne, saisie, desactive, onSaisie }: Props) {
+export function LigneConfiguration({
+  ligne,
+  saisie,
+  desactive,
+  unite: uniteImposee,
+  onSaisie,
+}: Props) {
   const idChamp = useId()
   const courante = saisie ?? texteDeValeur(ligne.cle, ligne.type, ligne.valeur)
   const modifie = saisie !== undefined && estModifie(ligne.cle, ligne.type, ligne.valeur, courante)
@@ -30,7 +38,7 @@ export function LigneConfiguration({ ligne, saisie, desactive, onSaisie }: Props
   const erreur = modifie && !validation.ok ? validation.erreur : null
   const texte = fr.configuration.reglages[ligne.cle]
   const libelle = texte?.libelle ?? ligne.description
-  const unite = texte?.unite ?? null
+  const unite = uniteImposee ?? texte?.unite ?? null
   const liste = AFFICHAGE[ligne.cle]?.liste === true
 
   const changer = (valeur: Saisie) => {
