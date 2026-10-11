@@ -1877,8 +1877,12 @@ défi » sur la page Défis (opération `defi` de `POST /admin-api/assistant/:op
 - Elle répond aux questions ou demande un changement, à voix haute ou par écrit, et le brouillon
   revient entier, mis à jour. « Créer le défi » reste éteint tant que les vérifications du
   formulaire le refusent ; « Modifier dans le formulaire » ouvre le formulaire complet rempli.
-- Le contenu d'un jeu doit être du français irréprochable : la consigne au modèle l'exige, élisions
-  et modes compris, après un premier essai qui avait écrit « bien que il pleuvait ».
+- Le contenu d'un jeu doit être du français irréprochable. Une phrase à trou ou un bon ordre rédigés
+  passent une seconde lecture (gpt-5.5 ; gpt-4.1 et gpt-5.4-mini laissaient passer « Bien que tu
+  as beaucoup travaillé ») qui ne renvoie que les éléments faux, corrigés, avec la raison ; le
+  reste ne bouge pas. L'aperçu marque ce qui a été corrigé, et ce qui n'a pas pu l'être revient
+  « à vérifier ». En code : une réponse ne prend la majuscule qu'en début de phrase, un mot à
+  attraper n'est jamais un mot béquille.
 
 Essayé en local puis sur le serveur déployé (un jeu des mots qui tombent pour l'acte 1, un
 défi vocal sur les silences), sans rien créer dans la banque de Rebecca.
