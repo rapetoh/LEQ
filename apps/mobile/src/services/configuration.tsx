@@ -80,15 +80,21 @@ export function useDrapeaux(): UseQueryResult<Drapeaux> {
  */
 export function useReglagesEnDirect(): void {
   const { session } = useSession()
+  // The user, not the session: the session object changes at every token refresh, and each
+  // change used to tear the channel down and open it again.
+  const utilisateur = session?.user.id ?? null
   const clientRequetes = useQueryClient()
   useEffect(() => {
-    if (!session) return
+    if (!utilisateur) return
     const recharger = () => {
       void clientRequetes.invalidateQueries({ queryKey: CLE_REQUETE_DRAPEAUX })
       void clientRequetes.invalidateQueries({ queryKey: CLE_REQUETE_CONFIGURATION })
     }
+    // A name of its own each time: the client hands back a channel that still exists under the
+    // same name, and the previous one is removed asynchronously, so a second mount (a remount,
+    // a reload) received the old, already subscribed channel and threw on `.on(...)`.
     const canal = supabase
-      .channel('reglages')
+      .channel(`reglages:${utilisateur}:${Date.now()}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'drapeaux' }, recharger)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'configuration' }, recharger)
       .subscribe()
@@ -99,7 +105,7 @@ export function useReglagesEnDirect(): void {
       abonnement.remove()
       void supabase.removeChannel(canal)
     }
-  }, [session, clientRequetes])
+  }, [utilisateur, clientRequetes])
 }
 
 type ContexteDemarrage = {

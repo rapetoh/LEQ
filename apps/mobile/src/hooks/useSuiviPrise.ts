@@ -57,8 +57,10 @@ export function useSuiviPrise(id: string | null): EtapeSuivi {
 
     void lire()
     const minuteur = setInterval(() => void lire(), INTERVALLE_SONDAGE_MS)
+    // A name of its own each run: this effect runs again as soon as the local queue is read,
+    // before the previous channel is gone, and the client would hand that subscribed channel back.
     const canal = supabase
-      .channel(`tentative:${id}`)
+      .channel(`tentative:${id}:${Date.now()}`)
       .on(
         'postgres_changes',
         { event: 'UPDATE', schema: 'public', table: 'tentatives', filter: `id=eq.${id}` },
