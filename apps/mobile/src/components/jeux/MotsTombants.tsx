@@ -6,10 +6,13 @@ import Animated, {
   Easing,
   useAnimatedStyle,
   useSharedValue,
+  withSequence,
+  withSpring,
   withTiming,
 } from 'react-native-reanimated'
 import { scheduleOnRN } from 'react-native-worklets'
 
+import { Icone } from '@/components/ui/Icone'
 import { t } from '@/i18n/fr'
 import { melanger } from '@/services/jeux'
 import { vibrerErreur, vibrerLeger } from '@/services/vibrations'
@@ -17,9 +20,11 @@ import { couleurs, espaces, polices, rayons } from '@/theme/tokens'
 
 import { CadreJeu, CompteARebours, Vies } from './CadreJeu'
 
-// Les mots qui tombent: Rebecca's piano, with words for notes. Words fall in three lanes; the
-// person taps the ones that carry a sentence and lets the fillers fall. Every word looks the
-// same until it is touched: the game is to read it, so nothing in its colour gives it away.
+// Les mots qui tombent: Rebecca's piano, with words for notes. Words fall in three lanes as white
+// keys, each lane its own colour; the person taps the ones that carry a sentence and lets the
+// fillers fall. Every word looks the same until it is touched: the game is to read it, so nothing
+// in its colour gives it away. A good catch flashes green with « +1 », a filler orange with the
+// heart it costs.
 
 const COLONNES = 3
 /** A word takes this long to cross the screen at the start, and speeds up to the second value. */
@@ -30,6 +35,13 @@ const RYTHME_DEBUT_MS = 1000
 const RYTHME_FIN_MS = 620
 /** A share of the falling words are fillers. */
 const PART_PIEGES = 0.36
+/** Each lane its colour, like the keys of a toy piano: blue, gold, orange. */
+const TEINTES_COULOIRS = [
+  { socle: '#1d5fc7', voile: 'rgba(42, 111, 224, 0.10)' },
+  { socle: '#d99b32', voile: 'rgba(255, 189, 89, 0.08)' },
+  { socle: '#d64f00', voile: 'rgba(255, 94, 1, 0.08)' },
+] as const
+const VERT_JEU = '#22b066'
 
 interface MotEnChute {
   id: number
@@ -167,15 +179,19 @@ export function MotsTombants({
       droite={<Vies restantes={vies} total={jeu.vies} />}
       onQuitter={onQuitter}
     >
-      <View style={styles.compteur} accessibilityLabel={t('jeux.attrapesLibelle')}>
-        <Text style={styles.compteurChiffre}>{t('jeux.attrapes', { n: compte.attrapes })}</Text>
-        <Text style={styles.compteurLibelle}>{t('jeux.attrapesLibelle')}</Text>
-      </View>
+      <Compteur valeur={compte.attrapes} />
       <View style={styles.terrain} onLayout={mesurer}>
         {/* The three lanes, drawn faintly so the eye knows where words fall. */}
         <View style={styles.couloirs} pointerEvents="none">
           {[0, 1, 2].map((c) => (
-            <View key={c} style={[styles.couloir, c < 2 && styles.couloirBord]} />
+            <View
+              key={c}
+              style={[
+                styles.couloir,
+                c < 2 && styles.couloirBord,
+                { backgroundColor: TEINTES_COULOIRS[c]?.voile },
+              ]}
+            />
           ))}
         </View>
         {hauteur > 0
@@ -244,12 +260,16 @@ function MotQuiTombe({
   }
 
   const style = useAnimatedStyle(() => ({
-    opacity: 1 - eclat.get(),
-    transform: [{ translateY: chute.get() }, { scale: 1 + 0.35 * eclat.get() }],
+    opacity: 1 - eclat.get() * eclat.get(),
+    transform: [{ translateY: chute.get() }, { scale: 1 + 0.25 * eclat.get() }],
+  }))
+  const styleGain = useAnimatedStyle(() => ({
+    opacity: eclat.get() < 0.7 ? 1 : (1 - eclat.get()) / 0.3,
+    transform: [{ translateY: -14 - 26 * eclat.get() }],
   }))
 
-  const couleurTouche = mot.bon ? couleurs.vertSurNuit : couleurs.orangeSurNuit
-  const fondTouche = mot.bon ? couleurs.vertSurNuitFond : couleurs.orangeSurNuitFond
+  const fondTouche = mot.bon ? VERT_JEU : couleurs.orange
+  const socle = TEINTES_COULOIRS[mot.colonne]?.socle ?? couleurs.bleu
 
   return (
     <Animated.View
@@ -267,10 +287,14 @@ function MotQuiTombe({
         accessibilityLabel={mot.texte}
         onPressIn={appuyer}
         hitSlop={8}
-        style={[styles.puce, touche && { backgroundColor: fondTouche, borderColor: couleurTouche }]}
+        style={[
+          styles.puce,
+          { borderBottomColor: socle },
+          touche && { backgroundColor: fondTouche, borderBottomColor: fondTouche },
+        ]}
       >
         <Text
-          style={[styles.texte, touche && { color: couleurTouche }]}
+          style={[styles.texte, touche && { color: couleurs.blanc }]}
           numberOfLines={1}
           adjustsFontSizeToFit
           minimumFontScale={0.7}
@@ -278,7 +302,42 @@ function MotQuiTombe({
           {mot.texte}
         </Text>
       </Pressable>
+      {touche ? (
+        <Animated.View style={[styles.gain, styleGain]} pointerEvents="none">
+          {mot.bon ? (
+            <Text style={[styles.gainTexte, { color: VERT_JEU }]}>+1</Text>
+          ) : (
+            <Icone
+              sf="heart.slash.fill"
+              material="heart-broken"
+              taille={22}
+              couleur={couleurs.orange}
+            />
+          )}
+        </Animated.View>
+      ) : null}
     </Animated.View>
+  )
+}
+
+/** The words caught, big, with a little jump at each one. */
+function Compteur({ valeur }: { valeur: number }) {
+  const echelle = useSharedValue(1)
+  const precedente = useRef(valeur)
+  useEffect(() => {
+    if (valeur > precedente.current) {
+      echelle.set(withSequence(withTiming(1.25, { duration: 90 }), withSpring(1, { damping: 8 })))
+    }
+    precedente.current = valeur
+  }, [valeur, echelle])
+  const style = useAnimatedStyle(() => ({ transform: [{ scale: echelle.get() }] }))
+  return (
+    <View style={styles.compteur} accessibilityLabel={t('jeux.attrapesLibelle')}>
+      <Animated.Text style={[styles.compteurChiffre, style]}>
+        {t('jeux.attrapes', { n: valeur })}
+      </Animated.Text>
+      <Text style={styles.compteurLibelle}>{t('jeux.attrapesLibelle')}</Text>
+    </View>
   )
 }
 
@@ -302,14 +361,15 @@ const styles = StyleSheet.create({
   couloirBord: { borderRightWidth: StyleSheet.hairlineWidth, borderColor: couleurs.voileClair },
   mot: { position: 'absolute', top: 0 },
   puce: {
-    minHeight: 52,
+    minHeight: 56,
     borderRadius: rayons.xl,
     paddingHorizontal: espaces.s,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: couleurs.voile,
-    borderWidth: 1.5,
-    borderColor: couleurs.voileFort,
+    backgroundColor: couleurs.blanc,
+    borderBottomWidth: 6,
   },
-  texte: { color: couleurs.blanc, fontFamily: polices.extraBold, fontSize: 17 },
+  texte: { color: couleurs.bleuNuit, fontFamily: polices.extraBold, fontSize: 17 },
+  gain: { position: 'absolute', top: 0, left: 0, right: 0, alignItems: 'center' },
+  gainTexte: { fontFamily: polices.extraBold, fontSize: 22 },
 })
