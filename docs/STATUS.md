@@ -1736,6 +1736,51 @@ Reste ouvert, noté dans docs/OPEN-INPUTS.md : l'exercice suit la compétence du
 coince chez la personne ; l'exercice est un minuteur, rien n'est enregistré ; avec deux exercices
 sur une même compétence, l'application prend le premier.
 
+## La grille s'écrit pour Rebecca, l'Arène ne s'éteint plus, les jeux arrivent (2026-10-11)
+
+Suite aux retours de Rebecca transmis par Roch.
+
+**La grille.** Elle attendait depuis septembre : une page de bandes et de poids ne se remplit pas
+devant une page blanche. L'assistant (opération « grille » de la route partagée
+`/admin-api/assistant/:operation`) écrit une grille complète, à partir de ce que l'application
+sait (les quatorze mesures qu'une grille peut lire, avec leurs repères, les valeurs des vraies
+prises quand il y en aura cinquante, le parcours, les décisions de septembre) et de ce que Rebecca
+dit, s'il y a quelque chose. Elle est vérifiée comme l'éditeur la vérifierait, puis notée sur trois
+profils mesurés : un débutant typique doit rester sous 18, une prise correcte passer le seuil sans
+approcher du maximum, un orateur entraîné atteindre 26. Ce qui ne passe pas repart au modèle,
+avec les notes par axe, deux fois au plus. Vérifié sur Fly : 25 s, six axes, débutant 15,3,
+correct 22,3, entraîné 30 ; avec ses mots (« au-dessus de 170 c'est trop », « les silences au
+milieu des phrases me gênent plus que les euh »), la note pleine s'arrête à 170 et les hésitations
+pèsent double. Reste à faire : la vue dans /grille, quand la session qui parcourt l'espace avec
+Roch aura rendu la page. Pour que la grille juge juste, le moteur mesure désormais silences tenus,
+hésitations (silence tenu au milieu d'une phrase) et répétitions par minute de parole.
+
+**L'Arène ne s'éteint plus.** Les quatre sujets provisoires étaient épuisés depuis le 10 octobre.
+Quand aucun sujet neuf n'attend, la semaine reprend celui dont la dernière semaine est la plus
+ancienne, comme une semaine à elle ; `etat_banque_arene()` dit à Rebecca combien de sujets neufs
+restent. La rotation de midi a rouvert l'Arène (« Faut-il dire la vérité à tout prix ? »).
+
+**Les jeux.** Un défi de format `jeu`, cinq mécaniques : les mots qui tombent, la phrase à trou,
+le bon ordre (au doigt) ; sans euh, mots imposés (à voix haute). Le téléphone montre le résultat
+à la fin de la partie, le serveur le recalcule avec la même fonction, valide l'étape et paie les
+points. Six jeux provisoires dans les actes I et II ; l'éditeur de jeu est dans la fiche du défi.
+Les jeux sont derrière le drapeau `jeux`, éteint : un build sans jeux ne lit pas un défi de format
+`jeu`. Mes décisions (série, essais, parcours en cours qui suivent la banque) sont dans
+`docs/OPEN-INPUTS.md`, « Games: my decisions ». Parcourus sur le simulateur iOS 27 avec le compte
+de test (les jeux mis dans son seul parcours, `compte-ecrans.mjs --jeux`) contre le serveur
+déployé : les trois jeux au doigt jusqu'à « Étape validée », sans euh et mots imposés par de vraies
+prises analysées.
+
+**Chaque « euh » est enfin compté.** Whisper écrivait l'hésitation « heu », qui n'est dans aucune
+liste : aucun « euh » n'avait jamais été compté, dans aucune prise. La transcription reçoit une
+consigne écrite comme on parle, et le moteur lit toute graphie de l'hésitation comme « euh ».
+Vérifié : une prise avec hésitations les garde, une prise propre reste propre.
+
+**Hors de mon périmètre aujourd'hui** (session leq-a5, avec Roch) : la dictée de Rebecca sur
+toutes les pages de contenu, les défis dictés avec questions de relance, « Proposer » sur les
+sujets et les thèses. La suite de pgTAP `serie_points.sql` échoue sur « more than one row returned
+by a subquery » avec ou sans mes migrations : une dérive des données de production, à reprendre.
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites sont levées sur le projet hébergé pour
