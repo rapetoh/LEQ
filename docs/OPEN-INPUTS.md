@@ -149,9 +149,8 @@ ciblé sur ce qui coince précisément ». What ships is narrower, and Roch shou
   one fails a step, so nothing is lost by waiting.
 - **The exercise is a timer.** The person does it out loud for its duration; nothing is recorded
   or analysed. Whether it should be is Rebecca's call.
-- **Two exercises on one compétence**: the app offers the first one it reads. To change with the
-  next mobile build: a different one per step, so a person stuck twice is not given the same
-  exercise twice.
+- **Two exercises on one compétence** take turns: each step of that compétence earlier in the
+  path took one, so the next step gets the next exercise (build 51).
 - **Dictated exercises are saved as validated.** The text is drafted from her words and she edits
   it before saving, so it is hers; the app does not label it « provisoire ». My decision.
 - **The compétence is stored as the French word she reads** (« Débit »), picked from a list. A new

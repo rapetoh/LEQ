@@ -1733,8 +1733,9 @@ aujourd'hui : sans grille, toute prise analysée valide l'étape, donc personne 
   de Fly. La saisie au micro est un composant partagé de l'admin.
 
 Reste ouvert, noté dans docs/OPEN-INPUTS.md : l'exercice suit la compétence du défi, pas ce qui
-coince chez la personne ; l'exercice est un minuteur, rien n'est enregistré ; avec deux exercices
-sur une même compétence, l'application prend le premier.
+coince chez la personne ; l'exercice est un minuteur, rien n'est enregistré. Avec plusieurs
+exercices sur une compétence, ils passent à tour de rôle d'un défi à l'autre (build 51), et
+l'écran de l'exercice dit « À voix haute. » au lieu de « Bulle écoute. ».
 
 ## La grille s'écrit pour Rebecca, l'Arène ne s'éteint plus, les jeux arrivent (2026-10-11)
 
