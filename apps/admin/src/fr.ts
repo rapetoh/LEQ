@@ -167,7 +167,10 @@ export const fr = {
         libelle: 'Mots béquilles repérés',
         aide: 'Sépare-les par une virgule.',
       },
-      heure_alerte_serie: { libelle: "Heure de l'alerte « série en danger »", unite: 'h' },
+      heure_alerte_serie: {
+        libelle: "Heure de l'alerte \u00ab\u202fsérie en danger\u202f\u00bb",
+        unite: 'h',
+      },
       recuperations_serie_par_mois: { libelle: 'Récupérations de série', unite: 'par mois' },
       duree_sujet_arene_jours: { libelle: "Durée d'un sujet", unite: 'jours' },
       prises_ecoutees_par_jour: {
@@ -193,7 +196,7 @@ export const fr = {
       plafond_annonces_par_mois: { libelle: 'Annonces au maximum', unite: 'par mois' },
       lien_reservation_rebecca: {
         libelle: 'Page de réservation',
-        aide: "Vide, la carte « Une heure en tête-à-tête » disparaît de l'application.",
+        aide: "Vide, la carte \u00ab\u202fUne heure en tête-à-tête\u202f\u00bb disparaît de l'application.",
       },
       purge_anonymes_heures: {
         libelle: 'Effacer un profil sans compte, inactif depuis',
