@@ -16,7 +16,10 @@ export function motLePlusFrequent(mesures: Mesures): { mot: string; fois: number
 }
 
 export function TuilesMesures({ mesures }: { mesures: Mesures }) {
-  const frequent = motLePlusFrequent(mesures)
+  // The tile counts every filler; it names the word only when there was one kind. « 2 « euh » »
+  // over one « euh » and one « du coup » was a count nobody had made.
+  const types = Object.keys(mesures.mots_bequilles.par_type)
+  const frequent = types.length === 1 ? motLePlusFrequent(mesures) : null
   const debit =
     mesures.debit.mots_par_minute === null ? '·' : String(Math.round(mesures.debit.mots_par_minute))
   return (
