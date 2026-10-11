@@ -452,7 +452,8 @@ export const fr = {
       provisoireAide:
         "Coché, l'application signale que la consigne attend ta version. Décoche quand le texte est le tien.",
       actif: 'Actif',
-      actifAide: "Un défi inactif n'entre plus dans les nouveaux parcours.",
+      actifAide:
+        "Un défi actif entre aussi dans les parcours en cours, après l'étape où chacun en est. Inactif, il n'entre plus dans aucun parcours.",
       actifAideExercice: "Un exercice inactif n'est plus proposé.",
       obligatoire: 'Pour tout le monde',
       obligatoireAide:
@@ -514,7 +515,7 @@ export const fr = {
       ordre: "Ordre dans l'acte",
       format: 'Format',
       formatAide:
-        'Classique\u00a0: deux minutes de parole. Avec un texte à lire\u00a0: lire un texte, puis le défendre. Grand format\u00a0: préparer, puis parler cinq minutes.',
+        'Classique\u00a0: deux minutes de parole. Avec un texte à lire\u00a0: lire un texte, puis le défendre. Grand format\u00a0: préparer, puis parler cinq minutes. Jeu\u00a0: un des cinq jeux, réglé plus bas.',
       focus: 'Ce que le retour regardera',
       focusAide: 'La personne le lit avant de parler. Un seul point à la fois.',
       dureeMax: 'Durée maximale de parole',
