@@ -26,6 +26,7 @@ import {
 } from '../../services/arene'
 import { Champ, Nombre } from '../banques/FormulaireDefi'
 import styles from '../banques/Banques.module.css'
+import { ApercuPrix } from './ApercuPrix'
 import { SemainesAPrix } from './SemainesAPrix'
 
 function formaterDate(iso: string | null): string {
@@ -146,6 +147,7 @@ export function Sujets() {
         ouvert={edition !== null}
         titre={edition === 'nouveau' ? fr.sujets.creer : fr.sujets.modifierTitre}
         onFermer={() => setEdition(null)}
+        large
       >
         {edition === 'nouveau' ? (
           <FormulaireSujet
@@ -341,6 +343,14 @@ function FormulaireSujet({
           aria-invalid={erreurs.prix ? 'true' : undefined}
         />
       </Champ>
+      {saisie.prix.trim() !== '' ? (
+        <ApercuPrix
+          texte={saisie.texte}
+          consigne={saisie.consigne}
+          prix={saisie.prix.trim()}
+          dureeS={Number(saisie.duree_max_s) || 90}
+        />
+      ) : null}
       <div className={styles.interrupteurLigne}>
         <Interrupteur
           id={`${id}-provisoire`}

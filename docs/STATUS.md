@@ -1784,8 +1784,13 @@ Vérifié : une prise avec hésitations les garde, une prise propre reste propre
 place) et le règlement, un réglage que Rebecca écrit (`reglement_concours`). L'application montre
 le prix sur la carte de la semaine et sur son podium seulement quand le règlement existe, avec le
 lien vers lui et la phrase de la règle 5.3 d'Apple. `gagnant_semaine_arene()` donne à Rebecca le
-prénom et l'adresse de la première place. La saisie du prix et du règlement dans l'espace
-d'administration est dans le parcours des pages de la session leq-a5.
+prénom et l'adresse de la première place. Dans l'espace d'administration, tout se règle sur
+« Sujets de l'Arène » : le règlement en tête de page, le prix dans la fiche de chaque semaine, la
+gagnante ou le gagnant sur une semaine passée. Chaque saisie a son aperçu, dessiné aux tailles de
+l'application : la carte de la semaine et le haut du podium sous le prix, la carte et l'écran du
+règlement sous le règlement. L'aperçu a montré qu'un prix réel (« 2 heures de séance avec
+Rebecca ») tenait mal dans une pilule : sur la carte, le prix a désormais son propre bloc, vérifié
+sur le simulateur.
 
 **Build 51 est envoyé** (les jeux, et l'exercice de rattrapage qui change à chaque défi). Prochain
 numéro : 52, qui portera le prix de la semaine dans l'application. Le drapeau `jeux` reste éteint :

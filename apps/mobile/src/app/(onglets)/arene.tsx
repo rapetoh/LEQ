@@ -264,28 +264,29 @@ function Sujet() {
           </View>
           <Text style={styles.heroTitre}>{sujet.data.texte}</Text>
           {/* A week worth a prize says so, with its rules one tap away; never one without the
-              other, a contest without rules is not one. */}
+              other, a contest without rules is not one. A prize is Rebecca's own words, up to 80
+              characters: it gets a block of its own, where a long one wraps cleanly. */}
           {sujet.data.prix && reglement !== '' ? (
-            <View style={styles.prix}>
-              <View style={styles.prixPilule}>
+            <Pressable
+              style={styles.prix}
+              accessibilityRole="link"
+              accessibilityLabel={`${t('arene.aGagnerEtiquette')}, ${sujet.data.prix}. ${t('arene.reglement')}`}
+              onPress={() => router.push('/arene/reglement')}
+            >
+              <View style={styles.prixIcone}>
                 <Icone
                   sf="trophy.fill"
                   material="emoji-events"
-                  taille={13}
+                  taille={16}
                   couleur={couleurs.bleuNuit}
                 />
-                <Text style={styles.prixTexte}>
-                  {t('arene.aGagner', { prix: sujet.data.prix })}
-                </Text>
               </View>
-              <Pressable
-                accessibilityRole="link"
-                onPress={() => router.push('/arene/reglement')}
-                hitSlop={8}
-              >
+              <View style={styles.prixTextes}>
+                <Text style={styles.heroEtiquette}>{t('arene.aGagnerEtiquette')}</Text>
+                <Text style={styles.prixTexte}>{sujet.data.prix}</Text>
                 <Text style={styles.prixLien}>{t('arene.reglement')}</Text>
-              </Pressable>
-            </View>
+              </View>
+            </Pressable>
           ) : null}
           {sujet.data.consigne && !parle ? (
             <Text style={[styles.heroCorps, { color: couleurs.encre3 }]}>
@@ -828,22 +829,38 @@ function LigneDuel({ duel, premiere }: { duel: DuelVue; premiere: boolean }) {
 }
 
 const styles = StyleSheet.create({
-  prix: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: espaces.s },
-  prixPilule: {
+  prix: {
     flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    backgroundColor: couleurs.or,
-    borderRadius: rayons.pilule,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
+    alignItems: 'flex-start',
+    gap: espaces.s,
+    padding: espaces.s,
+    borderRadius: rayons.l,
+    backgroundColor: couleurs.voileClair,
+    borderWidth: 1,
+    borderColor: couleurs.voile,
   },
-  prixTexte: { color: couleurs.bleuNuit, fontFamily: polices.extraBold, fontSize: 12.5 },
+  prixIcone: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: couleurs.or,
+  },
+  prixTextes: { flex: 1, gap: 3 },
+  prixTexte: {
+    color: couleurs.blanc,
+    fontFamily: polices.extraBold,
+    fontSize: 16,
+    lineHeight: 21,
+  },
   prixLien: {
     color: couleurs.or,
     fontFamily: polices.bold,
     fontSize: 12.5,
+    lineHeight: 17,
     textDecorationLine: 'underline',
+    marginTop: 2,
   },
   squelette: { gap: espaces.m },
   contenu: {},

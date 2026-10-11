@@ -984,8 +984,10 @@ export const fr = {
     prevuAide: "Le sujet passe en premier à partir de ce jour. Vide\u00a0: il suit l'ordre.",
     prevuLe: (jour: string) => `prévu le ${jour}`,
     // Weeks worth a prize (2026-10-11): the rules once for all of them, a prize per week, and
-    // who won. The wording of the preview mirrors apps/mobile/src/i18n/fr.ts (arene.aGagner,
-    // reglementTitre, reglementApple): what Rebecca previews is what people read.
+    // who won. The wording of the preview mirrors apps/mobile/src/i18n/fr.ts (arene.titre,
+    // ongletSujet, ongletDuels, ongletFace, sujetSemaine, jour, aGagnerEtiquette, reglement,
+    // enregistrer, podiumSurtitre, podiumGagnant, prixSemaine, reglementTitre, reglementApple):
+    // what Rebecca previews is what people read.
     semainesAPrix: {
       titre: 'Semaines avec un prix',
       sansReglement:
@@ -1006,12 +1008,25 @@ export const fr = {
       apercu: {
         titre: 'Ce que les gens verront',
         vide: "Tant que ce texte est vide, aucun prix ne s'affiche dans l'application.",
-        sansPrix: "La semaine en cours n'a pas de prix\u00a0: sa carte s'affiche sans badge.",
+        sansPrix: "Aucune semaine n'a de prix pour l'instant.",
         sansSemaine: "Aucune semaine de l'Arène n'est ouverte en ce moment.",
         carte: 'La carte de la semaine en cours',
+        carteProchaine: 'La carte de la prochaine semaine avec un prix',
         ecran: 'En touchant «\u202fRèglement\u202f»',
+        pendant: 'Pendant la semaine',
+        fin: 'À la fin de la semaine',
+        prixSansReglement: "Ce prix s'affichera une fois le règlement écrit.",
+        onglet: "L'Arène",
+        segments: ['Le sujet', 'Mes duels', 'Face-à-face'],
         sujetSemaine: 'Sujet de la semaine',
-        aGagner: (prix: string) => `À gagner cette semaine\u00a0: ${prix}`,
+        jour: (jour: number, total: number) => `Jour ${jour} sur ${total}`,
+        enregistrer: (minutes: number) => `Enregistrer mon passage · ${minutes}\u00a0min`,
+        podium: 'Le podium',
+        prenom: 'Prénom',
+        gagneLaSemaine: 'gagne la semaine.',
+        sujetCite: (texte: string) => `«\u202f${texte}\u202f»`,
+        prixSemaine: (prix: string) => `Prix de la semaine\u00a0: ${prix}`,
+        aGagner: 'À gagner cette semaine',
         reglement: 'Règlement',
         reglementTitre: 'Règlement du concours',
         apple:

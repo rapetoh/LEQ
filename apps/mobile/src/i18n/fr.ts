@@ -515,7 +515,7 @@ export const fr = {
     erreurParcours: "On n'a pas pu charger ton défi du jour. Vérifie ta connexion, puis réessaie.",
   },
   arene: {
-    aGagner: 'À gagner cette semaine : {{prix}}',
+    aGagnerEtiquette: 'À gagner cette semaine',
     reglement: 'Règlement',
     reglementTitre: 'Règlement du concours',
     reglementApple:

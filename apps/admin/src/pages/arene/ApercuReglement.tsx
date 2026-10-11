@@ -2,32 +2,35 @@ import { useQuery } from '@tanstack/react-query'
 
 import { fr } from '../../fr'
 import { chargerSujets, cleRequeteSujets } from '../../services/arene'
-import styles from './ApercuReglement.module.css'
-import { semaineEnCours } from './semaineEnCours'
+import { CarteSemaine, EcranReglement, Telephone } from './ApercusArene'
+import { useJoursSemaine } from './useJoursSemaine'
+import styles from './ApercusArene.module.css'
+import { jourDeLaSemaine, semaineAMontrer } from './semaineEnCours'
 
 const t = fr.sujets.semainesAPrix.apercu
 
 /**
  * The contest rules as people will meet them in the app, drawn from what is really there: the
- * card of the week running now, with its prize badge only if that week has a prize and the rules
- * are written, then the screen the « Règlement » link opens, with her text word for word and the
+ * card of the week running now if it has a prize, or else of the next week with one, its prize
+ * shown only once the rules are written, then the screen the « Règlement » link opens, with her text word for word and the
  * sentence Apple asks for. Nothing in it is invented: a preview with a made-up prize next to her
  * real text read as if the prize came from this box (Roch, 2026-10-11).
  */
 export function ApercuReglement({ texte }: { texte: string }) {
   const sujets = useQuery({ queryKey: cleRequeteSujets, queryFn: chargerSujets })
-  const semaine = semaineEnCours(sujets.data ?? [])
+  const jours = useJoursSemaine()
+  const montree = semaineAMontrer(sujets.data ?? [])
   const propre = texte.trim()
-  const prix = semaine?.prix && propre !== '' ? semaine.prix : null
+  const prix = montree?.sujet.prix && propre !== '' ? montree.sujet.prix : null
 
   const note =
     propre === ''
       ? t.vide
-      : !semaine
+      : !montree
         ? sujets.isPending
           ? null
           : t.sansSemaine
-        : !semaine.prix
+        : !montree.sujet.prix
           ? t.sansPrix
           : null
 
@@ -38,33 +41,22 @@ export function ApercuReglement({ texte }: { texte: string }) {
         {note ? <p className={styles.note}>{note}</p> : null}
       </div>
       <div className={styles.ecrans}>
-        {semaine ? (
-          <figure className={styles.cadre}>
-            <figcaption className={styles.legende}>{t.carte}</figcaption>
-            <div className={styles.telephone}>
-              <div className={styles.carteSemaine}>
-                <p className={styles.etiquette}>{t.sujetSemaine}</p>
-                <p className={styles.sujet}>{semaine.texte}</p>
-                {prix ? (
-                  <div className={styles.prix}>
-                    <span className={styles.pilule}>{t.aGagner(prix)}</span>
-                    <span className={styles.lien}>{t.reglement}</span>
-                  </div>
-                ) : null}
-              </div>
-            </div>
-          </figure>
+        {montree ? (
+          <Telephone legende={montree.enCours ? t.carte : t.carteProchaine}>
+            <CarteSemaine
+              texte={montree.sujet.texte}
+              consigne={montree.sujet.consigne ?? ''}
+              prix={prix}
+              dureeS={montree.sujet.duree_max_s}
+              jour={montree.enCours ? jourDeLaSemaine(montree.sujet.actif_le, jours) : 1}
+              jours={jours}
+            />
+          </Telephone>
         ) : null}
         {propre !== '' ? (
-          <figure className={styles.cadre}>
-            <figcaption className={styles.legende}>{t.ecran}</figcaption>
-            <div className={`${styles.telephone} ${styles.clair}`}>
-              <p className={styles.ecranTitre}>{t.reglementTitre}</p>
-              <p className={styles.texte}>{propre}</p>
-              <p className={styles.apple}>{t.apple}</p>
-              <span className={styles.retour}>{t.retour}</span>
-            </div>
-          </figure>
+          <Telephone legende={t.ecran}>
+            <EcranReglement texte={propre} />
+          </Telephone>
         ) : null}
       </div>
     </section>
