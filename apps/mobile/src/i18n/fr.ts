@@ -218,7 +218,7 @@ export const fr = {
       social: 'Les événements sociaux',
       socialDetail: "Verdict d'un duel, résultat de l'Arène",
       annonces: 'Les annonces de Rebecca',
-      annoncesDetail: 'Deux par mois au plus, selon ta région',
+      annoncesDetail: 'Deux par mois au plus',
     },
     confort: {
       titre: 'Confort',
@@ -228,12 +228,6 @@ export const fr = {
       sombre: 'Sombre',
       animations: 'Réduire les animations',
       animationsDetail: 'Bulle et les décors restent immobiles',
-    },
-    region: {
-      titre: 'Ta région',
-      detail: "Sert à t'envoyer les annonces d'ateliers près de chez toi.",
-      aucune: 'Non précisée',
-      choisir: 'Choisir',
     },
     enregistre: 'Enregistré',
     erreur: "Le réglage n'a pas été enregistré. Vérifie ta connexion, puis réessaie.",

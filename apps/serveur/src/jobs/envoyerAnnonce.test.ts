@@ -97,7 +97,8 @@ describe('envoyerAnnonce', () => {
       body: 'Le 12 septembre.',
       data: { annonce_id: ANNONCE },
     })
-    expect(faux.regions()).toEqual(['ile_de_france'])
+    // An announcement written for one region still goes to everyone (Roch, 2026-10-10).
+    expect(faux.regions()).toBeUndefined()
     expect(faux.marques).toEqual([
       { id: 'j1', erreur: null, desactiver: false },
       { id: 'j2', erreur: 'DeviceNotRegistered', desactiver: true },
@@ -154,7 +155,7 @@ describe('envoyerAnnonce', () => {
       envoyes: 5,
       echecs: TAILLE_LOT_PUSH,
     })
-    expect(faux.regions()).toBeNull()
+    expect(faux.regions()).toBeUndefined()
   })
 
   it('sends nothing when another run already claimed the announcement', async () => {

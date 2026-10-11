@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useId, useState } from 'react'
-import { CODES_REGION, NOMS_REGION, NouvelleAnnonceSchema, type CodeRegion } from '@leq/domaine'
+import { NouvelleAnnonceSchema } from '@leq/domaine'
 import { ChampImage } from '../../composants/ChampImage'
 import { Echec, Squelette, Vide } from '../../composants/Etats'
 import { useNotifier } from '../../composants/toastContext'
@@ -45,7 +45,6 @@ export function Annonces() {
   const [titre, setTitre] = useState('')
   const [corps, setCorps] = useState('')
   const [atelierId, setAtelierId] = useState('')
-  const [regions, setRegions] = useState<CodeRegion[]>([])
   const [image, setImage] = useState<string | null>(null)
   const [erreurs, setErreurs] = useState<Record<string, string>>({})
 
@@ -56,7 +55,6 @@ export function Annonces() {
       setTitre('')
       setCorps('')
       setAtelierId('')
-      setRegions([])
       setImage(null)
       void clientRequetes.invalidateQueries({ queryKey: cleRequeteAnnonces })
       return clientRequetes.invalidateQueries({ queryKey: cleRequeteAnnoncesDuMois })
@@ -80,7 +78,9 @@ export function Annonces() {
       titre,
       corps,
       atelier_id: atelierId || null,
-      regions,
+      // Every announcement goes to everyone (Roch, 2026-10-10): a person may travel, have
+      // family there, or plan to go.
+      regions: null,
       image_chemin: image,
     })
     if (!lu.success) {
@@ -169,32 +169,6 @@ export function Annonces() {
               </select>
             </Champ>
           </div>
-          <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
-            <legend className="etiquette">{fr.annonces.champs.regions}</legend>
-            <p className={styles.aide}>{fr.annonces.champs.regionsAide}</p>
-            <div className={styles.formulaireInline}>
-              {CODES_REGION.map((code) => {
-                const coche = regions.includes(code)
-                return (
-                  <label
-                    key={code}
-                    className={`bouton ${coche ? 'bouton-principal' : 'bouton-secondaire'}`}
-                    style={{ cursor: 'pointer' }}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={coche}
-                      onChange={() =>
-                        setRegions((r) => (coche ? r.filter((c) => c !== code) : [...r, code]))
-                      }
-                      style={{ position: 'absolute', opacity: 0, width: 0, height: 0 }}
-                    />
-                    {NOMS_REGION[code]}
-                  </label>
-                )
-              })}
-            </div>
-          </fieldset>
           <div className={styles.piedFormulaire}>
             <div>
               <button
@@ -205,11 +179,7 @@ export function Annonces() {
                 {fr.annonces.envoyer}
               </button>
             </div>
-            <p className={styles.aide}>
-              {regions.length === 0
-                ? fr.annonces.toutLeMonde
-                : fr.annonces.nbRegions(regions.length)}
-            </p>
+            <p className={styles.aide}>{fr.annonces.toutLeMonde}</p>
           </div>
         </form>
         <ApercuNotification titre={titre} corps={corps} image={image} />
@@ -233,10 +203,7 @@ export function Annonces() {
                 <div>
                   <span className={styles.titre}>{a.titre}</span>
                   <p className={styles.detail}>
-                    {a.corps} ·{' '}
-                    {a.regions === null
-                      ? fr.annonces.toutLeMonde
-                      : a.regions.map((r) => NOMS_REGION[r]).join(', ')}
+                    {a.corps}
                   </p>
                 </div>
                 <div className={styles.badges}>

@@ -1640,6 +1640,15 @@ au-dessus des meilleures applications du monde, pour chaque écran et chaque ét
 
 **La barre d'onglets est en verre** (Liquid Glass sur iOS 26 et plus, flou système avant, `expo-glass-effect` et `expo-blur`) : le contenu défile visiblement derrière, comme dans les barres d'Apple. Elle était crème à 94 % d'opacité. Build 46.
 
+## Les annonces partent à tout le monde (2026-10-10)
+
+La première annonce de Roch visait l'Île-de-France et n'est partie sur aucun téléphone : 16 comptes
+sur 17 n'ont jamais choisi de région. Roch : une annonce va à toutes les personnes qui ont
+l'application, qui peuvent voyager, avoir de la famille sur place ou prévoir d'y aller. Le filtre
+par région était ma proposition (OPEN-INPUTS, « proposed, awaiting objection ») ; il est retiré du
+serveur, de l'espace d'administration et des Réglages. Avec : le lecteur mort « Son enregistrement
+n'est plus disponible » d'un duel terminé. Build 47.
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites sont levées sur le projet hébergé pour

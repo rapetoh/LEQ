@@ -625,13 +625,12 @@ export interface JetonDestinataire {
 }
 
 /**
- * Active tokens of the people an announcement concerns: switch `notif_annonces` on, region
- * in the list (every region when the list is null), account not suspended.
+ * Active tokens of everyone an announcement goes to: switch `notif_annonces` on, account not
+ * suspended. Every region: a person may travel, have family there, or plan to go (Roch,
+ * 2026-10-10); a region filter sent his first announcement to nobody, since almost nobody sets a
+ * region. The `regions` column of old announcements is no longer read.
  */
-export async function listerJetonsPourAnnonce(
-  ex: Executeur,
-  regions: string[] | null,
-): Promise<JetonDestinataire[]> {
+export async function listerJetonsPourAnnonce(ex: Executeur): Promise<JetonDestinataire[]> {
   const { rows } = await ex.query(
     `select j.id, j.jeton
        from public.jetons_push j
@@ -639,9 +638,7 @@ export async function listerJetonsPourAnnonce(
       where j.desactive_le is null
         and p.notif_annonces
         and p.suspendu_le is null
-        and ($1::text[] is null or p.region = any ($1::text[]))
       order by j.cree_le`,
-    [regions],
   )
   return rows.map((r) => ({ id: String(r['id']), jeton: String(r['jeton']) }))
 }

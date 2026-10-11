@@ -1,6 +1,6 @@
 // envoyer_annonce: one of Rebecca's announcements (cahier chapter 12), pushed once to the
-// people who keep the switch on, in the regions it concerns, and not suspended. The cap and
-// the filter were already enforced by publier_annonce(); this job only delivers and counts.
+// everyone who keeps the switch on and is not suspended, whatever their region. The cap was
+// already enforced by publier_annonce(); this job only delivers and counts.
 // Idempotent: the announcement is claimed (destinataires written) before the first push leaves,
 // so a retry after a crash mid-way never sends it twice; the counts land at the end.
 import { z } from 'zod'
@@ -60,7 +60,7 @@ export async function envoyerAnnonce(
     }
   }
 
-  const jetons = await listerJetonsPourAnnonce(deps.ex, annonce.regions)
+  const jetons = await listerJetonsPourAnnonce(deps.ex)
   if (!(await reserverAnnonce(deps.ex, annonceId, jetons.length))) {
     journal.info('annonce reservee par un autre passage, rien a envoyer')
     return { destinataires: jetons.length, envoyes: 0, echecs: 0 }

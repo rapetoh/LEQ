@@ -577,8 +577,7 @@ export const fr = {
     historique: 'Envoyées',
     vide: 'Aucune annonce envoyée pour le moment.',
     videTexte: 'Tes annonces apparaîtront ici, avec le nombre de personnes touchées.',
-    toutLeMonde: 'Tout le monde',
-    nbRegions: (n: number) => (n === 1 ? '1 région' : `${n} régions`),
+    toutLeMonde: 'Elle part à toutes les personnes qui reçoivent tes annonces.',
     enCours: 'Envoi en cours',
     bilan: (envoyes: number, destinataires: number, echecs: number) =>
       echecs === 0
@@ -594,11 +593,8 @@ export const fr = {
       atelierAide:
         "Optionnel. L'application ouvrira sa fiche quand la personne touchera la notification.",
       sansAtelier: 'Aucun',
-      regions: 'Régions',
       image: 'Image',
       imageAide: "Optionnel. Elle apparaît dans la notification et sur la fiche de l'atelier.",
-      regionsAide:
-        "Sans région cochée, l'annonce part à tout le monde. Pour un atelier en salle, coche sa région et les voisines.",
     },
   },
 

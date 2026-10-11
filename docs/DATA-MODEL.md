@@ -436,7 +436,7 @@ Rebecca's space, completed (cahier chapters 8 and 12): workshops and announcemen
 - A suspended person can no longer insert attempts (`tentatives_insert_propre`) nor exchange points (`echanger_recompense` raises `42501 compte_suspendu`). Reading stays open so the phone can show one screen saying so.
 - `annonces_du_mois()` (authenticated): announcements sent this month (Europe/Paris).
 - `publier_annonce(titre, corps, atelier uuid, regions text[]) returns uuid` (admin): under an advisory lock, refuses with `P0001 plafond_annonces_atteint` when the month's count reaches `plafond_annonces_par_mois`; an empty region list means everyone; inserts the announcement and queues one `envoyer_annonce` job (`cle_idempotence 'annonce:' || id`).
-- Job `envoyer_annonce` `{annonce_id}` (worker): one push per active token of the people who keep `notif_annonces` on, whose `profils.region` is in the list (every region when the list is null), not suspended; tokens marked as for the feedback push; `destinataires`, `envoyes` and `echecs` written back. The notification's title and body are Rebecca's words; its data carries `annonce_id`, which opens B1b.
+- Job `envoyer_annonce` `{annonce_id}` (worker): one push per active token of everyone who keeps `notif_annonces` on and is not suspended, whatever their region (Roch, 2026-10-10: a person may travel, have family there or plan to go; the old filter sent the first announcement to nobody). `annonces.regions` is no longer read and the admin no longer offers it; tokens marked as for the feedback push; `destinataires`, `envoyes` and `echecs` written back. The notification's title and body are Rebecca's words; its data carries `annonce_id`, which opens B1b.
 
 ### configuration, added key
 

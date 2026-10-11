@@ -15,7 +15,7 @@ import {
 import { useReducedMotion } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
-import { CODES_REGION, NOMS_REGION, type CodeRegion } from '@leq/domaine'
+import type { CodeRegion } from '@leq/domaine'
 
 import { Bouton } from '@/components/ui/Bouton'
 import { Carte } from '@/components/ui/Carte'
@@ -71,7 +71,6 @@ export default function Reglages() {
   const mouvementReduit = useReducedMotion()
   const [message, setMessage] = useState<string | null>(null)
   const [suppression, setSuppression] = useState(false)
-  const [choixRegion, setChoixRegion] = useState(false)
   const [heureSaisie, setHeureSaisie] = useState<string | null>(null)
   const serie = useSerie()
 
@@ -375,49 +374,6 @@ export default function Reglages() {
                   : t('serie.tropTard', { record: serie.data.record })}
             </Text>
           ) : null}
-        </Carte>
-      </View>
-
-      <View style={styles.section}>
-        <Text style={[styles.etiquette, { color: theme.texteSecondaire }]}>
-          {t('reglages.region.titre')}
-        </Text>
-        <Carte style={styles.liste}>
-          {ligne(
-            p?.region ? NOMS_REGION[p.region] : t('reglages.region.aucune'),
-            t('reglages.region.detail'),
-            lien(t('reglages.region.choisir'), () => setChoixRegion((v) => !v)),
-            true,
-          )}
-          {choixRegion
-            ? CODES_REGION.map((code) => (
-                <Pressable
-                  key={code}
-                  accessibilityRole="radio"
-                  accessibilityState={{ selected: p?.region === code }}
-                  onPress={() => {
-                    modifier.mutate({ region: code })
-                    setChoixRegion(false)
-                  }}
-                  style={[
-                    styles.ligne,
-                    { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: theme.bordure },
-                  ]}
-                >
-                  <Text
-                    style={[
-                      styles.libelle,
-                      { color: p?.region === code ? theme.texte : theme.texteSecondaire, flex: 1 },
-                    ]}
-                  >
-                    {NOMS_REGION[code]}
-                  </Text>
-                  {p?.region === code ? (
-                    <Icone sf="checkmark" material="check" taille={16} couleur={theme.lien} />
-                  ) : null}
-                </Pressable>
-              ))
-            : null}
         </Carte>
       </View>
 
