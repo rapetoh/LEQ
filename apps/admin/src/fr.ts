@@ -122,13 +122,12 @@ export const fr = {
     // reglementApple): what Rebecca previews is what people read.
     apercuReglement: {
       titre: 'Ce que les gens verront',
-      note: "Le prix s'affiche seulement sur une semaine qui en a un. Ici, un exemple.",
       vide: "Tant que ce texte est vide, aucun prix ne s'affiche dans l'application.",
-      carte: 'Sur la carte de la semaine',
+      sansPrix: "La semaine en cours n'a pas de prix\u00a0: sa carte s'affiche sans badge.",
+      sansSemaine: "Aucune semaine de l'Arène n'est ouverte en ce moment.",
+      carte: 'La carte de la semaine en cours',
       ecran: 'En touchant «\u202fRèglement\u202f»',
       sujetSemaine: 'Sujet de la semaine',
-      exempleSujet: 'Faut-il dire la vérité à tout prix\u202f?',
-      exemplePrix: '100\u00a0€',
       aGagner: (prix: string) => `À gagner cette semaine\u00a0: ${prix}`,
       reglement: 'Règlement',
       reglementTitre: 'Règlement du concours',
