@@ -53,10 +53,12 @@ export interface ResultatEtape {
   mots_par_minute: number | null
   bequilles: number | null
   enregistre_le: string
+  /** A game's stars, 0 to 3; null for a voice challenge. */
+  etoiles: number | null
 }
 
 export interface EtapeCarte extends Etape {
-  defi: Pick<Defi, 'id' | 'cle' | 'titre' | 'format' | 'points' | 'duree_max_s'>
+  defi: Pick<Defi, 'id' | 'cle' | 'titre' | 'format' | 'points' | 'duree_max_s' | 'jeu'>
   /** The result of the attempt that validated this step, for the folded act (H4). */
   resultat: ResultatEtape | null
 }
@@ -74,6 +76,7 @@ const DefiCarteSchema = DefiSchema.pick({
   format: true,
   points: true,
   duree_max_s: true,
+  jeu: true,
 })
 const LigneEtapeSchema = EtapeSchema.extend({ defis: DefiCarteSchema })
 
@@ -86,6 +89,7 @@ type LigneResultat = {
   enregistre_le: string
   evaluations: Evaluation | Evaluation[] | null
   analyses: Analyse | Analyse[] | null
+  jeu: { resultat?: { etoiles?: number } } | null
 }
 
 /** supabase-js types a one-to-one relation as an array; both shapes are accepted. */
@@ -98,7 +102,7 @@ async function chargerResultats(tentativeIds: string[]): Promise<Map<string, Res
   if (tentativeIds.length === 0) return resultats
   const { data } = await supabase
     .from('tentatives')
-    .select('id, enregistre_le, evaluations(note_totale, sous_notes), analyses(mesures)')
+    .select('id, enregistre_le, jeu, evaluations(note_totale, sous_notes), analyses(mesures)')
     .in('id', tentativeIds)
   for (const ligne of (data ?? []) as unknown as LigneResultat[]) {
     const evaluation = un(ligne.evaluations)
@@ -110,6 +114,7 @@ async function chargerResultats(tentativeIds: string[]): Promise<Map<string, Res
       mots_par_minute: mesures?.debit?.mots_par_minute ?? null,
       bequilles: mesures?.mots_bequilles?.total ?? null,
       enregistre_le: ligne.enregistre_le,
+      etoiles: ligne.jeu?.resultat?.etoiles ?? null,
     })
   }
   return resultats
@@ -125,7 +130,7 @@ export async function chargerCarte(): Promise<ActeCarte[]> {
     supabase.from('actes').select('*').eq('parcours_id', parcoursId).order('ordre'),
     supabase
       .from('etapes')
-      .select('*, defis(id, cle, titre, format, points, duree_max_s)')
+      .select('*, defis(id, cle, titre, format, points, duree_max_s, jeu)')
       .eq('parcours_id', parcoursId)
       .order('ordre_global'),
   ])

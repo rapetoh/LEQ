@@ -3,16 +3,20 @@
 
 export type PointCarte = { x: number; y: number }
 
-export const RAYON_NOEUD = 26
-export const RAYON_COURANT = 37
-const FRACTIONS = [0.17, 0.71, 0.28, 0.71] as const
-const HAUT = 128
-const PAS = 112
+export const RAYON_NOEUD = 33
+export const RAYON_COURANT = 42
+// A gentle zigzag, wider than the mockup's, so a column of raised buttons reads as a road.
+const FRACTIONS = [0.5, 0.74, 0.5, 0.26] as const
+const HAUT = 196
+const PAS = 132
 
-export function disposerNoeuds(nombre: number, largeur: number): PointCarte[] {
+/** Room above the step to play now, for the « C'est parti » tag over it. */
+export const ESPACE_COURANT = 34
+
+export function disposerNoeuds(nombre: number, largeur: number, indexCourant = -1): PointCarte[] {
   return Array.from({ length: nombre }, (_v, i) => ({
     x: Math.round(largeur * (FRACTIONS[i % FRACTIONS.length] ?? 0.5)),
-    y: HAUT + i * PAS,
+    y: HAUT + i * PAS + (indexCourant > 0 && i >= indexCourant ? ESPACE_COURANT : 0),
   }))
 }
 
@@ -22,8 +26,8 @@ export function gaucheEtiquette(x: number, largeur: number, largeurEtiquette = 1
 }
 
 /** Height of the land so the last label fits. */
-export function hauteurCarte(nombre: number): number {
-  return nombre === 0 ? 180 : HAUT + (nombre - 1) * PAS + 100
+export function hauteurCarte(nombre: number, avecCourant = false): number {
+  return nombre === 0 ? 180 : HAUT + (nombre - 1) * PAS + 110 + (avecCourant ? ESPACE_COURANT : 0)
 }
 
 /** An SVG path through the points, S-curved like the mockup's. */

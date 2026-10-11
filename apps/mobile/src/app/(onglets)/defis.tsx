@@ -4,8 +4,8 @@ import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'r
 import Svg, { Path } from 'react-native-svg'
 
 import { useEspaceBarreOnglets } from '@/components/BarreOnglets'
-import { Bulle } from '@/components/Bulle'
 import { CarteVide } from '@/components/CarteVide'
+import { NoeudDefi } from '@/components/carte/NoeudDefi'
 import { EnteteEcran } from '@/components/EnteteEcran'
 import { Bouton } from '@/components/ui/Bouton'
 import { Carte } from '@/components/ui/Carte'
@@ -144,10 +144,13 @@ function Contree({ acte }: { acte: ActeCarte }) {
   const [largeur, setLargeur] = useState(0)
   const objectifs = useObjectifsActes()
   const objectif = objectifs.data?.get(acte.ordre) ?? null
-  const points = disposerNoeuds(acte.etapes.length, largeur)
+  // One more point than steps: the end of the act, its reward, waits at the end of the road.
   const indexCourant = acte.etapes.findIndex((e) => e.statut === 'disponible')
+  const points = disposerNoeuds(acte.etapes.length + 1, largeur, indexCourant)
   const finFait = indexCourant === -1 ? points.length : indexCourant + 1
-  const hauteur = hauteurCarte(acte.etapes.length)
+  const hauteur = hauteurCarte(acte.etapes.length + 1, indexCourant > 0)
+  const faits = acte.etapes.filter((e) => e.statut === 'validee').length
+  const total = acte.etapes.length
 
   return (
     <View
@@ -197,6 +200,18 @@ function Contree({ acte }: { acte: ActeCarte }) {
         {objectif ? (
           <Text style={[typographie.petit, { color: couleurs.bleu }]}>{objectif}</Text>
         ) : null}
+        {total > 0 ? (
+          <View style={styles.progression}>
+            <View style={styles.piste}>
+              <View
+                style={[styles.remplissage, { width: `${Math.round((faits / total) * 100)}%` }]}
+              />
+            </View>
+            <Text style={[typographie.etiquette, { color: couleurs.bleu }]}>
+              {t('carte.progression', { faits, total })}
+            </Text>
+          </View>
+        ) : null}
       </Pressable>
       {largeur > 0 && points.length > 0 ? (
         <>
@@ -208,16 +223,16 @@ function Contree({ acte }: { acte: ActeCarte }) {
           >
             <Path
               d={tracer(points)}
-              stroke="#aebfdd"
-              strokeWidth={5}
+              stroke="#c3d3ec"
+              strokeWidth={8}
               strokeLinecap="round"
-              strokeDasharray="1 14"
+              strokeDasharray="1 16"
               fill="none"
             />
             <Path
               d={tracer(points.slice(0, finFait))}
               stroke={couleurs.or}
-              strokeWidth={5}
+              strokeWidth={8}
               strokeLinecap="round"
               fill="none"
             />
@@ -228,6 +243,14 @@ function Contree({ acte }: { acte: ActeCarte }) {
               <Noeud key={etape.id} etape={etape} x={p.x} y={p.y} largeur={largeur} />
             ) : null
           })}
+          {points[total] ? (
+            <FinActe
+              x={points[total].x}
+              y={points[total].y}
+              largeur={largeur}
+              atteinte={total > 0 && faits === total}
+            />
+          ) : null}
         </>
       ) : acte.etapes.length === 0 ? (
         <Text style={[typographie.corps, styles.vide, { color: couleurs.encre }]}>
@@ -273,45 +296,43 @@ function Noeud({
       )
   }
   return (
+    <View style={[styles.noeud, { left: gaucheEtiquette(x, largeur, 220), top: y - rayon }]}>
+      <NoeudDefi etape={etape} ouvrable={ouvrable} onOuvrir={ouvrir} />
+    </View>
+  )
+}
+
+/** The end of the act: a trophy at the end of the road, gold once every step is done. */
+function FinActe({
+  x,
+  y,
+  largeur,
+  atteinte,
+}: {
+  x: number
+  y: number
+  largeur: number
+  atteinte: boolean
+}) {
+  return (
     <View
-      style={[styles.noeud, { left: gaucheEtiquette(x, largeur, 220), top: y - rayon, width: 220 }]}
+      style={[styles.noeud, { left: gaucheEtiquette(x, largeur, 220), top: y - RAYON_NOEUD }]}
+      accessibilityLabel={t(atteinte ? 'carte.finActeAtteinte' : 'carte.finActe')}
     >
-      <Pressable
-        accessibilityRole={ouvrable ? 'button' : undefined}
-        accessibilityLabel={etape.defi.titre}
-        disabled={!ouvrable}
-        onPress={ouvrir}
-        style={[
-          styles.pastille,
-          { width: rayon * 2, height: rayon * 2, borderRadius: rayon },
-          courant
-            ? styles.pastilleCourante
-            : fait
-              ? styles.pastilleFaite
-              : styles.pastilleVerrouillee,
-        ]}
-      >
-        {courant ? (
-          <View style={styles.glyphe}>
-            <View style={styles.glypheHaut} />
-            <View style={styles.glypheBas} />
-            <Bulle taille="petite" style={styles.bulleNoeud} />
-          </View>
-        ) : fait ? (
-          <Icone sf="checkmark" material="check" taille={18} couleur={couleurs.bleuNuit} />
-        ) : (
-          <Icone sf="lock.fill" material="lock" taille={16} couleur="#b0bccf" />
-        )}
-      </Pressable>
+      <View style={[styles.coffreSocle, atteinte && { backgroundColor: '#d99b32' }]} />
+      <View style={[styles.coffre, atteinte && { backgroundColor: couleurs.or }]}>
+        <Icone
+          sf="trophy.fill"
+          material="emoji-events"
+          taille={30}
+          couleur={atteinte ? couleurs.bleuNuit : '#b3c0d6'}
+        />
+      </View>
       <View style={styles.etiquette}>
         <Text
-          numberOfLines={1}
-          style={[
-            typographie.etiquette,
-            { color: fait || courant ? couleurs.bleuNuit : couleurs.encre2 },
-          ]}
+          style={[typographie.etiquette, { color: atteinte ? couleurs.bleuNuit : couleurs.encre2 }]}
         >
-          {etape.defi.titre}
+          {t(atteinte ? 'carte.finActeAtteinte' : 'carte.finActe')}
         </Text>
       </View>
     </View>
@@ -345,35 +366,33 @@ const styles = StyleSheet.create({
   contreeTitres: { position: 'absolute', top: 14, left: 18, gap: 2 },
   majuscules: { textTransform: 'uppercase', letterSpacing: 1 },
   vide: { padding: espaces.l, paddingTop: 64 },
-  noeud: { position: 'absolute', alignItems: 'center', gap: 7 },
-  pastille: { alignItems: 'center', justifyContent: 'center' },
-  pastilleCourante: {
-    backgroundColor: couleurs.orange,
-    borderWidth: 7,
-    borderColor: '#ffe0cc',
-    shadowColor: couleurs.orange,
-    shadowOpacity: 0.42,
-    shadowRadius: 14,
-    shadowOffset: { width: 0, height: 8 },
+  noeud: { position: 'absolute', alignItems: 'center', width: 220 },
+  progression: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 8 },
+  piste: {
+    width: 120,
+    height: 10,
+    borderRadius: 5,
+    backgroundColor: 'rgba(17, 77, 168, 0.12)',
+    overflow: 'hidden',
   },
-  pastilleFaite: {
-    backgroundColor: couleurs.or,
-    shadowColor: '#d99b32',
-    shadowOpacity: 1,
-    shadowRadius: 0,
-    shadowOffset: { width: 0, height: 4 },
+  remplissage: { height: '100%', borderRadius: 5, backgroundColor: couleurs.or },
+  coffreSocle: {
+    position: 'absolute',
+    top: 6,
+    width: 66,
+    height: 66,
+    borderRadius: 20,
+    backgroundColor: '#c9d4e6',
   },
-  pastilleVerrouillee: {
-    backgroundColor: couleurs.blanc,
-    shadowColor: '#d8dee9',
-    shadowOpacity: 1,
-    shadowRadius: 0,
-    shadowOffset: { width: 0, height: 4 },
+  coffre: {
+    width: 66,
+    height: 66,
+    borderRadius: 20,
+    backgroundColor: '#e6ecf5',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 12,
   },
-  glyphe: { alignItems: 'center', gap: 2 },
-  glypheHaut: { width: 11, height: 17, borderRadius: 6, backgroundColor: couleurs.blanc },
-  glypheBas: { width: 17, height: 3, borderRadius: 2, backgroundColor: couleurs.blanc },
-  bulleNoeud: { position: 'absolute', left: 48, top: -26 },
   etiquette: {
     paddingHorizontal: 9,
     paddingVertical: 3,

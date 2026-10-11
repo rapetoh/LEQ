@@ -1,12 +1,18 @@
 import { disposerNoeuds, gaucheEtiquette, hauteurCarte, tracer } from '@/services/carteVue'
 
 describe('the map geometry', () => {
-  it('zigzags the nodes like the mockup and spaces them down the land', () => {
+  it('zigzags the nodes gently and spaces them down the land', () => {
     const points = disposerNoeuds(5, 354)
-    expect(points.map((p) => p.x)).toEqual([60, 251, 99, 251, 60])
-    expect(points.map((p) => p.y)).toEqual([128, 240, 352, 464, 576])
-    expect(hauteurCarte(5)).toBe(676)
+    expect(points.map((p) => p.x)).toEqual([177, 262, 177, 92, 177])
+    expect(points.map((p) => p.y)).toEqual([196, 328, 460, 592, 724])
+    expect(hauteurCarte(5)).toBe(834)
     expect(hauteurCarte(0)).toBe(180)
+  })
+
+  it('leaves room above the step to play now for its tag', () => {
+    const points = disposerNoeuds(4, 354, 2)
+    expect(points.map((p) => p.y)).toEqual([196, 328, 494, 626])
+    expect(hauteurCarte(4, true)).toBe(hauteurCarte(4) + 34)
   })
 
   it('keeps the labels inside the land', () => {

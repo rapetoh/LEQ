@@ -1,25 +1,20 @@
-import { estVocale, type Jeu, type MecaniqueJeu } from '@leq/domaine'
+import { estVocale, type Jeu } from '@leq/domaine'
 import { ScrollView, StyleSheet, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { EnteteDefi } from '@/components/EnteteDefi'
 import { Bouton } from '@/components/ui/Bouton'
 import { Degrade } from '@/components/ui/Degrade'
-import { Icone, type NomMaterial, type NomSF } from '@/components/ui/Icone'
+import { Icone } from '@/components/ui/Icone'
 import { t } from '@/i18n/fr'
+import { ICONES_JEU } from '@/services/iconesDefi'
 import { useTheme } from '@/theme/ThemeProvider'
 import { couleurs, espaces, polices, rayons } from '@/theme/tokens'
 
 // B3 for a game: what the game is, how it is won, how it is played (with the thumb or the
 // voice), and the button that starts it. A step already validated offers to play again.
 
-const ICONES: Record<MecaniqueJeu, { sf: NomSF; material: NomMaterial }> = {
-  mots_tombants: { sf: 'hand.tap.fill', material: 'touch-app' },
-  phrase_a_trou: { sf: 'character.cursor.ibeam', material: 'text-fields' },
-  bon_ordre: { sf: 'list.number', material: 'format-list-numbered' },
-  sans_euh: { sf: 'waveform', material: 'graphic-eq' },
-  mots_imposes: { sf: 'text.bubble.fill', material: 'chat-bubble' },
-}
+const ICONES = ICONES_JEU
 
 export function pourGagner(jeu: Jeu): string {
   switch (jeu.mecanique) {
