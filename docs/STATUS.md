@@ -1705,6 +1705,10 @@ deux écrans parcourus sur le simulateur iOS 27, la citation touchée ouvre le b
 affiche la note simple sans erreur. Le Metro du port 8082 servait des fichiers périmés depuis le
 matin (son observateur avait manqué les changements du jour) : relancé avec `--clear`.
 
+**Build 50 est envoyé** (2026-10-11, archive en ligne de commande depuis un worktree propre,
+envoi par l'Organizer : l'export en ligne de commande a de nouveau échoué sur « Failed to Use
+Accounts »). Prochain numéro : 51.
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites sont levées sur le projet hébergé pour
