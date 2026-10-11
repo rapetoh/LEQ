@@ -95,6 +95,14 @@ export const MesuresV1Schema = z.object({
     total: Compte,
     /** Pauses of at least SEUIL_SILENCE_TENU_S. */
     tenus: Compte,
+    /**
+     * The three below divide by the speaking time, so a long take is not marked down for being
+     * long. Added on 2026-10-11 for the grid; null on takes measured before.
+     */
+    tenus_par_minute: z.number().min(0).nullable().default(null),
+    /** Held pauses in the middle of a sentence: the person stops mid-thought. */
+    hesitations: Compte.nullable().default(null),
+    hesitations_par_minute: z.number().min(0).nullable().default(null),
     duree_moyenne_s: Duree.nullable(),
     duree_max_s: Duree.nullable(),
     positions: z.array(PositionSilenceSchema),
@@ -118,6 +126,8 @@ export const MesuresV1Schema = z.object({
   repetitions: z.object({
     total: Compte,
     reprises: Compte,
+    /** Per minute of speaking time. Added on 2026-10-11; null on takes measured before. */
+    par_minute: z.number().min(0).nullable().default(null),
     occurrences: z.array(OccurrenceRepetitionSchema),
   }),
   phrases: z.object({
@@ -163,6 +173,11 @@ export const CHEMINS_MESURES_V1 = [
   'phrases.nombre',
   'phrases.longueur_moyenne_mots',
   'phrases.longueur_max_mots',
+  // Added on 2026-10-11, at the end so the indices above keep their meaning.
+  'silences.tenus_par_minute',
+  'silences.hesitations',
+  'silences.hesitations_par_minute',
+  'repetitions.par_minute',
 ] as const
 export type CheminMesureV1 = (typeof CHEMINS_MESURES_V1)[number]
 

@@ -199,6 +199,9 @@ All numbers are computed deterministically by `packages/moteur` from PCM plus th
   "silences": {
     "total": 6,
     "tenus": 2,
+    "tenus_par_minute": 1.67,
+    "hesitations": 1,
+    "hesitations_par_minute": 0.83,
     "duree_moyenne_s": 0.9,
     "duree_max_s": 1.6,
     "positions": [{ "debut_s": 20.1, "duree_s": 1.2, "place": "fin_de_phrase" }]
@@ -222,6 +225,7 @@ All numbers are computed deterministically by `packages/moteur` from PCM plus th
   "repetitions": {
     "total": 2,
     "reprises": 1,
+    "par_minute": 1.67,
     "occurrences": [{ "texte": "je je", "debut_s": 33.0 }]
   },
   "phrases": {
@@ -232,7 +236,7 @@ All numbers are computed deterministically by `packages/moteur` from PCM plus th
 }
 ```
 
-`stabilite` is the coefficient of variation of `mots_par_minute` across 10 s windows. `silences.tenus` counts pauses of at least 1.0 s. `place` is `debut`, `fin_de_phrase` or `milieu_de_phrase`, decided from transcript punctuation and pause length. `volume.chutes_fin_phrase` counts sentence endings where the last 400 ms are at least 6 dB below the sentence mean. Filler word list v1 (French): `euh`, `du coup`, `en fait`, `genre`, `voilà`, `donc`, `bah`, `ben`, `hein`, `tu vois`, `en gros`, `enfin`; Rebecca edits it in Phase 6.
+`stabilite` is the coefficient of variation of `mots_par_minute` across 10 s windows. `silences.tenus` counts pauses of at least 1.0 s; `silences.hesitations` counts those that sit in the middle of a sentence. `silences.tenus_par_minute`, `silences.hesitations_par_minute` and `repetitions.par_minute` divide by `duree_parole_s` like `mots_bequilles.par_minute`, so a grid judges a long take and a short one on the same scale; they are null when nothing was said, and on takes measured before 2026-10-11, when they were added. `place` is `debut`, `fin_de_phrase` or `milieu_de_phrase`, decided from transcript punctuation and pause length. `volume.chutes_fin_phrase` counts sentence endings where the last 400 ms are at least 6 dB below the sentence mean. Filler word list v1 (French): `euh`, `du coup`, `en fait`, `genre`, `voilà`, `donc`, `bah`, `ben`, `hein`, `tu vois`, `en gros`, `enfin`; Rebecca edits it in Phase 6.
 
 ## Phase 1 additions (migration `0002_socle_phase1`)
 

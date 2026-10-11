@@ -39,6 +39,12 @@ export function mesurer(entree: EntreeMesure): MesuresV1 {
       ? { debut_s: premier.debut_s, fin_s: dernier.fin_s }
       : undefined
 
+  // Counts divided by the speaking time, so the grid can judge a long take and a short one on
+  // the same scale. Null when nothing was said: a rate over no speech means nothing.
+  const parMinute = (compte: number): number | null =>
+    duree_parole_s > 0 ? arrondirNombre((compte * 60) / duree_parole_s, 2) : null
+  const repetitions = mesurerRepetitions(mots)
+
   const mesures = {
     version: VERSION_MESURES,
     duree_totale_s,
@@ -46,11 +52,15 @@ export function mesurer(entree: EntreeMesure): MesuresV1 {
     temps_avant_demarrage_s: tempsAvantDemarrage(mots),
     debit: mesurerDebit(mots, duree_totale_s),
     mots_bequilles: mesurerMotsBequilles(mots, listeBequilles, duree_parole_s),
-    silences,
+    silences: {
+      ...silences,
+      tenus_par_minute: parMinute(silences.tenus),
+      hesitations_par_minute: parMinute(silences.hesitations),
+    },
     souffle: mesurerSouffle(mots),
     volume: mesurerVolume(pcm, mots),
     hauteur: mesurerHauteur(prosodie, etendue),
-    repetitions: mesurerRepetitions(mots),
+    repetitions: { ...repetitions, par_minute: parMinute(repetitions.total) },
     phrases: mesurerPhrases(mots),
   }
 

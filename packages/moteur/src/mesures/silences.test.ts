@@ -30,6 +30,18 @@ describe('silences', () => {
     expect(mesure.positions[0]?.debut_s).toBe(2.3)
   })
 
+  it('counts a held pause in the middle of a sentence as a hesitation, and only that', () => {
+    const { mots } = disposerMots([
+      { mots: ['Je', 'voudrais'], pause_apres_s: 1.4 }, // mid sentence, held: hesitation
+      { mots: ['vous', 'parler'], pause_apres_s: 0.6 }, // mid sentence, short: not one
+      { mots: ['de', 'ce', 'projet.'], pause_apres_s: 1.5 }, // end of sentence: a held pause
+      { mots: ['Merci.'], pause_apres_s: 0 },
+    ])
+    const mesure = mesurerSilences(mots)
+    expect(mesure.tenus).toBe(2)
+    expect(mesure.hesitations).toBe(1)
+  })
+
   it('counts leading silence as start delay, never as a silence', () => {
     const { mots } = disposerMots([{ mots: ['Bonjour', 'à', 'tous.'], pause_apres_s: 3 }], {
       debut_s: 1.8,
@@ -43,6 +55,7 @@ describe('silences', () => {
     expect(mesure).toEqual({
       total: 0,
       tenus: 0,
+      hesitations: 0,
       duree_moyenne_s: null,
       duree_max_s: null,
       positions: [],

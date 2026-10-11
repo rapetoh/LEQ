@@ -6,7 +6,7 @@
  * `place` comes from the sentence segmentation (punctuation, or gap length when the
  * transcript has no punctuation): `fin_de_phrase` after the last word of a sentence,
  * `debut` after the first word of a sentence (the speaker starts, then stops),
- * `milieu_de_phrase` otherwise.
+ * `milieu_de_phrase` otherwise. A held pause in the middle of a sentence is a hesitation.
  */
 import type { MotTranscrit } from '../domaine.js'
 import { arrondir, arrondirNombre } from '../stats.js'
@@ -26,6 +26,8 @@ export interface PositionSilence {
 export interface MesureSilences {
   total: number
   tenus: number
+  /** Held pauses in the middle of a sentence. */
+  hesitations: number
   duree_moyenne_s: number | null
   duree_max_s: number | null
   positions: PositionSilence[]
@@ -55,6 +57,9 @@ export function mesurerSilences(mots: readonly MotTranscrit[]): MesureSilences {
   return {
     total: positions.length,
     tenus: positions.filter((p) => p.duree_s >= SEUIL_SILENCE_TENU_S).length,
+    hesitations: positions.filter(
+      (p) => p.place === 'milieu_de_phrase' && p.duree_s >= SEUIL_SILENCE_TENU_S,
+    ).length,
     duree_moyenne_s: positions.length === 0 ? null : arrondir(somme / positions.length, 3),
     duree_max_s: positions.length === 0 ? null : arrondir(Math.max(...durees), 3),
     positions,
