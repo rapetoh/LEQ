@@ -328,7 +328,7 @@ Rebecca's path rules (cahier chapter 4), written in the admin (`/parcours`). A r
 
 ### exercices
 
-Remediation bank (screen X5): a shorter exercise proposed after two failures on a step, matched by `competence`.
+Remediation bank (screen X5): a shorter exercise proposed after two failures on a step, matched by `competence`. `competence` is the French word Rebecca reads (« Débit », « Présence »), the same column on `defis`; the admin picks it from the values already in use, and the match is an exact equality (since `20261011120000_les_competences_en_francais`). `cle` is never shown: the admin derives it from the title at creation.
 
 - `id uuid pk`, `cle text not null unique`, `titre text not null`, `consigne text not null`, `duree_s integer not null`, `competence text not null`, `provisoire boolean not null default true`, `actif boolean not null default true`.
 - RLS: authenticated read where `actif`; admin write.

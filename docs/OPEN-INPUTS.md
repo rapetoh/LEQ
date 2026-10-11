@@ -135,3 +135,24 @@ hers. The shape of a rule is mine, and Roch decides whether it stands.
 - **A rule applies to paths built after it.** A path in progress is never rewritten.
 - **Dictation suggests, Rebecca decides.** Spoken rules are suggestions she ticks; nothing reaches
   a path before she saves it, and a suggestion goes through the same checks as a rule built by hand.
+
+## The remediation exercises: what ships, and what waits (2026-10-11)
+
+The cahier (chapter on progression) asks, after two failures on the same step, for « un exercice
+ciblé sur ce qui coince précisément ». What ships is narrower, and Roch should know it:
+
+- **The exercise follows the défi's compétence, not the person's weak point.** Someone who fails
+  « Le silence d'une seconde » because of filler words gets the silence exercise. Targeting what
+  is stuck needs the grid, since the grid is what says which criterion failed
+  (`evaluations.axes_travail`). When the grid is published, the choice moves to the weakest
+  criterion of the two failed takes, with the défi's compétence as the fallback. Until then no
+  one fails a step, so nothing is lost by waiting.
+- **The exercise is a timer.** The person does it out loud for its duration; nothing is recorded
+  or analysed. Whether it should be is Rebecca's call.
+- **Two exercises on one compétence**: the app offers the first one it reads. To change with the
+  next mobile build: a different one per step, so a person stuck twice is not given the same
+  exercise twice.
+- **Dictated exercises are saved as validated.** The text is drafted from her words and she edits
+  it before saving, so it is hers; the app does not label it « provisoire ». My decision.
+- **The compétence is stored as the French word she reads** (« Débit »), picked from a list. A new
+  compétence can still be added from the list, once.

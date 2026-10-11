@@ -1709,6 +1709,33 @@ matin (son observateur avait manqué les changements du jour) : relancé avec `-
 envoi par l'Organizer : l'export en ligne de commande a de nouveau échoué sur « Failed to Use
 Accounts »). Prochain numéro : 51.
 
+## Les exercices, rangés par compétence, et dictés (2026-10-11)
+
+Roch, sur la page « Exercices » : à quoi sont-ils liés, qui l'a décidé, et est-ce que ça marche ?
+La réponse honnête : la règle vient du cahier (deux échecs sur une étape, puis un exercice ciblé),
+le lien par « compétence » et les cinq exercices sont de moi et provisoires, et personne n'en voit
+aujourd'hui : sans grille, toute prise analysée valide l'étape, donc personne n'échoue.
+
+- **La page montre le lien** : une carte par compétence, dans l'ordre du parcours, avec ses défis
+  et ses exercices. Une compétence dont les défis n'ont aucun exercice le dit (« Sans exercice »,
+  « Après deux échecs sur ce défi, la personne le retente directement. ») et offre de le créer,
+  compétence déjà remplie. Cinq compétences sur dix étaient dans ce cas.
+- **La compétence se choisit dans une liste**, sur un exercice comme sur un défi, et elle est
+  écrite en français (« Débit », plus « debit ») : l'application compare le mot exact, une faute
+  de frappe cassait le lien sans rien dire. Migration `20261011120000_les_competences_en_francais`.
+- **La clé technique n'est plus montrée**, ni sur un exercice ni sur un défi : prise du titre à la
+  création, numérotée si elle est prise.
+- **« Dicter des exercices »** : Rebecca parle ou écrit comme en séance, chaque exercice revient en
+  brouillon qu'elle corrige, garde ou écarte ; ce qui n'est pas un exercice revient cité. Ce qu'elle
+  garde est enregistré validé. Essayé sur le serveur déployé, rien enregistré.
+- **Une seule route pour l'assistant** : `POST /admin-api/assistant/:operation` (règles, exercices,
+  et la grille de l'autre session), en flux pour qu'un brouillon long ne coupe pas derrière le proxy
+  de Fly. La saisie au micro est un composant partagé de l'admin.
+
+Reste ouvert, noté dans docs/OPEN-INPUTS.md : l'exercice suit la compétence du défi, pas ce qui
+coince chez la personne ; l'exercice est un minuteur, rien n'est enregistré ; avec deux exercices
+sur une même compétence, l'application prend le premier.
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites sont levées sur le projet hébergé pour
