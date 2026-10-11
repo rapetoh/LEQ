@@ -519,7 +519,7 @@ The Arena and duels of cahier chapter 11, shipped off: nothing is visible in the
 
 ### sujets_arene
 
-- `id`, `cle unique`, `texte`, `consigne`, `ordre unique`, `duree_max_s`, `actif_le`, `ferme_le`, `provisoire`, `actif`, `resultat_notifie_le`, timestamps.
+- `id`, `cle unique`, `texte`, `consigne`, `ordre unique`, `duree_max_s`, `actif_le`, `ferme_le`, `provisoire`, `actif`, `resultat_notifie_le`, `prevu_le`, `reprise_de` (2026-10-11: the subject this week reopens, null for a subject written for itself), timestamps.
 - One subject at a time for seven days, derived from the dates: `sujet_arene_actif()` returns the row whose `actif_le` has passed and whose `ferme_le` has not. RLS: authenticated read every subject that has been activated once (a closed week included, because its podium needs its wording), admin everything.
 - `roter_sujet_arene()` answers `{ferme, actif}`: the week it just closed and the one now running, each null when there is none. The worker needs `ferme` to queue the podium notification.
 - `resultat_notifie_le` is stamped by `reserver_resultat_arene(sujet)`, which answers true exactly once: a job retried after a crash mid-send never notifies the same week twice.
@@ -565,7 +565,8 @@ The Arena and duels of cahier chapter 11, shipped off: nothing is visible in the
 
 ### roter_sujet_arene()
 
-- Service role, called by the weekly job: closes the current subject once its `duree_sujet_arene_jours` are past, marks every take of that week for deletion (the ranking rows stay, chapter 2), and activates the next subject of the bank by `ordre`. An empty bank is a handled state: nothing is activated.
+- Service role, called by the weekly job: closes the current subject once its `duree_sujet_arene_jours` are past, marks every take of that week for deletion (the ranking rows stay, chapter 2), and activates the next subject of the bank by `ordre` (a scheduled `prevu_le` whose day has come goes first). **When no new subject waits, the week is a reprise (2026-10-11)**: the subject whose last week is the oldest is copied into a new row (`cle` `<cle>_reprise_<n>`, `reprise_de` the subject she wrote, its own ranking) and activated, and the answer carries `reprise: true`. One row per text is considered, its latest week, so the bank cycles in the order it was first used; a subject switched off never comes back, through its reprises either; a new subject always goes before a reprise. Before, an empty bank activated nothing, and the Arena was dark from 2026-10-10 03:05 for everyone.
+- `etat_banque_arene()` (admin): `{a_venir, semaine_en_cours, semaine_en_cours_reprise, fin_semaine_en_cours, premiere_reprise_le}`, the new subjects waiting and the day the Arena starts reopening old ones if none is added.
 - **Closing pays the podium (2026-09-19).** Before it deletes anything, the rotation calls `recompenser_podium_arene(sujet)`, which credits `points_podium_arene_1/2/3` (100, 50, 25) to the first three of that week through the ledger, at motif `podium_arene` and reference `<sujet>:<utilisateur>`. A place with zero votes is paid nothing: the week ranks whoever spoke, and being alone on a subject is not winning it. Running the rotation twice pays once, by the unique key. Chapter 6 gives points for a défi and for a vote and says nothing about the Arena, so this is a decision of mine, listed in `docs/OPEN-INPUTS.md` as three configuration values Rebecca can move.
 
 ## Later phases (names reserved)

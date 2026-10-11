@@ -783,5 +783,86 @@ select is(
   0, 'and nothing where nothing was paid');
 reset role; select tests_leq.deconnecter();
 
+-- l'Arène ne s'éteint plus ---------------------------------------------------------------------------
+-- The bank ran dry on 2026-10-10 and the Arena went dark. When nothing new waits, the week reopens
+-- the subject whose last week is the oldest, as a week of its own.
+create schema if not exists tests_reprise;
+-- Inside one transaction now() never moves, so every week would close at the same instant. Each
+-- rotation runs in its own hour in production: the weeks already closed are moved a day back, as
+-- if time had passed, before the current one is ended.
+create function tests_reprise.finir_la_semaine() returns void language sql as $$
+  update public.sujets_arene
+     set actif_le = actif_le - interval '1 day', ferme_le = ferme_le - interval '1 day'
+   where ferme_le is not null;
+  update public.sujets_arene set actif_le = now() - interval '8 days'
+   where id = (select id from public.sujet_arene_actif());
+$$;
+create function tests_reprise.actif() returns text language sql as $$
+  select texte from public.sujets_arene where id = (select id from public.sujet_arene_actif());
+$$;
+-- Every subject already in the bank is switched off, so the assertions are about the rule.
+update public.sujets_arene set actif = false;
+update public.sujets_arene set ferme_le = coalesce(ferme_le, now() - interval '1 day')
+ where actif_le is not null;
+insert into public.sujets_arene (cle, texte, ordre, provisoire) values
+  ('reprise_a', 'Sujet A', -20, true),
+  ('reprise_b', 'Sujet B', -19, true);
+
+select is(((public.roter_sujet_arene()) ->> 'reprise'), null, 'a new subject is not a reprise');
+select is(tests_reprise.actif(), 'Sujet A', 'the bank is used in order first');
+select tests_reprise.finir_la_semaine();
+select is(((public.roter_sujet_arene()) ->> 'reprise'), null, 'nor is the second');
+select is(tests_reprise.actif(), 'Sujet B', 'then the next new subject');
+select tests_reprise.finir_la_semaine();
+
+create temp table r1 as select public.roter_sujet_arene() as r;
+select is(((select r from r1) ->> 'reprise')::boolean, true, 'with nothing new left, the week is a reprise');
+select is(tests_reprise.actif(), 'Sujet A', 'of the subject whose last week is the oldest');
+select is((select reprise_de from public.sujets_arene where id = ((select r from r1) ->> 'actif')::uuid),
+  (select id from public.sujets_arene where cle = 'reprise_a'), 'and it says which subject it reopens');
+select isnt(((select r from r1) ->> 'actif')::uuid, (select id from public.sujets_arene where cle = 'reprise_a'),
+  'as a week of its own: the first week keeps its ranking');
+select is(((select r from r1) ->> 'ferme')::uuid, (select id from public.sujets_arene where cle = 'reprise_b'),
+  'the week that just ended is still closed and paid as before');
+
+select tests_reprise.finir_la_semaine();
+select lives_ok($$ select public.roter_sujet_arene() $$, 'the next rotation runs');
+select is(tests_reprise.actif(), 'Sujet B', 'then B, whose last week is now the oldest');
+select tests_reprise.finir_la_semaine();
+create temp table r3 as select public.roter_sujet_arene() as r;
+select is(tests_reprise.actif(), 'Sujet A', 'and A again: the bank cycles in the order it was first used');
+select is((select reprise_de from public.sujets_arene where id = ((select r from r3) ->> 'actif')::uuid),
+  (select id from public.sujets_arene where cle = 'reprise_a'), 'always pointing at the subject she wrote');
+
+-- A subject she switches off never comes back, through its reprises either.
+update public.sujets_arene set actif = false where cle = 'reprise_b';
+select tests_reprise.finir_la_semaine();
+select lives_ok($$ select public.roter_sujet_arene() $$, 'the rotation runs with B switched off');
+select is(tests_reprise.actif(), 'Sujet A', 'B is skipped');
+
+-- A subject she adds goes before any reprise.
+insert into public.sujets_arene (cle, texte, ordre, provisoire) values ('reprise_c', 'Sujet C', -18, true);
+select tests_reprise.finir_la_semaine();
+select lives_ok($$ select public.roter_sujet_arene() $$, 'the rotation runs with C added');
+select is(tests_reprise.actif(), 'Sujet C', 'a new subject always comes before a reprise');
+
+-- What her space reads.
+select tests_leq.connecter('44444444-4444-4444-8444-444444444444', false, 'admin');
+select is(((public.etat_banque_arene()) ->> 'a_venir')::int, 0, 'no new subject waits');
+select ok(((public.etat_banque_arene()) ->> 'premiere_reprise_le')::timestamptz
+            <= ((public.etat_banque_arene()) ->> 'fin_semaine_en_cours')::timestamptz,
+  'so the next week will be a reprise');
+reset role; select tests_leq.deconnecter();
+insert into public.sujets_arene (cle, texte, ordre, provisoire) values ('reprise_d', 'Sujet D', -17, true);
+select tests_leq.connecter('44444444-4444-4444-8444-444444444444', false, 'admin');
+select is(((public.etat_banque_arene()) ->> 'a_venir')::int, 1, 'one new subject waits');
+select ok(((public.etat_banque_arene()) ->> 'premiere_reprise_le')::timestamptz
+            > ((public.etat_banque_arene()) ->> 'fin_semaine_en_cours')::timestamptz,
+  'so the first reprise comes a week after the current one ends');
+reset role; select tests_leq.deconnecter();
+select tests_leq.connecter('11111111-1111-4111-8111-111111111111', false, 'utilisateur');
+select throws_ok($$ select public.etat_banque_arene() $$, '42501', 'admin only', 'nobody but the admin reads the bank');
+reset role; select tests_leq.deconnecter();
+
 select * from finish();
 rollback;
