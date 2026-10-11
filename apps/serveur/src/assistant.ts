@@ -8,6 +8,8 @@ import {
   ProposeurExercicesOpenAI,
   type ContexteExercices,
 } from './exercices/dicter.js'
+import { creerProposeurGrille } from './grille/contexte.js'
+import { RedacteurOpenAI } from './grille/proposer.js'
 import type { ConfigOpenAI } from './openai/client.js'
 import { lirePropositions, ProposeurOpenAI, type DefiDictee } from './regles/dicter.js'
 
@@ -17,8 +19,16 @@ export function creerOperationsAssistant(
 ): Record<string, OperationAssistant> {
   const regles = new ProposeurOpenAI(openai)
   const exercices = new ProposeurExercicesOpenAI(openai)
+  const grille = creerProposeurGrille(pool, new RedacteurOpenAI(openai))
 
   return {
+    // /grille: a whole grid to correct, from what she says, or from nothing but what the app
+    // knows. `parametres.grille_id` names the version she is correcting.
+    grille: {
+      accepteVide: true,
+      executer: grille,
+    },
+
     // /parcours: who gets which défi, from what she knows about people.
     regles: {
       async executer({ texte }) {
