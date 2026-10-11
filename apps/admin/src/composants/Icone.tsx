@@ -26,8 +26,34 @@ export type NomIcone =
   | 'exports'
   | 'formules'
   | 'abonnements'
+  | 'panneau'
+  | 'menu'
+  | 'chercher'
+  | 'sortie'
+  | 'fermer'
 
 const CHEMINS: Record<NomIcone, React.ReactNode> = {
+  // The shell's own tools: fold the menu, open it on a phone, go to a page, leave, close.
+  panneau: (
+    <>
+      <rect x="3" y="4" width="18" height="16" rx="3" />
+      <path d="M9 4v16M15 10l-2 2 2 2" />
+    </>
+  ),
+  menu: <path d="M4 7h16M4 12h16M4 17h10" />,
+  chercher: (
+    <>
+      <circle cx="11" cy="11" r="6.5" />
+      <path d="m20 20-4.2-4.2" />
+    </>
+  ),
+  sortie: (
+    <>
+      <path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4" />
+      <path d="M10 8l-4 4 4 4M6 12h10" />
+    </>
+  ),
+  fermer: <path d="M6 6l12 12M18 6 6 18" />,
   // A path that forks: one common start, and the branch a rule sends someone down.
   parcours: (
     <>

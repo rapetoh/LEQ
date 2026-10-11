@@ -1,75 +1,87 @@
-import { NavLink, Outlet } from 'react-router'
+import { useEffect, useState } from 'react'
+import { NavLink, Outlet, useLocation } from 'react-router'
 import { useSession } from './auth/sessionContext'
-import { Icone, type NomIcone } from './composants/Icone'
+import { Icone } from './composants/Icone'
+import { PaletteNavigation } from './composants/PaletteNavigation'
 import { fr } from './fr'
 import styles from './Layout.module.css'
+import { GROUPES, pageDe } from './navigation'
 
-const LIENS = [
-  { vers: '/', libelle: fr.navigation.accueil, icone: 'accueil' as NomIcone, fin: true },
-  {
-    vers: '/configuration',
-    libelle: fr.navigation.configuration,
-    icone: 'configuration' as NomIcone,
-    fin: false,
-  },
-  { vers: '/drapeaux', libelle: fr.navigation.drapeaux, icone: 'drapeaux' as NomIcone, fin: false },
-  { vers: '/formules', libelle: fr.navigation.formules, icone: 'formules' as NomIcone, fin: false },
-  {
-    vers: '/abonnements',
-    libelle: fr.navigation.abonnements,
-    icone: 'abonnements' as NomIcone,
-    fin: false,
-  },
-  { vers: '/defis', libelle: fr.navigation.defis, icone: 'defis' as NomIcone, fin: false },
-  {
-    vers: '/exercices',
-    libelle: fr.navigation.exercices,
-    icone: 'exercices' as NomIcone,
-    fin: false,
-  },
-  {
-    vers: '/recompenses',
-    libelle: fr.navigation.recompenses,
-    icone: 'recompenses' as NomIcone,
-    fin: false,
-  },
-  { vers: '/echanges', libelle: fr.navigation.echanges, icone: 'echanges' as NomIcone, fin: false },
-  { vers: '/parcours', libelle: fr.navigation.parcours, icone: 'parcours' as NomIcone, fin: false },
-  { vers: '/grille', libelle: fr.navigation.grille, icone: 'grille' as NomIcone, fin: false },
-  { vers: '/annonces', libelle: fr.navigation.annonces, icone: 'annonces' as NomIcone, fin: false },
-  { vers: '/ateliers', libelle: fr.navigation.ateliers, icone: 'ateliers' as NomIcone, fin: false },
-  { vers: '/sujets', libelle: fr.navigation.sujets, icone: 'sujets' as NomIcone, fin: false },
-  { vers: '/theses', libelle: fr.navigation.theses, icone: 'theses' as NomIcone, fin: false },
-  {
-    vers: '/moderation',
-    libelle: fr.navigation.moderation,
-    icone: 'moderation' as NomIcone,
-    fin: false,
-  },
-  {
-    vers: '/utilisateurs',
-    libelle: fr.navigation.utilisateurs,
-    icone: 'utilisateurs' as NomIcone,
-    fin: false,
-  },
-  { vers: '/exports', libelle: fr.navigation.exports, icone: 'exports' as NomIcone, fin: false },
-] as const
+const CLE_REPLIE = 'leq.admin.menuReplie'
+const n = fr.navigation
 
-/** The shell: a left navigation, Rebecca's identity and sign-out, and the current page. */
+/** Folded or not, as she left it; on a first visit, folded when the screen is narrow. */
+function lireReplie(): boolean {
+  try {
+    const lu = localStorage.getItem(CLE_REPLIE)
+    if (lu === 'oui' || lu === 'non') return lu === 'oui'
+  } catch {
+    // A browser that refuses storage still folds; it only forgets.
+  }
+  return typeof window !== 'undefined' && window.innerWidth < 1240
+}
+
+/** Under 900 px the menu is a drawer, always unfolded when open. */
+function useEtroit(): boolean {
+  const requete = '(max-width: 900px)'
+  const [etroit, setEtroit] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia(requete).matches,
+  )
+  useEffect(() => {
+    const media = window.matchMedia(requete)
+    const suivre = () => setEtroit(media.matches)
+    media.addEventListener('change', suivre)
+    return () => media.removeEventListener('change', suivre)
+  }, [])
+  return etroit
+}
+
+/**
+ * The shell of the space: a floating menu that folds to its icons, the pages grouped by what
+ * Rebecca does on them, a quick way to any page (⌘K), and the page itself. On a narrow screen the
+ * menu becomes a drawer behind a button, so the page keeps the whole width.
+ */
 export function Layout() {
   const { session, deconnecter } = useSession()
   const email = session?.user.email ?? ''
+  const { pathname } = useLocation()
+  const page = pageDe(pathname)
+  const [replie, setReplie] = useState(lireReplie)
+  const etroit = useEtroit()
+  const plie = replie && !etroit
+  const [tiroir, setTiroir] = useState(false)
+  const [palette, setPalette] = useState(false)
+
+  const basculer = () =>
+    setReplie((r) => {
+      try {
+        localStorage.setItem(CLE_REPLIE, r ? 'non' : 'oui')
+      } catch {
+        // See lireReplie.
+      }
+      return !r
+    })
+
+  useEffect(() => {
+    const surTouche = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        setPalette((o) => !o)
+      } else if (e.key === 'Escape') setTiroir(false)
+    }
+    document.addEventListener('keydown', surTouche)
+    return () => document.removeEventListener('keydown', surTouche)
+  }, [])
 
   return (
-    <div className={styles.coquille}>
-      {/* The column carries the colour and the inner block does the sticking. When the sticky
-          element was itself the grid item, its 100vh stopped where the page kept going and the
-          rest of the column showed the page's own background: the menu turned white on scroll. */}
-      <aside className={styles.barre}>
-        <div className={styles.barreFixe}>
+    <div className={styles.coquille} data-replie={plie ? 'oui' : undefined}>
+      <aside
+        className={styles.barre}
+        data-tiroir={tiroir ? 'ouvert' : undefined}
+        aria-label={n.libelle}
+      >
+        <div className={styles.barreInterieur}>
           <div className={styles.marque}>
-            {/* The mark itself, not letters standing in for it: the sidebar is bleu nuit, so the
-              white version. `fr.app.nom` stays as the alternative text. */}
             <img
               className={styles.sigle}
               src={`${import.meta.env.BASE_URL}marque/sigle-blanc.png`}
@@ -77,36 +89,110 @@ export function Layout() {
               width={72}
               height={32}
             />
-            <span className={styles.sousTitre}>{fr.app.sousTitre}</span>
-          </div>
-          <nav aria-label={fr.navigation.libelle} className={styles.navigation}>
-            {LIENS.map((lien) => (
-              <NavLink
-                key={lien.vers}
-                to={lien.vers}
-                end={lien.fin}
-                className={({ isActive }) => (isActive ? styles.lienActif : styles.lien)}
-              >
-                <Icone nom={lien.icone} />
-                {lien.libelle}
-              </NavLink>
-            ))}
-          </nav>
-          <div className={styles.pied}>
-            {email ? <p className={styles.email}>{email}</p> : null}
+            <img
+              className={styles.icone}
+              src={`${import.meta.env.BASE_URL}marque/icone.png`}
+              alt={fr.app.nom}
+              width={36}
+              height={36}
+            />
             <button
               type="button"
-              className="bouton bouton-discret"
-              onClick={() => void deconnecter()}
+              className={`${styles.outil} ${styles.basculer}`}
+              onClick={basculer}
+              aria-label={replie ? n.deplier : n.replier}
+              title={replie ? n.deplier : n.replier}
+              aria-expanded={!replie}
             >
-              {fr.navigation.seDeconnecter}
+              <Icone nom="panneau" taille={18} />
+            </button>
+            <button
+              type="button"
+              className={`${styles.outil} ${styles.fermerTiroir}`}
+              onClick={() => setTiroir(false)}
+              aria-label={n.fermerMenu}
+            >
+              <Icone nom="fermer" taille={18} />
+            </button>
+          </div>
+
+          <nav aria-label={n.libelle} className={styles.navigation}>
+            {GROUPES.map((groupe) => (
+              <div key={groupe.cle} className={styles.groupe}>
+                {groupe.libelle ? <p className={styles.groupeTitre}>{groupe.libelle}</p> : null}
+                {groupe.pages.map((lien) => (
+                  <NavLink
+                    key={lien.vers}
+                    to={lien.vers}
+                    end={lien.fin ?? false}
+                    title={plie ? lien.libelle : undefined}
+                    // A page opened from the drawer closes it.
+                    onClick={() => setTiroir(false)}
+                    className={({ isActive }) =>
+                      `${styles.lien} ${isActive ? styles.lienActif : ''}`
+                    }
+                  >
+                    <span className={styles.lienIcone}>
+                      <Icone nom={lien.icone} />
+                    </span>
+                    <span className={styles.lienTexte}>{lien.libelle}</span>
+                  </NavLink>
+                ))}
+              </div>
+            ))}
+          </nav>
+
+          <div className={styles.compte}>
+            <span className={styles.avatar} aria-hidden="true">
+              {(email.charAt(0) || 'R').toUpperCase()}
+            </span>
+            <div className={styles.compteTextes}>
+              <span className={styles.compteTitre}>{n.compte}</span>
+              <span className={styles.email}>{email}</span>
+            </div>
+            <button
+              type="button"
+              className={styles.outil}
+              onClick={() => void deconnecter()}
+              aria-label={n.seDeconnecter}
+              title={n.seDeconnecter}
+            >
+              <Icone nom="sortie" taille={18} />
             </button>
           </div>
         </div>
       </aside>
-      <main className={styles.contenu}>
-        <Outlet />
-      </main>
+
+      {tiroir ? <div className={styles.voile} onClick={() => setTiroir(false)} /> : null}
+
+      <div className={styles.principal}>
+        <header className={styles.haut}>
+          <div className={styles.hautInterieur}>
+            <button
+              type="button"
+              className={`${styles.outilClair} ${styles.ouvrirTiroir}`}
+              onClick={() => setTiroir(true)}
+              aria-label={n.ouvrirMenu}
+            >
+              <Icone nom="menu" taille={20} />
+            </button>
+            <p className={styles.fil}>
+              {page?.groupe ? <span className={styles.filGroupe}>{page.groupe}</span> : null}
+              {page ? <span className={styles.filPage}>{page.libelle}</span> : null}
+            </p>
+            <button type="button" className={styles.recherche} onClick={() => setPalette(true)}>
+              <Icone nom="chercher" taille={16} />
+              <span className={styles.rechercheTexte}>{n.rechercher}</span>
+              <kbd className={styles.touche}>{n.raccourci}</kbd>
+            </button>
+          </div>
+        </header>
+        <main className={styles.contenu}>
+          <Outlet />
+        </main>
+      </div>
+
+      {palette ? <PaletteNavigation onFermer={() => setPalette(false)} /> : null}
     </div>
   )
 }

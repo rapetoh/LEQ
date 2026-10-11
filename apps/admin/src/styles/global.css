@@ -258,7 +258,8 @@ textarea.champ {
 
 /* Page scaffolding. */
 .page {
-  max-width: 1120px;
+  max-width: 1240px;
+  margin-inline: auto;
 }
 
 .page-entete {
@@ -319,7 +320,8 @@ textarea.champ {
 
 /* A page reads at a comfortable measure even on a wide screen. */
 .page {
-  max-width: 1120px;
+  max-width: 1240px;
+  margin-inline: auto;
 }
 
 .page-etroite {

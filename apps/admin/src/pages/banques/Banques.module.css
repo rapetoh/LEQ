@@ -1,9 +1,16 @@
 .entete {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
   margin-bottom: 20px;
+}
+
+/* The title and its lines take the room; the buttons go under them when the screen is narrow. */
+.entete > div:first-child {
+  flex: 1 1 360px;
+  min-width: 0;
 }
 
 .entete p {

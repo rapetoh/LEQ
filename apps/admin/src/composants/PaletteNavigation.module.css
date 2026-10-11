@@ -1,0 +1,135 @@
+.fond {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 14vh 16px 16px;
+  background: rgba(0, 22, 54, 0.32);
+  backdrop-filter: blur(6px);
+  animation: apparition 140ms ease-out;
+}
+
+.palette {
+  width: min(580px, 100%);
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow:
+    0 30px 80px rgba(0, 22, 54, 0.3),
+    0 0 0 1px rgba(0, 22, 54, 0.06);
+  animation: montee 160ms ease-out;
+}
+
+.recherche {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--ligne);
+  color: var(--texte-3);
+}
+
+.champ,
+.champ:focus,
+.champ:focus-visible {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--bleu-nuit);
+}
+
+.touche {
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--ligne);
+  background: var(--surface-2);
+  font-family: var(--police);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--texte-3);
+}
+
+.liste {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  overflow-y: auto;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.optionChoisie {
+  background: var(--bleu-clair);
+}
+
+.optionIcone {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+  border: 1px solid var(--ligne);
+  color: var(--bleu);
+}
+
+.optionChoisie .optionIcone {
+  background: var(--bleu);
+  border-color: var(--bleu);
+  color: #fff;
+}
+
+.optionNom {
+  font-weight: 700;
+  color: var(--bleu-nuit);
+}
+
+.optionGroupe {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--texte-3);
+}
+
+.vide {
+  margin: 0;
+  padding: 22px 20px;
+  color: var(--texte-2);
+}
+
+@keyframes apparition {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes montee {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fond,
+  .palette {
+    animation: none;
+  }
+}

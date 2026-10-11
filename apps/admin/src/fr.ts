@@ -42,6 +42,22 @@ export const fr = {
     formules: 'Formules',
     abonnements: 'Abonnements',
     seDeconnecter: 'Se déconnecter',
+    groupes: {
+      parcours: 'Le parcours',
+      arene: "L'Arène et le face-à-face",
+      communaute: 'La communauté',
+      personnes: 'Les personnes',
+      reglages: 'Les réglages',
+    },
+    replier: 'Replier le menu',
+    deplier: 'Déplier le menu',
+    ouvrirMenu: 'Ouvrir le menu',
+    fermerMenu: 'Fermer le menu',
+    rechercher: 'Aller à une page',
+    rechercherPlaceholder: 'Aller à une page…',
+    raccourci: '⌘K',
+    aucunePage: 'Aucune page ne porte ce nom.',
+    compte: 'Ton compte',
   },
 
   connexion: {
