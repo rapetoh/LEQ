@@ -17,7 +17,7 @@
         "ITSAppUsesNonExemptEncryption": false
       },
       "usesAppleSignIn": true,
-      "buildNumber": "47"
+      "buildNumber": "48"
     },
     "android": {
       "package": "com.leqapp.mobile",

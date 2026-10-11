@@ -1649,6 +1649,18 @@ par région était ma proposition (OPEN-INPUTS, « proposed, awaiting objection 
 serveur, de l'espace d'administration et des Réglages. Avec : le lecteur mort « Son enregistrement
 n'est plus disponible » d'un duel terminé. **Build 47 est envoyé** ; serveur et administration déployés. Prochain numéro : 48.
 
+## « Mes récompenses », refaite (2026-10-11)
+
+Roch : -35/10. C'était une tuile orange, une liste de rangées blanches identiques avec une barre
+fine, et deux phrases grises qui expliquaient la boutique. Maintenant : les points en grand sur
+bleu nuit avec la récompense vers laquelle ils vont et ce que rapportent un défi et un vote (lus
+dans la configuration) ; l'heure avec Rebecca en carte or avec son portrait ; chaque récompense en
+carte à visuel (sa photo, ou une couleur et une icône par type), prix, progression et « Échanger »
+dès qu'elle est atteinte ; l'historique avec des statuts en couleur ; une bande givrée sous la
+barre d'état une fois le haut dépassé. La mention « Récompenses provisoires » ne s'affiche plus
+dans l'application : Rebecca la voit dans son espace. Aussi : une adresse e-mail invalide dit
+qu'elle l'est, au lieu d'accuser la connexion. **Build 48.**
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites sont levées sur le projet hébergé pour

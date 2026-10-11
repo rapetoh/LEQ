@@ -40,6 +40,7 @@ type Etape = 'choix' | 'email' | 'code' | 'prenom'
 
 function messageEnvoi(code: string | undefined): string {
   if (code === 'otp_disabled') return t('compte.erreurInconnue')
+  if (code === 'email_address_invalid') return t('compte.erreurEmail')
   if (code === 'over_email_send_rate_limit') return t('compte.erreurTropTot')
   return t('compte.erreurReseau')
 }
