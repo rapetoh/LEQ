@@ -132,7 +132,7 @@ hers. The shape of a rule is mine, and Roch decides whether it stands.
   repetitions, sentence length, time before starting, rate irregularity). The rest stay for the grid.
 - **The diagnostic can arrive late.** A path built before the diagnostic is analysed is rebuilt
   once when it is, as long as the person has done nothing on it.
-- **A rule applies to paths built after it.** A path in progress was never rewritten; since 2026-10-11 the part not yet walked follows the bank (a défi added later joins the acts not crossed, after the current step), and the steps validated or available still never move. Decided with the games, see « Games: my decisions » below; Roch is told in the report of that day.
+- **A rule applies to paths built after it.** A path in progress was never rewritten; since 2026-10-11 the part not yet walked follows the bank (a défi added later joins the acts not crossed, after the current step), and the steps validated or available still never move. Decided with the games, see « Games: my decisions » below. **Roch said yes (2026-10-11)**, with a rule of his for games: a game whose place is before the step the person has reached joins the path as done (no points, no attempt, still playable as practice), in a crossed act too. A défi that is not a game keeps the rule above: it goes after the current step (migration `20261011170000_un_jeu_passe_est_fait`).
 - **Dictation suggests, Rebecca decides.** Spoken rules are suggestions she ticks; nothing reaches
   a path before she saves it, and a suggestion goes through the same checks as a rule built by hand.
 

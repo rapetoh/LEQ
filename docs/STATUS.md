@@ -1820,6 +1820,19 @@ after subscribe() ». Les réglages en direct (build 49) se réabonnaient à cha
 du jeton, et le client rendait le canal encore abonné du même nom ; le suivi d'une prise avait le
 même défaut. Chaque abonnement a son propre nom (8f0b67a). Les builds 49 à 51 l'ont ; le 52 non.
 
+## Les jeux en ligne (2026-10-11)
+
+Roch ne voyait aucun jeu dans l'application : les six jeux étaient dans la banque, mais derrière
+l'interrupteur « jeux », éteint en attendant son accord sur la règle qui fait entrer un défi
+ajouté dans les parcours en cours. Et la page « Fonctions » ne montrait pas cet interrupteur : sa
+liste de clés était écrite à la main dans l'admin ; elle vient maintenant du domaine.
+
+Roch a dit oui, avec sa règle pour les jeux : un jeu placé avant l'étape où en est la personne
+entre dans son parcours comme fait (sans points, sans tentative), même dans un acte traversé, et
+reste jouable en entraînement ; le brief d'un tel jeu propose « Rejouer », jamais un résultat qui
+n'existe pas. Un défi qui n'est pas un jeu se place toujours après l'étape en cours. Migration
+`20261011170000_un_jeu_passe_est_fait`, `supabase/tests/jeux.sql` (33 ok).
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites sont levées sur le projet hébergé pour

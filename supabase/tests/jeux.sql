@@ -73,12 +73,21 @@ reset role; select tests_leq.deconnecter();
 select ok('jeu_mots_qui_tombent' = any (tests_leq.cles('a1111111-1111-4111-8111-111111111111')),
   'once the flag is on, the games join a path already in progress');
 select ok((tests_leq.etape('a1111111-1111-4111-8111-111111111111', 'jeu_mots_qui_tombent')).ordre_global
-          > (tests_leq.etape('a1111111-1111-4111-8111-111111111111', 'se_presenter')).ordre_global,
-  'a game whose place in the bank is already behind the person comes after the step they are on');
+          < (tests_leq.etape('a1111111-1111-4111-8111-111111111111', 'se_presenter')).ordre_global,
+  'a game whose place in the bank is behind the person takes that place');
+select is((tests_leq.etape('a1111111-1111-4111-8111-111111111111', 'jeu_mots_qui_tombent')).statut, 'validee',
+  'a game behind the person counts as done (Roch, 2026-10-11)');
+select is((tests_leq.etape('a1111111-1111-4111-8111-111111111111', 'jeu_mots_qui_tombent')).tentative_validante_id,
+  null, 'done without an attempt');
+select is((select count(*) from public.mouvements_points
+            where utilisateur_id = 'a1111111-1111-4111-8111-111111111111'), 0::bigint,
+  'and without points');
 select is((tests_leq.etape('a1111111-1111-4111-8111-111111111111', 'premier_bonjour')).statut, 'validee',
   'the step already validated does not move');
-select is((tests_leq.etape('a1111111-1111-4111-8111-111111111111', 'jeu_mots_qui_tombent')).statut, 'verrouillee',
-  'the new step waits its turn');
+select is((tests_leq.etape('a1111111-1111-4111-8111-111111111111', 'se_presenter')).statut, 'disponible',
+  'the step the person is on stays the one they are on');
+select is((tests_leq.etape('a1111111-1111-4111-8111-111111111111', 'jeu_pitch_en_desordre')).statut, 'verrouillee',
+  'a game ahead of the person waits its turn');
 select is((select count(distinct ordre_global) = count(*) and min(ordre_global) = 1 and max(ordre_global) = count(*)
              from public.etapes e join public.parcours p on p.id = e.parcours_id
             where p.utilisateur_id = 'a1111111-1111-4111-8111-111111111111'), true,

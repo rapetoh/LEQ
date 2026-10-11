@@ -95,7 +95,11 @@ export default function Brief() {
             : t('defi.position', position)
         }
         dejaValide={etape.statut === 'validee'}
-        voirResultat={!tactile && etape.statut === 'validee'}
+        // A game counted as done because it came behind the person (no attempt) has no result
+        // to show: it is replayed as practice.
+        voirResultat={
+          !tactile && etape.statut === 'validee' && etape.tentative_validante_id !== null
+        }
         onJouer={() =>
           router.push(
             !tactile && etape.statut === 'validee' && etape.tentative_validante_id

@@ -1,8 +1,11 @@
 // Pure model of a feature flag row (docs/DATA-MODEL.md, table `drapeaux`).
 
+import { CLES_DRAPEAUX } from '@leq/domaine'
 import { z } from 'zod'
 
-export const CLES_DRAPEAUX_CONNUES = ['arene', 'duels', 'face_a_face'] as const
+// The keys come from the domain: a switch added there (« jeux », 2026-10-11) was missing from
+// this page until someone noticed it could not be turned on.
+export const CLES_DRAPEAUX_CONNUES = CLES_DRAPEAUX
 export type CleDrapeau = (typeof CLES_DRAPEAUX_CONNUES)[number]
 
 export function estCleDrapeau(cle: string): cle is CleDrapeau {

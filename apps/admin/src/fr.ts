@@ -309,7 +309,7 @@ export const fr = {
         objet: 'les jeux',
         description: "Les défis joués comme des jeux, sur le parcours et dans l'onglet Défis.",
         confirmation:
-          "Les jeux entreront dans le parcours de chacun, après l'étape en cours. Continuer ?",
+          "Les jeux entreront dans le parcours de chacun. Un jeu placé avant l'étape où en est la personne compte comme fait, et reste jouable. Continuer\u202f?",
       },
     },
     toasts: {
