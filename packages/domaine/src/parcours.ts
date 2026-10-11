@@ -362,3 +362,26 @@ export const ReponseDicteeSchema = z.object({
   incompris: z.array(z.string()),
 })
 export type ReponseDictee = z.output<typeof ReponseDicteeSchema>
+
+/** The admin pages where Rebecca can dictate instead of typing, one server route each. */
+export const BANQUES_DICTEE = ['regles', 'exercices'] as const
+export type BanqueDictee = (typeof BANQUES_DICTEE)[number]
+
+/** A remediation exercise drafted from what Rebecca said, for her to edit, keep or drop. */
+export const PropositionExerciceSchema = z.object({
+  titre: z.string().min(1),
+  consigne: z.string().min(1),
+  duree_s: z.int().min(10).max(300),
+  /** One of the bank's compétences when one fits, else the one she named. */
+  competence: z.string().min(1),
+  /** Her own words, as transcribed. */
+  citation: z.string(),
+})
+export type PropositionExercice = z.output<typeof PropositionExerciceSchema>
+
+export const ReponseDicteeExercicesSchema = z.object({
+  texte: z.string(),
+  propositions: z.array(PropositionExerciceSchema),
+  incompris: z.array(z.string()),
+})
+export type ReponseDicteeExercices = z.output<typeof ReponseDicteeExercicesSchema>

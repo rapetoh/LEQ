@@ -23,18 +23,34 @@ export const MESSAGE_DEBAT_INDISPONIBLE = {
   message: 'Le face-à-face arrive plus tard.',
 } as const
 
-/** What Rebecca's dictation needs (admin, /parcours). Absent without an OpenAI key. */
-export interface DependancesDictee {
+/**
+ * What Rebecca's assistant needs (admin): drafts she corrects, from her voice, her text, or for
+ * some pages from nothing but what the app knows. Each operation answers a draft and writes
+ * nothing; the admin saves what she keeps, under its own row-level security. Absent without an
+ * OpenAI key.
+ */
+export interface DependancesAssistant {
   /** True when the token is a signed-in admin's. */
   estAdmin(jeton: string): Promise<boolean>
-  dicter(entree: {
-    audio: { octets: Uint8Array; typeMime: string } | null
-    texte: string
-  }): Promise<unknown>
+  transcrire(audio: { octets: Uint8Array; typeMime: string }): Promise<string>
+  operations: Readonly<Record<string, OperationAssistant>>
+}
+
+export interface OperationAssistant {
+  /** True when a draft can be made with nothing said or written (the grid's first draft). */
+  accepteVide?: boolean
+  executer(entree: { texte: string; parametres: Record<string, unknown> }): Promise<unknown>
 }
 
 /** Whisper takes up to 25 MB; five minutes of browser opus is far under it. */
 const TAILLE_MAX_DICTEE = 20 * 1024 * 1024
+
+/**
+ * A draft can take a minute when it is sent back for correction. A space every few seconds
+ * keeps the connection from looking idle to the proxy in front of the server, and a JSON reader
+ * skips leading whitespace, so the answer stays one plain JSON document.
+ */
+export const BATTEMENT_ASSISTANT_MS = 5000
 
 /** What /debat needs to run a session. Absent on a worker, and on a server without a database. */
 export interface DependancesDebat {
@@ -46,23 +62,27 @@ export function creerApplication(
   dossierWeb?: string,
   debat?: DependancesDebat,
   dossierAdmin?: string,
-  dictee?: DependancesDictee,
+  assistant?: DependancesAssistant,
 ): Hono {
   const app = new Hono()
 
-  // Rebecca's dictation: her voice or her text in, suggested path rules out. Nothing is written
-  // here; the admin saves what she keeps, under its own row-level security.
+  // Rebecca's assistant: her voice or her text in, a draft out (path rules, exercises, the
+  // grid). Nothing is written here; the admin saves what she keeps, under its own row-level
+  // security.
   if (processus === 'temps-reel') {
-    app.post('/admin-api/dicter-regles', async (c) => {
-      if (!dictee) return c.json({ ok: false, erreur: 'indisponible' }, 503)
+    app.post('/admin-api/assistant/:operation', async (c) => {
+      if (!assistant) return c.json({ ok: false, erreur: 'indisponible' }, 503)
       const jeton = (c.req.header('authorization') ?? '').replace(/^Bearer\s+/i, '')
-      if (jeton === '' || !(await dictee.estAdmin(jeton)))
+      if (jeton === '' || !(await assistant.estAdmin(jeton)))
         return c.json({ ok: false, erreur: 'interdit' }, 403)
+      const operation = assistant.operations[c.req.param('operation')]
+      if (!operation) return c.json({ ok: false, erreur: 'inconnue' }, 404)
       const taille = Number(c.req.header('content-length') ?? '0')
       if (taille > TAILLE_MAX_DICTEE) return c.json({ ok: false, erreur: 'trop_long' }, 413)
       const formulaire = await c.req.formData()
       const fichier = formulaire.get('audio')
-      const texte = formulaire.get('texte')
+      const brutTexte = formulaire.get('texte')
+      const ecrit = typeof brutTexte === 'string' ? brutTexte.trim() : ''
       const audio =
         fichier instanceof File && fichier.size > 0
           ? {
@@ -70,9 +90,54 @@ export function creerApplication(
               typeMime: fichier.type || 'audio/webm',
             }
           : null
-      const ecrit = typeof texte === 'string' ? texte.trim() : ''
-      if (!audio && ecrit === '') return c.json({ ok: false, erreur: 'vide' }, 400)
-      return c.json(await dictee.dicter({ audio, texte: ecrit }))
+      if (!audio && ecrit === '' && !operation.accepteVide)
+        return c.json({ ok: false, erreur: 'vide' }, 400)
+      let parametres: Record<string, unknown> = {}
+      try {
+        const brut = formulaire.get('parametres')
+        const lu: unknown = typeof brut === 'string' && brut !== '' ? JSON.parse(brut) : {}
+        if (typeof lu === 'object' && lu !== null && !Array.isArray(lu))
+          parametres = lu as Record<string, unknown>
+      } catch {
+        return c.json({ ok: false, erreur: 'parametres' }, 400)
+      }
+
+      const encodeur = new TextEncoder()
+      const corps = new ReadableStream<Uint8Array>({
+        async start(flux) {
+          const battement = setInterval(
+            () => flux.enqueue(encodeur.encode(' ')),
+            BATTEMENT_ASSISTANT_MS,
+          )
+          try {
+            const dit = audio ? await assistant.transcrire(audio) : ''
+            const texte = [dit, ecrit].filter((x) => x !== '').join('\n')
+            const resultat = await operation.executer({ texte, parametres })
+            flux.enqueue(
+              encodeur.encode(
+                JSON.stringify({ ok: true, texte, ...(resultat as Record<string, unknown>) }),
+              ),
+            )
+          } catch (erreur) {
+            flux.enqueue(
+              encodeur.encode(
+                JSON.stringify({
+                  ok: false,
+                  erreur: 'echec',
+                  detail: erreur instanceof Error ? erreur.message.slice(0, 300) : null,
+                }),
+              ),
+            )
+          } finally {
+            clearInterval(battement)
+            flux.close()
+          }
+        },
+      })
+      return new Response(corps, {
+        status: 200,
+        headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
+      })
     })
   }
 
@@ -175,14 +240,14 @@ export function demarrerHttp(
   config: Pick<Config, 'port' | 'processus' | 'dossierWeb' | 'dossierAdmin'>,
   log: Logger,
   debat?: DependancesDebat,
-  dictee?: DependancesDictee,
+  assistant?: DependancesAssistant,
 ): ServeurHttp {
   const app = creerApplication(
     config.processus,
     config.dossierWeb,
     debat,
     config.dossierAdmin,
-    dictee,
+    assistant,
   )
   const wss = new WebSocketServer({ noServer: true })
   // ws types `options.noServer` as `boolean | undefined`; Hono wants `noServer?: boolean`. Same

@@ -134,20 +134,45 @@ describe('the public pages', () => {
   })
 })
 
-describe('POST /admin-api/dicter-regles', () => {
-  const formulaire = (texte: string) => {
+describe('POST /admin-api/assistant/:operation', () => {
+  const formulaire = (texte: string, parametres?: string) => {
     const corps = new FormData()
     corps.append('texte', texte)
+    if (parametres !== undefined) corps.append('parametres', parametres)
     return corps
   }
-  const dictee = {
+  const assistant = {
     estAdmin: async (jeton: string) => jeton === 'admin',
-    dicter: async ({ texte }: { texte: string }) => ({ texte, propositions: [], incompris: [] }),
+    transcrire: async () => 'dit à voix haute',
+    operations: {
+      exercices: {
+        executer: async ({ texte }: { texte: string }) => ({
+          propositions: [],
+          incompris: [texte],
+        }),
+      },
+      grille: {
+        accepteVide: true,
+        executer: async ({ parametres }: { parametres: Record<string, unknown> }) => ({
+          proposition: parametres,
+        }),
+      },
+      casse: {
+        executer: async () => {
+          throw new Error('le modèle ne répond pas')
+        },
+      },
+    },
   }
+  const appeler = (operation: string, corps: FormData, jeton = 'admin') =>
+    creerApplication('temps-reel', undefined, undefined, undefined, assistant).request(
+      `/admin-api/assistant/${operation}`,
+      { method: 'POST', headers: { authorization: `Bearer ${jeton}` }, body: corps },
+    )
 
   it('says it is unavailable without a key', async () => {
     const app = creerApplication('temps-reel')
-    const r = await app.request('/admin-api/dicter-regles', {
+    const r = await app.request('/admin-api/assistant/exercices', {
       method: 'POST',
       body: formulaire('x'),
     })
@@ -155,42 +180,44 @@ describe('POST /admin-api/dicter-regles', () => {
   })
 
   it('refuses anyone who is not the admin', async () => {
-    const app = creerApplication('temps-reel', undefined, undefined, undefined, dictee)
-    const sans = await app.request('/admin-api/dicter-regles', {
+    const app = creerApplication('temps-reel', undefined, undefined, undefined, assistant)
+    const sans = await app.request('/admin-api/assistant/exercices', {
       method: 'POST',
       body: formulaire('x'),
     })
     expect(sans.status).toBe(403)
-    const autre = await app.request('/admin-api/dicter-regles', {
-      method: 'POST',
-      headers: { authorization: 'Bearer quelquun' },
-      body: formulaire('x'),
-    })
-    expect(autre.status).toBe(403)
+    expect((await appeler('exercices', formulaire('x'), 'quelquun')).status).toBe(403)
   })
 
-  it('answers the admin with what the dictation gave', async () => {
-    const app = creerApplication('temps-reel', undefined, undefined, undefined, dictee)
-    const r = await app.request('/admin-api/dicter-regles', {
-      method: 'POST',
-      headers: { authorization: 'Bearer admin' },
-      body: formulaire('le trac commence par la respiration'),
-    })
+  it('answers the admin with the draft and what was read', async () => {
+    const r = await appeler('exercices', formulaire('cinq phrases lentes'))
     expect(r.status).toBe(200)
-    expect(await r.json()).toEqual({
-      texte: 'le trac commence par la respiration',
+    expect(JSON.parse(await r.text())).toEqual({
+      ok: true,
+      texte: 'cinq phrases lentes',
       propositions: [],
-      incompris: [],
+      incompris: ['cinq phrases lentes'],
     })
   })
 
-  it('asks for something to read', async () => {
-    const app = creerApplication('temps-reel', undefined, undefined, undefined, dictee)
-    const r = await app.request('/admin-api/dicter-regles', {
-      method: 'POST',
-      headers: { authorization: 'Bearer admin' },
-      body: formulaire('   '),
+  it('asks for something to read, unless the operation drafts from nothing', async () => {
+    expect((await appeler('exercices', formulaire('   '))).status).toBe(400)
+    const grille = await appeler('grille', formulaire('', '{"version":2}'))
+    expect(JSON.parse(await grille.text())).toEqual({
+      ok: true,
+      texte: '',
+      proposition: { version: 2 },
     })
-    expect(r.status).toBe(400)
+  })
+
+  it('names an unknown operation and unreadable parameters', async () => {
+    expect((await appeler('inconnue', formulaire('x'))).status).toBe(404)
+    expect((await appeler('grille', formulaire('', '{pas du json'))).status).toBe(400)
+  })
+
+  it('says the draft failed inside the answer, once the stream has started', async () => {
+    const r = await appeler('casse', formulaire('x'))
+    expect(r.status).toBe(200)
+    expect(JSON.parse(await r.text())).toMatchObject({ ok: false, erreur: 'echec' })
   })
 })
