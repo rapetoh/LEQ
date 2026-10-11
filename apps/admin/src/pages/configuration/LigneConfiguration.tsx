@@ -3,6 +3,7 @@ import { useId } from 'react'
 import { Interrupteur } from '../../composants/Interrupteur'
 import { fr } from '../../fr'
 import type { EntreeConfiguration } from '../../modele/configuration'
+import { ApercuReglement } from './ApercuReglement'
 import { AFFICHAGE } from './sections'
 import { estModifie, texteDeValeur, validerSaisie, type Saisie } from './validation'
 import styles from './Configuration.module.css'
@@ -85,6 +86,9 @@ export function LigneConfiguration({
             <p className={styles.compteur}>
               {fr.configuration.caracteres(String(courante).length, 8000)}
             </p>
+            {ligne.cle === 'reglement_concours' ? (
+              <ApercuReglement texte={String(courante)} />
+            ) : null}
           </>
         ) : liste ? (
           <textarea

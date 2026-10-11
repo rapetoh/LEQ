@@ -117,6 +117,25 @@ export const fr = {
   configuration: {
     titre: 'Configuration',
     intro: "Une modification s'applique dès qu'elle est enregistrée.",
+    // Under the contest rules: the two places of the app where the text and the prize appear.
+    // The wording mirrors apps/mobile/src/i18n/fr.ts (arene.aGagner, reglementTitre,
+    // reglementApple): what Rebecca previews is what people read.
+    apercuReglement: {
+      titre: 'Ce que les gens verront',
+      note: "Le prix s'affiche seulement sur une semaine qui en a un. Ici, un exemple.",
+      vide: "Tant que ce texte est vide, aucun prix ne s'affiche dans l'application.",
+      carte: 'Sur la carte de la semaine',
+      ecran: 'En touchant «\u202fRèglement\u202f»',
+      sujetSemaine: 'Sujet de la semaine',
+      exempleSujet: 'Faut-il dire la vérité à tout prix\u202f?',
+      exemplePrix: '100\u00a0€',
+      aGagner: (prix: string) => `À gagner cette semaine\u00a0: ${prix}`,
+      reglement: 'Règlement',
+      reglementTitre: 'Règlement du concours',
+      apple:
+        "Apple n'organise pas ce concours, ne le parraine pas et n'y est associée d'aucune façon.",
+      retour: 'Retour',
+    },
     caracteres: (n: number, max: number) =>
       `${new Intl.NumberFormat('fr-FR').format(n)} sur ${new Intl.NumberFormat('fr-FR').format(max)} caractères`,
     colonnes: {
