@@ -1659,7 +1659,7 @@ carte à visuel (sa photo, ou une couleur et une icône par type), prix, progres
 dès qu'elle est atteinte ; l'historique avec des statuts en couleur ; une bande givrée sous la
 barre d'état une fois le haut dépassé. La mention « Récompenses provisoires » ne s'affiche plus
 dans l'application : Rebecca la voit dans son espace. Aussi : une adresse e-mail invalide dit
-qu'elle l'est, au lieu d'accuser la connexion. **Build 48.**
+qu'elle l'est, au lieu d'accuser la connexion. **Build 48 est envoyé.** Prochain numéro : 49.
 
 ## Next
 
