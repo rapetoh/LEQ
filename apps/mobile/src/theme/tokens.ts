@@ -25,6 +25,12 @@ export const couleurs = {
   neutreDoux: '#ECE8E1',
   vert: '#2c7a4b',
   rouge: '#c2410c',
+  // A green and an orange that read on bleu nuit, for chips: the two above are drawn for a light
+  // page and go muddy on the dark one.
+  vertSurNuit: '#8FD9AE',
+  vertSurNuitFond: 'rgba(95, 184, 132, 0.18)',
+  orangeSurNuit: '#FFA36E',
+  orangeSurNuitFond: 'rgba(255, 94, 1, 0.2)',
   blanc: '#FFFFFF',
 } as const
 

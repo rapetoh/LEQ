@@ -24,6 +24,8 @@ export interface ConsommationTexte {
   jetons_caches: number
   jetons_sortie: number
   appels: number
+  /** The model, where it differs from Rétor's: the debrief is written by a larger one. */
+  modele?: string
 }
 
 export interface ConsommationVoix {

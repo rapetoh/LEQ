@@ -78,7 +78,7 @@ export interface ContexteAdversaire {
   these: string
   ton: string
   /** The debate so far, oldest first. */
-  tours: ReadonlyArray<{ locuteur: 'utilisateur' | 'retor'; texte: string }>
+  tours: ReadonlyArray<{ numero?: number; locuteur: 'utilisateur' | 'retor'; texte: string }>
   /** What the model consumed for this answer, once per call. */
   surConsommation?: (partie: ConsommationTexte) => void
 }
@@ -101,15 +101,41 @@ export interface ContexteAdversaire {
 export interface Adversaire {
   readonly nom: string
   repondre(contexte: ContexteAdversaire): Promise<string>
+  /** The model that writes the note, kept with what it consumed so its cost reads right. */
+  readonly modeleDebrief?: string
   /** The end-of-debate note, written from the transcript and never from the audio (chapter 2). */
-  debriefer(contexte: ContexteAdversaire): Promise<Debrief>
+  debriefer(contexte: ContexteDebrief): Promise<Debrief>
+}
+
+/** A turn as the debrief reads it: numbered, so a moment can point back at it. */
+export interface TourDebrief {
+  numero: number
+  locuteur: 'utilisateur' | 'retor'
+  texte: string
+}
+
+export interface ContexteDebrief extends ContexteAdversaire {
+  tours: readonly TourDebrief[]
+}
+
+/** One moment of the debate, quoted from the turn it comes from (DebriefSchema in the domain). */
+export interface MomentDebrief {
+  genre: 'force' | 'a_reprendre'
+  titre: string
+  tour: number
+  citation: string
+  explication: string
 }
 
 export interface Debrief {
-  /** Two or three moments that mattered, quoted from the transcript. */
-  moments: string[]
+  /** One sentence on the whole debate. */
+  bilan: string
+  /** Who argued better, with the reason. Null when the person said too little to judge. */
+  verdict: { vainqueur: 'personne' | 'retor' | 'egalite'; raison: string } | null
+  /** Two or three moments, each quoted from the transcript. */
+  moments: MomentDebrief[]
   /** The one thing to work on next. */
-  axe: string
+  levier: { titre: string; conseil: string } | null
   /** Written by a stubbed opponent, while the providers are not wired. */
   provisoire: boolean
 }
@@ -211,14 +237,10 @@ export class AdversaireStub implements Adversaire {
     return `Contre-argument ${tour} sur « ${contexte.these} », ton ${contexte.ton}.`
   }
 
-  async debriefer(_contexte: ContexteAdversaire): Promise<Debrief> {
+  async debriefer(_contexte: ContexteDebrief): Promise<Debrief> {
     // No invented moments: they would be the stub's own transcript, which reads as a bug. The
     // screen says the debrief is provisional and shows nothing it would have to make up.
-    return {
-      moments: [],
-      axe: '',
-      provisoire: true,
-    }
+    return { bilan: '', verdict: null, moments: [], levier: null, provisoire: true }
   }
 }
 

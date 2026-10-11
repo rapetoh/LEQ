@@ -8,6 +8,8 @@ import {
 } from '@leq/domaine'
 import pg from 'pg'
 import type { Mesures, RegleCritere, Transcription } from './contrat.js'
+import { versStockage } from './debat/debrief.js'
+import type { Debrief } from './debat/fournisseurs.js'
 
 const { Pool } = pg
 export type { Pool, PoolClient } from 'pg'
@@ -1151,18 +1153,14 @@ export async function debriefDejaEcrit(ex: Executeur, debatId: string): Promise<
   return rows[0]?.['fait'] === true
 }
 
+/** Writes the note whole, in the second shape of `DebriefSchema` (docs/DATA-MODEL.md). */
 export async function enregistrerDebrief(
   ex: Executeur,
   debatId: string,
-  moments: readonly string[],
-  axe: string,
-  provisoire: boolean,
+  debrief: Debrief,
 ): Promise<void> {
-  await ex.query(
-    `update public.debats
-        set debrief = jsonb_build_object(
-              'moments', $2::jsonb, 'axe', $3::text, 'provisoire', $4::boolean)
-      where id = $1`,
-    [debatId, JSON.stringify(moments), axe, provisoire],
-  )
+  await ex.query(`update public.debats set debrief = $2::jsonb where id = $1`, [
+    debatId,
+    JSON.stringify(versStockage(debrief)),
+  ])
 }

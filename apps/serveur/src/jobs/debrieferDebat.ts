@@ -45,7 +45,13 @@ export function creerHandlerDebrieferDebat(deps: DependancesDebrief): HandlerJob
     if (debat.tours.length === 0) {
       // The screen reads "no note yet" as "still being written" and polls. Writing the empty
       // note is what ends that: a debate with nothing in it has nothing to say, and says so.
-      await enregistrerDebrief(deps.ex, debatId, [], '', false)
+      await enregistrerDebrief(deps.ex, debatId, {
+        bilan: '',
+        verdict: null,
+        moments: [],
+        levier: null,
+        provisoire: false,
+      })
       journal.info('debat sans aucun tour, debriefing vide ecrit')
       return
     }
@@ -55,14 +61,19 @@ export function creerHandlerDebrieferDebat(deps: DependancesDebrief): HandlerJob
       jetons_caches: 0,
       jetons_sortie: 0,
       appels: 0,
+      ...(deps.adversaire.modeleDebrief ? { modele: deps.adversaire.modeleDebrief } : {}),
     }
     const debrief = await deps.adversaire.debriefer({
       these: debat.these,
       ton: debat.ton,
-      tours: debat.tours.map((tour) => ({ locuteur: tour.locuteur, texte: tour.texte })),
+      tours: debat.tours.map((tour) => ({
+        numero: tour.numero,
+        locuteur: tour.locuteur,
+        texte: tour.texte,
+      })),
       surConsommation: (partie) => ajouterTexte(consommation, partie),
     })
-    await enregistrerDebrief(deps.ex, debatId, debrief.moments, debrief.axe, debrief.provisoire)
+    await enregistrerDebrief(deps.ex, debatId, debrief)
     if (consommation.appels > 0) await ajouterConsommationDebrief(deps.ex, debatId, consommation)
     journal.info({ moments: debrief.moments.length }, 'debriefing ecrit')
   }

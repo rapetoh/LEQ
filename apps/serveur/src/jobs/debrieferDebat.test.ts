@@ -16,7 +16,13 @@ function reponse(rows: unknown[]) {
 
 /** A database that holds one debate with two turns and no note yet. */
 function depot(options: { fait?: boolean; tours?: unknown[]; existe?: boolean } = {}) {
-  const ecrits: Array<{ moments: unknown; axe: unknown; provisoire: unknown }> = []
+  const ecrits: Array<{
+    moments: unknown
+    provisoire: unknown
+    verdict: unknown
+    phrases: unknown
+    axe: unknown
+  }> = []
   const lues: string[] = []
   const ex: Executeur = {
     async query(text: string, values?: unknown[]) {
@@ -36,7 +42,14 @@ function depot(options: { fait?: boolean; tours?: unknown[]; existe?: boolean } 
         )
       }
       if (text.includes('set debrief')) {
-        ecrits.push({ moments: values?.[1], axe: values?.[2], provisoire: values?.[3] })
+        const note = JSON.parse(String(values?.[1])) as Record<string, unknown>
+        ecrits.push({
+          moments: note['moments_cites'],
+          provisoire: note['provisoire'],
+          verdict: note['verdict'],
+          phrases: note['moments'],
+          axe: note['axe'],
+        })
         return reponse([])
       }
       throw new Error(`requête inattendue: ${text}`)
@@ -52,15 +65,29 @@ describe('debriefer_debat', () => {
     // over and not about whatever the stub happens to answer.
     const adversaire = new AdversaireStub()
     vi.spyOn(adversaire, 'debriefer').mockImplementation(async (contexteDebrief) => ({
+      bilan: '',
+      verdict: null,
       moments: contexteDebrief.tours
         .filter((t) => t.locuteur === 'utilisateur')
-        .map((t) => t.texte),
-      axe: 'Travaille tes silences.',
+        .map((t) => ({
+          genre: 'force' as const,
+          titre: 'Tu as tenu',
+          tour: t.numero,
+          citation: t.texte,
+          explication: 'Une explication.',
+        })),
+      levier: { titre: 'Répondre', conseil: 'Réponds.' },
       provisoire: false,
     }))
     await creerHandlerDebrieferDebat({ ex, adversaire })(job, contexte)
     expect(ecrits).toHaveLength(1)
-    expect(JSON.parse(String(ecrits[0]?.moments))).toEqual(['Le hasard fait beaucoup.'])
+    // Numbered as in the database, so a moment points at the right turn of the transcript.
+    expect(ecrits[0]?.moments).toEqual([
+      expect.objectContaining({ tour: 1, citation: 'Le hasard fait beaucoup.' }),
+    ])
+    // A phone on an older build reads these two, and nothing else.
+    expect(ecrits[0]?.phrases).toEqual(['Une explication.'])
+    expect(ecrits[0]?.axe).toBe('Réponds.')
     // Nothing in the chain ever reaches for a recording, because there is none.
     expect(lues.some((requete) => /audio|chemin/i.test(requete))).toBe(false)
   })
@@ -71,7 +98,7 @@ describe('debriefer_debat', () => {
     const { ex, ecrits } = depot()
     await creerHandlerDebrieferDebat({ ex, adversaire: new AdversaireStub() })(job, contexte)
     expect(ecrits[0]?.provisoire).toBe(true)
-    expect(JSON.parse(String(ecrits[0]?.moments))).toEqual([])
+    expect(ecrits[0]?.moments).toEqual([])
   })
 
   it('leaves a debate that already has its note alone', async () => {
@@ -86,7 +113,8 @@ describe('debriefer_debat', () => {
     const { ex, ecrits } = depot({ tours: [] })
     await creerHandlerDebrieferDebat({ ex, adversaire: new AdversaireStub() })(job, contexte)
     expect(ecrits).toHaveLength(1)
-    expect(JSON.parse(String(ecrits[0]?.moments))).toEqual([])
+    expect(ecrits[0]?.moments).toEqual([])
+    expect(ecrits[0]?.verdict).toBeNull()
   })
 
   it('writes nothing for a debate that is gone', async () => {

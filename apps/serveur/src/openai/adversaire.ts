@@ -4,7 +4,13 @@
 // whole transcript goes in every time, oldest turn first, and the model is told to take the last
 // thing the person said and push back on that, in a tone Rebecca chose from four.
 import { lireUsageChat } from '../debat/consommation.js'
-import type { Adversaire, ContexteAdversaire, Debrief } from '../debat/fournisseurs.js'
+import { aReecrire, assemblerDebrief, type DebriefBrut } from '../debat/debrief.js'
+import type {
+  Adversaire,
+  ContexteAdversaire,
+  ContexteDebrief,
+  Debrief,
+} from '../debat/fournisseurs.js'
 import {
   appelerJson,
   contientFormuleInterdite,
@@ -15,6 +21,11 @@ import {
 } from './client.js'
 
 const MODELE = 'gpt-4.1-mini'
+/**
+ * The note is a judgement read once per debate, where Rétor's answers are many and must be fast.
+ * The larger model costs about a cent more per debate and judges the arguments far better.
+ */
+const MODELE_DEBRIEF = 'gpt-4.1'
 
 const TONS: Record<string, string> = {
   ferme:
@@ -34,6 +45,7 @@ interface ReponseChat {
 
 export class AdversaireOpenAI implements Adversaire {
   readonly nom = `openai:${MODELE}`
+  readonly modeleDebrief = MODELE_DEBRIEF
 
   constructor(private readonly config: ConfigOpenAI) {}
 
@@ -86,77 +98,130 @@ ${REGLES_ECRITURE}`
     return texte
   }
 
-  async debriefer(contexte: ContexteAdversaire): Promise<Debrief> {
+  async debriefer(contexte: ContexteDebrief): Promise<Debrief> {
     const transcription = contexte.tours
-      .map((tour) => `${tour.locuteur === 'retor' ? 'Rétor' : 'La personne'} : ${tour.texte}`)
+      .map(
+        (tour) =>
+          `[${tour.numero}] ${tour.locuteur === 'retor' ? 'Rétor' : 'La personne'} : ${tour.texte}`,
+      )
       .join('\n')
-    const systeme = `Tu relis la transcription d'un débat d'entraînement à l'oral. La personne contredisait la thèse « ${contexte.these} » face à Rétor.
-Tu écris un court débrief pour la personne, sur ce qu'elle a dit et rien d'autre : jamais sur sa voix, jamais sur son débit, tu n'as pas entendu l'audio.
-Deux ou trois moments qui ont compté, cités ou paraphrasés de près, en une phrase chacun. Puis un seul axe de travail, concret, que la personne peut appliquer au prochain débat.
-
-${REGLES_ECRITURE}`
-    const lu = await appelerJson<ReponseChat>(
-      this.config,
-      '/v1/chat/completions',
-      {
-        model: MODELE,
-        temperature: 0.4,
-        messages: [
-          { role: 'system', content: systeme },
-          { role: 'user', content: transcription },
-        ],
-        response_format: {
-          type: 'json_schema',
-          json_schema: {
-            name: 'debrief',
-            strict: true,
-            schema: {
-              type: 'object',
-              additionalProperties: false,
-              required: ['moments', 'axe'],
-              properties: {
-                moments: { type: 'array', minItems: 1, maxItems: 3, items: { type: 'string' } },
-                axe: { type: 'string' },
-              },
-            },
-          },
-        },
-      },
-      45_000,
-    )
-    contexte.surConsommation?.(lireUsageChat(lu.usage))
-    const brut = lu.choices?.[0]?.message?.content ?? '{}'
-    const lu2 = JSON.parse(brut) as { moments?: unknown; axe?: unknown }
-    // A moment that carries a banned shape is dropped: the list is optional. The axe is the one
-    // sentence the person keeps, so it gets one rewrite, and ships as it is if that fails too.
-    const moments = Array.isArray(lu2.moments)
-      ? lu2.moments
-          .filter((m): m is string => typeof m === 'string' && m.trim() !== '')
-          .map((m) => redresserApostrophes(m.trim()))
-          .filter((m) => !contientFormuleInterdite(m))
-      : []
-    let axe = typeof lu2.axe === 'string' ? redresserApostrophes(lu2.axe.trim()) : ''
-    if (axe !== '' && contientFormuleInterdite(axe)) {
-      const relu = await appelerJson<ReponseChat>(
+    const systeme = consigneDebrief(contexte.these)
+    const messages = [
+      { role: 'system', content: systeme },
+      { role: 'user', content: transcription },
+    ]
+    const appeler = async (suite: Array<{ role: string; content: string }>) => {
+      const lu = await appelerJson<ReponseChat>(
         this.config,
         '/v1/chat/completions',
         {
-          model: MODELE,
+          model: MODELE_DEBRIEF,
           temperature: 0.3,
-          max_tokens: 120,
-          messages: [
-            { role: 'system', content: systeme },
-            { role: 'user', content: transcription },
-            { role: 'assistant', content: axe },
-            { role: 'user', content: CORRECTION_FORMULE },
-          ],
+          messages: suite,
+          response_format: { type: 'json_schema', json_schema: SCHEMA_DEBRIEF },
         },
-        20_000,
+        60_000,
       )
-      contexte.surConsommation?.(lireUsageChat(relu.usage))
-      const corrige = redresserApostrophes(relu.choices?.[0]?.message?.content?.trim() ?? '')
-      if (corrige !== '') axe = corrige
+      contexte.surConsommation?.(lireUsageChat(lu.usage))
+      const brut = lu.choices?.[0]?.message?.content ?? '{}'
+      return { brut, lu: JSON.parse(brut) as DebriefBrut }
     }
-    return { moments, axe, provisoire: false }
+
+    let { brut, lu } = await appeler(messages)
+    // The prompt bans the shapes of docs/STRINGS.md and the model writes them anyway, often
+    // enough to matter. One rewrite of the whole note; what still carries one is then dropped
+    // sentence by sentence in `assemblerDebrief`.
+    if (aReecrire(lu)) {
+      const relu = await appeler([
+        ...messages,
+        { role: 'assistant', content: brut },
+        { role: 'user', content: CORRECTION_DEBRIEF },
+      ])
+      brut = relu.brut
+      lu = relu.lu
+    }
+    return assemblerDebrief(lu, contexte.tours)
   }
+}
+
+/** Written for the person who just debated, judged on the text alone. */
+function consigneDebrief(these: string): string {
+  return `Tu relis la transcription écrite d'un débat d'entraînement à l'oral, dans l'application LEQ. Rétor défendait la thèse « ${these} ». La personne la contredisait. Chaque tour est numéroté entre crochets.
+
+Tu écris le débrief que la personne lit à la fin du débat. Tu juges ce qu'elle a dit : ses arguments, ses réponses aux objections, la façon dont elle a tenu ou lâché sa position. Tu n'as pas entendu l'audio, donc jamais un mot sur sa voix, son débit, ses hésitations ou ses mots béquilles.
+
+Tout ce que tu affirmes sur ce que la personne a fait ou n'a pas fait doit être vrai au regard de toute la transcription. Avant d'écrire qu'elle n'a pas répondu à quelque chose, vérifie ses tours suivants : si elle y a répondu plus tard, même en partie, dis-le autrement ou choisis un autre moment. La personne connaît son débat : un reproche faux lui fait perdre confiance dans tout le reste.
+
+1. bilan : une phrase sur l'ensemble du débat, qui dit un fait précis et vrai sur ce que la personne a fait.
+
+2. verdict : qui a le mieux argumenté, d'après le texte seul.
+- « personne » : ses arguments principaux sont restés debout et elle a répondu aux objections principales de Rétor.
+- « retor » : elle a laissé sans réponse une objection importante, a cédé du terrain sans rien obtenir en échange, ou s'est éloignée de la thèse.
+- « egalite » : chacun a laissé des points importants sans réponse, à peu près autant.
+Rétor ne concède jamais, c'est son rôle : son obstination ne compte pas en sa faveur. Tu juges la solidité des arguments et des réponses, jamais la longueur des tours ni l'aplomb.
+raison : une phrase qui nomme le point qui a fait la différence.
+
+3. moments : deux ou trois moments du débat, dans l'ordre où ils sont arrivés.
+- genre : « force » pour un moment où la personne a marqué un point, « a_reprendre » pour un moment qu'elle gagnerait à refaire autrement. Au moins un de chaque quand le débat en contient ; un débat sans vraie faiblesse n'a que des forces, et l'inverse.
+- titre : quatre à six mots, une phrase complète avec un verbe, adressée à la personne, par exemple « Tu as gagné du terrain » ou « Tu as laissé passer l'objection ».
+- tour : le numéro du tour d'où vient la citation.
+- citation : des mots du tour recopiés exactement, sans rien changer, quinze mots au plus, sans guillemets. Cite de préférence la personne ; pour un moment à reprendre, tu peux citer l'objection de Rétor restée sans réponse.
+- explication : une phrase qui dit pourquoi ce moment a compté, ou ce qu'elle aurait pu répondre à la place.
+
+4. levier : la seule chose à travailler au prochain débat, tirée de ce débat-ci.
+- titre : trois à six mots, qui commencent par un verbe à l'infinitif, par exemple « Répondre avant de relancer ».
+- conseil : une ou deux phrases concrètes, que la personne peut appliquer dès le prochain débat.
+
+${REGLES_ECRITURE}`
+}
+
+const CORRECTION_DEBRIEF =
+  "Une ou plusieurs phrases que tu as écrites contiennent une construction interdite : une phrase qui nie le contraire de ce qu'elle affirme (« X, pas Y », « ce n'est pas X, c'est Y »), un « Voici », une entrée en conversation, un tiret ou un point d'exclamation. Réécris ces phrases-là sans cela, en phrases plates, et renvoie tout le débrief. Ne touche pas aux citations."
+
+const SCHEMA_DEBRIEF = {
+  name: 'debrief',
+  strict: true,
+  schema: {
+    type: 'object',
+    additionalProperties: false,
+    required: ['bilan', 'verdict', 'moments', 'levier'],
+    properties: {
+      bilan: { type: 'string' },
+      verdict: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['vainqueur', 'raison'],
+        properties: {
+          vainqueur: { type: 'string', enum: ['personne', 'retor', 'egalite'] },
+          raison: { type: 'string' },
+        },
+      },
+      moments: {
+        type: 'array',
+        minItems: 1,
+        maxItems: 3,
+        items: {
+          type: 'object',
+          additionalProperties: false,
+          required: ['genre', 'titre', 'tour', 'citation', 'explication'],
+          properties: {
+            genre: { type: 'string', enum: ['force', 'a_reprendre'] },
+            titre: { type: 'string' },
+            tour: { type: 'integer' },
+            citation: { type: 'string' },
+            explication: { type: 'string' },
+          },
+        },
+      },
+      levier: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['titre', 'conseil'],
+        properties: {
+          titre: { type: 'string' },
+          conseil: { type: 'string' },
+        },
+      },
+    },
+  },
 }

@@ -60,14 +60,67 @@ export function consommeUneSession(issue: IssueDebat | null): boolean {
   return issue !== null && issue !== 'interrompue_par_nous'
 }
 
-/** The note at the end of a debate (E4), written from the transcript and never from audio. */
+/** A moment that worked, or one to take again. */
+export const GENRES_MOMENT_DEBRIEF = ['force', 'a_reprendre'] as const
+export const GenreMomentDebriefSchema = z.enum(GENRES_MOMENT_DEBRIEF)
+export type GenreMomentDebrief = z.infer<typeof GenreMomentDebriefSchema>
+
+/**
+ * One moment of the debate: what kind it is, a short title, the words quoted from the
+ * transcript with the number of the turn they come from, and one sentence on why it counted.
+ */
+export const MomentDebriefSchema = z.object({
+  genre: GenreMomentDebriefSchema,
+  titre: z.string(),
+  tour: z.int().positive(),
+  citation: z.string(),
+  explication: z.string(),
+})
+export type MomentDebrief = z.output<typeof MomentDebriefSchema>
+
+/**
+ * Who argued better, read from the transcript by the model. The person contradicts the thesis,
+ * Rétor defends it. Automatic, and the screen says so (chapter 11 on automatic verdicts).
+ */
+export const VAINQUEURS_DEBAT = ['personne', 'retor', 'egalite'] as const
+export const VainqueurDebatSchema = z.enum(VAINQUEURS_DEBAT)
+export type VainqueurDebat = z.infer<typeof VainqueurDebatSchema>
+
+export const VerdictDebatSchema = z.object({
+  vainqueur: VainqueurDebatSchema,
+  raison: z.string(),
+})
+export type VerdictDebat = z.output<typeof VerdictDebatSchema>
+
+/** The one thing to work on: a short title, then how. */
+export const LevierDebriefSchema = z.object({
+  titre: z.string(),
+  conseil: z.string(),
+})
+export type LevierDebrief = z.output<typeof LevierDebriefSchema>
+
+/**
+ * The note at the end of a debate (E4), written from the transcript and never from audio.
+ *
+ * Two shapes are stored. The first (until 2026-10-11) wrote each moment as one sentence and the
+ * thing to work on as `axe`; it read as the debate played back, with nothing on what worked or
+ * who won. The second adds `bilan`, `verdict`, `moments_cites` (titled and quoted) and `levier`,
+ * and still fills `moments` and `axe` with plain sentences: a phone has no update but a new
+ * build, and one that only knows the first shape keeps showing a readable note.
+ */
 export const DebriefSchema = z.object({
+  /** One sentence on the whole debate. Empty on the first shape. */
+  bilan: z.string().default(''),
+  /** Null on the first shape, and when the person said too little to judge. */
+  verdict: VerdictDebatSchema.nullable().default(null),
+  /** One sentence per moment, on both shapes. */
   moments: z.array(z.string()),
-  axe: z.string(),
-  /**
-   * Written by a stubbed opponent, while the providers are not wired. Debriefs already stored
-   * without the field are real ones, hence the default.
-   */
+  /** The same moments, titled and quoted. Empty on the first shape. */
+  moments_cites: z.array(MomentDebriefSchema).default([]),
+  /** The thing to work on, as one sentence, on both shapes. */
+  axe: z.string().default(''),
+  /** The thing to work on, titled. Null on the first shape. */
+  levier: LevierDebriefSchema.nullable().default(null),
   provisoire: z.boolean().default(false),
 })
 export type Debrief = z.output<typeof DebriefSchema>
