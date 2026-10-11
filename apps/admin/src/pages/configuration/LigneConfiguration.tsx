@@ -40,6 +40,7 @@ export function LigneConfiguration({
   const libelle = texte?.libelle ?? ligne.description
   const unite = uniteImposee ?? texte?.unite ?? null
   const liste = AFFICHAGE[ligne.cle]?.liste === true
+  const long = AFFICHAGE[ligne.cle]?.long === true
 
   const changer = (valeur: Saisie) => {
     onSaisie(
@@ -49,7 +50,11 @@ export function LigneConfiguration({
   }
 
   return (
-    <div className={styles.ligne} data-modifie={modifie ? 'true' : undefined}>
+    <div
+      className={styles.ligne}
+      data-modifie={modifie ? 'true' : undefined}
+      data-long={long ? 'true' : undefined}
+    >
       <div className={styles.libelle}>
         <label htmlFor={idChamp} className={styles.description}>
           {libelle}
@@ -66,6 +71,21 @@ export function LigneConfiguration({
             disabled={desactive}
             onChange={changer}
           />
+        ) : long ? (
+          <>
+            <textarea
+              id={idChamp}
+              className="champ"
+              rows={14}
+              value={String(courante)}
+              aria-invalid={erreur !== null}
+              disabled={desactive}
+              onChange={(e) => changer(e.target.value)}
+            />
+            <p className={styles.compteur}>
+              {fr.configuration.caracteres(String(courante).length, 8000)}
+            </p>
+          </>
         ) : liste ? (
           <textarea
             id={idChamp}

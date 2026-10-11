@@ -40,6 +40,7 @@ const CLES_PAR_SECTION: Record<Exclude<Section, 'autres'>, readonly string[]> = 
     'duree_duel_heures',
     'plafond_duree_duel_gratuit_s',
     'plafond_duree_duel_complet_s',
+    'reglement_concours',
   ],
   faceAFace: ['reprise_debat_minutes', 'silence_fin_tour_debat_ms'],
   annonces: ['plafond_annonces_par_mois'],
@@ -64,14 +65,18 @@ export const CLES_RETIREES: readonly string[] = [
 /**
  * How a stored number is shown: `facteur` turns the stored unit into the one people use (hours
  * into days, milliseconds into seconds, a share into a percentage). A list is edited as words
- * separated by commas, never as JSON.
+ * separated by commas, never as JSON. A long text takes the whole width of the row.
  */
-export const AFFICHAGE: Readonly<Record<string, { facteur?: number; liste?: boolean }>> = {
+export const AFFICHAGE: Readonly<
+  Record<string, { facteur?: number; liste?: boolean; long?: boolean }>
+> = {
   purge_anonymes_heures: { facteur: 1 / 24 },
   silence_fin_tour_debat_ms: { facteur: 1 / 1000 },
   poids_jugement: { facteur: 100 },
   poids_mesure: { facteur: 100 },
   mots_bequilles: { liste: true },
+  // A document, not a value: written over several paragraphs, read across the whole row.
+  reglement_concours: { long: true },
 }
 
 export function sectionDeCle(cle: string): Section {

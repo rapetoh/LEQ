@@ -116,7 +116,9 @@ export const fr = {
 
   configuration: {
     titre: 'Configuration',
-    intro: "Une modification s'applique au prochain lancement de l'application.",
+    intro: "Une modification s'applique dès qu'elle est enregistrée.",
+    caracteres: (n: number, max: number) =>
+      `${new Intl.NumberFormat('fr-FR').format(n)} sur ${new Intl.NumberFormat('fr-FR').format(max)} caractères`,
     colonnes: {
       cle: 'Clé',
       description: 'Description',
@@ -215,6 +217,10 @@ export const fr = {
         unite: 'secondes',
       },
       plafond_annonces_par_mois: { libelle: 'Annonces au maximum', unite: 'par mois' },
+      reglement_concours: {
+        libelle: 'Règlement des semaines avec un prix',
+        aide: "Vide, aucun prix ne s'affiche dans l'application. Rempli, il s'ouvre depuis le lien \u00ab\u202fRèglement\u202f\u00bb sous le prix de la semaine.",
+      },
       lien_reservation_rebecca: {
         libelle: 'Page de réservation',
         aide: "Vide, la carte \u00ab\u202fUne heure en tête-à-tête\u202f\u00bb disparaît de l'application.",
