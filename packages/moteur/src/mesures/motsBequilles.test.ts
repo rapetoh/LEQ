@@ -58,4 +58,14 @@ describe('motsBequilles', () => {
     const mesure = mesurerMotsBequilles(mots, ['Voilà', 'enfin'], 60)
     expect(mesure.par_type).toEqual({ Voilà: 1, enfin: 1 })
   })
+
+  it('reads every spelling of the hesitation as « euh », and leaves « eu » alone', () => {
+    const mots = construireMots(
+      ['Alors,', 'heu,', 'je', 'pense', 'euuh', 'que', "j'ai", 'eu', 'Heu', 'raison.'].map(
+        (mot, i) => [mot, i, i + 0.4] as const,
+      ),
+    )
+    const mesure = mesurerMotsBequilles(mots, ['euh'], 60)
+    expect(mesure.par_type).toEqual({ euh: 3 })
+  })
 })

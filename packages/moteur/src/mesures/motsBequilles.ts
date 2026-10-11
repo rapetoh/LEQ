@@ -42,6 +42,18 @@ interface Entree {
   jetons: string[]
 }
 
+/**
+ * Whisper writes the French hesitation « heu » about as often as « euh », and stretches it
+ * (« euuh », « heuu »): without a prompt it wrote « heu » every time, and since « heu » is in no
+ * filler list, no hesitation was ever counted (found 2026-10-11). Every spelling of it is read as
+ * « euh ». « eu » alone is left alone: it is the participle of « avoir ».
+ */
+const HESITATION = /^(?:h?eu+h+|heu+)$/u
+
+export function uniformiserHesitation(jeton: string): string {
+  return HESITATION.test(jeton) ? 'euh' : jeton
+}
+
 export function mesurerMotsBequilles(
   mots: readonly MotTranscrit[],
   listeBequilles: readonly string[],
@@ -54,7 +66,7 @@ export function mesurerMotsBequilles(
 
   // One normalised token per transcript word; an elided word ("l'idée") keeps its space so it
   // can never match a filler entry, which is the intended behaviour.
-  const jetons = mots.map((m) => normaliserMot(m.mot))
+  const jetons = mots.map((m) => uniformiserHesitation(normaliserMot(m.mot)))
   const occurrences: OccurrenceBequille[] = []
   const par_type: Record<string, number> = {}
 

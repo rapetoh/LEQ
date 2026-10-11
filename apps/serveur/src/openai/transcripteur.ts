@@ -8,6 +8,15 @@ import type { Transcription } from '../contrat.js'
 import type { EntreeTranscription, Transcripteur } from '../transcription/transcripteur.js'
 import { appeler, type ConfigOpenAI } from './client.js'
 
+/**
+ * Whisper cleans speech up unless the prompt is written the way people really speak: it left out
+ * or wrote « heu » for every « euh » until 2026-10-11, and a speaking app that cannot hear the
+ * hesitation counts nothing that matters. A prompt in the disfluent style is how OpenAI says to
+ * keep them; it changes how what was said is written, not what was said.
+ */
+export const PROMPT_HESITATIONS =
+  'Euh, alors, bon, du coup, euh, je pense que, euh, en fait, voilà, hein, ben, tu vois.'
+
 interface ReponseVerbose {
   text?: string
   words?: Array<{ word: string; start: number; end: number }>
@@ -22,6 +31,7 @@ export class TranscripteurOpenAI implements Transcripteur {
     const corps = new FormData()
     corps.append('model', 'whisper-1')
     corps.append('language', entree.langue)
+    corps.append('prompt', PROMPT_HESITATIONS)
     corps.append('response_format', 'verbose_json')
     corps.append('timestamp_granularities[]', 'word')
     corps.append(
