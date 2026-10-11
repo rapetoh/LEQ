@@ -1886,6 +1886,16 @@ défi vocal sur les silences), sans rien créer dans la banque de Rebecca.
 **Build 53** (les défis redessinés) est archivé ; l'envoi passe par l'Organizer de Xcode, qui
 ne peut pas tourner tant que l'écran du Mac est verrouillé.
 
+## La coquille de l'admin, refaite (2026-10-11)
+
+Roch : -30/10 pour l'espace d'administration vu dans son ensemble (un menu rectangulaire qu'on ne
+peut pas replier, rien pour un petit écran). Le menu est une carte arrondie qui flotte, se replie
+à ses icônes (choix gardé dans le navigateur, replié d'office sous 1240 px), et range les pages
+par ce qu'on y fait (`apps/admin/src/navigation.ts`, une seule liste pour le menu, la recherche et
+le chemin). Au-dessus de la page : le chemin, et « Aller à une page » (⌘K). Sous 900 px, le menu
+est un tiroir. Vérifié à 1440, 1100, 768 et 390 px, sans défilement horizontal sur l'accueil, la
+configuration, les utilisateurs, les exercices et les défis.
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites sont levées sur le projet hébergé pour
