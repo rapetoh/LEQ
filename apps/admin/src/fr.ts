@@ -523,17 +523,17 @@ export const fr = {
 
   abonnements: {
     titre: 'Les abonnements',
-    intro:
-      "Qui paie, quand, et combien chaque mois. Les paiements passent par l'App Store et Google Play.",
+    intro: "Les paiements passent par l'App Store et Google Play.",
+    rien: 'Aucun abonnement payant pour le moment.',
+    achatsFermes: "Les achats ne sont pas encore ouverts dans l'application.",
     erreurChargement: 'Impossible de charger les abonnements.',
     actifs: {
       titre: "Aujourd'hui",
-      intro: 'Les personnes sur une formule payante en ce moment.',
       total: 'Abonnements actifs',
     },
     mois: {
-      titre: 'Mois par mois',
-      intro: 'Les douze derniers mois. Un remboursement compte en négatif dans le montant.',
+      titre: 'Les douze derniers mois',
+      intro: 'Un remboursement compte en négatif dans le montant.',
       vide: 'Aucun paiement sur les douze derniers mois.',
       mois: 'Mois',
       nouveaux: 'Nouveaux abonnés',
@@ -545,7 +545,6 @@ export const fr = {
     },
     derniers: {
       titre: 'Les derniers paiements',
-      intro: 'Les cinquante derniers, du plus récent au plus ancien.',
       vide: 'Aucun paiement pour le moment.',
       date: 'Date',
       personne: 'Personne',

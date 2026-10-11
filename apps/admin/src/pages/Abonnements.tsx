@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { Echec, Squelette, Vide } from '../composants/Etats'
 import { fr } from '../fr'
+import { chargerFormules, cleRequeteFormules } from '../services/formules'
 import {
   chargerResumeAbonnements,
   cleRequeteAbonnements,
@@ -26,6 +27,9 @@ const formaterDate = (iso: string) =>
 /** Who is on a paid tier, what came in each month, and the last payments one by one. */
 export function Abonnements() {
   const resume = useQuery({ queryKey: cleRequeteAbonnements, queryFn: chargerResumeAbonnements })
+  // A purchase needs a store product on a paid formula; without one, nothing can arrive here.
+  const formules = useQuery({ queryKey: cleRequeteFormules, queryFn: chargerFormules })
+  const achatsOuverts = (formules.data ?? []).some((f) => f.actif && f.produit_store)
   const a = fr.abonnements
 
   return (
@@ -39,6 +43,12 @@ export function Abonnements() {
         <Squelette lignes={4} />
       ) : resume.isError ? (
         <Echec titre={a.erreurChargement} detail={resume.error.message} />
+      ) : resume.data.actifs.total === 0 && resume.data.derniers.length === 0 ? (
+        <Vide
+          marque="€"
+          titre={a.rien}
+          texte={formules.isSuccess && !achatsOuverts ? a.achatsFermes : undefined}
+        />
       ) : (
         <Contenu resume={resume.data} />
       )}
@@ -55,12 +65,14 @@ function Contenu({ resume }: { resume: ResumeAbonnements }) {
     <>
       <section aria-labelledby="titre-actifs" className={styles.section}>
         <h2 id="titre-actifs">{a.actifs.titre}</h2>
-        <p className={styles.sousTitre}>{a.actifs.intro}</p>
         <div className={styles.chiffres}>
           <Chiffre valeur={resume.actifs.total} libelle={a.actifs.total} />
-          {resume.actifs.par_formule.map((f) => (
-            <Chiffre key={f.cle} valeur={f.actifs} libelle={f.nom} />
-          ))}
+          {/* With one paid formula, its count is the total: said once. */}
+          {resume.actifs.par_formule.length > 1
+            ? resume.actifs.par_formule.map((f) => (
+                <Chiffre key={f.cle} valeur={f.actifs} libelle={f.nom} />
+              ))
+            : null}
         </div>
       </section>
 
@@ -103,7 +115,6 @@ function Contenu({ resume }: { resume: ResumeAbonnements }) {
 
       <section aria-labelledby="titre-derniers" className={styles.section}>
         <h2 id="titre-derniers">{a.derniers.titre}</h2>
-        <p className={styles.sousTitre}>{a.derniers.intro}</p>
         {resume.derniers.length === 0 ? (
           <Vide marque="◆" titre={a.derniers.vide} />
         ) : (
