@@ -511,6 +511,26 @@ expression can judge.
 A screen that renders nothing but groups or formatted values is not listed, which is why the
 count is lower than the number of files.
 
+### When the simulator build will not start (2026-10-10)
+
+Three traps met in one evening, each looking like an app crash:
+
+- **A Debug build after a Release archive links against the wrong React core** (« Undefined
+  symbols: facebook::react::Sealable::Sealable() »). The archive swaps the prebuilt React core to
+  its Release flavour and leaves no `Pods/React-Core-prebuilt/.last_build_configuration`, so the
+  next Debug build assumes Debug and keeps Release. Write `Release` into that file and rebuild:
+  the build phase then swaps back.
+- **Expo's precompiled Debug modules crash at launch** in `ExpoViewProps` (`EXC_BAD_ACCESS` in
+  `Props::Props()`). For the simulator, compile them from source:
+  `cd ios && EXPO_USE_PRECOMPILED_MODULES=0 pod install`, then
+  `EXPO_USE_PRECOMPILED_MODULES=0 npx expo run:ios --no-install ...`. Release archives keep the
+  precompiled modules; they run on the phone.
+- **After a macOS update, no app launches on the simulator** (« Library not loaded:
+  /usr/lib/libSystem.B.dylib … no dyld cache »): the runtime's shared cache is keyed by the host
+  build. `xcrun simctl runtime dyld_shared_cache update com.apple.CoreSimulator.SimRuntime.iOS-27-0`,
+  then shut the device down and boot it again. Each failed launch opens a « LEQ quit
+  unexpectedly » window on the Mac's screen, so stop launching until it is fixed.
+
 ### An account with data, for the simulator
 
 `node supabase/tests/compte-ecrans.mjs` creates (or tops up) `ecrans.simulateur@example.com`:

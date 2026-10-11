@@ -1638,6 +1638,8 @@ au-dessus des meilleures applications du monde, pour chaque écran et chaque ét
 
 **Build 45 est envoyé** (Organizer, la ligne de commande ayant perdu le compte) avec ces changements. Prochain numéro : 46.
 
+**La barre d'onglets est en verre** (Liquid Glass sur iOS 26 et plus, flou système avant, `expo-glass-effect` et `expo-blur`) : le contenu défile visiblement derrière, comme dans les barres d'Apple. Elle était crème à 94 % d'opacité. Build 46.
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites sont levées sur le projet hébergé pour
