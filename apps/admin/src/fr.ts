@@ -68,18 +68,19 @@ export const fr = {
     attente: {
       titre: 'À traiter',
       rien: 'Tout est à jour.',
-      moderation: 'Prises à relire',
-      echanges: 'Récompenses à remettre',
-      demandes: 'Copies de données à envoyer',
+      moderation: (n: number) => (n === 1 ? 'Prise à relire' : 'Prises à relire'),
+      echanges: (n: number) => (n === 1 ? 'Récompense à remettre' : 'Récompenses à remettre'),
+      demandes: (n: number) =>
+        n === 1 ? 'Copie de données à envoyer' : 'Copies de données à envoyer',
     },
 
     semaine: {
       titre: 'Cette semaine',
       intro: 'Depuis lundi',
-      prises: 'Prises enregistrées',
-      personnes: 'Personnes qui ont parlé',
-      defisValides: 'Défis validés',
-      comptes: 'Nouveaux comptes',
+      prises: (n: number) => (n === 1 ? 'Prise enregistrée' : 'Prises enregistrées'),
+      personnes: (n: number) => (n === 1 ? 'Personne qui a parlé' : 'Personnes qui ont parlé'),
+      defisValides: (n: number) => (n === 1 ? 'Défi validé' : 'Défis validés'),
+      comptes: (n: number) => (n === 1 ? 'Nouveau compte' : 'Nouveaux comptes'),
     },
 
     etat: {
@@ -93,7 +94,7 @@ export const fr = {
       sujet: "Sujet de l'Arène",
       sujetJour: (texte: string, jour: number) => `${texte} · jour ${jour}`,
       sujetAucun: 'Aucun sujet en cours',
-      annonces: 'Annonces envoyées ce mois-ci',
+      annonces: 'Annonces du mois',
       annoncesValeur: (envoyees: number, plafond: number) => `${envoyees} sur ${plafond}`,
       grille: 'Ta grille',
       grillePubliee: 'Publiée',
@@ -104,11 +105,11 @@ export const fr = {
       titre: 'À écrire',
       intro: 'Remplace les textes provisoires par les tiens.',
       rien: 'Tous les textes sont les tiens.',
-      defis: 'Défis',
-      exercices: 'Exercices',
-      recompenses: 'Récompenses',
-      sujets: "Sujets de l'Arène",
-      theses: 'Thèses du face-à-face',
+      defis: (n: number) => (n === 1 ? 'Défi' : 'Défis'),
+      exercices: (n: number) => (n === 1 ? 'Exercice' : 'Exercices'),
+      recompenses: (n: number) => (n === 1 ? 'Récompense' : 'Récompenses'),
+      sujets: (n: number) => (n === 1 ? "Sujet de l'Arène" : "Sujets de l'Arène"),
+      theses: (n: number) => (n === 1 ? 'Thèse du face-à-face' : 'Thèses du face-à-face'),
     },
   },
 

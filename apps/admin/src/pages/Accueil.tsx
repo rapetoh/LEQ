@@ -55,19 +55,19 @@ function Contenu({ tableau }: { tableau: Tableau }) {
             icone="moderation"
             vers="/moderation"
             nombre={a_traiter.moderation}
-            libelle={fr.accueil.attente.moderation}
+            libelle={fr.accueil.attente.moderation(a_traiter.moderation)}
           />
           <File
             icone="echanges"
             vers="/echanges"
             nombre={a_traiter.echanges}
-            libelle={fr.accueil.attente.echanges}
+            libelle={fr.accueil.attente.echanges(a_traiter.echanges)}
           />
           <File
             icone="exports"
             vers="/exports"
             nombre={a_traiter.demandes_donnees}
-            libelle={fr.accueil.attente.demandes}
+            libelle={fr.accueil.attente.demandes(a_traiter.demandes_donnees)}
           />
         </div>
       </section>
@@ -76,10 +76,16 @@ function Contenu({ tableau }: { tableau: Tableau }) {
         <h2 id="titre-semaine">{fr.accueil.semaine.titre}</h2>
         <p className={styles.sousTitre}>{fr.accueil.semaine.intro}</p>
         <div className={styles.chiffres}>
-          <Chiffre valeur={semaine.prises} libelle={fr.accueil.semaine.prises} />
-          <Chiffre valeur={semaine.personnes} libelle={fr.accueil.semaine.personnes} />
-          <Chiffre valeur={semaine.defis_valides} libelle={fr.accueil.semaine.defisValides} />
-          <Chiffre valeur={semaine.comptes} libelle={fr.accueil.semaine.comptes} />
+          <Chiffre valeur={semaine.prises} libelle={fr.accueil.semaine.prises(semaine.prises)} />
+          <Chiffre
+            valeur={semaine.personnes}
+            libelle={fr.accueil.semaine.personnes(semaine.personnes)}
+          />
+          <Chiffre
+            valeur={semaine.defis_valides}
+            libelle={fr.accueil.semaine.defisValides(semaine.defis_valides)}
+          />
+          <Chiffre valeur={semaine.comptes} libelle={fr.accueil.semaine.comptes(semaine.comptes)} />
         </div>
       </section>
 
@@ -135,35 +141,35 @@ function Contenu({ tableau }: { tableau: Tableau }) {
             icone="defis"
             vers="/defis"
             nombre={a_ecrire.defis}
-            libelle={fr.accueil.ecrire.defis}
+            libelle={fr.accueil.ecrire.defis(a_ecrire.defis)}
             calme
           />
           <File
             icone="exercices"
             vers="/exercices"
             nombre={a_ecrire.exercices}
-            libelle={fr.accueil.ecrire.exercices}
+            libelle={fr.accueil.ecrire.exercices(a_ecrire.exercices)}
             calme
           />
           <File
             icone="recompenses"
             vers="/recompenses"
             nombre={a_ecrire.recompenses}
-            libelle={fr.accueil.ecrire.recompenses}
+            libelle={fr.accueil.ecrire.recompenses(a_ecrire.recompenses)}
             calme
           />
           <File
             icone="sujets"
             vers="/sujets"
             nombre={a_ecrire.sujets_arene}
-            libelle={fr.accueil.ecrire.sujets}
+            libelle={fr.accueil.ecrire.sujets(a_ecrire.sujets_arene)}
             calme
           />
           <File
             icone="theses"
             vers="/theses"
             nombre={a_ecrire.theses}
-            libelle={fr.accueil.ecrire.theses}
+            libelle={fr.accueil.ecrire.theses(a_ecrire.theses)}
             calme
           />
         </div>
