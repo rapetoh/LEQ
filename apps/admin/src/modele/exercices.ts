@@ -59,3 +59,27 @@ export function competencesConnues(
 ): string[] {
   return [...new Set([...defis, ...exercices].map((x) => x.competence))].sort(ordreFr)
 }
+
+export type FiltreExercices = 'tout' | 'manque' | 'couvert'
+
+/**
+ * The cards a filter and a search leave: the gaps alone, the covered alone, or all; a word finds
+ * a compétence, an exercise (title or consigne) or a défi that leads to it.
+ */
+export function filtrerGroupes(
+  groupes: readonly GroupeCompetence[],
+  filtre: FiltreExercices,
+  recherche: string,
+): GroupeCompetence[] {
+  const terme = recherche.trim().toLocaleLowerCase('fr-FR')
+  return groupes.filter((g) => {
+    if (filtre === 'manque' && !sansExercice(g)) return false
+    if (filtre === 'couvert' && sansExercice(g)) return false
+    if (terme === '') return true
+    return [
+      g.competence,
+      ...g.exercices.flatMap((e) => [e.titre, e.consigne]),
+      ...g.defis.map((d) => d.titre),
+    ].some((texte) => texte.toLocaleLowerCase('fr-FR').includes(terme))
+  })
+}

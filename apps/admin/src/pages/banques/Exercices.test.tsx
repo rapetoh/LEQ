@@ -71,11 +71,6 @@ describe('Exercices', () => {
       'section',
     )!
     expect(within(demarrage).getByText('Sans exercice')).toBeInTheDocument()
-    expect(
-      within(demarrage).getByText(
-        'Après deux échecs sur ce défi, la personne le retente directement.',
-      ),
-    ).toBeInTheDocument()
 
     await userEvent.click(within(demarrage).getByRole('button', { name: "Créer l'exercice" }))
     expect(screen.getByLabelText('Compétence')).toHaveValue('Démarrage')
@@ -90,5 +85,18 @@ describe('Exercices', () => {
       competence: 'Démarrage',
       duree_s: 30,
     })
+  })
+
+  it('shows only the gaps, or what a word finds', async () => {
+    rendre()
+    await screen.findByRole('heading', { name: 'Débit' })
+    await userEvent.click(screen.getByRole('button', { name: /Sans exercice/ }))
+    expect(screen.queryByRole('heading', { name: 'Débit' })).toBeNull()
+    expect(screen.getByRole('heading', { name: 'Démarrage' })).toBeInTheDocument()
+
+    await userEvent.click(screen.getByRole('button', { name: /Toutes/ }))
+    await userEvent.type(screen.getByLabelText('Rechercher'), 'virgule')
+    expect(screen.getByRole('heading', { name: 'Débit' })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Démarrage' })).toBeNull()
   })
 })

@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useId, useState } from 'react'
 import { Link } from 'react-router'
 import { DialogueEdition } from '../../composants/DialogueEdition'
-import { Echec, Squelette, Vide } from '../../composants/Etats'
+import { BarreOutils, Echec, Squelette, Vide } from '../../composants/Etats'
 import { Interrupteur } from '../../composants/Interrupteur'
 import { useNotifier } from '../../composants/toastContext'
 import { fr } from '../../fr'
@@ -17,8 +17,10 @@ import {
 } from '../../modele/defis'
 import {
   competencesConnues,
+  filtrerGroupes,
   grouperParCompetence,
   sansExercice,
+  type FiltreExercices,
   type GroupeCompetence,
 } from '../../modele/exercices'
 import {
@@ -55,6 +57,15 @@ export function Exercices() {
     edition?.mode === 'modifier' ? (listeExercices.find((e) => e.id === edition.id) ?? null) : null
   const connues = competencesConnues(listeDefis, listeExercices)
   const groupes = grouperParCompetence(listeDefis, listeExercices)
+  const [filtre, setFiltre] = useState<FiltreExercices>('tout')
+  const [recherche, setRecherche] = useState('')
+  const visibles = filtrerGroupes(groupes, filtre, recherche)
+  const manquent = groupes.filter(sansExercice).length
+  const comptes: Record<FiltreExercices, number> = {
+    tout: groupes.length,
+    manque: manquent,
+    couvert: groupes.length - manquent,
+  }
 
   const invalider = () => void clientRequetes.invalidateQueries({ queryKey: cleRequeteExercices })
   const messageErreur = (erreur: Error) =>
@@ -121,16 +132,45 @@ export function Exercices() {
       ) : groupes.length === 0 ? (
         <Vide marque="✦" titre={fr.exercices.vide} />
       ) : (
-        <div className={local.competences}>
-          {groupes.map((groupe) => (
-            <Competence
-              key={groupe.competence}
-              groupe={groupe}
-              onCreer={() => setEdition({ mode: 'nouveau', competence: groupe.competence })}
-              onModifier={(id) => setEdition({ mode: 'modifier', id })}
-            />
-          ))}
-        </div>
+        <>
+          <BarreOutils
+            recherche={recherche}
+            onRecherche={setRecherche}
+            placeholder={fr.etats.rechercher}
+          >
+            <div className={local.segments} role="group" aria-label={fr.exercices.filtrer}>
+              {(['tout', 'manque', 'couvert'] as const).map((f) => (
+                <button
+                  key={f}
+                  type="button"
+                  className={local.segment}
+                  aria-pressed={filtre === f}
+                  onClick={() => setFiltre(f)}
+                >
+                  {fr.exercices.filtres[f]}
+                  <span className={local.segmentCompte}>{comptes[f]}</span>
+                </button>
+              ))}
+            </div>
+          </BarreOutils>
+          {visibles.length === 0 ? (
+            recherche.trim() === '' && filtre === 'manque' ? (
+              <Vide marque="✓" titre={fr.exercices.aucunManque} />
+            ) : (
+              <Vide marque="⌕" titre={fr.etats.aucunResultat} texte={fr.etats.aucunResultatTexte} />
+            )
+          ) : null}
+          <div className={local.competences}>
+            {visibles.map((groupe) => (
+              <Competence
+                key={groupe.competence}
+                groupe={groupe}
+                onCreer={() => setEdition({ mode: 'nouveau', competence: groupe.competence })}
+                onModifier={(id) => setEdition({ mode: 'modifier', id })}
+              />
+            ))}
+          </div>
+        </>
       )}
 
       <DialogueEdition
@@ -225,7 +265,12 @@ function Competence({
           )}
         </div>
         {manque ? (
-          <span className={local.etatManque}>{fr.exercices.sansExercice}</span>
+          <div className={local.enteteActions}>
+            <span className={local.etatManque}>{fr.exercices.sansExercice}</span>
+            <button type="button" className="bouton bouton-secondaire" onClick={onCreer}>
+              {fr.exercices.creerIci}
+            </button>
+          </div>
         ) : (
           <span className={local.etat}>{fr.exercices.nombre(groupe.exercices.length)}</span>
         )}
@@ -266,15 +311,6 @@ function Competence({
             </li>
           ))}
         </ul>
-      ) : null}
-
-      {manque ? (
-        <div className={local.manque}>
-          <p>{fr.exercices.manque(groupe.defis.length)}</p>
-          <button type="button" className="bouton bouton-secondaire" onClick={onCreer}>
-            {fr.exercices.creerIci}
-          </button>
-        </div>
       ) : null}
     </section>
   )

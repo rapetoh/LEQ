@@ -170,22 +170,60 @@
   color: var(--texte-2);
 }
 
-.manque {
+.enteteActions {
+  flex: none;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  margin: 0 22px 18px;
-  padding: 14px 16px;
-  border-radius: 14px;
-  background: var(--or-clair);
-  color: #7c3a06;
+  gap: 12px;
 }
 
-.manque p {
-  margin: 0;
+/* All, the gaps, the covered: one control, each choice with its count. */
+.segments {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--ligne);
+}
+
+.segment {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  font: inherit;
   font-size: 13.5px;
-  font-weight: 600;
+  font-weight: 700;
+  color: var(--texte-2);
+  cursor: pointer;
+}
+
+.segment:hover {
+  color: var(--bleu-nuit);
+}
+
+.segment[aria-pressed='true'] {
+  background: var(--bleu-nuit);
+  color: #fff;
+}
+
+.segmentCompte {
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 100px;
+  background: var(--surface-2);
+  color: var(--texte-2);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.segment[aria-pressed='true'] .segmentCompte {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
 }
 
 /* Drafts from a dictation: each one a small form she corrects, keeps or drops. */
@@ -243,9 +281,8 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .manque {
-    flex-direction: column;
-    align-items: flex-start;
+  .enteteActions {
+    flex-wrap: wrap;
   }
 
   .brouillonLigne {

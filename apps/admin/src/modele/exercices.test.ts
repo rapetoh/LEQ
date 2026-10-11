@@ -1,6 +1,6 @@
 import type { Defi, Exercice } from '@leq/domaine'
 import { describe, expect, it } from 'vitest'
-import { competencesConnues, grouperParCompetence, sansExercice } from './exercices'
+import { competencesConnues, filtrerGroupes, grouperParCompetence, sansExercice } from './exercices'
 
 // The page reads the link the way the app does: an exercise answers a défi when their compétence
 // is the same word, and only an active exercise is ever offered.
@@ -63,5 +63,26 @@ describe('competencesConnues', () => {
         [{ competence: 'Débit' }, { competence: 'Articulation' }],
       ),
     ).toEqual(['Articulation', 'Débit', 'Voix'])
+  })
+})
+
+describe('filtrerGroupes', () => {
+  const groupes = grouperParCompetence(
+    [defi('bonjour', 'Démarrage', 1, 1), defi('rythme', 'Débit', 1, 2)],
+    [{ ...exercice('Trois phrases lentes', 'Débit'), consigne: 'Marque chaque virgule.' }],
+  )
+
+  it('keeps the gaps, or the covered ones, or all', () => {
+    expect(filtrerGroupes(groupes, 'manque', '').map((g) => g.competence)).toEqual(['Démarrage'])
+    expect(filtrerGroupes(groupes, 'couvert', '').map((g) => g.competence)).toEqual(['Débit'])
+    expect(filtrerGroupes(groupes, 'tout', '')).toHaveLength(2)
+  })
+
+  it('finds a word in a compétence, an exercise or a défi, whatever its case', () => {
+    expect(filtrerGroupes(groupes, 'tout', 'VIRGULE').map((g) => g.competence)).toEqual(['Débit'])
+    expect(filtrerGroupes(groupes, 'tout', 'bonjour').map((g) => g.competence)).toEqual([
+      'Démarrage',
+    ])
+    expect(filtrerGroupes(groupes, 'manque', 'virgule')).toEqual([])
   })
 })

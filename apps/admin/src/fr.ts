@@ -117,24 +117,6 @@ export const fr = {
   configuration: {
     titre: 'Configuration',
     intro: "Une modification s'applique dès qu'elle est enregistrée.",
-    // Under the contest rules: the two places of the app where the text and the prize appear.
-    // The wording mirrors apps/mobile/src/i18n/fr.ts (arene.aGagner, reglementTitre,
-    // reglementApple): what Rebecca previews is what people read.
-    apercuReglement: {
-      titre: 'Ce que les gens verront',
-      vide: "Tant que ce texte est vide, aucun prix ne s'affiche dans l'application.",
-      sansPrix: "La semaine en cours n'a pas de prix\u00a0: sa carte s'affiche sans badge.",
-      sansSemaine: "Aucune semaine de l'Arène n'est ouverte en ce moment.",
-      carte: 'La carte de la semaine en cours',
-      ecran: 'En touchant «\u202fRèglement\u202f»',
-      sujetSemaine: 'Sujet de la semaine',
-      aGagner: (prix: string) => `À gagner cette semaine\u00a0: ${prix}`,
-      reglement: 'Règlement',
-      reglementTitre: 'Règlement du concours',
-      apple:
-        "Apple n'organise pas ce concours, ne le parraine pas et n'y est associée d'aucune façon.",
-      retour: 'Retour',
-    },
     caracteres: (n: number, max: number) =>
       `${new Intl.NumberFormat('fr-FR').format(n)} sur ${new Intl.NumberFormat('fr-FR').format(max)} caractères`,
     colonnes: {
@@ -459,6 +441,7 @@ export const fr = {
       date: 'Choisis une date.',
       contrat: 'Cette valeur ne respecte pas le contrat.',
       jeu: "Le jeu n'est pas complet.",
+      longueur: 'Quatre-vingts caractères au plus.',
     },
     champs: {
       cle: 'Clé technique',
@@ -607,10 +590,9 @@ export const fr = {
         : 'Aucun défi ne travaille cette compétence, donc ces exercices ne sont jamais proposés.',
     sansExercice: 'Sans exercice',
     nombre: (n: number) => (n === 1 ? '1 exercice' : `${n} exercices`),
-    manque: (n: number) =>
-      n === 1
-        ? 'Après deux échecs sur ce défi, la personne le retente directement.'
-        : 'Après deux échecs sur ces défis, la personne les retente directement.',
+    filtrer: 'Afficher',
+    filtres: { tout: 'Toutes', manque: 'Sans exercice', couvert: 'Avec exercice' },
+    aucunManque: 'Chaque compétence a son exercice.',
     creerIci: "Créer l'exercice",
     modifier: 'Modifier',
     nouveau: 'Nouvel exercice',
@@ -1001,6 +983,46 @@ export const fr = {
     prevu: 'Jour de passage',
     prevuAide: "Le sujet passe en premier à partir de ce jour. Vide\u00a0: il suit l'ordre.",
     prevuLe: (jour: string) => `prévu le ${jour}`,
+    // Weeks worth a prize (2026-10-11): the rules once for all of them, a prize per week, and
+    // who won. The wording of the preview mirrors apps/mobile/src/i18n/fr.ts (arene.aGagner,
+    // reglementTitre, reglementApple): what Rebecca previews is what people read.
+    semainesAPrix: {
+      titre: 'Semaines avec un prix',
+      sansReglement:
+        "Aucun prix ne s'affiche dans l'application tant que le règlement n'est pas écrit. Il vaut pour toutes les semaines qui ont un prix.",
+      avecReglement: (n: number) =>
+        n === 0
+          ? "Le règlement est écrit. Donne un prix à une semaine dans sa fiche pour qu'il s'affiche."
+          : n === 1
+            ? 'Le règlement est écrit. Une semaine a un prix.'
+            : `Le règlement est écrit. ${n} semaines ont un prix.`,
+      ecrire: 'Écrire le règlement',
+      modifier: 'Modifier le règlement',
+      dialogueTitre: 'Règlement des semaines avec un prix',
+      dialogueDescription:
+        'Qui organise, qui peut participer, comment la première place est désignée, comment le prix est remis.',
+      enregistre: 'Règlement enregistré.',
+      erreur: 'Enregistrement impossible.',
+      apercu: {
+        titre: 'Ce que les gens verront',
+        vide: "Tant que ce texte est vide, aucun prix ne s'affiche dans l'application.",
+        sansPrix: "La semaine en cours n'a pas de prix\u00a0: sa carte s'affiche sans badge.",
+        sansSemaine: "Aucune semaine de l'Arène n'est ouverte en ce moment.",
+        carte: 'La carte de la semaine en cours',
+        ecran: 'En touchant «\u202fRèglement\u202f»',
+        sujetSemaine: 'Sujet de la semaine',
+        aGagner: (prix: string) => `À gagner cette semaine\u00a0: ${prix}`,
+        reglement: 'Règlement',
+        reglementTitre: 'Règlement du concours',
+        apple:
+          "Apple n'organise pas ce concours, ne le parraine pas et n'y est associée d'aucune façon.",
+        retour: 'Retour',
+      },
+    },
+    prixLigne: (prix: string) => `À gagner\u00a0: ${prix}`,
+    gagnant: (prenom: string, email: string) => `Gagné par ${prenom} · ${email}`,
+    gagnantSansPrenom: (email: string) => `Gagné par ${email}`,
+    sansGagnant: "Personne n'a reçu de vote cette semaine.",
     filtreEtat: 'Filtrer par état',
     filtreTous: 'Tous',
     etats: {
@@ -1021,6 +1043,9 @@ export const fr = {
       duree: 'Durée maximale',
       provisoireAide: 'Coché, le sujet attend ta version.',
       actifAide: 'Un sujet inactif ne sera jamais activé.',
+      prix: 'À gagner cette semaine',
+      prixAide:
+        "Optionnel. Ce que gagne la première place, par exemple «\u202f2 heures avec Rebecca\u202f». Il s'affiche si le règlement est écrit.",
     },
   },
 
