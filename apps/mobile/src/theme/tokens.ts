@@ -35,6 +35,11 @@ export const couleurs = {
   voile: 'rgba(255, 255, 255, 0.12)',
   voileFort: 'rgba(255, 255, 255, 0.35)',
   voileClair: 'rgba(255, 255, 255, 0.08)',
+  // The games' own green and the dark edge of their keys: a right answer lights up in it.
+  vertJeu: '#22b066',
+  vertJeuSombre: '#168a4e',
+  socleTouche: '#c8d3e6',
+  orangeSocle: '#c24300',
   blanc: '#FFFFFF',
 } as const
 

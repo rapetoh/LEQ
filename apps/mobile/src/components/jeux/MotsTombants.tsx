@@ -41,7 +41,6 @@ const TEINTES_COULOIRS = [
   { socle: '#d99b32', voile: 'rgba(255, 189, 89, 0.08)' },
   { socle: '#d64f00', voile: 'rgba(255, 94, 1, 0.08)' },
 ] as const
-const VERT_JEU = '#22b066'
 
 interface MotEnChute {
   id: number
@@ -268,7 +267,7 @@ function MotQuiTombe({
     transform: [{ translateY: -14 - 26 * eclat.get() }],
   }))
 
-  const fondTouche = mot.bon ? VERT_JEU : couleurs.orange
+  const fondTouche = mot.bon ? couleurs.vertJeu : couleurs.orange
   const socle = TEINTES_COULOIRS[mot.colonne]?.socle ?? couleurs.bleu
 
   return (
@@ -305,7 +304,7 @@ function MotQuiTombe({
       {touche ? (
         <Animated.View style={[styles.gain, styleGain]} pointerEvents="none">
           {mot.bon ? (
-            <Text style={[styles.gainTexte, { color: VERT_JEU }]}>+1</Text>
+            <Text style={[styles.gainTexte, { color: couleurs.vertJeu }]}>+1</Text>
           ) : (
             <Icone
               sf="heart.slash.fill"

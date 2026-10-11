@@ -92,8 +92,13 @@ export function BonOrdre({
               layout={LinearTransition.duration(220)}
               style={styles.place}
             >
-              <Text style={styles.role}>{morceau.role}</Text>
-              <Text style={styles.texte}>{morceau.texte}</Text>
+              <View style={styles.numero}>
+                <Text style={styles.numeroTexte}>{i + 1}</Text>
+              </View>
+              <View style={styles.placeTextes}>
+                <Text style={styles.role}>{morceau.role}</Text>
+                <Text style={styles.texte}>{morceau.texte}</Text>
+              </View>
             </Animated.View>
           ))}
           {places < jeu.morceaux.length ? (
@@ -158,7 +163,7 @@ function Morceau({
           style={({ pressed }) => [
             styles.morceau,
             faux && styles.morceauFaux,
-            pressed && { transform: [{ scale: 0.98 }] },
+            pressed && styles.morceauPresse,
           ]}
         >
           <Text style={styles.morceauTexte}>{texte}</Text>
@@ -180,14 +185,24 @@ const styles = StyleSheet.create({
   },
   discours: { gap: espaces.xs },
   place: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: espaces.s,
     borderRadius: rayons.l,
     paddingHorizontal: espaces.m,
     paddingVertical: espaces.s,
     backgroundColor: couleurs.vertSurNuitFond,
-    borderLeftWidth: 3,
-    borderLeftColor: couleurs.vertSurNuit,
-    gap: 2,
   },
+  placeTextes: { flex: 1, gap: 2 },
+  numero: {
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    backgroundColor: couleurs.vertJeu,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  numeroTexte: { color: couleurs.blanc, fontFamily: polices.extraBold, fontSize: 13 },
   role: {
     color: couleurs.vertSurNuit,
     fontFamily: polices.extraBold,
@@ -206,17 +221,19 @@ const styles = StyleSheet.create({
   },
   videTexte: { color: couleurs.encre3, fontFamily: polices.bold, fontSize: 13 },
   reserve: { gap: espaces.s, marginTop: 'auto' },
+  // White keys, like the other games: they sink a little under the thumb.
   morceau: {
     borderRadius: rayons.xl,
     paddingHorizontal: espaces.l,
     paddingVertical: espaces.m,
-    backgroundColor: couleurs.voile,
-    borderWidth: 1.5,
-    borderColor: couleurs.voileFort,
+    backgroundColor: couleurs.blanc,
+    borderBottomWidth: 6,
+    borderBottomColor: couleurs.socleTouche,
   },
-  morceauFaux: { borderColor: couleurs.orangeSurNuit, backgroundColor: couleurs.orangeSurNuitFond },
+  morceauFaux: { backgroundColor: '#ffe4d3', borderBottomColor: couleurs.orange },
+  morceauPresse: { borderBottomWidth: 2, transform: [{ translateY: 4 }] },
   morceauTexte: {
-    color: couleurs.blanc,
+    color: couleurs.bleuNuit,
     fontFamily: polices.semiBold,
     fontSize: 16,
     lineHeight: 22,

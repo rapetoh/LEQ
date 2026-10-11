@@ -159,13 +159,20 @@ export function PhraseATrou({
                 onPress={() => repondre(k)}
                 style={({ pressed }) => [
                   styles.option,
-                  pressed && { transform: [{ scale: 0.98 }] },
+                  pressed && styles.optionPressee,
                   repondu && estBonne && styles.optionJuste,
                   repondu && estChoisi && !estBonne && styles.optionFausse,
                   repondu && !estBonne && !estChoisi && styles.optionEteinte,
                 ]}
               >
-                <Text style={styles.optionTexte}>{question.choix[k]}</Text>
+                <Text
+                  style={[
+                    styles.optionTexte,
+                    repondu && (estBonne || estChoisi) && { color: couleurs.blanc },
+                  ]}
+                >
+                  {question.choix[k]}
+                </Text>
               </Pressable>
             )
           })}
@@ -175,6 +182,7 @@ export function PhraseATrou({
           <Bouton
             libelle={index + 1 < jeu.questions.length ? t('jeux.suivante') : t('jeux.terminer')}
             onPress={suivante}
+            relief
           />
         ) : null}
       </View>
@@ -260,21 +268,20 @@ const styles = StyleSheet.create({
     lineHeight: 21,
   },
   choix: { gap: espaces.s, marginTop: 'auto' },
+  // White keys, like the falling words: they sink a little under the thumb.
   option: {
-    minHeight: 58,
+    minHeight: 60,
     borderRadius: rayons.xl,
     paddingHorizontal: espaces.l,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: couleurs.voile,
-    borderWidth: 1.5,
-    borderColor: couleurs.voileFort,
+    backgroundColor: couleurs.blanc,
+    borderBottomWidth: 6,
+    borderBottomColor: couleurs.socleTouche,
   },
-  optionJuste: { backgroundColor: couleurs.vertSurNuitFond, borderColor: couleurs.vertSurNuit },
-  optionFausse: {
-    backgroundColor: couleurs.orangeSurNuitFond,
-    borderColor: couleurs.orangeSurNuit,
-  },
-  optionEteinte: { opacity: 0.4 },
-  optionTexte: { color: couleurs.blanc, fontFamily: polices.extraBold, fontSize: 18 },
+  optionJuste: { backgroundColor: couleurs.vertJeu, borderBottomColor: couleurs.vertJeuSombre },
+  optionFausse: { backgroundColor: couleurs.orange, borderBottomColor: couleurs.orangeSocle },
+  optionEteinte: { opacity: 0.35 },
+  optionPressee: { borderBottomWidth: 2, transform: [{ translateY: 4 }] },
+  optionTexte: { color: couleurs.bleuNuit, fontFamily: polices.extraBold, fontSize: 18 },
 })
