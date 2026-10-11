@@ -1813,8 +1813,12 @@ Rien n'est renuméroté : `modeles_actes.ordre` reste l'identité de l'acte, pui
 déjà construits et `completer_parcours` relient la banque à leurs copies par ce numéro. Une copie
 vide de l'acte quitte les parcours ; une copie qui contient des étapes reste. Le numéro affiché
 est la place de l'acte : dans l'admin dès maintenant, dans l'application avec le build 52 (carte,
-page d'un acte, acte traversé, brief, aujourd'hui). Pas encore parcouru sur le simulateur : à faire
-avant le build 52.
+page d'un acte, acte traversé, brief, aujourd'hui), parcouru sur le simulateur.
+
+En le parcourant, un plantage : « cannot add postgres_changes callbacks for realtime:reglages
+after subscribe() ». Les réglages en direct (build 49) se réabonnaient à chaque rafraîchissement
+du jeton, et le client rendait le canal encore abonné du même nom ; le suivi d'une prise avait le
+même défaut. Chaque abonnement a son propre nom (8f0b67a). Les builds 49 à 51 l'ont ; le 52 non.
 
 ## Next
 
