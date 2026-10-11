@@ -528,6 +528,9 @@ export const fr = {
       proposer: 'Préparer le défi',
       apercu: "Dans l'application",
       contenu: 'Le contenu du jeu',
+      aVerifier: 'À vérifier',
+      corrige: (raison: string) =>
+        raison === '' ? 'Corrigé à la relecture.' : `Corrigé à la relecture\u00a0: ${raison}.`,
       aPreciser: 'À préciser',
       avantDeCreer: 'Avant de créer',
       reponseIntro: 'Réponds à voix haute ou par écrit. Le défi se met à jour.',

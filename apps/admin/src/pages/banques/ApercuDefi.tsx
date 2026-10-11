@@ -109,8 +109,20 @@ function pourGagner(jeu: Jeu): string {
 }
 
 /** What the game is made of, laid out for checking: every word, sentence, piece and subject. */
-export function ContenuJeu({ jeu }: { jeu: Jeu }) {
+export function ContenuJeu({
+  jeu,
+  corrections = [],
+}: {
+  jeu: Jeu
+  /** What the second reading changed: a sentence by index, the order of the pieces as null. */
+  corrections?: ReadonlyArray<{ index: number | null; raison: string }>
+}) {
   const c = t.contenus
+  const corrigee = (index: number | null) => corrections.find((x) => x.index === index)
+  const note = (index: number | null) => {
+    const correction = corrigee(index)
+    return correction ? <p className={styles.corrige}>{t.corrige(correction.raison)}</p> : null
+  }
   switch (jeu.mecanique) {
     case 'mots_tombants':
       return (
@@ -139,7 +151,11 @@ export function ContenuJeu({ jeu }: { jeu: Jeu }) {
           {jeu.questions.map((q, i) => {
             const [avant, apres] = q.phrase.split('___')
             return (
-              <li key={i} className={styles.question}>
+              <li
+                key={i}
+                className={`${styles.question} ${corrigee(i) ? styles.questionCorrigee : ''}`}
+              >
+                {note(i)}
                 <p className={styles.phrase}>
                   {avant}
                   <span className={styles.trou}>{q.choix[q.bonne] ?? '___'}</span>
@@ -166,6 +182,7 @@ export function ContenuJeu({ jeu }: { jeu: Jeu }) {
       return (
         <div className={styles.contenu}>
           <p className={styles.situation}>{jeu.situation}</p>
+          {note(null)}
           <ol className={styles.liste}>
             {jeu.morceaux.map((m, i) => (
               <li key={i} className={styles.morceau}>

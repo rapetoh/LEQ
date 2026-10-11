@@ -87,7 +87,7 @@ function Brouillon({
   onCree: (defi: Defi) => void
   onModifier: (saisie: SaisieDefi) => void
 }) {
-  const { brouillon, questions, incompris } = reponse
+  const { brouillon, questions, incompris, alertes, corrections } = reponse
   const etat = etatBrouillon(brouillon, defis)
   const jeu = brouillon.format === 'jeu' ? (brouillon.jeu as Jeu | null) : null
   const acte = actes.find((a) => a.ordre === brouillon.ordre_acte) ?? null
@@ -152,7 +152,18 @@ function Brouillon({
         {jeu ? (
           <section className={local.section}>
             <p className={local.etiquette}>{t.contenu}</p>
-            <ContenuJeu jeu={jeu} />
+            <ContenuJeu jeu={jeu} corrections={corrections} />
+          </section>
+        ) : null}
+
+        {alertes.length > 0 ? (
+          <section className={`${local.section} ${local.aPreciser}`}>
+            <p className={local.etiquette}>{t.aVerifier}</p>
+            <ul>
+              {alertes.map((a) => (
+                <li key={a}>{a}</li>
+              ))}
+            </ul>
           </section>
         ) : null}
 

@@ -3,7 +3,13 @@
 // contract; none writes. The route is POST /admin-api/assistant/:operation (http.ts).
 import { BrouillonDefiSchema, MOTS_BEQUILLES_V1 } from '@leq/domaine'
 import type pg from 'pg'
-import { lireBrouillon, RedacteurDefiOpenAI, type ContexteDefi } from './defis/dicter.js'
+import {
+  lireBrouillon,
+  RedacteurDefiOpenAI,
+  RelecteurJeuOpenAI,
+  relireBrouillon,
+  type ContexteDefi,
+} from './defis/dicter.js'
 import type { OperationAssistant } from './http.js'
 import {
   lireExercices,
@@ -23,6 +29,7 @@ export function creerOperationsAssistant(
   const exercices = new ProposeurExercicesOpenAI(openai)
   const grille = creerProposeurGrille(pool, new RedacteurOpenAI(openai))
   const defi = new RedacteurDefiOpenAI(openai)
+  const relecteur = new RelecteurJeuOpenAI(openai)
 
   return {
     // /grille: a whole grid to correct, from what she says, or from nothing but what the app
@@ -82,7 +89,8 @@ export function creerOperationsAssistant(
         const contexte = await contexteDefi(pool)
         const lu = BrouillonDefiSchema.safeParse(parametres.brouillon)
         const brouillon = lu.success ? lu.data : null
-        return lireBrouillon(await defi.rediger({ texte, brouillon }, contexte), contexte)
+        const redige = lireBrouillon(await defi.rediger({ texte, brouillon }, contexte), contexte)
+        return relireBrouillon(redige, relecteur)
       },
     },
   }

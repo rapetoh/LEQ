@@ -421,5 +421,12 @@ export const ReponseDicteeDefiSchema = z.object({
   questions: z.array(z.string()),
   /** What she said that the draft could not use, quoted. */
   incompris: z.array(z.string()),
+  /** What a second reading of the game could not fix, for her to check: one line each. */
+  alertes: z.array(z.string()).default([]),
+  /**
+   * What the second reading changed, and why: a sentence by its index, or the order of the
+   * pieces (index null). The preview marks those, so she reviews only what changed.
+   */
+  corrections: z.array(z.object({ index: z.int().nullable(), raison: z.string() })).default([]),
 })
 export type ReponseDicteeDefi = z.output<typeof ReponseDicteeDefiSchema>

@@ -298,3 +298,16 @@
   font-weight: 600;
   color: var(--bleu-nuit);
 }
+
+/* An item the second reading changed: she reviews these first. */
+.questionCorrigee {
+  border-color: #f2c6a8;
+  background: #fffaf5;
+}
+
+.corrige {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 800;
+  color: #a43a00;
+}

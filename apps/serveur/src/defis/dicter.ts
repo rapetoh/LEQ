@@ -274,10 +274,27 @@ const liste = (v: unknown): string[] =>
 const sansAccents = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim()
 
 /**
+ * An answer takes a capital only where the gap opens a sentence: « Pourtant » in the middle of
+ * one read « Il a réussi, Pourtant personne… » once the game filled it in.
+ */
+export function casseAuTrou(choix: string, phrase: string): string {
+  const avant = phrase.slice(0, Math.max(0, phrase.indexOf('___'))).trimEnd()
+  const debut = avant === '' || /[.!?…]$/.test(avant)
+  const premiere = choix.charAt(0)
+  return (
+    (debut ? premiere.toLocaleUpperCase('fr-FR') : premiere.toLocaleLowerCase('fr-FR')) +
+    choix.slice(1)
+  )
+}
+
+/**
  * The game for its mechanic, with the domain's defaults where the model left a number out. It may
  * still be incomplete (too few words, a sentence without its gap): the admin says what it lacks.
  */
-export function lireJeu(brut: Record<string, unknown>): Record<string, unknown> | null {
+export function lireJeu(
+  brut: Record<string, unknown>,
+  bequilles: readonly string[] = [],
+): Record<string, unknown> | null {
   const mecanique = brut.mecanique
   if (typeof mecanique !== 'string' || !(MECANIQUES_JEU as readonly string[]).includes(mecanique))
     return null
@@ -286,7 +303,10 @@ export function lireJeu(brut: Record<string, unknown>): Record<string, unknown> 
       return {
         version: 1,
         mecanique,
-        bons: liste(brut.bons),
+        // A word to catch is never a filler: the game would punish the right reflex.
+        bons: liste(brut.bons).filter(
+          (m) => !bequilles.some((b) => sansAccents(b) === sansAccents(m)),
+        ),
         pieges: liste(brut.pieges),
         vies: entier(brut.vies) ?? 3,
         duree_s: entier(brut.duree_s, 20) ?? 45,
@@ -298,10 +318,11 @@ export function lireJeu(brut: Record<string, unknown>): Record<string, unknown> 
         const r = q as Record<string, unknown>
         const choix = liste(r.choix)
         const bonne = typeof r.bonne === 'number' ? Math.round(r.bonne) : 0
+        const phrase = (texte(r.phrase) ?? '').replace(/_{3,}/, '___')
         return [
           {
-            phrase: (texte(r.phrase) ?? '').replace(/_{3,}/, '___'),
-            choix,
+            phrase,
+            choix: choix.map((c) => casseAuTrou(c, phrase)),
             bonne: Math.min(Math.max(bonne, 0), Math.max(choix.length - 1, 0)),
             explication: texte(r.explication) ?? '',
           },
@@ -375,7 +396,7 @@ export function lireBrouillon(
     : null
   const jeu =
     format === 'jeu' && typeof brut.jeu === 'object' && brut.jeu !== null
-      ? lireJeu(brut.jeu as Record<string, unknown>)
+      ? lireJeu(brut.jeu as Record<string, unknown>, contexte.mots_bequilles)
       : null
   const seuil =
     typeof brut.seuil_reussite === 'number' && brut.seuil_reussite >= 0
@@ -419,4 +440,179 @@ export function lireBrouillon(
 /** True when the game parses as the app will read it: what « complete » means for a game. */
 export function jeuJouable(jeu: Record<string, unknown> | null): boolean {
   return jeu !== null && JeuSchema.safeParse(jeu).success
+}
+
+/** The games whose content can be wrong in a way the schema cannot see: a second reading. */
+export const MECANIQUES_A_RELIRE = ['phrase_a_trou', 'bon_ordre'] as const
+
+/** One item the second reading changed, and why, so the preview marks it for her. */
+export interface CorrectionJeu {
+  /** The sentence of a phrase à trou, by index; null for the order of a bon ordre. */
+  index: number | null
+  raison: string
+}
+
+export interface RelecteurJeu {
+  relire(jeu: Record<string, unknown>): Promise<Record<string, unknown>>
+}
+
+export function consignesRelecture(): string {
+  return `Tu relis le contenu d'un jeu d'entraînement à la prise de parole, avant qu'une coach le valide. Il sera joué par des personnes qui apprennent à bien parler : il doit être irréprochable.
+
+Pour une phrase à trou, vérifie chaque phrase :
+- une seule des propositions convient dans cette phrase précise ;
+- la phrase complétée par la bonne réponse est du français correct, accords, modes et élisions compris ;
+- l'explication dit vrai.
+
+Pour un bon ordre, vérifie que les morceaux, dans l'ordre donné, forment un discours qui se tient, qu'un seul ordre est logique, et que chaque rôle correspond à son texte.
+
+Ne renvoie que ce qui est faux, corrigé :
+- dans « questions », seulement les phrases à corriger, chacune avec son « index » (à partir de 0), la phrase corrigée entière, et « raison » : ce qui n'allait pas, en quelques mots (« deux réponses possibles », « élision manquante ») ;
+- dans « morceaux », la liste entière remise en ordre, seulement si l'ordre ou un morceau ne va pas, avec « raison_morceaux » ; sinon null ;
+- dans « alertes », une phrase courte par point que tu n'as pas pu corriger sans changer l'idée.
+Une phrase juste ne figure pas dans « questions ». Garde l'idée, le thème et le ton de chaque élément que tu corriges.
+
+${REGLES_ECRITURE}`
+}
+
+const SCHEMA_RELECTURE = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['questions', 'morceaux', 'raison_morceaux', 'alertes'],
+  properties: {
+    questions: {
+      type: 'array',
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['index', 'phrase', 'choix', 'bonne', 'explication', 'raison'],
+        properties: {
+          index: { type: 'integer' },
+          phrase: { type: 'string' },
+          choix: { type: 'array', items: { type: 'string' } },
+          bonne: { type: 'integer' },
+          explication: { type: 'string' },
+          raison: { type: 'string' },
+        },
+      },
+    },
+    morceaux: {
+      type: ['array', 'null'],
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['role', 'texte'],
+        properties: { role: { type: 'string' }, texte: { type: 'string' } },
+      },
+    },
+    raison_morceaux: { type: ['string', 'null'] },
+    alertes: { type: 'array', items: { type: 'string' } },
+  },
+} as const
+
+/**
+ * The second reading runs on a reasoning model. On the trials of 2026-10-11, the drafting model
+ * and a small reasoning model both let « Bien que tu as beaucoup travaillé » and « bien que il
+ * pleuvait » through; gpt-5.5 corrected both, for about fifteen seconds more.
+ */
+export const MODELE_RELECTURE = 'gpt-5.5'
+
+export class RelecteurJeuOpenAI implements RelecteurJeu {
+  constructor(
+    private readonly config: ConfigOpenAI,
+    private readonly modele = MODELE_RELECTURE,
+  ) {}
+
+  async relire(jeu: Record<string, unknown>): Promise<Record<string, unknown>> {
+    const lu = await appelerJson<ReponseChat>(
+      this.config,
+      '/v1/chat/completions',
+      {
+        model: this.modele,
+        messages: [
+          { role: 'system', content: consignesRelecture() },
+          { role: 'user', content: JSON.stringify(jeu) },
+        ],
+        response_format: {
+          type: 'json_schema',
+          json_schema: { name: 'relecture', strict: true, schema: SCHEMA_RELECTURE },
+        },
+      },
+      90_000,
+    )
+    return JSON.parse(lu.choices?.[0]?.message?.content ?? '{}') as Record<string, unknown>
+  }
+}
+
+/**
+ * The game read a second time, for what the schema lets through: two answers that fit, a
+ * sentence that is not French, two orders that make sense. Only the items found wrong are
+ * replaced, each one only if the corrected game still parses; everything else stays exactly as
+ * written, including what she chose on an earlier round. Each change comes back with its reason
+ * so the preview marks it; what could not be fixed comes back as an alert. A failed reading
+ * leaves the draft as it was.
+ */
+export async function relireBrouillon<R extends { brouillon: BrouillonDefi }>(
+  resultat: R,
+  relecteur: RelecteurJeu,
+): Promise<R & { alertes: string[]; corrections: CorrectionJeu[] }> {
+  const jeu = resultat.brouillon.jeu
+  const mecanique = jeu?.mecanique
+  const intact = { ...resultat, alertes: [] as string[], corrections: [] as CorrectionJeu[] }
+  if (
+    !jeu ||
+    typeof mecanique !== 'string' ||
+    !(MECANIQUES_A_RELIRE as readonly string[]).includes(mecanique)
+  )
+    return intact
+  let relu: Record<string, unknown>
+  try {
+    relu = await relecteur.relire(jeu)
+  } catch {
+    return intact
+  }
+
+  let courant: Record<string, unknown> = jeu
+  const corrections: CorrectionJeu[] = []
+  const essayer = (candidat: Record<string, unknown>, correction: CorrectionJeu) => {
+    if (JeuSchema.safeParse(candidat).success) {
+      courant = candidat
+      corrections.push(correction)
+    }
+  }
+
+  if (mecanique === 'phrase_a_trou' && Array.isArray(relu.questions)) {
+    for (const q of relu.questions) {
+      if (typeof q !== 'object' || q === null) continue
+      const r = q as Record<string, unknown>
+      const index = typeof r.index === 'number' ? Math.round(r.index) : -1
+      const actuelles = (courant.questions as unknown[]) ?? []
+      if (index < 0 || index >= actuelles.length) continue
+      const relue = lireJeu({ mecanique, questions: [r] }) as { questions: unknown[] } | null
+      const nouvelle = relue?.questions[0]
+      if (!nouvelle) continue
+      essayer(
+        { ...courant, questions: actuelles.map((x, i) => (i === index ? nouvelle : x)) },
+        { index, raison: typographier(typeof r.raison === 'string' ? r.raison : '') },
+      )
+    }
+  }
+  if (mecanique === 'bon_ordre' && Array.isArray(relu.morceaux)) {
+    const relue = lireJeu({ mecanique, situation: courant.situation, morceaux: relu.morceaux })
+    if (relue)
+      essayer(
+        { ...courant, morceaux: relue.morceaux },
+        {
+          index: null,
+          raison: typographier(
+            typeof relu.raison_morceaux === 'string' ? relu.raison_morceaux : '',
+          ),
+        },
+      )
+  }
+
+  const alertes = (Array.isArray(relu.alertes) ? relu.alertes : [])
+    .map((a) => (typeof a === 'string' ? typographier(a) : ''))
+    .filter((a) => a !== '')
+  return { ...resultat, brouillon: { ...resultat.brouillon, jeu: courant }, alertes, corrections }
 }
