@@ -32,6 +32,8 @@ type Props = {
   accessibilityHint?: string
   /** A mark left of the label: the Apple logo, the Google « G ». */
   icone?: ReactNode
+  /** A raised key that sinks when pressed, for the button that starts a challenge or a game. */
+  relief?: boolean
   style?: StyleProp<ViewStyle>
 }
 
@@ -46,6 +48,7 @@ export function Bouton({
   chargement = false,
   accessibilityHint,
   icone,
+  relief = false,
   style,
 }: Props) {
   const theme = useTheme()
@@ -97,7 +100,8 @@ export function Bouton({
       style={({ pressed }) => [
         styles.base,
         styleVariante,
-        pressed && styles.presse,
+        relief && variante === 'principal' && styles.relief,
+        pressed && (relief && variante === 'principal' ? styles.reliefPresse : styles.presse),
         inactif && styles.inactif,
         style,
       ]}
@@ -152,5 +156,7 @@ const styles = StyleSheet.create({
     default: {},
   }) as ViewStyle,
   presse: { opacity: 0.85 },
+  relief: { borderBottomWidth: 5, borderBottomColor: '#c24300', shadowOpacity: 0, elevation: 0 },
+  reliefPresse: { borderBottomWidth: 2, transform: [{ translateY: 3 }] },
   inactif: { opacity: 0.5 },
 })

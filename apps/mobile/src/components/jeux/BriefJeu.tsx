@@ -2,9 +2,8 @@ import { estVocale, type Jeu } from '@leq/domaine'
 import { ScrollView, StyleSheet, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
-import { EnteteDefi } from '@/components/EnteteDefi'
+import { HeroNiveau } from '@/components/HeroNiveau'
 import { Bouton } from '@/components/ui/Bouton'
-import { Degrade } from '@/components/ui/Degrade'
 import { Icone } from '@/components/ui/Icone'
 import { t } from '@/i18n/fr'
 import { ICONES_JEU } from '@/services/iconesDefi'
@@ -70,40 +69,43 @@ export function BriefJeu({
         { paddingTop: insets.top + espaces.xl, paddingBottom: insets.bottom + espaces.l },
       ]}
     >
-      <EnteteDefi
-        niveau="ecran"
-        surtitre={t('jeux.surtitreCourt')}
+      <HeroNiveau
+        genre="jeu"
+        icone={icone}
+        surtitre={
+          t(`jeux.noms.${jeu.mecanique}`) !== titre
+            ? t('jeux.surtitre', { nom: t(`jeux.noms.${jeu.mecanique}`) })
+            : t('jeux.surtitreCourt')
+        }
         points={t('defi.points', { points })}
         titre={titre}
         progression={progression}
         position={position}
       />
 
-      <View style={styles.scene}>
-        <Degrade de={couleurs.bleuNuit} a={couleurs.bleu} rayon={rayons.hero} id="jeu" />
-        <View style={styles.icone}>
-          <Icone sf={icone.sf} material={icone.material} taille={34} couleur={couleurs.or} />
-        </View>
-        {/* The game's name, unless the title already is it: one mention per screen. */}
-        {t(`jeux.noms.${jeu.mecanique}`) !== titre ? (
-          <Text style={styles.nom}>{t(`jeux.noms.${jeu.mecanique}`)}</Text>
-        ) : null}
-        <Text style={styles.regle}>{t(`jeux.regles.${jeu.mecanique}`)}</Text>
-        <View style={styles.mode}>
+      <View style={[styles.regleCarte, { backgroundColor: theme.carte }]}>
+        <Text style={[styles.regle, { color: theme.texte }]}>
+          {t(`jeux.regles.${jeu.mecanique}`)}
+        </Text>
+        <View style={[styles.mode, { backgroundColor: theme.carteDouce }]}>
           <Icone
             sf={vocale ? 'mic.fill' : 'hand.point.up.left.fill'}
             material={vocale ? 'mic' : 'pan-tool'}
             taille={13}
-            couleur={couleurs.encre3}
+            couleur={theme.lien}
           />
-          <Text style={styles.modeTexte}>{vocale ? t('jeux.voix') : t('jeux.toucher')}</Text>
+          <Text style={[styles.modeTexte, { color: theme.lien }]}>
+            {vocale ? t('jeux.voix') : t('jeux.toucher')}
+          </Text>
         </View>
       </View>
 
-      <View style={[styles.gagner, { backgroundColor: theme.carteDouce }]}>
-        <Icone sf="trophy.fill" material="emoji-events" taille={20} couleur={theme.lien} />
+      <View style={styles.gagner}>
+        <View style={styles.trophee}>
+          <Icone sf="trophy.fill" material="emoji-events" taille={20} couleur={couleurs.bleuNuit} />
+        </View>
         <View style={styles.gagnerTexte}>
-          <Text style={[styles.gagnerTitre, { color: theme.lien }]}>{t('jeux.pourGagner')}</Text>
+          <Text style={[styles.gagnerTitre, { color: '#8a5300' }]}>{t('jeux.pourGagner')}</Text>
           <Text style={[styles.gagnerDetail, { color: theme.texte }]}>{pourGagner(jeu)}</Text>
         </View>
       </View>
@@ -126,6 +128,15 @@ export function BriefJeu({
                   : t('jeux.jouer')
           }
           onPress={onJouer}
+          relief
+          icone={
+            <Icone
+              sf={vocale ? 'mic.fill' : 'play.fill'}
+              material={vocale ? 'mic' : 'play-arrow'}
+              taille={20}
+              couleur={couleurs.blanc}
+            />
+          }
         />
         <Bouton libelle={t('commun.retour')} variante="texte" onPress={onRetour} />
       </View>
@@ -135,35 +146,26 @@ export function BriefJeu({
 
 const styles = StyleSheet.create({
   contenu: { flexGrow: 1, paddingHorizontal: espaces.xl, gap: 14 },
-  scene: {
-    borderRadius: rayons.hero,
-    overflow: 'hidden',
-    padding: espaces.xl,
+  regleCarte: { borderRadius: rayons.xxl, padding: espaces.l, gap: espaces.s },
+  regle: { fontFamily: polices.semiBold, fontSize: 16, lineHeight: 23 },
+  mode: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
     alignItems: 'center',
-    gap: espaces.s,
-    marginTop: espaces.xs,
+    gap: 6,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 100,
   },
-  icone: {
-    width: 68,
-    height: 68,
-    borderRadius: 34,
+  modeTexte: { fontFamily: polices.bold, fontSize: 12.5 },
+  trophee: {
+    width: 40,
+    height: 40,
+    borderRadius: 12,
+    backgroundColor: couleurs.or,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: couleurs.voile,
-    borderWidth: 1.5,
-    borderColor: couleurs.or,
-    marginBottom: espaces.xs,
   },
-  nom: { color: couleurs.blanc, fontFamily: polices.extraBold, fontSize: 22, lineHeight: 28 },
-  regle: {
-    color: couleurs.encreClair,
-    fontFamily: polices.medium,
-    fontSize: 15.5,
-    lineHeight: 22,
-    textAlign: 'center',
-  },
-  mode: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: espaces.xxs },
-  modeTexte: { color: couleurs.encre3, fontFamily: polices.bold, fontSize: 12.5 },
   gagner: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -171,6 +173,7 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     paddingHorizontal: espaces.l,
     borderRadius: rayons.xxl,
+    backgroundColor: couleurs.orangeDoux,
   },
   gagnerTexte: { flex: 1, gap: 2 },
   gagnerTitre: { fontFamily: polices.extraBold, fontSize: 13.5, lineHeight: 18 },

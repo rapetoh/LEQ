@@ -5,11 +5,13 @@ import { ScrollView } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { EcranChargement, EcranErreur } from '@/components/EcransEtat'
-import { EnteteDefi } from '@/components/EnteteDefi'
+import { HeroNiveau } from '@/components/HeroNiveau'
 import { BriefJeu } from '@/components/jeux/BriefJeu'
 import { Bouton } from '@/components/ui/Bouton'
+import { Icone } from '@/components/ui/Icone'
 import { t } from '@/i18n/fr'
 import { useEstAnonyme, versCompte } from '@/services/compte'
+import { iconeDefi } from '@/services/iconesDefi'
 import { useBrief, useCarte, useEtapeDuJour, type Brief as DonneesBrief } from '@/services/parcours'
 import { minutesDe, positionDefi, surtitreFormat } from '@/services/rythme'
 import { compter } from '@/services/usage'
@@ -131,8 +133,9 @@ function ContenuBrief({ brief }: { brief: DonneesBrief }) {
         { paddingTop: insets.top + espaces.xl, paddingBottom: insets.bottom + espaces.l },
       ]}
     >
-      <EnteteDefi
-        niveau="ecran"
+      <HeroNiveau
+        genre="voix"
+        icone={iconeDefi(defi)}
         surtitre={surtitreFormat(defi.format, defi.duree_max_s)}
         points={t('defi.points', { points: defi.points })}
         titre={defi.titre}
@@ -185,7 +188,7 @@ function ContenuBrief({ brief }: { brief: DonneesBrief }) {
       {defi.focus ? (
         <View style={[styles.focus, { backgroundColor: theme.carteDouce }]}>
           <View style={[styles.focusIcone, { backgroundColor: theme.lien }]}>
-            <View style={styles.focusAnneau} />
+            <Icone sf="scope" material="gps-fixed" taille={20} couleur={couleurs.blanc} />
           </View>
           <View style={styles.focusTexte}>
             <Text style={[styles.focusTitre, { color: theme.lien }]}>
@@ -255,6 +258,8 @@ function ContenuBrief({ brief }: { brief: DonneesBrief }) {
                 : t('defi.pret')
           }
           onPress={() => router.push(`/defi/${etape.id}/prise`)}
+          relief
+          icone={<Icone sf="mic.fill" material="mic" taille={20} couleur={couleurs.blanc} />}
         />
         <Bouton libelle={t('commun.retour')} variante="texte" onPress={() => router.back()} />
       </View>
@@ -360,18 +365,11 @@ const styles = StyleSheet.create({
     borderRadius: rayons.xxl,
   },
   focusIcone: {
-    width: 36,
-    height: 36,
-    borderRadius: rayons.s,
+    width: 40,
+    height: 40,
+    borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  focusAnneau: {
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-    borderWidth: 2.5,
-    borderColor: couleurs.blanc,
   },
   focusTexte: { flex: 1, gap: 2 },
   focusTitre: { fontFamily: polices.extraBold, fontSize: 13.5, lineHeight: 18 },
