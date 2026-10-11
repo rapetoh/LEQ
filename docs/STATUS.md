@@ -1840,6 +1840,27 @@ et jamais jouées, sont retirées avec l'accord de Roch, et un index unique sur
 (parcours_id, defi_id) empêche une seconde copie (`20261011190000`). Vérifié sur le simulateur :
 chaque jeu une fois.
 
+## Les défis, redessinés comme un jeu (2026-10-11)
+
+Roch : 0/10 pour l'expérience des défis, et Rebecca veut que la promesse soit le jeu (« je vais
+jouer et apprendre en même temps », des mécaniques de mini-jeux sur 70 % des défis).
+
+- **La carte** est une route de jeu : chaque étape est un bouton en relief qui s'enfonce. Faite :
+  or, avec ses étoiles pour un jeu, une coche pour un défi vocal. À jouer : la couleur de son genre
+  (bleu pour la voix, orange pour un jeu), plus grande, un halo et « C'est parti » au-dessus. À
+  venir : pâle dans la teinte de son genre, son icône et un cadenas. Chaque mécanique de jeu et
+  chaque format vocal a son icône (`services/iconesDefi.ts`). L'acte a sa barre de progression, et
+  un trophée attend au bout de la route.
+- **Le brief** s'ouvre sur une carte de niveau (`HeroNiveau`) dans la couleur du genre : le
+  médaillon, la durée, les points en or, le nom, la place dans l'acte. Le bouton qui lance est une
+  touche en relief (`Bouton relief`).
+- **Les jeux** : les mots tombent en touches de piano blanches, chaque couloir sa couleur, une
+  bonne prise s'allume en vert avec « +1 », un mot béquille en orange avec le cœur perdu ; les
+  réponses de la phrase à trou et du bon ordre sont des touches blanches du même genre.
+
+Parcouru sur le simulateur, y compris une étape faite et un jeu ouvert en aperçu (une retouche
+temporaire, retirée avant chaque commit). Les règles qui jugent une partie n'ont pas bougé.
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites sont levées sur le projet hébergé pour
