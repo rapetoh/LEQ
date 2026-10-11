@@ -306,8 +306,8 @@ export const fr = {
 
   banques: {
     formats: {
-      standard: 'Défi',
-      texte: 'Défi texte',
+      standard: 'Classique',
+      texte: 'Avec un texte à lire',
       long: 'Grand format',
     },
     badges: {
@@ -394,7 +394,7 @@ export const fr = {
       ordre: "Ordre dans l'acte",
       format: 'Format',
       formatAide:
-        'Défi : deux minutes de parole. Défi texte : lire un texte, puis le défendre. Grand format : préparer, puis parler cinq minutes.',
+        'Classique\u00a0: deux minutes de parole. Avec un texte à lire\u00a0: lire un texte, puis le défendre. Grand format\u00a0: préparer, puis parler cinq minutes.',
       focus: 'Ce que le retour regardera',
       focusAide: 'La personne le lit avant de parler. Un seul point à la fois.',
       dureeMax: 'Durée maximale de parole',
