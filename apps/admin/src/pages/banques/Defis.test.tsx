@@ -8,6 +8,12 @@ import type { Defi, ModeleActe } from '../../modele/defis'
 import * as services from '../../services/defis'
 import { Defis } from './Defis'
 
+vi.mock('../../services/configuration', () => ({
+  cleRequeteConfiguration: ['configuration'],
+  chargerConfiguration: async () => [
+    { cle: 'note_max_prestation', valeur: 30, type: 'nombre', description: '', modifie_le: null },
+  ],
+}))
 vi.mock('../../services/defis', () => ({
   cleRequeteActes: ['modeles_actes'],
   cleRequeteDefis: ['defis'],
@@ -100,7 +106,9 @@ describe('Defis', () => {
     expect(await screen.findByText('Le premier bonjour')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Poser sa voix' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Tenir sa ligne' })).toBeInTheDocument()
-    expect(screen.getByText('Grand format · 5 min · 50 pts · seuil 18 · voix')).toBeInTheDocument()
+    expect(
+      await screen.findByText('Grand format · 5 min · 50 points · validé à 18 sur 30'),
+    ).toBeInTheDocument()
     expect(screen.getAllByText('Provisoire')).toHaveLength(2)
     expect(screen.getByText('Validé')).toBeInTheDocument()
     expect(screen.getByText('Inactif')).toBeInTheDocument()

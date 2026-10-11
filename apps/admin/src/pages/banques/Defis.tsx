@@ -12,6 +12,7 @@ import {
   type GroupeActe,
   type ModeleActe,
 } from '../../modele/defis'
+import { chargerConfiguration, cleRequeteConfiguration } from '../../services/configuration'
 import {
   chargerDefis,
   chargerModelesActes,
@@ -78,6 +79,13 @@ export function Defis() {
   const erreur = actes.error ?? defis.error
   const groupes = actes.data && defis.data ? grouperParActe(actes.data, defis.data) : []
   const prochainActe = (actes.data ?? []).reduce((max, a) => Math.max(max, a.ordre), 0) + 1
+  // « validé à 18 sur 30 »: the 30 is what every take is scored on.
+  const configuration = useQuery({
+    queryKey: cleRequeteConfiguration,
+    queryFn: chargerConfiguration,
+  })
+  const valeurNoteMax = configuration.data?.find((l) => l.cle === 'note_max_prestation')?.valeur
+  const noteMax = typeof valeurNoteMax === 'number' ? valeurNoteMax : null
 
   return (
     <div className="page">
@@ -85,10 +93,8 @@ export function Defis() {
         <div>
           <h1>{fr.defis.titre}</h1>
           <p>{fr.defis.intro}</p>
+          <p className={styles.aide}>{fr.defis.introChangements}</p>
         </div>
-        <Link to="/defis/nouveau" className="bouton bouton-principal">
-          {fr.defis.creer}
-        </Link>
       </header>
 
       {chargement ? (
@@ -117,6 +123,7 @@ export function Defis() {
             <Acte
               key={groupe.acte.ordre}
               groupe={groupe}
+              noteMax={noteMax}
               enCours={echange.isPending || defis.isFetching}
               renommage={renommage === groupe.acte.ordre}
               enregistrement={acte.isPending}
@@ -172,6 +179,7 @@ export function Defis() {
 
 function Acte({
   groupe,
+  noteMax,
   enCours,
   renommage,
   enregistrement,
@@ -182,6 +190,7 @@ function Acte({
   onRenommer,
 }: {
   groupe: GroupeActe
+  noteMax: number | null
   enCours: boolean
   renommage: boolean
   enregistrement: boolean
@@ -225,7 +234,7 @@ function Acte({
                 {fr.defis.ajouterDefiIci}
               </Link>
               <button type="button" className="bouton bouton-discret" onClick={onOuvrirRenommage}>
-                {fr.defis.renommer}
+                {fr.defis.modifierActe}
               </button>
             </div>
           </>
@@ -238,15 +247,18 @@ function Acte({
             key={defi.id}
             className={`${styles.ligne} ${defi.actif ? '' : styles.ligneInactive}`}
           >
-            <span className={styles.ordre}>{defi.ordre}</span>
+            {/* The place in the act, as the person meets it: the stored order can skip numbers. */}
+            <span className={styles.ordre}>{index + 1}</span>
             <div>
               <Link to={`/defis/${defi.id}`} className={styles.titre}>
                 {defi.titre}
               </Link>
               <p className={styles.detail}>
-                {fr.banques.formats[defi.format]} ·{' '}
-                {fr.defis.resume(minutesDe(defi.duree_max_s), defi.points)} ·{' '}
-                {fr.defis.seuil(String(defi.seuil_reussite).replace('.', ','))} · {defi.competence}
+                {[
+                  fr.banques.formats[defi.format],
+                  fr.defis.resume(minutesDe(defi.duree_max_s), defi.points),
+                  fr.defis.seuil(String(defi.seuil_reussite).replace('.', ','), noteMax),
+                ].join(' · ')}
               </p>
             </div>
             <div className={styles.badges}>

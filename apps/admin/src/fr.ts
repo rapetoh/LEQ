@@ -351,7 +351,9 @@ export const fr = {
   defis: {
     titre: 'Les défis',
     intro:
-      "Un titre ou une consigne modifiée s'applique tout de suite. L'ordre et le seuil de réussite ne valent que pour les parcours créés ensuite.",
+      "Le parcours avance acte par acte. Dans chaque acte, la personne fait les défis dans l'ordre de la liste.",
+    introChangements:
+      'Un titre ou une consigne modifiés changent tout de suite. Un nouvel ordre ou un nouveau seuil valent pour les parcours qui commencent ensuite.',
     creer: 'Créer un défi',
     vide: 'Aucun défi pour le moment. Crée le premier.',
     erreurChargement: 'Impossible de charger les défis.',
@@ -359,6 +361,7 @@ export const fr = {
     nombreDefis: (n: number) => (n === 1 ? '1 défi' : `${n} défis`),
     aucunDefi: 'Aucun défi dans cet acte.',
     renommer: 'Renommer',
+    modifierActe: "Modifier l'acte",
     ajouterActe: 'Ajouter un acte',
     ajouterDefiIci: 'Ajouter un défi',
     dupliquer: 'Dupliquer',
@@ -377,8 +380,9 @@ export const fr = {
     monter: (titre: string) => `Monter ${titre}`,
     descendre: (titre: string) => `Descendre ${titre}`,
     modifier: 'Modifier',
-    resume: (minutes: number, points: number) => `${minutes} min · ${points} pts`,
-    seuil: (seuil: string) => `seuil ${seuil}`,
+    resume: (minutes: number, points: number) => `${minutes}\u00a0min · ${points}\u00a0points`,
+    seuil: (seuil: string, max: number | null) =>
+      max === null ? `validé à ${seuil}` : `validé à ${seuil} sur ${max}`,
     ordreEchange: 'Ordre modifié.',
     erreurOrdre: "L'ordre n'a pas pu être modifié.",
     edition: {
