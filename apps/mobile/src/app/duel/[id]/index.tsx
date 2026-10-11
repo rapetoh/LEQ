@@ -318,7 +318,10 @@ function Siege({
           </View>
         ) : null}
       </View>
-      {!cote.chemin_audio && cote.a_parle ? (
+      {/* Before the person has answered, the other take is locked and the card says so. After
+          the duel, a deleted recording leaves nothing behind: a dead player with « n'est plus
+          disponible » read as a fault, and it said « Son » on the person's own card. */}
+      {!cote.chemin_audio && cote.a_parle && verrouille ? (
         <View
           style={[
             styles.ecoute,
@@ -326,15 +329,10 @@ function Siege({
           ]}
         >
           <View style={[styles.rondLecture, { backgroundColor: 'transparent' }]}>
-            <Icone
-              sf={verrouille ? 'lock.fill' : 'speaker.slash.fill'}
-              material={verrouille ? 'lock' : 'volume-off'}
-              taille={16}
-              couleur={encreDouce}
-            />
+            <Icone sf="lock.fill" material="lock" taille={16} couleur={encreDouce} />
           </View>
           <Text style={[styles.ecouteTexte, { color: encreDouce, flex: 1 }]} numberOfLines={2}>
-            {verrouille ? t('duel.apresTaReponse') : t('duel.reponseIndisponible')}
+            {t('duel.apresTaReponse')}
           </Text>
         </View>
       ) : null}

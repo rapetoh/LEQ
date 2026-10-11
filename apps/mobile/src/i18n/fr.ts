@@ -604,7 +604,6 @@ export const fr = {
     ecouterMaReponse: 'Écouter ma réponse',
     ecouterSaReponse: 'Écouter sa réponse',
     apresTaReponse: 'Après ta réponse',
-    reponseIndisponible: "Son enregistrement n'est plus disponible.",
     arreter: 'Arrêter',
     verdictTitre: 'Le verdict, sur la grille de Rebecca',
     verdictGagne: 'Tu gagnes.',

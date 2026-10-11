@@ -137,7 +137,7 @@ describe('le duel, écran par état', () => {
     expect(ecran.getByText('mots/min')).toBeTruthy()
   })
 
-  it('says a take nobody may play instead of offering a control that fails', async () => {
+  it('shows no player for a take nobody may play any more, and says nothing about it', async () => {
     const ecran = await rendre({
       statut: 'clos',
       verdict: 'sans_verdict',
@@ -145,8 +145,9 @@ describe('le duel, écran par état', () => {
       moi: cote(true, { chemin_audio: 'a/1.m4a' }),
       lui: cote(true, { chemin_audio: null, retenue: true }),
     })
-    expect(ecran.getByText("Son enregistrement n'est plus disponible.")).toBeTruthy()
+    expect(ecran.queryByText(/plus disponible/)).toBeNull()
     expect(ecran.queryByText('Écouter sa réponse')).toBeNull()
+    expect(ecran.getByText('Écouter ma réponse')).toBeTruthy()
   })
 
   it('says there is no winner while the grid is not in place, and no verdict is invented', async () => {
