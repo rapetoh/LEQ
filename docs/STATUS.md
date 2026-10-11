@@ -1833,6 +1833,13 @@ reste jouable en entraînement ; le brief d'un tel jeu propose « Rejouer », ja
 n'existe pas. Un défi qui n'est pas un jeu se place toujours après l'étape en cours. Migration
 `20261011170000_un_jeu_passe_est_fait`, `supabase/tests/jeux.sql` (33 ok).
 
+À la mise en ligne, des jeux en double sur la carte : à l'ouverture, le préchargement et la carte
+demandent le parcours en même temps, et les deux appels les ajoutaient. Le parcours est verrouillé
+pendant l'ajout (`20261011180000`) ; les 6 étapes en double, dans un seul parcours de test anonyme
+et jamais jouées, sont retirées avec l'accord de Roch, et un index unique sur
+(parcours_id, defi_id) empêche une seconde copie (`20261011190000`). Vérifié sur le simulateur :
+chaque jeu une fois.
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites sont levées sur le projet hébergé pour
