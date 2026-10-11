@@ -304,7 +304,7 @@ export const fr = {
       retenter: 'Retenter le défi directement',
       exerciceIndisponible: 'Aucun exercice prévu pour ce défi. Tu peux le retenter directement.',
       commencer: "Commencer l'exercice",
-      enCours: 'Bulle écoute.',
+      enCours: 'À voix haute.',
       fait: "C'est fait",
       termineTitre: 'Exercice fait.',
       termineCorps: 'Tu peux revenir au défi.',

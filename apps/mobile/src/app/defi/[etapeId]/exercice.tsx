@@ -15,7 +15,7 @@ import { chargerExerciceParId } from '@/services/parcours'
 import { useTheme } from '@/theme/ThemeProvider'
 import { espaces, typographie } from '@/theme/tokens'
 
-// The short exercise of X5: a timed practice, out loud, with Bulle listening and nothing
+// The short exercise of X5: a timed practice, out loud, with Bulle beside it and nothing
 // recorded. It does not count as a step and is not analysed (docs/OPEN-INPUTS.md asks
 // Rebecca whether it should be). Then back to the défi.
 

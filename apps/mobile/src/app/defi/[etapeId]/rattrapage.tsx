@@ -34,8 +34,9 @@ export default function Rattrapage() {
   const brief = useBrief(etapeId)
   const competence = brief.data?.defi.competence ?? null
   const exercice = useQuery({
-    queryKey: ['exercice', competence],
-    queryFn: () => chargerExercice(competence ?? ''),
+    queryKey: ['exercice', etapeId, competence],
+    queryFn: () =>
+      brief.data ? chargerExercice(brief.data.etape, brief.data.defi.competence) : null,
     enabled: competence !== null,
     staleTime: 60_000,
   })

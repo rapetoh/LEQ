@@ -202,17 +202,42 @@ export async function chargerExerciceParId(exerciceId: string): Promise<Exercice
   return data ? ExerciceSchema.parse(data) : null
 }
 
-/** The remediation exercise for a skill: the first active one, or null. */
-export async function chargerExercice(competence: string): Promise<Exercice | null> {
-  const { data, error } = await supabase
-    .from('exercices')
-    .select('*')
-    .eq('competence', competence)
-    .eq('actif', true)
-    .limit(1)
-    .maybeSingle()
-  if (error) throw new Error(error.message)
-  return data ? ExerciceSchema.parse(data) : null
+/**
+ * Which of a compétence's exercises a step gets: the steps of that compétence earlier in the path
+ * took one each, in order, so someone stuck on two défis of one compétence is not given the same
+ * exercise twice while there are others.
+ */
+export function choisirExercice<T>(exercices: readonly T[], etapesAvant: number): T | null {
+  if (exercices.length === 0) return null
+  return exercices[etapesAvant % exercices.length] ?? null
+}
+
+/** The remediation exercise for a step, among the active ones of its défi's compétence. */
+export async function chargerExercice(
+  etape: { parcours_id: string; ordre_global: number },
+  competence: string,
+): Promise<Exercice | null> {
+  const [exercices, avant] = await Promise.all([
+    supabase
+      .from('exercices')
+      .select('*')
+      .eq('competence', competence)
+      .eq('actif', true)
+      .order('cree_le')
+      .order('id'),
+    supabase
+      .from('etapes')
+      .select('id, defis!inner(competence)')
+      .eq('parcours_id', etape.parcours_id)
+      .lt('ordre_global', etape.ordre_global)
+      .eq('defis.competence', competence),
+  ])
+  if (exercices.error) throw new Error(exercices.error.message)
+  if (avant.error) throw new Error(avant.error.message)
+  return choisirExercice(
+    z.array(ExerciceSchema).parse(exercices.data ?? []),
+    avant.data?.length ?? 0,
+  )
 }
 
 // The brief (B3) and the recording (B4) of one step ------------------------------------
