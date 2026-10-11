@@ -1647,7 +1647,7 @@ sur 17 n'ont jamais choisi de région. Roch : une annonce va à toutes les perso
 l'application, qui peuvent voyager, avoir de la famille sur place ou prévoir d'y aller. Le filtre
 par région était ma proposition (OPEN-INPUTS, « proposed, awaiting objection ») ; il est retiré du
 serveur, de l'espace d'administration et des Réglages. Avec : le lecteur mort « Son enregistrement
-n'est plus disponible » d'un duel terminé. Build 47.
+n'est plus disponible » d'un duel terminé. **Build 47 est envoyé** ; serveur et administration déployés. Prochain numéro : 48.
 
 ## Next
 
