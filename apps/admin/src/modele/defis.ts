@@ -4,9 +4,12 @@
 
 import {
   DefiEditableSchema,
+  dureeJeu,
   ExerciceEditableSchema,
   FORMATS_DEFI,
+  JeuSchema,
   NOMS_FORMAT,
+  type Jeu,
   type AppuiPlan,
   type Defi,
   type DefiEditable,
@@ -15,9 +18,19 @@ import {
   type FormatDefi,
   type ModeleActe,
 } from '@leq/domaine'
+import { nettoyer } from './jeux'
 
 export { FORMATS_DEFI, NOMS_FORMAT }
-export type { AppuiPlan, Defi, DefiEditable, Exercice, ExerciceEditable, FormatDefi, ModeleActe }
+export type {
+  AppuiPlan,
+  Defi,
+  DefiEditable,
+  Exercice,
+  ExerciceEditable,
+  FormatDefi,
+  Jeu,
+  ModeleActe,
+}
 
 /** A field error, mapped to a sentence in fr.ts by the form. */
 export type CodeErreur =
@@ -31,6 +44,7 @@ export type CodeErreur =
   | 'bande'
   | 'date'
   | 'contrat'
+  | 'jeu'
 
 export type Erreurs = Partial<Record<string, CodeErreur>>
 
@@ -56,9 +70,17 @@ export type SaisieDefi = {
   provisoire: boolean
   actif: boolean
   obligatoire: boolean
+  /** The game of a défi of format `jeu`, edited as an object by its own editor. */
+  jeu: Jeu | null
 }
 
-const DUREE_PAR_FORMAT: Record<FormatDefi, number> = { standard: 120, texte: 180, long: 300 }
+/** A game sets its own length: the recorder's cap is derived from it, never typed. */
+const DUREE_PAR_FORMAT: Record<FormatDefi, number> = {
+  standard: 120,
+  texte: 180,
+  long: 300,
+  jeu: 60,
+}
 
 /**
  * The technical key, derived from the title. It used to be typed by hand, then shown for editing,
@@ -104,6 +126,7 @@ export function saisieVierge(ordreActe: number, ordre: number, points = 25): Sai
     provisoire: true,
     actif: true,
     obligatoire: true,
+    jeu: null,
   }
 }
 
@@ -127,6 +150,7 @@ export function saisieDepuisDefi(defi: Defi): SaisieDefi {
     provisoire: defi.provisoire,
     actif: defi.actif,
     obligatoire: defi.obligatoire,
+    jeu: defi.jeu,
   }
 }
 
@@ -172,9 +196,12 @@ export function validerDefi(saisie: SaisieDefi): ResultatValidation<DefiEditable
   const regles: Record<string, { requis: boolean; entier: boolean; minimum: number }> = {
     ordre_acte: { requis: true, entier: true, minimum: 1 },
     ordre: { requis: true, entier: true, minimum: 1 },
-    duree_max_s: { requis: true, entier: true, minimum: 1 },
     points: { requis: true, entier: true, minimum: 0 },
-    seuil_reussite: { requis: true, entier: false, minimum: 0 },
+  }
+  // A game is won on its own rule and lasts what it lasts: neither field is shown for it.
+  if (saisie.format !== 'jeu') {
+    regles.duree_max_s = { requis: true, entier: true, minimum: 1 }
+    regles.seuil_reussite = { requis: true, entier: false, minimum: 0 }
   }
   // The fields of another format are dropped, never validated: a stale value left by a format
   // switch must not block the save with an error the form does not show.
@@ -197,6 +224,13 @@ export function validerDefi(saisie: SaisieDefi): ResultatValidation<DefiEditable
     .filter((appui) => appui.titre !== '' || appui.detail !== '')
   if (plan.some((appui) => appui.titre === '')) erreurs.plan = 'requis'
 
+  let jeu: Jeu | null = null
+  if (saisie.format === 'jeu') {
+    const lu = JeuSchema.safeParse(saisie.jeu ? nettoyer(saisie.jeu) : null)
+    if (lu.success) jeu = lu.data
+    else erreurs.jeu = 'jeu'
+  }
+
   if (Object.keys(erreurs).length > 0) return { ok: false, erreurs }
 
   const candidat = {
@@ -211,13 +245,16 @@ export function validerDefi(saisie: SaisieDefi): ResultatValidation<DefiEditable
     texte_a_lire: saisie.format === 'texte' ? texte : null,
     duree_lecture_s: saisie.format === 'texte' ? (nombres.duree_lecture_s ?? null) : null,
     duree_preparation_s: saisie.format === 'long' ? (nombres.duree_preparation_s ?? null) : null,
-    duree_max_s: nombres.duree_max_s,
+    // A game played out loud is recorded: the cap is its length and a margin to finish the
+    // sentence. A game played by tapping records nothing, the value only fills the column.
+    duree_max_s: jeu ? dureeJeu(jeu) + 10 : nombres.duree_max_s,
     points: nombres.points,
     competence: saisie.competence.trim(),
-    seuil_reussite: nombres.seuil_reussite,
+    seuil_reussite: jeu ? 0 : nombres.seuil_reussite,
     provisoire: saisie.provisoire,
     actif: saisie.actif,
     obligatoire: saisie.obligatoire,
+    jeu,
   }
   const lu = DefiEditableSchema.safeParse(candidat)
   if (!lu.success) {

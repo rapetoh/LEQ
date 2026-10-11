@@ -4,8 +4,14 @@
 // Every dependency is injected so the order of writes is testable without a database.
 import {
   composerNote,
+  estVocale,
+  evaluerJeuVocal,
+  JeuSchema,
   partNormalisee,
+  ReponsesJeuSchema,
   type ObservationHorsGrille,
+  type ReponsesJeu,
+  type ResultatJeu,
   type SousNote,
   type ModerationTranscription,
 } from '@leq/domaine'
@@ -15,6 +21,7 @@ import type {
   FonctionEvaluerRegle,
   FonctionMesurer,
   Mesures,
+  Transcription,
 } from '../contrat.js'
 import type { Decodeur } from '../audio/decoder.js'
 import type {
@@ -83,10 +90,16 @@ export interface DepotAnalyse {
   lirePoidsNote(): Promise<PoidsNote>
   /** The filler words Rebecca edits in the admin (configuration `mots_bequilles`). */
   lireMotsBequilles(): Promise<readonly string[]>
-  /** Must write both rows in one transaction. */
+  /**
+   * The game behind a step of format `jeu` and what the person sent with the take (the subject
+   * drawn). Null, or absent in a fake, for every other take.
+   */
+  lireJeu?(id: string): Promise<{ jeu: unknown; reponses: unknown } | null>
+  /** Must write both rows, and the game's score when there is one, in one transaction. */
   enregistrerAnalyseEtEvaluation(
     analyse: NouvelleAnalyse,
     evaluation: NouvelleEvaluation,
+    resultatJeu?: ResultatJeu | null,
   ): Promise<ResultatTentative | null>
   marquerAudioSupprime(id: string): Promise<void>
   /** Records where the public copy lives, before the private object is deleted. */
@@ -324,7 +337,11 @@ export async function analyserTentative(
       fournisseur_transcription: deps.transcripteur.nom,
       moderation,
     }
-    const resultat = await depot.enregistrerAnalyseEtEvaluation(analyse, evaluation)
+    // A game played out loud is won or lost on what the analysis heard, with the rule the phone
+    // shows; the grid's note is still written, for the feedback.
+    const resultatJeu = await noterJeuVocal(depot, tentativeId, mesures, transcription)
+    if (resultatJeu) log.info({ reussi: resultatJeu.reussi }, 'jeu note')
+    const resultat = await depot.enregistrerAnalyseEtEvaluation(analyse, evaluation, resultatJeu)
     log.info(
       { grille_version: evaluation.version_grille, resultat },
       'analyse et evaluation enregistrees',
@@ -377,4 +394,31 @@ export async function analyserTentative(
     }
     throw erreur
   }
+}
+
+/** The score of a game played out loud, or null when the take is not one. */
+export async function noterJeuVocal(
+  depot: DepotAnalyse,
+  tentativeId: string,
+  mesures: Mesures,
+  transcription: Transcription,
+): Promise<ResultatJeu | null> {
+  const lu = depot.lireJeu ? await depot.lireJeu(tentativeId) : null
+  if (!lu) return null
+  const jeu = JeuSchema.safeParse(lu.jeu)
+  const reponses = ReponsesJeuSchema.safeParse(lu.reponses)
+  if (!jeu.success || !estVocale(jeu.data.mecanique)) return null
+  // A take sent without saying which subject was drawn is scored on the first one: the words
+  // asked for are what the phone showed, and the phone always shows the first by default.
+  const envoyees: ReponsesJeu = reponses.success
+    ? reponses.data
+    : jeu.data.mecanique === 'sans_euh'
+      ? { mecanique: 'sans_euh', sujet: 0 }
+      : { mecanique: 'mots_imposes', serie: 0 }
+  return evaluerJeuVocal(jeu.data, envoyees, {
+    duree_parole_s: mesures.duree_parole_s,
+    bequilles: mesures.mots_bequilles.occurrences,
+    mots_bequilles_par_minute: mesures.mots_bequilles.par_minute,
+    mots: transcription.mots.map((m) => m.mot),
+  })
 }

@@ -28,6 +28,7 @@ import {
 } from './arene.js'
 import { creerHandlerDebrieferDebat } from './debrieferDebat.js'
 import { creerHandlerEnvoyerAnnonce } from './envoyerAnnonce.js'
+import { creerHandlerEvaluerJeu } from './evaluerJeu.js'
 import { creerHandlerNotifierModeration } from './moderation.js'
 import { creerHandlerNotifierDuel } from './notifierDuel.js'
 import { creerEnvoyeurCourriel } from '../notifications/courriel.js'
@@ -52,8 +53,9 @@ export function creerDepotAnalyse(pool: Pool): DepotAnalyse {
     lireGrillePubliee: () => db.lireGrillePubliee(pool),
     lirePoidsNote: () => db.lirePoidsNote(pool),
     lireMotsBequilles: () => db.lireListeMotsBequilles(pool, LISTE_BEQUILLES_PAR_DEFAUT),
-    enregistrerAnalyseEtEvaluation: (analyse, evaluation) =>
-      db.enregistrerAnalyseEtEvaluation(pool, analyse, evaluation),
+    lireJeu: (id) => db.lireJeuDeTentative(pool, id),
+    enregistrerAnalyseEtEvaluation: (analyse, evaluation, resultatJeu) =>
+      db.enregistrerAnalyseEtEvaluation(pool, analyse, evaluation, resultatJeu ?? null),
     marquerAudioSupprime: (id) => db.marquerAudioSupprime(pool, id),
     enregistrerCheminPublic: (id, chemin) => db.enregistrerCheminPublic(pool, id, chemin),
     marquerEchecTechnique: (id, erreur) => db.marquerEchecTechnique(pool, id, erreur),
@@ -112,6 +114,12 @@ export function creerHandlers(deps: DependancesHandlers): Record<TypeJob, Handle
     supprimer_audio_public: creerHandlerSupprimerAudioPublic({ ex: pool, stockage }),
     envoyer_resultat_arene: creerHandlerEnvoyerResultatArene({ ex: pool, envoyer: envoyerViaExpo }),
     notifier_moderation: creerHandlerNotifierModeration({ ex: pool, envoyer: envoyerViaExpo }),
+    evaluer_jeu: creerHandlerEvaluerJeu({
+      lireStatut: async (id) => (await db.lireTentative(pool, id))?.statut ?? null,
+      lireJeu: (id) => db.lireJeuDeTentative(pool, id),
+      enregistrer: (id, resultat) => db.enregistrerResultatJeu(pool, id, resultat),
+      abandonner: (id, erreur) => db.marquerAbandonTechnique(pool, id, true, erreur),
+    }),
     notifier_duel: creerHandlerNotifierDuel({
       ex: pool,
       envoyer: envoyerViaExpo,

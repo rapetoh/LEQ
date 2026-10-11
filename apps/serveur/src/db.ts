@@ -854,14 +854,75 @@ export async function lireGrillePubliee(ex: Executeur): Promise<GrillePubliee | 
  * rewrites the same content instead of failing on the primary key. Returns the step
  * result, or null when nothing applied (no grid yet, not a step attempt).
  */
-export async function enregistrerAnalyseEtEvaluation(
+/**
+ * The game behind an attempt, when the attempt is a step of a défi of format `jeu`: the game as
+ * the bank holds it and what the person sent (which subject was drawn, or the answers of a game
+ * played by tapping). Null for every other attempt.
+ */
+export async function lireJeuDeTentative(
+  ex: Executeur,
+  tentativeId: string,
+): Promise<{ jeu: unknown; reponses: unknown } | null> {
+  const { rows } = await ex.query(
+    `select d.jeu as jeu, t.jeu -> 'reponses' as reponses
+       from public.tentatives t
+       join public.etapes e on e.id = t.etape_id
+       join public.defis d on d.id = e.defi_id
+      where t.id = $1 and t.type = 'etape' and d.format = 'jeu'`,
+    [tentativeId],
+  )
+  const ligne = rows[0]
+  return ligne ? { jeu: ligne['jeu'], reponses: ligne['reponses'] } : null
+}
+
+/**
+ * Writes the score of a game played by tapping and applies it to the step, in one transaction:
+ * the attempt never reads as finished without its step having moved.
+ */
+export async function enregistrerResultatJeu(
   pool: pg.Pool,
-  analyse: NouvelleAnalyse,
-  evaluation: NouvelleEvaluation,
+  tentativeId: string,
+  resultat: unknown,
 ): Promise<ResultatTentative | null> {
   const client = await pool.connect()
   try {
     await client.query('begin')
+    await client.query(
+      `update public.tentatives
+          set jeu = jsonb_set(coalesce(jeu, '{}'::jsonb), '{resultat}', $2::jsonb),
+              statut = 'retour_disponible'
+        where id = $1`,
+      [tentativeId, JSON.stringify(resultat)],
+    )
+    const lu = await client.query('select public.appliquer_resultat($1) as resultat', [tentativeId])
+    await client.query('commit')
+    return (lu.rows[0]?.['resultat'] as ResultatTentative | null) ?? null
+  } catch (erreur) {
+    await client.query('rollback').catch(() => undefined)
+    throw erreur
+  } finally {
+    client.release()
+  }
+}
+
+export async function enregistrerAnalyseEtEvaluation(
+  pool: pg.Pool,
+  analyse: NouvelleAnalyse,
+  evaluation: NouvelleEvaluation,
+  resultatJeu: unknown = null,
+): Promise<ResultatTentative | null> {
+  const client = await pool.connect()
+  try {
+    await client.query('begin')
+    // A game played out loud: its score goes on the attempt before the step reads it.
+    if (resultatJeu !== null) {
+      await client.query(
+        `update public.tentatives
+            set jeu = jsonb_set(coalesce(jeu, '{}'::jsonb), '{resultat}', $2::jsonb)
+          where id = $1`,
+        [analyse.tentative_id, JSON.stringify(resultatJeu)],
+      )
+    }
     await client.query(
       `insert into public.analyses (tentative_id, version_schema, mesures, transcription, fournisseur_transcription, moderation)
        values ($1, $2, $3::jsonb, $4::jsonb, $5, $6::jsonb)

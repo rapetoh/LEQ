@@ -18,6 +18,7 @@ export const TYPES_JOB = [
   'debriefer_debat',
   'notifier_moderation',
   'notifier_duel',
+  'evaluer_jeu',
 ] as const
 export const TypeJobSchema = z.enum(TYPES_JOB)
 export type TypeJob = z.infer<typeof TypeJobSchema>
@@ -104,6 +105,10 @@ export const ChargeNotifierDuelSchema = z.object({
 })
 export type ChargeNotifierDuel = z.infer<typeof ChargeNotifierDuelSchema>
 
+/** Queued on insert of an attempt with a game and no audio: a game played by tapping. */
+export const ChargeEvaluerJeuSchema = z.object({ tentative_id: UuidSchema })
+export type ChargeEvaluerJeu = z.infer<typeof ChargeEvaluerJeuSchema>
+
 /** One charge schema per job type. */
 export const CHARGES_JOB = {
   analyser_tentative: ChargeAnalyserTentativeSchema,
@@ -118,6 +123,7 @@ export const CHARGES_JOB = {
   debriefer_debat: ChargeDebrieferDebatSchema,
   notifier_moderation: ChargeNotifierModerationSchema,
   notifier_duel: ChargeNotifierDuelSchema,
+  evaluer_jeu: ChargeEvaluerJeuSchema,
 } as const satisfies Record<TypeJob, z.ZodType>
 
 export type ChargeJob<T extends TypeJob = TypeJob> = z.output<(typeof CHARGES_JOB)[T]>

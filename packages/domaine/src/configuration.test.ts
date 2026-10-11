@@ -52,7 +52,12 @@ describe('lireConfiguration', () => {
 
 describe('lireDrapeaux', () => {
   it('is off by default and reads rows', () => {
-    expect(lireDrapeaux([])).toEqual({ arene: false, duels: false, face_a_face: false })
+    expect(lireDrapeaux([])).toEqual({
+      arene: false,
+      duels: false,
+      face_a_face: false,
+      jeux: false,
+    })
     expect(
       lireDrapeaux([
         { cle: 'arene', actif: true },
@@ -62,6 +67,7 @@ describe('lireDrapeaux', () => {
       arene: true,
       duels: false,
       face_a_face: false,
+      jeux: false,
     })
   })
 })

@@ -90,6 +90,7 @@ export const fr = {
         arene: "L'Arène",
         duels: 'Les duels',
         face_a_face: 'Le face-à-face',
+        jeux: 'Les jeux',
       },
       sujet: "Sujet de l'Arène",
       sujetJour: (texte: string, jour: number) => `${texte} · jour ${jour}`,
@@ -297,6 +298,13 @@ export const fr = {
         description: 'Le débat en direct avec Rétor.',
         confirmation: 'Le face-à-face deviendra visible par tous les utilisateurs. Continuer ?',
       },
+      jeux: {
+        nom: 'Les jeux',
+        objet: 'les jeux',
+        description: "Les défis joués comme des jeux, sur le parcours et dans l'onglet Défis.",
+        confirmation:
+          "Les jeux entreront dans le parcours de chacun, après l'étape en cours. Continuer ?",
+      },
     },
     toasts: {
       succes: 'Enregistré.',
@@ -304,11 +312,110 @@ export const fr = {
     },
   },
 
+  // Le jeu d'un défi de format jeu (2026-10-11).
+  jeux: {
+    mecanique: 'Le jeu',
+    mecaniques: {
+      mots_tombants: {
+        nom: 'Les mots qui tombent',
+        description:
+          "Des mots tombent : la personne attrape les bons et laisse tomber les mots béquilles. Joué en touchant l'écran.",
+      },
+      phrase_a_trou: {
+        nom: 'La phrase à trou',
+        description:
+          "La personne choisit le mot qui manque dans une phrase, parmi deux à quatre propositions. Joué en touchant l'écran.",
+      },
+      bon_ordre: {
+        nom: 'Le bon ordre',
+        description:
+          "La personne remet dans l'ordre les morceaux mélangés d'un discours. Joué en touchant l'écran.",
+      },
+      sans_euh: {
+        nom: 'Sans euh',
+        description:
+          'La personne parle sur un sujet tiré au sort. Chaque mot béquille entendu lui coûte une vie. Joué à voix haute.',
+      },
+      mots_imposes: {
+        nom: 'Mots imposés',
+        description:
+          'La personne parle sur un sujet tiré au sort et place les trois mots imposés. Joué à voix haute.',
+      },
+    },
+    champs: {
+      bons: 'Les mots à attraper',
+      bonsAide: 'Un par ligne. Six au moins.',
+      pieges: 'Les mots à laisser tomber',
+      piegesAide: "Un par ligne. Les mots béquilles que l'analyse compte sont déjà là.",
+      vies: 'Vies',
+      duree: 'Durée',
+      minAttrapes: 'Mots à attraper pour gagner',
+      phrases: 'Les phrases',
+      phrase: (n: number) => `Phrase ${n}`,
+      phraseAide: 'Écris ___ à la place du mot qui manque.',
+      choix: (n: number) => `Proposition ${n}`,
+      bonne: 'La bonne réponse',
+      bonneChoix: (n: number) => `La bonne réponse est la proposition ${n}`,
+      explication: 'Pourquoi ce mot',
+      explicationAide: 'Une phrase, montrée après la réponse.',
+      ajouterChoix: 'Ajouter une proposition',
+      ajouterPhrase: 'Ajouter une phrase',
+      retirerPhrase: (n: number) => `Retirer la phrase ${n}`,
+      minBonnes: 'Bonnes réponses pour gagner',
+      secondesParPhrase: 'Secondes par phrase',
+      secondesAide: '0 pour ne pas chronométrer.',
+      situation: 'La situation',
+      situationAide: 'Ce que la personne lit au-dessus des morceaux.',
+      morceaux: 'Les morceaux, dans le bon ordre',
+      morceauxAide: 'Ils seront mélangés à chaque partie.',
+      role: 'Son rôle',
+      roleExemple: "L'accroche",
+      texte: 'Le texte',
+      ajouterMorceau: 'Ajouter un morceau',
+      retirerMorceau: (n: number) => `Retirer le morceau ${n}`,
+      monter: (n: number) => `Monter le morceau ${n}`,
+      descendre: (n: number) => `Descendre le morceau ${n}`,
+      maxErreurs: 'Erreurs permises pour gagner',
+      sujets: 'Les sujets',
+      sujetsAide: 'Un par ligne. Un sujet est tiré au sort à chaque partie.',
+      series: 'Les tirages',
+      seriesAide: 'Un tirage est tiré au sort à chaque partie.',
+      sujet: 'Le sujet',
+      mot: (n: number) => `Mot ${n}`,
+      ajouterSerie: 'Ajouter un tirage',
+      retirerSerie: (n: number) => `Retirer le tirage ${n}`,
+      secondes: 'secondes',
+    },
+    problemes: {
+      titre: "Avant d'enregistrer",
+      bonsManquants: (n: number) =>
+        n === 1 ? 'Ajoute encore un mot à attraper.' : `Ajoute encore ${n} mots à attraper.`,
+      piegesManquants: (n: number) =>
+        n === 1
+          ? 'Ajoute encore un mot à laisser tomber.'
+          : `Ajoute encore ${n} mots à laisser tomber.`,
+      minAttrapes: 'Le nombre de mots à attraper pour gagner doit être au moins 1.',
+      phrasesManquantes: (n: number) =>
+        n === 1 ? 'Ajoute encore une phrase.' : `Ajoute encore ${n} phrases.`,
+      trouManquant: (n: number) => `Phrase ${n}\u00a0: écris ___ à la place du mot qui manque.`,
+      choixVide: (n: number) => `Phrase ${n}\u00a0: une proposition est vide.`,
+      explicationVide: (n: number) => `Phrase ${n}\u00a0: dis pourquoi c'est ce mot.`,
+      minBonnes: 'Les bonnes réponses pour gagner vont de 1 au nombre de phrases.',
+      situationVide: 'Écris la situation.',
+      morceauxManquants: (n: number) =>
+        n === 1 ? 'Ajoute encore un morceau.' : `Ajoute encore ${n} morceaux.`,
+      morceauVide: (n: number) => `Morceau ${n}\u00a0: écris son rôle et son texte.`,
+      sujetsManquants: 'Écris au moins un sujet.',
+      serieIncomplete: (n: number) => `Tirage ${n}\u00a0: écris le sujet et les trois mots.`,
+      nombres: 'Un des nombres sort des limites du jeu.',
+    },
+  },
   banques: {
     formats: {
       standard: 'Classique',
       texte: 'Avec un texte à lire',
       long: 'Grand format',
+      jeu: 'Jeu',
     },
     badges: {
       provisoire: 'Provisoire',
@@ -327,6 +434,7 @@ export const fr = {
       bande: 'Le max doit être supérieur ou égal au min.',
       date: 'Choisis une date.',
       contrat: 'Cette valeur ne respecte pas le contrat.',
+      jeu: "Le jeu n'est pas complet.",
     },
     champs: {
       cle: 'Clé technique',

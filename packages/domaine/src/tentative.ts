@@ -6,6 +6,7 @@
  * never reach the database.
  */
 import { z } from 'zod'
+import { JeuTentativeSchema, ReponsesJeuSchema } from './jeux.js'
 import {
   IanaTimezoneSchema,
   IsoTimestampSchema,
@@ -103,6 +104,8 @@ export const TentativeSchema = z.object({
   essais_techniques: z.int().min(0),
   derniere_erreur: z.string().nullable(),
   audio_supprime_le: IsoTimestampSchema.nullable(),
+  /** A game: what was played and, once scored, what it gave (2026-10-11). */
+  jeu: JeuTentativeSchema.nullable().default(null),
   cree_le: IsoTimestampSchema,
   modifie_le: IsoTimestampSchema,
 })
@@ -126,6 +129,8 @@ export const NouvelleTentativeSchema = z
     duree_s: z.number().min(0).max(9999.99).nullable().default(null),
     chemin_audio: z.string().min(1),
     statut: z.literal('envoyee').default('envoyee'),
+    /** A game played out loud says which subject was drawn. */
+    jeu: z.object({ reponses: ReponsesJeuSchema }).nullable().default(null),
   })
   .refine((t) => t.chemin_audio === cheminAudioTentative(t.utilisateur_id, t.id), {
     path: ['chemin_audio'],
@@ -133,3 +138,21 @@ export const NouvelleTentativeSchema = z
   })
 export type NouvelleTentative = z.output<typeof NouvelleTentativeSchema>
 export type NouvelleTentativeEntree = z.input<typeof NouvelleTentativeSchema>
+
+/**
+ * A game played by tapping (2026-10-11): an attempt with no audio. The insert queues the scoring
+ * job instead of the analysis; the step moves once the worker has scored the same answers.
+ */
+export const NouvellePartieSchema = z.object({
+  id: UuidSchema,
+  utilisateur_id: UuidSchema,
+  type: z.literal('etape').default('etape'),
+  etape_id: UuidSchema,
+  enregistre_le: IsoTimestampSchema,
+  fuseau_horaire: IanaTimezoneSchema,
+  decalage_minutes: DecalageMinutesSchema,
+  duree_s: z.number().min(0).max(9999.99).nullable().default(null),
+  statut: z.literal('envoyee').default('envoyee'),
+  jeu: z.object({ reponses: ReponsesJeuSchema }),
+})
+export type NouvellePartie = z.output<typeof NouvellePartieSchema>

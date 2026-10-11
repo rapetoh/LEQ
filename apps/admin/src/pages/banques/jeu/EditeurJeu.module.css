@@ -1,0 +1,161 @@
+.jeu {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mecaniques {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+}
+
+.mecanique {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: var(--rayon-grand);
+  border: 1px solid var(--ligne);
+  background: var(--surface);
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.mecanique:hover {
+  border-color: var(--texte-3);
+}
+
+.choisie {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--orange) 22%, transparent);
+}
+
+.nom {
+  font-weight: 700;
+}
+
+.description {
+  color: var(--texte-2);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.deuxColonnes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.nombres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+}
+
+.sousTitre {
+  font-weight: 700;
+  margin: 4px 0 0;
+}
+
+.aide {
+  color: var(--texte-2);
+  font-size: 13px;
+  margin: 0;
+}
+
+.questions {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.carteQuestion {
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon-grand);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.carteEntete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.numero {
+  font-family: var(--mono);
+  color: var(--texte-3);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.choix {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.unChoix {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.morceaux {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.morceau {
+  display: grid;
+  grid-template-columns: 22px minmax(120px, 0.6fr) minmax(0, 1.4fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.actionsMorceau {
+  display: flex;
+  gap: 2px;
+}
+
+.troisMots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.problemes {
+  border-radius: var(--rayon-grand);
+  padding: 12px 14px;
+  background: var(--erreur-fond);
+  color: var(--texte);
+}
+
+.problemesTitre {
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.problemes ul {
+  margin: 0;
+  padding-left: 18px;
+}

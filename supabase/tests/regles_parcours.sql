@@ -51,7 +51,9 @@ create temp table banque as
   select
     (select id from public.defis where ordre_acte = 1 and actif order by ordre desc limit 1) as option_1,
     (select id from public.defis where ordre_acte = 2 and actif order by ordre desc limit 1) as option_2,
-    (select count(*) from public.defis where actif) as total;
+    -- Games reach a path only once their flag is on (2026-10-11).
+    (select count(*) from public.defis
+      where actif and (format <> 'jeu' or public.drapeau_actif('jeux'))) as total;
 grant select on banque to authenticated;
 update public.defis set obligatoire = false where id in (select option_1 from banque union select option_2 from banque);
 
@@ -154,7 +156,8 @@ select tests_leq.connecter('d4444444-4444-4444-8444-444444444444', 'utilisateur'
 select lives_ok($$ select public.obtenir_parcours() $$, 'the path is built');
 reset role; select tests_leq.deconnecter();
 select is((select count(*) from tests_leq.parcours_de('d4444444-4444-4444-8444-444444444444') where ordre_acte = 2),
-  (select count(*) from public.defis where ordre_acte = 2 and actif), 'acte II comes whole rather than empty');
+  (select count(*) from public.defis where ordre_acte = 2 and actif
+      and (format <> 'jeu' or public.drapeau_actif('jeux'))), 'acte II comes whole rather than empty');
 
 select * from finish();
 rollback;

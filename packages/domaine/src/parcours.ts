@@ -4,9 +4,10 @@
  * `etape_du_jour()`.
  */
 import { z } from 'zod'
+import { JeuSchema } from './jeux.js'
 import { IsoTimestampSchema, PgNumericSchema, UuidSchema } from './primitives.js'
 
-export const FORMATS_DEFI = ['standard', 'texte', 'long'] as const
+export const FORMATS_DEFI = ['standard', 'texte', 'long', 'jeu'] as const
 export const FormatDefiSchema = z.enum(FORMATS_DEFI)
 export type FormatDefi = z.infer<typeof FormatDefiSchema>
 
@@ -86,6 +87,8 @@ export const DefiSchema = z.object({
   actif: z.boolean(),
   /** For everyone. False: the défi enters a path only when a path rule asks for it. */
   obligatoire: z.boolean().default(true),
+  /** The game, for a défi of format `jeu` (2026-10-11); null for every other format. */
+  jeu: JeuSchema.nullable().default(null),
   cree_le: IsoTimestampSchema,
   modifie_le: IsoTimestampSchema,
 })
@@ -214,6 +217,7 @@ export const NOMS_FORMAT: Readonly<Record<FormatDefi, string>> = {
   standard: 'Défi',
   texte: 'Défi texte',
   long: 'Grand format',
+  jeu: 'Jeu',
 }
 
 // ---------------------------------------------------------------------------------------------

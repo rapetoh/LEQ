@@ -45,6 +45,7 @@ const DEFI: NonNullable<EtapeDuJour['defi']> = {
   points: 25,
   competence: 'silences',
   provisoire: true,
+  jeu: null,
 }
 
 function jour(surcharges: Partial<EtapeDuJour['rythme']> = {}, etape = ETAPE): EtapeDuJour {

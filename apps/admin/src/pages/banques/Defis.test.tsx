@@ -64,6 +64,7 @@ function defi(surcharges: Partial<Defi>): Defi {
     provisoire: true,
     actif: true,
     obligatoire: true,
+    jeu: null,
     cree_le: 'x',
     modifie_le: 'x',
     ...surcharges,

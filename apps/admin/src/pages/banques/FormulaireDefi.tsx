@@ -15,6 +15,8 @@ import {
 } from '../../modele/defis'
 import styles from './Banques.module.css'
 import { ChoixCompetence } from './ChoixCompetence'
+import { EditeurJeu } from './jeu/EditeurJeu'
+import { jeuVierge } from '../../modele/jeux'
 
 type Props = {
   initiale: SaisieDefi
@@ -81,6 +83,8 @@ export function FormulaireDefi({
       ...courante,
       format,
       duree_max_s: dureeTouchee ? courante.duree_max_s : String(dureeParDefaut(format)),
+      // A game opens on the first mechanic; switching away keeps it, in case she comes back.
+      jeu: format === 'jeu' && courante.jeu === null ? jeuVierge('mots_tombants') : courante.jeu,
     }))
   }
 
@@ -101,6 +105,7 @@ export function FormulaireDefi({
 
   const texte = saisie.format === 'texte'
   const long = saisie.format === 'long'
+  const jeu = saisie.format === 'jeu'
   const t = fr.defis.edition
   const c = fr.banques.champs
 
@@ -184,6 +189,14 @@ export function FormulaireDefi({
           onChange={(e) => changer('focus', e.target.value)}
         />
       </Champ>
+
+      {jeu ? (
+        <EditeurJeu
+          valeur={saisie.jeu ?? jeuVierge('mots_tombants')}
+          onChange={(valeur) => changer('jeu', valeur)}
+          montrerProblemes={Boolean(erreurs.jeu)}
+        />
+      ) : null}
 
       {texte ? (
         <>
@@ -289,18 +302,20 @@ export function FormulaireDefi({
       ) : null}
 
       <div className={styles.grilleChamps}>
-        <Champ id={`${id}-duree`} libelle={t.dureeMax} erreur={erreur('duree_max_s')}>
-          <Nombre
-            id={`${id}-duree`}
-            valeur={saisie.duree_max_s}
-            unite={t.secondes}
-            invalide={Boolean(erreurs.duree_max_s)}
-            onChange={(v) => {
-              setDureeTouchee(true)
-              changer('duree_max_s', v)
-            }}
-          />
-        </Champ>
+        {jeu ? null : (
+          <Champ id={`${id}-duree`} libelle={t.dureeMax} erreur={erreur('duree_max_s')}>
+            <Nombre
+              id={`${id}-duree`}
+              valeur={saisie.duree_max_s}
+              unite={t.secondes}
+              invalide={Boolean(erreurs.duree_max_s)}
+              onChange={(v) => {
+                setDureeTouchee(true)
+                changer('duree_max_s', v)
+              }}
+            />
+          </Champ>
+        )}
         <Champ id={`${id}-points`} libelle={t.points} erreur={erreur('points')}>
           <Nombre
             id={`${id}-points`}
@@ -309,19 +324,21 @@ export function FormulaireDefi({
             onChange={(v) => changer('points', v)}
           />
         </Champ>
-        <Champ
-          id={`${id}-seuil`}
-          libelle={t.seuil}
-          aide={t.seuilAide}
-          erreur={erreur('seuil_reussite')}
-        >
-          <Nombre
+        {jeu ? null : (
+          <Champ
             id={`${id}-seuil`}
-            valeur={saisie.seuil_reussite}
-            invalide={Boolean(erreurs.seuil_reussite)}
-            onChange={(v) => changer('seuil_reussite', v)}
-          />
-        </Champ>
+            libelle={t.seuil}
+            aide={t.seuilAide}
+            erreur={erreur('seuil_reussite')}
+          >
+            <Nombre
+              id={`${id}-seuil`}
+              valeur={saisie.seuil_reussite}
+              invalide={Boolean(erreurs.seuil_reussite)}
+              onChange={(v) => changer('seuil_reussite', v)}
+            />
+          </Champ>
+        )}
         <Champ
           id={`${id}-competence`}
           libelle={c.competence}
