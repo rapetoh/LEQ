@@ -70,7 +70,7 @@ export function LigneConfiguration({
           <textarea
             id={idChamp}
             className="champ"
-            rows={2}
+            rows={4}
             value={String(courante)}
             aria-invalid={erreur !== null}
             disabled={desactive}
