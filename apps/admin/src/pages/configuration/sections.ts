@@ -40,7 +40,6 @@ const CLES_PAR_SECTION: Record<Exclude<Section, 'autres'>, readonly string[]> = 
     'duree_duel_heures',
     'plafond_duree_duel_gratuit_s',
     'plafond_duree_duel_complet_s',
-    'reglement_concours',
   ],
   faceAFace: ['reprise_debat_minutes', 'silence_fin_tour_debat_ms'],
   annonces: ['plafond_annonces_par_mois'],
@@ -78,6 +77,12 @@ export const AFFICHAGE: Readonly<
   // A document, not a value: written over several paragraphs, read across the whole row.
   reglement_concours: { long: true },
 }
+
+/** Settings edited on another page of the space, never listed here. */
+export const CLES_AILLEURS: readonly string[] = [
+  // The rules of the weeks worth a prize, written next to the prizes on « Sujets de l'Arène ».
+  'reglement_concours',
+]
 
 export function sectionDeCle(cle: string): Section {
   for (const section of SECTIONS) {

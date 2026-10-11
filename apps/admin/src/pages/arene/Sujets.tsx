@@ -17,9 +17,16 @@ import {
   type EtatSujet,
   type SaisieSujet,
 } from '../../modele/sujets'
-import { chargerSujets, cleRequeteSujets, creerSujet, modifierSujet } from '../../services/arene'
+import {
+  chargerGagnant,
+  chargerSujets,
+  cleRequeteSujets,
+  creerSujet,
+  modifierSujet,
+} from '../../services/arene'
 import { Champ, Nombre } from '../banques/FormulaireDefi'
 import styles from '../banques/Banques.module.css'
+import { SemainesAPrix } from './SemainesAPrix'
 
 function formaterDate(iso: string | null): string {
   return iso ? new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium' }).format(new Date(iso)) : ''
@@ -93,6 +100,8 @@ export function Sujets() {
           {fr.sujets.creer}
         </button>
       </header>
+
+      <SemainesAPrix sujets={sujets.data ?? []} />
 
       <BarreOutils
         recherche={filtre.recherche}
@@ -179,6 +188,8 @@ function Ligne({ sujet, onModifier }: { sujet: SujetArene; onModifier: () => voi
           {!sujet.actif_le && sujet.prevu_le ? ` · ${fr.sujets.prevuLe(sujet.prevu_le)}` : ''}
           {sujet.consigne ? ` · ${sujet.consigne}` : ''}
         </p>
+        {sujet.prix ? <p className={styles.detail}>{fr.sujets.prixLigne(sujet.prix)}</p> : null}
+        {sujet.prix && etat === 'passe' ? <Gagnant sujetId={sujet.id} /> : null}
       </div>
       <div className={styles.badges}>
         <span className={badge}>{fr.sujets.etats[etat]}</span>
@@ -192,6 +203,27 @@ function Ligne({ sujet, onModifier }: { sujet: SujetArene; onModifier: () => voi
         </button>
       </div>
     </div>
+  )
+}
+
+/** Who won a closed week that had a prize, and how to reach them to hand it over. */
+function Gagnant({ sujetId }: { sujetId: string }) {
+  const gagnant = useQuery({
+    queryKey: ['gagnant_semaine', sujetId],
+    queryFn: () => chargerGagnant(sujetId),
+  })
+  if (gagnant.isPending || gagnant.isError) return null
+  const g = gagnant.data
+  return (
+    <p className={styles.detail}>
+      <strong>
+        {!g
+          ? fr.sujets.sansGagnant
+          : g.prenom
+            ? fr.sujets.gagnant(g.prenom, g.email ?? '')
+            : fr.sujets.gagnantSansPrenom(g.email ?? '')}
+      </strong>
+    </p>
   )
 }
 
@@ -297,6 +329,16 @@ function FormulaireSujet({
           className="champ"
           value={saisie.consigne}
           onChange={(e) => changer('consigne', e.target.value)}
+        />
+      </Champ>
+      <Champ id={`${id}-prix`} libelle={s.prix} aide={s.prixAide} erreur={erreur('prix')}>
+        <input
+          id={`${id}-prix`}
+          className="champ"
+          maxLength={80}
+          value={saisie.prix}
+          onChange={(e) => changer('prix', e.target.value)}
+          aria-invalid={erreurs.prix ? 'true' : undefined}
         />
       </Champ>
       <div className={styles.interrupteurLigne}>

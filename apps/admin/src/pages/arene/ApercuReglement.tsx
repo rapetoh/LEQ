@@ -5,7 +5,7 @@ import { chargerSujets, cleRequeteSujets } from '../../services/arene'
 import styles from './ApercuReglement.module.css'
 import { semaineEnCours } from './semaineEnCours'
 
-const t = fr.configuration.apercuReglement
+const t = fr.sujets.semainesAPrix.apercu
 
 /**
  * The contest rules as people will meet them in the app, drawn from what is really there: the

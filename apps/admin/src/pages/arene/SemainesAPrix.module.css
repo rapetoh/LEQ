@@ -1,0 +1,43 @@
+.bloc {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  border-left: 4px solid var(--or);
+}
+
+.texte {
+  min-width: 0;
+}
+
+.titre {
+  font-size: 16px;
+  margin: 0 0 2px;
+}
+
+.etat {
+  color: var(--texte-2);
+  font-size: 13.5px;
+  max-width: 720px;
+}
+
+.edition {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.compteur {
+  font-size: 12px;
+  color: var(--texte-3);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.pied {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}

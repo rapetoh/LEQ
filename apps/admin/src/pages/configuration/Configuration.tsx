@@ -12,7 +12,14 @@ import {
   enregistrerConfiguration,
 } from '../../services/configuration'
 import { LigneConfiguration } from './LigneConfiguration'
-import { CLES_RETIREES, SECTIONS, sectionDeCle, trierCles, type Section } from './sections'
+import {
+  CLES_AILLEURS,
+  CLES_RETIREES,
+  SECTIONS,
+  sectionDeCle,
+  trierCles,
+  type Section,
+} from './sections'
 import { validerSaisie, type Saisie } from './validation'
 import styles from './Configuration.module.css'
 
@@ -58,7 +65,10 @@ export function Configuration() {
   const [recherche, setRecherche] = useState('')
 
   const lignes = useMemo(
-    () => (requete.data ?? []).filter((ligne) => !CLES_RETIREES.includes(ligne.cle)),
+    () =>
+      (requete.data ?? []).filter(
+        (ligne) => !CLES_RETIREES.includes(ligne.cle) && !CLES_AILLEURS.includes(ligne.cle),
+      ),
     [requete.data],
   )
   const parCle = useMemo(() => new Map(lignes.map((l) => [l.cle, l])), [lignes])

@@ -139,3 +139,46 @@ export async function modifierThese(modification: ModificationThese): Promise<vo
   if (error) throw new Error(error.message)
   exigerLigne(data, 'cette thèse')
 }
+
+/** The rules of the weeks worth a prize, kept in `configuration` (`reglement_concours`). */
+export const cleRequeteReglement = ['reglement_concours'] as const
+
+export async function chargerReglement(): Promise<string> {
+  const { data, error } = await supabase
+    .from('configuration')
+    .select('valeur')
+    .eq('cle', 'reglement_concours')
+    .maybeSingle()
+  if (error) throw new Error(error.message)
+  const valeur = (data as { valeur?: unknown } | null)?.valeur
+  return typeof valeur === 'string' ? valeur : ''
+}
+
+export async function enregistrerReglement(texte: string, modifiePar: string): Promise<void> {
+  const { data, error } = await supabase
+    .from('configuration')
+    .update({ valeur: texte, modifie_par: modifiePar })
+    .eq('cle', 'reglement_concours')
+    .select('cle')
+  if (error) throw new Error(error.message)
+  exigerLigne(data, 'le règlement')
+}
+
+export interface GagnantSemaine {
+  prenom: string | null
+  email: string | null
+  votes: number
+}
+
+/** The first place of a closed week, with how to reach that person; null when nobody got a vote. */
+export async function chargerGagnant(sujetId: string): Promise<GagnantSemaine | null> {
+  const { data, error } = await supabase.rpc('gagnant_semaine_arene', { p_sujet: sujetId })
+  if (error) throw new Error(error.message)
+  if (!data) return null
+  const lu = data as { prenom?: unknown; email?: unknown; votes?: unknown }
+  return {
+    prenom: typeof lu.prenom === 'string' ? lu.prenom : null,
+    email: typeof lu.email === 'string' ? lu.email : null,
+    votes: Number(lu.votes ?? 0),
+  }
+}

@@ -106,3 +106,28 @@ describe('la date de passage', () => {
     if (resultat.ok) expect(resultat.valeur.prevu_le).toBeNull()
   })
 })
+
+describe('le prix de la semaine', () => {
+  it('saves a prize trimmed, and an empty one as none', () => {
+    const avec = validerSujet({
+      ...saisieSujetVierge(3),
+      cle: 'x',
+      texte: 'Un sujet',
+      prix: '  2 heures avec Rebecca ',
+    })
+    expect(avec.ok && avec.valeur.prix).toBe('2 heures avec Rebecca')
+    const sans = validerSujet({ ...saisieSujetVierge(3), cle: 'x', texte: 'Un sujet', prix: '   ' })
+    expect(sans.ok && sans.valeur.prix).toBeNull()
+  })
+
+  it('refuses a prize longer than a badge can hold', () => {
+    const r = validerSujet({
+      ...saisieSujetVierge(3),
+      cle: 'x',
+      texte: 'Un sujet',
+      prix: 'x'.repeat(81),
+    })
+    expect(r.ok).toBe(false)
+    expect(!r.ok && r.erreurs.prix).toBe('longueur')
+  })
+})

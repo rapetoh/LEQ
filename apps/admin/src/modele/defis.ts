@@ -45,6 +45,7 @@ export type CodeErreur =
   | 'date'
   | 'contrat'
   | 'jeu'
+  | 'longueur'
 
 export type Erreurs = Partial<Record<string, CodeErreur>>
 
