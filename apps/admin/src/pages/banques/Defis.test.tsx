@@ -10,9 +10,10 @@ import { Defis } from './Defis'
 
 vi.mock('../../services/configuration', () => ({
   cleRequeteConfiguration: ['configuration'],
-  chargerConfiguration: async () => [
-    { cle: 'note_max_prestation', valeur: 30, type: 'nombre', description: '', modifie_le: null },
-  ],
+  chargerConfiguration: () =>
+    Promise.resolve([
+      { cle: 'note_max_prestation', valeur: 30, type: 'nombre', description: '', modifie_le: null },
+    ]),
 }))
 vi.mock('../../services/defis', () => ({
   cleRequeteActes: ['modeles_actes'],
