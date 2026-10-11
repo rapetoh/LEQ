@@ -1,10 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import {
-  consignesExercices,
-  lireExercices,
-  typographier,
-  type ContexteExercices,
-} from './dicter.js'
+import { typographier } from '../openai/client.js'
+import { consignesExercices, lireExercices, type ContexteExercices } from './dicter.js'
 
 // What comes back from the model is set in French typography and filed under one of Rebecca's
 // compétences before she sees it: the match with the défis is on the exact word.

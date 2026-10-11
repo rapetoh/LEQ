@@ -1,7 +1,9 @@
 // The operations of Rebecca's assistant (admin), one per page where she can dictate instead of
 // typing. Each reads the bank it needs, asks the model for drafts, and checks them against the
 // contract; none writes. The route is POST /admin-api/assistant/:operation (http.ts).
+import { BrouillonDefiSchema, MOTS_BEQUILLES_V1 } from '@leq/domaine'
 import type pg from 'pg'
+import { lireBrouillon, RedacteurDefiOpenAI, type ContexteDefi } from './defis/dicter.js'
 import type { OperationAssistant } from './http.js'
 import {
   lireExercices,
@@ -20,6 +22,7 @@ export function creerOperationsAssistant(
   const regles = new ProposeurOpenAI(openai)
   const exercices = new ProposeurExercicesOpenAI(openai)
   const grille = creerProposeurGrille(pool, new RedacteurOpenAI(openai))
+  const defi = new RedacteurDefiOpenAI(openai)
 
   return {
     // /grille: a whole grid to correct, from what she says, or from nothing but what the app
@@ -71,5 +74,62 @@ export function creerOperationsAssistant(
         return lireExercices(await exercices.proposer(texte, contexte), contexte)
       },
     },
+
+    // /defis: one challenge or game, from how she describes it; `parametres.brouillon` is the
+    // draft she is completing by answering its questions.
+    defi: {
+      async executer({ texte, parametres }) {
+        const contexte = await contexteDefi(pool)
+        const lu = BrouillonDefiSchema.safeParse(parametres.brouillon)
+        const brouillon = lu.success ? lu.data : null
+        return lireBrouillon(await defi.rediger({ texte, brouillon }, contexte), contexte)
+      },
+    },
+  }
+}
+
+/** The acts with their défis, the compétences, and the settings a draft takes as defaults. */
+async function contexteDefi(pool: pg.Pool): Promise<ContexteDefi> {
+  const [actes, defis, exercices, reglages] = await Promise.all([
+    pool.query<{ ordre: number; titre: string; sous_titre: string | null }>(
+      `select ordre, titre, sous_titre from public.modeles_actes order by ordre`,
+    ),
+    pool.query<{ ordre_acte: number; titre: string; format: string; competence: string }>(
+      `select ordre_acte, titre, format, competence from public.defis
+        where actif order by ordre_acte, ordre`,
+    ),
+    pool.query<{ competence: string }>(`select distinct competence from public.exercices`),
+    pool.query<{ cle: string; valeur: unknown }>(
+      `select cle, valeur from public.configuration
+        where cle in ('points_par_defi', 'seuil_reussite_defaut', 'mots_bequilles')`,
+    ),
+  ])
+  const reglage = (cle: string) => reglages.rows.find((r) => r.cle === cle)?.valeur
+  const nombre = (cle: string, defaut: number) => {
+    const v = reglage(cle)
+    return typeof v === 'number' ? v : defaut
+  }
+  const bequilles = reglage('mots_bequilles')
+  return {
+    actes: actes.rows.map((a, i) => ({
+      ordre: a.ordre,
+      numero: i + 1,
+      titre: a.titre,
+      sous_titre: a.sous_titre,
+      defis: defis.rows
+        .filter((d) => d.ordre_acte === a.ordre)
+        .map((d) => ({ titre: d.titre, format: d.format })),
+    })),
+    competences: [
+      ...new Set([
+        ...defis.rows.map((d) => d.competence),
+        ...exercices.rows.map((e) => e.competence),
+      ]),
+    ].sort((a, b) => a.localeCompare(b, 'fr')),
+    points_par_defi: nombre('points_par_defi', 25),
+    seuil_reussite_defaut: nombre('seuil_reussite_defaut', 18),
+    mots_bequilles: Array.isArray(bequilles)
+      ? bequilles.filter((m): m is string => typeof m === 'string')
+      : [...MOTS_BEQUILLES_V1],
   }
 }

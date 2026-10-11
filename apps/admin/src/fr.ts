@@ -502,6 +502,114 @@ export const fr = {
     supprimer: 'Supprimer',
     acteSupprime: 'Acte supprimé.',
     erreurSuppressionActe: "L'acte n'a pas pu être supprimé.",
+    dicter: 'Dicter un défi',
+    dictee: {
+      titre: 'Dicter un défi',
+      intro:
+        "Décris le défi ou le jeu comme tu l'expliquerais à une collègue\u00a0: ce que la personne fait, dans quel acte, ce que ça travaille. Tu le vois ensuite tel qu'il apparaîtra dans l'application, avant de le créer.",
+      exemple:
+        "Un jeu pour l'acte 2\u00a0: remettre dans l'ordre un petit discours pour demander une augmentation.",
+      proposer: 'Préparer le défi',
+      apercu: "Dans l'application",
+      contenu: 'Le contenu du jeu',
+      aPreciser: 'À préciser',
+      avantDeCreer: 'Avant de créer',
+      reponseIntro: 'Réponds à voix haute ou par écrit. Le défi se met à jour.',
+      changementIntro: 'Une chose à changer\u202f? Dis-la ou écris-la, le défi se met à jour.',
+      reponseExemple: 'Acte 2. Et mets cinq morceaux au lieu de quatre.',
+      mettreAJour: 'Mettre à jour le défi',
+      creer: 'Créer le défi',
+      modifier: 'Modifier dans le formulaire',
+      cree: (titre: string) => `\u00ab\u202f${titre}\u202f\u00bb est créé.`,
+      erreurCreation: "Le défi n'a pas pu être créé.",
+      incompris: 'Pas utilisé pour ce défi',
+      resume: {
+        acte: 'Acte',
+        type: 'Type',
+        duree: 'Durée',
+        points: 'Points',
+        competence: 'Compétence',
+        seuil: 'Seuil de réussite',
+        aChoisir: 'À choisir',
+        acteValeur: (numero: number, titre: string) => `Acte ${numero} · ${titre}`,
+      },
+      types: {
+        standard: 'Défi vocal',
+        texte: 'Défi vocal · texte à lire',
+        long: 'Défi vocal · grand format',
+        jeu: (nom: string) => `Jeu · ${nom}`,
+      },
+      problemes: {
+        format: 'Choisis si la personne parle ou joue.',
+        ordre_acte: "Choisis l'acte.",
+        titre: 'Donne-lui un nom.',
+        consigne: 'Écris la consigne.',
+        competence: 'Choisis la compétence.',
+        texte_a_lire: 'Écris le texte à lire.',
+        jeu: 'Choisis le jeu.',
+        autre: 'Un des champs ne passe pas les vérifications du formulaire.',
+      },
+      deroule: {
+        standard: (duree: string) => `La personne lit la consigne, puis parle jusqu'à ${duree}.`,
+        texte: (duree: string) =>
+          `La personne lit le texte à voix haute, puis le défend jusqu'à ${duree}.`,
+        long: (preparation: string, duree: string) =>
+          `La personne prépare pendant ${preparation}, puis parle jusqu'à ${duree}.`,
+        mots_tombants: (secondes: number, attrapes: number, vies: number) =>
+          `Les mots tombent pendant ${secondes}\u00a0s. La personne gagne si elle attrape ${attrapes} bons mots sans perdre ses ${vies} vies.`,
+        phrase_a_trou: (phrases: number, bonnes: number) =>
+          `${phrases} phrases à compléter. La personne gagne avec ${bonnes} bonnes réponses.`,
+        parPhrase: (secondes: number) => `${secondes}\u00a0s pour chaque phrase.`,
+        bon_ordre: (morceaux: number) => `${morceaux} morceaux à remettre dans l'ordre.`,
+        erreurs: (erreurs: number) => {
+          if (erreurs === 0) return 'La personne gagne sans aucune erreur.'
+          if (erreurs === 1) return 'La personne gagne avec une erreur au plus.'
+          return `La personne gagne avec ${erreurs} erreurs au plus.`
+        },
+        sans_euh: (secondes: number, vies: number) =>
+          `La personne parle ${secondes}\u00a0s sur un sujet tiré au sort. Chaque mot béquille entendu lui coûte une vie, sur ${vies}.`,
+        mots_imposes: (secondes: number) =>
+          `La personne tire un sujet et trois mots, puis parle ${secondes}\u00a0s en plaçant les trois.`,
+      },
+      contenus: {
+        attraper: 'À attraper',
+        laisserTomber: 'À laisser tomber',
+        bonneReponse: 'Bonne réponse',
+        sujets: 'Sujets',
+        tirage: (n: number) => `Tirage ${n}`,
+      },
+      pointsValeur: (n: number) => `${n}`,
+      // The app's own words on the brief, so the preview reads exactly as the phone will.
+      telephone: {
+        pret: 'Je suis prêt·e',
+        jouer: 'Jouer',
+        jeMeLance: 'Je me lance',
+        jeu: 'Jeu',
+        points: (n: number) => `+${n}\u00a0pts`,
+        duree: (minutes: string) => `Défi · ${minutes}`,
+        position: (numero: number, titre: string) => `Acte ${numero} · ${titre}`,
+        retourRegardera: (focus: string) => `Le retour regardera\u00a0: ${focus}`,
+        pourGagner: 'Pour gagner',
+        regles: {
+          mots_tombants:
+            'Touche les mots qui font avancer une phrase. Laisse tomber les mots béquilles\u00a0: chacun que tu touches te coûte une vie.',
+          phrase_a_trou: 'Choisis le mot qui complète chaque phrase.',
+          bon_ordre: 'Touche les morceaux du discours dans le bon ordre, du premier au dernier.',
+          sans_euh:
+            'Parle sur le sujet tiré au sort. Chaque mot béquille entendu te coûte une vie.',
+          mots_imposes: 'Parle sur le sujet tiré au sort et place les trois mots imposés.',
+        },
+        gagnerMotsTombants: (min: number) => `Attrape ${min} mots sans perdre toutes tes vies.`,
+        gagnerPhrase: (min: number, total: number) => `${min} bonnes réponses sur ${total}.`,
+        gagnerOrdre: (max: number) => {
+          if (max === 0) return 'Remets le discours en ordre sans erreur.'
+          if (max === 1) return 'Remets le discours en ordre, une erreur au plus.'
+          return `Remets le discours en ordre, ${max} erreurs au plus.`
+        },
+        gagnerSansEuh: (s: number) => `Parle ${s} secondes en gardant au moins une vie.`,
+        gagnerMotsImposes: (s: number) => `Parle ${s} secondes et place les trois mots.`,
+      },
+    },
     ajouterActe: 'Ajouter un acte',
     ajouterDefiIci: 'Ajouter un défi',
     dupliquer: 'Dupliquer',

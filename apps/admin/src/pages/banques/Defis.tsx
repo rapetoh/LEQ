@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { DialogueConfirmation } from '../../composants/Dialogue'
 import { DialogueEdition } from '../../composants/DialogueEdition'
 import { Squelette } from '../../composants/Etats'
@@ -28,6 +28,7 @@ import {
   type ModeleActeEditable,
 } from '../../services/defis'
 import styles from './Banques.module.css'
+import { DicteeDefi } from './DicteeDefi'
 import local from './Defis.module.css'
 
 /** The bank of défis, act by act: reorder, rename an act, open a défi, create one. */
@@ -37,6 +38,8 @@ export function Defis() {
   const actes = useQuery({ queryKey: cleRequeteActes, queryFn: chargerModelesActes })
   const defis = useQuery({ queryKey: cleRequeteDefis, queryFn: chargerDefis })
   const [nouvelActe, setNouvelActe] = useState(false)
+  const [dictee, setDictee] = useState(false)
+  const naviguer = useNavigate()
 
   const echange = useMutation({
     mutationFn: ({ a, b }: { a: string; b: string }) => echangerOrdreDefis(a, b),
@@ -136,17 +139,27 @@ export function Defis() {
           <p>{fr.defis.intro}</p>
           <p className={styles.aide}>{fr.defis.introChangements}</p>
         </div>
-        {(actes.data ?? []).length > 0 ? (
+        <div className={local.enteteBoutons}>
+          {(actes.data ?? []).length > 0 ? (
+            <button
+              type="button"
+              className="bouton bouton-discret"
+              onClick={() => toutOuvrir(ouverts.length < (actes.data ?? []).length)}
+            >
+              {ouverts.length < (actes.data ?? []).length
+                ? fr.defis.toutDeplier
+                : fr.defis.toutReplier}
+            </button>
+          ) : null}
           <button
             type="button"
-            className="bouton bouton-discret"
-            onClick={() => toutOuvrir(ouverts.length < (actes.data ?? []).length)}
+            className="bouton bouton-principal"
+            disabled={chargement || Boolean(erreur)}
+            onClick={() => setDictee(true)}
           >
-            {ouverts.length < (actes.data ?? []).length
-              ? fr.defis.toutDeplier
-              : fr.defis.toutReplier}
+            {fr.defis.dicter}
           </button>
-        ) : null}
+        </div>
       </header>
 
       {chargement ? (
@@ -203,6 +216,36 @@ export function Defis() {
           )}
         </>
       )}
+
+      <DialogueEdition
+        ouvert={dictee}
+        titre={fr.defis.dictee.titre}
+        large
+        onFermer={() => setDictee(false)}
+      >
+        {dictee ? (
+          <DicteeDefi
+            actes={actes.data ?? []}
+            defis={defis.data ?? []}
+            onCree={(defi) => {
+              setDictee(false)
+              void clientRequetes.invalidateQueries({ queryKey: cleRequeteDefis })
+              setOuverts((courants) => {
+                const suivants = courants.includes(defi.ordre_acte)
+                  ? courants
+                  : [...courants, defi.ordre_acte]
+                ecrireOuverts(suivants)
+                return suivants
+              })
+              notifier({ type: 'succes', message: fr.defis.dictee.cree(defi.titre) })
+            }}
+            onModifier={(saisie) => {
+              setDictee(false)
+              void naviguer('/defis/nouveau', { state: { saisie } })
+            }}
+          />
+        ) : null}
+      </DialogueEdition>
 
       <DialogueEdition
         ouvert={aDupliquer !== null}

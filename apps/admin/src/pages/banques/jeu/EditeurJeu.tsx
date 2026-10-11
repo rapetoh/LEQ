@@ -1,5 +1,6 @@
 import { useId } from 'react'
 import { fr } from '../../../fr'
+import { phraseProbleme } from './problemesJeu'
 import {
   jeuVierge,
   lignes,
@@ -11,7 +12,6 @@ import {
   type Jeu,
   type JeuDe,
   type MecaniqueJeu,
-  type ProblemeJeu,
 } from '../../../modele/jeux'
 import { Champ, Nombre } from '../FormulaireDefi'
 import styles from './EditeurJeu.module.css'
@@ -83,36 +83,6 @@ export function EditeurJeu({ valeur, onChange, montrerProblemes }: Props) {
       ) : null}
     </fieldset>
   )
-}
-
-function phraseProbleme(p: ProblemeJeu): string {
-  const m = t.problemes
-  switch (p.code) {
-    case 'bonsManquants':
-      return m.bonsManquants(p.manque)
-    case 'piegesManquants':
-      return m.piegesManquants(p.manque)
-    case 'phrasesManquantes':
-      return m.phrasesManquantes(p.manque)
-    case 'trouManquant':
-      return m.trouManquant(p.numero)
-    case 'choixVide':
-      return m.choixVide(p.numero)
-    case 'explicationVide':
-      return m.explicationVide(p.numero)
-    case 'morceauxManquants':
-      return m.morceauxManquants(p.manque)
-    case 'morceauVide':
-      return m.morceauVide(p.numero)
-    case 'serieIncomplete':
-      return m.serieIncomplete(p.numero)
-    case 'minAttrapes':
-    case 'minBonnes':
-    case 'situationVide':
-    case 'sujetsManquants':
-    case 'nombres':
-      return m[p.code]
-  }
 }
 
 type PropsMecanique<M extends MecaniqueJeu> = {

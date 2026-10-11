@@ -368,7 +368,7 @@ export const ReponseDicteeSchema = z.object({
 export type ReponseDictee = z.output<typeof ReponseDicteeSchema>
 
 /** The admin pages where Rebecca can dictate instead of typing, one server route each. */
-export const BANQUES_DICTEE = ['regles', 'exercices'] as const
+export const BANQUES_DICTEE = ['regles', 'exercices', 'defi'] as const
 export type BanqueDictee = (typeof BANQUES_DICTEE)[number]
 
 /** A remediation exercise drafted from what Rebecca said, for her to edit, keep or drop. */
@@ -389,3 +389,37 @@ export const ReponseDicteeExercicesSchema = z.object({
   incompris: z.array(z.string()),
 })
 export type ReponseDicteeExercices = z.output<typeof ReponseDicteeExercicesSchema>
+
+/**
+ * A challenge drafted from what Rebecca said (admin, « Dicter un défi »). Every field may still be
+ * missing: the admin shows what is there, asks for the rest, and only a draft the regular checks
+ * accept can be created. The game is the game being drafted, shaped for its mechanic, possibly
+ * still incomplete; the admin's checks say what it lacks.
+ */
+export const BrouillonDefiSchema = z.object({
+  format: FormatDefiSchema.nullable(),
+  ordre_acte: z.int().positive().nullable(),
+  titre: z.string().nullable(),
+  consigne: z.string().nullable(),
+  focus: z.string().nullable(),
+  texte_a_lire: z.string().nullable(),
+  duree_lecture_s: z.int().positive().nullable(),
+  duree_preparation_s: z.int().positive().nullable(),
+  duree_max_s: z.int().positive().nullable(),
+  points: z.int().min(0).nullable(),
+  competence: z.string().nullable(),
+  seuil_reussite: z.number().nullable(),
+  jeu: z.record(z.string(), z.unknown()).nullable(),
+})
+export type BrouillonDefi = z.output<typeof BrouillonDefiSchema>
+
+export const ReponseDicteeDefiSchema = z.object({
+  /** Everything she said so far, as transcribed. */
+  texte: z.string(),
+  brouillon: BrouillonDefiSchema,
+  /** What the draft still needs from her, as questions to answer by voice or text. */
+  questions: z.array(z.string()),
+  /** What she said that the draft could not use, quoted. */
+  incompris: z.array(z.string()),
+})
+export type ReponseDicteeDefi = z.output<typeof ReponseDicteeDefiSchema>

@@ -3,12 +3,15 @@ import {
   DefiSchema,
   ExerciceSchema,
   ModeleActeSchema,
+  ReponseDicteeDefiSchema,
   ReponseDicteeExercicesSchema,
+  type BrouillonDefi,
   type Defi,
   type DefiEditable,
   type Exercice,
   type ExerciceEditable,
   type ModeleActe,
+  type ReponseDicteeDefi,
   type ReponseDicteeExercices,
 } from '@leq/domaine'
 import { demanderAssistant, type EntreeAssistant } from './assistant'
@@ -158,4 +161,19 @@ export async function modifierExercice(modification: ModificationExercice): Prom
 /** Her description of exercises, turned into drafts she corrects before anything is saved. */
 export function dicterExercices(entree: EntreeAssistant): Promise<ReponseDicteeExercices> {
   return demanderAssistant('exercices', entree, ReponseDicteeExercicesSchema)
+}
+
+/**
+ * Her description of a challenge, turned into a draft; with `brouillon`, her new words answer its
+ * questions or change it, and the draft comes back whole.
+ */
+export function dicterDefi(
+  entree: EntreeAssistant,
+  brouillon: BrouillonDefi | null,
+): Promise<ReponseDicteeDefi> {
+  return demanderAssistant(
+    'defi',
+    { ...entree, ...(brouillon ? { parametres: { brouillon } } : {}) },
+    ReponseDicteeDefiSchema,
+  )
 }

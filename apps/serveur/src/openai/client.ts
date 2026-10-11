@@ -104,6 +104,23 @@ export function redresserApostrophes(texte: string): string {
   return texte.replace(/[’‘]/g, "'")
 }
 
+/**
+ * The French a person reads, set the way the rest of the app sets it: straight apostrophes, no
+ * dash, no exclamation mark, a no-break space before « : » and a narrow one before « ? » and
+ * « ; » and inside guillemets. The model is told all of it and forgets some of it.
+ */
+export function typographier(texte: string): string {
+  return redresserApostrophes(texte)
+    .replace(/\s*[–—]\s*/g, ', ')
+    .replace(/[ \u00a0\u202f]*!/g, '.')
+    .replace(/[   ]*:/g, ' :')
+    .replace(/[   ]*([?;])/g, ' $1')
+    .replace(/«[   ]*/g, '« ')
+    .replace(/[   ]*»/g, ' »')
+    .replace(/[ \t]{2,}/g, ' ')
+    .trim()
+}
+
 export function contientContraste(texte: string): boolean {
   return CONTRASTE.test(texte)
 }

@@ -1,0 +1,105 @@
+/* A dictated challenge: the phone on the left, what will be created and how it plays on the
+   right, then what is left to settle and the box to answer it. */
+
+.brouillon {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.colonneApercu {
+  position: sticky;
+  top: 0;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+
+.colonneDetails {
+  min-width: 0;
+  display: grid;
+  gap: 18px;
+}
+
+.etiquette {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--texte-3);
+}
+
+.resume {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 18px;
+  padding: 16px 18px;
+  border: 1px solid var(--ligne);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.resume dt {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--texte-2);
+}
+
+.resume dd {
+  margin: 0;
+  font-weight: 700;
+  color: var(--bleu-nuit);
+}
+
+.resume dd.aChoisir {
+  color: #a43a00;
+}
+
+.deroule {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--bleu-clair);
+}
+
+.deroule p {
+  margin: 0;
+  font-weight: 600;
+  color: var(--bleu-nuit);
+}
+
+.deroule p + p {
+  margin-top: 4px;
+}
+
+.section {
+  display: grid;
+  gap: 10px;
+}
+
+.aPreciser {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--or-clair);
+}
+
+.aPreciser ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+  font-weight: 700;
+  color: #7c3a06;
+}
+
+@media (max-width: 980px) {
+  .brouillon {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .colonneApercu {
+    position: static;
+  }
+}

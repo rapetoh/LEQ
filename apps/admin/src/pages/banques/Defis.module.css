@@ -342,3 +342,11 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.enteteBoutons {
+  flex: none;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}

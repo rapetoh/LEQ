@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
 import { DialogueConfirmation } from '../../composants/Dialogue'
 import { useNotifier } from '../../composants/toastContext'
 import { fr } from '../../fr'
@@ -9,6 +9,7 @@ import {
   saisieDepuisDefi,
   saisieVierge,
   type DefiEditable,
+  type SaisieDefi,
 } from '../../modele/defis'
 import { competencesConnues } from '../../modele/exercices'
 import {
@@ -34,6 +35,8 @@ export function EditionDefi() {
   const notifier = useNotifier()
   const clientRequetes = useQueryClient()
   const [parametres] = useSearchParams()
+  // A challenge drafted by dictation arrives already filled, for a last edit before creating it.
+  const dicte = (useLocation().state as { saisie?: SaisieDefi } | null)?.saisie ?? null
   const actes = useQuery({ queryKey: cleRequeteActes, queryFn: chargerModelesActes })
   const defis = useQuery({ queryKey: cleRequeteDefis, queryFn: chargerDefis })
   // Only for the list of compétences: a défi that waits for it would wait for nothing it needs.
@@ -112,7 +115,7 @@ export function EditionDefi() {
     : (listeActes[0]?.ordre ?? 1)
   const initiale = defi
     ? saisieDepuisDefi(defi)
-    : saisieVierge(acteVise, prochainOrdre(listeDefis, acteVise))
+    : (dicte ?? saisieVierge(acteVise, prochainOrdre(listeDefis, acteVise)))
   const enregistrement = creationMutation.isPending || modification.isPending
 
   function enregistrer(valeur: DefiEditable) {

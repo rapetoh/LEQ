@@ -6,7 +6,12 @@
 // quotes the words it came from. Nothing is saved here: the admin shows each draft as a form she
 // edits, keeps or drops, and only then writes it. What is not an exercise comes back quoted.
 import { PropositionExerciceSchema, type PropositionExercice } from '@leq/domaine'
-import { appelerJson, redresserApostrophes, type ConfigOpenAI } from '../openai/client.js'
+import {
+  appelerJson,
+  redresserApostrophes,
+  typographier,
+  type ConfigOpenAI,
+} from '../openai/client.js'
 import { MODELE_DICTEE } from '../regles/dicter.js'
 
 /** What the model needs to file an exercise and not repeat one: the bank as it stands. */
@@ -122,23 +127,6 @@ export class ProposeurExercicesOpenAI implements ProposeurExercices {
     ) as Partial<PropositionsBrutes>
     return { propositions: brut.propositions ?? [], incompris: brut.incompris ?? [] }
   }
-}
-
-/**
- * The French a person reads, set the way the rest of the app sets it: straight apostrophes, no
- * dash, no exclamation mark, a no-break space before « : » and a narrow one before « ? » and
- * « ; » and inside guillemets. The model is told all of it and forgets some of it.
- */
-export function typographier(texte: string): string {
-  return redresserApostrophes(texte)
-    .replace(/\s*[–—]\s*/g, ', ')
-    .replace(/[ \u00a0\u202f]*!/g, '.')
-    .replace(/[   ]*:/g, ' :')
-    .replace(/[   ]*([?;])/g, ' $1')
-    .replace(/«[   ]*/g, '« ')
-    .replace(/[   ]*»/g, ' »')
-    .replace(/[ \t]{2,}/g, ' ')
-    .trim()
 }
 
 const sansAccents = (texte: string) =>

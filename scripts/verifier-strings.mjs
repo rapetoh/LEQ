@@ -27,6 +27,7 @@ const SOURCES = [
   { fichier: 'apps/web/src/fr.ts', jusqua: '} as const' },
   { fichier: 'packages/domaine/src/debatProtocole.ts', depuis: 'MESSAGES_ERREUR_DEBAT' },
   { fichier: 'packages/domaine/src/notifications.ts', depuis: 'MESSAGE_RETOUR_PRET' },
+  { fichier: 'packages/domaine/src/messagesDictee.ts', depuis: 'QUESTIONS_BROUILLON_DEFI' },
   // French a person reads that lives outside the string modules: the iOS permission
   // prompts baked into the binary, and the e-mails Supabase sends for the login code.
   { fichier: 'apps/mobile/app.json' },

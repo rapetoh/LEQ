@@ -1,0 +1,300 @@
+/* The challenge as the phone draws it, and its content laid out for checking. */
+
+.telephone {
+  width: 340px;
+  max-width: 100%;
+  padding: 10px;
+  border-radius: 44px;
+  background: #0d1424;
+  box-shadow: 0 24px 60px rgba(0, 22, 54, 0.25);
+}
+
+.ecran {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-height: 620px;
+  padding: 18px 14px 16px;
+  border-radius: 36px;
+  background: #f6f3ef;
+}
+
+.niveau {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 14px 14px 18px;
+  border-radius: 24px;
+  color: #fff;
+  background: linear-gradient(145deg, #2a6fe0 0%, var(--bleu) 100%);
+}
+
+.niveauJeu {
+  background: linear-gradient(145deg, #ff8a3d 0%, #e04e00 100%);
+}
+
+.niveau::before {
+  content: '';
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  top: -90px;
+  right: -70px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.pilules {
+  justify-self: stretch;
+  display: flex;
+  justify-content: space-between;
+}
+
+.pilule {
+  padding: 4px 9px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.piluleOr {
+  background: var(--or);
+  color: var(--bleu-nuit);
+}
+
+.medaillon {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: var(--bleu);
+  box-shadow: 0 6px 0 rgba(0, 22, 54, 0.25);
+}
+
+.niveauJeu .medaillon {
+  color: var(--orange);
+}
+
+.titre {
+  margin: 4px 0 0;
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 800;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.position {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.88);
+  text-align: center;
+}
+
+.carte {
+  padding: 14px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 22, 54, 0.07);
+}
+
+.carte p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--bleu-nuit);
+}
+
+.carteDouce {
+  background: #e8effc;
+}
+
+.focus {
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #e8effc;
+  color: var(--bleu);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.gagner {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #fff3e2;
+}
+
+.gagner strong {
+  font-size: 12.5px;
+  color: #8a5300;
+}
+
+.gagner p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bleu-nuit);
+}
+
+.trophee {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--or);
+  color: var(--bleu-nuit);
+}
+
+.bouton {
+  margin-top: 6px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--orange);
+  border-bottom: 5px solid #c24300;
+  color: #fff;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* The content of a game, laid out for checking. */
+.contenu {
+  display: grid;
+  gap: 8px;
+}
+
+.contenuTitre {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--texte-3);
+}
+
+.mots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mot {
+  padding: 4px 10px;
+  border-radius: 100px;
+  border: 1px solid var(--ligne);
+  background: var(--surface-2);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--bleu-nuit);
+}
+
+.motBon {
+  border-color: #9fdcbc;
+  background: #e6f6ee;
+  color: #13693d;
+}
+
+.motPiege {
+  border-color: #ffc9a6;
+  background: #fff0e6;
+  color: #a43a00;
+}
+
+.liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.question {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--ligne);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.phrase {
+  margin: 0;
+  font-weight: 600;
+  color: var(--bleu-nuit);
+}
+
+.trou {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: #e6f6ee;
+  color: #13693d;
+  font-weight: 800;
+}
+
+.explication {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--texte-2);
+}
+
+.situation {
+  margin: 0;
+  font-weight: 700;
+  color: var(--bleu-nuit);
+}
+
+.morceau {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #e6f6ee;
+}
+
+.morceau p {
+  margin: 0;
+}
+
+.numero {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #22b066;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.role {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #13693d;
+}
+
+.sujet {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--ligne);
+  font-weight: 600;
+  color: var(--bleu-nuit);
+}
