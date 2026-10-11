@@ -207,6 +207,7 @@ function Sujet() {
     ])
   }
   const jours = configuration.data?.duree_sujet_arene_jours ?? 7
+  const reglement = (configuration.data?.reglement_concours ?? '').trim()
   const points = configuration.data?.points_par_vote ?? 5
 
   if (sujet.isPending) {
@@ -262,6 +263,30 @@ function Sujet() {
             </Text>
           </View>
           <Text style={styles.heroTitre}>{sujet.data.texte}</Text>
+          {/* A week worth a prize says so, with its rules one tap away; never one without the
+              other, a contest without rules is not one. */}
+          {sujet.data.prix && reglement !== '' ? (
+            <View style={styles.prix}>
+              <View style={styles.prixPilule}>
+                <Icone
+                  sf="trophy.fill"
+                  material="emoji-events"
+                  taille={13}
+                  couleur={couleurs.bleuNuit}
+                />
+                <Text style={styles.prixTexte}>
+                  {t('arene.aGagner', { prix: sujet.data.prix })}
+                </Text>
+              </View>
+              <Pressable
+                accessibilityRole="link"
+                onPress={() => router.push('/arene/reglement')}
+                hitSlop={8}
+              >
+                <Text style={styles.prixLien}>{t('arene.reglement')}</Text>
+              </Pressable>
+            </View>
+          ) : null}
           {sujet.data.consigne && !parle ? (
             <Text style={[styles.heroCorps, { color: couleurs.encre3 }]}>
               {sujet.data.consigne}
@@ -803,6 +828,23 @@ function LigneDuel({ duel, premiere }: { duel: DuelVue; premiere: boolean }) {
 }
 
 const styles = StyleSheet.create({
+  prix: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: espaces.s },
+  prixPilule: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    backgroundColor: couleurs.or,
+    borderRadius: rayons.pilule,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+  },
+  prixTexte: { color: couleurs.bleuNuit, fontFamily: polices.extraBold, fontSize: 12.5 },
+  prixLien: {
+    color: couleurs.or,
+    fontFamily: polices.bold,
+    fontSize: 12.5,
+    textDecorationLine: 'underline',
+  },
   squelette: { gap: espaces.m },
   contenu: {},
   sections: { paddingHorizontal: espaces.xl, gap: espaces.m },

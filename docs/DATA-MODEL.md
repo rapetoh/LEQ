@@ -70,6 +70,7 @@ Typed key/value edited by Rebecca, read by the app at startup.
 | silence_fin_tour_debat_ms    | nombre | 2200                         | Silence qui donne la parole à Rétor dans un face-à-face, en millisecondes                                              |
 | reprise_debat_minutes        | nombre | 30                           | Fenêtre de reprise d'un débat interrompu                                                                               |
 | lien_reservation_rebecca     | texte  | https://liebeneloquence.com/ | Adresse où l'on réserve une heure en tête-à-tête avec Rebecca ; vide, la carte disparaît de l'application (2026-10-10) |
+| reglement_concours           | texte  | (vide)                       | Le règlement des semaines de l'Arène qui ont un prix ; vide, aucun prix n'est affiché (2026-10-11)                     |
 
 ### drapeaux
 
@@ -522,7 +523,8 @@ The Arena and duels of cahier chapter 11, shipped off: nothing is visible in the
 
 ### sujets_arene
 
-- `id`, `cle unique`, `texte`, `consigne`, `ordre unique`, `duree_max_s`, `actif_le`, `ferme_le`, `provisoire`, `actif`, `resultat_notifie_le`, `prevu_le`, `reprise_de` (2026-10-11: the subject this week reopens, null for a subject written for itself), timestamps.
+- `id`, `cle unique`, `texte`, `consigne`, `ordre unique`, `duree_max_s`, `actif_le`, `ferme_le`, `provisoire`, `actif`, `resultat_notifie_le`, `prevu_le`, `reprise_de` (2026-10-11: the subject this week reopens, null for a subject written for itself), `prix` (2026-10-11: what the first place of the week wins, 1 to 80 characters, null for a week without a prize), timestamps.
+- **A week worth a prize (2026-10-11).** The app shows `prix` on the week's card and on its podium only when `configuration.reglement_concours` is written, with a link to the rules and the sentence App Store guideline 5.3 asks for (Apple neither organises nor sponsors the contest). Entry stays free: speaking needs an account, voting needs to have spoken. `gagnant_semaine_arene(sujet)` (admin) answers the first place with at least one vote, as for the podium points, with the first name and the e-mail Rebecca uses to hand over the prize, or null.
 - One subject at a time for seven days, derived from the dates: `sujet_arene_actif()` returns the row whose `actif_le` has passed and whose `ferme_le` has not. RLS: authenticated read every subject that has been activated once (a closed week included, because its podium needs its wording), admin everything.
 - `roter_sujet_arene()` answers `{ferme, actif}`: the week it just closed and the one now running, each null when there is none. The worker needs `ferme` to queue the podium notification.
 - `resultat_notifie_le` is stamped by `reserver_resultat_arene(sujet)`, which answers true exactly once: a job retried after a crash mid-send never notifies the same week twice.

@@ -12,6 +12,9 @@ jest.mock('@/services/actualisation', () => ({
   useActualisation: () => ({ enCours: false, actualiser: async () => undefined }),
 }))
 jest.mock('@/services/photo', () => ({ urlAvatar: () => null }))
+jest.mock('@/services/configuration', () => ({
+  useConfiguration: () => ({ data: { reglement_concours: '' } }),
+}))
 jest.mock('expo-router', () => ({
   useLocalSearchParams: () => ({ sujetId: 'sujet-1' }),
   useRouter: () => ({ back: jest.fn(), push: jest.fn() }),

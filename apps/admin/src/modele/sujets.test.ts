@@ -11,6 +11,8 @@ function sujet(surcharges: Partial<SujetArene>): SujetArene {
     ordre: 1,
     duree_max_s: 90,
     prevu_le: null,
+    prix: null,
+    reprise_de: null,
     actif_le: null,
     ferme_le: null,
     provisoire: true,

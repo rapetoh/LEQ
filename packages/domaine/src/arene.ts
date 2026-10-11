@@ -15,6 +15,13 @@ export const SujetAreneSchema = z.object({
   duree_max_s: z.int().positive(),
   /** The day from which this subject goes first. Empty: it follows the order. */
   prevu_le: z.string().nullable().default(null),
+  /**
+   * What the first place of this week wins (2026-10-11). Shown only when the contest rules are
+   * written (`reglement_concours`).
+   */
+  prix: z.string().nullable().default(null),
+  /** The subject this week reopens, when the bank had nothing new (2026-10-11). */
+  reprise_de: UuidSchema.nullable().default(null),
   actif_le: IsoTimestampSchema.nullable(),
   ferme_le: IsoTimestampSchema.nullable(),
   provisoire: z.boolean(),
@@ -27,6 +34,7 @@ export const SujetAreneSchema = z.object({
 export type SujetArene = z.output<typeof SujetAreneSchema>
 export const SujetAreneEditableSchema = SujetAreneSchema.omit({
   id: true,
+  reprise_de: true,
   actif_le: true,
   ferme_le: true,
   resultat_notifie_le: true,

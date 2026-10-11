@@ -34,6 +34,7 @@ export const CLES_CONFIGURATION = [
   'reprise_debat_minutes',
   'silence_fin_tour_debat_ms',
   'lien_reservation_rebecca',
+  'reglement_concours',
 ] as const
 export type CleConfiguration = (typeof CLES_CONFIGURATION)[number]
 export const CleConfigurationSchema = z.enum(CLES_CONFIGURATION)
@@ -139,6 +140,11 @@ export const DEFINITIONS_CONFIGURATION = {
     'https://liebeneloquence.com/',
     "Adresse où l'on réserve une heure en tête-à-tête avec toi. Vide, la carte disparaît de l'application.",
     z.union([z.literal(''), z.url({ protocol: /^https?$/ })]),
+  ),
+  reglement_concours: texte(
+    '',
+    "Le règlement des semaines de l'Arène qui ont un prix : qui organise, qui peut participer, comment la gagnante ou le gagnant est désigné, comment le prix est remis. Vide, aucun prix n'est affiché dans l'application.",
+    z.string().max(8000),
   ),
 } as const satisfies Record<CleConfiguration, DefinitionConfiguration>
 

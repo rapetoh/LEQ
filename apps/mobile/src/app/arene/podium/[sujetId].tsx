@@ -20,6 +20,7 @@ import { Medaille, METAUX, type Place } from '@/components/Medaille'
 import { Bouton } from '@/components/ui/Bouton'
 import { Degrade } from '@/components/ui/Degrade'
 import { Icone } from '@/components/ui/Icone'
+import { useConfiguration } from '@/services/configuration'
 import { t } from '@/i18n/fr'
 import { useActualisation } from '@/services/actualisation'
 import { messageRefus, usePodium } from '@/services/arene'
@@ -47,6 +48,7 @@ export default function Podium() {
   const { height } = useWindowDimensions()
   const { sujetId } = useLocalSearchParams<{ sujetId: string }>()
   const podium = usePodium(sujetId ?? '')
+  const configuration = useConfiguration()
   const [suiteOuverte, setSuiteOuverte] = useState(false)
   // An iPhone SE has two hundred points less than a Pro Max: the podium keeps its proportions
   // and gives up its comfort, rather than pushing the result under the fold.
@@ -59,6 +61,7 @@ export default function Podium() {
     )
   }
 
+  const reglement = (configuration.data?.reglement_concours ?? '').trim()
   const classement = podium.data?.classement.classement ?? []
   const sujet = podium.data?.sujet ?? null
   const mienne = maLigne(classement)
@@ -102,6 +105,11 @@ export default function Podium() {
           {sujet ? (
             <Text style={[styles.sujet, { color: couleurs.encre3 }]} numberOfLines={2}>
               {`« ${sujet.texte} »`}
+            </Text>
+          ) : null}
+          {sujet?.prix && reglement !== '' ? (
+            <Text style={[styles.sujet, { color: theme.voix }]}>
+              {t('arene.prixSemaine', { prix: sujet.prix })}
             </Text>
           ) : null}
         </View>

@@ -864,5 +864,22 @@ select tests_leq.connecter('11111111-1111-4111-8111-111111111111', false, 'utili
 select throws_ok($$ select public.etat_banque_arene() $$, '42501', 'admin only', 'nobody but the admin reads the bank');
 reset role; select tests_leq.deconnecter();
 
+-- la semaine à gagner ------------------------------------------------------------------------------
+insert into public.sujets_arene (cle, texte, ordre, provisoire, prix) values
+  ('semaine_a_gagner', 'Le sujet qui fait gagner.', -30, true, '100 €');
+select is((select prix from public.sujets_arene where cle = 'semaine_a_gagner'), '100 €', 'a week carries its prize');
+select throws_ok($$ update public.sujets_arene set prix = '   ' where cle = 'semaine_a_gagner' $$,
+  '23514', null, 'a blank prize is refused: no prize is null');
+select is((select valeur #>> '{}' from public.configuration where cle = 'reglement_concours'), '',
+  'the rules start empty, so no prize shows before she writes them');
+select tests_leq.connecter('44444444-4444-4444-8444-444444444444', false, 'admin');
+select is(public.gagnant_semaine_arene((select id from public.sujets_arene where cle = 'semaine_a_gagner')), null,
+  'a week nobody voted in has no winner');
+reset role; select tests_leq.deconnecter();
+select tests_leq.connecter('11111111-1111-4111-8111-111111111111', false, 'utilisateur');
+select throws_ok($$ select public.gagnant_semaine_arene(gen_random_uuid()) $$, '42501', 'admin only',
+  'nobody but the admin reads who won and how to reach them');
+reset role; select tests_leq.deconnecter();
+
 select * from finish();
 rollback;

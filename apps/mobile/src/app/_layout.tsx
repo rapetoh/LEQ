@@ -167,6 +167,7 @@ function Application({ theme }: { theme: ReturnType<typeof useTheme> }) {
         <Stack.Screen name="moi/compte" />
         <Stack.Screen name="defi/[etapeId]/index" />
         <Stack.Screen name="defi/[etapeId]/prise" options={{ gestureEnabled: false }} />
+        <Stack.Screen name="defi/[etapeId]/jeu" options={{ gestureEnabled: false }} />
         <Stack.Screen name="defi/[etapeId]/rattrapage" />
         <Stack.Screen name="defi/[etapeId]/exercice" />
         <Stack.Screen name="defi/limite" />
