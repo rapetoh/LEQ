@@ -244,7 +244,7 @@ export interface Ecoute {
 }
 
 /** Below this share of the asked time, the take is too short to count, whatever it holds. */
-export const PART_MIN_PAROLE = 0.7
+export const PART_MIN_PAROLE = 0.6
 
 /** Lowercase, no accents, no punctuation: « Liberté, » meets « liberte ». */
 export function normaliserMotJeu(mot: string): string {

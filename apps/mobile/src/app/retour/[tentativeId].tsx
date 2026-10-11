@@ -4,7 +4,9 @@ import { useEffect, useState } from 'react'
 import { Platform, ScrollView, StyleSheet, Switch, Text, View, type ViewStyle } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
+import { PART_MIN_PAROLE } from '@leq/domaine'
 import { Bulle } from '@/components/Bulle'
+import { ResultatJeu } from '@/components/jeux/ResultatJeu'
 import { EcranChargement, EcranErreur } from '@/components/EcransEtat'
 import { TuilesMesures } from '@/components/TuilesMesures'
 import { Bouton } from '@/components/ui/Bouton'
@@ -112,9 +114,20 @@ function ContenuRetour({ retour }: { retour: DonneesRetour }) {
         })
       : null
 
+  // A game played out loud: the game's own result heads the feedback, and the bubble says what
+  // it did to the step.
+  const jeu = etape?.defi.format === 'jeu' ? etape.defi.jeu : null
+  const resultatJeu = jeu ? retour.jeu : null
+
   let titre: string
   let corps: string | null = null
-  if (publique) {
+  if (resultatJeu && etape) {
+    titre = etape.defi.titre
+    corps =
+      resultat === 'etape_validee'
+        ? t('jeux.valide', { points: etape.defi.points })
+        : t('jeux.nonValide')
+  } else if (publique) {
     titre = t(retour.type === 'duel' ? 'retour.titreDuel' : 'retour.titreArene')
     corps = t(retour.type === 'duel' ? 'retour.corpsDuel' : 'retour.corpsArene')
   } else if (resultat === 'etape_validee') {
@@ -197,6 +210,19 @@ function ContenuRetour({ retour }: { retour: DonneesRetour }) {
               <Icone sf="checkmark" material="check" taille={30} couleur={couleurs.bleuNuit} />
             </View>
           </View>
+        </View>
+      ) : null}
+
+      {jeu && resultatJeu ? (
+        <View style={[styles.jeu, { backgroundColor: theme.hero }]}>
+          <ResultatJeu
+            mecanique={jeu.mecanique}
+            resultat={resultatJeu}
+            {...(jeu.mecanique === 'sans_euh' ? { vies: jeu.vies } : {})}
+            {...(jeu.mecanique === 'sans_euh' || jeu.mecanique === 'mots_imposes'
+              ? { minimumParoleS: Math.round(jeu.duree_s * PART_MIN_PAROLE) }
+              : {})}
+          />
         </View>
       ) : null}
 
@@ -425,6 +451,7 @@ export function formaterNombre(valeur: number): string {
 }
 
 const styles = StyleSheet.create({
+  jeu: { borderRadius: rayons.hero, paddingVertical: espaces.xl, paddingHorizontal: espaces.l },
   choix: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -373,7 +373,9 @@ export function CarteDuJour() {
           <View style={styles.pilules}>
             <View style={styles.pilule}>
               <Text style={[styles.piluleTexte, { color: couleurs.blanc }]}>
-                {t('aujourdhui.defiDuJour', { minutes: minutesDe(defi.duree_max_s) })}
+                {defi.format === 'jeu'
+                  ? t('jeux.jeuDuJour')
+                  : t('aujourdhui.defiDuJour', { minutes: minutesDe(defi.duree_max_s) })}
               </Text>
             </View>
             <View style={styles.pilule}>

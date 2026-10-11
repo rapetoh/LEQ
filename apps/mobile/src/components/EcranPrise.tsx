@@ -1,8 +1,8 @@
-import type { AppuiPlan, TypeTentative } from '@leq/domaine'
+import type { AppuiPlan, ReponsesJeu, TypeTentative } from '@leq/domaine'
 import { randomUUID } from 'expo-crypto'
 import { File } from 'expo-file-system'
 import { useNetworkState } from 'expo-network'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
@@ -53,6 +53,10 @@ export type ProprietesPrise = {
   texteALire?: string | null
   preparationS?: number | null
   plan?: readonly AppuiPlan[]
+  /** A game played out loud: what was drawn, sent with the take so the game can be scored. */
+  jeu?: ReponsesJeu
+  /** Shown under the head before and during the take: the subject and lives of a game. */
+  enTete?: ReactNode
   /** Called once the take is in the queue (sending starts right away). */
   onTerminee: (tentativeId: string) => void
   onAnnuler: () => void
@@ -173,6 +177,7 @@ export function EcranPrise(props: ProprietesPrise) {
         type,
         etape_id: etapeId ?? null,
         duel_id: props.duelId ?? null,
+        jeu: props.jeu ?? null,
         ...horodatageLocal(),
       })
       await enregistrement.demarrer(
@@ -275,6 +280,10 @@ export function EcranPrise(props: ProprietesPrise) {
           ) : null}
         </View>
       )}
+
+      {props.enTete && (phase === 'pret' || phase === 'en_cours' || phase === 'erreur')
+        ? props.enTete
+        : null}
 
       {phase === 'lecture' && props.texteALire ? (
         <Carte teinte="sombre" style={styles.texte}>

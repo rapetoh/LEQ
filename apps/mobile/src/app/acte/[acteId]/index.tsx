@@ -107,12 +107,15 @@ function Ligne({ etape }: { etape: EtapeCarte }) {
 
   const router = useRouter()
   // A challenge done opens its feedback; the one of the day opens its brief.
+  // A game opens its brief, which shows its result again or offers to play it again.
   const destination =
-    etape.statut === 'validee' && etape.tentative_validante_id
-      ? `/retour/${etape.tentative_validante_id}`
-      : etape.statut === 'disponible'
-        ? `/defi/${etape.id}`
-        : null
+    etape.statut === 'validee' && etape.defi.format === 'jeu'
+      ? `/defi/${etape.id}`
+      : etape.statut === 'validee' && etape.tentative_validante_id
+        ? `/retour/${etape.tentative_validante_id}`
+        : etape.statut === 'disponible'
+          ? `/defi/${etape.id}`
+          : null
 
   return (
     <Pressable

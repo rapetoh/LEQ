@@ -7,6 +7,7 @@ import {
   EtapeSchema,
   ExerciceSchema,
   MesuresSchema,
+  ResultatJeuSchema,
   SousNotesSchema,
   type Acte,
   type Defi,
@@ -15,6 +16,7 @@ import {
   type Exercice,
   type Mesures,
   type PointRemarquable,
+  type ResultatJeu,
   type ResultatTentative,
   type SousNotes,
   type StatutTentative,
@@ -278,12 +280,15 @@ export interface Retour {
   /** Names of the criteria of the grid used, by key, for the H2 list. */
   criteres: Record<string, string>
   etape: (Etape & { defi: Defi; acte: Acte; nb_etapes_acte: number }) | null
+  /** The score of a game played out loud, once the analysis has heard it. */
+  jeu: ResultatJeu | null
 }
 
 export const cleRetour = (tentativeId: string) => ['retour', tentativeId] as const
 
 type LigneRetour = {
   id: string
+  jeu?: unknown
   type: string
   duel_id: string | null
   statut: StatutTentative
@@ -328,7 +333,7 @@ export async function chargerRetour(tentativeId: string): Promise<Retour | null>
   const { data, error } = await supabase
     .from('tentatives')
     .select(
-      'id, type, duel_id, statut, resultat, enregistre_le, analyses(mesures), evaluations(grille_id, note_totale, seuil_reussite, sous_notes, points_forts, axes_travail, hors_grille), etapes!tentatives_etape_id_fkey(*, defis(*), actes(*))',
+      'id, type, duel_id, statut, resultat, enregistre_le, jeu, analyses(mesures), evaluations(grille_id, note_totale, seuil_reussite, sous_notes, points_forts, axes_travail, hors_grille), etapes!tentatives_etape_id_fkey(*, defis(*), actes(*))',
     )
     .eq('id', tentativeId)
     .maybeSingle()
@@ -384,6 +389,10 @@ export async function chargerRetour(tentativeId: string): Promise<Retour | null>
       : null,
     criteres,
     etape,
+    jeu: (() => {
+      const lu = ResultatJeuSchema.safeParse((ligne.jeu as { resultat?: unknown } | null)?.resultat)
+      return lu.success ? lu.data : null
+    })(),
   }
 }
 

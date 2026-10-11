@@ -256,10 +256,17 @@ function Noeud({
   const rayon = courant ? RAYON_COURANT : RAYON_NOEUD
   // A challenge already done opens its feedback: the map was the one place it could not be
   // found again.
-  const retour = fait && etape.tentative_validante_id ? etape.tentative_validante_id : null
-  const ouvrable = destination !== 'aucune' || retour !== null
+  // A game opens its brief instead: one played by tapping has no feedback to show, and the
+  // brief offers to play it again.
+  const retour =
+    fait && etape.tentative_validante_id && etape.defi.format !== 'jeu'
+      ? etape.tentative_validante_id
+      : null
+  const ouvrable =
+    destination !== 'aucune' || retour !== null || (fait && etape.defi.format === 'jeu')
   const ouvrir = () => {
     if (retour) router.push(`/retour/${retour}`)
+    else if (fait && etape.defi.format === 'jeu') router.push(`/defi/${etape.id}`)
     else if (destination !== 'aucune')
       router.push(
         destination === 'rattrapage' ? `/defi/${etape.id}/rattrapage` : `/defi/${etape.id}`,

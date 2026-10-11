@@ -1,7 +1,7 @@
 // The local queue of takes: pure state machine, no I/O, fully unit tested.
 // Phone-only states of the cahier's diagram: enregistrement, en attente réseau,
 // envoi, envoyée, annulée, expirée. The server never sees them (DATA-MODEL).
-import type { TypeTentative } from '@leq/domaine'
+import type { ReponsesJeu, TypeTentative } from '@leq/domaine'
 
 export const ETATS_FILE = [
   'enregistrement',
@@ -20,6 +20,11 @@ export interface EntreeFile {
   etape_id: string | null
   /** Set for a duel take (Phase 7). */
   duel_id: string | null
+  /**
+   * A game played out loud: which subject was drawn (2026-10-11). Absent from entries written by
+   * an earlier version, read as null.
+   */
+  jeu?: ReponsesJeu | null
   /** Absolute path of the audio file on the phone, null once deleted. */
   chemin: string | null
   /** When the person started speaking (ISO), the streak day comes from it. */
@@ -52,6 +57,7 @@ export interface DemarragePrise {
   type: TypeTentative
   etape_id?: string | null
   duel_id?: string | null
+  jeu?: ReponsesJeu | null
   enregistre_le: Date
   fuseau_horaire: string
   decalage_minutes: number
@@ -63,6 +69,7 @@ export function creerEntree(demarrage: DemarragePrise): EntreeFile {
     type: demarrage.type,
     etape_id: demarrage.etape_id ?? null,
     duel_id: demarrage.duel_id ?? null,
+    jeu: demarrage.jeu ?? null,
     chemin: null,
     enregistre_le: demarrage.enregistre_le.toISOString(),
     fuseau_horaire: demarrage.fuseau_horaire,

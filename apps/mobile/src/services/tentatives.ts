@@ -52,6 +52,7 @@ export async function televerserPrise(entree: EntreeFile, utilisateurId: string)
     decalage_minutes: entree.decalage_minutes,
     duree_s: entree.duree_s,
     chemin_audio: chemin,
+    jeu: entree.jeu ? { reponses: entree.jeu } : null,
   })
   const insertion = await supabase.from('tentatives').insert(ligne)
   if (insertion.error && !estDoublon(insertion.error)) {

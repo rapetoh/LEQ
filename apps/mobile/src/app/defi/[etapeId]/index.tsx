@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { EcranChargement, EcranErreur } from '@/components/EcransEtat'
 import { EnteteDefi } from '@/components/EnteteDefi'
+import { BriefJeu } from '@/components/jeux/BriefJeu'
 import { Bouton } from '@/components/ui/Bouton'
 import { t } from '@/i18n/fr'
 import { useEstAnonyme, versCompte } from '@/services/compte'
@@ -45,12 +46,22 @@ export default function Brief() {
     return <EcranErreur message={brief.error.message} reessayer={() => void brief.refetch()} />
   }
   if (!brief.data) return <Message texte={t('defi.introuvable')} />
-  const { etape } = brief.data
+  const { etape, defi } = brief.data
   if (etape.statut === 'verrouillee') return <Message texte={t('defi.verrouille')} />
-  if (etape.statut === 'validee') return <Message texte={t('defi.dejaReleve')} />
+  const jeuTactile =
+    defi.format === 'jeu' &&
+    defi.jeu !== null &&
+    defi.jeu.mecanique !== 'sans_euh' &&
+    defi.jeu.mecanique !== 'mots_imposes'
+  // A game stays open once validated: one played by tapping can be played again for the pleasure
+  // of it, one played out loud shows its result again.
+  if (etape.statut === 'validee' && defi.format !== 'jeu') {
+    return <Message texte={t('defi.dejaReleve')} />
+  }
   if (anonyme && unDefiReleve) return <Redirect href={versCompte('parcours')} />
 
-  const rythme = jour.data?.rythme
+  // The day's limits are about moving on the path: replaying a validated game is not.
+  const rythme = etape.statut === 'validee' ? undefined : jour.data?.rythme
   if (rythme && !rythme.peut_enregistrer && rythme.raison === 'limite_jour') {
     return <Redirect href="/defi/limite" />
   }
@@ -63,6 +74,36 @@ export default function Brief() {
           libelle: t('defi.versAujourdhui'),
           onPress: () => router.replace('/(onglets)/aujourdhui'),
         }}
+      />
+    )
+  }
+
+  if (defi.format === 'jeu' && defi.jeu) {
+    const { acte } = brief.data
+    const position = positionDefi(acte, etape.ordre, brief.data.nb_etapes_acte)
+    const jeu = defi.jeu
+    const tactile = jeuTactile
+    return (
+      <BriefJeu
+        jeu={jeu}
+        titre={defi.titre}
+        points={defi.points}
+        progression={{ ordre: etape.ordre, total: brief.data.nb_etapes_acte }}
+        position={
+          position.genre === 'derniere'
+            ? t('defi.dernier', { acte: position.acte })
+            : t('defi.position', position)
+        }
+        dejaValide={etape.statut === 'validee'}
+        voirResultat={!tactile && etape.statut === 'validee'}
+        onJouer={() =>
+          router.push(
+            !tactile && etape.statut === 'validee' && etape.tentative_validante_id
+              ? `/retour/${etape.tentative_validante_id}`
+              : `/defi/${etape.id}/${tactile ? 'jeu' : 'prise'}`,
+          )
+        }
+        onRetour={() => router.back()}
       />
     )
   }

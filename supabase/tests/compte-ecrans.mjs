@@ -9,6 +9,7 @@
  *   node supabase/tests/compte-ecrans.mjs            # crée ou complète le compte
  *   node supabase/tests/compte-ecrans.mjs --code     # le code à six chiffres pour s'y connecter
  *   node supabase/tests/compte-ecrans.mjs --debats   # ajoute deux face-à-face débriefés
+ *   node supabase/tests/compte-ecrans.mjs --jeux     # met les jeux dans son parcours, et le sien seul
  *   node supabase/tests/compte-ecrans.mjs --supprimer
  *
  * Lit apps/serveur/.env (SUPABASE_URL, SUPABASE_SECRET_KEY), apps/mobile/.env (clé publiable) et
@@ -213,6 +214,48 @@ async function tenirUnDebat({ these, tours }) {
     if (Date.now() - debut > ATTENTE_MAX_MS) throw new Error(`débat ${debat.id} : pas de débrief`)
     await new Promise((r) => setTimeout(r, 3000))
   }
+}
+
+/**
+ * The games join this account's path, and no other: the flag `jeux` is switched on, the path
+ * completed, and the flag switched off again inside one transaction, which nobody else ever sees.
+ * A phone on a build without games reads a path with a game in it as an error, so the flag stays
+ * off for everyone until the build that plays them is out.
+ */
+async function jeuxPourCeCompte() {
+  const pg = (await import('pg')).default
+  const racine = lireEnv('.env')
+  const client = new pg.Client({
+    connectionString: `postgresql://postgres.gnabuebxleogsuhvdgpk:${encodeURIComponent(racine.SUPABASE_DB_PASSWORD)}@aws-1-eu-west-1.pooler.supabase.com:5432/postgres`,
+    ssl: { rejectUnauthorized: false },
+  })
+  await client.connect()
+  try {
+    await client.query('begin')
+    await client.query("update public.drapeaux set actif = true where cle = 'jeux'")
+    const { rows } = await client.query(
+      `select public.completer_parcours(p.id,
+                (select jsonb_build_object('contexte', r.contexte, 'blocage', r.blocage, 'objectif', r.objectif)
+                   from public.reponses_accueil r where r.utilisateur_id = p.utilisateur_id),
+                null) as ajoutes
+         from public.parcours p where p.utilisateur_id = $1`,
+      [uid],
+    )
+    await client.query("update public.drapeaux set actif = false where cle = 'jeux'")
+    await client.query('commit')
+    console.log(`jeux ajoutés au parcours : ${rows[0]?.ajoutes ?? 0}`)
+  } catch (erreur) {
+    await client.query('rollback')
+    throw erreur
+  } finally {
+    await client.end()
+  }
+}
+
+if (process.argv.includes('--jeux')) {
+  await client.rpc('obtenir_parcours')
+  await jeuxPourCeCompte()
+  process.exit(0)
 }
 
 if (process.argv.includes('--debats')) {

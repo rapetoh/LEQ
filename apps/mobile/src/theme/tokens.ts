@@ -31,6 +31,10 @@ export const couleurs = {
   vertSurNuitFond: 'rgba(95, 184, 132, 0.18)',
   orangeSurNuit: '#FFA36E',
   orangeSurNuitFond: 'rgba(255, 94, 1, 0.2)',
+  // White veils on bleu nuit, for the games: a chip, its border, a lane.
+  voile: 'rgba(255, 255, 255, 0.12)',
+  voileFort: 'rgba(255, 255, 255, 0.35)',
+  voileClair: 'rgba(255, 255, 255, 0.08)',
   blanc: '#FFFFFF',
 } as const
 
