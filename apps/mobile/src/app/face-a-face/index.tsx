@@ -22,7 +22,6 @@ import { Icone } from '@/components/ui/Icone'
 import { t } from '@/i18n/fr'
 import { useActualisation } from '@/services/actualisation'
 import { useEstAnonyme, versCompte } from '@/services/compte'
-import { useConfiguration } from '@/services/configuration'
 import {
   abandonnerDebat,
   ErreurDebat,
@@ -91,7 +90,6 @@ export default function PreparerDebat() {
   const theses = useTheses(THESES_CHARGEES)
   const quota = useQuotaDebats()
   const reprise = useDebatAReprendre()
-  const configuration = useConfiguration()
   const formules = useFormules()
   const anonyme = useEstAnonyme()
 
@@ -125,10 +123,10 @@ export default function PreparerDebat() {
   const ecrireVraiment = ecrireLaSienne || banque.length === 0
   const choisie: These | null = ecrireVraiment ? null : (banque[rang % banque.length] ?? null)
   const tonEffectif: Ton = ton ?? (choisie?.ton_suggere as Ton | undefined) ?? 'ferme'
+  // The speaking time is the formula's, as the server enforces it: the old per-formula
+  // configuration keys are no longer read anywhere else.
   const secondes =
-    quota.data?.formule === 'gratuit'
-      ? (configuration.data?.duree_face_a_face_gratuit_s ?? 180)
-      : (configuration.data?.duree_face_a_face_complet_s ?? 480)
+    formules.data?.find((f) => f.cle === (quota.data?.formule ?? 'gratuit'))?.duree_debat_s ?? 180
   const minutes = Math.max(1, Math.round(secondes / 60))
   const formule = nomFormule(formules.data, quota.data?.formule ?? 'gratuit')
   const pret = ecrireVraiment ? personnelle.trim().length > 0 : choisie !== null

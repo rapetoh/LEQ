@@ -202,9 +202,7 @@ export function Annonces() {
                 <span className={styles.ordre}>{formaterDate(a.envoyee_le)}</span>
                 <div>
                   <span className={styles.titre}>{a.titre}</span>
-                  <p className={styles.detail}>
-                    {a.corps}
-                  </p>
+                  <p className={styles.detail}>{a.corps}</p>
                 </div>
                 <div className={styles.badges}>
                   <span className={a.destinataires === null ? styles.badge : styles.badgeValide}>

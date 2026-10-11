@@ -2,7 +2,8 @@ import { useId } from 'react'
 
 import { Interrupteur } from '../../composants/Interrupteur'
 import { fr } from '../../fr'
-import { uniteDeCle, type EntreeConfiguration } from '../../modele/configuration'
+import type { EntreeConfiguration } from '../../modele/configuration'
+import { AFFICHAGE } from './sections'
 import { estModifie, texteDeValeur, validerSaisie, type Saisie } from './validation'
 import styles from './Configuration.module.css'
 
@@ -15,32 +16,37 @@ type Props = {
 }
 
 /**
- * One setting: what it does, in words, then the field. The key is shown as a small technical
- * chip rather than as the title, because the person reading this page thinks in "how long may
- * a duel last", not in `duree_duel_heures`.
+ * One setting: its name in Rebecca's words, a help line when one is needed, then the field in
+ * the unit people use. The technical key is not shown: it was internal vocabulary on her page.
  *
  * The row holds no save button. Editing many settings and pressing save twenty-four times was
  * the shape of the old page; the bar at the bottom of the page saves them together.
  */
 export function LigneConfiguration({ ligne, saisie, desactive, onSaisie }: Props) {
   const idChamp = useId()
-  const courante = saisie ?? texteDeValeur(ligne.type, ligne.valeur)
-  const modifie = saisie !== undefined && estModifie(ligne.type, ligne.valeur, courante)
+  const courante = saisie ?? texteDeValeur(ligne.cle, ligne.type, ligne.valeur)
+  const modifie = saisie !== undefined && estModifie(ligne.cle, ligne.type, ligne.valeur, courante)
   const validation = validerSaisie(ligne.cle, ligne.type, courante)
   const erreur = modifie && !validation.ok ? validation.erreur : null
-  const unite = ligne.type === 'nombre' ? uniteDeCle(ligne.cle) : null
+  const texte = fr.configuration.reglages[ligne.cle]
+  const libelle = texte?.libelle ?? ligne.description
+  const unite = texte?.unite ?? null
+  const liste = AFFICHAGE[ligne.cle]?.liste === true
 
   const changer = (valeur: Saisie) => {
-    onSaisie(ligne.cle, estModifie(ligne.type, ligne.valeur, valeur) ? valeur : undefined)
+    onSaisie(
+      ligne.cle,
+      estModifie(ligne.cle, ligne.type, ligne.valeur, valeur) ? valeur : undefined,
+    )
   }
 
   return (
     <div className={styles.ligne} data-modifie={modifie ? 'true' : undefined}>
       <div className={styles.libelle}>
         <label htmlFor={idChamp} className={styles.description}>
-          {ligne.description}
+          {libelle}
         </label>
-        <span className="cle-technique">{ligne.cle}</span>
+        {texte?.aide ? <p className={styles.aide}>{texte.aide}</p> : null}
       </div>
 
       <div className={styles.champ}>
@@ -48,9 +54,19 @@ export function LigneConfiguration({ ligne, saisie, desactive, onSaisie }: Props
           <Interrupteur
             id={idChamp}
             actif={courante === true}
-            libelle={fr.configuration.champ.valeurDe(ligne.cle)}
+            libelle={libelle}
             disabled={desactive}
             onChange={changer}
+          />
+        ) : liste ? (
+          <textarea
+            id={idChamp}
+            className="champ"
+            rows={2}
+            value={String(courante)}
+            aria-invalid={erreur !== null}
+            disabled={desactive}
+            onChange={(e) => changer(e.target.value)}
           />
         ) : ligne.type === 'json' ? (
           <textarea
@@ -59,7 +75,6 @@ export function LigneConfiguration({ ligne, saisie, desactive, onSaisie }: Props
             rows={4}
             value={String(courante)}
             aria-invalid={erreur !== null}
-            aria-label={fr.configuration.champ.valeurDe(ligne.cle)}
             disabled={desactive}
             onChange={(e) => changer(e.target.value)}
           />
@@ -68,12 +83,10 @@ export function LigneConfiguration({ ligne, saisie, desactive, onSaisie }: Props
             <input
               id={idChamp}
               className={ligne.type === 'nombre' ? 'champ champ-mono' : 'champ'}
-              type={ligne.type === 'nombre' ? 'number' : 'text'}
-              inputMode={ligne.type === 'nombre' ? 'decimal' : 'text'}
-              step={ligne.type === 'nombre' ? 'any' : undefined}
+              type="text"
+              inputMode={ligne.type === 'nombre' ? 'decimal' : 'url'}
               value={String(courante)}
               aria-invalid={erreur !== null}
-              aria-label={fr.configuration.champ.valeurDe(ligne.cle)}
               disabled={desactive}
               onChange={(e) => changer(e.target.value)}
               onKeyDown={(e) => {
@@ -91,8 +104,8 @@ export function LigneConfiguration({ ligne, saisie, desactive, onSaisie }: Props
           <button
             type="button"
             className="bouton bouton-icone"
-            title={fr.configuration.champ.annulerPour(ligne.cle)}
-            aria-label={fr.configuration.champ.annulerPour(ligne.cle)}
+            title={fr.configuration.champ.annulerPour(libelle)}
+            aria-label={fr.configuration.champ.annulerPour(libelle)}
             disabled={desactive}
             onClick={() => onSaisie(ligne.cle, undefined)}
           >

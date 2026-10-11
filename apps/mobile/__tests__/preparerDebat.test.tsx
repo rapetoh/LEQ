@@ -36,7 +36,7 @@ jest.mock('@/services/configuration', () => ({
   useConfiguration: () => ({ data: { duree_face_a_face_gratuit_s: 180 } }),
 }))
 jest.mock('@/services/formules', () => ({
-  useFormules: () => ({ data: [{ cle: 'gratuit', nom: 'Gratuit' }] }),
+  useFormules: () => ({ data: [{ cle: 'gratuit', nom: 'Gratuit', duree_debat_s: 180 }] }),
   nomFormule: () => 'Gratuit',
 }))
 jest.mock('@/services/usage', () => ({ compter: jest.fn() }))

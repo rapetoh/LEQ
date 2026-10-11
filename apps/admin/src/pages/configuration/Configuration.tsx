@@ -4,7 +4,6 @@ import { useMemo, useState } from 'react'
 import { useSession } from '../../auth/sessionContext'
 import { BarreOutils, Echec, Squelette, Vide } from '../../composants/Etats'
 import { useNotifier } from '../../composants/toastContext'
-import { ordreClesConfiguration } from '../../domaine'
 import { fr } from '../../fr'
 import type { EntreeConfiguration } from '../../modele/configuration'
 import {
@@ -13,16 +12,13 @@ import {
   enregistrerConfiguration,
 } from '../../services/configuration'
 import { LigneConfiguration } from './LigneConfiguration'
-import { SECTIONS, sectionDeCle, trierCles, type Section } from './sections'
+import { CLES_RETIREES, SECTIONS, sectionDeCle, trierCles, type Section } from './sections'
 import { validerSaisie, type Saisie } from './validation'
 import styles from './Configuration.module.css'
 
 function grouper(lignes: readonly EntreeConfiguration[]): Map<Section, EntreeConfiguration[]> {
   const parCle = new Map(lignes.map((ligne) => [ligne.cle, ligne]))
-  const cles = trierCles(
-    lignes.map((ligne) => ligne.cle),
-    ordreClesConfiguration,
-  )
+  const cles = trierCles(lignes.map((ligne) => ligne.cle))
   const groupes = new Map<Section, EntreeConfiguration[]>()
   for (const cle of cles) {
     const ligne = parCle.get(cle)
@@ -39,8 +35,10 @@ function grouper(lignes: readonly EntreeConfiguration[]): Map<Section, EntreeCon
 function correspond(ligne: EntreeConfiguration, recherche: string): boolean {
   if (recherche.trim() === '') return true
   const terme = recherche.trim().toLowerCase()
+  const libelle = fr.configuration.reglages[ligne.cle]?.libelle ?? ligne.description
   return (
     ligne.cle.toLowerCase().includes(terme) ||
+    libelle.toLowerCase().includes(terme) ||
     (ligne.description ?? '').toLowerCase().includes(terme)
   )
 }
@@ -59,7 +57,10 @@ export function Configuration() {
   const [modifications, setModifications] = useState<Record<string, Saisie>>({})
   const [recherche, setRecherche] = useState('')
 
-  const lignes = useMemo(() => requete.data ?? [], [requete.data])
+  const lignes = useMemo(
+    () => (requete.data ?? []).filter((ligne) => !CLES_RETIREES.includes(ligne.cle)),
+    [requete.data],
+  )
   const parCle = useMemo(() => new Map(lignes.map((l) => [l.cle, l])), [lignes])
   const clesModifiees = Object.keys(modifications)
 
