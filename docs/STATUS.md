@@ -1661,6 +1661,16 @@ barre d'état une fois le haut dépassé. La mention « Récompenses provisoires
 dans l'application : Rebecca la voit dans son espace. Aussi : une adresse e-mail invalide dit
 qu'elle l'est, au lieu d'accuser la connexion. **Build 48 est envoyé.** Prochain numéro : 49.
 
+## Les fonctions, en direct (2026-10-11)
+
+Roch, en essayant les interrupteurs : « Drapeaux » ne disait rien (devenu « Fonctions ») ; couper
+l'Arène retirait tout l'onglet, duels et face-à-face compris (l'onglet reste tant qu'une des trois
+parties est en ligne, et « Le sujet » seul disparaît) ; un changement n'arrivait qu'au prochain
+lancement ou en tirant l'accueil vers le bas (les tables `drapeaux` et `configuration` sont dans la
+publication temps réel, l'application recharge dès qu'une ligne change, mesuré à 227 ms, et relit
+les deux au retour au premier plan). Configuration : chaque réglage dans les mots de Rebecca, 25
+mots béquilles. **Build 49.**
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites sont levées sur le projet hébergé pour

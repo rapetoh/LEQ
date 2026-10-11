@@ -55,14 +55,17 @@ export default function Arene() {
   const { enCours: actualisation, actualiser } = useActualisation()
   const espaceBarre = useEspaceBarreOnglets()
   const drapeaux = useDrapeaux()
+  const sujetActif = drapeaux.data?.arene === true
   const duelsActifs = drapeaux.data?.duels === true
   const faceActif = drapeaux.data?.face_a_face === true
   const onglets: Onglet[] = [
-    'sujet',
+    ...(sujetActif ? (['sujet'] as const) : []),
     ...(duelsActifs ? (['duels'] as const) : []),
     ...(faceActif ? (['face'] as const) : []),
   ]
-  const [onglet, setOnglet] = useState<Onglet>('sujet')
+  const [choisi, setOnglet] = useState<Onglet>('sujet')
+  // A part switched off while it was open gives way to the first part still on.
+  const onglet: Onglet = onglets.includes(choisi) ? choisi : (onglets[0] ?? 'sujet')
   const classement = useClassement()
   const duels = useMesDuels(duelsActifs)
   const orateurs = classement.data?.classement.length ?? 0

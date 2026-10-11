@@ -1,6 +1,7 @@
 import { lireConfiguration, type Configuration } from '@leq/domaine'
 import { useQuery, useQueryClient, type UseQueryResult } from '@tanstack/react-query'
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { AppState } from 'react-native'
 
 import { EcranDemarrage, EcranErreur } from '@/components/EcransEtat'
 import { t } from '@/i18n/fr'
@@ -69,6 +70,36 @@ export function useDrapeaux(): UseQueryResult<Drapeaux> {
     enabled: pret && session !== null,
     staleTime: CINQ_MINUTES,
   })
+}
+
+/**
+ * Keeps the switches and the settings live. A feature Rebecca took offline only changed on an
+ * open phone at the next launch, or when the person pulled the home screen down; now the change
+ * arrives over the realtime channel, and the two are read again whenever the app comes back to
+ * the front, in case the channel slept with the phone.
+ */
+export function useReglagesEnDirect(): void {
+  const { session } = useSession()
+  const clientRequetes = useQueryClient()
+  useEffect(() => {
+    if (!session) return
+    const recharger = () => {
+      void clientRequetes.invalidateQueries({ queryKey: CLE_REQUETE_DRAPEAUX })
+      void clientRequetes.invalidateQueries({ queryKey: CLE_REQUETE_CONFIGURATION })
+    }
+    const canal = supabase
+      .channel('reglages')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'drapeaux' }, recharger)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'configuration' }, recharger)
+      .subscribe()
+    const abonnement = AppState.addEventListener('change', (etat) => {
+      if (etat === 'active') recharger()
+    })
+    return () => {
+      abonnement.remove()
+      void supabase.removeChannel(canal)
+    }
+  }, [session, clientRequetes])
 }
 
 type ContexteDemarrage = {

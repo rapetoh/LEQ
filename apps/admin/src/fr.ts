@@ -25,7 +25,7 @@ export const fr = {
     libelle: 'Navigation principale',
     accueil: 'Accueil',
     configuration: 'Configuration',
-    drapeaux: 'Drapeaux',
+    drapeaux: 'Fonctions',
     defis: 'Défis',
     exercices: 'Exercices',
     recompenses: 'Récompenses',
@@ -266,10 +266,10 @@ export const fr = {
   },
 
   drapeaux: {
-    titre: 'Drapeaux',
-    intro: 'Une fonction en ligne devient visible par tout le monde au prochain lancement.',
+    titre: 'Les fonctions',
+    intro: "Une fonction mise en ligne ou hors ligne change dans l'application en quelques secondes.",
     vide: "Aucune fonction n'est encore réglable ici.",
-    erreurChargement: 'Impossible de charger les drapeaux.',
+    erreurChargement: 'Impossible de charger les fonctions.',
     etats: {
       enLigne: 'En ligne',
       horsLigne: 'Hors ligne',

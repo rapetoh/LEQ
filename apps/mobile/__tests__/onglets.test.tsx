@@ -29,9 +29,9 @@ jest.mock('@/components/Prechargement', () => ({ Prechargement: () => null }))
 
 const useDrapeauxMock = useDrapeaux as jest.Mock
 
-async function rendre(arene: boolean) {
+async function rendre(arene: boolean, duels = false, face_a_face = false) {
   useDrapeauxMock.mockReturnValue({
-    data: { arene, duels: false, face_a_face: false },
+    data: { arene, duels, face_a_face },
     isPending: false,
     isError: false,
   })
@@ -43,7 +43,7 @@ async function rendre(arene: boolean) {
 }
 
 describe('OngletsLayout', () => {
-  it('shows four tabs and no Arena tab while drapeaux.arene is off', async () => {
+  it('shows four tabs and no Arena tab while its three parts are all off', async () => {
     const ecran = await rendre(false)
     expect(ecran.queryByText("L'Arène")).toBeNull()
     expect(ecran.getByText("Aujourd'hui")).toBeTruthy()
@@ -58,5 +58,10 @@ describe('OngletsLayout', () => {
     for (const libelle of libelles) expect(ecran.getByText(libelle)).toBeTruthy()
     const ordre = libelles.map((libelle) => ecran.getByText(libelle))
     expect(ordre.map((noeud) => noeud.props.children)).toEqual(libelles)
+  })
+
+  it('keeps the Arena tab when only the duels or the face-à-face are on', async () => {
+    expect((await rendre(false, true, false)).getByText("L'Arène")).toBeTruthy()
+    expect((await rendre(false, false, true)).getByText("L'Arène")).toBeTruthy()
   })
 })

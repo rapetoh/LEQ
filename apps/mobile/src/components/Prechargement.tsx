@@ -1,4 +1,4 @@
-import { useDrapeaux } from '@/services/configuration'
+import { useDrapeaux, useReglagesEnDirect } from '@/services/configuration'
 import {
   useClassement,
   useDernierSujetClos,
@@ -30,6 +30,7 @@ function PrechargementFaceAFace() {
 }
 
 export function Prechargement() {
+  useReglagesEnDirect()
   const drapeaux = useDrapeaux()
   useCarte()
   useResumeProgres()

@@ -20,7 +20,12 @@ const ONGLETS: DefinitionOnglet[] = [
 export default function OngletsLayout() {
   const theme = useTheme()
   const drapeaux = useDrapeaux()
-  const areneActive = drapeaux.data?.arene === true
+  // The tab holds three things: the week's subject, the duels and the face-à-face. It stays as
+  // long as one of them is on; switching the Arena off used to take the other two with it.
+  const areneActive =
+    drapeaux.data?.arene === true ||
+    drapeaux.data?.duels === true ||
+    drapeaux.data?.face_a_face === true
   const visibles = ONGLETS.filter((o) => o.nom !== 'arene' || areneActive)
 
   return (
