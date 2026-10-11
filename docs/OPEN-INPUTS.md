@@ -172,3 +172,14 @@ rules are mine; the content is hers, and the six seeded games are provisional.
 | A lost game never proposes the targeted exercise                                                                          | The game is played again; the exercise is for a recorded défi that resists                                                                      | none                                                                                                                 |
 | The part of a path not yet walked follows the bank: a défi added later joins the acts not crossed, after the current step | Without it, nobody already on the path would ever meet the games, nor anything Rebecca adds                                                     | My own rule of 2026-10-10 « a path in progress is never rewritten » (validated and available steps still never move) |
 | Games are behind the flag `jeux`, off until build 51 is installed                                                         | A build that predates games cannot read a défi of format `jeu` and would fail on the map                                                        | none                                                                                                                 |
+
+## Dictated challenges: my decisions (2026-10-11)
+
+- **The act and the kind (speak or play) are never guessed.** The model was placing a challenge
+  in the act that seemed to fit its subject; the act decides who meets the challenge and when, so
+  it is Rebecca's call and comes back as a question when she does not name it.
+- **Everything else is drafted, with the bank's defaults.** Points and threshold come from the
+  configuration, durations from the format; she sees them in the summary and changes them by
+  saying so or in the form.
+- **A dictated challenge is saved as hers** (not « provisoire »), like a dictated exercise: she
+  read it as the phone will show it and chose to create it.

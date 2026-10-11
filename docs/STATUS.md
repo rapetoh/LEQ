@@ -1861,6 +1861,31 @@ jouer et apprendre en même temps », des mécaniques de mini-jeux sur 70 % des 
 Parcouru sur le simulateur, y compris une étape faite et un jeu ouvert en aperçu (une retouche
 temporaire, retirée avant chaque commit). Les règles qui jugent une partie n'ont pas bougé.
 
+## Rebecca dicte un défi ou un jeu (2026-10-11)
+
+Roch : qu'elle puisse dire son idée, voir ce que ça donne, confirmer, et créer. « Dicter un
+défi » sur la page Défis (opération `defi` de `POST /admin-api/assistant/:operation`).
+
+- Elle parle ou écrit. Le serveur (`apps/serveur/src/defis/dicter.ts`, gpt-4.1) rédige un défi
+  complet : format, titre, consigne, durée, points et seuil par défaut de la configuration,
+  compétence prise dans la liste, et pour un jeu tout son contenu écrit sur son thème. Les
+  défauts de la banque comblent ce qu'elle ne dit pas ; l'acte, et le choix entre parler et
+  jouer, ne sont jamais devinés : chacun revient en question (`QUESTIONS_BROUILLON_DEFI`).
+- L'admin montre le défi tel que le téléphone l'affichera (la carte de niveau, la consigne ou la
+  règle du jeu et ce qu'il faut pour gagner, avec les mots de l'application), le résumé de ce qui
+  sera créé, une phrase sur son déroulé, et pour un jeu chaque mot, phrase, morceau ou sujet.
+- Elle répond aux questions ou demande un changement, à voix haute ou par écrit, et le brouillon
+  revient entier, mis à jour. « Créer le défi » reste éteint tant que les vérifications du
+  formulaire le refusent ; « Modifier dans le formulaire » ouvre le formulaire complet rempli.
+- Le contenu d'un jeu doit être du français irréprochable : la consigne au modèle l'exige, élisions
+  et modes compris, après un premier essai qui avait écrit « bien que il pleuvait ».
+
+Essayé en local puis sur le serveur déployé (un jeu des mots qui tombent pour l'acte 1, un
+défi vocal sur les silences), sans rien créer dans la banque de Rebecca.
+
+**Build 53** (les défis redessinés) est archivé ; l'envoi passe par l'Organizer de Xcode, qui
+ne peut pas tourner tant que l'écran du Mac est verrouillé.
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites sont levées sur le projet hébergé pour
