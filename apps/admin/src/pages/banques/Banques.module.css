@@ -252,3 +252,9 @@
   flex-direction: column;
   gap: 8px;
 }
+
+/* A select and the field it reveals, one under the other. */
+.pile {
+  display: grid;
+  gap: 8px;
+}

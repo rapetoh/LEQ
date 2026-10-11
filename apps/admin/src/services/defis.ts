@@ -3,12 +3,15 @@ import {
   DefiSchema,
   ExerciceSchema,
   ModeleActeSchema,
+  ReponseDicteeExercicesSchema,
   type Defi,
   type DefiEditable,
   type Exercice,
   type ExerciceEditable,
   type ModeleActe,
+  type ReponseDicteeExercices,
 } from '@leq/domaine'
+import { demanderAssistant, type EntreeAssistant } from './assistant'
 import { supabase } from './supabase'
 
 // The banks, as the admin reads and writes them. RLS lets only the admin role write; a
@@ -144,4 +147,9 @@ export async function modifierExercice(modification: ModificationExercice): Prom
     .select('id')
   if (error) throw new Error(error.message)
   exigerLigne(data, 'cet exercice')
+}
+
+/** Her description of exercises, turned into drafts she corrects before anything is saved. */
+export function dicterExercices(entree: EntreeAssistant): Promise<ReponseDicteeExercices> {
+  return demanderAssistant('exercices', entree, ReponseDicteeExercicesSchema)
 }

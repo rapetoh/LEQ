@@ -61,9 +61,9 @@ export type SaisieDefi = {
 const DUREE_PAR_FORMAT: Record<FormatDefi, number> = { standard: 120, texte: 180, long: 300 }
 
 /**
- * The technical key, derived from the title. It used to be typed by hand, which is asking someone
- * writing a challenge to also think like a database. It stays editable, because it names the row
- * for ever and the person writing may want to choose it.
+ * The technical key, derived from the title. It used to be typed by hand, then shown for editing,
+ * which is asking someone writing a challenge to also think like a database. It is never shown
+ * now: it names the row for ever, and nobody reading the admin needs to know it exists.
  */
 export function cleDepuisTitre(titre: string): string {
   return titre
@@ -73,6 +73,15 @@ export function cleDepuisTitre(titre: string): string {
     .replace(/[^a-z0-9]+/g, '_')
     .replace(/^_+|_+$/g, '')
     .slice(0, 60)
+}
+
+/** A key no other row holds: the title's, then `_2`, `_3` when it is taken. */
+export function cleLibre(titre: string, prises: readonly string[], repli: string): string {
+  const base = cleDepuisTitre(titre) || repli
+  if (!prises.includes(base)) return base
+  let n = 2
+  while (prises.includes(`${base}_${n}`)) n += 1
+  return `${base}_${n}`
 }
 
 export function saisieVierge(ordreActe: number, ordre: number, points = 25): SaisieDefi {
@@ -258,8 +267,7 @@ export function saisieDepuisExercice(exercice: Exercice): SaisieExercice {
 export function validerExercice(saisie: SaisieExercice): ResultatValidation<ExerciceEditable> {
   const erreurs: Erreurs = {}
   const cle = saisie.cle.trim()
-  if (cle === '') erreurs.cle = 'requis'
-  else if (!CLE.test(cle)) erreurs.cle = 'cle'
+  if (cle === '' || !CLE.test(cle)) erreurs.titre = 'requis'
   if (saisie.titre.trim() === '') erreurs.titre = 'requis'
   if (saisie.consigne.trim() === '') erreurs.consigne = 'requis'
   if (saisie.competence.trim() === '') erreurs.competence = 'requis'

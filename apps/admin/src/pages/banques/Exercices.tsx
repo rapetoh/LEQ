@@ -1,37 +1,60 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useId, useState } from 'react'
-import { Interrupteur } from '../../composants/Interrupteur'
-import { BarreOutils, Echec, Squelette, Vide } from '../../composants/Etats'
+import { Link } from 'react-router'
 import { DialogueEdition } from '../../composants/DialogueEdition'
-import { useRecherche } from '../../composants/useRecherche'
+import { Echec, Squelette, Vide } from '../../composants/Etats'
+import { Interrupteur } from '../../composants/Interrupteur'
 import { useNotifier } from '../../composants/toastContext'
 import { fr } from '../../fr'
 import {
+  cleLibre,
   saisieDepuisExercice,
   saisieExerciceVierge,
   validerExercice,
   type Erreurs,
-  type Exercice,
   type ExerciceEditable,
   type SaisieExercice,
 } from '../../modele/defis'
 import {
+  competencesConnues,
+  grouperParCompetence,
+  sansExercice,
+  type GroupeCompetence,
+} from '../../modele/exercices'
+import {
+  chargerDefis,
   chargerExercices,
+  cleRequeteDefis,
   cleRequeteExercices,
   creerExercice,
   modifierExercice,
 } from '../../services/defis'
-import { Champ, Nombre } from './FormulaireDefi'
 import styles from './Banques.module.css'
+import { ChoixCompetence } from './ChoixCompetence'
+import { DicteeExercices } from './DicteeExercices'
+import local from './Exercices.module.css'
+import { Champ, Nombre } from './FormulaireDefi'
 
-/** The bank of remediation exercises: a list, and one form at a time (new, or the row edited). */
+type Edition = { mode: 'nouveau'; competence: string } | { mode: 'modifier'; id: string } | null
+
+/**
+ * The exercises, filed under the compétence that ties them to the défis: what Rebecca reads is
+ * what the app does, défi by défi, including where two failures lead to no exercise at all.
+ */
 export function Exercices() {
   const notifier = useNotifier()
   const clientRequetes = useQueryClient()
   const exercices = useQuery({ queryKey: cleRequeteExercices, queryFn: chargerExercices })
-  const [edition, setEdition] = useState<string | null>(null)
-  const filtre = useRecherche(exercices.data, (e) => [e.titre, e.cle, e.consigne, e.competence])
-  const enEdition = (exercices.data ?? []).find((e) => e.id === edition) ?? null
+  const defis = useQuery({ queryKey: cleRequeteDefis, queryFn: chargerDefis })
+  const [edition, setEdition] = useState<Edition>(null)
+  const [dictee, setDictee] = useState(false)
+
+  const listeExercices = exercices.data ?? []
+  const listeDefis = defis.data ?? []
+  const enEdition =
+    edition?.mode === 'modifier' ? (listeExercices.find((e) => e.id === edition.id) ?? null) : null
+  const connues = competencesConnues(listeDefis, listeExercices)
+  const groupes = grouperParCompetence(listeDefis, listeExercices)
 
   const invalider = () => void clientRequetes.invalidateQueries({ queryKey: cleRequeteExercices })
   const messageErreur = (erreur: Error) =>
@@ -60,6 +83,8 @@ export function Exercices() {
       notifier({ type: 'erreur', message: messageErreur(erreur), details: erreur.message }),
   })
   const enregistrement = creation.isPending || modification.isPending
+  const chargement = exercices.isPending || defis.isPending
+  const erreur = exercices.error ?? defis.error
 
   return (
     <div className="page">
@@ -67,39 +92,42 @@ export function Exercices() {
         <div>
           <h1>{fr.exercices.titre}</h1>
           <p>{fr.exercices.intro}</p>
+          <p className={styles.aide}>{fr.exercices.introDeroule}</p>
         </div>
-        <button
-          type="button"
-          className="bouton bouton-principal"
-          disabled={edition === 'nouveau'}
-          onClick={() => setEdition('nouveau')}
-        >
-          {fr.exercices.creer}
-        </button>
+        <div className={local.boutons}>
+          <button
+            type="button"
+            className="bouton bouton-secondaire"
+            disabled={chargement || Boolean(erreur)}
+            onClick={() => setDictee(true)}
+          >
+            {fr.exercices.dicter}
+          </button>
+          <button
+            type="button"
+            className="bouton bouton-principal"
+            disabled={chargement || Boolean(erreur)}
+            onClick={() => setEdition({ mode: 'nouveau', competence: '' })}
+          >
+            {fr.exercices.creer}
+          </button>
+        </div>
       </header>
 
-      <BarreOutils
-        recherche={filtre.recherche}
-        onRecherche={filtre.setRecherche}
-        placeholder={fr.etats.rechercher}
-        compte={filtre.actif ? fr.etats.resultats(filtre.resultats.length) : undefined}
-      />
-
-      {exercices.isPending ? (
-        <Squelette lignes={4} />
-      ) : exercices.isError ? (
-        <Echec titre={fr.exercices.erreurChargement} detail={exercices.error.message} />
-      ) : exercices.data.length === 0 ? (
+      {chargement ? (
+        <Squelette lignes={6} />
+      ) : erreur ? (
+        <Echec titre={fr.exercices.erreurChargement} detail={erreur.message} />
+      ) : groupes.length === 0 ? (
         <Vide marque="✦" titre={fr.exercices.vide} />
-      ) : filtre.resultats.length === 0 ? (
-        <Vide marque="⌕" titre={fr.etats.aucunResultat} texte={fr.etats.aucunResultatTexte} />
       ) : (
-        <div className={`carte ${styles.liste}`}>
-          {filtre.resultats.map((exercice) => (
-            <Ligne
-              key={exercice.id}
-              exercice={exercice}
-              onModifier={() => setEdition(exercice.id)}
+        <div className={local.competences}>
+          {groupes.map((groupe) => (
+            <Competence
+              key={groupe.competence}
+              groupe={groupe}
+              onCreer={() => setEdition({ mode: 'nouveau', competence: groupe.competence })}
+              onModifier={(id) => setEdition({ mode: 'modifier', id })}
             />
           ))}
         </div>
@@ -107,24 +135,52 @@ export function Exercices() {
 
       <DialogueEdition
         ouvert={edition !== null}
-        titre={edition === 'nouveau' ? fr.exercices.nouveau : fr.exercices.modifierTitre}
+        titre={edition?.mode === 'nouveau' ? fr.exercices.nouveau : fr.exercices.modifierTitre}
         onFermer={() => setEdition(null)}
       >
-        {edition === 'nouveau' ? (
+        {edition?.mode === 'nouveau' ? (
           <FormulaireExercice
-            initiale={saisieExerciceVierge()}
-            creation
+            initiale={{ ...saisieExerciceVierge(), competence: edition.competence }}
+            connues={connues}
             enregistrement={enregistrement}
-            onEnregistrer={(valeur) => creation.mutate(valeur)}
+            onEnregistrer={(valeur) =>
+              creation.mutate({
+                ...valeur,
+                cle: cleLibre(
+                  valeur.titre,
+                  listeExercices.map((e) => e.cle),
+                  'exercice',
+                ),
+              })
+            }
             onAnnuler={() => setEdition(null)}
           />
         ) : enEdition ? (
           <FormulaireExercice
             initiale={saisieDepuisExercice(enEdition)}
-            creation={false}
+            connues={connues}
             enregistrement={enregistrement}
             onEnregistrer={(valeur) => modification.mutate({ id: enEdition.id, valeur })}
             onAnnuler={() => setEdition(null)}
+          />
+        ) : null}
+      </DialogueEdition>
+
+      <DialogueEdition
+        ouvert={dictee}
+        titre={fr.exercices.dictee.titre}
+        large
+        onFermer={() => setDictee(false)}
+      >
+        {dictee ? (
+          <DicteeExercices
+            connues={connues}
+            clesPrises={listeExercices.map((e) => e.cle)}
+            onEnregistre={(n) => {
+              invalider()
+              notifier({ type: 'succes', message: fr.exercices.dictee.enregistre(n) })
+              setDictee(false)
+            }}
           />
         ) : null}
       </DialogueEdition>
@@ -132,50 +188,117 @@ export function Exercices() {
   )
 }
 
-function Ligne({ exercice, onModifier }: { exercice: Exercice; onModifier: () => void }) {
+function Competence({
+  groupe,
+  onCreer,
+  onModifier,
+}: {
+  groupe: GroupeCompetence
+  onCreer: () => void
+  onModifier: (id: string) => void
+}) {
+  const manque = sansExercice(groupe)
+  const idTitre = useId()
   return (
-    <div className={`${styles.ligne} ${exercice.actif ? '' : styles.ligneInactive}`}>
-      <span className={styles.ordre}>{fr.exercices.duree(exercice.duree_s)}</span>
-      <div>
-        <span className={styles.titre}>{exercice.titre}</span>
-        <p className={styles.detail}>
-          {exercice.consigne} · {fr.exercices.competence(exercice.competence)}
-        </p>
-      </div>
-      <div className={styles.badges}>
-        {exercice.provisoire ? (
-          <span className={styles.badge}>{fr.banques.badges.provisoire}</span>
+    <section
+      className={`${local.competence} ${manque ? local.competenceManque : ''}`}
+      aria-labelledby={idTitre}
+    >
+      <header className={local.entete}>
+        <div className={local.enteteTextes}>
+          <h2 id={idTitre} className={local.nom}>
+            {groupe.competence}
+          </h2>
+          {groupe.defis.length > 0 ? (
+            <div className={local.defis}>
+              <span className={local.defisLibelle}>
+                {fr.exercices.defisConcernes(groupe.defis.length)}
+              </span>
+              {groupe.defis.map((defi) => (
+                <Link key={defi.id} to={`/defis/${defi.id}`} className={local.defi}>
+                  {defi.titre}
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <p className={local.orphelin}>{fr.exercices.aucunDefi(groupe.exercices.length)}</p>
+          )}
+        </div>
+        {manque ? (
+          <span className={local.etatManque}>{fr.exercices.sansExercice}</span>
         ) : (
-          <span className={styles.badgeValide}>{fr.banques.badges.valide}</span>
+          <span className={local.etat}>{fr.exercices.nombre(groupe.exercices.length)}</span>
         )}
-        {exercice.actif ? null : (
-          <span className={styles.badgeInactif}>{fr.banques.badges.inactif}</span>
-        )}
-      </div>
-      <div className={styles.actions}>
-        <button type="button" className="bouton bouton-secondaire" onClick={onModifier}>
-          {fr.exercices.modifier}
-        </button>
-      </div>
-    </div>
+      </header>
+
+      {groupe.exercices.length > 0 ? (
+        <ul className={local.exercices}>
+          {groupe.exercices.map((exercice) => (
+            <li
+              key={exercice.id}
+              className={`${local.exercice} ${exercice.actif ? '' : local.exerciceInactif}`}
+            >
+              <span className={local.duree}>
+                <Horloge />
+                {fr.exercices.duree(exercice.duree_s)}
+              </span>
+              <div className={local.corps}>
+                <span className={local.titre}>{exercice.titre}</span>
+                <p className={local.consigne}>{exercice.consigne}</p>
+              </div>
+              <div className={styles.badges}>
+                {exercice.provisoire ? (
+                  <span className={styles.badge}>{fr.banques.badges.provisoire}</span>
+                ) : (
+                  <span className={styles.badgeValide}>{fr.banques.badges.valide}</span>
+                )}
+                {exercice.actif ? null : (
+                  <span className={styles.badgeInactif}>{fr.banques.badges.inactif}</span>
+                )}
+              </div>
+              <button
+                type="button"
+                className="bouton bouton-secondaire"
+                onClick={() => onModifier(exercice.id)}
+              >
+                {fr.exercices.modifier}
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+
+      {manque ? (
+        <div className={local.manque}>
+          <p>{fr.exercices.manque(groupe.defis.length)}</p>
+          <button type="button" className="bouton bouton-secondaire" onClick={onCreer}>
+            {fr.exercices.creerIci}
+          </button>
+        </div>
+      ) : null}
+    </section>
   )
 }
 
 function FormulaireExercice({
   initiale,
-  creation,
+  connues,
   enregistrement,
   onEnregistrer,
   onAnnuler,
 }: {
   initiale: SaisieExercice
-  creation: boolean
+  connues: readonly string[]
   enregistrement: boolean
   onEnregistrer: (valeur: ExerciceEditable) => void
   onAnnuler: () => void
 }) {
   const id = useId()
-  const [saisie, setSaisie] = useState<SaisieExercice>(initiale)
+  // The key is never asked for: it is taken from the title at creation, and kept after that.
+  const [saisie, setSaisie] = useState<SaisieExercice>({
+    ...initiale,
+    cle: initiale.cle === '' ? 'exercice' : initiale.cle,
+  })
   const [erreurs, setErreurs] = useState<Erreurs>({})
   const c = fr.banques.champs
 
@@ -195,7 +318,7 @@ function FormulaireExercice({
 
   return (
     <form
-      className={`carte ${styles.formulaire}`}
+      className={styles.formulaire}
       noValidate
       onSubmit={(e) => {
         e.preventDefault()
@@ -207,41 +330,6 @@ function FormulaireExercice({
         onEnregistrer(resultat.valeur)
       }}
     >
-      <div className={styles.grilleChamps}>
-        <Champ id={`${id}-cle`} libelle={c.cle} aide={c.cleAide} erreur={erreur('cle')}>
-          <input
-            id={`${id}-cle`}
-            className="champ champ-mono"
-            value={saisie.cle}
-            disabled={!creation}
-            onChange={(e) => changer('cle', e.target.value)}
-            aria-invalid={erreurs.cle ? 'true' : undefined}
-          />
-        </Champ>
-        <Champ
-          id={`${id}-competence`}
-          libelle={c.competence}
-          aide={c.competenceAide}
-          erreur={erreur('competence')}
-        >
-          <input
-            id={`${id}-competence`}
-            className="champ champ-mono"
-            value={saisie.competence}
-            onChange={(e) => changer('competence', e.target.value)}
-            aria-invalid={erreurs.competence ? 'true' : undefined}
-          />
-        </Champ>
-        <Champ id={`${id}-duree`} libelle={fr.exercices.dureeChamp} erreur={erreur('duree_s')}>
-          <Nombre
-            id={`${id}-duree`}
-            valeur={saisie.duree_s}
-            unite={fr.defis.edition.secondes}
-            invalide={Boolean(erreurs.duree_s)}
-            onChange={(v) => changer('duree_s', v)}
-          />
-        </Champ>
-      </div>
       <Champ id={`${id}-titre`} libelle={c.titre} erreur={erreur('titre')}>
         <input
           id={`${id}-titre`}
@@ -255,12 +343,37 @@ function FormulaireExercice({
         <textarea
           id={`${id}-consigne`}
           className="champ"
-          rows={2}
+          rows={3}
           value={saisie.consigne}
           onChange={(e) => changer('consigne', e.target.value)}
           aria-invalid={erreurs.consigne ? 'true' : undefined}
         />
       </Champ>
+      <div className={styles.grilleChamps}>
+        <Champ
+          id={`${id}-competence`}
+          libelle={c.competence}
+          aide={c.competenceAideExercice}
+          erreur={erreur('competence')}
+        >
+          <ChoixCompetence
+            id={`${id}-competence`}
+            valeur={saisie.competence}
+            connues={connues}
+            invalide={Boolean(erreurs.competence)}
+            onChange={(v) => changer('competence', v)}
+          />
+        </Champ>
+        <Champ id={`${id}-duree`} libelle={fr.exercices.dureeChamp} erreur={erreur('duree_s')}>
+          <Nombre
+            id={`${id}-duree`}
+            valeur={saisie.duree_s}
+            unite={fr.defis.edition.secondes}
+            invalide={Boolean(erreurs.duree_s)}
+            onChange={(v) => changer('duree_s', v)}
+          />
+        </Champ>
+      </div>
       <div className={styles.interrupteurLigne}>
         <Interrupteur
           id={`${id}-provisoire`}
@@ -300,5 +413,23 @@ function FormulaireExercice({
         </div>
       </div>
     </form>
+  )
+}
+
+function Horloge() {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.8}
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <circle cx="10" cy="10" r="7" />
+      <path d="M10 6v4l2.5 2" />
+    </svg>
   )
 }

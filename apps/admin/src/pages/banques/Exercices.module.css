@@ -1,0 +1,254 @@
+/* The exercises, one card per compétence: the défis it answers, then its exercises, or the gap
+   when two failures on those défis lead to none. */
+
+.boutons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex: none;
+}
+
+.competences {
+  display: grid;
+  gap: 18px;
+}
+
+.competence {
+  background: var(--surface);
+  border: 1px solid var(--ligne);
+  border-radius: 18px;
+  box-shadow: var(--ombre);
+  overflow: hidden;
+}
+
+.competenceManque {
+  border-color: color-mix(in srgb, var(--or) 55%, var(--ligne));
+}
+
+.entete {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+}
+
+.enteteTextes {
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.nom {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.25;
+  font-weight: 800;
+  color: var(--bleu-nuit);
+}
+
+.defis {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.defisLibelle {
+  margin-right: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--texte-3);
+}
+
+.defi {
+  padding: 3px 10px;
+  border-radius: 100px;
+  border: 1px solid var(--ligne);
+  background: var(--surface-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--bleu-nuit);
+  text-decoration: none;
+}
+
+.defi:hover {
+  border-color: var(--bleu);
+  color: var(--bleu);
+}
+
+.orphelin {
+  margin: 0;
+  font-size: 13px;
+  color: var(--texte-2);
+}
+
+.etat,
+.etatManque {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.etat {
+  background: var(--bleu-clair);
+  color: var(--bleu);
+}
+
+.etatManque {
+  background: var(--or-clair);
+  color: #7c3a06;
+}
+
+.exercices {
+  list-style: none;
+  margin: 0;
+  padding: 0 22px 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.exercice {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 16px;
+  border: 1px solid var(--ligne);
+  border-radius: 14px;
+  background: var(--surface);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.exercice:hover {
+  border-color: color-mix(in srgb, var(--bleu) 35%, var(--ligne));
+  box-shadow: 0 6px 20px rgba(0, 22, 54, 0.06);
+}
+
+.exerciceInactif {
+  opacity: 0.55;
+}
+
+.duree {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 72px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--bleu-clair);
+  color: var(--bleu);
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.corps {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.titre {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--bleu-nuit);
+}
+
+.consigne {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--texte-2);
+}
+
+.manque {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0 22px 18px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--or-clair);
+  color: #7c3a06;
+}
+
+.manque p {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+/* Drafts from a dictation: each one a small form she corrects, keeps or drops. */
+.brouillons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.brouillon {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--ligne);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.brouillonEcarte {
+  background: var(--surface-2);
+}
+
+.brouillonEcarte .brouillonChamps {
+  opacity: 0.5;
+}
+
+.garder {
+  margin-top: 4px;
+  width: 18px;
+  height: 18px;
+}
+
+.brouillonChamps {
+  min-width: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.brouillonLigne {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px 180px;
+  gap: 10px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .entete {
+    flex-direction: column;
+  }
+
+  .exercice {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .manque {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .brouillonLigne {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

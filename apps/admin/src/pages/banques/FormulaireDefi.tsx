@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { Interrupteur } from '../../composants/Interrupteur'
 import { fr } from '../../fr'
 import {
-  cleDepuisTitre,
+  cleLibre,
   dureeParDefaut,
   FORMATS_DEFI,
   validerDefi,
@@ -14,12 +14,17 @@ import {
   type SaisieDefi,
 } from '../../modele/defis'
 import styles from './Banques.module.css'
+import { ChoixCompetence } from './ChoixCompetence'
 
 type Props = {
   initiale: SaisieDefi
   actes: readonly ModeleActe[]
   /** The key cannot change once a défi exists: paths and tests refer to it. */
   creation: boolean
+  /** The compétences the bank already uses, to pick from. */
+  competences: readonly string[]
+  /** Keys already taken, so a new défi's key, taken from its title, is free. */
+  clesPrises: readonly string[]
   enregistrement: boolean
   /** The next free order in an act, so a new défi lands after the others when the act changes. */
   prochainOrdrePour?: (ordreActe: number) => number
@@ -31,6 +36,8 @@ export function FormulaireDefi({
   initiale,
   actes,
   creation,
+  competences,
+  clesPrises,
   enregistrement,
   prochainOrdrePour,
   onEnregistrer,
@@ -40,7 +47,6 @@ export function FormulaireDefi({
   const [erreurs, setErreurs] = useState<Erreurs>({})
   const [dureeTouchee, setDureeTouchee] = useState(!creation)
   const [ordreTouche, setOrdreTouche] = useState(!creation)
-  const [cleTouchee, setCleTouchee] = useState(!creation)
 
   function changerActe(ordreActe: string) {
     setSaisie((courante) => ({
@@ -57,9 +63,9 @@ export function FormulaireDefi({
     setSaisie((courante) => ({
       ...courante,
       [champ]: valeur,
-      // The key follows the title until someone writes one themselves.
-      ...(champ === 'titre' && !cleTouchee && typeof valeur === 'string'
-        ? { cle: cleDepuisTitre(valeur) }
+      // A new défi's key follows its title; it is never shown, and never changes afterwards.
+      ...(champ === 'titre' && creation && typeof valeur === 'string'
+        ? { cle: cleLibre(valeur, clesPrises, 'defi') }
         : {}),
     }))
     setErreurs((courantes) => {
@@ -101,19 +107,6 @@ export function FormulaireDefi({
   return (
     <form className={`carte ${styles.formulaire}`} onSubmit={soumettre} noValidate>
       <div className={styles.grilleChamps}>
-        <Champ id={`${id}-cle`} libelle={c.cle} aide={c.cleAide} erreur={erreur('cle')}>
-          <input
-            id={`${id}-cle`}
-            className="champ champ-mono"
-            value={saisie.cle}
-            disabled={!creation}
-            onChange={(e) => {
-              setCleTouchee(true)
-              changer('cle', e.target.value)
-            }}
-            aria-invalid={erreurs.cle ? 'true' : undefined}
-          />
-        </Champ>
         <Champ id={`${id}-acte`} libelle={t.acte} erreur={erreur('ordre_acte')}>
           <select
             id={`${id}-acte`}
@@ -335,12 +328,12 @@ export function FormulaireDefi({
           aide={c.competenceAide}
           erreur={erreur('competence')}
         >
-          <input
+          <ChoixCompetence
             id={`${id}-competence`}
-            className="champ champ-mono"
-            value={saisie.competence}
-            onChange={(e) => changer('competence', e.target.value)}
-            aria-invalid={erreurs.competence ? 'true' : undefined}
+            valeur={saisie.competence}
+            connues={competences}
+            invalide={Boolean(erreurs.competence)}
+            onChange={(v) => changer('competence', v)}
           />
         </Champ>
       </div>

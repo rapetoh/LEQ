@@ -1,0 +1,184 @@
+/* Rebecca's dictation, shared by every page where she can speak instead of typing. */
+
+.saisie {
+  display: grid;
+  gap: 18px;
+}
+
+.intro {
+  margin: 0;
+  color: var(--texte-2);
+  max-width: 62ch;
+}
+
+.micro {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 20px;
+  border: 1px solid var(--ligne);
+  border-radius: 16px;
+  background: var(--surface-2);
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.micro[data-etat='enCours'] {
+  background: var(--erreur-fond);
+  border-color: color-mix(in srgb, var(--erreur) 30%, var(--ligne));
+}
+
+.boutonMicro {
+  position: relative;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(145deg, var(--bleu) 0%, var(--bleu-nuit) 100%);
+  box-shadow: 0 8px 22px rgba(17, 77, 168, 0.3);
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.boutonMicro:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(17, 77, 168, 0.36);
+}
+
+.boutonMicro:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--bleu) 45%, transparent);
+  outline-offset: 3px;
+}
+
+.boutonMicro:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.micro[data-etat='enCours'] .boutonMicro {
+  background: var(--erreur);
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--erreur) 35%, transparent);
+}
+
+/* A ring that breathes while the microphone is open. */
+.micro[data-etat='enCours'] .boutonMicro::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--erreur) 45%, transparent);
+  animation: souffle 1.6s ease-out infinite;
+}
+
+@keyframes souffle {
+  from {
+    transform: scale(0.92);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .micro[data-etat='enCours'] .boutonMicro::after {
+    animation: none;
+  }
+}
+
+.microTextes {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.microTitre {
+  font-weight: 800;
+  color: var(--bleu-nuit);
+}
+
+.microAide {
+  font-size: 13px;
+  color: var(--texte-2);
+}
+
+.direct {
+  color: var(--erreur);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.pret {
+  font-weight: 700;
+  color: var(--bleu-nuit);
+  font-variant-numeric: tabular-nums;
+}
+
+.lien {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--bleu);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ecrit {
+  display: grid;
+  gap: 6px;
+}
+
+.pied {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.attente {
+  font-size: 13px;
+  color: var(--texte-2);
+}
+
+.transcription summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--texte-2);
+}
+
+.transcription p {
+  margin: 6px 0 0;
+  color: var(--texte-2);
+  white-space: pre-wrap;
+}
+
+.citation {
+  color: var(--texte-2);
+  font-style: italic;
+  font-size: 13px;
+}
+
+.incompris {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px dashed var(--ligne-forte);
+}
+
+.incompris p {
+  margin: 0;
+}

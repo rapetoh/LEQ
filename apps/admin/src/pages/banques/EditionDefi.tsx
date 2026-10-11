@@ -10,11 +10,14 @@ import {
   saisieVierge,
   type DefiEditable,
 } from '../../modele/defis'
+import { competencesConnues } from '../../modele/exercices'
 import {
   chargerDefis,
+  chargerExercices,
   chargerModelesActes,
   cleRequeteActes,
   cleRequeteDefis,
+  cleRequeteExercices,
   creerDefi,
   modifierDefi,
 } from '../../services/defis'
@@ -33,6 +36,8 @@ export function EditionDefi() {
   const [parametres] = useSearchParams()
   const actes = useQuery({ queryKey: cleRequeteActes, queryFn: chargerModelesActes })
   const defis = useQuery({ queryKey: cleRequeteDefis, queryFn: chargerDefis })
+  // Only for the list of compétences: a défi that waits for it would wait for nothing it needs.
+  const exercices = useQuery({ queryKey: cleRequeteExercices, queryFn: chargerExercices })
   const [confirmation, setConfirmation] = useState<Confirmation>(null)
 
   const invalider = () => void clientRequetes.invalidateQueries({ queryKey: cleRequeteDefis })
@@ -120,7 +125,6 @@ export function EditionDefi() {
       <header className={styles.entete}>
         <div>
           <h1>{creation ? fr.defis.edition.titreCreation : fr.defis.edition.titreModification}</h1>
-          {defi ? <p className="mono">{defi.cle}</p> : null}
         </div>
         <div className={styles.actions}>
           {defi?.provisoire ? (
@@ -162,6 +166,8 @@ export function EditionDefi() {
         initiale={initiale}
         actes={listeActes}
         creation={creation}
+        competences={competencesConnues(listeDefis, exercices.data ?? [])}
+        clesPrises={listeDefis.map((d) => d.cle)}
         enregistrement={enregistrement}
         prochainOrdrePour={(ordreActe) => prochainOrdre(listeDefis, ordreActe)}
         onEnregistrer={enregistrer}

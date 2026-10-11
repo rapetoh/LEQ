@@ -334,8 +334,12 @@ export const fr = {
       titre: 'Titre',
       consigne: 'Consigne',
       consigneAide: 'Ce que la personne lit avant de parler, dans tes mots.',
-      competence: 'Compétence travaillée',
-      competenceAide: 'Le même mot relie ce défi à ses exercices de rattrapage.',
+      competence: 'Compétence',
+      competenceAide: "L'exercice de la même compétence est proposé après deux échecs sur ce défi.",
+      competenceAideExercice: 'Proposé après deux échecs sur un défi de cette compétence.',
+      choisirCompetence: 'Choisis une compétence',
+      nouvelleCompetence: 'Nouvelle compétence…',
+      nomCompetence: 'Nom de la nouvelle compétence',
       provisoire: 'Provisoire',
       provisoireAide:
         "Coché, l'application signale que la consigne attend ta version. Décoche quand le texte est le tien.",
@@ -438,21 +442,83 @@ export const fr = {
 
   exercices: {
     titre: 'Les exercices',
-    intro: 'Proposés après deux échecs sur un défi, avant un troisième essai.',
+    intro:
+      "Après deux échecs sur un défi, la personne fait l'exercice de la même compétence, puis retente le défi.",
+    introDeroule: "L'exercice se fait à voix haute pendant sa durée, sans enregistrement.",
     creer: 'Créer un exercice',
-    vide: 'Aucun exercice pour le moment. Crée le premier.',
+    dicter: 'Dicter des exercices',
+    vide: "Aucun défi ni exercice pour l'instant.",
     erreurChargement: 'Impossible de charger les exercices.',
-    duree: (secondes: number) => `${secondes} s`,
-    competence: (competence: string) => `compétence : ${competence}`,
+    duree: (secondes: number) =>
+      secondes < 60
+        ? `${secondes}\u00a0s`
+        : secondes % 60 === 0
+          ? `${secondes / 60}\u00a0min`
+          : `${Math.floor(secondes / 60)}\u00a0min\u00a0${secondes % 60}`,
+    defisConcernes: (n: number) => (n === 1 ? 'Défi concerné' : 'Défis concernés'),
+    aucunDefi: (n: number) =>
+      n === 1
+        ? "Aucun défi ne travaille cette compétence, donc cet exercice n'est jamais proposé."
+        : 'Aucun défi ne travaille cette compétence, donc ces exercices ne sont jamais proposés.',
+    sansExercice: 'Sans exercice',
+    nombre: (n: number) => (n === 1 ? '1 exercice' : `${n} exercices`),
+    manque: (n: number) =>
+      n === 1
+        ? 'Après deux échecs sur ce défi, la personne le retente directement.'
+        : 'Après deux échecs sur ces défis, la personne les retente directement.',
+    creerIci: "Créer l'exercice",
     modifier: 'Modifier',
     nouveau: 'Nouvel exercice',
     modifierTitre: "Modifier l'exercice",
-    modification: "Modifier l'exercice",
     dureeChamp: 'Durée',
     cree: 'Exercice créé.',
     enregistre: 'Exercice enregistré.',
     erreur: 'Enregistrement impossible.',
-    erreurDoublon: 'Un exercice porte déjà cette clé.',
+    erreurDoublon: 'Un exercice porte déjà ce titre.',
+    dictee: {
+      titre: 'Dicter des exercices',
+      intro:
+        "Décris tes exercices comme tu les donnes en séance : ce que la personne fait, et sur quelle compétence. Tu relis chaque proposition avant de l'enregistrer.",
+      exemple:
+        'Pour ceux qui mangent leurs fins de phrase, je fais lire cinq phrases en appuyant la dernière syllabe.',
+      proposer: 'Proposer des exercices',
+      aucune:
+        "Aucun exercice trouvé dans ce que tu as dit. Décris ce que la personne fait pendant l'exercice.",
+      nombre: (n: number) => (n === 1 ? '1 proposition' : `${n} propositions`),
+      incompris: 'Pas transformé en exercice',
+      nouvelleCompetence: 'Nouvelle compétence',
+      enregistrer: (n: number) =>
+        n === 0
+          ? 'Aucune proposition gardée'
+          : n === 1
+            ? "Enregistrer l'exercice"
+            : `Enregistrer les ${n} exercices`,
+      enregistre: (n: number) => (n === 1 ? 'Exercice enregistré.' : `${n} exercices enregistrés.`),
+      erreurEnregistrement: (n: number) =>
+        n === 0
+          ? "Rien n'a pu être enregistré."
+          : n === 1
+            ? "1 exercice enregistré, les autres n'ont pas pu l'être."
+            : `${n} exercices enregistrés, les autres n'ont pas pu l'être.`,
+    },
+  },
+
+  dictee: {
+    parler: 'Parler',
+    parlerAide: "Jusqu'à cinq minutes d'enregistrement.",
+    arreter: 'Arrêter',
+    arreterAide: 'Appuie de nouveau pour arrêter.',
+    enCours: (duree: string) => `Enregistrement en cours · ${duree}`,
+    pret: (duree: string) => `Enregistrement de ${duree}`,
+    effacer: "Effacer l'enregistrement",
+    ouEcrire: 'Ou écris-le',
+    analyse: 'Analyse de ta dictée',
+    attente: "Jusqu'à une minute d'attente.",
+    micRefuse: "Le navigateur n'a pas accès au micro. Autorise-le, ou écris ton texte.",
+    erreur: "Les propositions n'ont pas pu être préparées. Réessaie dans un instant.",
+    ceQueTuAsDit: 'Ce que tu as dit',
+    garder: 'Garder',
+    recommencer: 'Recommencer',
   },
 
   abonnements: {
@@ -951,23 +1017,12 @@ export const fr = {
       titre: 'Dicter des règles',
       intro:
         "Dis à qui donner quels défis, comme tu l'expliquerais à une collègue. Tu choisis ensuite les règles à garder.",
-      parler: 'Parler',
-      arreter: 'Arrêter',
-      enCours: (duree: string) => `Enregistrement en cours · ${duree}`,
-      pret: (duree: string) => `Enregistrement de ${duree}`,
-      effacer: "Effacer l'enregistrement",
-      ouEcrire: 'Ou écris-le',
       exemple: "Quelqu'un qui a le trac commence par la respiration basse.",
       proposer: 'Proposer des règles',
-      analyse: 'Analyse de ta dictée',
-      micRefuse: "Le navigateur n'a pas accès au micro. Autorise-le, ou écris ton texte.",
-      erreur: "Les propositions n'ont pas pu être préparées. Réessaie dans un instant.",
-      ceQueTuAsDit: 'Ce que tu as dit',
       aucune: 'Aucune règle trouvée dans ce que tu as dit. Précise le défi et à qui le donner.',
       nombre: (n: number) => (n === 1 ? '1 proposition' : `${n} propositions`),
       reserver: (titre: string) => `\u00ab\u202f${titre}\u202f\u00bb devient réservé aux règles`,
       dejaLa: 'Déjà dans tes règles',
-      garder: 'Garder',
       incompris: 'Pas transformé en règle',
       enregistrer: (n: number) =>
         n === 0
@@ -975,7 +1030,6 @@ export const fr = {
           : n === 1
             ? 'Enregistrer la proposition choisie'
             : `Enregistrer les ${n} propositions choisies`,
-      recommencer: 'Recommencer',
       enregistre: (n: number) =>
         n === 1 ? 'Proposition enregistrée.' : `${n} propositions enregistrées.`,
       erreurEnregistrement: (n: number) =>

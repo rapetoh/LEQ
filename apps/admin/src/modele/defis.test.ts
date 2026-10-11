@@ -1,6 +1,7 @@
 import { DefiEditableSchema } from '@leq/domaine'
 import { describe, expect, it } from 'vitest'
 import {
+  cleLibre,
   grouperParActe,
   prochainOrdre,
   saisieDepuisDefi,
@@ -212,7 +213,26 @@ describe('validerExercice', () => {
       actif: true,
     })
     expect(vide.ok).toBe(false)
-    if (!vide.ok) expect(vide.erreurs).toMatchObject({ cle: 'requis', duree_s: 'positif' })
+    if (!vide.ok)
+      expect(vide.erreurs).toMatchObject({
+        titre: 'requis',
+        consigne: 'requis',
+        competence: 'requis',
+        duree_s: 'positif',
+      })
+  })
+})
+
+describe('cleLibre', () => {
+  it('takes the title, then numbers it when the key is taken', () => {
+    expect(cleLibre('Compter le silence', [], 'exercice')).toBe('compter_le_silence')
+    expect(cleLibre('Compter le silence', ['compter_le_silence'], 'exercice')).toBe(
+      'compter_le_silence_2',
+    )
+    expect(
+      cleLibre('Compter le silence', ['compter_le_silence', 'compter_le_silence_2'], 'exercice'),
+    ).toBe('compter_le_silence_3')
+    expect(cleLibre('« ! »', [], 'exercice')).toBe('exercice')
   })
 })
 

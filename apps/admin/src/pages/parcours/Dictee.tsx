@@ -1,7 +1,13 @@
 import { useMutation } from '@tanstack/react-query'
-import { useId, useState } from 'react'
+import { useState } from 'react'
 import type { Defi, PropositionRegle, ReponseDictee } from '@leq/domaine'
 
+import {
+  Citation,
+  Incompris,
+  SaisieDictee,
+  Transcription,
+} from '../../composants/dictee/SaisieDictee'
 import { fr } from '../../fr'
 import { regleExisteDeja, type RegleParcours } from '../../modele/parcours'
 import { modifierDefi } from '../../services/defis'
@@ -9,7 +15,6 @@ import { creerRegle, dicterRegles } from '../../services/parcours'
 import styles from '../banques/Banques.module.css'
 import local from './Parcours.module.css'
 import { condition } from './phrases'
-import { horloge, useEnregistreur } from './useEnregistreur'
 
 const t = fr.parcours.dictee
 
@@ -29,7 +34,13 @@ export function Dictee({
 }) {
   const [resultat, setResultat] = useState<ReponseDictee | null>(null)
   return resultat === null ? (
-    <Saisie onResultat={setResultat} />
+    <SaisieDictee
+      intro={t.intro}
+      exemple={t.exemple}
+      libelleProposer={t.proposer}
+      envoyer={dicterRegles}
+      onResultat={setResultat}
+    />
   ) : (
     <Propositions
       resultat={resultat}
@@ -38,85 +49,6 @@ export function Dictee({
       onRecommencer={() => setResultat(null)}
       onEnregistre={onEnregistre}
     />
-  )
-}
-
-function Saisie({ onResultat }: { onResultat: (r: ReponseDictee) => void }) {
-  const id = useId()
-  const micro = useEnregistreur()
-  const [texte, setTexte] = useState('')
-  const dictee = useMutation({
-    mutationFn: () => dicterRegles({ audio: micro.audio, texte }),
-    onSuccess: onResultat,
-  })
-  const pret = micro.audio !== null || texte.trim() !== ''
-
-  return (
-    <div className={`carte ${styles.formulaire}`}>
-      <p>{t.intro}</p>
-
-      <div className={local.micro}>
-        {micro.etat === 'enCours' ? (
-          <>
-            <button type="button" className="bouton bouton-principal" onClick={micro.arreter}>
-              {t.arreter}
-            </button>
-            <span className={local.direct} role="status">
-              {t.enCours(horloge(micro.duree))}
-            </span>
-          </>
-        ) : micro.etat === 'pret' ? (
-          <>
-            <span className={local.pret}>{t.pret(horloge(micro.duree))}</span>
-            <button type="button" className="bouton bouton-discret" onClick={micro.effacer}>
-              {t.effacer}
-            </button>
-          </>
-        ) : (
-          <button
-            type="button"
-            className="bouton bouton-secondaire"
-            onClick={() => void micro.demarrer()}
-          >
-            {t.parler}
-          </button>
-        )}
-      </div>
-      {micro.etat === 'refuse' ? <p className="erreur-champ">{t.micRefuse}</p> : null}
-
-      <div className={styles.champ}>
-        <label htmlFor={`${id}-texte`} className="etiquette">
-          {t.ouEcrire}
-        </label>
-        <textarea
-          id={`${id}-texte`}
-          className="champ"
-          rows={4}
-          placeholder={t.exemple}
-          value={texte}
-          onChange={(e) => setTexte(e.target.value)}
-        />
-      </div>
-
-      {dictee.isError ? (
-        <p className="erreur-champ" role="alert">
-          {t.erreur}
-        </p>
-      ) : null}
-
-      <div className={styles.piedFormulaire}>
-        <div>
-          <button
-            type="button"
-            className="bouton bouton-principal"
-            disabled={!pret || micro.etat === 'enCours' || dictee.isPending}
-            onClick={() => dictee.mutate()}
-          >
-            {dictee.isPending ? t.analyse : t.proposer}
-          </button>
-        </div>
-      </div>
-    </div>
   )
 }
 
@@ -161,10 +93,7 @@ function Propositions({
 
   return (
     <div className={`carte ${styles.formulaire}`}>
-      <details className={local.transcription}>
-        <summary className="etiquette">{t.ceQueTuAsDit}</summary>
-        <p>{resultat.texte}</p>
-      </details>
+      <Transcription texte={resultat.texte} />
 
       {resultat.propositions.length === 0 ? (
         <p>{t.aucune}</p>
@@ -179,7 +108,7 @@ function Propositions({
                 <li key={i} className={local.proposition}>
                   <input
                     type="checkbox"
-                    aria-label={t.garder}
+                    aria-label={fr.dictee.garder}
                     checked={gardees[i] ?? false}
                     disabled={existe}
                     onChange={(e) =>
@@ -195,11 +124,7 @@ function Propositions({
                     ) : (
                       <span className={styles.titre}>{t.reserver(titre(defiId))}</span>
                     )}
-                    <span className={local.citation}>
-                      {'« '}
-                      {p.citation}
-                      {' »'}
-                    </span>
+                    <Citation texte={p.citation} />
                   </div>
                   <div className={styles.badges}>
                     {p.type === 'regle' ? (
@@ -216,18 +141,7 @@ function Propositions({
         </div>
       )}
 
-      {resultat.incompris.length > 0 ? (
-        <div className={local.incompris}>
-          <p className="etiquette">{t.incompris}</p>
-          {resultat.incompris.map((phrase) => (
-            <p key={phrase} className={local.citation}>
-              {'« '}
-              {phrase}
-              {' »'}
-            </p>
-          ))}
-        </div>
-      ) : null}
+      <Incompris titre={t.incompris} phrases={resultat.incompris} />
 
       {erreur ? (
         <p className="erreur-champ" role="alert">
@@ -249,7 +163,7 @@ function Propositions({
             {t.enregistrer(choisies.length)}
           </button>
           <button type="button" className="bouton bouton-discret" onClick={onRecommencer}>
-            {t.recommencer}
+            {fr.dictee.recommencer}
           </button>
         </div>
       </div>

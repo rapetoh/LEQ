@@ -109,35 +109,7 @@
   flex-wrap: wrap;
 }
 
-/* Dictation. */
-.micro {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.direct {
-  color: var(--erreur);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.pret {
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.transcription summary {
-  cursor: pointer;
-}
-
-.transcription p {
-  margin-top: 6px;
-  color: var(--texte-2);
-  white-space: pre-wrap;
-}
-
+/* The drafts of a dictation. */
 .propositions {
   list-style: none;
   margin: 8px 0 0;
@@ -166,15 +138,4 @@
   display: grid;
   gap: 3px;
   min-width: 0;
-}
-
-.citation {
-  color: var(--texte-2);
-  font-style: italic;
-  font-size: 13px;
-}
-
-.incompris {
-  display: grid;
-  gap: 4px;
 }
