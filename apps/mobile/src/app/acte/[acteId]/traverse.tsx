@@ -35,7 +35,9 @@ export default function ActeTraverse() {
   if (!acte) {
     return <EcranErreur message={t('carte.introuvable')} reessayer={() => router.back()} />
   }
-  const suivant = carte.data.find((a) => a.ordre === acte.ordre + 1) ?? null
+  // The next act is the next one in order: a deleted act leaves a gap in the numbers.
+  const suivant =
+    [...carte.data].sort((a, b) => a.ordre - b.ordre).find((a) => a.ordre > acte.ordre) ?? null
   const nb = acte.etapes.length
   const objectif = objectifs.data?.get(acte.ordre) ?? null
   const chemin = objectif ? cheminDeLArc(acte.etapes) : null
@@ -54,7 +56,7 @@ export default function ActeTraverse() {
       <View style={styles.centre}>
         <Bulle taille="grande" />
         <Text style={[typographie.etiquette, { color: theme.voix }]}>
-          {t('defi.acteTraverse.surtitre', { acte: chiffreRomain(acte.ordre) })}
+          {t('defi.acteTraverse.surtitre', { acte: chiffreRomain(acte.numero) })}
         </Text>
         <Titre niveau="hero" surFondSombre centre>
           {acte.titre}
@@ -98,7 +100,7 @@ export default function ActeTraverse() {
           <Bouton
             variante="or"
             libelle={t('defi.acteTraverse.decouvrir', {
-              acte: chiffreRomain(suivant.ordre),
+              acte: chiffreRomain(suivant.numero),
               titre: suivant.titre,
             })}
             onPress={() => router.replace('/(onglets)/defis')}

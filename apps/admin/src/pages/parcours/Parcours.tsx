@@ -14,6 +14,7 @@ import { Echec, Squelette, Vide } from '../../composants/Etats'
 import { Interrupteur } from '../../composants/Interrupteur'
 import { useNotifier } from '../../composants/toastContext'
 import { fr } from '../../fr'
+import { numeroActe } from '../../modele/defis'
 import type { Erreurs } from '../../modele/defis'
 import {
   actesSansDefiCommun,
@@ -100,7 +101,10 @@ export function Parcours() {
   const enEdition =
     edition?.id != null ? (listeRegles.find((r) => r.id === edition.id) ?? null) : null
   const titreActe = (ordre: number) =>
-    t.acte(ordre, actes.data?.find((a) => a.ordre === ordre)?.titre ?? '')
+    t.acte(
+      numeroActe(actes.data ?? [], ordre),
+      actes.data?.find((a) => a.ordre === ordre)?.titre ?? '',
+    )
 
   return (
     <div className="page">
@@ -140,7 +144,7 @@ export function Parcours() {
         <>
           <Alertes
             actes={actesSansDefiCommun(actes.data ?? [], listeDefis).map((a) =>
-              t.acteSansCommun(t.acte(a.ordre, a.titre)),
+              t.acteSansCommun(titreActe(a.ordre)),
             )}
             defis={defisJamaisAjoutes(listeDefis, listeRegles)}
             onAjouter={(defi) => setEdition({ id: null, defiId: defi.id })}
@@ -198,7 +202,7 @@ export function Parcours() {
             </section>
           )}
 
-          <Apercu regles={listeRegles} />
+          <Apercu regles={listeRegles} titreActe={titreActe} />
         </>
       )}
 
@@ -489,7 +493,13 @@ function FormulaireRegle({
   )
 }
 
-function Apercu({ regles }: { regles: readonly RegleParcours[] }) {
+function Apercu({
+  regles,
+  titreActe,
+}: {
+  regles: readonly RegleParcours[]
+  titreActe: (ordre: number) => string
+}) {
   const id = useId()
   const a = t.apercu
   const [contexte, setContexte] = useState<string>(VALEURS_PAR_QUESTION.contexte[0]!)
@@ -561,7 +571,7 @@ function Apercu({ regles }: { regles: readonly RegleParcours[] }) {
       ) : apercu.data.length === 0 ? (
         <p className={styles.vide}>{a.vide}</p>
       ) : (
-        <ResultatApercu lignes={apercu.data} regles={regles} />
+        <ResultatApercu lignes={apercu.data} regles={regles} titreActe={titreActe} />
       )}
     </section>
   )
@@ -570,9 +580,11 @@ function Apercu({ regles }: { regles: readonly RegleParcours[] }) {
 function ResultatApercu({
   lignes,
   regles,
+  titreActe,
 }: {
   lignes: LigneApercuParcours[]
   regles: readonly RegleParcours[]
+  titreActe: (ordre: number) => string
 }) {
   const a = t.apercu
   const avancees = new Set(regles.filter((r) => r.effet === 'avancer').map((r) => r.id))
@@ -586,7 +598,7 @@ function ResultatApercu({
         const duActe = lignes.filter((l) => l.ordre_acte === ordre)
         return (
           <div key={ordre}>
-            <p className={styles.acteNumero}>{t.acte(ordre, duActe[0]!.titre_acte)}</p>
+            <p className={styles.acteNumero}>{titreActe(ordre)}</p>
             <ol className={local.etapes}>
               {duActe.map((ligne) => (
                 <li key={ligne.defi_id}>

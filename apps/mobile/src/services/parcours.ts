@@ -62,6 +62,8 @@ export interface EtapeCarte extends Etape {
 }
 
 export interface ActeCarte extends Acte {
+  /** Its place in the path, the number the person reads (« Acte III »). */
+  numero: number
   etapes: EtapeCarte[]
 }
 
@@ -138,8 +140,9 @@ export async function chargerCarte(): Promise<ActeCarte[]> {
   return z
     .array(ActeSchema)
     .parse(actes.data)
-    .map((acte) => ({
+    .map((acte, index) => ({
       ...acte,
+      numero: index + 1,
       etapes: lignes
         .filter((e) => e.acte_id === acte.id)
         .map(({ defis, ...etape }) => ({
@@ -245,7 +248,7 @@ export async function chargerExercice(
 export interface Brief {
   etape: Etape
   defi: Defi
-  acte: Acte
+  acte: Acte & { numero: number }
   /** Steps in the act, to say "défi 3 sur 5". */
   nb_etapes_acte: number
 }
@@ -263,12 +266,25 @@ export async function chargerBrief(etapeId: string): Promise<Brief | null> {
   if (error) throw new Error(error.message)
   if (!data) return null
   const { defis, actes, ...etape } = LigneBriefSchema.parse(data)
-  const total = await supabase
-    .from('etapes')
-    .select('id', { count: 'exact', head: true })
-    .eq('acte_id', etape.acte_id)
+  const [total, avant] = await Promise.all([
+    supabase
+      .from('etapes')
+      .select('id', { count: 'exact', head: true })
+      .eq('acte_id', etape.acte_id),
+    supabase
+      .from('actes')
+      .select('id', { count: 'exact', head: true })
+      .eq('parcours_id', etape.parcours_id)
+      .lt('ordre', actes.ordre),
+  ])
   if (total.error) throw new Error(total.error.message)
-  return { etape, defi: defis, acte: actes, nb_etapes_acte: total.count ?? 0 }
+  if (avant.error) throw new Error(avant.error.message)
+  return {
+    etape,
+    defi: defis,
+    acte: { ...actes, numero: (avant.count ?? 0) + 1 },
+    nb_etapes_acte: total.count ?? 0,
+  }
 }
 
 export function useBrief(etapeId: string | null): UseQueryResult<Brief | null> {

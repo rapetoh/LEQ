@@ -97,6 +97,15 @@ export function cleDepuisTitre(titre: string): string {
     .slice(0, 60)
 }
 
+/**
+ * The number an act is shown with: its place among the acts, not its stored order. The order is
+ * the act's identity and keeps a gap when an act is deleted; the people reading never see it.
+ */
+export function numeroActe(actes: readonly { ordre: number }[], ordre: number): number {
+  const place = [...new Set(actes.map((a) => a.ordre))].sort((a, b) => a - b).indexOf(ordre)
+  return place === -1 ? ordre : place + 1
+}
+
 /** A key no other row holds: the title's, then `_2`, `_3` when it is taken. */
 export function cleLibre(titre: string, prises: readonly string[], repli: string): string {
   const base = cleDepuisTitre(titre) || repli

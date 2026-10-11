@@ -105,7 +105,7 @@ function Brume({ acte }: { acte: ActeCarte }) {
     <View style={[styles.bandeau, { backgroundColor: couleurs.bleuNuit }]}>
       <Icone sf="lock.fill" material="lock" taille={18} couleur="#5f7ba3" />
       <Text style={[typographie.etiquette, styles.bandeauTitre, { color: couleurs.blanc }]}>
-        {t('carte.acte', { acte: chiffreRomain(acte.ordre), titre: acte.titre })}
+        {t('carte.acte', { acte: chiffreRomain(acte.numero), titre: acte.titre })}
       </Text>
       <Text style={[typographie.etiquette, { color: couleurs.encre2 }]}>
         {t('carte.sousLaBrume')}
@@ -120,7 +120,7 @@ function ActeTraverse({ acte }: { acte: ActeCarte }) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={t('carte.acte', { acte: chiffreRomain(acte.ordre), titre: acte.titre })}
+      accessibilityLabel={t('carte.acte', { acte: chiffreRomain(acte.numero), titre: acte.titre })}
       onPress={() => router.push(`/acte/${acte.id}`)}
     >
       <View style={[styles.bandeau, { backgroundColor: couleurs.or }]}>
@@ -128,7 +128,7 @@ function ActeTraverse({ acte }: { acte: ActeCarte }) {
           <Icone sf="checkmark" material="check" taille={12} couleur={couleurs.or} />
         </View>
         <Text style={[typographie.etiquette, styles.bandeauTitre, { color: couleurs.bleuNuit }]}>
-          {t('carte.acte', { acte: chiffreRomain(acte.ordre), titre: acte.titre })}
+          {t('carte.acte', { acte: chiffreRomain(acte.numero), titre: acte.titre })}
         </Text>
         <Text style={[typographie.etiquette, { color: '#7a4d00' }]}>
           {t('carte.traverse', { faits, total: acte.etapes.length })}
@@ -186,7 +186,7 @@ function Contree({ acte }: { acte: ActeCarte }) {
         style={styles.contreeTitres}
       >
         <Text style={[typographie.etiquette, styles.majuscules, { color: '#4a7fd4' }]}>
-          {t('carte.enCoursMajuscules', { acte: chiffreRomain(acte.ordre) })}
+          {t('carte.enCoursMajuscules', { acte: chiffreRomain(acte.numero) })}
         </Text>
         <View style={styles.titreActe}>
           <Text style={[typographie.titreCarte, { color: couleurs.bleu }]}>

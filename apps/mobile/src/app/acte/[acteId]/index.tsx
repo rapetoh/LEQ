@@ -38,7 +38,7 @@ export default function ActeReplie() {
     return <EcranErreur message={t('carte.introuvable')} reessayer={() => router.back()} />
   }
   const faits = acte.etapes.filter((e) => e.statut === 'validee').length
-  const numero = chiffreRomain(acte.ordre)
+  const numero = chiffreRomain(acte.numero)
   const objectif = objectifs.data?.get(acte.ordre) ?? null
   const etat =
     acte.statut === 'traverse'

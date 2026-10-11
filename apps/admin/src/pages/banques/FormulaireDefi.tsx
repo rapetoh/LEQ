@@ -5,6 +5,7 @@ import { fr } from '../../fr'
 import {
   cleLibre,
   dureeParDefaut,
+  numeroActe,
   FORMATS_DEFI,
   validerDefi,
   type DefiEditable,
@@ -121,7 +122,7 @@ export function FormulaireDefi({
           >
             {actes.map((acte) => (
               <option key={acte.ordre} value={String(acte.ordre)}>
-                {fr.defis.acte(acte.ordre)} · {acte.titre}
+                {fr.defis.acte(numeroActe(actes, acte.ordre))} · {acte.titre}
               </option>
             ))}
           </select>

@@ -52,6 +52,12 @@ export async function enregistrerModeleActe(acte: ModeleActeEditable): Promise<v
   exigerLigne(data, `l'acte ${acte.ordre}`)
 }
 
+/** Deletes an act with no défi left in it; the database refuses one that still has some. */
+export async function supprimerModeleActe(ordre: number): Promise<void> {
+  const { error } = await supabase.rpc('supprimer_modele_acte', { p_ordre: ordre })
+  if (error) throw new Error(error.message)
+}
+
 /** Every défi, active or not: the admin sees the whole bank. */
 export async function chargerDefis(): Promise<Defi[]> {
   const { data, error } = await supabase

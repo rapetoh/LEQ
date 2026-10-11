@@ -22,6 +22,7 @@ vi.mock('../../services/defis', () => ({
   chargerDefis: vi.fn(),
   echangerOrdreDefis: vi.fn(),
   enregistrerModeleActe: vi.fn(),
+  supprimerModeleActe: vi.fn(),
 }))
 
 const ACTES: ModeleActe[] = [
@@ -86,9 +87,9 @@ const DEFIS = [
   }),
 ]
 
-function rendre(ouverts: number[] = [1, 2]) {
+function rendre(ouverts: number[] = [1, 2], actes: ModeleActe[] = ACTES) {
   localStorage.setItem('leq.admin.defis.actesOuverts', JSON.stringify(ouverts))
-  vi.mocked(services.chargerModelesActes).mockResolvedValue(ACTES)
+  vi.mocked(services.chargerModelesActes).mockResolvedValue(actes)
   vi.mocked(services.chargerDefis).mockResolvedValue(DEFIS)
   vi.mocked(services.echangerOrdreDefis).mockResolvedValue()
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
@@ -142,5 +143,32 @@ describe('Defis', () => {
     expect(screen.getByText('Trois phrases')).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Tout replier' }))
     expect(screen.queryByText('Le premier bonjour')).toBeNull()
+  })
+
+  it('deletes an empty act after confirming, and greys the button out while défis are in it', async () => {
+    vi.mocked(services.supprimerModeleActe).mockResolvedValue()
+    const vide: ModeleActe = {
+      ordre: 5,
+      titre: 'Test',
+      sous_titre: null,
+      objectif: null,
+      cree_le: 'x',
+      modifie_le: 'x',
+    }
+    rendre([], [...ACTES, vide])
+    // Numbered by its place: the third act, though it is stored as the fifth.
+    expect(await screen.findByText(/Acte 3 · 0 défis/)).toBeInTheDocument()
+    const plein = screen.getByRole('button', {
+      name: "Pour supprimer l'acte, déplace d'abord ses 2 défis dans un autre acte.",
+    })
+    expect(plein).toHaveAttribute('aria-disabled', 'true')
+    await userEvent.click(plein)
+    expect(screen.queryByText(/Supprimer l'acte « Poser sa voix »/)).toBeNull()
+
+    await userEvent.click(screen.getByRole('button', { name: /^Supprimer l'acte .*Test.*$/ }))
+    expect(screen.getByText("Supprimer l'acte « Test » ?")).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Supprimer' }))
+    await waitFor(() => expect(services.supprimerModeleActe).toHaveBeenCalled())
+    expect(vi.mocked(services.supprimerModeleActe).mock.calls[0]?.[0]).toBe(5)
   })
 })

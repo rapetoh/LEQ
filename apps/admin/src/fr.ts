@@ -507,6 +507,18 @@ export const fr = {
     points: (n: number) => `${n}\u00a0points`,
     renommer: 'Renommer',
     modifierActe: "Modifier l'acte",
+    supprimerActe: (titre: string) => `Supprimer l'acte \u00ab\u202f${titre}\u202f\u00bb`,
+    supprimerActeImpossible: (n: number) =>
+      n === 1
+        ? "Pour supprimer l'acte, déplace d'abord son défi dans un autre acte."
+        : `Pour supprimer l'acte, déplace d'abord ses ${n} défis dans un autre acte.`,
+    supprimerActeTitre: (titre: string) =>
+      `Supprimer l'acte \u00ab\u202f${titre}\u202f\u00bb\u202f?`,
+    supprimerActeMessage:
+      'Il disparaît de la banque et des parcours. Une personne qui y a déjà des étapes les garde.',
+    supprimer: 'Supprimer',
+    acteSupprime: 'Acte supprimé.',
+    erreurSuppressionActe: "L'acte n'a pas pu être supprimé.",
     ajouterActe: 'Ajouter un acte',
     ajouterDefiIci: 'Ajouter un défi',
     dupliquer: 'Dupliquer',

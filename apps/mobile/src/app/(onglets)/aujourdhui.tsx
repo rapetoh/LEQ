@@ -25,7 +25,13 @@ import { useDerniereMesure, useProfil } from '@/services/profil'
 import { etatSemaine } from '@/services/pointsVue'
 import { usePoints, useSerie } from '@/services/progres'
 import { useAnnonces, useAteliers } from '@/services/rebecca'
-import { etatAujourdhui, minutesDe, positionDefi, rythmeDeFormule } from '@/services/rythme'
+import {
+  etatAujourdhui,
+  minutesDe,
+  numeroActe,
+  positionDefi,
+  rythmeDeFormule,
+} from '@/services/rythme'
 import { useTheme } from '@/theme/ThemeProvider'
 import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
 
@@ -363,7 +369,11 @@ export function CarteDuJour() {
 
   if (etat.etat === 'defi' && donnees.etape && donnees.defi && donnees.acte) {
     const { etape, defi, acte } = donnees
-    const position = positionDefi(acte, etape.ordre, etape.nb_etapes_acte)
+    const position = positionDefi(
+      { ...acte, numero: numeroActe(carte.data, acte.ordre) },
+      etape.ordre,
+      etape.nb_etapes_acte,
+    )
     const cible = etat.rattrapage ? `/defi/${etape.id}/rattrapage` : `/defi/${etape.id}`
     const total = Math.min(etape.nb_etapes_acte, 12)
     return (

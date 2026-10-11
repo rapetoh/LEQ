@@ -284,9 +284,15 @@
   color: var(--bleu-nuit);
 }
 
-.icone:disabled {
+.icone:disabled,
+.iconeInactive {
   opacity: 0.3;
   cursor: default;
+}
+
+.icone.iconeInactive:hover {
+  background: transparent;
+  border-color: transparent;
 }
 
 .vide {

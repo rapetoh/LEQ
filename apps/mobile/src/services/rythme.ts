@@ -49,6 +49,17 @@ export function chiffreRomain(n: number): string {
   return ROMAINS[n - 1] ?? String(n)
 }
 
+/**
+ * An act's number is its place in the person's path. Its stored order is its identity in the
+ * bank and keeps a gap when Rebecca deletes an act; nobody reading the map should see the gap.
+ * Without the list of acts (still loading), the stored order is the best guess.
+ */
+export function numeroActe(actes: readonly { ordre: number }[] | undefined, ordre: number): number {
+  if (!actes) return ordre
+  const place = [...new Set(actes.map((a) => a.ordre))].sort((a, b) => a - b).indexOf(ordre)
+  return place === -1 ? ordre : place + 1
+}
+
 /** "2 min" for 120 s, "3 min" for 170 s: the brief rounds up to whole minutes. */
 export function minutesDe(secondes: number): number {
   return Math.max(1, Math.ceil(secondes / 60))
@@ -65,11 +76,14 @@ export type PositionDefi =
 
 /** The line under the title: "Acte II · Les crêtes du rythme · défi 3 sur 5", or the closing one. */
 export function positionDefi(
-  acte: { ordre: number; titre: string; sous_titre: string | null },
+  acte: { ordre: number; titre: string; sous_titre: string | null; numero?: number },
   ordre: number,
   total: number,
 ): PositionDefi {
-  const base = { acte: chiffreRomain(acte.ordre), titre: acte.sous_titre ?? acte.titre }
+  const base = {
+    acte: chiffreRomain(acte.numero ?? acte.ordre),
+    titre: acte.sous_titre ?? acte.titre,
+  }
   if (total > 1 && ordre === total) return { genre: 'derniere', ...base }
   return { genre: 'courante', ...base, ordre, total }
 }

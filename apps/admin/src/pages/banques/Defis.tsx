@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { Link } from 'react-router'
+import { DialogueConfirmation } from '../../composants/Dialogue'
 import { DialogueEdition } from '../../composants/DialogueEdition'
 import { Squelette } from '../../composants/Etats'
 import { useNotifier } from '../../composants/toastContext'
@@ -8,6 +9,7 @@ import { fr } from '../../fr'
 import {
   grouperParActe,
   minutesDe,
+  numeroActe,
   voisinPourEchange,
   type Defi,
   type GroupeActe,
@@ -22,6 +24,7 @@ import {
   dupliquerDefi,
   echangerOrdreDefis,
   enregistrerModeleActe,
+  supprimerModeleActe,
   type ModeleActeEditable,
 } from '../../services/defis'
 import styles from './Banques.module.css'
@@ -88,6 +91,26 @@ export function Defis() {
     onSettled: () => clientRequetes.invalidateQueries({ queryKey: cleRequeteActes }),
   })
 
+  const [aSupprimer, setASupprimer] = useState<ModeleActe | null>(null)
+  const suppression = useMutation({
+    mutationFn: (ordre: number) => supprimerModeleActe(ordre),
+    onSuccess: (_r, ordre) => {
+      notifier({ type: 'succes', message: fr.defis.acteSupprime })
+      setOuverts((courants) => {
+        const suivants = courants.filter((o) => o !== ordre)
+        ecrireOuverts(suivants)
+        return suivants
+      })
+    },
+    onError: (erreur: Error) =>
+      notifier({
+        type: 'erreur',
+        message: fr.defis.erreurSuppressionActe,
+        details: erreur.message,
+      }),
+    onSettled: () => clientRequetes.invalidateQueries({ queryKey: cleRequeteActes }),
+  })
+
   function deplacer(defi: Defi, direction: 'haut' | 'bas') {
     const voisin = voisinPourEchange(defis.data ?? [], defi.id, direction)
     if (voisin) echange.mutate({ a: defi.id, b: voisin.id })
@@ -146,10 +169,11 @@ export function Defis() {
       ) : (
         <>
           {groupes.length === 0 ? <p className="etat">{fr.defis.vide}</p> : null}
-          {groupes.map((groupe) => (
+          {groupes.map((groupe, index) => (
             <Acte
               key={groupe.acte.ordre}
               groupe={groupe}
+              numero={index + 1}
               ouvert={ouverts.includes(groupe.acte.ordre)}
               onBasculer={() => basculer(groupe.acte.ordre)}
               noteMax={noteMax}
@@ -161,11 +185,13 @@ export function Defis() {
               onDeplacer={deplacer}
               onDupliquer={setADupliquer}
               onRenommer={(valeur) => acte.mutate(valeur)}
+              onSupprimer={() => setASupprimer(groupe.acte)}
             />
           ))}
           {nouvelActe ? (
             <FormulaireActe
               ordre={prochainActe}
+              numero={groupes.length + 1}
               enregistrement={acte.isPending}
               onEnregistrer={(valeur) => acte.mutate(valeur)}
               onAnnuler={() => setNouvelActe(false)}
@@ -193,11 +219,24 @@ export function Defis() {
               disabled={duplication.isPending}
               onClick={() => duplication.mutate(a.ordre)}
             >
-              {fr.defis.acte(a.ordre)} · {a.titre}
+              {fr.defis.acte(numeroActe(actes.data ?? [], a.ordre))} · {a.titre}
             </button>
           ))}
         </div>
       </DialogueEdition>
+
+      <DialogueConfirmation
+        ouvert={aSupprimer !== null}
+        titre={aSupprimer ? fr.defis.supprimerActeTitre(aSupprimer.titre) : ''}
+        message={fr.defis.supprimerActeMessage}
+        libelleConfirmer={fr.defis.supprimer}
+        libelleAnnuler={fr.commun.annuler}
+        onConfirmer={() => {
+          if (aSupprimer) suppression.mutate(aSupprimer.ordre)
+          setASupprimer(null)
+        }}
+        onAnnuler={() => setASupprimer(null)}
+      />
     </div>
   )
 }
@@ -229,6 +268,7 @@ const CHIFFRES = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X']
 
 function Acte({
   groupe,
+  numero,
   ouvert,
   onBasculer,
   noteMax,
@@ -240,8 +280,11 @@ function Acte({
   onDeplacer,
   onDupliquer,
   onRenommer,
+  onSupprimer,
 }: {
   groupe: GroupeActe
+  /** Its place among the acts, which is the number people read. */
+  numero: number
   ouvert: boolean
   onBasculer: () => void
   noteMax: number | null
@@ -253,10 +296,11 @@ function Acte({
   onDeplacer: (defi: Defi, direction: 'haut' | 'bas') => void
   onDupliquer: (defi: Defi) => void
   onRenommer: (valeur: ModeleActeEditable) => void
+  onSupprimer: () => void
 }) {
   const { acte, defis } = groupe
   const provisoires = defis.filter((d) => d.provisoire).length
-  const teinte = TEINTES_ACTES[(acte.ordre - 1) % TEINTES_ACTES.length]
+  const teinte = TEINTES_ACTES[(numero - 1) % TEINTES_ACTES.length]
   return (
     <section
       className={local.acte}
@@ -268,6 +312,7 @@ function Acte({
           <FormulaireActe
             acte={acte}
             ordre={acte.ordre}
+            numero={numero}
             enregistrement={enregistrement}
             onEnregistrer={onRenommer}
             onAnnuler={onFermerRenommage}
@@ -284,11 +329,11 @@ function Acte({
             onClick={onBasculer}
           />
           <span className={local.medaillon} aria-hidden="true">
-            {CHIFFRES[acte.ordre - 1] ?? acte.ordre}
+            {CHIFFRES[numero - 1] ?? numero}
           </span>
           <div className={local.acteTextes}>
             <span className={local.surtitre}>
-              {fr.defis.acte(acte.ordre)} · {fr.defis.nombreDefis(defis.length)}
+              {fr.defis.acte(numero)} · {fr.defis.nombreDefis(defis.length)}
               {provisoires > 0 ? ` · ${fr.defis.nombreProvisoires(provisoires)}` : ''}
             </span>
             <h2 id={`acte-${acte.ordre}`} className={local.acteTitre}>
@@ -311,6 +356,28 @@ function Acte({
             </Link>
             <button type="button" className="bouton bouton-discret" onClick={onOuvrirRenommage}>
               {fr.defis.modifierActe}
+            </button>
+            {/* Greyed out while défis are in it, with the reason on hover: an act is emptied by
+                moving its défis, and the database refuses the rest. */}
+            <button
+              type="button"
+              className={`${local.icone} ${defis.length > 0 ? local.iconeInactive : ''}`}
+              aria-disabled={defis.length > 0 ? 'true' : undefined}
+              title={
+                defis.length > 0
+                  ? fr.defis.supprimerActeImpossible(defis.length)
+                  : fr.defis.supprimerActe(acte.titre)
+              }
+              aria-label={
+                defis.length > 0
+                  ? fr.defis.supprimerActeImpossible(defis.length)
+                  : fr.defis.supprimerActe(acte.titre)
+              }
+              onClick={() => {
+                if (defis.length === 0) onSupprimer()
+              }}
+            >
+              <Picto nom="corbeille" />
             </button>
             <span
               className={`${local.chevron} ${ouvert ? local.chevronOuvert : ''}`}
@@ -416,7 +483,7 @@ function Acte({
   )
 }
 
-type NomPicto = 'format' | 'duree' | 'points' | 'seuil' | 'haut' | 'bas' | 'copie'
+type NomPicto = 'format' | 'duree' | 'points' | 'seuil' | 'haut' | 'bas' | 'copie' | 'corbeille'
 
 /** Small line icons, one stroke weight, drawn for this page's tags and tools. */
 function Picto({ nom }: { nom: NomPicto }) {
@@ -437,6 +504,12 @@ function Picto({ nom }: { nom: NomPicto }) {
     ),
     haut: <path d="m5 12 5-5 5 5" />,
     bas: <path d="m5 8 5 5 5-5" />,
+    corbeille: (
+      <>
+        <path d="M4 6h12M8 6V4.5h4V6" />
+        <path d="M5.5 6l.8 10a1.5 1.5 0 0 0 1.5 1.4h4.4a1.5 1.5 0 0 0 1.5-1.4l.8-10" />
+      </>
+    ),
     copie: (
       <>
         <rect x="7" y="7" width="10" height="10" rx="2" />
@@ -464,12 +537,15 @@ function Picto({ nom }: { nom: NomPicto }) {
 function FormulaireActe({
   acte,
   ordre,
+  numero,
   enregistrement,
   onEnregistrer,
   onAnnuler,
 }: {
   acte?: ModeleActe
   ordre: number
+  /** The number shown, its place among the acts. */
+  numero: number
   enregistrement: boolean
   onEnregistrer: (valeur: ModeleActeEditable) => void
   onAnnuler: () => void
@@ -492,7 +568,7 @@ function FormulaireActe({
         })
       }}
     >
-      <span className={styles.acteNumero}>{fr.defis.acte(ordre)}</span>
+      <span className={styles.acteNumero}>{fr.defis.acte(numero)}</span>
       <input
         className="champ"
         aria-label={fr.defis.acteTitre}
