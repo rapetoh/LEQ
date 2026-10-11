@@ -45,6 +45,22 @@ export function Defis() {
   })
 
   const [renommage, setRenommage] = useState<number | null>(null)
+  // Which acts are open, remembered in this browser: back from editing a challenge, Rebecca
+  // finds the act where she left it. Folded by default, so the whole path fits on one screen.
+  const [ouverts, setOuverts] = useState<number[]>(() => lireOuverts())
+  const basculer = (ordre: number) =>
+    setOuverts((courants) => {
+      const suivants = courants.includes(ordre)
+        ? courants.filter((o) => o !== ordre)
+        : [...courants, ordre]
+      ecrireOuverts(suivants)
+      return suivants
+    })
+  const toutOuvrir = (ouvrir: boolean) => {
+    const suivants = ouvrir ? (actes.data ?? []).map((a) => a.ordre) : []
+    ecrireOuverts(suivants)
+    setOuverts(suivants)
+  }
   // Reusing a challenge without retyping it: the same quiz every Friday with different answers,
   // or one exercise that belongs in two actes.
   const [aDupliquer, setADupliquer] = useState<Defi | null>(null)
@@ -97,6 +113,17 @@ export function Defis() {
           <p>{fr.defis.intro}</p>
           <p className={styles.aide}>{fr.defis.introChangements}</p>
         </div>
+        {(actes.data ?? []).length > 0 ? (
+          <button
+            type="button"
+            className="bouton bouton-discret"
+            onClick={() => toutOuvrir(ouverts.length < (actes.data ?? []).length)}
+          >
+            {ouverts.length < (actes.data ?? []).length
+              ? fr.defis.toutDeplier
+              : fr.defis.toutReplier}
+          </button>
+        ) : null}
       </header>
 
       {chargement ? (
@@ -123,6 +150,8 @@ export function Defis() {
             <Acte
               key={groupe.acte.ordre}
               groupe={groupe}
+              ouvert={ouverts.includes(groupe.acte.ordre)}
+              onBasculer={() => basculer(groupe.acte.ordre)}
               noteMax={noteMax}
               enCours={echange.isPending || defis.isFetching}
               renommage={renommage === groupe.acte.ordre}
@@ -173,6 +202,26 @@ export function Defis() {
   )
 }
 
+const CLE_OUVERTS = 'leq.admin.defis.actesOuverts'
+
+function lireOuverts(): number[] {
+  try {
+    const brut = localStorage.getItem(CLE_OUVERTS)
+    const lu: unknown = brut ? JSON.parse(brut) : []
+    return Array.isArray(lu) ? lu.filter((n): n is number => typeof n === 'number') : []
+  } catch {
+    return []
+  }
+}
+
+function ecrireOuverts(ouverts: number[]): void {
+  try {
+    localStorage.setItem(CLE_OUVERTS, JSON.stringify(ouverts))
+  } catch {
+    // A browser that refuses storage still folds and unfolds; it only forgets.
+  }
+}
+
 /** The colours of the acts, in order: the app paints its map with the same family. */
 const TEINTES_ACTES = ['#114da8', '#ff5e01', '#d99a2b', '#001636', '#1b7f4b']
 
@@ -180,6 +229,8 @@ const CHIFFRES = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X']
 
 function Acte({
   groupe,
+  ouvert,
+  onBasculer,
   noteMax,
   enCours,
   renommage,
@@ -191,6 +242,8 @@ function Acte({
   onRenommer,
 }: {
   groupe: GroupeActe
+  ouvert: boolean
+  onBasculer: () => void
   noteMax: number | null
   enCours: boolean
   renommage: boolean
@@ -202,6 +255,7 @@ function Acte({
   onRenommer: (valeur: ModeleActeEditable) => void
 }) {
   const { acte, defis } = groupe
+  const provisoires = defis.filter((d) => d.provisoire).length
   const teinte = TEINTES_ACTES[(acte.ordre - 1) % TEINTES_ACTES.length]
   return (
     <section
@@ -221,12 +275,21 @@ function Acte({
         </div>
       ) : (
         <header className={local.acteEntete}>
+          <button
+            type="button"
+            className={local.bascule}
+            aria-expanded={ouvert}
+            aria-controls={`defis-acte-${acte.ordre}`}
+            aria-label={ouvert ? fr.defis.replier(acte.titre) : fr.defis.deplier(acte.titre)}
+            onClick={onBasculer}
+          />
           <span className={local.medaillon} aria-hidden="true">
             {CHIFFRES[acte.ordre - 1] ?? acte.ordre}
           </span>
           <div className={local.acteTextes}>
             <span className={local.surtitre}>
               {fr.defis.acte(acte.ordre)} · {fr.defis.nombreDefis(defis.length)}
+              {provisoires > 0 ? ` · ${fr.defis.nombreProvisoires(provisoires)}` : ''}
             </span>
             <h2 id={`acte-${acte.ordre}`} className={local.acteTitre}>
               {acte.titre}
@@ -237,17 +300,29 @@ function Acte({
             ) : null}
           </div>
           <div className={local.acteActions}>
-            <Link to={`/defis/nouveau?acte=${acte.ordre}`} className="bouton bouton-principal">
+            <Link
+              to={`/defis/nouveau?acte=${acte.ordre}`}
+              className="bouton bouton-principal"
+              onClick={() => {
+                if (!ouvert) onBasculer()
+              }}
+            >
               {fr.defis.ajouterDefiIci}
             </Link>
             <button type="button" className="bouton bouton-discret" onClick={onOuvrirRenommage}>
               {fr.defis.modifierActe}
             </button>
+            <span
+              className={`${local.chevron} ${ouvert ? local.chevronOuvert : ''}`}
+              aria-hidden="true"
+            >
+              <Picto nom="bas" />
+            </span>
           </div>
         </header>
       )}
 
-      {defis.length === 0 ? (
+      {!ouvert ? null : defis.length === 0 ? (
         <div className={local.vide}>
           <p>{fr.defis.aucunDefi}</p>
           <Link to={`/defis/nouveau?acte=${acte.ordre}`} className="bouton bouton-secondaire">
@@ -255,7 +330,7 @@ function Acte({
           </Link>
         </div>
       ) : (
-        <ol className={local.chemin}>
+        <ol className={local.chemin} id={`defis-acte-${acte.ordre}`}>
           {defis.map((defi, index) => (
             <li key={defi.id} className={`${local.etape} ${defi.actif ? '' : local.etapeInactive}`}>
               <span className={local.noeud} aria-hidden="true">

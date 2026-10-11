@@ -85,7 +85,8 @@ const DEFIS = [
   }),
 ]
 
-function rendre() {
+function rendre(ouverts: number[] = [1, 2]) {
+  localStorage.setItem('leq.admin.defis.actesOuverts', JSON.stringify(ouverts))
   vi.mocked(services.chargerModelesActes).mockResolvedValue(ACTES)
   vi.mocked(services.chargerDefis).mockResolvedValue(DEFIS)
   vi.mocked(services.echangerOrdreDefis).mockResolvedValue()
@@ -127,5 +128,18 @@ describe('Defis', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Descendre Le premier bonjour' }))
     await waitFor(() => expect(services.echangerOrdreDefis).toHaveBeenCalledWith('a', 'b'))
     expect(await screen.findByText('Ordre modifié.')).toBeInTheDocument()
+  })
+
+  it('folds an act to its header, which still says how many challenges it holds', async () => {
+    rendre([])
+    expect(await screen.findByRole('heading', { name: 'Poser sa voix' })).toBeInTheDocument()
+    expect(screen.queryByText('Le premier bonjour')).toBeNull()
+    expect(screen.getByText(/2 défis/)).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Déplier Poser sa voix' }))
+    expect(screen.getByText('Le premier bonjour')).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Tout déplier' }))
+    expect(screen.getByText('Trois phrases')).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Tout replier' }))
+    expect(screen.queryByText('Le premier bonjour')).toBeNull()
   })
 })

@@ -12,6 +12,7 @@
 }
 
 .acteEntete {
+  position: relative;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 18px;
@@ -23,6 +24,47 @@
     var(--surface) 70%
   );
   border-bottom: 1px solid var(--ligne);
+}
+
+/* The whole header folds and unfolds the act; its buttons sit above this layer. */
+.bascule {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.bascule:focus-visible {
+  outline: 2px solid var(--teinte);
+  outline-offset: -2px;
+  border-radius: 20px;
+}
+
+.medaillon,
+.acteTextes,
+.acteActions {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.acteActions > a,
+.acteActions > button {
+  pointer-events: auto;
+}
+
+.chevron {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  color: var(--texte-2);
+  transition: transform 0.2s ease;
+}
+
+.chevronOuvert {
+  transform: rotate(180deg);
 }
 
 .acteEdition {
