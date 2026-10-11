@@ -8,6 +8,7 @@
  *
  *   node supabase/tests/compte-ecrans.mjs            # crée ou complète le compte
  *   node supabase/tests/compte-ecrans.mjs --code     # le code à six chiffres pour s'y connecter
+ *   node supabase/tests/compte-ecrans.mjs --debats   # ajoute deux face-à-face débriefés
  *   node supabase/tests/compte-ecrans.mjs --supprimer
  *
  * Lit apps/serveur/.env (SUPABASE_URL, SUPABASE_SECRET_KEY), apps/mobile/.env (clé publiable) et
@@ -133,6 +134,90 @@ async function envoyer({ type, etapeId, texte }) {
     if (Date.now() - debut > ATTENTE_MAX_MS) throw new Error(`${type} : toujours ${data?.statut}`)
     await new Promise((r) => setTimeout(r, 3000))
   }
+}
+
+/**
+ * Two face-à-face held by text, one the person wins and one Rétor wins, closed as the server
+ * closes them and debriefed by the deployed worker. A debate needs a phone and a microphone to
+ * be held for real, and the debrief screen is the one that needs looking at.
+ */
+const DEBATS = [
+  {
+    these: 'Le télétravail rend les équipes moins efficaces.',
+    tours: [
+      "Je pense que c'est faux. Depuis que mon équipe travaille deux jours par semaine à la maison, on livre plus vite, parce qu'on a moins d'interruptions.",
+      "Votre équipe n'est pas toutes les équipes. Sans les échanges de couloir, les idées circulent moins et les jeunes apprennent moins vite.",
+      "D'accord pour les jeunes, je vous l'accorde, il faut les accompagner. Mais on peut organiser ces échanges : on a un jour sur place où tout le monde est là, et c'est ce jour-là qu'on fait les points d'équipe.",
+      "Un jour par semaine, c'est peu pour transmettre une culture d'entreprise.",
+      'Une culture, ça se transmet par la façon dont on travaille ensemble. Et les études de Stanford montrent une productivité égale ou supérieure en hybride.',
+      "Les études montrent aussi plus d'isolement et de démotivation sur la durée.",
+      "L'isolement, c'est un vrai sujet quand c'est cinq jours sur cinq. Je défends l'hybride. Et sur l'hybride, les chiffres sont clairs.",
+      "Vous changez de position : la thèse parle du télétravail, et vous parlez d'hybride.",
+      "L'hybride, c'est du télétravail. La quasi-totalité des gens qui télétravaillent en France le font en partie. Donc juger le télétravail, c'est juger l'hybride.",
+    ],
+  },
+  {
+    these: 'Les réseaux sociaux font plus de mal que de bien.',
+    tours: [
+      "Bah moi je trouve que non, les réseaux c'est bien, on peut parler avec ses amis.",
+      "Parler avec ses amis, oui, mais les études lient l'usage intensif à l'anxiété chez les adolescents. Qu'en dites-vous ?",
+      "Oui mais bon, tout le monde est sur les réseaux, donc c'est que c'est bien.",
+      'Que tout le monde y soit ne dit rien de leurs effets. Le tabac aussi était partout.',
+      "C'est pas pareil le tabac. Enfin je sais pas. Moi j'aime bien Instagram.",
+      'Aimer un produit ne prouve pas qu’il fait du bien. Quel bénéfice concret mettez-vous face à l’anxiété ?',
+    ],
+  },
+]
+
+async function tenirUnDebat({ these, tours }) {
+  const { data: debat, error } = await client.rpc('ouvrir_debat', {
+    p_these_texte: these,
+    p_ton: 'ferme',
+    p_voix: 'homme',
+  })
+  if (error) throw error
+  const { data: sessionDebat, error: refusSession } = await admin.rpc('prendre_session_debat', {
+    p_debat: debat.id,
+  })
+  if (refusSession) throw refusSession
+  for (const [index, texte] of tours.entries()) {
+    const { error: refusTour } = await admin.rpc('enregistrer_tour', {
+      p_debat: debat.id,
+      p_numero: index + 1,
+      p_locuteur: index % 2 === 0 ? 'utilisateur' : 'retor',
+      p_texte: texte,
+      p_duree_s: Math.round(texte.split(' ').length / 2.4),
+      p_session: sessionDebat,
+    })
+    if (refusTour) throw refusTour
+  }
+  const { error: refusCloture } = await admin.rpc('cloturer_debat', {
+    p_debat: debat.id,
+    p_issue: 'terminee',
+    p_session: sessionDebat,
+  })
+  if (refusCloture) throw refusCloture
+  const { error: refusJob } = await admin.from('jobs').insert({
+    type: 'debriefer_debat',
+    charge: { debat_id: debat.id },
+    cle_idempotence: `debrief:${debat.id}`,
+  })
+  if (refusJob) throw refusJob
+  const debut = Date.now()
+  for (;;) {
+    const { data } = await client.from('debats').select('debrief').eq('id', debat.id).single()
+    if (data?.debrief) {
+      console.log(`débat ${debat.id} : ${data.debrief.verdict?.vainqueur ?? 'sans verdict'}`)
+      return
+    }
+    if (Date.now() - debut > ATTENTE_MAX_MS) throw new Error(`débat ${debat.id} : pas de débrief`)
+    await new Promise((r) => setTimeout(r, 3000))
+  }
+}
+
+if (process.argv.includes('--debats')) {
+  for (const debat of DEBATS) await tenirUnDebat(debat)
+  process.exit(0)
 }
 
 try {

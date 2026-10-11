@@ -538,6 +538,8 @@ onboarding answers, a first recording and one challenge recording, spoken by the
 voice and analysed by the deployed server. On the simulator, « J'ai déjà un compte », that address,
 then the six digits printed by `node supabase/tests/compte-ecrans.mjs --code` (the address
 receives no e-mail; the code comes from the admin API). `--supprimer` deletes the account.
+`--debats` adds two face-à-face held in text (one the person wins, one Rétor wins), closed as the
+server closes them and debriefed by the deployed worker, so E4 can be looked at without a microphone.
 
 ### Seeing it rendered, when layout is in question
 

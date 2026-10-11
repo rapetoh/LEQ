@@ -1671,6 +1671,40 @@ publication temps réel, l'application recharge dès qu'une ligne change, mesur�
 les deux au retour au premier plan). Configuration : chaque réglage dans les mots de Rebecca, 25
 mots béquilles. **Build 49 est envoyé.** Prochain numéro : 50.
 
+## Le débrief du face-à-face dit qui gagne, et pourquoi (2026-10-11)
+
+Rebecca, après avoir essayé : le débrief « montre juste les textes, pas l'analyse », et rien ne dit
+si on a gagné ou perdu. Elle avait raison. Les quatre débats terminés avaient bien un débrief, mais
+le modèle avait pour consigne de citer « les moments qui ont compté » : la note se lisait comme la
+transcription rejouée, sans dire ce qui avait marché ni pourquoi. La maquette (E4) demandait déjà
+plus : chaque moment titré, cité, expliqué, puis un levier.
+
+- **Le verdict de l'analyse** : toi, Rétor ou égalité, avec la raison en une phrase, sous les deux
+  côtés de la table et une couronne sur le vainqueur. Jugé sur le texte seul : arguments restés
+  debout, objections laissées sans réponse, thèse tenue ou lâchée ; l'obstination de Rétor ne
+  compte pas pour lui. Pas de verdict sous deux tours de la personne. C'est une décision à moi :
+  aucun document ne demandait de vainqueur pour le face-à-face, Rebecca l'a demandé.
+- **Une phrase sur l'ensemble, puis deux ou trois moments** : « Une force » ou « À reprendre », un
+  titre, les mots cités avec le tour d'où ils viennent, et pourquoi ils comptent. Toucher un moment
+  ouvre le débat à ce tour, éclairé. Puis le levier, titré, et le pont vers Rebecca.
+- **Une citation est vérifiée avant d'être écrite** (`apps/serveur/src/debat/debrief.ts`) : elle
+  doit être dans le tour indiqué, ou dans un autre tour qui la contient vraiment, sinon le moment
+  tombe. Les phrases du modèle passent par les formes interdites de docs/STRINGS.md, une réécriture
+  puis le tri ; les citations en sont exemptes, ce sont les mots de la personne ou de Rétor.
+- **gpt-4.1** écrit le débrief (Rétor reste sur gpt-4.1-mini) : environ 1 500 jetons entrants et
+  400 sortants par débat, moins d'un centime. Essayé sur deux débats inventés avant d'être
+  branché ; le premier essai reprochait une concession à laquelle la personne avait répondu au
+  tour suivant, d'où la règle « tout ce que tu affirmes doit être vrai au regard de toute la
+  transcription ».
+- **Les anciens builds lisent toujours une note** : la ligne garde `moments` (une phrase par moment)
+  et `axe`, que le build 49 affiche comme avant.
+
+Vérifié : serveur déployé (version 58) ; `node supabase/tests/compte-ecrans.mjs --debats` tient deux
+débats par écrit sur le compte de test, le serveur déployé les débriefe (un gagné, un perdu) ; les
+deux écrans parcourus sur le simulateur iOS 27, la citation touchée ouvre le bon tour ; le build 49
+affiche la note simple sans erreur. Le Metro du port 8082 servait des fichiers périmés depuis le
+matin (son observateur avait manqué les changements du jour) : relancé avec `--clear`.
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites sont levées sur le projet hébergé pour
