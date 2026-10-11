@@ -1777,6 +1777,17 @@ liste : aucun « euh » n'avait jamais été compté, dans aucune prise. La tran
 consigne écrite comme on parle, et le moteur lit toute graphie de l'hésitation comme « euh ».
 Vérifié : une prise avec hésitations les garde, une prise propre reste propre.
 
+**Une semaine de l'Arène peut avoir un prix.** `sujets_arene.prix` (ce que gagne la première
+place) et le règlement, un réglage que Rebecca écrit (`reglement_concours`). L'application montre
+le prix sur la carte de la semaine et sur son podium seulement quand le règlement existe, avec le
+lien vers lui et la phrase de la règle 5.3 d'Apple. `gagnant_semaine_arene()` donne à Rebecca le
+prénom et l'adresse de la première place. La saisie du prix et du règlement dans l'espace
+d'administration est dans le parcours des pages de la session leq-a5.
+
+**Build 51 est envoyé** (les jeux, et l'exercice de rattrapage qui change à chaque défi). Prochain
+numéro : 52, qui portera le prix de la semaine dans l'application. Le drapeau `jeux` reste éteint :
+il s'allume quand Roch a dit oui au parcours qui suit la banque et que build 51 est installé.
+
 **Hors de mon périmètre aujourd'hui** (session leq-a5, avec Roch) : la dictée de Rebecca sur
 toutes les pages de contenu, les défis dictés avec questions de relance, « Proposer » sur les
 sujets et les thèses. La suite de pgTAP `serie_points.sql` échoue sur « more than one row returned

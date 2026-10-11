@@ -104,7 +104,9 @@ provisional stand-ins and are marked `provisoire`.
   user-facing string in French.
 - Tracking documents are updated in the same commit as the code they describe.
 - Secrets never enter git. Only `.env.example` files are committed.
-- Two inputs do not exist yet and are never invented: Rebecca's grid and the path generator rules.
-  Where code needs one, a clearly named stub stands in and the workspace README says so. The
-  speech-to-text provider (OpenAI, ADR-011) and the cost of a debate (measured on 2026-09-13,
-  docs/STATUS.md) were the other two, and are settled.
+- Two inputs are Rebecca's and are never decided by the code: her grid and the path generator
+  rules. Where code needs one, a clearly named stub stands in and the workspace README says so.
+  Since 2026-10-11 the assistant may **draft** a whole grid for her on her request (a blank page
+  was why the grid stayed missing for a month); a draft is never saved or published by the code,
+  she corrects it and publishes it herself. The speech-to-text provider (OpenAI, ADR-011) and the
+  cost of a debate (measured on 2026-09-13, docs/STATUS.md) were the other two, and are settled.
