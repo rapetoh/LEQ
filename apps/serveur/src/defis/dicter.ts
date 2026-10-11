@@ -568,7 +568,15 @@ export async function relireBrouillon<R extends { brouillon: BrouillonDefi }>(
   let relu: Record<string, unknown>
   try {
     relu = await relecteur.relire(jeu)
-  } catch {
+  } catch (erreur) {
+    // The draft stays as written; the line says why the reading did not happen.
+    console.warn(
+      JSON.stringify({
+        level: 'warn',
+        msg: 'relecture du jeu impossible',
+        detail: erreur instanceof Error ? erreur.message.slice(0, 300) : String(erreur),
+      }),
+    )
     return intact
   }
 
