@@ -1728,6 +1728,9 @@ aujourd'hui : sans grille, toute prise analysée valide l'étape, donc personne 
 - **« Dicter des exercices »** : Rebecca parle ou écrit comme en séance, chaque exercice revient en
   brouillon qu'elle corrige, garde ou écarte ; ce qui n'est pas un exercice revient cité. Ce qu'elle
   garde est enregistré validé. Essayé sur le serveur déployé, rien enregistré.
+- **Filtrer et chercher** (Roch : la liste se lisait mal) : « Toutes », « Sans exercice »,
+  « Avec exercice » avec leur nombre, une recherche sur compétence, exercice et défi ; une
+  compétence sans exercice tient sur une carte courte.
 - **Une seule route pour l'assistant** : `POST /admin-api/assistant/:operation` (règles, exercices,
   et la grille de l'autre session), en flux pour qu'un brouillon long ne coupe pas derrière le proxy
   de Fly. La saisie au micro est un composant partagé de l'admin.
