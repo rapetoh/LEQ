@@ -15,7 +15,7 @@ describe('validerFormule', () => {
       nom: 'Atelier',
       etapes_par_jour: '0',
       debats_par_mois: '20',
-      duree_debat_s: '480',
+      duree_debat_min: '8',
       acces_communaute: true,
       produit_store: 'leq_atelier_mensuel',
     })
@@ -38,11 +38,11 @@ describe('validerFormule', () => {
       ...saisieFormuleVierge(1),
       cle: 'Premium',
       nom: 'Premium',
-      duree_debat_s: '0',
+      duree_debat_min: '0',
     })
     expect(resultat.ok).toBe(false)
     if (!resultat.ok)
-      expect(resultat.erreurs).toMatchObject({ cle: 'cle', duree_debat_s: 'positif' })
+      expect(resultat.erreurs).toMatchObject({ cle: 'cle', duree_debat_min: 'positif' })
   })
 
   it('leaves the store product empty for a tier nobody buys', () => {

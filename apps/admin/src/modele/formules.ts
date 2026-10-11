@@ -1,8 +1,12 @@
 // Pure model of the tiers Rebecca edits (docs/DATA-MODEL.md, `formules`). No I/O here.
 //
-// A tier is a row: what it gives per day, per month, per debate, whether it opens the
-// community, and which store product sells it. A third tier is one more row (meeting of
-// 12 September 2026). Prices are not here: they live in the stores.
+// A tier is a row: what it gives per day, per month and per debate. A third tier is one more
+// row (meeting of 12 September 2026). Prices are not here: they live in the stores.
+//
+// Rebecca sees the name, the position, the three rights and the switch. The key is written
+// from the name, the store product is set when payments are wired, and the community switch
+// opened nothing that exists: none of the three is hers to type, so the form carries them
+// through untouched (2026-10-11).
 import { FORMULE_PAR_DEFAUT, FormuleDetailSchema, type FormuleDetail } from '@leq/domaine'
 import type { CodeErreur, Erreurs, ResultatValidation } from './defis'
 
@@ -15,7 +19,8 @@ export type SaisieFormule = {
   ordre: string
   etapes_par_jour: string
   debats_par_mois: string
-  duree_debat_s: string
+  /** In minutes, as people count a debate; stored in seconds. */
+  duree_debat_min: string
   acces_communaute: boolean
   produit_store: string
   actif: boolean
@@ -28,7 +33,7 @@ export function saisieFormuleVierge(ordre: number): SaisieFormule {
     ordre: String(ordre),
     etapes_par_jour: '0',
     debats_par_mois: '0',
-    duree_debat_s: '180',
+    duree_debat_min: '3',
     acces_communaute: false,
     produit_store: '',
     actif: true,
@@ -42,7 +47,7 @@ export function saisieDepuisFormule(f: FormuleDetail): SaisieFormule {
     ordre: String(f.ordre),
     etapes_par_jour: String(f.etapes_par_jour),
     debats_par_mois: String(f.debats_par_mois),
-    duree_debat_s: String(f.duree_debat_s),
+    duree_debat_min: String(Number((f.duree_debat_s / 60).toFixed(2))).replace('.', ','),
     acces_communaute: f.acces_communaute,
     produit_store: f.produit_store ?? '',
     actif: f.actif,
@@ -75,6 +80,15 @@ function entier(
   return { ok: true, valeur: n }
 }
 
+function minutes(texte: string): { ok: true; valeur: number } | { ok: false; code: CodeErreur } {
+  const propre = texte.trim().replace(',', '.')
+  if (propre === '') return { ok: false, code: 'requis' }
+  const n = Number(propre)
+  if (!Number.isFinite(n)) return { ok: false, code: 'nombre' }
+  if (n <= 0) return { ok: false, code: 'positif' }
+  return { ok: true, valeur: n }
+}
+
 /** Zero means "no limit" for the steps and "none" for the debates; the speaking time is never zero. */
 export function validerFormule(saisie: SaisieFormule): ResultatValidation<FormuleDetail> {
   const erreurs: Erreurs = {}
@@ -88,8 +102,8 @@ export function validerFormule(saisie: SaisieFormule): ResultatValidation<Formul
   if (!etapes.ok) erreurs.etapes_par_jour = etapes.code
   const debats = entier(saisie.debats_par_mois, 0)
   if (!debats.ok) erreurs.debats_par_mois = debats.code
-  const duree = entier(saisie.duree_debat_s, 1)
-  if (!duree.ok) erreurs.duree_debat_s = duree.code
+  const duree = minutes(saisie.duree_debat_min)
+  if (!duree.ok) erreurs.duree_debat_min = duree.code
   if (!ordre.ok || !etapes.ok || !debats.ok || !duree.ok || Object.keys(erreurs).length > 0) {
     return { ok: false, erreurs }
   }
@@ -99,7 +113,7 @@ export function validerFormule(saisie: SaisieFormule): ResultatValidation<Formul
     ordre: ordre.valeur,
     etapes_par_jour: etapes.valeur,
     debats_par_mois: debats.valeur,
-    duree_debat_s: duree.valeur,
+    duree_debat_s: Math.round(duree.valeur * 60),
     acces_communaute: saisie.acces_communaute,
     produit_store: saisie.produit_store.trim() || null,
     actif: saisie.actif,

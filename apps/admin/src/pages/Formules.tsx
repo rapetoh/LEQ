@@ -124,8 +124,6 @@ function Ligne({ formule, onModifier }: { formule: FormuleDetail; onModifier: ()
     formule.debats_par_mois === 0 ? f.debatsAucun : f.debats(formule.debats_par_mois),
     f.duree(formule.duree_debat_s),
   ]
-  if (formule.acces_communaute) details.push(f.communaute)
-  if (formule.produit_store) details.push(formule.produit_store)
   return (
     <div className={`${styles.ligne} ${formule.actif ? '' : styles.ligneInactive}`}>
       <span className={styles.ordre}>{formule.ordre}</span>
@@ -134,7 +132,6 @@ function Ligne({ formule, onModifier }: { formule: FormuleDetail; onModifier: ()
         <p className={styles.detail}>{details.join(' · ')}</p>
       </div>
       <div className={styles.badges}>
-        <span className={styles.badge}>{formule.cle}</span>
         {formule.actif ? null : (
           <span className={styles.badgeInactif}>{fr.banques.badges.inactif}</span>
         )}
@@ -164,16 +161,14 @@ function FormulaireFormule({
   const id = useId()
   const [saisie, setSaisie] = useState<SaisieFormule>(initiale)
   const [erreurs, setErreurs] = useState<Erreurs>({})
-  const [cleTouchee, setCleTouchee] = useState(!creation)
-  const c = fr.banques.champs
   const f = fr.formules.champs
   const parDefaut = !creation && initiale.cle === FORMULE_PAR_DEFAUT
 
   function changer<K extends keyof SaisieFormule>(champ: K, valeur: SaisieFormule[K]) {
     setSaisie((courante) => {
       const suivante = { ...courante, [champ]: valeur }
-      // The key follows the name until Rebecca writes one of her own.
-      if (champ === 'nom' && !cleTouchee) suivante.cle = cleDepuisNom(String(valeur))
+      // The key is written from the name when the tier is created, and never shown.
+      if (champ === 'nom' && creation) suivante.cle = cleDepuisNom(String(valeur))
       return suivante
     })
     setErreurs((courantes) => {
@@ -212,20 +207,7 @@ function FormulaireFormule({
             aria-invalid={erreurs.nom ? 'true' : undefined}
           />
         </Champ>
-        <Champ id={`${id}-cle`} libelle={c.cle} aide={f.cleAide} erreur={erreur('cle')}>
-          <input
-            id={`${id}-cle`}
-            className="champ champ-mono"
-            value={saisie.cle}
-            disabled={!creation}
-            onChange={(e) => {
-              setCleTouchee(true)
-              changer('cle', e.target.value)
-            }}
-            aria-invalid={erreurs.cle ? 'true' : undefined}
-          />
-        </Champ>
-        <Champ id={`${id}-ordre`} libelle={f.ordre} erreur={erreur('ordre')}>
+        <Champ id={`${id}-ordre`} libelle={f.ordre} aide={f.ordreAide} erreur={erreur('ordre')}>
           <Nombre
             id={`${id}-ordre`}
             valeur={saisie.ordre}
@@ -265,50 +247,28 @@ function FormulaireFormule({
           id={`${id}-duree`}
           libelle={f.duree}
           aide={f.dureeAide}
-          erreur={erreur('duree_debat_s')}
+          erreur={erreur('duree_debat_min')}
         >
           <Nombre
             id={`${id}-duree`}
-            valeur={saisie.duree_debat_s}
-            unite="s"
-            invalide={Boolean(erreurs.duree_debat_s)}
-            onChange={(v) => changer('duree_debat_s', v)}
+            valeur={saisie.duree_debat_min}
+            unite={f.minutes}
+            invalide={Boolean(erreurs.duree_debat_min)}
+            onChange={(v) => changer('duree_debat_min', v)}
           />
         </Champ>
-      </div>
-      <Champ id={`${id}-produit`} libelle={f.produit} aide={f.produitAide}>
-        <input
-          id={`${id}-produit`}
-          className="champ champ-mono"
-          value={saisie.produit_store}
-          onChange={(e) => changer('produit_store', e.target.value)}
-        />
-      </Champ>
-      <div className={styles.interrupteurLigne}>
-        <Interrupteur
-          id={`${id}-communaute`}
-          actif={saisie.acces_communaute}
-          libelle={f.communaute}
-          onChange={(v) => changer('acces_communaute', v)}
-        />
-        <div>
-          <label htmlFor={`${id}-communaute`} className="etiquette" style={{ marginBottom: 0 }}>
-            {f.communaute}
-          </label>
-          <p className={styles.aide}>{f.communauteAide}</p>
-        </div>
       </div>
       <div className={styles.interrupteurLigne}>
         <Interrupteur
           id={`${id}-actif`}
           actif={saisie.actif}
-          libelle={c.actif}
+          libelle={f.actif}
           disabled={parDefaut}
           onChange={(v) => changer('actif', v)}
         />
         <div>
           <label htmlFor={`${id}-actif`} className="etiquette" style={{ marginBottom: 0 }}>
-            {c.actif}
+            {f.actif}
           </label>
           <p className={styles.aide}>{parDefaut ? f.actifParDefaut : f.actifAide}</p>
         </div>
