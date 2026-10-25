@@ -1950,9 +1950,14 @@ cadratin, licence OFL jointe), chargées par `app/_layout.tsx` sous les mêmes n
 recognizer », le modèle local du simulateur manque) : le chemin des mots a été vu une fois de bout
 en bout sur le simulateur et SpeechAnalyzer sur le Mac ; le téléphone de Roch tranchera.
 
-Suite : « En direct », chapitre 1, jouable (le plateau, le public, le chat, six séquences, le
-résultat avec la raison, « Rejouer »), avec de vrais personnages et du son ; puis un build pour
-que Roch et Rebecca y jouent.
+**Build 54 envoyé** (2026-10-24, 21 h 40 heure de Roch, Organizer, « Upload completed with
+warnings », l'archive dit « Uploaded »), archivé depuis un worktree à `e19a75c` avec
+`EXPO_USE_PRECOMPILED_MODULES=0`. Il porte l'onglet « Jeux » et les six segments d'« En direct »,
+à côté de « Défis ». À voir sur le téléphone : les mots par SpeechAnalyzer dans l'app (« Sans
+béquille », « Le prompteur »), le son et les vibrations. Prochain numéro : 55.
+
+Suite : ce que Roch et Rebecca diront en jouant au build 54 ; puis « Jeux » à la place de
+« Défis », l'accueil dans le même esprit, le « euh » par phrase, les chapitres 2 et 3.
 
 ## Next
 
