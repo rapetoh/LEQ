@@ -209,16 +209,19 @@ export function ChatDirect({ messages }: { messages: readonly MessageChat[] }) {
   return (
     <View style={styles.chat} pointerEvents="none">
       {visibles.map((m, i) => (
+        // The entrance animates the outer view; the fading of older lines sits on the inner one,
+        // so the two never fight over the same opacity.
         <Animated.View
           key={m.id}
           entering={FadeInDown.duration(220)}
           layout={LinearTransition.duration(180)}
-          style={[styles.message, { opacity: 0.45 + (0.55 * (i + 1)) / visibles.length }]}
         >
-          <Text style={styles.messageTexte} numberOfLines={2}>
-            <Text style={[styles.messageNom, { color: couleurNom(m.nom) }]}>{`${m.nom}  `}</Text>
-            <Text style={m.ton === 'mal' ? styles.messageMal : undefined}>{m.texte}</Text>
-          </Text>
+          <View style={[styles.message, { opacity: 0.45 + (0.55 * (i + 1)) / visibles.length }]}>
+            <Text style={styles.messageTexte} numberOfLines={2}>
+              <Text style={[styles.messageNom, { color: couleurNom(m.nom) }]}>{`${m.nom}  `}</Text>
+              <Text style={m.ton === 'mal' ? styles.messageMal : undefined}>{m.texte}</Text>
+            </Text>
+          </View>
         </Animated.View>
       ))}
     </View>

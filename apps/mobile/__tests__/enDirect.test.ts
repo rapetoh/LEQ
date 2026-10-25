@@ -98,6 +98,7 @@ describe('resultat', () => {
       pausesReussies: 0,
       partVolumeVert: 1,
       texteLu: false,
+      motsEntendus: true,
     })
     expect(r).toMatchObject({ gagne: true, etoiles: 3, pire: null })
   })
@@ -113,6 +114,7 @@ describe('resultat', () => {
       pausesReussies: 0,
       partVolumeVert: 1,
       texteLu: false,
+      motsEntendus: true,
     })
     expect(r.gagne).toBe(false)
     expect(r.etoiles).toBe(0)
@@ -137,5 +139,21 @@ describe('Chat', () => {
     const [m] = chat.reagir([{ type: 'bequille', mot: 'du coup', total: 3 }])
     expect(m?.texte).toContain('du coup')
     expect(m?.texte).toContain('3')
+  })
+})
+
+describe('resultat, words not heard', () => {
+  it('does not give a goal about words when the phone heard none', () => {
+    const r = resultat(CHAPITRE_1[4]!, {
+      spectateurs: 1300,
+      pertes: [],
+      bequilles: 0,
+      pausesReussies: 0,
+      partVolumeVert: 1,
+      texteLu: false,
+      motsEntendus: false,
+    })
+    expect(r.objectifs[0]).toMatchObject({ atteint: false })
+    expect(r.motsManquants).toBe(true)
   })
 })

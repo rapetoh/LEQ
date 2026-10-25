@@ -16,6 +16,11 @@ export interface Bilan {
   partVolumeVert: number
   /** The whole prompter text read before the jingle. */
   texteLu: boolean
+  /**
+   * False when the segment counts words and none came back while the person spoke: the phone
+   * could not recognise them, and a goal about words is then not given for nothing.
+   */
+  motsEntendus: boolean
 }
 
 export interface Resultat {
@@ -26,6 +31,8 @@ export interface Resultat {
   objectifs: { objectif: Objectif; atteint: boolean }[]
   /** The loss that cost the most viewers, if one cost at least 20. */
   pire: Moment | null
+  /** The segment needed words and the phone heard none. */
+  motsManquants: boolean
 }
 
 export function objectifAtteint(objectif: Objectif, bilan: Bilan): boolean {
@@ -33,11 +40,11 @@ export function objectifAtteint(objectif: Objectif, bilan: Bilan): boolean {
     case 'aucunBlanc':
       return !bilan.pertes.some((m) => m.cause === 'blanc')
     case 'aucuneBequille':
-      return bilan.bequilles === 0
+      return bilan.motsEntendus && bilan.bequilles === 0
     case 'spectateurs':
       return bilan.spectateurs >= objectif.min
     case 'texteLu':
-      return bilan.texteLu
+      return bilan.motsEntendus && bilan.texteLu
     case 'pauses':
       return bilan.pausesReussies >= objectif.min
     case 'volumeVert':
@@ -61,5 +68,6 @@ export function resultat(segment: Segment, bilan: Bilan): Resultat {
     depart: segment.depart,
     objectifs,
     pire: pire && pire.perte >= 20 ? pire : null,
+    motsManquants: !bilan.motsEntendus,
   }
 }

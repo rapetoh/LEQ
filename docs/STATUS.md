@@ -1933,6 +1933,23 @@ rien à l'écran ne réagit à la voix pendant qu'elle parle. Le parti pris, éc
   2026-10-24 vers 3 h). Si c'est le compte de production, l'analyse des prises, le face-à-face et
   les dictées de Rebecca sont à l'arrêt jusqu'à la recharge.
 
+**« En direct » jouable (2026-10-24, soir).** L'onglet « Jeux » (à côté de « Défis » tant que le
+jeu n'est pas validé), le conducteur du chapitre 1, et un segment de bout en bout : compte à
+rebours sur le micro ouvert, lumière rouge, public qui monte et part selon la voix, chat, alerte
+de blanc, résultat qui nomme le moment qui a coûté le plus, « Rejouer ». L'animatrice ouvre la
+bouche à chaque syllabe de la personne (vérifié image par image sur le simulateur). Un segment qui
+compte des mots et n'en a entendu aucun ne donne pas l'objectif sur les mots et le dit.
+
+**La police n'avait pas l'espace fine.** Manrope n'a pas de glyphe pour l'espace fine insécable
+(U+202F) que la règle 12 de STRINGS.md met avant « ? » et dans les « » : iOS la dessinait parfois
+sans largeur (« 1150 », « «du coup» »), sur tous les écrans de l'app. Les quatre graisses sont
+désormais embarquées dans `apps/mobile/assets/polices` avec l'espace fine ajoutée (un huitième de
+cadratin, licence OFL jointe), chargées par `app/_layout.tsx` sous les mêmes noms.
+
+**Le simulateur ne reconnaît plus les mots** après une première fois (« Failed to initialize
+recognizer », le modèle local du simulateur manque) : le chemin des mots a été vu une fois de bout
+en bout sur le simulateur et SpeechAnalyzer sur le Mac ; le téléphone de Roch tranchera.
+
 Suite : « En direct », chapitre 1, jouable (le plateau, le public, le chat, six séquences, le
 résultat avec la raison, « Rejouer »), avec de vrais personnages et du son ; puis un build pour
 que Roch et Rebecca y jouent.

@@ -1,10 +1,4 @@
-import {
-  Manrope_500Medium,
-  Manrope_600SemiBold,
-  Manrope_700Bold,
-  Manrope_800ExtraBold,
-  useFonts,
-} from '@expo-google-fonts/manrope'
+import { useFonts } from 'expo-font'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { Stack, useRouter, type ErrorBoundaryProps } from 'expo-router'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
@@ -81,11 +75,14 @@ const stylesErreur = StyleSheet.create({
 })
 
 export default function RacineLayout() {
+  // Manrope as published, plus the French fine space (U+202F, U+2009) it lacks: without it iOS
+  // drew « 1 150 » as « 1150 » and « du coup » without its spaces (2026-10-24,
+  // assets/polices/OFL.txt, docs/STRINGS.md rule 12).
   const [policesChargees, erreurPolices] = useFonts({
-    Manrope_500Medium,
-    Manrope_600SemiBold,
-    Manrope_700Bold,
-    Manrope_800ExtraBold,
+    Manrope_500Medium: require('../../assets/polices/Manrope_500Medium.ttf'),
+    Manrope_600SemiBold: require('../../assets/polices/Manrope_600SemiBold.ttf'),
+    Manrope_700Bold: require('../../assets/polices/Manrope_700Bold.ttf'),
+    Manrope_800ExtraBold: require('../../assets/polices/Manrope_800ExtraBold.ttf'),
   })
 
   // A font failure must not block the app: the system font takes over.

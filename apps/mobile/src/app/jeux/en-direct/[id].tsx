@@ -570,6 +570,9 @@ function Fin({
           ? t('jeux.enDirect.resultat.gain', { n: nombreEntier(ecart) })
           : t('jeux.enDirect.resultat.perte', { n: nombreEntier(-ecart) })}
       </Text>
+      {resultat.motsManquants ? (
+        <Text style={styles.note}>{t('jeux.enDirect.resultat.motsManquants')}</Text>
+      ) : null}
       {resultat.pire ? (
         <View style={styles.moment}>
           <Text style={styles.momentTexte}>{phraseMoment(resultat.pire)}</Text>

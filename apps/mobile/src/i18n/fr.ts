@@ -479,6 +479,8 @@ export const fr = {
         gain: '+{{n}} depuis le début',
         perte: '{{n}} partis en route',
         personne: "Personne n'est parti.",
+        motsManquants:
+          "Les mots n'ont pas été reconnus pendant ce segment. Les objectifs sur les mots ne comptent pas cette fois.",
         moments: {
           blanc: 'À {{temps}}, {{duree}} s de blanc : {{n}} spectateurs partis.',
           bequille: 'À {{temps}}, « {{mot}} » : {{n}} spectateurs partis.',

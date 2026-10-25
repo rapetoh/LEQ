@@ -38,6 +38,7 @@ export class Direct {
   private sautesVus = 0
   private lecture: Lecture | null = null
   private texteMotsCles: string[]
+  private motsRecus = false
 
   constructor(
     private readonly segment: Segment,
@@ -65,12 +66,19 @@ export class Direct {
     })
   }
 
+  private besoinDeMots(): boolean {
+    return this.texte !== null || this.compteur !== null
+  }
+
   /** Opens the microphone. The countdown runs on it: the first 0.3 s learn the room. */
   async ouvrir(surInterruption: () => void): Promise<void> {
     await this.micro.demarrer({
-      mots: this.texte !== null || this.compteur !== null,
+      mots: this.besoinDeMots(),
       motsCles: this.texteMotsCles,
-      surTexte: (texte: TexteReconnu) => this.suivi.recevoir(texte),
+      surTexte: (texte: TexteReconnu) => {
+        if (texte.mots.length > 0) this.motsRecus = true
+        this.suivi.recevoir(texte)
+      },
       surInterruption,
     })
   }
@@ -149,6 +157,8 @@ export class Direct {
       pausesReussies: this.pausesReussies,
       partVolumeVert: this.paroleS > 0 ? this.vertS / this.paroleS : 0,
       texteLu: lecture !== null && lecture.position >= lecture.lus.length - 1,
+      // A segment without words always « hears » them; one that counts words needs at least one.
+      motsEntendus: !this.besoinDeMots() || this.motsRecus || this.paroleS < 4,
     }
   }
 
