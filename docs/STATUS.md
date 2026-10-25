@@ -1594,6 +1594,7 @@ ne menait nulle part, après que je lui avais dit l'application construite. Cons
 départ et un défi analysés par le serveur déployé.
 
 Corrigé :
+
 - **Connexion par e-mail sur un nouveau téléphone** : « J'ai déjà un compte » attachait l'adresse au
   profil anonyme du téléphone, ce que Supabase refuse pour une adresse déjà inscrite. Personne
   inscrit par e-mail ne pouvait revenir, et l'écran accusait la connexion. Le code de connexion
@@ -1610,6 +1611,7 @@ Corrigé :
 - « Tes réponses personnalisent ton retour » était faux : elles construisent le parcours.
 
 Ce qui reste, et à qui :
+
 - **Rebecca** : de nouveaux sujets d'Arène (les quatre provisoires sont épuisés depuis le
   2026-10-10 03:05, l'Arène est vide), sa grille (sans elle, pas de note ni de vainqueur de duel),
   valider ses défis (« Consigne provisoire » partout), ses récompenses, sa photo à la place du « R ».
@@ -1899,6 +1901,41 @@ par ce qu'on y fait (`apps/admin/src/navigation.ts`, une seule liste pour le men
 le chemin). Au-dessus de la page : le chemin, et « Aller à une page » (⌘K). Sous 900 px, le menu
 est un tiroir. Vérifié à 1440, 1100, 768 et 390 px, sans défilement horizontal sur l'accueil, la
 configuration, les utilisateurs, les exercices et les défis.
+
+## Les jeux : la voix devient la manette (2026-10-24)
+
+Réunion avec Rebecca : les défis partent dans sa communauté, l'onglet devient « Jeux », et le
+mot qui revient est « gamifier ». Roch : la gamification est à -5/10, et le fait que Rebecca le
+redise après qu'on l'a « fait » prouve que ce n'est pas réglé. Ce que le code montrait : trois
+jeux sur cinq se jouent au doigt, les deux autres sont une prise jugée après coup, aucun son,
+rien à l'écran ne réagit à la voix pendant qu'elle parle. Le parti pris, écrit dans
+`docs/JEUX.md` : la voix est la manette, en direct, devant un public qui réagit.
+
+- **Ce que le téléphone entend, mesuré sur de la parole réelle** (interviews de France Culture,
+  Whisper comme référence) : parole et silence (86 % d'accord), volume, hauteur et mélodie à
+  10 ms près ; chaque mot par Apple sur le téléphone, 0,1 à 0,2 s après qu'il est dit. Le « euh »
+  ne s'entend pas en direct (Apple ne l'écrit jamais, sa forme ressemble à n'importe quelle
+  syllabe) : il se juge par phrase, par Whisper, environ 2 s après. Les chiffres sont dans
+  `docs/JEUX.md`.
+- **Le moteur d'écoute** : `apps/mobile/src/services/ecoute.ts` (pur, 9 tests sur des signaux
+  connus), `mots.ts` (les mots, les expressions à attraper, le prompteur, 8 tests), `microJeu.ts`
+  (le micro d'un jeu : rien n'est écrit, rien ne quitte le téléphone).
+- **Le module natif** `apps/mobile/modules/leq-ecoute` : SpeechAnalyzer d'Apple (iOS 26+), et
+  l'ancien SFSpeechRecognizer sur le téléphone ailleurs. SpeechAnalyzer ne tourne jamais sur le
+  simulateur (« 0 langues ») ; l'ancien, si. Vérifié sur le simulateur avec une voix jouée par
+  le haut-parleur du Mac : phrases et pauses aux bons endroits, et « pour moi la vie idéale c'est
+  une ville ou en fait on peut tout faire à pied… ». Nouveau texte d'autorisation iOS :
+  « Pour reconnaître tes mots pendant les jeux. »
+- **Expo 57.0.27 → 57.0.31.** Xcode 27.1 (Swift 6.4, installé le 2026-10-18) ne compilait plus
+  rien qui importe ExpoModulesCore ; `expo-modules-jsi` 57.1.3 (21 octobre) le corrige. Le build
+  54 aurait échoué de toute façon.
+- **Bloqué chez Roch : le compte OpenAI n'a plus de crédit** (« credit_balance_exhausted », vu le
+  2026-10-24 vers 3 h). Si c'est le compte de production, l'analyse des prises, le face-à-face et
+  les dictées de Rebecca sont à l'arrêt jusqu'à la recharge.
+
+Suite : « En direct », chapitre 1, jouable (le plateau, le public, le chat, six séquences, le
+résultat avec la raison, « Rejouer »), avec de vrais personnages et du son ; puis un build pour
+que Roch et Rebecca y jouent.
 
 ## Next
 

@@ -6,6 +6,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { Titre } from '@/components/ui/Titre'
 import { AudioDebat } from '@/services/debatAudio'
+import { MicroJeu } from '@/services/microJeu'
+import { LeqEcoute } from '../../modules/leq-ecoute'
+import { SuiviMots } from '@/services/mots'
 import { enregistrement } from '@/services/enregistrement'
 import { demanderMicro, lireEtatMicro } from '@/services/micro'
 import { useTheme } from '@/theme/ThemeProvider'
@@ -16,6 +19,7 @@ import { espaces, typographie } from '@/theme/tokens'
 // encoder refusing 16 kHz on 2026-09-11. No route links to it.
 
 const DUREE_TEST_MS = 3000
+const DUREE_JEU_MS = 15000
 // 2400 samples of 16-bit silence, one chunk of Rétor's voice at 24 kHz.
 const SILENCE_BASE64 = btoa(String.fromCharCode(...new Uint8Array(4800)))
 
@@ -77,6 +81,26 @@ export default function Diagnostic() {
         dire(
           trames > 0 ? 'OK : l’audio du face-à-face fonctionne' : 'ÉCHEC : aucune trame de micro',
         )
+
+        // The voice games' listening (2026-10-24): the engine on the microphone's frames, and
+        // the words when the phone can recognise them. Speak, or play a recording near the Mac.
+        dire(`jeu : module de mots ${LeqEcoute ? 'présent' : 'absent'}`)
+        if (LeqEcoute) dire(`jeu : français disponible ${String(await LeqEcoute.disponible())}`)
+        if (LeqEcoute) dire(`jeu : ${await LeqEcoute.etat()}`)
+        const micro = new MicroJeu()
+        const suivi = new SuiviMots()
+        micro.ecoute.surEvenement((e) => {
+          if (e.type !== 'syllabe') dire(`jeu : ${e.type} à ${e.t.toFixed(2)} s`)
+        })
+        await micro.demarrer({ surTexte: (texte) => suivi.recevoir(texte) })
+        dire(`jeu : écoute démarrée, mots ${micro.motsDisponibles ? 'oui' : 'non'}`)
+        await new Promise((r) => setTimeout(r, DUREE_JEU_MS))
+        const voix = micro.ecoute.etat()
+        await micro.arreter()
+        dire(
+          `jeu : parole ${voix.paroleS.toFixed(1)} s, niveau ${voix.volumeParoleDb?.toFixed(0) ?? '?'} dB, mélodie ${voix.melodieDemiTons?.toFixed(1) ?? '?'}`,
+        )
+        dire(`jeu : mots « ${suivi.texte()} »`)
       } catch (erreur) {
         dire(`ÉCHEC : ${erreur instanceof Error ? erreur.message : String(erreur)}`)
         await enregistrement.annuler().catch(() => undefined)

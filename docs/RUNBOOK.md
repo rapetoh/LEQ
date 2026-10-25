@@ -520,6 +520,14 @@ Three traps met in one evening, each looking like an app crash:
   its Release flavour and leaves no `Pods/React-Core-prebuilt/.last_build_configuration`, so the
   next Debug build assumes Debug and keeps Release. Write `Release` into that file and rebuild:
   the build phase then swaps back.
+- **Xcode 27.1 (Swift 6.4) refuses Expo 57.0.27** (« cannot find type '__ObjC::expo' in scope »
+  in `ExpoModulesJSI.swiftinterface`, then every Swift file importing `ExpoModulesCore`). Fixed by
+  Expo 57.0.31 with `expo-modules-jsi` 57.1.3 (2026-10-24). Simulator builds still use
+  `EXPO_USE_PRECOMPILED_MODULES=0` as below.
+- **The words of the games on the simulator.** SpeechAnalyzer is never available there, so the
+  module falls back to SFSpeechRecognizer, whose permission `simctl privacy` cannot grant: tap
+  « Allow » with `idb ui tap` (`~/Library/Python/3.9/bin/idb`). A voice played by the Mac's
+  speaker (`afplay`) reaches the simulator's microphone well enough for every check.
 - **Expo's precompiled Debug modules crash at launch** in `ExpoViewProps` (`EXC_BAD_ACCESS` in
   `Props::Props()`). For the simulator, compile them from source:
   `cd ios && EXPO_USE_PRECOMPILED_MODULES=0 pod install`, then
@@ -550,7 +558,6 @@ Taps without touching the Mac's screen (Roch may be using it): `idb` drives the 
 scrolls, and a swipe from x = 2 goes back. The « Open in LEQ? » sheet of a dev-client link is an
 element like any other, so `leq://expo-development-client/?url=http%3A%2F%2Flocalhost%3A8082`
 reloads the app on a fresh bundler without a click on the screen.
-
 
 Only layout faults need pixels: truncation, overflow, a line clamped mid-word. `simctl` does it
 without the GUI session, so it works while the Mac is locked:

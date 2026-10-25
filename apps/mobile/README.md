@@ -40,6 +40,15 @@ Store builds go through EAS cloud, never this Mac (macOS beta, see docs/RUNBOOK.
 - `src/services/identite.ts`: Sign in with Apple (`expo-apple-authentication`, a hashed nonce) and Google (`@react-native-google-signin/google-signin`), both native sheets, both ending in `supabase.auth.signInWithIdToken`. The Google client ids come from `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` and `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID`; without the web id the Google button is not rendered.
 - `src/services/usage.ts`: PostHog. A closed list of product events (`compter`), the person identified by their Supabase id from the root layout (`useIdentiteUsage`), nothing about the voice ever sent. Without `EXPO_PUBLIC_POSTHOG_KEY` every call is a no-op, which is the state of a test and of a fresh checkout.
 
+## The voice games (2026-10-24)
+
+The live listening of the games (`docs/JEUX.md`): `src/services/ecoute.ts` (speech, silences,
+volume, pitch, on every 10 ms of the microphone), `src/services/mots.ts` (the words, the
+expressions to catch, the prompter) and `src/services/microJeu.ts` (the game's microphone).
+The words come from a local native module, `modules/leq-ecoute`: Apple's SpeechAnalyzer on iOS 26
+and later, SFSpeechRecognizer on the device otherwise and on the simulator. A build made before
+the module exists has no words and the games say so; `leq://diagnostic` checks the whole chain.
+
 ## Not here yet
 
 RevenueCat and the offers screen's real prices (account awaited), crash reporting. The `CLAUDE.md` and `AGENTS.md` files come from the Expo template and document SDK 57 conventions; the LEQ rules are in `docs/`.

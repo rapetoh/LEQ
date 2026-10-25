@@ -14,7 +14,8 @@
         "NSMicrophoneUsageDescription": "Pour analyser ta prise de parole. L'enregistrement est effacé après l'analyse.",
         "CFBundleDevelopmentRegion": "fr",
         "CFBundleLocalizations": ["fr", "fr"],
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSSpeechRecognitionUsageDescription": "Pour reconnaître tes mots pendant les jeux."
       },
       "usesAppleSignIn": true,
       "buildNumber": "53"
