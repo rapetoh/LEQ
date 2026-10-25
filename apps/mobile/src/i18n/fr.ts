@@ -458,12 +458,6 @@ export const fr = {
         'Sur ce téléphone, les mots ne sont pas reconnus. Ce segment se joue sans eux.',
       microRefuse: 'Le micro est coupé pour LEQ. Active-le dans les réglages pour jouer.',
       ouvrirReglages: 'Ouvrir les réglages',
-      quitter: {
-        titre: 'Quitter le direct ?',
-        corps: 'Ce segment ne comptera pas.',
-        confirmer: 'Quitter',
-        annuler: 'Rester',
-      },
       interrompu: 'Un appel a coupé le micro. Le segment ne compte pas : tu peux le rejouer.',
       objectifs: {
         aucunBlanc: 'Aucun blanc',

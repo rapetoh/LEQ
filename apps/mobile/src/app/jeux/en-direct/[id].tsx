@@ -1,6 +1,6 @@
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Alert, Linking, Pressable, StyleSheet, Text, View } from 'react-native'
+import { Linking, Pressable, StyleSheet, Text, View } from 'react-native'
 import Animated, {
   FadeIn,
   FadeInDown,
@@ -302,25 +302,14 @@ function SegmentEnDirect({ seg }: { seg: Segment }) {
     }, 100)
   }, [seg, textes.texte, bouche, rebond, niveau, finir, lancerCoeurs])
 
+  // A segment lasts under a minute and replays in one tap: leaving asks nothing. A dialog
+  // would let the dead air run on behind it, which is how it was (2026-10-24, the simulator).
   const quitter = useCallback(() => {
-    if (phase !== 'compte' && phase !== 'direct') {
-      router.back()
-      return
-    }
-    Alert.alert(t('jeux.enDirect.quitter.titre'), t('jeux.enDirect.quitter.corps'), [
-      { text: t('jeux.enDirect.quitter.annuler'), style: 'cancel' },
-      {
-        text: t('jeux.enDirect.quitter.confirmer'),
-        style: 'destructive',
-        onPress: () => {
-          arreterBoucle()
-          void direct.current?.abandonner()
-          direct.current = null
-          router.back()
-        },
-      },
-    ])
-  }, [phase, router])
+    arreterBoucle()
+    void direct.current?.abandonner()
+    direct.current = null
+    router.back()
+  }, [router])
 
   const rejouer = () => {
     direct.current = null

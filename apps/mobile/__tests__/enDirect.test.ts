@@ -1,5 +1,6 @@
 import { Public, type Signaux } from '@/services/enDirect/public'
 import { resultat } from '@/services/enDirect/resultat'
+import { lignesPrompteur } from '@/components/enDirect/Hud'
 import { Chat } from '@/services/enDirect/chat'
 import { CHAPITRE_1 } from '@/services/enDirect/segments'
 
@@ -155,5 +156,20 @@ describe('resultat, words not heard', () => {
     })
     expect(r.objectifs[0]).toMatchObject({ atteint: false })
     expect(r.motsManquants).toBe(true)
+  })
+})
+
+describe('lignesPrompteur', () => {
+  it('cuts the text at the punctuation, seven words at most, and keeps where each line starts', () => {
+    const lignes = lignesPrompteur(
+      'Bonsoir à tous, il est minuit pile. Dans le journal de cette nuit la neige tombe encore.',
+    )
+    expect(lignes.map((l) => l.mots.join(' '))).toEqual([
+      'Bonsoir à tous,',
+      'il est minuit pile.',
+      'Dans le journal de cette nuit la',
+      'neige tombe encore.',
+    ])
+    expect(lignes.map((l) => l.debut)).toEqual([0, 3, 7, 14])
   })
 })

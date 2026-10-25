@@ -159,10 +159,35 @@ were for (the grid, the analysis of a take, the points) is reused where a game n
 ## Order of work
 
 1. The live engine (`services/ecoute.ts`) and the words module (`modules/leq-ecoute`). Done
-   2026-10-24, tested on known signals; the module waits for its first run on the simulator.
+   2026-10-24, tested on known signals and run on the simulator with a real voice.
 2. « En direct », chapter 1, playable: the set, the audience, the chat, the six segments, the
-   result with the reason, « Rejouer ». Real art and sound.
-3. A TestFlight build for Roch and Rebecca to play. Not finished until they have.
+   result with the reason, « Rejouer ». Done 2026-10-24 and walked on the simulator: « Pas de
+   blanc », « Le vumètre », « Le prompteur », « Respire », « Sans béquille » (see below for what
+   the simulator could not show). One host, generated for the project (gpt-image), with a second
+   frame where only the mouth moves; sounds from Kenney's CC0 packs.
+3. Build 54 for Roch and Rebecca to play. Not finished until they have.
 4. The tab « Jeux » in place of « Défis », the home screen in the same spirit.
 5. « euh » per phrase, chapters 2 and 3, the database and the admin.
 6. « Prétoire », then « Campagne ».
+
+## What the walk on the simulator taught (2026-10-24)
+
+- **A text read to its end ends the segment.** The first prompter run counted the silence after
+  the last word as dead air and lost 714 viewers for a text read in full. A bulletin ends on its
+  last line; so does the segment.
+- **No word, no goal about words.** The simulator's recogniser stopped starting after its first
+  run (its local model is missing), and « Sans béquille » then gave « Aucun mot béquille » to a
+  voice that said « du coup ». A segment that counts words and heard none now withholds the goal
+  and says so on the result.
+- **The typeface had no French fine space.** Manrope lacks U+202F: « 1 150 » showed as « 1150 »,
+  « « du coup » » without its spaces, on every screen of the app. The fonts are now shipped with
+  the glyph (STATUS.md, same day).
+- **What only a phone can show:** the words through SpeechAnalyzer inside the app (seen on the
+  Mac and through the older recogniser on the simulator, not yet in the app on a phone), and how
+  the sounds and vibrations feel. Build 54 settles both.
+
+## Waiting on
+
+- **Art.** One host for now. The second host, the host's faces for a win and a loss, and the
+  covers of the next games are generated on the project's OpenAI account, which ran out of credit
+  on 2026-10-24; they wait for it.

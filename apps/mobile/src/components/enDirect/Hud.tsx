@@ -160,31 +160,66 @@ export function Vumetre({ volumeDb }: { volumeDb: number | null }) {
   )
 }
 
-/** The prompter: the words read light up, the next one is underlined. */
+/**
+ * The text cut into lines the way a teleprompter shows them: at each comma or full stop, and
+ * never more than seven words. Each line keeps the index of its first word in the text.
+ */
+export function lignesPrompteur(texte: string): { debut: number; mots: string[] }[] {
+  const mots = texte.split(/\s+/).filter(Boolean)
+  const lignes: { debut: number; mots: string[] }[] = []
+  let courante: string[] = []
+  let debut = 0
+  mots.forEach((mot, i) => {
+    courante.push(mot)
+    if (/[,.;:?!]$/.test(mot) || courante.length >= 7 || i === mots.length - 1) {
+      lignes.push({ debut, mots: courante })
+      debut = i + 1
+      courante = []
+    }
+  })
+  return lignes
+}
+
+/** The prompter: the line being read, large, its words lighting up; the next one below, dim. */
 export function Prompteur({ texte, lecture }: { texte: string; lecture: Lecture | null }) {
-  const mots = texte.split(/\s+/)
+  const lignes = lignesPrompteur(texte)
+  const position = lecture?.position ?? 0
+  const indexLigne = Math.max(
+    0,
+    lignes.findIndex((l) => position < l.debut + l.mots.length),
+  )
+  const ligne = lignes[indexLigne]
+  const suivante = lignes[indexLigne + 1]
   return (
     <View style={styles.prompteur}>
       <Text style={styles.prompteurTitre}>{t('jeux.enDirect.aLire').toUpperCase()}</Text>
-      <Text style={styles.prompteurTexte}>
-        {mots.map((mot, i) => {
-          const lu = lecture?.lus[i] ?? false
-          const passe = lecture ? i < lecture.position : false
-          const courant = lecture ? i === lecture.position : i === 0
-          return (
-            <Text
-              key={i}
-              style={[
-                lu ? styles.motLu : passe ? styles.motSaute : styles.motAVenir,
-                courant && styles.motCourant,
-              ]}
-            >
-              {mot}
-              {i < mots.length - 1 ? ' ' : ''}
-            </Text>
-          )
-        })}
-      </Text>
+      {ligne ? (
+        <Animated.Text
+          key={indexLigne}
+          entering={FadeInDown.duration(200)}
+          style={styles.prompteurTexte}
+        >
+          {ligne.mots.map((mot, k) => {
+            const i = ligne.debut + k
+            const lu = lecture?.lus[i] ?? false
+            const passe = i < position
+            const courant = i === position
+            return (
+              <Text
+                key={i}
+                style={[
+                  lu ? styles.motLu : passe ? styles.motSaute : styles.motAVenir,
+                  courant && styles.motCourant,
+                ]}
+              >
+                {mot}
+                {k < ligne.mots.length - 1 ? ' ' : ''}
+              </Text>
+            )
+          })}
+        </Animated.Text>
+      ) : null}
+      {suivante ? <Text style={styles.prompteurSuite}>{suivante.mots.join(' ')}</Text> : null}
     </View>
   )
 }
@@ -420,10 +455,16 @@ const styles = StyleSheet.create({
     letterSpacing: 1.2,
     color: couleurs.or,
   },
-  prompteurTexte: { fontFamily: polices.bold, fontSize: 19, lineHeight: 28 },
+  prompteurTexte: { fontFamily: polices.extraBold, fontSize: 24, lineHeight: 32 },
+  prompteurSuite: {
+    fontFamily: polices.bold,
+    fontSize: 17,
+    lineHeight: 24,
+    color: 'rgba(255, 255, 255, 0.4)',
+  },
   motLu: { color: couleurs.or },
   motSaute: { color: 'rgba(255, 45, 85, 0.85)', textDecorationLine: 'line-through' },
-  motAVenir: { color: 'rgba(255, 255, 255, 0.55)' },
+  motAVenir: { color: 'rgba(255, 255, 255, 0.75)' },
   motCourant: {
     color: couleurs.blanc,
     textDecorationLine: 'underline',
