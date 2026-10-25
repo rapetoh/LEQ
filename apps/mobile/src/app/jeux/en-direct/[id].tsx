@@ -295,7 +295,10 @@ function SegmentEnDirect({ seg }: { seg: Segment }) {
           }
         }
       }
-      if (courant.t >= seg.dureeS) void finir()
+      // A text read to its last word ends the segment, as a bulletin ends on its last line.
+      const texteFini =
+        courant.lecture !== null && courant.lecture.position >= courant.lecture.lus.length
+      if (courant.t >= seg.dureeS || texteFini) void finir()
     }, 100)
   }, [seg, textes.texte, bouche, rebond, niveau, finir, lancerCoeurs])
 
@@ -338,7 +341,13 @@ function SegmentEnDirect({ seg }: { seg: Segment }) {
           bouche={bouche}
           niveau={niveau}
           rebond={rebond}
-          position={phase === 'brief' || phase === 'microRefuse' ? 'haut' : 'scene'}
+          position={
+            phase === 'compte' || phase === 'direct'
+              ? 'scene'
+              : phase === 'fin'
+                ? 'resultat'
+                : 'haut'
+          }
         />
         <VoileBlanc actif={blancEnCours} />
 

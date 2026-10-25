@@ -453,6 +453,7 @@ export const fr = {
       etoiles: 'Pour les étoiles',
       prendreLAntenne: "Je prends l'antenne",
       blanc: 'Blanc',
+      vumetre: 'Vumètre',
       motsIndisponibles:
         'Sur ce téléphone, les mots ne sont pas reconnus. Ce segment se joue sans eux.',
       microRefuse: 'Le micro est coupé pour LEQ. Active-le dans les réglages pour jouer.',

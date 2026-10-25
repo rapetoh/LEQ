@@ -140,6 +140,7 @@ export function Vumetre({ volumeDb }: { volumeDb: number | null }) {
   const dansLeVert = volumeDb !== null && volumeDb >= VOLUME_VERT.min && volumeDb <= VOLUME_VERT.max
   return (
     <View style={styles.vumetre}>
+      <Text style={styles.vumetreTitre}>{t('jeux.enDirect.vumetre').toUpperCase()}</Text>
       <View style={styles.vumetrePiste}>
         <View
           style={[
@@ -368,8 +369,23 @@ const styles = StyleSheet.create({
     fontVariant: ['tabular-nums'],
   },
   voile: { borderWidth: 10, borderColor: 'rgba(255, 45, 85, 0.75)', borderRadius: 48 },
-  vumetre: { paddingHorizontal: 4 },
+  vumetre: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    backgroundColor: 'rgba(2, 8, 23, 0.6)',
+    borderRadius: rayons.pilule,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+  },
+  vumetreTitre: {
+    fontFamily: polices.extraBold,
+    fontSize: 10,
+    letterSpacing: 1.2,
+    color: couleurs.encre3,
+  },
   vumetrePiste: {
+    flex: 1,
     height: 12,
     borderRadius: 6,
     backgroundColor: 'rgba(255, 255, 255, 0.14)',

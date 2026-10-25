@@ -75,7 +75,7 @@ function ciel(largeur: number, hauteur: number): { x: number; y: number; r: numb
   }))
 }
 
-export type PositionHote = 'scene' | 'haut'
+export type PositionHote = 'scene' | 'haut' | 'resultat'
 
 type Props = {
   /** 0 closed, 1 open: drawn from the syllables. */
@@ -110,7 +110,9 @@ export function Plateau({ bouche, niveau, rebond, position, taille, cadrage }: P
   const etoiles = useMemo(() => ciel(width, horizon * 0.8), [width, horizon])
 
   // In the brief, the host sits higher so the run sheet below leaves the face visible.
-  const decalage = position === 'haut' ? -height * 0.3 : 0
+  // The result sheet is taller than the brief: the host rises further to keep her face in view.
+  const decalage =
+    position === 'haut' ? -height * 0.3 : position === 'resultat' ? -height * 0.43 : 0
   const styleHote = useAnimatedStyle(() => ({
     transform: [
       { translateY: withSpring(decalage, { damping: 18, stiffness: 120 }) },
