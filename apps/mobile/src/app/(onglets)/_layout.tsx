@@ -6,13 +6,15 @@ import { t } from '@/i18n/fr'
 import { useDrapeaux } from '@/services/configuration'
 import { useTheme } from '@/theme/ThemeProvider'
 
-// Bottom tabs: Aujourd'hui, L'Arène (only when the flag is on, per mockup C0), Défis, Progrès, Moi.
+// Bottom tabs: Aujourd'hui, L'Arène (only when the flag is on, per mockup C0), Défis, Jeux,
+// Progrès, Moi. « Jeux » replaces « Défis » once « En direct » is validated (docs/JEUX.md).
 // The bar itself is the mockup's floating pill (components/BarreOnglets.tsx).
 
 const ONGLETS: DefinitionOnglet[] = [
   { nom: 'aujourdhui', titre: t('onglets.aujourdhui'), sf: 'house.fill', material: 'home' },
   { nom: 'arene', titre: t('onglets.arene'), sf: 'flame.fill', material: 'local-fire-department' },
   { nom: 'defis', titre: t('onglets.defis'), sf: 'flag.fill', material: 'flag' },
+  { nom: 'jeux', titre: t('onglets.jeux'), sf: 'gamecontroller.fill', material: 'sports-esports' },
   { nom: 'progres', titre: t('onglets.progres'), sf: 'diamond.fill', material: 'show-chart' },
   { nom: 'moi', titre: t('onglets.moi'), sf: 'person.fill', material: 'person' },
 ]

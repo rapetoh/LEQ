@@ -11,6 +11,7 @@ export const CLES = {
   profilLocal: 'profil_local',
   reponsesAccueil: 'reponses_accueil',
   priseDiagnostic: 'prise_diagnostic',
+  progresEnDirect: 'progres_en_direct',
 } as const
 
 export type CleStockage = (typeof CLES)[keyof typeof CLES]

@@ -23,6 +23,8 @@ export class ErreurMicroJeu extends Error {
 }
 
 export interface OptionsMicroJeu {
+  /** Starts the recognition of words; a game that judges only the voice leaves it off. */
+  mots?: boolean
   /** Words the segment expects (a word to place, the text to read): the recogniser leans on them. */
   motsCles?: string[]
   surTexte?: (texte: TexteReconnu) => void
@@ -55,7 +57,7 @@ export class MicroJeu {
       throw new ErreurMicroJeu(`session audio : ${messageDe(erreur)}`)
     }
 
-    if (LeqEcoute) {
+    if (LeqEcoute && options.mots) {
       try {
         if (await LeqEcoute.disponible()) {
           if (options.surTexte) {
@@ -107,7 +109,11 @@ export class MicroJeu {
     this.sourdJusqua = Math.max(this.sourdJusqua, Date.now() + ms)
   }
 
-  async arreter(): Promise<void> {
+  /**
+   * Stops listening. With `garderSession`, the session stays claimed so the end of the game can
+   * still play its jingle; `rendreSession` gives it back afterwards.
+   */
+  async arreter({ garderSession = false }: { garderSession?: boolean } = {}): Promise<void> {
     this.abandonne = true
     this.interruption?.remove()
     this.interruption = undefined
@@ -129,6 +135,10 @@ export class MicroJeu {
     this.motsDisponibles = false
     for (const a of this.abonnements) a.remove()
     this.abonnements = []
+    if (!garderSession) await this.rendreSession()
+  }
+
+  async rendreSession(): Promise<void> {
     try {
       AudioManager.observeAudioInterruptions(false)
       await rendreSessionAudio(this.reclamation)

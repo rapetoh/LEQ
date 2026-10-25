@@ -178,6 +178,8 @@ function Application({ theme }: { theme: ReturnType<typeof useTheme> }) {
         <Stack.Screen name="acte/[acteId]/index" />
         <Stack.Screen name="acte/[acteId]/traverse" options={{ gestureEnabled: false }} />
         <Stack.Screen name="recompenses" />
+        <Stack.Screen name="jeux/en-direct/index" />
+        <Stack.Screen name="jeux/en-direct/[id]" options={{ gestureEnabled: false }} />
         <Stack.Screen name="rebecca" />
         <Stack.Screen name="aujourdhui/rebecca" />
         <Stack.Screen name="suspendu" options={{ gestureEnabled: false }} />

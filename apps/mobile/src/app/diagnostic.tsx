@@ -92,7 +92,7 @@ export default function Diagnostic() {
         micro.ecoute.surEvenement((e) => {
           if (e.type !== 'syllabe') dire(`jeu : ${e.type} à ${e.t.toFixed(2)} s`)
         })
-        await micro.demarrer({ surTexte: (texte) => suivi.recevoir(texte) })
+        await micro.demarrer({ mots: true, surTexte: (texte) => suivi.recevoir(texte) })
         dire(`jeu : écoute démarrée, mots ${micro.motsDisponibles ? 'oui' : 'non'}`)
         await new Promise((r) => setTimeout(r, DUREE_JEU_MS))
         const voix = micro.ecoute.etat()

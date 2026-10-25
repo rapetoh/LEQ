@@ -153,6 +153,21 @@ the act names ("Les crêtes du rythme", "Sous la brume", which are names, not co
 sentence that is already plain and already says something true does not get rewritten to sound more
 corporate.
 
+## Characters speak as characters (2026-10-24)
+
+The games have characters: the viewers who write in the live chat of « En direct », later a jury,
+a crowd, a producer in the ear. Their lines are dialogue in a fiction, written the way that
+character talks: a viewer types « allô ? » when the air goes dead, « « du coup » x3 💀 » when the
+filler words pile up, « mes oreilles 😭 » when the voice shouts. A viewer who wrote like an
+interface would kill the game, and the game is what teaches.
+
+So rule 5 (no joke, no slogan) and the tutoiement of the interface do not bind those lines; every
+other rule does (no dash, French typography, no exclamation mark the checker would refuse, no
+internal vocabulary). They live in `apps/mobile/src/i18n/dialogues.ts`, apart from `fr.ts`, and
+`npm run strings` checks them. Everything around them (buttons, the brief, the result, errors) is
+interface and stays under every rule of this file. Decided by me while building « En direct »;
+Roch was told the same day.
+
 ## Vocabulary of the admin space, where English words are the French ones
 
 A word-for-word translation of an English interface word is not French. Two that were got wrong

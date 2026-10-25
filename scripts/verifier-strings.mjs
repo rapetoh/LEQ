@@ -23,6 +23,8 @@ const RACINE = join(dirname(fileURLToPath(import.meta.url)), '..')
  */
 const SOURCES = [
   { fichier: 'apps/mobile/src/i18n/fr.ts', jusqua: '} as const' },
+  // Character dialogue in the games: the same typography, the same banned constructions.
+  { fichier: 'apps/mobile/src/i18n/dialogues.ts', jusqua: '} as const' },
   { fichier: 'apps/admin/src/fr.ts', jusqua: '} as const' },
   { fichier: 'apps/web/src/fr.ts', jusqua: '} as const' },
   { fichier: 'packages/domaine/src/debatProtocole.ts', depuis: 'MESSAGES_ERREUR_DEBAT' },
