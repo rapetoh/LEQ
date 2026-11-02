@@ -20,6 +20,7 @@ import { Icone } from '@/components/ui/Icone'
 import { t } from '@/i18n/fr'
 import { nombreEntier } from '@/services/nombres'
 import { jugerPhrase } from '@/services/ville/donnees'
+import { prechargerLigne } from '@/services/ville/voix'
 import type { BilanSeance, Seance } from '@/services/ville/seance'
 import { vibrerErreur, vibrerLeger } from '@/services/vibrations'
 import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
@@ -78,6 +79,7 @@ export function EtapePlaider({ etape, index, ctx, surFin, surEchec }: PropsEtape
   const bilan = useRef<BilanSeance | null>(null)
 
   useEffect(() => {
+    if (obj) prechargerLigne(obj.par, obj.texte)
     cadrer(ctx, 'barre', 'orateur', 'pitch', 'presentation', 'large')
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])

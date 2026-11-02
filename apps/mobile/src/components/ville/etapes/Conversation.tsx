@@ -18,6 +18,7 @@ import {
   type TourConversation,
 } from '@/services/ville/donnees'
 import type { BilanSeance, Seance } from '@/services/ville/seance'
+import { prechargerLigne } from '@/services/ville/voix'
 import { vibrerLeger } from '@/services/vibrations'
 import { couleurs, espaces, polices, rayons } from '@/theme/tokens'
 
@@ -84,6 +85,7 @@ export function EtapeDialoguer({ etape, index, ctx, surFin, surEchec }: PropsEta
   const fini = useRef(false)
 
   useEffect(() => {
+    prechargerLigne(etape.avec, etape.ouverture)
     cadrer(ctx, ...VUES_FACE)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
