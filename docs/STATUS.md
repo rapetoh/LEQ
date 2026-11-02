@@ -1990,11 +1990,24 @@ parle pour gagner, avec cinq fois plus de contenu avant le lancement. Le dessin 
   l'éditeur de personnage).
 
 - **L'espace de Rebecca** (groupe « La Ville ») : « Créer une scène » à la voix, avec le décor en
-  3D et une relecture par un second modèle, « Scènes », « Lieux », « Personnages ». Construit et
-  vérifié dans un navigateur sur des données simulées ; pas encore déployé.
+  3D et une relecture par un second modèle, « Scènes », « Lieux », « Personnages ». Déployé avec
+  le serveur le 2026-11-01 ; la page s'affiche (connexion) à `/admin/ville/creer`.
+- **Deux migrations de correction poussées** : `ma_ville()` répond « fermé » au lieu de null sans
+  contexte d'accueil (le téléphone refusait toute la ville), et l'espace insécable avant « € » et
+  « % » dans le contenu provisoire déjà en ligne.
+- **Marche sur le simulateur, compte réel** : carte, fiches, éditeur de personnage, tribunal
+  (dossier ; juger, avec les plaidoiries dites à voix haute), foule du parc jouée jusqu'au résultat,
+  partie enregistrée et série validée. Ce qu'elle a trouvé est corrigé : cadrage des décors
+  au-dessus des panneaux, appuis lents, caméra sur le lieu choisi, reconnaissance des mots en
+  panne dite au lieu d'un silence jugé, « 0 personnes ». Le simulateur ne reconnaît pas les mots :
+  les étapes parlées se vérifient sur le téléphone.
+- **Le serveur, avec les vrais modèles** (diagnostic, session du simulateur) : juge des phrases
+  2,4 s (« depuis deux mille quinze » lu comme la pièce de 2015), réplique d'un personnage 4,9 s
+  avec sa voix, tour de débat 4,9 s, voix d'une ligne 2,2 s.
+- **Build 55 archivé** (`4ecb6ed`) ; l'envoi attend une session Mac déverrouillée (Organizer).
 
-Reste : le déploiement de l'espace (`fly deploy`), la marche sur le simulateur avec un compte qui
-a des données, la partie jouée sur le téléphone de Roch, puis le drapeau `ville` allumé.
+Reste : l'envoi du build 55 ; le drapeau `ville` allumé dans l'admin (Fonctions) ; la partie
+jouée sur le téléphone ; dans le créateur, jouer le brouillon au micro et créer un lieu neuf.
 
 ## Next
 
