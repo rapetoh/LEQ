@@ -22,6 +22,7 @@ jobs:
       - run: npm ci
       - run: npm run build --workspace @leq/domaine --if-present
       - run: npm run build --workspace @leq/moteur --if-present
+      - run: npm run build --workspace @leq/ville --if-present
       - run: npm run check
       - run: npm run format:check
 

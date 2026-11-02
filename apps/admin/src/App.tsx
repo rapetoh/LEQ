@@ -22,6 +22,10 @@ import { Sujets } from './pages/arene/Sujets'
 import { Theses } from './pages/debat/Theses'
 import { Parcours } from './pages/parcours/Parcours'
 import { Utilisateurs } from './pages/utilisateurs/Utilisateurs'
+import { Creer } from './pages/ville/Creer'
+import { Lieux } from './pages/ville/Lieux'
+import { Personnages } from './pages/ville/Personnages'
+import { Scenes } from './pages/ville/Scenes'
 
 /** Every page except the login sits behind a session and the admin role. */
 export function App() {
@@ -55,6 +59,10 @@ export function App() {
         <Route path="sujets" element={<Sujets />} />
         <Route path="theses" element={<Theses />} />
         <Route path="moderation" element={<Moderation />} />
+        <Route path="ville/creer" element={<Creer />} />
+        <Route path="ville/scenes" element={<Scenes />} />
+        <Route path="ville/lieux" element={<Lieux />} />
+        <Route path="ville/personnages" element={<Personnages />} />
         <Route path="utilisateurs" element={<Utilisateurs />} />
         <Route path="exports" element={<DemandesExport />} />
         <Route path="*" element={<Navigate to="/" replace />} />

@@ -19,12 +19,15 @@ export function SaisieDictee<R>({
   libelleProposer,
   envoyer,
   onResultat,
+  attente = t.attente,
 }: {
   intro: string
   exemple: string
   libelleProposer: string
   envoyer: (entree: EntreeAssistant) => Promise<R>
   onResultat: (resultat: R) => void
+  /** How long the answer may take, when the page knows it takes longer than usual. */
+  attente?: string
 }) {
   const id = useId()
   const micro = useEnregistreur()
@@ -37,7 +40,7 @@ export function SaisieDictee<R>({
 
   return (
     <div className={styles.saisie}>
-      <p className={styles.intro}>{intro}</p>
+      {intro === '' ? null : <p className={styles.intro}>{intro}</p>}
 
       <div className={styles.micro} data-etat={micro.etat}>
         <button
@@ -104,7 +107,7 @@ export function SaisieDictee<R>({
         >
           {dictee.isPending ? t.analyse : libelleProposer}
         </button>
-        {dictee.isPending ? <span className={styles.attente}>{t.attente}</span> : null}
+        {dictee.isPending ? <span className={styles.attente}>{attente}</span> : null}
       </div>
     </div>
   )

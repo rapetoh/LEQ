@@ -1,0 +1,64 @@
+import { describe, expect, it } from 'vitest'
+
+import { ScenarioSchema } from './ville.js'
+import {
+  longueursDepassees,
+  PLACES_DECORS,
+  typographierVille,
+  typographieVille,
+} from './villeContenu.js'
+
+describe('typographieVille', () => {
+  it('puts the French spaces in, including before a unit followed by punctuation', () => {
+    expect(typographieVille('Il demande 10 000 €, tu as 150 €. Prêt ? « Oui » : allons-y !')).toBe(
+      'Il demande 10 000 €, tu as 150 €. Prêt ? « Oui » : allons-y !',
+    )
+  })
+
+  it('is stable when applied twice, and leaves a dash for the checks to refuse', () => {
+    const une = typographieVille('À 6 h 30 — 62 dB ?')
+    expect(typographieVille(une)).toBe(une)
+    expect(une).toContain('—')
+  })
+
+  it('leaves keys and codes alone', () => {
+    expect(typographierVille({ cle: 'a ?', texte: 'b ?' })).toEqual({
+      cle: 'a ?',
+      texte: 'b ?',
+    })
+  })
+})
+
+describe('longueursDepassees', () => {
+  it('names each field longer than the phone shows', () => {
+    const scenario = ScenarioSchema.parse({
+      version: 1,
+      accroche: 'x'.repeat(91),
+      situation: 'Une situation.',
+      decor: { cle: 'parc', distribution: [{ personnage: 'toi', place: 'orateur' }] },
+      etapes: [
+        {
+          mecanique: 'tenir',
+          consigne: 'Retiens les passants.',
+          sujet: 'Les bancs du parc',
+          duree_s: 60,
+          objectif: 0.5,
+          conseil: 'y'.repeat(121),
+        },
+      ],
+    })
+    expect(longueursDepassees('Le banc', scenario)).toEqual([
+      { chemin: 'accroche', champ: 'accroche', etape: null, longueur: 91, max: 90 },
+      { chemin: 'etapes.0.conseil', champ: 'conseil', etape: 0, longueur: 121, max: 120 },
+    ])
+  })
+})
+
+describe('PLACES_DECORS', () => {
+  it('gives every decor at least one place and its views', () => {
+    for (const decor of Object.values(PLACES_DECORS)) {
+      expect(decor.places.length).toBeGreaterThan(0)
+      expect(decor.vues.length).toBeGreaterThan(0)
+    }
+  })
+})

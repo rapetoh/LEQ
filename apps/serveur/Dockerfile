@@ -2,11 +2,12 @@
 #   fly deploy -c apps/serveur/fly.toml --dockerfile apps/serveur/Dockerfile .
 # Stage 1 installs and compiles the workspaces the image needs: the server and its two
 # packages, plus apps/web (the public pages) and apps/admin (Rebecca's space), both served by
-# the public process.
+# the public process. The admin previews La Ville in 3D with the page of packages/ville, so that
+# package is built for it (the page inlines the app's font, from apps/mobile/assets/polices).
 FROM node:22-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json tsconfig.base.json ./
-# Every workspace manifest, so the lockfile resolves; only five are installed.
+# Every workspace manifest, so the lockfile resolves; only six are installed.
 COPY apps/mobile/package.json apps/mobile/
 COPY apps/admin/package.json apps/admin/
 COPY apps/serveur/package.json apps/serveur/
@@ -16,9 +17,11 @@ COPY packages/moteur/package.json packages/moteur/
 COPY packages/ville/package.json packages/ville/
 RUN npm ci --no-audit --no-fund --include-workspace-root \
       --workspace @leq/domaine --workspace @leq/moteur --workspace @leq/serveur \
-      --workspace @leq/web --workspace @leq/admin
+      --workspace @leq/web --workspace @leq/admin --workspace @leq/ville
 COPY packages/domaine packages/domaine
 COPY packages/moteur packages/moteur
+COPY packages/ville packages/ville
+COPY apps/mobile/assets/polices apps/mobile/assets/polices
 COPY apps/serveur apps/serveur
 COPY apps/web apps/web
 COPY apps/admin apps/admin
@@ -32,6 +35,7 @@ RUN npm run build --workspace @leq/domaine \
  && npm run build --workspace @leq/moteur \
  && npm run build --workspace @leq/serveur \
  && npm run build --workspace @leq/web \
+ && npm run build --workspace @leq/ville \
  && npm run build --workspace @leq/admin \
  && npm prune --omit=dev --no-audit --no-fund --include-workspace-root \
       --workspace @leq/domaine --workspace @leq/moteur --workspace @leq/serveur

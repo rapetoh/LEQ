@@ -1,0 +1,71 @@
+/* The city's 3D page, framed like a window onto the place: the warm ground of the map while it
+   loads, the decor once it is drawn. */
+
+.cadre {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #f6f3ef;
+  border: 1px solid var(--ligne);
+  box-shadow: var(--ombre);
+}
+
+.portrait {
+  aspect-ratio: 3 / 4;
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.etat {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  padding: 16px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--texte-2);
+  background: linear-gradient(160deg, #f6f3ef 0%, #ece6dc 100%);
+}
+
+.erreur {
+  color: var(--erreur);
+}
+
+.pulsation {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bleu);
+  animation: pulse 1.1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulsation {
+    animation: none;
+  }
+}

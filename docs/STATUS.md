@@ -1989,9 +1989,12 @@ parle pour gagner, avec cinq fois plus de contenu avant le lancement. Le dessin 
   de `docs/VILLE.md` corrigées (pas de générateur nocturne au lancement, la première minute est
   l'éditeur de personnage).
 
-Reste : l'espace de Rebecca (« La ville » : Créer, Scènes, Lieux, Personnages), la marche sur le
-simulateur avec un compte qui a des données, le build 55, la partie jouée sur le téléphone de Roch,
-puis le drapeau `ville` allumé.
+- **L'espace de Rebecca** (groupe « La Ville ») : « Créer une scène » à la voix, avec le décor en
+  3D et une relecture par un second modèle, « Scènes », « Lieux », « Personnages ». Construit et
+  vérifié dans un navigateur sur des données simulées ; pas encore déployé.
+
+Reste : le déploiement de l'espace (`fly deploy`), la marche sur le simulateur avec un compte qui
+a des données, la partie jouée sur le téléphone de Roch, puis le drapeau `ville` allumé.
 
 ## Next
 

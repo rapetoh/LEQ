@@ -21,7 +21,10 @@ import {
   CarriereSchema,
   LieuSchema,
   PersonnageSchema,
+  PLACES_DECORS,
   ScenarioSchema,
+  typographieVille,
+  typographierVille,
 } from '../../../packages/domaine/dist/index.js'
 
 import { EXCEPTIONS, REGLES } from '../../../scripts/regles-strings.mjs'
@@ -29,48 +32,12 @@ import { EXCEPTIONS, REGLES } from '../../../scripts/regles-strings.mjs'
 const ICI = dirname(fileURLToPath(import.meta.url))
 const MIGRATION = join(ICI, '../../migrations/20261102010000_la_ville_contenu.sql')
 
-/** The places each decor marks (packages/ville/src/monde/decors). */
-export const PLACES_DECOR = {
-  tribunal: ['president', 'greffiere', 'adverse', 'partie_adverse', 'barre', 'barre_face', 'client', 'client_debout', 'public', 'jure1', 'jure2', 'jure3', 'jure4', 'jure5', 'jure6'],
-  cafe: ['table', 'serveuse', 'voisine', 'trottoir'],
-  chez_toi: ['miroir', 'bureau', 'canape'],
-  parc: ['orateur'],
-  marche: ['vendeur', 'client'],
-  meeting: ['orateur'],
-  bureau: ['presentateur', 'manager', 'collegue1', 'collegue2', 'collegue3', 'candidat', 'recruteur'],
-  incubateur: ['orateur', 'investisseur1', 'investisseur2', 'investisseur3', 'public1', 'public2', 'public3', 'public4', 'public5', 'public6'],
-  radio: ['animateur', 'invite', 'realisateur'],
-  theatre: ['scene', 'metteuse', ...Array.from({ length: 14 }, (_, i) => `spectateur${i + 1}`)],
-  mairie: ['orateur', 'maire', 'elu1', 'elu2', 'opposante', ...Array.from({ length: 8 }, (_, i) => `habitant${i + 1}`), ...Array.from({ length: 6 }, (_, i) => `journaliste${i + 1}`)],
-  fac: ['orateur', 'jury1', 'jury2', 'jury3', ...Array.from({ length: 12 }, (_, i) => `etudiant${i + 1}`)],
-  salle_des_fetes: ['orateur', 'honneur1', 'honneur2', ...Array.from({ length: 10 }, (_, i) => `invite${i + 1}`)],
-  telephone: ['appelant'],
-  portrait: ['modele'],
-}
-
-/** French typography on a string a person reads. */
-export function typographie(texte) {
-  return texte
-    .replace(/[’`]/g, "'")
-    .replace(/ +([:])/g, ' $1')
-    .replace(/ +([?!;])/g, ' $1')
-    .replace(/([^\s  ])([?!;])/g, '$1 $2')
-    .replace(/«\s*/g, '« ')
-    .replace(/\s*»/g, ' »')
-    .replace(/(\d) (h|€|%|km|m|min|s|dB|ans|décibels)\b/g, '$1 $2')
-    .replace(/(\d) (\d{3})\b/g, '$1 $2')
-}
-
-function typographier(valeur) {
-  if (typeof valeur === 'string') return typographie(valeur)
-  if (Array.isArray(valeur)) return valeur.map(typographier)
-  if (valeur && typeof valeur === 'object') {
-    const o = {}
-    for (const [k, v] of Object.entries(valeur)) o[k] = k === 'cle' || k === 'personnage' || k === 'place' || k === 'mecanique' || k === 'genre' ? v : typographier(v)
-    return o
-  }
-  return valeur
-}
+/**
+ * The places and views of each decor, and the typography, are shared with the server that drafts
+ * Rebecca's scenes and with her admin (`PLACES_DECORS`, `typographieVille` in @leq/domaine).
+ */
+export const typographie = typographieVille
+const typographier = typographierVille
 
 const lire = (f) => JSON.parse(readFileSync(join(ICI, f), 'utf8'))
 const erreurs = []
@@ -115,12 +82,13 @@ function personnagesDe(etape) {
 }
 
 function verifierMiseEnScene(ou, mise) {
-  const places = PLACES_DECOR[mise.cle]
-  if (!places) return erreur(ou, `décor inconnu ${mise.cle}`)
+  const decor = PLACES_DECORS[mise.cle]
+  if (!decor) return erreur(ou, `décor inconnu ${mise.cle}`)
   for (const d of mise.distribution) {
     if (!clesPersonnages.has(d.personnage)) erreur(ou, `personnage inconnu ${d.personnage}`)
-    if (!places.includes(d.place)) erreur(ou, `place inconnue ${d.place} dans le décor ${mise.cle}`)
+    if (!decor.places.includes(d.place)) erreur(ou, `place inconnue ${d.place} dans le décor ${mise.cle}`)
   }
+  if (mise.vue && !decor.vues.includes(mise.vue)) erreur(ou, `vue inconnue ${mise.vue} dans le décor ${mise.cle}`)
 }
 
 const scenarios = []

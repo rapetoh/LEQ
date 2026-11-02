@@ -26,6 +26,10 @@ export type NomIcone =
   | 'exports'
   | 'formules'
   | 'abonnements'
+  | 'villeCreer'
+  | 'villeScenes'
+  | 'villeLieux'
+  | 'villePersonnages'
   | 'panneau'
   | 'menu'
   | 'chercher'
@@ -187,6 +191,36 @@ const CHEMINS: Record<NomIcone, React.ReactNode> = {
     <>
       <rect x="3" y="5.5" width="18" height="13" rx="2" />
       <path d="M3 10h18M7 15h4" />
+    </>
+  ),
+  // The microphone of the dictation: a scene is said before it is written.
+  villeCreer: (
+    <>
+      <rect x="9" y="3" width="6" height="11" rx="3" />
+      <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" />
+    </>
+  ),
+  // A clapperboard: one situation, played.
+  villeScenes: (
+    <>
+      <path d="M4 10h16v8.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z" />
+      <path d="M4 10 3.4 7.4a1.4 1.4 0 0 1 1-1.7l12.6-3a1.4 1.4 0 0 1 1.7 1L19.3 6z" />
+      <path d="m8.2 5.2 2.6 3.2M13.4 4l2.6 3.2" />
+    </>
+  ),
+  // A house on its street: a place of the city.
+  villeLieux: (
+    <>
+      <path d="M4.5 20.5v-11L12 4l7.5 5.5v11" />
+      <path d="M3 20.5h18M10 20.5v-5h4v5" />
+    </>
+  ),
+  // A portrait in its frame: someone the person meets in the city.
+  villePersonnages: (
+    <>
+      <rect x="4" y="3.5" width="16" height="17" rx="3" />
+      <circle cx="12" cy="10" r="3" />
+      <path d="M7.5 17.5c.8-2.2 2.4-3.3 4.5-3.3s3.7 1.1 4.5 3.3" />
     </>
   ),
 }

@@ -1,0 +1,198 @@
+import { describe, expect, it } from 'vitest'
+import { ScenarioSchema, type Activite, type ScenarioRow } from '@leq/domaine'
+import {
+  commandeDecor,
+  commandePortrait,
+  etatScene,
+  filtrerScenes,
+  partagerDepassements,
+  saisieDepuisScene,
+  validerLieu,
+  validerSaisieScene,
+  saisieDepuisLieu,
+} from './ville'
+
+// The admin's model of La Ville: what the 3D page is told, the state a scene shows, the filters,
+// and the forms Rebecca corrects scenes and places with.
+
+const MAMADOU = {
+  peau: '#7a4528',
+  cheveux: { style: 'court' as const, couleur: '#231c1a' },
+  tenue: 'tablier' as const,
+  tablier: '#2f6b3a',
+  lunettes: undefined,
+}
+
+const CONTENU = ScenarioSchema.parse({
+  version: 1,
+  accroche: 'Mamadou vend un vélo trop cher pour toi.',
+  situation: 'Il en demande 180 €, tu as 150 €.',
+  decor: {
+    cle: 'marche',
+    distribution: [
+      { personnage: 'mamadou', place: 'vendeur' },
+      { personnage: 'inconnu', place: 'client' },
+      { personnage: 'toi', place: 'client' },
+    ],
+    vue: 'client',
+  },
+  etapes: [
+    {
+      mecanique: 'repondre',
+      consigne: 'Réponds à Mamadou.',
+      par: 'mamadou',
+      questions: [
+        {
+          texte: 'Pourquoi ce vélo ?',
+          attendu: [{ cle: 'usage', description: 'Dit à quoi le vélo servira.' }],
+          conseil: 'Dis à quoi il te servira.',
+        },
+      ],
+      minimum: 1,
+    },
+  ],
+})
+
+const activite = (id: string, cle: string, lieu: string): Activite => ({
+  id,
+  cle,
+  lieu,
+  titre: cle,
+  description: '',
+  mecanique: 'dialoguer',
+  competences: [],
+  ordre: 1,
+  provisoire: true,
+  actif: true,
+})
+
+const scene = (id: string, titre: string, activiteId: string): ScenarioRow => ({
+  id,
+  cle: id,
+  activite_id: activiteId,
+  titre,
+  contenu: CONTENU,
+  origine: 'banque',
+  proprietaire_id: null,
+  publie_le: null,
+  provisoire: true,
+  actif: true,
+})
+
+describe('the commands of the 3D page', () => {
+  it('dresses the cast from the database, puts « toi » in the default look, leaves out a stranger', () => {
+    const commande = commandeDecor(CONTENU.decor, new Map([['mamadou', MAMADOU]]))
+    expect(commande).toMatchObject({
+      type: 'decor',
+      decor: 'marche',
+      vue: 'client',
+      moment: 'jour',
+    })
+    if (commande.type !== 'decor') throw new Error('decor attendu')
+    expect(commande.acteurs.map((a) => a.cle)).toEqual(['mamadou', 'toi'])
+    expect('lunettes' in commande.acteurs[0]!.apparence).toBe(false)
+  })
+
+  it('draws a character alone in the portrait decor', () => {
+    expect(commandePortrait('mamadou', MAMADOU)).toMatchObject({
+      decor: 'portrait',
+      acteurs: [{ cle: 'mamadou', place: 'modele' }],
+      vue: 'face',
+    })
+  })
+})
+
+describe('the list of scenes', () => {
+  it('shows where a scene comes from, and whether the bank one is still provisional', () => {
+    expect(etatScene({ origine: 'banque', provisoire: true })).toBe('provisoire')
+    expect(etatScene({ origine: 'banque', provisoire: false })).toBe('validee')
+    expect(etatScene({ origine: 'rebecca', provisoire: false })).toBe('rebecca')
+    expect(etatScene({ origine: 'generateur', provisoire: true })).toBe('generateur')
+  })
+
+  it('filters by place, by activity and by the words of the title, accents aside', () => {
+    const activites = [
+      activite('a1', 'marchander', 'marche'),
+      activite('a2', 'plaider', 'tribunal'),
+    ]
+    const scenes = [
+      scene('s1', 'Le vélo de Mamadou', 'a1'),
+      scene('s2', "L'affaire du coq", 'a2'),
+      scene('s3', 'Les tomates', 'a1'),
+    ]
+    const ids = (f: Parameters<typeof filtrerScenes>[2]) =>
+      filtrerScenes(scenes, activites, f).map((s) => s.id)
+    expect(ids({ lieu: 'marche', activite: '', recherche: '' })).toEqual(['s1', 's3'])
+    expect(ids({ lieu: '', activite: 'plaider', recherche: '' })).toEqual(['s2'])
+    expect(ids({ lieu: '', activite: '', recherche: 'VELO mamadou' })).toEqual(['s1'])
+  })
+})
+
+describe('editing a scene', () => {
+  it('puts her texts back in the scene, with the French typography', () => {
+    const saisie = saisieDepuisScene({ titre: 'Le vélo', contenu: CONTENU })
+    saisie.accroche = 'Mamadou te vend son vélo : à toi de jouer ?'
+    saisie.etapes[0]!.conseilsQuestions[0] = 'Parle de ton trajet.'
+    const r = validerSaisieScene(CONTENU, saisie)
+    if (!r.ok) throw new Error('valide attendu')
+    expect(r.valeur.contenu.accroche).toBe('Mamadou te vend son vélo : à toi de jouer ?')
+    const etape = r.valeur.contenu.etapes[0]
+    expect(etape?.mecanique === 'repondre' && etape.questions[0]?.conseil).toBe(
+      'Parle de ton trajet.',
+    )
+  })
+
+  it('refuses an empty field, a long dash and a title the phone cannot show', () => {
+    const saisie = saisieDepuisScene({ titre: 'Le vélo', contenu: CONTENU })
+    saisie.titre = 'x'.repeat(41)
+    saisie.situation = 'Il en demande 180 € — trop cher.'
+    saisie.etapes[0]!.consigne = '  '
+    const r = validerSaisieScene(CONTENU, saisie)
+    expect(r.ok).toBe(false)
+    if (r.ok) return
+    expect(r.erreurs).toEqual({
+      titre: { code: 'long', max: 40 },
+      situation: { code: 'tiret', max: 280 },
+      'etapes.0.consigne': { code: 'requis', max: null },
+    })
+  })
+
+  it('holds only the three opening fields to their length', () => {
+    const { bloquants, autres } = partagerDepassements('Le vélo', {
+      ...CONTENU,
+      accroche: 'a'.repeat(91),
+      etapes: CONTENU.etapes.map((e) => ({ ...e, consigne: 'c'.repeat(111) })),
+    })
+    expect(bloquants.map((d) => d.chemin)).toEqual(['accroche'])
+    expect(autres.map((d) => d.chemin)).toEqual(['etapes.0.consigne'])
+  })
+})
+
+describe('editing a place', () => {
+  const lieu = {
+    nom: 'Tribunal',
+    description: 'Défends une cause.',
+    ouverture: { genre: 'toujours' as const },
+    ordre: 1,
+    actif: true,
+  }
+
+  it('opens a place after a number of wins, or at a rank of a career', () => {
+    const victoires = validerLieu({ ...saisieDepuisLieu(lieu), genre: 'victoires', victoires: '4' })
+    expect(victoires.ok && victoires.valeur.ouverture).toEqual({ genre: 'victoires', n: 4 })
+    const rang = validerLieu({
+      ...saisieDepuisLieu(lieu),
+      genre: 'rang',
+      carriere: 'avocat',
+      rang: '2',
+    })
+    expect(rang.ok && rang.valeur.ouverture).toEqual({ genre: 'rang', carriere: 'avocat', rang: 2 })
+  })
+
+  it('asks for a career and at least one win', () => {
+    const r = validerLieu({ ...saisieDepuisLieu(lieu), genre: 'victoires', victoires: '0' })
+    expect(!r.ok && r.erreurs).toEqual({ victoires: 'victoires' })
+    const sans = validerLieu({ ...saisieDepuisLieu(lieu), genre: 'rang', carriere: '' })
+    expect(!sans.ok && sans.erreurs).toEqual({ carriere: 'carriere' })
+  })
+})

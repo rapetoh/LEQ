@@ -20,6 +20,7 @@ import { creerProposeurGrille } from './grille/contexte.js'
 import { RedacteurOpenAI } from './grille/proposer.js'
 import type { ConfigOpenAI } from './openai/client.js'
 import { lirePropositions, ProposeurOpenAI, type DefiDictee } from './regles/dicter.js'
+import { operationScene, RedacteurSceneOpenAI, RelecteurSceneOpenAI } from './ville/creer.js'
 
 export function creerOperationsAssistant(
   pool: pg.Pool,
@@ -93,6 +94,10 @@ export function creerOperationsAssistant(
         return relireBrouillon(redige, relecteur)
       },
     },
+
+    // /ville/creer: one scene of La Ville, from how she describes it; `parametres.brouillon` is
+    // the draft she is correcting, `parametres.activite` the activity she chose.
+    scene: operationScene(pool, new RedacteurSceneOpenAI(openai), new RelecteurSceneOpenAI(openai)),
   }
 }
 

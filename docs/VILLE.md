@@ -164,6 +164,16 @@ in 3D and the phone screens, plays it with her microphone, corrects by voice, an
 place is a scenario whose `lieu` does not exist yet: the draft carries its `lieuKit` settings and a
 free lot. What no mechanic can express is said in plain words and kept as a request for a build.
 
+Built on 2026-11-01 (admin, group « La Ville »): « Créer une scène » drafts by voice or text with
+an optional activity, shows the draft read step by step beside its decor in 3D (the page of
+`packages/ville` in an iframe), takes corrections by voice, and publishes (`origine` `rebecca`).
+The server operation is `scene` (`apps/serveur/src/ville/creer.ts`): gpt-4.1 drafts in JSON, the
+contract (`ScenarioSchema`, the cast, the places and views of `PLACES_DECORS`, the pieces an
+objection names, the lengths, no dash) sends it back once, and gpt-5.5 rereads it like a défi's
+game. « Scènes », « Lieux » and « Personnages » edit the texts, the opening rules and the voices;
+a character's dialog shows its portrait. Not built yet: playing the draft with the microphone, the
+phone screens beside it, and a new place drawn from `lieuKit`.
+
 ## Failure states
 
 Every one is a screen, written from the person's side:

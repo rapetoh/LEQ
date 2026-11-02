@@ -1,0 +1,202 @@
+import { z } from 'zod'
+import {
+  ActiviteSchema,
+  CarriereSchema,
+  LieuSchema,
+  PersonnageSchema,
+  ReponseDicteeSceneSchema,
+  ScenarioRowSchema,
+  type Activite,
+  type BrouillonScene,
+  type Carriere,
+  type Lieu,
+  type Ouverture,
+  type Personnage,
+  type ReponseDicteeScene,
+  type Scenario,
+  type ScenarioRow,
+} from '@leq/domaine'
+import { cleLibre } from '../modele/defis'
+import { demanderAssistant, type EntreeAssistant } from './assistant'
+import { supabase } from './supabase'
+
+// La Ville, as the admin reads and writes it (docs/VILLE.md). RLS lets only the admin role
+// write; a refused write comes back as zero rows, so an empty result is treated as a failure.
+
+export const clesVille = {
+  lieux: ['ville', 'lieux'],
+  activites: ['ville', 'activites'],
+  personnages: ['ville', 'personnages'],
+  carrieres: ['ville', 'carrieres'],
+  scenes: ['ville', 'scenes'],
+  voix: ['ville', 'voix'],
+} as const
+
+function exigerLigne(data: unknown, quoi: string): void {
+  if (!Array.isArray(data) || data.length === 0) {
+    throw new Error(
+      `Aucune ligne modifiée pour ${quoi}. Vérifie le rôle admin dans le jeton et les règles RLS.`,
+    )
+  }
+}
+
+export async function chargerLieux(): Promise<Lieu[]> {
+  const { data, error } = await supabase.from('lieux').select('*').order('ordre').order('cle')
+  if (error) throw new Error(error.message)
+  return z.array(LieuSchema).parse(data)
+}
+
+export async function chargerActivites(): Promise<Activite[]> {
+  const { data, error } = await supabase.from('activites').select('*').order('lieu').order('ordre')
+  if (error) throw new Error(error.message)
+  return z.array(ActiviteSchema).parse(data)
+}
+
+export async function chargerPersonnages(): Promise<Personnage[]> {
+  const { data, error } = await supabase.from('personnages').select('*').order('nom')
+  if (error) throw new Error(error.message)
+  return z.array(PersonnageSchema).parse(data)
+}
+
+export async function chargerCarrieres(): Promise<Carriere[]> {
+  const { data, error } = await supabase
+    .from('carrieres')
+    .select('cle, nom, lieu, rangs')
+    .order('cle')
+  if (error) throw new Error(error.message)
+  return z.array(CarriereSchema).parse(data)
+}
+
+/**
+ * The scenes everyone can play. A private one (« Ton vrai rendez-vous ») is a person's own
+ * moment and is never listed here.
+ */
+export async function chargerScenes(): Promise<ScenarioRow[]> {
+  const { data, error } = await supabase
+    .from('scenarios')
+    .select(
+      'id, cle, activite_id, titre, contenu, origine, proprietaire_id, publie_le, provisoire, actif',
+    )
+    .is('proprietaire_id', null)
+    .order('cree_le')
+  if (error) throw new Error(error.message)
+  return z.array(ScenarioRowSchema).parse(data)
+}
+
+/** The voices the characters already speak with, to choose from. */
+export async function chargerVoix(): Promise<string[]> {
+  const { data, error } = await supabase.from('personnages').select('voix')
+  if (error) throw new Error(error.message)
+  const voix = z.array(z.object({ voix: z.string() })).parse(data)
+  return [...new Set(voix.map((v) => v.voix))].sort((a, b) => a.localeCompare(b, 'fr'))
+}
+
+/**
+ * Her description of a scene, turned into a draft; with `brouillon`, her new words answer its
+ * questions or change it, and the draft comes back whole. `activite` is the activity she chose.
+ */
+export function dicterScene(
+  entree: EntreeAssistant,
+  contexte: { brouillon: BrouillonScene | null; activite: string | null },
+): Promise<ReponseDicteeScene> {
+  const parametres: Record<string, unknown> = {}
+  if (contexte.brouillon) parametres.brouillon = contexte.brouillon
+  if (contexte.activite) parametres.activite = contexte.activite
+  return demanderAssistant('scene', { ...entree, parametres }, ReponseDicteeSceneSchema)
+}
+
+/**
+ * Publishes the scene she wrote: hers (`rebecca`), final, live now. Its key is taken from the
+ * title and made free among every scene's, private ones included.
+ */
+export async function publierScene(publication: {
+  brouillon: BrouillonScene
+  activiteId: string
+  creePar: string | null
+}): Promise<ScenarioRow> {
+  const { brouillon, activiteId, creePar } = publication
+  const base = cleLibre(brouillon.titre, [], 'scene')
+  const { data: prises, error: erreurCles } = await supabase
+    .from('scenarios')
+    .select('cle')
+    .like('cle', `${base}%`)
+  if (erreurCles) throw new Error(erreurCles.message)
+  const cle = cleLibre(
+    brouillon.titre,
+    z
+      .array(z.object({ cle: z.string() }))
+      .parse(prises)
+      .map((p) => p.cle),
+    'scene',
+  )
+  const { data, error } = await supabase
+    .from('scenarios')
+    .insert({
+      cle,
+      activite_id: activiteId,
+      titre: brouillon.titre,
+      contenu: brouillon.scenario,
+      origine: 'rebecca',
+      provisoire: false,
+      actif: true,
+      cree_par: creePar,
+    })
+    .select(
+      'id, cle, activite_id, titre, contenu, origine, proprietaire_id, publie_le, provisoire, actif',
+    )
+    .single()
+  if (error) throw new Error(error.message)
+  return ScenarioRowSchema.parse(data)
+}
+
+export type ModificationScene = {
+  id: string
+  valeur: { titre?: string; contenu?: Scenario; actif?: boolean; provisoire?: boolean }
+}
+
+export async function modifierScene(modification: ModificationScene): Promise<void> {
+  const { data, error } = await supabase
+    .from('scenarios')
+    .update(modification.valeur)
+    .eq('id', modification.id)
+    .select('id')
+  if (error) throw new Error(error.message)
+  exigerLigne(data, 'cette scène')
+}
+
+export type ModificationLieu = {
+  cle: string
+  valeur: {
+    nom: string
+    description: string
+    ouverture: Ouverture
+    ordre: number
+    actif: boolean
+    provisoire: false
+  }
+}
+
+export async function modifierLieu(modification: ModificationLieu): Promise<void> {
+  const { data, error } = await supabase
+    .from('lieux')
+    .update(modification.valeur)
+    .eq('cle', modification.cle)
+    .select('cle')
+  if (error) throw new Error(error.message)
+  exigerLigne(data, 'ce lieu')
+}
+
+export type ModificationPersonnage = {
+  cle: string
+  valeur: { nom: string; role: string; caractere: string; voix: string; provisoire: false }
+}
+
+export async function modifierPersonnage(modification: ModificationPersonnage): Promise<void> {
+  const { data, error } = await supabase
+    .from('personnages')
+    .update(modification.valeur)
+    .eq('cle', modification.cle)
+    .select('cle')
+  if (error) throw new Error(error.message)
+  exigerLigne(data, 'ce personnage')
+}

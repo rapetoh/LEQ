@@ -41,6 +41,16 @@ export const GROUPES: readonly GroupeNavigation[] = [
     ],
   },
   {
+    cle: 'ville',
+    libelle: n.groupes.ville,
+    pages: [
+      { vers: '/ville/creer', libelle: n.villeCreer, icone: 'villeCreer' },
+      { vers: '/ville/scenes', libelle: n.villeScenes, icone: 'villeScenes' },
+      { vers: '/ville/lieux', libelle: n.villeLieux, icone: 'villeLieux' },
+      { vers: '/ville/personnages', libelle: n.villePersonnages, icone: 'villePersonnages' },
+    ],
+  },
+  {
     cle: 'communaute',
     libelle: n.groupes.communaute,
     pages: [

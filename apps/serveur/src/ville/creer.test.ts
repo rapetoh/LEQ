@@ -1,0 +1,376 @@
+import { ReponseDicteeSceneSchema, type Scenario } from '@leq/domaine'
+import { describe, expect, it, vi } from 'vitest'
+
+import type { Executeur } from '../db.js'
+import {
+  consignesScene,
+  creerScene,
+  operationScene,
+  problemesContrat,
+  problemesEcriture,
+  type ContexteScene,
+  type MessageChat,
+  type RedacteurScene,
+  type RelecteurScene,
+} from './creer.js'
+
+// Rebecca describes a scene; a model drafts it, the contract checks it and sends it back once, a
+// second model rereads it. These run on fake models: what is tested is what the server does with
+// their answers.
+
+const CONTEXTE: ContexteScene = {
+  lieux: [
+    {
+      cle: 'marche',
+      nom: 'Marché',
+      description: 'Vends à la criée et négocie au bon prix.',
+      hote: 'mamadou',
+    },
+    { cle: 'tribunal', nom: 'Tribunal', description: 'Défends une cause.', hote: 'retor' },
+  ],
+  activites: [
+    {
+      cle: 'marchander',
+      lieu: 'marche',
+      titre: 'Marchander',
+      description: 'Obtiens le bon prix.',
+      mecanique: 'dialoguer',
+    },
+    {
+      cle: 'plaider',
+      lieu: 'tribunal',
+      titre: 'Plaider',
+      description: 'Plaide et réponds à Rétor.',
+      mecanique: 'plaider',
+    },
+  ],
+  personnages: [
+    { cle: 'mamadou', nom: 'Mamadou', role: 'Primeur du marché' },
+    { cle: 'president', nom: 'Le président', role: 'Juge du tribunal de proximité' },
+    { cle: 'retor', nom: 'Maître Rétor', role: 'Avocat de la partie adverse' },
+  ],
+  exemple: null,
+  titres: [],
+}
+
+const SCENE = {
+  version: 1,
+  accroche: 'Mamadou vend un vélo trop cher pour toi.',
+  situation: "Tu veux le vélo d'occasion de Mamadou. Il en demande 180 €, tu as 150 €.",
+  decor: {
+    cle: 'marche',
+    options: {},
+    distribution: [
+      { personnage: 'mamadou', place: 'vendeur' },
+      { personnage: 'toi', place: 'client' },
+    ],
+    vue: 'client',
+  },
+  etapes: [
+    {
+      mecanique: 'dialoguer',
+      consigne: 'Obtiens le vélo pour 150 €.',
+      avec: 'mamadou',
+      objectif: 'Obtiens le vélo pour 150 €.',
+      ouverture: 'Il est beau, hein ? 180, et il est à toi !',
+      coulisses: "Mamadou veut vendre avant midi. Il cède si on parle de l'entretien.",
+      reussite: 'Mamadou accepte 150 € ou moins.',
+      tours_max: 5,
+      conseil: 'Parle du vélo avant de parler du prix.',
+    },
+  ],
+}
+
+const reponse = (surcharges: Record<string, unknown> = {}, scenario: unknown = SCENE) =>
+  JSON.stringify({
+    titre: 'Le vélo de Mamadou.',
+    activite: 'marchander',
+    scenario,
+    questions: [],
+    incompris: [],
+    ...surcharges,
+  })
+
+const avecEtape = (etape: Record<string, unknown>) => ({
+  ...SCENE,
+  etapes: [{ ...SCENE.etapes[0], ...etape }],
+})
+
+function redacteur(...reponses: string[]) {
+  const appels: MessageChat[][] = []
+  const fake: RedacteurScene = {
+    rediger: vi.fn(async (messages: readonly MessageChat[]) => {
+      appels.push([...messages])
+      const r = reponses[appels.length - 1]
+      if (r === undefined) throw new Error('appel de trop')
+      return r
+    }),
+  }
+  return { fake, appels }
+}
+
+function relecteur(reponse: Record<string, unknown> | Error = { corrections: [], alertes: [] }) {
+  const appels: Array<{ systeme: string; utilisateur: string }> = []
+  const fake: RelecteurScene = {
+    relire: vi.fn(async (systeme: string, utilisateur: string) => {
+      appels.push({ systeme, utilisateur })
+      if (reponse instanceof Error) throw reponse
+      return JSON.stringify(reponse)
+    }),
+  }
+  return { fake, appels }
+}
+
+const entree = (surcharges: Partial<Parameters<typeof creerScene>[0]> = {}) => ({
+  texte: 'Au marché, un client qui veut faire baisser le prix du vélo de Mamadou.',
+  brouillon: null,
+  activite: null,
+  ...surcharges,
+})
+
+describe('creerScene', () => {
+  it('drafts a scene with the city typography, and keeps the activity she chose', async () => {
+    const r = redacteur(reponse({ activite: 'plaider', questions: ['Combien as-tu ?'] }))
+    const l = relecteur()
+    const resultat = await creerScene(entree({ activite: 'marchander' }), CONTEXTE, r.fake, l.fake)
+
+    expect(resultat.brouillon.activite).toBe('marchander')
+    expect(resultat.brouillon.titre).toBe('Le vélo de Mamadou')
+    expect(resultat.brouillon.scenario.situation).toContain('180 €')
+    const etape = resultat.brouillon.scenario.etapes[0]
+    expect(etape?.mecanique === 'dialoguer' && etape.ouverture).toBe(
+      'Il est beau, hein ? 180, et il est à toi !',
+    )
+    expect(resultat.questions).toEqual(['Combien as-tu ?'])
+    expect(r.appels).toHaveLength(1)
+    expect(r.appels[0]?.[0]?.content).toContain("Elle a choisi l'activité « Marchander »")
+    expect(l.appels).toHaveLength(1)
+    expect(l.appels[0]?.utilisateur).toContain('Le lieu : Marché')
+    expect(l.appels[0]?.utilisateur).toContain('Mamadou (Primeur du marché)')
+    expect(() => ReponseDicteeSceneSchema.parse({ texte: '', ...resultat })).not.toThrow()
+  })
+
+  it('sends a draft that breaks the contract back once, with what is wrong', async () => {
+    const sansConsigne = avecEtape({ consigne: undefined })
+    const r = redacteur(reponse({}, sansConsigne), reponse())
+    const resultat = await creerScene(entree(), CONTEXTE, r.fake, relecteur().fake)
+
+    expect(r.appels).toHaveLength(2)
+    const retour = r.appels[1]!
+    expect(retour[2]).toEqual({ role: 'assistant', content: reponse({}, sansConsigne) })
+    expect(retour[3]?.content).toContain('scenario.etapes.0.consigne')
+    expect(resultat.brouillon.scenario.etapes[0]?.consigne).toBe('Obtiens le vélo pour 150 €.')
+  })
+
+  it('refuses a scene still unplayable after the second attempt', async () => {
+    const inconnu = avecEtape({ avec: 'inconnu' })
+    const r = redacteur(reponse({}, inconnu), reponse({}, inconnu))
+    await expect(creerScene(entree(), CONTEXTE, r.fake, relecteur().fake)).rejects.toThrow(
+      /hors contrat/,
+    )
+  })
+
+  it('sends a dash back as a problem to correct', async () => {
+    const tiret = { ...SCENE, accroche: 'Mamadou vend un vélo — trop cher.' }
+    const r = redacteur(reponse({}, tiret), reponse())
+    const resultat = await creerScene(entree(), CONTEXTE, r.fake, relecteur().fake)
+
+    expect(r.appels[1]?.[3]?.content).toMatch(/accroche : tiret/)
+    expect(resultat.brouillon.scenario.accroche).toBe('Mamadou vend un vélo trop cher pour toi.')
+  })
+
+  it('refuses a dash that neither the second attempt nor the reading removed', async () => {
+    const tiret = { ...SCENE, situation: 'Tu veux le vélo – il coûte 180 €.' }
+    const r = redacteur(reponse({}, tiret), reponse({}, tiret))
+    const l = relecteur()
+    await expect(creerScene(entree(), CONTEXTE, r.fake, l.fake)).rejects.toThrow(/tiret/)
+    expect(l.appels[0]?.utilisateur).toContain('situation : tiret')
+  })
+
+  it('applies the corrections of the reading that keep the scene valid, to texts only', async () => {
+    const l = relecteur({
+      corrections: [
+        { chemin: 'accroche', texte: 'Mamadou vend son vélo trop cher.', raison: 'plus court' },
+        { chemin: 'titre', texte: 'Le vélo du marché', raison: 'plus clair' },
+        { chemin: 'etapes.0.avec', texte: 'retor', raison: 'autre personnage' },
+        { chemin: 'etapes.0.conseil', texte: 'Parle — du vélo.', raison: 'tiret' },
+        { chemin: 'etapes.4.consigne', texte: 'Négocie.', raison: 'absente' },
+        { chemin: 'decor.vue', texte: 'large', raison: 'vue' },
+      ],
+      alertes: ['Vérifie le prix !'],
+    })
+    const resultat = await creerScene(entree(), CONTEXTE, redacteur(reponse()).fake, l.fake)
+
+    expect(resultat.corrections).toEqual([
+      { chemin: 'accroche', raison: 'plus court' },
+      { chemin: 'titre', raison: 'plus clair' },
+    ])
+    expect(resultat.brouillon.titre).toBe('Le vélo du marché')
+    expect(resultat.brouillon.scenario.accroche).toBe('Mamadou vend son vélo trop cher.')
+    const etape = resultat.brouillon.scenario.etapes[0]
+    expect(etape?.mecanique === 'dialoguer' && etape.avec).toBe('mamadou')
+    expect(resultat.brouillon.scenario.decor.vue).toBe('client')
+    expect(resultat.alertes).toEqual(['Vérifie le prix.'])
+  })
+
+  it('keeps the draft as written when the reading fails', async () => {
+    const resultat = await creerScene(
+      entree(),
+      CONTEXTE,
+      redacteur(reponse()).fake,
+      relecteur(new Error('HTTP 500')).fake,
+    )
+    expect(resultat.alertes).toEqual([])
+    expect(resultat.corrections).toEqual([])
+    expect(resultat.brouillon.scenario.accroche).toBe(SCENE.accroche)
+  })
+})
+
+describe('consignesScene', () => {
+  it('gives the draft being corrected, the example of the activity and its titles', () => {
+    const brouillon = {
+      titre: 'Le vélo de Mamadou',
+      activite: 'marchander',
+      scenario: SCENE as Scenario,
+    }
+    const texte = consignesScene(
+      { ...CONTEXTE, exemple: { titre: 'Les tomates', contenu: SCENE }, titres: ['Les tomates'] },
+      { texte: '', brouillon, activite: 'plaider' },
+    )
+    expect(texte).toContain('Tu corriges une scène déjà écrite')
+    expect(texte).toContain(JSON.stringify(brouillon))
+    expect(texte).toContain("Elle a changé d'activité")
+    expect(texte).toContain('« Les tomates »')
+    expect(texte).toContain('- marche : places vendeur, client ; vues large, client')
+  })
+})
+
+describe('the contract a draft is held to', () => {
+  const contrat = (scenario: unknown, activite = 'marchander') =>
+    problemesContrat(activite, scenario as Scenario, CONTEXTE)
+
+  it('accepts the scene as written', () => {
+    expect(contrat(SCENE)).toEqual([])
+  })
+
+  it('names an unknown place, a view the decor lacks, and someone off stage', () => {
+    const mise = {
+      ...SCENE,
+      decor: { ...SCENE.decor, distribution: [{ personnage: 'toi', place: 'barre' }], vue: 'juge' },
+    }
+    expect(contrat(mise)).toEqual([
+      "decor.distribution.0.place : « barre » n'est pas une place du décor marche",
+      "decor.vue : « juge » n'est pas une vue du décor marche",
+      "etapes.0.avec : « mamadou » n'est pas dans la distribution du décor",
+    ])
+  })
+
+  it('asks for the mechanic of the activity', () => {
+    expect(contrat(SCENE, 'plaider')).toEqual([
+      "etapes : aucune étape n'utilise la mécanique de l'activité (plaider)",
+    ])
+  })
+
+  it('checks that an objection is answered by a piece of the file', () => {
+    const plaidoirie = {
+      ...SCENE,
+      decor: {
+        cle: 'tribunal',
+        options: { cage: false },
+        distribution: [
+          { personnage: 'president', place: 'president' },
+          { personnage: 'retor', place: 'adverse' },
+          { personnage: 'toi', place: 'barre' },
+        ],
+      },
+      etapes: [
+        {
+          mecanique: 'plaider',
+          consigne: 'Défends ta cliente.',
+          juge: 'president',
+          duree_s: 90,
+          pieces: [
+            {
+              cle: 'bail',
+              titre: 'Le bail',
+              fait: 'Signé en 2020.',
+              poids: 'decisive',
+              explication: 'x',
+            },
+            {
+              cle: 'photos',
+              titre: 'Les photos',
+              fait: 'Prises à la sortie.',
+              poids: 'utile',
+              explication: 'x',
+            },
+          ],
+          objection: {
+            par: 'retor',
+            texte: 'Objection !',
+            apres_s: 30,
+            repond_avec: ['facture'],
+            delai_s: 20,
+          },
+          decision: { gagnee: 'Demande rejetée.', perdue: 'Demande accordée.' },
+          conseil: 'Cite le bail.',
+        },
+      ],
+    }
+    expect(contrat(plaidoirie, 'plaider')).toEqual([
+      "etapes.0.objection.repond_avec : la pièce « facture » n'existe pas",
+    ])
+  })
+})
+
+describe('the writing a machine can check', () => {
+  it('lets a character exclaim, and nobody else', () => {
+    expect(problemesEcriture('Le vélo', SCENE as Scenario)).toEqual([])
+    const consigne = avecEtape({ consigne: 'Obtiens le vélo !' }) as Scenario
+    expect(problemesEcriture('Le vélo', consigne)).toEqual([
+      "etapes.0.consigne : point d'exclamation hors d'une réplique",
+    ])
+  })
+
+  it('finds the contrastive pair and the fields too long', () => {
+    const s = { ...SCENE, accroche: 'Mamadou vend un vélo, pas une voiture.' } as Scenario
+    expect(problemesEcriture('x'.repeat(45), s)).toEqual([
+      'accroche : phrase qui affirme puis nie son contraire, à réécrire',
+      'titre : 45 caractères, 40 au plus, à raccourcir',
+    ])
+  })
+})
+
+describe('operationScene', () => {
+  it('reads the city and the scenes of the activity, and writes nothing', async () => {
+    const requetes: Array<{ sql: string; valeurs: unknown[] | undefined }> = []
+    const db: Executeur = {
+      query: vi.fn(async (sql: string, valeurs?: unknown[]) => {
+        requetes.push({ sql, valeurs })
+        const rows = sql.includes('from public.lieux')
+          ? CONTEXTE.lieux
+          : sql.includes('from public.activites')
+            ? CONTEXTE.activites
+            : sql.includes('from public.personnages')
+              ? CONTEXTE.personnages
+              : [{ titre: 'Les tomates', contenu: SCENE }]
+        return { rows, rowCount: rows.length, command: 'SELECT', oid: 0, fields: [] }
+      }) as Executeur['query'],
+    }
+    const r = redacteur(reponse())
+    const operation = operationScene(db, r.fake, relecteur().fake)
+    const resultat = (await operation.executer({
+      texte: 'Raccourcis la situation.',
+      parametres: {
+        brouillon: { titre: 'Le vélo', activite: 'marchander', scenario: SCENE },
+      },
+    })) as { brouillon: { activite: string } }
+
+    expect(resultat.brouillon.activite).toBe('marchander')
+    expect(requetes.every((q) => /^\s*select\b/i.test(q.sql))).toBe(true)
+    expect(requetes.find((q) => q.sql.includes('public.scenarios'))?.valeurs).toEqual([
+      'marchander',
+    ])
+    expect(r.appels[0]?.[0]?.content).toContain('« Les tomates »')
+  })
+})
