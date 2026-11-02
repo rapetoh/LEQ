@@ -13,6 +13,7 @@ COPY apps/serveur/package.json apps/serveur/
 COPY apps/web/package.json apps/web/
 COPY packages/domaine/package.json packages/domaine/
 COPY packages/moteur/package.json packages/moteur/
+COPY packages/ville/package.json packages/ville/
 RUN npm ci --no-audit --no-fund --include-workspace-root \
       --workspace @leq/domaine --workspace @leq/moteur --workspace @leq/serveur \
       --workspace @leq/web --workspace @leq/admin
