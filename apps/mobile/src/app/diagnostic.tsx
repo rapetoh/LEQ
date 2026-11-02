@@ -11,6 +11,8 @@ import { LeqEcoute } from '../../modules/leq-ecoute'
 import { SuiviMots } from '@/services/mots'
 import { enregistrement } from '@/services/enregistrement'
 import { demanderMicro, lireEtatMicro } from '@/services/micro'
+import { supabase } from '@/services/supabase'
+import { jugerPhrase, repliquer, tourDebat, voixDeLigne } from '@/services/ville/donnees'
 import { useTheme } from '@/theme/ThemeProvider'
 import { espaces, typographie } from '@/theme/tokens'
 
@@ -36,6 +38,69 @@ export default function Diagnostic() {
     }
     void (async () => {
       try {
+        // La Ville's server (2026-11-01): the judge of phrases, a character's reply, a debate
+        // turn and a written line spoken, with this session, against the deployed server.
+        const { data: scenes } = await supabase
+          .from('scenarios')
+          .select('id, cle')
+          .in('cle', ['coq', 'marchander_fauteuil', 'debat_bus_gratuits'])
+        const idScene = (cle: string) => scenes?.find((x) => x.cle === cle)?.id as string | undefined
+        const mesurer = async <T,>(nom: string, f: () => Promise<T>) => {
+          const t0 = Date.now()
+          try {
+            const r = await f()
+            dire(`ville : ${nom} en ${Date.now() - t0} ms : ${JSON.stringify(r).slice(0, 220)}`)
+          } catch (e) {
+            dire(`ÉCHEC ville : ${nom} : ${e instanceof Error ? e.message : String(e)}`)
+          }
+        }
+        const coq = idScene('coq')
+        if (coq) {
+          await mesurer('juge, pièce dite', () =>
+            jugerPhrase({
+              scenarioId: coq,
+              etape: 1,
+              contexte: [],
+              phrase:
+                'monsieur le président fernand chante tous les matins depuis deux mille quinze',
+            }),
+          )
+          await mesurer('juge, rien de cité', () =>
+            jugerPhrase({
+              scenarioId: coq,
+              etape: 1,
+              contexte: [],
+              phrase: 'et puis franchement ce coq est très gentil',
+            }),
+          )
+          await mesurer('voix', () => voixDeLigne('retor', 'Objection ! Monsieur le président.'))
+        } else dire('ÉCHEC ville : scène coq introuvable')
+        const fauteuil = idScene('marchander_fauteuil')
+        if (fauteuil)
+          await mesurer('réplique', async () => {
+            const r = await repliquer({
+              scenarioId: fauteuil,
+              etape: 0,
+              historique: [],
+              phrase:
+                "il est joli mais l'assise est usée et il faudra le retapisser, je vous en propose cent dix euros",
+              dernier: false,
+            })
+            return { ...r, audio: r.audio ? `${r.audio.length} car.` : null }
+          })
+        const bus = idScene('debat_bus_gratuits')
+        if (bus)
+          await mesurer('débat', async () => {
+            const r = await tourDebat({
+              scenarioId: bus,
+              etape: 0,
+              historique: [],
+              phrase:
+                'les bus gratuits rendent la ville à tout le monde, et les autres villes qui l’ont fait ont vu la fréquentation doubler',
+            })
+            return { ...r, audio: r.audio ? `${r.audio.length} car.` : null }
+          })
+
         dire(`état du micro : ${await lireEtatMicro()}`)
         const etat = await demanderMicro()
         dire(`après demande : ${etat}`)
