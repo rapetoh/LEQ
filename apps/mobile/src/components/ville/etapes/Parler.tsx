@@ -172,6 +172,11 @@ export function EtapeDire({ etape, ctx, surFin, surEchec }: PropsEtape<'dire'>) 
       surEchec('rien')
       return
     }
+    if (b.motsAbsents) {
+      await liberer()
+      surEchec('mots')
+      return
+    }
     const lu = Math.min(1, (lectureRef.current?.position ?? 0) / Math.max(1, decoupe.total))
     const dureeS = finLecture.current ?? b.dureeS
     const v = verdictDire(etape, ctx.rang, { dureeS, lu, pauses: pauses.current.size })
@@ -235,6 +240,7 @@ export function EtapeDire({ etape, ctx, surFin, surEchec }: PropsEtape<'dire'>) 
     setPhase('direct')
     const s = await lancer({
       plateau: ctx.plateau,
+      bruit: ctx.bruit,
       surEchec,
       surTic: (x) => ticRef.current(x),
       options: {
@@ -412,6 +418,11 @@ export function EtapeImproviser({ etape, index, ctx, surFin, surEchec }: PropsEt
       surEchec('rien')
       return
     }
+    if (b.motsAbsents) {
+      await liberer()
+      surEchec('mots')
+      return
+    }
     if (b.nonJugees > 0) {
       setPhase('reseau')
       return
@@ -434,6 +445,7 @@ export function EtapeImproviser({ etape, index, ctx, surFin, surEchec }: PropsEt
     setPhase('direct')
     const s = await lancer({
       plateau: ctx.plateau,
+      bruit: ctx.bruit,
       surEchec,
       surTic: (x) => ticRef.current(x),
       options: {
@@ -674,6 +686,11 @@ export function EtapeRaconter({ etape, index, ctx, surFin, surEchec }: PropsEtap
       surEchec('rien')
       return
     }
+    if (b.motsAbsents) {
+      await liberer()
+      surEchec('mots')
+      return
+    }
     if (b.nonJugees > 0) {
       setPhase('reseau')
       return
@@ -697,6 +714,7 @@ export function EtapeRaconter({ etape, index, ctx, surFin, surEchec }: PropsEtap
     const cibles = cartes.map((c) => ({ cle: c.cle, description: `${c.genre} : ${c.option}` }))
     const s = await lancer({
       plateau: ctx.plateau,
+      bruit: ctx.bruit,
       surEchec,
       surTic: (x) => ticRef.current(x),
       options: {
@@ -968,6 +986,7 @@ export function EtapeEchauffer({ etape, ctx, surFin, surEchec }: PropsEtape<'ech
     setPhase('direct')
     const s = await lancer({
       plateau: ctx.plateau,
+      bruit: ctx.bruit,
       surEchec,
       surTic: (x) => ticRef.current(x),
       options: {

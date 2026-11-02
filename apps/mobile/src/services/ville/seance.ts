@@ -106,14 +106,18 @@ export class Seance {
     })
   }
 
-  /** Opens the microphone: the countdown runs on it, so the first moments learn the room. */
-  async ouvrir(surInterruption: () => void): Promise<void> {
+  /**
+   * Opens the microphone: the countdown runs on it, so the first moments learn the room.
+   * `surSansMots` is told when the recogniser fails after starting.
+   */
+  async ouvrir(surInterruption: () => void, surSansMots?: () => void): Promise<void> {
     this.debutMicroMs = Date.now()
     await this.micro.demarrer({
       mots: true,
       motsCles: this.options.motsCles ?? [],
       surTexte: (texte: TexteReconnu) => this.recevoir(texte),
       surInterruption,
+      ...(surSansMots ? { surErreurMots: () => surSansMots() } : {}),
     })
   }
 

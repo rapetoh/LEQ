@@ -143,6 +143,11 @@ export function EtapeRepondre({ etape, index, ctx, surFin, surEchec }: PropsEtap
       surEchec('rien')
       return
     }
+    if (b.motsAbsents) {
+      await liberer()
+      surEchec('mots')
+      return
+    }
     if (b.nonJugees > 0) {
       setPhase('reseau')
       return
@@ -231,6 +236,7 @@ export function EtapeRepondre({ etape, index, ctx, surFin, surEchec }: PropsEtap
     setPhase('direct')
     const s = await lancer({
       plateau: ctx.plateau,
+      bruit: ctx.bruit,
       surEchec,
       surTic: (x) => ticRef.current(x),
       options: {

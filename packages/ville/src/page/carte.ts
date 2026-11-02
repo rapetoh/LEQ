@@ -301,8 +301,11 @@ export class CarteVivante {
       ;(m.figure.userData as { marcher(p: number): void }).marcher(distance / FOULEE)
     }
     // The camera follows the walk unless a finger moved the map in the last two seconds.
+    // While walking to a place, the camera goes to the place: its sheet is what the person reads,
+    // and the character walks into view.
     if (this.suivre && t - this.derniereMain > 2) {
-      const vise = this.viseeSur({ x: this.joueur.position.x, z: this.joueur.position.z })
+      const but = this.chemin && this.destination ? this.lieux[this.destination]?.porte : null
+      const vise = this.viseeSur(but ?? { x: this.joueur.position.x, z: this.joueur.position.z })
       this.centre.lerp(vise, Math.min(1, dt * 2.2))
     }
     this.largeur += (this.largeurVisee - this.largeur) * Math.min(1, dt * 5)
@@ -322,10 +325,21 @@ export class CarteVivante {
     this.toile.onpointercancel = null
   }
 
-  /** The point the camera aims at so `p` sits in the upper part of the screen, above a sheet. */
+  /** The parts of the screen the host covers, top and bottom (fractions of its height). */
+  private marges = { haut: 0.12, bas: 0.3 }
+
+  definirMarges(haut: number, bas: number): void {
+    this.marges = {
+      haut: THREE.MathUtils.clamp(haut, 0, 0.5),
+      bas: THREE.MathUtils.clamp(bas, 0, 0.85),
+    }
+  }
+
+  /** The point the camera aims at so `p` sits in the middle of the band the host leaves free. */
   private viseeSur(p: Point): THREE.Vector3 {
     const hauteurVue = (this.largeur * window.innerHeight) / window.innerWidth
-    const k = hauteurVue * 0.08
+    const milieuLibre = (this.marges.haut + (1 - this.marges.bas)) / 2
+    const k = (hauteurVue * (0.5 - milieuLibre)) / Math.sin(THREE.MathUtils.degToRad(ELEVATION))
     return new THREE.Vector3(p.x + k * Math.SQRT1_2, 0, p.z + k * Math.SQRT1_2)
   }
 
@@ -397,7 +411,7 @@ export class CarteVivante {
       if (this.doigts.size < 2) this.ecartPince = 0
       if (!d || e.type === 'pointercancel') return
       const bouge = Math.hypot(e.clientX - d.x0, e.clientY - d.y0)
-      if (bouge < 9 && performance.now() - d.t0 < 450) this.toucher(e.clientX, e.clientY)
+      if (bouge < 12 && performance.now() - d.t0 < 900) this.toucher(e.clientX, e.clientY)
     }
     toile.onpointerup = fin
     toile.onpointercancel = fin

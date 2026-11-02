@@ -154,8 +154,10 @@ export function tribunal(scene, options = {}) {
       large: vue([2.6, 11.2, 14.2], [-0.3, 0.9, -0.5]),
       barre: vue([1.5, 2.3, 3.1], [0, 1.7, -3.2], 40),
       juge: vue([-0.1, 3.2, -4.3], [0.9, 1.15, 0.8]),
-      adverse: vue([0.6, 2.0, -1.6], [2.6, 1.2, 0.2], 34),
-      verdict: vue([1.4, 3.4, 6.6], [0.8, 1.0, 0.6], 32),
+      // Rétor seen from the front, aimed at his face.
+      adverse: vue([0.3, 1.8, 2.7], [2.45, 1.3, 0.15], 34),
+      // From behind the bar, aimed at the judge's face, the person's head below.
+      verdict: vue([0.9, 2.1, 2.2], [0.05, 2.1, -3.6], 34),
       jury: vue([1.6, 3.0, 2.8], [-3.0, 1.1, -0.9], 40),
     },
   }

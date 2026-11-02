@@ -50,7 +50,7 @@ const ICONES: Partial<
     { sf: Parameters<typeof Icone>[0]['sf']; material: Parameters<typeof Icone>[0]['material'] }
   >
 > = {
-  plaider: { sf: 'scalemass.fill', material: 'balance' },
+  plaider: { sf: 'building.columns.fill', material: 'account-balance' },
   repondre: { sf: 'questionmark.bubble.fill', material: 'help' },
   tenir: { sf: 'person.3.fill', material: 'groups' },
   dialoguer: { sf: 'bubble.left.and.bubble.right.fill', material: 'forum' },

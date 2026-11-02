@@ -16,7 +16,16 @@ type Props = {
 }
 
 export function Icone({ sf, material, taille = 24, couleur }: Props) {
-  const secours = <MaterialIcons name={material} size={taille} color={couleur} />
+  // An icon decorates the label next to it: VoiceOver reads the label, never the symbol's name.
+  const secours = (
+    <MaterialIcons
+      name={material}
+      size={taille}
+      color={couleur}
+      accessibilityElementsHidden
+      importantForAccessibility="no"
+    />
+  )
   if (Platform.OS !== 'ios') return secours
   return (
     <SymbolView
@@ -25,6 +34,8 @@ export function Icone({ sf, material, taille = 24, couleur }: Props) {
       tintColor={couleur}
       resizeMode="scaleAspectFit"
       fallback={secours}
+      accessible={false}
+      accessibilityElementsHidden
     />
   )
 }

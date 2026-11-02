@@ -98,6 +98,11 @@ export type Commande =
   | { type: 'reperes'; reperes: Repere[] }
   | { type: 'aller'; lieu: string }
   | { type: 'vue'; vue: 'quartier' | 'ville'; lieu?: string }
+  /**
+   * How much of the screen the host covers, top and bottom, as fractions of its height (a header,
+   * a sheet): the map keeps the walking character in the band left free.
+   */
+  | { type: 'marges'; haut: number; bas: number }
   | {
       type: 'decor'
       decor: string

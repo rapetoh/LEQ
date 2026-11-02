@@ -127,6 +127,11 @@ export class Ecoute {
     this.facteur = Math.max(1, Math.round(frequence / ANALYSE_HZ))
   }
 
+  /** The room's noise floor as learnt so far, dBFS (-60 in a quiet room, -30 at most). */
+  bruit(): number {
+    return this.bruitDb
+  }
+
   surEvenement(ecouteur: (e: EvenementEcoute) => void): () => void {
     this.ecouteurs.add(ecouteur)
     return () => this.ecouteurs.delete(ecouteur)

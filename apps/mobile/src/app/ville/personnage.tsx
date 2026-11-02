@@ -93,9 +93,15 @@ function Editeur({
     if (pret) envoyer({ type: 'apparence', cle: 'toi', apparence: versApparence(apparence) })
   }, [apparence, pret, envoyer])
 
-  const surEvenement = useCallback((e: Evenement) => {
-    if (e.type === 'decorPret') setPret(true)
-  }, [])
+  const surEvenement = useCallback(
+    (e: Evenement) => {
+      if (e.type !== 'decorPret') return
+      setPret(true)
+      // The portrait's window has only the back button above it and nothing over its bottom.
+      envoyer({ type: 'marges', haut: 0.14, bas: 0.06 })
+    },
+    [envoyer],
+  )
 
   const changer = (f: (a: ApparenceVille) => ApparenceVille) => setApparence((a) => f(a))
 
@@ -137,6 +143,38 @@ function Editeur({
       <View style={[styles.panneau, { backgroundColor: theme.fond }]}>
         <ScrollView contentContainerStyle={styles.defile} showsVerticalScrollIndicator={false}>
           <Text style={[styles.titre, { color: theme.texte }]}>{t('ville.personnage.titre')}</Text>
+
+          <Section titre={t('ville.personnage.titres')}>
+            <View style={styles.accords}>
+              {(['elle', 'il'] as const).map((x) => (
+                <Pressable
+                  key={x}
+                  onPress={() => setAccord(x)}
+                  accessibilityRole="radio"
+                  accessibilityState={{ selected: accord === x }}
+                  style={[
+                    styles.accord,
+                    {
+                      borderColor: accord === x ? couleurs.orange : theme.bordure,
+                      backgroundColor: theme.carte,
+                    },
+                  ]}
+                >
+                  <View
+                    style={[
+                      styles.radio,
+                      { borderColor: accord === x ? couleurs.orange : theme.bordure },
+                    ]}
+                  >
+                    {accord === x ? <View style={styles.radioPlein} /> : null}
+                  </View>
+                  <Text style={[styles.accordTexte, { color: theme.texte }]}>
+                    {x === 'elle' ? t('ville.personnage.feminin') : t('ville.personnage.masculin')}
+                  </Text>
+                </Pressable>
+              ))}
+            </View>
+          </Section>
 
           <Section titre={t('ville.personnage.peau')}>
             <Nuancier
@@ -226,37 +264,6 @@ function Editeur({
             </Section>
           </View>
 
-          <Section titre={t('ville.personnage.titres')}>
-            <View style={styles.accords}>
-              {(['elle', 'il'] as const).map((x) => (
-                <Pressable
-                  key={x}
-                  onPress={() => setAccord(x)}
-                  accessibilityRole="radio"
-                  accessibilityState={{ selected: accord === x }}
-                  style={[
-                    styles.accord,
-                    {
-                      borderColor: accord === x ? couleurs.orange : theme.bordure,
-                      backgroundColor: theme.carte,
-                    },
-                  ]}
-                >
-                  <View
-                    style={[
-                      styles.radio,
-                      { borderColor: accord === x ? couleurs.orange : theme.bordure },
-                    ]}
-                  >
-                    {accord === x ? <View style={styles.radioPlein} /> : null}
-                  </View>
-                  <Text style={[styles.accordTexte, { color: theme.texte }]}>
-                    {x === 'elle' ? t('ville.personnage.feminin') : t('ville.personnage.masculin')}
-                  </Text>
-                </Pressable>
-              ))}
-            </View>
-          </Section>
           {envoi === 'echec' ? (
             <Text style={[styles.erreur, { color: theme.erreur }]}>
               {t('ville.personnage.erreur')}

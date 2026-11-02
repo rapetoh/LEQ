@@ -2,7 +2,7 @@
 // (find what does not hold), put a speech in order. Each says right away what was right and why,
 // so the spoken step that follows starts from it.
 import { verdictChoisir, verdictOrdonner } from '@leq/domaine'
-import { useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native'
 import Animated, {
   FadeIn,
@@ -17,6 +17,7 @@ import Animated, {
 import { Bouton } from '@/components/ui/Bouton'
 import { Icone } from '@/components/ui/Icone'
 import { t } from '@/i18n/fr'
+import { prechargerLigne } from '@/services/ville/voix'
 import { vibrerErreur, vibrerLeger, vibrerSucces } from '@/services/vibrations'
 import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
 
@@ -107,12 +108,14 @@ export function EtapeChoisir({ etape, ctx, surFin }: PropsEtape<'choisir'>) {
           <View style={styles.options}>
             {m.options.map((o, i) => {
               const choisie = pris.includes(i)
-              const etat = !revele
+              const etat: EtatOption = !revele
                 ? choisie
                   ? 'choisie'
                   : 'libre'
                 : o.juste
-                  ? 'juste'
+                  ? choisie
+                    ? 'juste'
+                    : 'oubliee'
                   : choisie
                     ? 'fausse'
                     : 'eteinte'
@@ -143,7 +146,8 @@ export function EtapeChoisir({ etape, ctx, surFin }: PropsEtape<'choisir'>) {
   )
 }
 
-type EtatOption = 'libre' | 'choisie' | 'juste' | 'fausse' | 'eteinte'
+/** `oubliee`: a right answer the person did not pick. */
+type EtatOption = 'libre' | 'choisie' | 'juste' | 'oubliee' | 'fausse' | 'eteinte'
 
 function Option({
   texte,
@@ -160,11 +164,11 @@ function Option({
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityState={{ selected: etat === 'choisie' || etat === 'juste' }}
+      accessibilityState={{ selected: etat === 'choisie' || etat === 'juste' || etat === 'fausse' }}
       style={({ pressed }) => [
         styles.option,
         etat === 'choisie' && styles.optionChoisie,
-        etat === 'juste' && styles.optionJuste,
+        (etat === 'juste' || etat === 'oubliee') && styles.optionJuste,
         etat === 'fausse' && styles.optionFausse,
         etat === 'eteinte' && styles.optionEteinte,
         pressed && etat === 'libre' && styles.optionPressee,
@@ -176,6 +180,7 @@ function Option({
             styles.coche,
             etat === 'choisie' && styles.cocheChoisie,
             etat === 'juste' && styles.cocheJuste,
+            etat === 'oubliee' && styles.cocheOubliee,
             etat === 'fausse' && styles.cocheFausse,
           ]}
         >
@@ -204,9 +209,40 @@ export function EtapeJuger({ etape, ctx, surFin }: PropsEtape<'juger'>) {
   const { height } = useWindowDimensions()
   const [pris, setPris] = useState<number | null>(null)
   const [revele, setRevele] = useState(false)
+  /** The plea being spoken, by its index. */
+  const [parle, setParle] = useState<number | null>(null)
+  const tour = useRef(0)
+
+  // The lawyers plead aloud, one after the other; the person reads along and can answer at once.
+  const plaider = useCallback(
+    async (depuis: number, seule: boolean) => {
+      const moi = ++tour.current
+      for (let i = depuis; i < etape.plaidoiries.length; i += 1) {
+        if (tour.current !== moi) return
+        const p = etape.plaidoiries[i]!
+        setParle(i)
+        await ctx.plateau.dire(p.par, p.texte)
+        if (seule) break
+      }
+      if (tour.current === moi) setParle(null)
+    },
+    [ctx.plateau, etape.plaidoiries],
+  )
+
+  useEffect(() => {
+    for (const p of etape.plaidoiries) prechargerLigne(p.par, p.texte)
+    void plaider(0, false)
+    return () => {
+      tour.current += 1
+      ctx.plateau.arreter()
+    }
+  }, [ctx.plateau, etape.plaidoiries, plaider])
 
   const valider = () => {
     if (pris === null) return
+    tour.current += 1
+    ctx.plateau.arreter()
+    setParle(null)
     if (etape.options[pris]?.faible) vibrerSucces()
     else vibrerErreur()
     setRevele(true)
@@ -237,8 +273,26 @@ export function EtapeJuger({ etape, ctx, surFin }: PropsEtape<'juger'>) {
       <ScrollView contentContainerStyle={styles.defile} showsVerticalScrollIndicator={false}>
         <Texte faible>{etape.consigne}</Texte>
         {etape.plaidoiries.map((p, i) => (
-          <View key={i} style={styles.plaidoirie}>
-            <Text style={styles.plaidoirieNom}>{ctx.nom(p.par).toUpperCase()}</Text>
+          <View key={i} style={[styles.plaidoirie, parle === i && styles.plaidoirieParle]}>
+            <View style={styles.plaidoirieTete}>
+              <Text style={styles.plaidoirieNom}>{ctx.nom(p.par).toUpperCase()}</Text>
+              {parle === null && !revele ? (
+                <Pressable
+                  onPress={() => void plaider(i, true)}
+                  hitSlop={8}
+                  accessibilityRole="button"
+                  style={styles.reecouter}
+                >
+                  <Icone
+                    sf="speaker.wave.2.fill"
+                    material="volume-up"
+                    taille={13}
+                    couleur={couleurs.or}
+                  />
+                  <Text style={styles.reecouterTexte}>{t('ville.juger.reecouter')}</Text>
+                </Pressable>
+              ) : null}
+            </View>
             <Text style={styles.plaidoirieTexte}>{p.texte}</Text>
           </View>
         ))}
@@ -251,7 +305,9 @@ export function EtapeJuger({ etape, ctx, surFin }: PropsEtape<'juger'>) {
                 ? 'choisie'
                 : 'libre'
               : o.faible
-                ? 'juste'
+                ? choisie
+                  ? 'juste'
+                  : 'oubliee'
                 : choisie
                   ? 'fausse'
                   : 'eteinte'
@@ -467,6 +523,7 @@ const styles = StyleSheet.create({
   },
   cocheChoisie: { backgroundColor: couleurs.or, borderColor: couleurs.or },
   cocheJuste: { backgroundColor: couleurs.vertSurNuit, borderColor: couleurs.vertSurNuit },
+  cocheOubliee: { borderColor: couleurs.vertSurNuit, borderWidth: 2 },
   cocheFausse: { backgroundColor: couleurs.orange, borderColor: couleurs.orange },
   optionTexte: {
     ...typographie.corpsFort,
@@ -492,6 +549,15 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     gap: 4,
   },
+  plaidoirieParle: { backgroundColor: 'rgba(255, 189, 89, 0.14)' },
+  plaidoirieTete: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+  },
+  reecouter: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  reecouterTexte: { fontFamily: polices.bold, fontSize: 12.5, color: couleurs.or },
   plaidoirieNom: {
     fontFamily: polices.extraBold,
     fontSize: 11,

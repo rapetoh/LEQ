@@ -30,6 +30,8 @@ export interface OptionsMicroJeu {
   surTexte?: (texte: TexteReconnu) => void
   /** A call or an alarm took the microphone: the segment cannot go on. */
   surInterruption?: () => void
+  /** The recogniser failed after it started: no more words will come. */
+  surErreurMots?: (message: string) => void
 }
 
 export class MicroJeu {
@@ -64,9 +66,10 @@ export class MicroJeu {
             this.abonnements.push(LeqEcoute.addListener('onTexte', options.surTexte))
           }
           this.abonnements.push(
-            LeqEcoute.addListener('onErreur', (e) =>
-              console.warn('jeu: reconnaissance', e.message),
-            ),
+            LeqEcoute.addListener('onErreur', (e) => {
+              console.warn('jeu: reconnaissance', e.message)
+              options.surErreurMots?.(e.message)
+            }),
           )
           await LeqEcoute.demarrer(FREQUENCE_JEU_HZ, options.motsCles ?? [])
           this.motsDisponibles = true

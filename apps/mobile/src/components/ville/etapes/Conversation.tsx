@@ -235,6 +235,7 @@ export function EtapeDialoguer({ etape, index, ctx, surFin, surEchec }: PropsEta
     setPhase('direct')
     const s = await lancer({
       plateau: ctx.plateau,
+      bruit: ctx.bruit,
       surEchec,
       compte: false,
       surTic: (x) => ticRef.current(x),
@@ -491,6 +492,7 @@ export function EtapeDebattre({ etape, index, ctx, surFin, surEchec }: PropsEtap
     setPhase('direct')
     const s = await lancer({
       plateau: ctx.plateau,
+      bruit: ctx.bruit,
       surEchec,
       surTic: (x) => ticRef.current(x),
       options: {},

@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-09-16, after the brief, the recorder and the feedback were redrawn to the mockup, the simulator window was found again (Device Hub), and build 19 was uploaded from the command line (last section). Update this file in the same commit as any change of state.
+Last updated: 2026-11-01, La Ville built, its content pushed and its server deployed (section « La Ville »). Update this file in the same commit as any change of state.
 
 How to read it: one line per phase, then the checklist of the phase in progress, then what has actually been verified on a machine versus what has only been written, then what is blocked and by whom, then the next actions in order.
 
@@ -1957,6 +1957,41 @@ béquille », « Le prompteur »), le son et les vibrations. Prochain numéro : 
 
 Suite : ce que Roch et Rebecca diront en jouant au build 54 ; puis « Jeux » à la place de
 « Défis », l'accueil dans le même esprit, le « euh » par phrase, les chapitres 2 et 3.
+
+## La Ville (2026-11-01)
+
+Roch, le 2026-11-01 : la gamification reste à -5/10 ; les jeux deviennent une ville en 3D où l'on
+parle pour gagner, avec cinq fois plus de contenu avant le lancement. Le dessin est dans
+`docs/VILLE.md`, le plan approuvé sur la page « Plan de La Ville », les écrans sur le canevas
+« LEQ La Ville ».
+
+- **La 3D tourne dans une vue web** (`packages/ville`, three.js) : 57 images par seconde mesurées
+  sur l'iPhone 15 de Roch, quand expo-gl plafonnait à 30 avec 1 Go de mémoire. Treize lieux, les
+  décors intérieurs, les personnages qui parlent, hochent la tête, notent, et une foule qui vient
+  ou s'en va.
+- **Ce qui est dit est jugé phrase par phrase** par un modèle (`/ville/phrase`) : 30 plaidoiries
+  sur 30 bien lues, contre 13 sur 30 par mots-clés. Les réactions à l'écran et le verdict viennent
+  de la même lecture.
+- **Quatorze mécaniques** (dont cinq sans parler), quatre difficultés par scène, cinq carrières
+  à cinq rangs, les points « ville » payés une fois par scène et par difficulté, la série
+  comptée par une scène parlée (`ma_ville()`, `scenarios_activite()`, le grand livre `parties`).
+- **214 scènes, 83 personnages, 45 activités**, écrites par six agents d'après
+  `docs/VILLE-CONTENU.md`, vérifiées par `generer.mjs` (schémas, places des décors, règles
+  d'écriture) ; toutes `provisoire`. Rejouées avec les 72 migrations sur PGlite
+  (`supabase/tests/rejouer-pglite.mjs`), puis poussées sur le projet hébergé le 2026-11-01.
+- **Le serveur** (`/ville/phrase`, `/ville/replique`, `/ville/voix`, `/ville/rendez-vous`) est
+  déployé sur Fly le 2026-11-01 ; les routes répondent derrière la connexion.
+- **L'application** : l'onglet La Ville (drapeau `ville`, éteint) à la place de Défis et Jeux, la
+  fiche de chaque lieu, les scènes d'une activité, le déroulé d'une scène et ses quatorze étapes,
+  le résultat, le personnage, « Ton vrai rendez-vous », les cas d'échec (micro coupé, mots non
+  reconnus, appel, rien entendu, pas de réseau, pièce bruyante, carte 3D qui ne charge pas).
+- **Mes décisions** sont dans `docs/OPEN-INPUTS.md` (« La Ville: my decisions ») ; deux lignes
+  de `docs/VILLE.md` corrigées (pas de générateur nocturne au lancement, la première minute est
+  l'éditeur de personnage).
+
+Reste : l'espace de Rebecca (« La ville » : Créer, Scènes, Lieux, Personnages), la marche sur le
+simulateur avec un compte qui a des données, le build 55, la partie jouée sur le téléphone de Roch,
+puis le drapeau `ville` allumé.
 
 ## Next
 

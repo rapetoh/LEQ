@@ -28,21 +28,21 @@ judgement of what was said is made by a model reading each finished phrase, not 
 Twelve places and the phone. Each place has a host, one or more activities, and maps to one of
 the four onboarding contexts (`reponses_accueil.contexte`), which decides what opens first.
 
-| Place (`lieux.cle`) | Host               | Context   | Activities (mechanic)                                                                                                                   |
-| ------------------- | ------------------ | --------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `tribunal`          | Rétor, le président | public    | Le dossier (choisir) then Plaider (plaider); Juger (juger); Le témoin (observer then repondre)                                          |
-| `mairie`            | le maire, Mme Roux | public    | Le conseil de quartier (plaider); Le meeting (tenir); La conférence de presse (repondre); Le débat (debattre); Le programme (choisir)    |
-| `radio`             | Sam                | public    | Le flash (dire); La chronique (improviser); L'interview (dialoguer); L'invité de la matinale (repondre); Le montage (reperer)            |
-| `incubateur`        | Mme Diallo         | travail   | L'accroche (choisir); Le pitch d'ascenseur (improviser); Le pitch (plaider); Les questions qui fâchent (repondre); Le Demo Day (plaider)      |
-| `bureau`            | Karim              | travail   | L'entretien d'embauche (repondre); La réunion du lundi (plaider); Demander une augmentation (plaider); Le recadrage, Dire non (dialoguer) |
-| `fac`               | Pr. Okafor         | etudes    | L'exposé (improviser); Explique-le simplement (improviser); La soutenance (repondre); Le plan (ordonner); Le bon exemple (choisir)        |
-| `theatre`           | Léa                | public    | Le sujet surprise (improviser); Les mots imposés (raconter); La fable (dire); Les béquilles (reperer)                                     |
-| `cafe`              | Inès               | quotidien | La conversation (dialoguer); Raconte (raconter)                                                                                         |
-| `marche`            | Mamadou            | quotidien | La criée (tenir); Marchander (dialoguer); Le bon argument (choisir)                                                                     |
-| `salle_des_fetes`   | Inès, Karim        | quotidien | Le toast, Le discours du témoin (raconter); Le plan du discours (ordonner)                                                              |
-| `parc`              | the passers-by     | public    | La caisse en bois (tenir)                                                                                                               |
-| `chez_toi`          | the mirror         | quotidien | L'échauffement (echauffer); Parle-moi de toi (improviser)                                                                               |
-| the phone           | whoever calls      | quotidien | L'appel (dialoguer); Le rappel du recruteur (repondre)                                                                                  |
+| Place (`lieux.cle`) | Host                | Context   | Activities (mechanic)                                                                                                                     |
+| ------------------- | ------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `tribunal`          | Rétor, le président | public    | Le dossier (choisir) then Plaider (plaider); Juger (juger); Le témoin (observer then repondre)                                            |
+| `mairie`            | le maire, Mme Roux  | public    | Le conseil de quartier (plaider); Le meeting (tenir); La conférence de presse (repondre); Le débat (debattre); Le programme (choisir)     |
+| `radio`             | Sam                 | public    | Le flash (dire); La chronique (improviser); L'interview (dialoguer); L'invité de la matinale (repondre); Le montage (reperer)             |
+| `incubateur`        | Mme Diallo          | travail   | L'accroche (choisir); Le pitch d'ascenseur (improviser); Le pitch (plaider); Les questions qui fâchent (repondre); Le Demo Day (plaider)  |
+| `bureau`            | Karim               | travail   | L'entretien d'embauche (repondre); La réunion du lundi (plaider); Demander une augmentation (plaider); Le recadrage, Dire non (dialoguer) |
+| `fac`               | Pr. Okafor          | etudes    | L'exposé (improviser); Explique-le simplement (improviser); La soutenance (repondre); Le plan (ordonner); Le bon exemple (choisir)        |
+| `theatre`           | Léa                 | public    | Le sujet surprise (improviser); Les mots imposés (raconter); La fable (dire); Les béquilles (reperer)                                     |
+| `cafe`              | Inès                | quotidien | La conversation (dialoguer); Raconte (raconter)                                                                                           |
+| `marche`            | Mamadou             | quotidien | La criée (tenir); Marchander (dialoguer); Le bon argument (choisir)                                                                       |
+| `salle_des_fetes`   | Inès, Karim         | quotidien | Le toast, Le discours du témoin (raconter); Le plan du discours (ordonner)                                                                |
+| `parc`              | the passers-by      | public    | La caisse en bois (tenir)                                                                                                                 |
+| `chez_toi`          | the mirror          | quotidien | L'échauffement (echauffer); Parle-moi de toi (improviser)                                                                                 |
+| the phone           | whoever calls       | quotidien | L'appel (dialoguer); Le rappel du recruteur (repondre)                                                                                    |
 
 45 activities, 36 spoken and 9 silent. Five careers run five ranks each: lawyer (tribunal),
 elected official (mairie), founder (incubateur), radio voice (radio), office (bureau). The other
@@ -76,17 +76,17 @@ a model reading each finished phrase (`/ville/phrase`, below), measured at 30 ou
 
 ### Spoken
 
-| Mechanic     | The person                                          | Live signals                                                     | The audience shows                     | Won when                                                                       |
-| ------------ | --------------------------------------------------- | ---------------------------------------------------------------- | -------------------------------------- | ------------------------------------------------------------------------------ |
-| `plaider`    | argues a case with pieces, answers an objection     | pieces cited (phrase judge), silences, objection reply time      | the scales tilt, the judge writes      | the decisive pieces are cited, the objection is answered, the scales lean over |
-| `repondre`   | answers questions one at a time                     | time to start, expected elements (phrase judge), length, silences | the asker nods, frowns, writes         | enough answers carry their expected element, none started after 5 s            |
-| `tenir`      | holds a crowd on a subject                          | continuity, silences, loudness, pitch movement, filler words     | passers-by stop, gather, leave         | the crowd at the end reaches the goal                                          |
-| `dialoguer`  | reaches a goal in a conversation with a character   | the turn's transcript (phrase judge), turn length                | the character's face and answers       | the goal is reached within the turns                                           |
-| `dire`       | delivers a written text                             | words in order (prompter), pauses at the marks, rate, loudness   | the prompter, the on-air light         | the text is read to the end with its pauses, in the time                       |
-| `improviser` | speaks on a drawn subject after a short preparation | silences, connectors, banned words, duration                     | the audience leans in or looks away    | the time is held with the structure asked                                      |
-| `raconter`   | tells a story that uses drawn cards                 | cards used (phrase judge), silences, the pause before the end    | the cards light up, the room laughs    | every card is used and the ending is landed                                    |
-| `debattre`   | debates a character turn by turn                    | each turn answers the last point (phrase judge), turn time       | the room's balance between the two     | the analysis gives the debate to the person                                    |
-| `echauffer`  | warms up the voice                                  | words recognised, held sound, loudness steps, pitch range        | the mirror                             | each drill reaches its mark                                                    |
+| Mechanic     | The person                                          | Live signals                                                      | The audience shows                  | Won when                                                                       |
+| ------------ | --------------------------------------------------- | ----------------------------------------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------ |
+| `plaider`    | argues a case with pieces, answers an objection     | pieces cited (phrase judge), silences, objection reply time       | the scales tilt, the judge writes   | the decisive pieces are cited, the objection is answered, the scales lean over |
+| `repondre`   | answers questions one at a time                     | time to start, expected elements (phrase judge), length, silences | the asker nods, frowns, writes      | enough answers carry their expected element, none started after 5 s            |
+| `tenir`      | holds a crowd on a subject                          | continuity, silences, loudness, pitch movement, filler words      | passers-by stop, gather, leave      | the crowd at the end reaches the goal                                          |
+| `dialoguer`  | reaches a goal in a conversation with a character   | the turn's transcript (phrase judge), turn length                 | the character's face and answers    | the goal is reached within the turns                                           |
+| `dire`       | delivers a written text                             | words in order (prompter), pauses at the marks, rate, loudness    | the prompter, the on-air light      | the text is read to the end with its pauses, in the time                       |
+| `improviser` | speaks on a drawn subject after a short preparation | silences, connectors, banned words, duration                      | the audience leans in or looks away | the time is held with the structure asked                                      |
+| `raconter`   | tells a story that uses drawn cards                 | cards used (phrase judge), silences, the pause before the end     | the cards light up, the room laughs | every card is used and the ending is landed                                    |
+| `debattre`   | debates a character turn by turn                    | each turn answers the last point (phrase judge), turn time        | the room's balance between the two  | the analysis gives the debate to the person                                    |
+| `echauffer`  | warms up the voice                                  | words recognised, held sound, loudness steps, pitch range         | the mirror                          | each drill reaches its mark                                                    |
 
 ### Silent (about one step in five)
 
@@ -147,9 +147,9 @@ the profile's character. Points go through `mouvements_points` with motif `ville
 ## Content that keeps coming
 
 1. Ranks: every scenario at four ranks.
-2. The daily case: generated each night from the published scenarios of an activity (same
-   mechanic, new situation), checked automatically, queued for Rebecca, live 48 h later unless she
-   pulls it (my decision, in OPEN-INPUTS).
+2. The daily case: one unplayed public scene of an open place, the same all day (`ma_ville()`).
+   A nightly generator of new scenes was planned and is not built (2026-11-01, OPEN-INPUTS): 214
+   scenes last months, and new ones come from Rebecca's creator.
 3. « Ton vrai rendez-vous »: the person describes a real upcoming moment, the server writes a
    private scenario in the right place and mechanic. Never published to anyone else.
 4. Rebecca's creator (below).
@@ -168,16 +168,16 @@ free lot. What no mechanic can express is said in plain words and kept as a requ
 
 Every one is a screen, written from the person's side:
 
-| State                         | What happens                                                                                                  |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| First minute                  | Character, then Inès asks your name and you answer: the microphone permission is asked there, with its reason |
-| Lost                          | The moments that cost, with time and cause; one thing to change; « Rejouer »                                 |
-| Microphone refused            | Spoken steps show the way to Settings; silent ones stay open                                                  |
-| No network                    | The step plays on the voice; the verdict waits and says so; it arrives when the network does                 |
-| Noisy room                    | Measured in the second before the start; offered a silent activity or to go on                                |
-| A call, the app sent away     | The step stops, nothing is counted, « Reprendre » starts it again                                             |
-| Nothing heard                 | Not counted, with the microphone check                                                                         |
-| The 3D page fails to load     | The place list without the map, same actions                                                                   |
+| State                     | What happens                                                                                               |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| First minute              | The character editor; the microphone, already granted at onboarding, is asked again only if it was refused |
+| Lost                      | The moments that cost, with time and cause; one thing to change; « Rejouer »                               |
+| Microphone refused        | Spoken steps show the way to Settings; silent ones stay open                                               |
+| No network                | The step plays on the voice; the verdict waits and says so; it arrives when the network does               |
+| Noisy room                | Measured in the second before the start; offered a silent activity or to go on                             |
+| A call, the app sent away | The step stops, nothing is counted, « Reprendre » starts it again                                          |
+| Nothing heard             | Not counted, with the microphone check                                                                     |
+| The 3D page fails to load | The place list without the map, same actions                                                               |
 
 ## Order of work
 

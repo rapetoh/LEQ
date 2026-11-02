@@ -168,7 +168,31 @@ export class DecorVivant {
 
   redimensionner(aspect: number): void {
     this.camera.aspect = aspect
+    this.projeter()
+  }
+
+  /**
+   * The parts of the screen the host covers (fractions of its height). A view aims at its
+   * subject; the image is shifted so that subject sits in the middle of the band left free, above
+   * a panel and below a header, whatever the view.
+   */
+  private marges = { haut: 0.12, bas: 0.42 }
+
+  definirMarges(haut: number, bas: number): void {
+    this.marges = {
+      haut: THREE.MathUtils.clamp(haut, 0, 0.5),
+      bas: THREE.MathUtils.clamp(bas, 0, 0.8),
+    }
+    this.projeter()
+  }
+
+  /** The projection, with the vertical shift of the free band. */
+  private projeter(): void {
     this.camera.updateProjectionMatrix()
+    const milieu = (this.marges.haut + (1 - this.marges.bas)) / 2
+    // A point on the view's axis lands at NDC y = -elements[9]: put it at the band's middle.
+    this.camera.projectionMatrix.elements[9] = -(1 - 2 * milieu)
+    this.camera.projectionMatrixInverse.copy(this.camera.projectionMatrix).invert()
   }
 
   avancer(t: number, dt: number): void {
@@ -223,7 +247,7 @@ export class DecorVivant {
     this.camera.position.set(...v.position)
     this.camera.fov = v.fov
     this.camera.lookAt(...v.cible)
-    this.camera.updateProjectionMatrix()
+    this.projeter()
   }
 }
 

@@ -75,6 +75,8 @@ export default function Ville() {
   const [vue, setVue] = useState<'quartier' | 'ville'>('quartier')
   const position = useRef<string | null>(null)
   const premiereVisite = useRef(false)
+  /** The height covered at the bottom: the sheet when it is open, else the case and buttons. */
+  const [couvertBas, setCouvertBas] = useState(0)
 
   const envoyer = useCallback((c: Commande) => page.current?.envoyer(c), [])
 
@@ -98,6 +100,12 @@ export default function Ville() {
       ajoutes: ajoutesDe(donnees),
     })
   }, [donnees, joueur, envoyer])
+
+  // The walking character stays in the band the header and the bottom leave free.
+  useEffect(() => {
+    if (!pret || couvertBas === 0) return
+    envoyer({ type: 'marges', haut: (insets.top + 64) / height, bas: couvertBas / height })
+  }, [pret, couvertBas, insets.top, height, envoyer])
 
   // The map sleeps while a scene or another tab has the screen.
   useFocusEffect(
@@ -271,6 +279,7 @@ export default function Ville() {
           entering={FadeInDown.duration(300)}
           style={[styles.bas, { paddingBottom: espaceBarre }]}
           pointerEvents="box-none"
+          onLayout={(e) => setCouvertBas(e.nativeEvent.layout.height)}
         >
           <View style={styles.boutons} pointerEvents="box-none">
             {telephone ? (
@@ -351,6 +360,7 @@ export default function Ville() {
                 paddingBottom: espaceBarre,
               },
             ]}
+            onLayout={(e) => setCouvertBas(e.nativeEvent.layout.height)}
           >
             <View style={[styles.poignee, { backgroundColor: theme.bordure }]} />
             <Pressable

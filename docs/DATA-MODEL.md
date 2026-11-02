@@ -391,7 +391,7 @@ The streak, the points and the shop (cahier chapters 6 and 7), as ledgers, never
 
 ### mouvements_points
 
-- `id uuid pk`, `utilisateur_id uuid fk profils on delete cascade`, `montant integer not null <> 0`, `motif text in (defi_valide, vote, podium_arene, echange, remboursement, ajustement)`, `reference text`, `cree_le`; `unique (motif, reference)` makes every credit idempotent (the attempt id for a défi, the exchange id for a spend or a refund, `sujet:utilisateur` for a place on a podium, so a rotation that runs twice pays once).
+- `id uuid pk`, `utilisateur_id uuid fk profils on delete cascade`, `montant integer not null <> 0`, `motif text in (defi_valide, vote, podium_arene, echange, remboursement, ajustement, ville)`, `reference text`, `cree_le`; `unique (motif, reference)` makes every credit idempotent (the attempt id for a défi, the exchange id for a spend or a refund, `sujet:utilisateur` for a place on a podium, so a rotation that runs twice pays once).
 - Written only by security definer functions (`appliquer_resultat` credits `defis.points` on validation; `echanger_recompense` debits; `traiter_echange` refunds). RLS: own rows or admin, read only.
 
 ### recuperations_serie
@@ -574,6 +574,55 @@ The Arena and duels of cahier chapter 11, shipped off: nothing is visible in the
 - Service role, called by the weekly job: closes the current subject once its `duree_sujet_arene_jours` are past, marks every take of that week for deletion (the ranking rows stay, chapter 2), and activates the next subject of the bank by `ordre` (a scheduled `prevu_le` whose day has come goes first). **When no new subject waits, the week is a reprise (2026-10-11)**: the subject whose last week is the oldest is copied into a new row (`cle` `<cle>_reprise_<n>`, `reprise_de` the subject she wrote, its own ranking) and activated, and the answer carries `reprise: true`. One row per text is considered, its latest week, so the bank cycles in the order it was first used; a subject switched off never comes back, through its reprises either; a new subject always goes before a reprise. Before, an empty bank activated nothing, and the Arena was dark from 2026-10-10 03:05 for everyone.
 - `etat_banque_arene()` (admin): `{a_venir, semaine_en_cours, semaine_en_cours_reprise, fin_semaine_en_cours, premiere_reprise_le}`, the new subjects waiting and the day the Arena starts reopening old ones if none is added.
 - **Closing pays the podium (2026-09-19).** Before it deletes anything, the rotation calls `recompenser_podium_arene(sujet)`, which credits `points_podium_arene_1/2/3` (100, 50, 25) to the first three of that week through the ledger, at motif `podium_arene` and reference `<sujet>:<utilisateur>`. A place with zero votes is paid nothing: the week ranks whoever spoke, and being alone on a subject is not winning it. Running the rotation twice pays once, by the unique key. Chapter 6 gives points for a défi and for a vote and says nothing about the Arena, so this is a decision of mine, listed in `docs/OPEN-INPUTS.md` as three configuration values Rebecca can move.
+
+## La Ville (migrations `20261102000000_la_ville`, `20261102010000_la_ville_contenu`)
+
+The games section rebuilt as a city (docs/VILLE.md). Places, characters, activities and scenarios are content; a play is a row of the ledger `parties`, from which every figure (points, reputation, places open, the streak) is replayed, never counted (ADR-009). Everything is shown only with the flag `ville` on (`drapeaux`, off by default): the app then shows the tab La Ville in place of Défis and Jeux.
+
+### profils, added columns
+
+- `personnage jsonb` (the person's look, `ApparenceSchema`), `accord text in (il, elle)` (the agreement of their career titles). Null until they make their character.
+
+### personnages
+
+- `cle text pk` (lowercase key), `nom`, `role`, `apparence jsonb` (`ApparenceSchema`), `voix` (the speech provider's voice), `caractere` (how they speak, for the characters a model plays), `provisoire`, `actif`, timestamps. `toi` is not a row: it is the person, dressed from `profils.personnage`.
+
+### carrieres
+
+- `cle pk`, `nom`, `lieu fk lieux` (deferrable), `rangs jsonb` (five `{rang, titre_f, titre_m, seuil}`), `provisoire`, timestamps. Five at launch: avocat, elu, fondateur, radio, bureau.
+
+### lieux
+
+- `cle pk`, `nom`, `description`, `contexte in (travail, etudes, public, quotidien)` (the onboarding context that opens it from the start), `carriere fk`, `hote fk personnages`, `bloc integer[2]` and `reglages jsonb` (both null for the thirteen built into the 3D city; both set for a place Rebecca adds on a free lot, built by `lieuKit`), `ouverture jsonb` (`OuvertureSchema`: `toujours`, `victoires {n}`, `rang {carriere, rang}`), `ordre`, `provisoire`, `actif`, timestamps.
+
+### activites
+
+- `id uuid pk`, `cle unique`, `lieu fk`, `titre`, `description`, `mecanique` (one of the fourteen of `MECANIQUES`), `competences text[]`, `ordre`, `provisoire`, `actif`, timestamps.
+
+### scenarios
+
+- `id uuid pk`, `cle unique`, `activite_id fk`, `titre`, `contenu jsonb` (`ScenarioSchema`: `{version: 1, accroche, situation, decor {cle, options, distribution[{personnage, place}], vue}, etapes[1..4]}`, each step in the shape of its mechanic), `origine in (banque, rebecca, generateur, personnel)`, `proprietaire_id fk profils` (set exactly when `origine = 'personnel'`: a scenario prepared from the person's real moment, visible to them alone), `publie_le` (null or past: visible), `cree_par`, `provisoire`, `actif`, timestamps.
+- RLS: authenticated read active, published rows that are public or their own; admin everything. The server's routes read a scenario under the same rule.
+
+### parties
+
+- `id`, `utilisateur_id fk profils`, `scenario_id fk`, `activite_id fk`, `rang 1..4` (the difficulty played), `issue in (gagnee, perdue, interrompue)`, `duree_s`, `mesures jsonb` `{duree_parole_s, blancs, mots_par_minute, bequilles}`, `moments jsonb` (`MomentSchema[]`), `resultat jsonb` (per step), `parlee boolean` (a step was played aloud), `joue_le` (checked on insert: not in the future, at most eight days old), `fuseau_horaire`, `cree_le`.
+- RLS: own rows read and insert; admin read. `payer_partie` (after insert) credits `points_par_partie_ville` (configuration, 25) at motif `ville`, reference the play's id, for the first win of a scenario at a difficulty only.
+
+### Functions
+
+- `jours_actifs(uid)` now also counts the local days with a spoken play (`parlee` and not `interrompue`): a scene keeps the streak like a take.
+- `reputations_de(uid)`: per career, the sum of the difficulties of the distinct scenarios won there (the best difficulty of each).
+- `ma_ville()` (authenticated): `{lieux[... ouvert], activites[... scenarios, gagnes], carrieres[... reputation, rang], relations {personnage: wins}, victoires, affaire_du_jour}`. A place is open by its context, `toujours`, its number of wins or a career rank. The day's case is a public scenario of an open place not yet won, drawn the same all day in the person's zone.
+- `scenarios_activite(activite uuid)` (authenticated): the activity's visible scenarios with `meilleur_rang` and `joues` for the person.
+
+### Storage
+
+- Bucket `ville-voix` (public): the characters' written lines, spoken once by the server and kept under a hash of voice and text.
+
+### Content
+
+- `supabase/contenu/ville/*.json` is the source of the provisional content (83 characters, 13 places, 45 activities, 214 scenarios); `generer.mjs` validates it (schemas, decor places, writing rules) and writes the content migration, which inserts only absent rows, so a row Rebecca edits is never overwritten.
 
 ## Later phases (names reserved)
 

@@ -151,6 +151,7 @@ export function EtapeTenir({ etape, ctx, surFin, surEchec }: PropsEtape<'tenir'>
     setPhase('direct')
     const s = await lancer({
       plateau: ctx.plateau,
+      bruit: ctx.bruit,
       surEchec,
       surTic: (x) => ticRef.current(x),
       options: {

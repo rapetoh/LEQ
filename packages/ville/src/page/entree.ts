@@ -86,6 +86,10 @@ function executer(c: Commande): void {
     case 'vue':
       carte?.vue(c.vue, c.lieu)
       break
+    case 'marges':
+      if (courante?.genre === 'decor') courante.vivante.definirMarges(c.haut, c.bas)
+      else carte?.definirMarges(c.haut, c.bas)
+      break
     case 'decor': {
       if (courante?.genre === 'decor') liberer(courante.vivante.scene)
       carte?.activer(false)

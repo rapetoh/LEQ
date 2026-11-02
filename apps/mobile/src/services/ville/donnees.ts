@@ -30,7 +30,11 @@ const LieuVuSchema = z.object({
   reglages: z.record(z.string(), z.unknown()).nullable(),
   ouverture: OuvertureSchema,
   ordre: z.number(),
-  ouvert: z.boolean(),
+  /** Null from a database that compared a missing onboarding context: closed. */
+  ouvert: z
+    .boolean()
+    .nullable()
+    .transform((v) => v === true),
 })
 export type LieuVu = z.infer<typeof LieuVuSchema>
 

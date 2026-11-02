@@ -69,6 +69,8 @@ export interface ContexteScene {
   tailleFoule: number
   /** The decor's named viewpoints. */
   vues: readonly string[]
+  /** Asks the person whether to go on in a noisy room. */
+  bruit: () => Promise<boolean>
   haut: number
   bas: number
 }
@@ -178,7 +180,7 @@ const ICONES: Record<
   voix: { sf: 'mic.fill', material: 'mic' },
   mot: { sf: 'text.quote', material: 'format-quote' },
   foule: { sf: 'person.3.fill', material: 'groups' },
-  balance: { sf: 'scalemass.fill', material: 'balance' },
+  balance: { sf: 'building.columns.fill', material: 'account-balance' },
   question: { sf: 'questionmark.bubble.fill', material: 'help' },
 }
 
@@ -386,7 +388,12 @@ export interface Lancement {
   surTic: (s: Seance) => void
   /** The 3, 2, 1 before the first word; a turn in a conversation starts without it. */
   compte?: boolean
+  /** Asked when the room is loud: true goes on, false leaves the step. */
+  bruit?: () => Promise<boolean>
 }
+
+/** A room louder than this (dBFS of its noise floor) is said to be noisy. */
+const SEUIL_BRUIT_DB = -38
 
 /**
  * The microphone's life for one spoken step: asked, opened with the recogniser, the countdown
@@ -414,7 +421,7 @@ export function useSeanceEtape() {
   )
 
   const lancer = useCallback(
-    async ({ options, plateau, surEchec, surTic, compte: avecCompte = true }: Lancement) => {
+    async ({ options, plateau, surEchec, surTic, compte: avecCompte = true, bruit }: Lancement) => {
       if ((await demanderMicro()) !== 'accorde') {
         surEchec('micro')
         return null
@@ -422,11 +429,18 @@ export function useSeanceEtape() {
       const s = new Seance(options)
       seance.current = s
       try {
-        await s.ouvrir(() => {
+        let fini = false
+        const arreterSur = (e: EchecEtape) => {
+          if (fini) return
+          fini = true
           arreterBoucle()
           void s.abandonner()
-          surEchec('interrompu')
-        })
+          surEchec(e)
+        }
+        await s.ouvrir(
+          () => arreterSur('interrompu'),
+          () => arreterSur('mots'),
+        )
       } catch {
         surEchec('interrompu')
         return null
@@ -434,6 +448,13 @@ export function useSeanceEtape() {
       if (!s.motsDisponibles) {
         await s.abandonner()
         surEchec('mots')
+        return null
+      }
+      // Half a second of the room before anything: a loud one is said before the step starts.
+      await new Promise((r) => setTimeout(r, 500))
+      if (bruit && s.micro.ecoute.bruit() > SEUIL_BRUIT_DB && !(await bruit())) {
+        await s.abandonner()
+        seance.current = null
         return null
       }
       await plateau.renouveler()

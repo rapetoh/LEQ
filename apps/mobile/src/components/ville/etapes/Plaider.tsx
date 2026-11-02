@@ -165,6 +165,11 @@ export function EtapePlaider({ etape, index, ctx, surFin, surEchec }: PropsEtape
       surEchec('rien')
       return
     }
+    if (b.motsAbsents) {
+      await liberer()
+      surEchec('mots')
+      return
+    }
     bilan.current = b
     if (b.nonJugees > 0) {
       setPhase('reseau')
@@ -245,6 +250,7 @@ export function EtapePlaider({ etape, index, ctx, surFin, surEchec }: PropsEtape
     setPhase('direct')
     const s = await lancer({
       plateau: ctx.plateau,
+      bruit: ctx.bruit,
       surEchec,
       surTic: (x) => ticRef.current(x),
       options: {

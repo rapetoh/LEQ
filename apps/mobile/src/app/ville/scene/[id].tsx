@@ -144,6 +144,7 @@ function Scene({
     { etat: 'en_cours' } | { etat: 'fait'; points: number } | { etat: 'echec' }
   >({ etat: 'en_cours' })
   const [serieValidee, setSerieValidee] = useState(false)
+  const [bruitDemande, setBruitDemande] = useState<((continuer: boolean) => void) | null>(null)
   const debut = useRef(0)
 
   // The best difficulty is known once the list arrives: start the person where they left off.
@@ -194,6 +195,13 @@ function Scene({
     vues: decor.vues,
     haut: insets.top + 56,
     bas: insets.bottom,
+    bruit: () => new Promise<boolean>((resoudre) => setBruitDemande(() => resoudre)),
+  }
+
+  const repondreBruit = (continuer: boolean) => {
+    bruitDemande?.(continuer)
+    setBruitDemande(null)
+    if (!continuer) quitter()
   }
 
   const enregistrer = useCallback(
@@ -381,6 +389,22 @@ function Scene({
             surFin={surFin}
             surEchec={surEchec}
           />
+        ) : null}
+
+        {bruitDemande ? (
+          <Feuille bas={insets.bottom}>
+            <Texte>{t('ville.scene.bruit')}</Texte>
+            <Bouton
+              libelle={t('ville.scene.continuerQuandMeme')}
+              onPress={() => repondreBruit(true)}
+              relief
+            />
+            <Bouton
+              libelle={t('ville.scene.retourVille')}
+              onPress={() => repondreBruit(false)}
+              variante="texte"
+            />
+          </Feuille>
         ) : null}
 
         {phase === 'echec' && echec ? (

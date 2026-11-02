@@ -40,7 +40,8 @@ export class VoixScene {
     try {
       const url = await adresses.get(cle)!
       return await this.jouer(url, surFin)
-    } catch {
+    } catch (erreur) {
+      console.warn('ville: voix', personnage, erreur instanceof Error ? erreur.message : String(erreur))
       surFin?.()
       return 0
     }

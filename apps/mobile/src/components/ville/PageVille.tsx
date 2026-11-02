@@ -59,6 +59,9 @@ export const PageVille = forwardRef<PageVilleRef, Props>(function PageVille(
       if (evenement.type === 'pret') {
         pret.current = true
         const file = enAttente.current.splice(0)
+        // A page that reloads on its own says it is ready again, with nothing on it: the last
+        // scene goes back.
+        if (file.length === 0 && derniereScene.current) file.push(derniereScene.current)
         for (const c of file) injecter(c)
       }
       onEvenement?.(evenement)
