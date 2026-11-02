@@ -1929,9 +1929,8 @@ rien à l'écran ne réagit à la voix pendant qu'elle parle. Le parti pris, éc
 - **Expo 57.0.27 → 57.0.31.** Xcode 27.1 (Swift 6.4, installé le 2026-10-18) ne compilait plus
   rien qui importe ExpoModulesCore ; `expo-modules-jsi` 57.1.3 (21 octobre) le corrige. Le build
   54 aurait échoué de toute façon.
-- **Bloqué chez Roch : le compte OpenAI n'a plus de crédit** (« credit_balance_exhausted », vu le
-  2026-10-24 vers 3 h). Si c'est le compte de production, l'analyse des prises, le face-à-face et
-  les dictées de Rebecca sont à l'arrêt jusqu'à la recharge.
+- **Compte OpenAI : réglé.** Le crédit épuisé vu le 2026-10-24 vers 3 h a été rechargé (solde
+  vérifié par Roch le 2026-11-01) ; les journaux du serveur ne montrent aucune erreur de crédit.
 
 **« En direct » jouable (2026-10-24, soir).** L'onglet « Jeux » (à côté de « Défis » tant que le
 jeu n'est pas validé), le conducteur du chapitre 1, et un segment de bout en bout : compte à
