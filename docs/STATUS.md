@@ -2004,7 +2004,7 @@ parle pour gagner, avec cinq fois plus de contenu avant le lancement. Le dessin 
 - **Le serveur, avec les vrais modèles** (diagnostic, session du simulateur) : juge des phrases
   2,4 s (« depuis deux mille quinze » lu comme la pièce de 2015), réplique d'un personnage 4,9 s
   avec sa voix, tour de débat 4,9 s, voix d'une ligne 2,2 s.
-- **Build 55 envoyé** (2026-11-01, 22 h 15, archivé à `4ecb6ed`, Organizer piloté par l'interface d'accessibilité, l'archive dit « Uploaded »). Prochain numéro : 56.
+- **Build 55 envoyé** (2026-11-01, 22 h 15, archivé à `4ecb6ed`, Organizer piloté par l'interface d'accessibilité, l'archive dit « Uploaded »). **TestFlight l'affiche en 56** : 55 était déjà pris sur App Store Connect et l'Organizer a renuméroté à l'envoi (`uploadedBuildNumber = 56` dans l'archive). `app.json` passe à 56 ; prochain numéro : 57.
 
 Reste : le drapeau `ville` allumé dans l'admin (Fonctions) ; la partie
 jouée sur le téléphone ; dans le créateur, jouer le brouillon au micro et créer un lieu neuf.
