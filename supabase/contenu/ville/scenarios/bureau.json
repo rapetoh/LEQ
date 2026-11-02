@@ -1,0 +1,1346 @@
+[
+  {
+    "cle": "entretien_banque",
+    "activite": "entretien",
+    "titre": "Le stage en banque",
+    "contenu": {
+      "version": 1,
+      "accroche": "Six mois de stage en agence, face aux clients. Nadia veut des exemples.",
+      "situation": "Tu es en troisième année de licence d'économie. La Banque des Tilleuls, une banque régionale dont les agences ouvrent le samedi matin, cherche un·e stagiaire de six mois pour l'accueil de son agence de Rennes. Nadia Benali, chargée de recrutement, te reçoit.",
+      "decor": {
+        "cle": "bureau",
+        "distribution": [
+          { "personnage": "nadia", "place": "recruteur" },
+          { "personnage": "toi", "place": "candidat" }
+        ],
+        "vue": "entretien"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds à Nadia. Appuie chaque réponse sur un exemple que tu as vécu.",
+          "par": "nadia",
+          "questions": [
+            {
+              "texte": "Parlez-moi de vous. Qu'est-ce qui vous amène vers la banque ?",
+              "attendu": [
+                { "cle": "parcours", "description": "Résume son parcours (licence d'économie, expériences) et le relie à l'accueil en agence." },
+                { "cle": "contact", "description": "Cite une expérience concrète de contact avec le public : job d'été, caisse, accueil, association." }
+              ],
+              "duree_max_s": 60,
+              "conseil": "Dis qui tu es en trois étapes, et finis sur ce qui te mène à ce stage."
+            },
+            {
+              "texte": "Un client arrive furieux : on lui a prélevé des frais qu'il ne comprend pas. Que faites-vous ?",
+              "attendu": [
+                { "cle": "ecoute", "description": "Laisse le client s'exprimer, reste calme et reconnaît son mécontentement." },
+                { "cle": "verifier", "description": "Regarde le compte avec lui pour trouver d'où viennent les frais et les lui expliquer." },
+                { "cle": "relais", "description": "Passe la main au conseiller ou au directeur d'agence pour un éventuel remboursement." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Montre les trois temps : tu écoutes, tu vérifies avec lui, tu passes la main si ça dépasse ton rôle."
+            },
+            {
+              "texte": "Quel est votre principal défaut ?",
+              "attendu": [
+                { "cle": "vrai_defaut", "description": "Nomme un défaut réel et précis, qui n'est pas une qualité déguisée comme le perfectionnisme." },
+                { "cle": "correction", "description": "Dit ce qu'elle fait concrètement pour le corriger, avec un exemple." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Choisis un vrai défaut, puis dis ce que tu fais déjà pour le corriger."
+            },
+            {
+              "texte": "Racontez-moi un désaccord avec quelqu'un, et comment vous l'avez réglé.",
+              "attendu": [
+                { "cle": "situation", "description": "Décrit un désaccord réel et précis : avec qui, à propos de quoi." },
+                { "cle": "action", "description": "Dit ce qu'elle a fait pour le régler : écouter, proposer, trouver un compromis." },
+                { "cle": "issue", "description": "Donne l'issue du désaccord ou ce qu'elle en a retenu." }
+              ],
+              "duree_max_s": 60,
+              "conseil": "Raconte dans l'ordre : la situation, ce que tu as fait, comment ça s'est terminé."
+            },
+            {
+              "texte": "Pourquoi la Banque des Tilleuls plutôt qu'une grande banque nationale ?",
+              "attendu": [
+                { "cle": "fait", "description": "Cite un trait de la Banque des Tilleuls : banque régionale, agences de proximité, ouvertes le samedi." },
+                { "cle": "lien", "description": "Relie ce trait à ce qu'elle cherche : connaître ses clients, apprendre le métier au contact." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Cite un fait précis sur la banque, puis dis ce qu'il change pour toi."
+            }
+          ],
+          "minimum": 4
+        }
+      ]
+    }
+  },
+  {
+    "cle": "entretien_aide_soignant",
+    "activite": "entretien",
+    "titre": "Premier poste d'aide-soignant·e",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton diplôme en poche, un premier entretien dans un Ehpad.",
+      "situation": "Tu viens d'obtenir ton diplôme d'État d'aide-soignant·e. L'Ehpad Les Tilleuls, à Angers, recrute en CDI pour l'équipe de jour. Mme Payet, l'infirmière coordinatrice, te reçoit dans son bureau entre deux transmissions.",
+      "decor": {
+        "cle": "bureau",
+        "distribution": [
+          { "personnage": "payet", "place": "recruteur" },
+          { "personnage": "toi", "place": "candidat" }
+        ],
+        "vue": "entretien"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds à Mme Payet. Appuie-toi sur des situations vécues en stage.",
+          "par": "payet",
+          "questions": [
+            {
+              "texte": "Parlez-moi de vous, et des stages de votre formation.",
+              "attendu": [
+                { "cle": "parcours", "description": "Retrace son parcours jusqu'au diplôme, y compris un métier ou des études d'avant." },
+                { "cle": "stage", "description": "Cite au moins un stage précis : le service, les patients, ce qu'elle y faisait." }
+              ],
+              "duree_max_s": 60,
+              "conseil": "Nomme tes stages par leur service et dis ce que tu y faisais."
+            },
+            {
+              "texte": "Ce matin, Mme Joly refuse sa toilette. Que faites-vous ?",
+              "attendu": [
+                { "cle": "respect", "description": "Respecte le refus sans forcer la résidente et cherche à comprendre pourquoi elle refuse." },
+                { "cle": "differer", "description": "Propose de revenir plus tard, d'adapter le soin ou de passer le relais à un collègue." },
+                { "cle": "transmettre", "description": "Informe l'infirmière ou l'équipe et note le refus dans les transmissions." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Montre que tu respectes son refus, que tu cherches une autre façon de faire, puis que tu le transmets."
+            },
+            {
+              "texte": "D'après vos tuteurs de stage, qu'est-ce que vous devez encore travailler ?",
+              "attendu": [
+                { "cle": "point", "description": "Nomme un point à améliorer réel, relevé en stage : rapidité, organisation, parler en équipe." },
+                { "cle": "progres", "description": "Dit ce qu'elle a fait depuis pour progresser sur ce point." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Reprends une vraie remarque de tes tuteurs, puis dis ce que tu as changé depuis."
+            },
+            {
+              "texte": "Une collègue fait les toilettes trop vite à votre goût. Que faites-vous ?",
+              "attendu": [
+                { "cle": "parler", "description": "En parle à la collègue, en privé et calmement, à partir de faits précis." },
+                { "cle": "residents", "description": "Ramène la discussion au confort et à la dignité des résidents." },
+                { "cle": "alerter", "description": "Prévient l'infirmière coordinatrice si ça continue ou si un résident en souffre." }
+              ],
+              "duree_max_s": 60,
+              "conseil": "Parle d'abord à ta collègue en privé, puis à l'infirmière coordinatrice si rien ne change."
+            },
+            {
+              "texte": "Pourquoi les personnes âgées, et pourquoi Les Tilleuls ?",
+              "attendu": [
+                { "cle": "choix", "description": "Dit pourquoi elle veut travailler auprès de personnes âgées, à partir d'un stage ou d'un souvenir." },
+                { "cle": "lieu", "description": "Cite un détail précis sur Les Tilleuls : l'équipe de jour, le CDI, Angers, ce qu'elle en sait." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Dis ce qui te lie aux personnes âgées, avec un souvenir de stage."
+            }
+          ],
+          "minimum": 4
+        }
+      ]
+    }
+  },
+  {
+    "cle": "entretien_commercial",
+    "activite": "entretien",
+    "titre": "Commercial·e terrain",
+    "contenu": {
+      "version": 1,
+      "accroche": "Un poste de commercial·e auprès des entreprises. Nadia va te faire vendre.",
+      "situation": "Tu as deux ans d'expérience en boutique de téléphonie. Atelier Garonne, une PME de mobilier de bureau à Bordeaux, cherche un·e commercial·e pour démarcher les entreprises de la région. Nadia Benali te reçoit pour le premier entretien.",
+      "decor": {
+        "cle": "bureau",
+        "distribution": [
+          { "personnage": "nadia", "place": "recruteur" },
+          { "personnage": "toi", "place": "candidat" }
+        ],
+        "vue": "entretien"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds à Nadia. Donne des chiffres dès que tu le peux.",
+          "par": "nadia",
+          "questions": [
+            {
+              "texte": "Présentez-vous. Qu'avez-vous vendu jusqu'ici, et combien ?",
+              "attendu": [
+                { "cle": "parcours", "description": "Présente son parcours en le reliant à la vente : boutique, conseil, contact client." },
+                { "cle": "chiffres", "description": "Donne au moins un résultat chiffré : ventes, objectif atteint, classement, panier moyen." }
+              ],
+              "duree_max_s": 60,
+              "conseil": "Donne un chiffre dès ta présentation : un objectif atteint, un classement."
+            },
+            {
+              "texte": "Un client vous dit : « C'est trop cher. » Vous lui répondez quoi ?",
+              "attendu": [
+                { "cle": "question", "description": "Pose une question pour comprendre : trop cher par rapport à quoi, quel budget, quelle autre offre." },
+                { "cle": "valeur", "description": "Ramène le prix à ce que le client y gagne : durée de vie, garantie, livraison, confort des équipes." },
+                { "cle": "contrepartie", "description": "Ne baisse pas le prix d'emblée, ou seulement contre une contrepartie : volume, engagement." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Pose une question au client avant de défendre ton prix."
+            },
+            {
+              "texte": "Racontez-moi une vente que vous avez ratée.",
+              "attendu": [
+                { "cle": "echec", "description": "Décrit une vente précise qui a échoué, sans rejeter toute la faute sur le client." },
+                { "cle": "lecon", "description": "Dit ce qu'elle a compris et ce qu'elle fait autrement depuis." }
+              ],
+              "duree_max_s": 60,
+              "conseil": "Assume la vente ratée, puis dis ce que tu fais autrement depuis."
+            },
+            {
+              "texte": "Avez-vous déjà eu un désaccord avec un collègue à propos d'un client ? Racontez.",
+              "attendu": [
+                { "cle": "situation", "description": "Décrit un désaccord précis avec un collègue : un client, une commission, un planning." },
+                { "cle": "reglement", "description": "Dit comment ça s'est réglé : en parlant directement, avec une règle juste, avec le responsable." }
+              ],
+              "duree_max_s": 60,
+              "conseil": "Raconte le désaccord, puis la solution que vous avez trouvée."
+            },
+            {
+              "texte": "Pourquoi le mobilier de bureau, après la téléphonie ?",
+              "attendu": [
+                { "cle": "lien", "description": "Relie ce qu'elle a appris en téléphonie (écouter, conseiller, conclure) à la vente aux entreprises." },
+                { "cle": "entreprise", "description": "Cite un fait sur Atelier Garonne ou son marché : PME bordelaise, clients entreprises, terrain." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Montre ce que la téléphonie t'a appris qui sert ici."
+            }
+          ],
+          "minimum": 4
+        }
+      ]
+    }
+  },
+  {
+    "cle": "entretien_developpeur",
+    "activite": "entretien",
+    "titre": "Développeur·se junior",
+    "contenu": {
+      "version": 1,
+      "accroche": "Un premier poste de développeur·se. Camille tutoie, et creuse chaque réponse.",
+      "situation": "Après cinq ans en cuisine, tu as suivi une formation de développeur·se web de dix mois. Tablée, une start-up lyonnaise de vingt personnes qui fait une application de réservation pour les restaurants, cherche un·e junior. Camille Nguyen, la responsable technique, te reçoit.",
+      "decor": {
+        "cle": "bureau",
+        "distribution": [
+          { "personnage": "nguyen", "place": "recruteur" },
+          { "personnage": "toi", "place": "candidat" }
+        ],
+        "vue": "entretien"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds à Camille. Parle de ce que tu as codé toi-même.",
+          "par": "nguyen",
+          "questions": [
+            {
+              "texte": "On se tutoie, ici. Parle-moi de toi, et de ton passage de la cuisine au code.",
+              "attendu": [
+                { "cle": "reconversion", "description": "Explique sa reconversion : d'où elle vient et pourquoi elle a choisi le développement." },
+                { "cle": "projet", "description": "Cite un projet qu'elle a codé (site, application) et ce qu'elle y a fait elle-même." }
+              ],
+              "duree_max_s": 60,
+              "conseil": "Dis ta reconversion en une phrase, puis passe vite à un projet que tu as codé."
+            },
+            {
+              "texte": "Un vendredi à 18 h, ta mise en production casse le site. Tu fais quoi ?",
+              "attendu": [
+                { "cle": "prevenir", "description": "Prévient tout de suite l'équipe ou sa responsable, sans cacher l'erreur." },
+                { "cle": "revenir", "description": "Revient à la version précédente pour rétablir le site avant de chercher la cause." },
+                { "cle": "comprendre", "description": "Cherche ensuite la cause et propose une mesure pour éviter que ça recommence : tests, relecture." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Dis d'abord que tu préviens l'équipe et que tu rétablis le site, puis que tu cherches la cause."
+            },
+            {
+              "texte": "Qu'est-ce que tu ne sais pas encore bien faire ?",
+              "attendu": [
+                { "cle": "lacune", "description": "Nomme une lacune technique précise : tests, bases de données, un langage, lire le code des autres." },
+                { "cle": "plan", "description": "Dit comment elle apprend : un projet personnel, une formation, l'aide de collègues." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Nomme une lacune précise, puis ce que tu fais en ce moment pour la combler."
+            },
+            {
+              "texte": "Raconte-moi une fois où tu n'étais pas d'accord avec quelqu'un sur un projet.",
+              "attendu": [
+                { "cle": "desaccord", "description": "Décrit un désaccord précis sur un projet : un choix technique, l'organisation, un délai." },
+                { "cle": "action", "description": "Dit ce qu'elle a fait : argumenter avec des faits, écouter, essayer les deux pistes, s'aligner." },
+                { "cle": "issue", "description": "Donne l'issue du désaccord ou ce qu'elle en a retenu." }
+              ],
+              "duree_max_s": 60,
+              "conseil": "Raconte un vrai désaccord, ce que tu as proposé, et comment ça s'est fini."
+            },
+            {
+              "texte": "Pourquoi Tablée plutôt qu'une grande entreprise ?",
+              "attendu": [
+                { "cle": "fait", "description": "Cite un fait précis sur Tablée : l'application de réservation, la petite équipe, Lyon." },
+                { "cle": "lien", "description": "Relie ce fait à son passé en cuisine ou à ses envies : connaître les restaurateurs, apprendre vite." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Relie l'application de Tablée à tes années en cuisine : tu connais ses clients."
+            }
+          ],
+          "minimum": 4
+        }
+      ]
+    }
+  },
+  {
+    "cle": "entretien_logistique",
+    "activite": "entretien",
+    "titre": "Chef d'équipe de nuit",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu postules pour encadrer tes propres collègues de l'entrepôt.",
+      "situation": "Tu es cariste depuis six ans dans un entrepôt de distribution près de Lille. Le poste de chef d'équipe de nuit s'ouvre en interne : douze préparateurs de commandes, dont des collègues que tu connais bien. M. Da Silva, le directeur du site, te reçoit.",
+      "decor": {
+        "cle": "bureau",
+        "distribution": [
+          { "personnage": "dasilva", "place": "recruteur" },
+          { "personnage": "toi", "place": "candidat" }
+        ],
+        "vue": "entretien"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds à M. Da Silva avec des exemples tirés du terrain.",
+          "par": "dasilva",
+          "questions": [
+            {
+              "texte": "Présentez-vous. Pourquoi passer de cariste à chef d'équipe ?",
+              "attendu": [
+                { "cle": "parcours", "description": "Résume son parcours en entrepôt : cariste, nombre d'années, ce qu'elle y fait." },
+                { "cle": "deja", "description": "Cite ce qu'elle fait déjà comme un chef : former les nouveaux, remplacer le chef, organiser la nuit." }
+              ],
+              "duree_max_s": 60,
+              "conseil": "Dis ce que tu fais déjà comme un chef : former, remplacer, organiser."
+            },
+            {
+              "texte": "Un cariste expérimenté roule trop vite dans les allées. Que faites-vous ?",
+              "attendu": [
+                { "cle": "immediat", "description": "Intervient tout de suite, parce que c'est une question de sécurité." },
+                { "cle": "prive", "description": "Lui parle seul à seul, rappelle la règle et le risque pour les piétons." },
+                { "cle": "suite", "description": "Dit ce qui se passe si ça recommence : suivi, signalement au directeur, sanction prévue." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Commence par la sécurité : tu interviens tout de suite, puis tu lui parles seul à seul."
+            },
+            {
+              "texte": "Demain, vos amis de l'équipe deviennent vos équipiers. Comment vous y prenez-vous ?",
+              "attendu": [
+                { "cle": "cadre", "description": "En parle franchement à l'équipe dès le début de sa prise de poste." },
+                { "cle": "equite", "description": "Applique les mêmes règles à tous, amis compris, et le dit." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Montre que tu poses le cadre dès le premier jour, le même pour tous."
+            },
+            {
+              "texte": "Parlez-moi d'un conflit dans l'équipe que vous avez aidé à régler.",
+              "attendu": [
+                { "cle": "situation", "description": "Décrit un conflit précis entre collègues : planning, répartition des tâches, une dispute." },
+                { "cle": "action", "description": "Dit ce qu'elle a fait : écouter chacun, chercher les faits, proposer une solution." },
+                { "cle": "issue", "description": "Donne l'issue du conflit." }
+              ],
+              "duree_max_s": 60,
+              "conseil": "Raconte un conflit réel, ce que tu as fait, puis comment il s'est terminé."
+            },
+            {
+              "texte": "Quel est votre point faible pour ce poste ?",
+              "attendu": [
+                { "cle": "point", "description": "Nomme un vrai point faible pour encadrer : informatique, planning, recadrer quelqu'un, réunions." },
+                { "cle": "plan", "description": "Dit ce qu'elle fait pour progresser : formation, aide demandée, entraînement." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Nomme un vrai point faible pour ce poste et ce que tu fais pour progresser."
+            }
+          ],
+          "minimum": 4
+        }
+      ]
+    }
+  },
+  {
+    "cle": "entretien_restaurant",
+    "activite": "entretien",
+    "titre": "Chef de rang à Annecy",
+    "contenu": {
+      "version": 1,
+      "accroche": "Une table gastronomique recrute. Mme Castel écoute aussi ta façon de parler.",
+      "situation": "Tu as trois saisons en brasserie derrière toi. La Table d'Ombeline, restaurant gastronomique au bord du lac d'Annecy, cherche un·e chef de rang pour l'été. Mme Castel, la directrice de salle, te reçoit avant le service du soir.",
+      "decor": {
+        "cle": "bureau",
+        "distribution": [
+          { "personnage": "castel", "place": "recruteur" },
+          { "personnage": "toi", "place": "candidat" }
+        ],
+        "vue": "entretien"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds à Mme Castel comme tu parlerais à un client de la maison.",
+          "par": "castel",
+          "questions": [
+            {
+              "texte": "Présentez-vous. Où avez-vous servi jusqu'ici ?",
+              "attendu": [
+                { "cle": "parcours", "description": "Cite les maisons ou les saisons où elle a servi, avec le type de service ou le nombre de couverts." },
+                { "cle": "competence", "description": "Cite une compétence de salle : tenir un rang, le rythme du service, conseiller les plats, les vins." }
+              ],
+              "duree_max_s": 60,
+              "conseil": "Cite tes maisons, ce que tu y faisais et le nombre de couverts."
+            },
+            {
+              "texte": "Une cliente vous dit qu'elle est allergique aux fruits à coque. Que faites-vous ?",
+              "attendu": [
+                { "cle": "verifier", "description": "Ne répond pas de mémoire : vérifie chaque plat avec la cuisine ou la liste des allergènes." },
+                { "cle": "transmettre", "description": "Signale l'allergie à la cuisine, sur le bon et de vive voix." },
+                { "cle": "conseiller", "description": "Propose ensuite à la cliente les plats sans risque pour elle." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Dis que tu vérifies chaque plat avec la cuisine avant de répondre à la cliente."
+            },
+            {
+              "texte": "En salle, ça chauffe parfois avec la cuisine. Racontez-moi un accrochage.",
+              "attendu": [
+                { "cle": "situation", "description": "Décrit un accrochage précis avec la cuisine ou un collègue pendant un service." },
+                { "cle": "reglement", "description": "Dit comment elle l'a réglé : garder son calme devant les clients, en reparler après le service." }
+              ],
+              "duree_max_s": 60,
+              "conseil": "Montre que tu gardes ton calme pendant le service et que tu en reparles après."
+            },
+            {
+              "texte": "Quel est votre défaut, en salle ?",
+              "attendu": [
+                { "cle": "defaut", "description": "Nomme un défaut réel en service : trop bavarder, oublier une commande, manquer de vitesse." },
+                { "cle": "correction", "description": "Dit ce qu'elle fait pour le corriger." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Choisis un défaut qui se voit en salle, et ce que tu fais pour le corriger."
+            },
+            {
+              "texte": "Pourquoi une table gastronomique, après la brasserie ?",
+              "attendu": [
+                { "cle": "envie", "description": "Dit ce qu'elle veut apprendre : le conseil des vins, le soin du détail, une clientèle exigeante." },
+                { "cle": "maison", "description": "Cite un trait de La Table d'Ombeline : restaurant gastronomique, bord du lac, saison d'été." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Dis ce que tu viens apprendre ici, avec un détail sur la maison."
+            }
+          ],
+          "minimum": 4
+        }
+      ]
+    }
+  },
+  {
+    "cle": "entretien_reprise",
+    "activite": "entretien",
+    "titre": "Reprendre après une pause",
+    "contenu": {
+      "version": 1,
+      "accroche": "Trois ans d'arrêt sur ton CV. Nadia va te poser la question.",
+      "situation": "Tu as été comptable fournisseurs pendant huit ans, puis tu as arrêté trois ans pour t'occuper de ton père malade. Tu postules comme comptable chez Laurier Transports, à Clermont-Ferrand. Nadia Benali te reçoit.",
+      "decor": {
+        "cle": "bureau",
+        "distribution": [
+          { "personnage": "nadia", "place": "recruteur" },
+          { "personnage": "toi", "place": "candidat" }
+        ],
+        "vue": "entretien"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds à Nadia. Dis ta pause en une phrase, puis parle de ce que tu sais faire.",
+          "par": "nadia",
+          "questions": [
+            {
+              "texte": "Parlez-moi de votre parcours.",
+              "attendu": [
+                { "cle": "experience", "description": "Résume ses huit ans de comptabilité fournisseurs avec une tâche ou un résultat précis." },
+                { "cle": "pause", "description": "Mentionne la pause simplement, sans s'en excuser ni s'y attarder." }
+              ],
+              "duree_max_s": 60,
+              "conseil": "Commence par tes huit ans de métier, puis dis la pause en une phrase."
+            },
+            {
+              "texte": "Trois ans sans travailler, vous n'avez pas peur d'avoir perdu la main ?",
+              "attendu": [
+                { "cle": "a_jour", "description": "Montre qu'elle s'est remise à niveau : formation, logiciel, nouvelles règles (facture électronique)." },
+                { "cle": "preuve", "description": "Cite une activité de la pause qui a gardé ses réflexes : comptes d'une association, budget familial." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Réponds par ce que tu as fait pour te remettre à niveau, sans te justifier."
+            },
+            {
+              "texte": "Qu'est-ce que ces trois années vous ont appris ?",
+              "attendu": [
+                { "cle": "competence", "description": "Cite une compétence développée pendant la pause : organisation, démarches, négociation, patience." },
+                { "cle": "lien", "description": "Relie cette compétence au poste de comptable, avec un exemple." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Tire de ta pause une compétence utile au poste, avec un exemple."
+            },
+            {
+              "texte": "Racontez-moi un désaccord avec un fournisseur ou un collègue.",
+              "attendu": [
+                { "cle": "situation", "description": "Décrit un désaccord précis : une facture contestée, un retard de paiement, une erreur." },
+                { "cle": "action", "description": "Dit ce qu'elle a fait : vérifier les pièces, expliquer, proposer une solution." },
+                { "cle": "issue", "description": "Donne l'issue du désaccord." }
+              ],
+              "duree_max_s": 60,
+              "conseil": "Raconte le désaccord avec les faits, puis la solution trouvée."
+            },
+            {
+              "texte": "Pourquoi nous, et pourquoi maintenant ?",
+              "attendu": [
+                { "cle": "maintenant", "description": "Dit pourquoi elle reprend maintenant : son père est pris en charge, elle est pleinement disponible." },
+                { "cle": "entreprise", "description": "Cite ce qui l'attire chez Laurier Transports : le transport, Clermont-Ferrand, le poste." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Dis que tu es disponible maintenant, puis ce qui t'attire chez Laurier."
+            }
+          ],
+          "minimum": 4
+        }
+      ]
+    }
+  },
+
+  {
+    "cle": "reunion_retard",
+    "activite": "reunion",
+    "titre": "Le projet en retard",
+    "contenu": {
+      "version": 1,
+      "accroche": "Les nouvelles caisses ont trois semaines de retard. Karim veut savoir si c'est grave.",
+      "situation": "Tu pilotes le remplacement des caisses dans les douze magasins de l'enseigne. Neuf sont équipés. Les trois derniers attendent, parce que le fournisseur a livré les terminaux en retard. Lundi, tu fais le point devant Karim et l'équipe.",
+      "decor": {
+        "cle": "bureau",
+        "distribution": [
+          { "personnage": "karim", "place": "manager" },
+          { "personnage": "fabre", "place": "collegue1" },
+          { "personnage": "morel", "place": "collegue2" },
+          { "personnage": "roche", "place": "collegue3" },
+          { "personnage": "toi", "place": "presentateur" }
+        ],
+        "vue": "presentation"
+      },
+      "etapes": [
+        {
+          "mecanique": "plaider",
+          "consigne": "Fais le point sur le retard. Montre que la nouvelle date tiendra.",
+          "juge": "karim",
+          "duree_s": 90,
+          "pieces": [
+            { "cle": "livres", "titre": "Terminaux livrés", "fait": "Les 45 terminaux manquants sont arrivés vendredi, testés et prêts à installer.", "poids": "decisive", "explication": "La cause du retard est réglée : plus rien ne bloque les trois derniers magasins." },
+            { "cle": "planning", "titre": "Trois lundis réservés", "fait": "Les trois magasins seront équipés les trois prochains lundis, leur jour de fermeture.", "poids": "decisive", "explication": "Une date par magasin, un jour sans clients : la nouvelle échéance est concrète." },
+            { "cle": "neuf", "titre": "Neuf magasins sans panne", "fait": "Les neuf magasins équipés n'ont eu aucune panne de caisse depuis l'installation.", "poids": "utile", "explication": "Ce qui est fait marche : les trois suivants se feront de la même façon." },
+            { "cle": "budget", "titre": "Budget tenu", "fait": "Le projet reste dans son budget de 180 000 €, sans dépense en plus.", "poids": "utile", "explication": "Le retard ne coûte rien de plus : c'est la question que Karim pose juste après celle du délai." },
+            { "cle": "heures", "titre": "L'équipe mobilisée", "fait": "L'équipe a fait beaucoup d'heures en plus pour limiter le retard.", "poids": "faible", "explication": "Ça compte pour l'équipe. Ça ne dit pas quand le projet sera fini." },
+            { "cle": "retard", "titre": "Trois semaines de retard", "fait": "Le projet devait être terminé il y a trois semaines.", "poids": "adverse", "explication": "Le retard est réel. Ce que Karim veut savoir, c'est quand il s'arrête." }
+          ],
+          "objection": {
+            "par": "fabre",
+            "texte": "On m'avait déjà annoncé une date le mois dernier. Pourquoi celle-ci tiendrait, cette fois ?",
+            "apres_s": 35,
+            "repond_avec": ["livres", "planning"],
+            "delai_s": 20
+          },
+          "decision": {
+            "gagnee": "On garde ton planning. Tu me confirmes chaque lundi soir que le magasin tourne.",
+            "perdue": "Je reprends le suivi du projet. Point avec moi tous les matins jusqu'à la fin."
+          },
+          "conseil": "Dis d'abord que la cause est réglée, puis donne la date de chaque magasin."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "reunion_client",
+    "activite": "reunion",
+    "titre": "Le client perdu",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton plus gros client ne renouvelle pas son contrat. Tu présentes le plan.",
+      "situation": "Tu es chargé·e de clientèle dans une société de maintenance informatique pour les PME. Les Opticiens Martel, ton plus gros client, ne renouvellent pas leur contrat. Lundi, tu expliques à Karim et à l'équipe pourquoi, et ce que vous faites.",
+      "decor": {
+        "cle": "bureau",
+        "distribution": [
+          { "personnage": "karim", "place": "manager" },
+          { "personnage": "roche", "place": "collegue1" },
+          { "personnage": "morel", "place": "collegue2" },
+          { "personnage": "lefort", "place": "collegue3" },
+          { "personnage": "toi", "place": "presentateur" }
+        ],
+        "vue": "presentation"
+      },
+      "etapes": [
+        {
+          "mecanique": "plaider",
+          "consigne": "Explique pourquoi Martel part, puis montre ce qui est déjà corrigé.",
+          "juge": "karim",
+          "duree_s": 90,
+          "pieces": [
+            { "cle": "cause", "titre": "La raison du départ", "fait": "Martel part pour une seule raison : quatre jours en moyenne pour intervenir sur une panne.", "poids": "decisive", "explication": "Une cause unique et mesurée : vous savez exactement quoi corriger." },
+            { "cle": "correction", "titre": "Délai ramené à 24 h", "fait": "Depuis six semaines, une astreinte ramène le délai moyen à 24 h chez tous les clients.", "poids": "decisive", "explication": "La cause est déjà corrigée, chiffre à l'appui : les autres clients n'ont plus cette raison de partir." },
+            { "cle": "appels", "titre": "Dix clients appelés", "fait": "Tu as appelé les dix plus gros clients : aucun ne prévoit de partir.", "poids": "utile", "explication": "Le risque que d'autres suivent est vérifié, client par client." },
+            { "cle": "devis", "titre": "Deux devis en cours", "fait": "Deux chaînes de pharmacies attendent un devis, 11 % du chiffre à elles deux.", "poids": "utile", "explication": "Signés, ils rattraperaient presque toute la perte dans l'année." },
+            { "cle": "difficile", "titre": "Un client difficile", "fait": "Martel changeait d'interlocuteur tous les six mois et se plaignait souvent.", "poids": "faible", "explication": "Accuser le client ne dit rien de ce que vous allez changer." },
+            { "cle": "perte", "titre": "14 % du chiffre", "fait": "Martel représentait 14 % du chiffre d'affaires de l'année.", "poids": "adverse", "explication": "La perte est lourde. Ton plan dit pourquoi elle ne se répétera pas et comment la rattraper." }
+          ],
+          "objection": {
+            "par": "karim",
+            "texte": "14 % du chiffre qui s'en va. Qu'est-ce qui me dit que les autres ne vont pas suivre ?",
+            "apres_s": 40,
+            "repond_avec": ["correction", "appels"],
+            "delai_s": 20
+          },
+          "decision": {
+            "gagnee": "Je valide ton plan. On refait le point dans un mois, avec les réponses des deux pharmacies.",
+            "perdue": "Je présente le dossier moi-même à la direction. Envoie-moi tes chiffres ce soir."
+          },
+          "conseil": "Ouvre sur la cause du départ, puis prouve qu'elle est déjà corrigée."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "reunion_salon",
+    "activite": "reunion",
+    "titre": "Le budget du salon",
+    "contenu": {
+      "version": 1,
+      "accroche": "Il te faut 15 000 € pour un stand au salon. Sandrine tient les comptes.",
+      "situation": "Tu es chargé·e de marketing chez Fours Delorme, qui fabrique des fours pour les boulangeries. Tu veux un stand au salon de la boulangerie, à Paris, en mars. Il coûte 15 000 €, et le budget marketing est presque dépensé. Lundi, tu le demandes à Karim.",
+      "decor": {
+        "cle": "bureau",
+        "distribution": [
+          { "personnage": "karim", "place": "manager" },
+          { "personnage": "morel", "place": "collegue1" },
+          { "personnage": "roche", "place": "collegue2" },
+          { "personnage": "mansouri", "place": "collegue3" },
+          { "personnage": "toi", "place": "presentateur" }
+        ],
+        "vue": "presentation"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "Prends les deux faits qui décideront Karim.",
+          "manches": [
+            {
+              "question": "Ta demande tient en deux faits. Lesquels ?",
+              "nombre": 2,
+              "options": [
+                { "texte": "Le stand de l'an dernier a rapporté quatre contrats, 62 000 €.", "juste": true, "explication": "Le salon a rapporté quatre fois ce qu'il a coûté : c'est ce qui décide un budget." },
+                { "texte": "Arrêter le catalogue papier libère 6 000 €.", "juste": true, "explication": "Tu dis où trouver une partie de l'argent avant qu'on te pose la question." },
+                { "texte": "C'est le salon le plus connu du métier.", "juste": false, "explication": "Sa réputation ne dit pas ce que le stand rapportera." },
+                { "texte": "L'équipe commerciale attend ce salon toute l'année.", "juste": false, "explication": "L'envie de l'équipe compte, et Karim décide sur ce que le salon rapporte." },
+                { "texte": "Les boulangers adorent goûter le pain cuit sur le stand.", "juste": false, "explication": "C'est un bon souvenir de salon, et ça ne chiffre rien." }
+              ]
+            }
+          ],
+          "minimum": 2
+        },
+        {
+          "mecanique": "plaider",
+          "consigne": "Demande les 15 000 €. Dis ce que le salon rapporte et où trouver l'argent.",
+          "juge": "karim",
+          "duree_s": 90,
+          "pieces": [
+            { "cle": "retour", "titre": "Le salon de l'an dernier", "fait": "Le stand de l'an dernier a rapporté quatre contrats, 62 000 € de fours vendus.", "poids": "decisive", "explication": "Le salon a rapporté quatre fois ce qu'il a coûté : c'est ce qui décide un budget." },
+            { "cle": "catalogue", "titre": "6 000 € trouvés", "fait": "Arrêter le catalogue papier, que plus aucun client ne demande, libère 6 000 €.", "poids": "decisive", "explication": "Tu montres où trouver une partie de l'argent : il ne manque plus que 9 000 €." },
+            { "cle": "tarif", "titre": "Tarif jusqu'au 15 décembre", "fait": "Le prix du stand augmente de 20 % après le 15 décembre.", "poids": "utile", "explication": "Une vraie date limite : décider lundi évite de payer 3 000 € de plus." },
+            { "cle": "concurrents", "titre": "Les concurrents inscrits", "fait": "Les deux principaux concurrents ont déjà réservé leur stand.", "poids": "utile", "explication": "Sans stand, les boulangers venus acheter un four ne verront qu'eux." },
+            { "cle": "connu", "titre": "Le salon qui compte", "fait": "C'est le salon le plus connu du métier, tout le monde y va.", "poids": "faible", "explication": "Sa réputation ne dit pas ce que le stand rapportera." },
+            { "cle": "budget", "titre": "Budget dépensé à 85 %", "fait": "Le budget marketing de l'année est déjà dépensé à 85 %.", "poids": "adverse", "explication": "Le budget est presque vide. Le catalogue arrêté et le retour du salon répondent à la question." }
+          ],
+          "objection": {
+            "par": "morel",
+            "texte": "On est à 85 % du budget marketing. Ces 15 000 €, on les prend où ?",
+            "apres_s": 35,
+            "repond_avec": ["catalogue", "retour"],
+            "delai_s": 20
+          },
+          "decision": {
+            "gagnee": "D'accord pour le stand. Sandrine, tu débloques les 9 000 € qui manquent.",
+            "perdue": "Pas de salon cette année. On en reparle au budget de l'an prochain."
+          },
+          "conseil": "Ouvre sur ce que le salon a rapporté l'an dernier, puis dis où tu trouves l'argent."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "reunion_resultats",
+    "activite": "reunion",
+    "titre": "Au-dessus de l'objectif",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton équipe a fait 132 % de l'objectif. Convaincs Karim d'étendre ta méthode.",
+      "situation": "Tu diriges l'équipe de vente par téléphone de la région Est. Ce trimestre, elle a fait 132 % de son objectif, depuis que chaque devis est rappelé sous 48 h. Lundi, tu veux que Karim étende la méthode aux autres régions.",
+      "decor": {
+        "cle": "bureau",
+        "distribution": [
+          { "personnage": "karim", "place": "manager" },
+          { "personnage": "roche", "place": "collegue1" },
+          { "personnage": "fabre", "place": "collegue2" },
+          { "personnage": "thomas", "place": "collegue3" },
+          { "personnage": "toi", "place": "presentateur" }
+        ],
+        "vue": "presentation"
+      },
+      "etapes": [
+        {
+          "mecanique": "plaider",
+          "consigne": "Présente tes résultats et obtiens que ta méthode passe à toutes les régions.",
+          "juge": "karim",
+          "duree_s": 90,
+          "pieces": [
+            { "cle": "chiffre", "titre": "132 % de l'objectif", "fait": "L'équipe Est a vendu pour 410 000 €, pour un objectif de 310 000 €.", "poids": "decisive", "explication": "Le résultat est net, chiffré, et chacun peut le vérifier." },
+            { "cle": "ecart", "titre": "L'écart avec les autres", "fait": "Sur le même trimestre, l'Est progresse de 27 % sur un an, les autres régions de 4 %.", "poids": "decisive", "explication": "Même saison, mêmes produits : l'écart vient de la méthode." },
+            { "cle": "methode", "titre": "Le rappel sous 48 h", "fait": "Rappelés sous 48 h, 38 % des devis sont signés, contre 21 % avant.", "poids": "utile", "explication": "Le chiffre montre d'où vient le résultat, donc ce qu'il faut copier." },
+            { "cle": "cout", "titre": "Aucune embauche", "fait": "La méthode tourne avec la même équipe de six, sans embauche.", "poids": "utile", "explication": "L'étendre ne coûte presque rien, ce qui rend la décision facile." },
+            { "cle": "ambiance", "titre": "Une équipe soudée", "fait": "L'équipe s'entend très bien et l'ambiance est excellente.", "poids": "faible", "explication": "Une bonne ambiance ne se décide pas en réunion pour les autres régions." },
+            { "cle": "fetes", "titre": "Le trimestre des fêtes", "fait": "Le trimestre comprend décembre, le meilleur mois de l'année pour les ventes.", "poids": "adverse", "explication": "Les fêtes jouent pour toutes les régions. La comparaison avec les autres les met de côté." }
+          ],
+          "objection": {
+            "par": "roche",
+            "texte": "En décembre, tout le monde vend plus. Ta méthode n'y est pour rien.",
+            "apres_s": 35,
+            "repond_avec": ["ecart", "methode"],
+            "delai_s": 20
+          },
+          "decision": {
+            "gagnee": "On passe le rappel sous 48 h à toutes les régions le mois prochain. Tu formes les responsables.",
+            "perdue": "On attend un deuxième trimestre avant de toucher aux autres régions."
+          },
+          "conseil": "Compare-toi aux autres régions sur la même période : c'est ce qui prouve la méthode."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "reunion_outil",
+    "activite": "reunion",
+    "titre": "L'outil de planning",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu as testé un outil de planning partagé. Il faut convaincre l'agence d'y passer.",
+      "situation": "Ton agence d'aide à domicile fait le planning de ses 22 salariés dans un tableur. Pendant un mois, tu as testé un outil partagé avec ton équipe de six. Lundi, tu proposes de l'adopter dans toute l'agence.",
+      "decor": {
+        "cle": "bureau",
+        "distribution": [
+          { "personnage": "karim", "place": "manager" },
+          { "personnage": "thomas", "place": "collegue1" },
+          { "personnage": "lefort", "place": "collegue2" },
+          { "personnage": "mansouri", "place": "collegue3" },
+          { "personnage": "toi", "place": "presentateur" }
+        ],
+        "vue": "presentation"
+      },
+      "etapes": [
+        {
+          "mecanique": "plaider",
+          "consigne": "Propose l'outil à toute l'agence. Appuie-toi sur ton mois d'essai.",
+          "juge": "karim",
+          "duree_s": 90,
+          "pieces": [
+            { "cle": "oublis", "titre": "Deux visites oubliées", "fait": "Le mois dernier, une erreur de planning a privé deux personnes âgées de leur visite.", "poids": "decisive", "explication": "Une visite oubliée laisse une personne âgée seule chez elle : le problème est grave et daté." },
+            { "cle": "essai", "titre": "Un mois d'essai", "fait": "Un mois d'essai à six : aucune visite oubliée, chaque changement reçu sur le téléphone.", "poids": "decisive", "explication": "L'outil a déjà marché chez vous, sur le vrai travail, avec une vraie équipe." },
+            { "cle": "temps", "titre": "3 h gagnées par semaine", "fait": "Le planning prend 40 minutes par semaine au lieu de 3 h 40.", "poids": "utile", "explication": "Le temps gagné revient aux personnes aidées et à l'équipe." },
+            { "cle": "cout", "titre": "150 € par mois", "fait": "L'outil coûte 6 € par mois et par compte : 150 € pour toute l'agence.", "poids": "utile", "explication": "Le coût est faible et connu à l'avance." },
+            { "cle": "moderne", "titre": "Un outil moderne", "fait": "L'outil est récent, agréable à utiliser, et beaucoup d'agences l'ont choisi.", "poids": "faible", "explication": "Que d'autres l'aient choisi ne prouve pas qu'il marchera chez vous." },
+            { "cle": "abandon", "titre": "Le logiciel abandonné", "fait": "Il y a deux ans, l'agence a payé un logiciel que personne n'a jamais utilisé.", "poids": "adverse", "explication": "Ce précédent inquiète. Ton mois d'essai montre que cette fois, l'équipe s'en sert." }
+          ],
+          "objection": {
+            "par": "thomas",
+            "texte": "On a déjà acheté un logiciel il y a deux ans. Personne ne s'en est servi, tu te souviens ?",
+            "apres_s": 35,
+            "repond_avec": ["essai"],
+            "delai_s": 20
+          },
+          "decision": {
+            "gagnee": "On passe toute l'agence sur l'outil le mois prochain. Tu organises la formation.",
+            "perdue": "On garde le tableur pour l'instant. Reviens avec un essai sur deux équipes."
+          },
+          "conseil": "Ouvre sur les visites oubliées : c'est le problème que l'outil règle."
+        }
+      ]
+    }
+  },
+
+  {
+    "cle": "augmentation_missions",
+    "activite": "augmentation",
+    "titre": "Le poste qui a grandi",
+    "contenu": {
+      "version": 1,
+      "accroche": "Depuis janvier, tu fais aussi les achats. Ton salaire n'a pas bougé.",
+      "situation": "Tu es assistant·e de gestion dans une PME de 35 personnes qui fabrique des volets, à Niort. Depuis janvier, Karim t'a confié les achats en plus de la facturation. C'est ton entretien annuel : tu demandes une augmentation.",
+      "decor": {
+        "cle": "bureau",
+        "distribution": [
+          { "personnage": "karim", "place": "recruteur" },
+          { "personnage": "toi", "place": "candidat" }
+        ],
+        "vue": "entretien"
+      },
+      "etapes": [
+        {
+          "mecanique": "plaider",
+          "consigne": "Demande ton augmentation. Chiffre ce que les achats ont ajouté à ton poste.",
+          "juge": "karim",
+          "duree_s": 90,
+          "pieces": [
+            { "cle": "achats", "titre": "Les achats depuis janvier", "fait": "Depuis janvier, tu as passé 210 commandes à 14 fournisseurs, pour 380 000 €.", "poids": "decisive", "explication": "Une mission nouvelle, mesurée, qui engage beaucoup d'argent : ton poste a changé de niveau." },
+            { "cle": "economies", "titre": "11 000 € économisés", "fait": "Tu as renégocié l'aluminium avec le principal fournisseur : 11 000 € d'économies par an.", "poids": "decisive", "explication": "La mission rapporte déjà : 11 000 € par an, bien plus que l'augmentation que tu demandes." },
+            { "cle": "fiche", "titre": "La fiche de poste", "fait": "Ta fiche de poste date de 2022 et ne parle pas des achats.", "poids": "utile", "explication": "La fiche n'a pas suivi ton poste réel : c'est le moment de mettre les deux à jour." },
+            { "cle": "derniere", "titre": "Trois ans sans hausse", "fait": "Ta dernière augmentation date d'il y a trois ans.", "poids": "utile", "explication": "Trois ans au même salaire, avec un poste qui grandit : le décalage est net." },
+            { "cle": "loyer", "titre": "Ton loyer a augmenté", "fait": "Ton loyer a pris 60 € par mois en septembre.", "poids": "faible", "explication": "Ton loyer est réel. Karim, lui, paie un travail : c'est du tien qu'il faut parler." },
+            { "cle": "journee", "titre": "Une journée par semaine", "fait": "Les achats te prennent environ une journée par semaine.", "poids": "adverse", "explication": "Une journée par semaine, c'est un cinquième de ton temps sur une mission qui engage 380 000 €." }
+          ],
+          "objection": {
+            "par": "karim",
+            "texte": "Les achats, c'est une journée par semaine. Ton métier reste le même.",
+            "apres_s": 35,
+            "repond_avec": ["achats", "economies"],
+            "delai_s": 20
+          },
+          "decision": {
+            "gagnee": "D'accord pour 150 € brut de plus par mois, et on refait ta fiche de poste.",
+            "perdue": "Je n'ai pas d'augmentation à te proposer cette année. On en reparle l'an prochain."
+          },
+          "conseil": "Chiffre la mission en plus : les commandes, les montants, les économies."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "augmentation_marche",
+    "activite": "augmentation",
+    "titre": "Le prix du marché",
+    "contenu": {
+      "version": 1,
+      "accroche": "Les offres pour ton poste paient bien plus que ton salaire. Tu as les annonces.",
+      "situation": "Tu es développeur·se dans une mutuelle à Lille depuis quatre ans, payé·e 38 000 € brut par an. Tu as relevé ce que paient les autres entreprises de la ville pour ton poste. Tu demandes à Karim de t'aligner sur le marché.",
+      "decor": {
+        "cle": "bureau",
+        "distribution": [
+          { "personnage": "karim", "place": "recruteur" },
+          { "personnage": "toi", "place": "candidat" }
+        ],
+        "vue": "entretien"
+      },
+      "etapes": [
+        {
+          "mecanique": "plaider",
+          "consigne": "Demande à être aligné·e sur le marché. Cite tes sources, puis ce que tu fais.",
+          "juge": "karim",
+          "duree_s": 90,
+          "pieces": [
+            { "cle": "annonces", "titre": "Douze offres relevées", "fait": "Douze offres à Lille pour ton profil, avec télétravail, paient de 43 000 à 47 000 €.", "poids": "decisive", "explication": "Une fourchette tirée d'offres réelles, avec les mêmes avantages que chez vous, et que Karim peut vérifier." },
+            { "cle": "perimetre", "titre": "Ce que tu fais déjà", "fait": "Tu maintiens seul·e l'espace adhérents et tu formes le développeur arrivé en mars.", "poids": "decisive", "explication": "Tu fais déjà le travail d'un profil confirmé : la fourchette te concerne." },
+            { "cle": "etude", "titre": "L'étude de salaires", "fait": "L'étude annuelle d'un cabinet de recrutement place ton profil à 44 000 € à Lille.", "poids": "utile", "explication": "Une deuxième source confirme les annonces." },
+            { "cle": "recruteurs", "titre": "Deux recruteurs", "fait": "Deux cabinets de recrutement t'ont contacté·e ce mois-ci.", "poids": "utile", "explication": "Karim comprend ce que coûterait ton départ, sans que tu aies à menacer." },
+            { "cle": "voiture", "titre": "La voiture à changer", "fait": "Ta voiture est à bout, et le crédit de la prochaine va peser.", "poids": "faible", "explication": "Ta dépense est réelle et privée. Karim décide sur ton travail et sur le marché." },
+            { "cle": "equipe", "titre": "Au-dessus de l'équipe", "fait": "Tu es déjà payé·e au-dessus de la moyenne de ton équipe.", "poids": "adverse", "explication": "La comparaison interne compte. Le marché dit ce que coûterait de te remplacer." }
+          ],
+          "objection": {
+            "par": "karim",
+            "texte": "Les annonces, c'est de l'affichage. Et ici, tu as le télétravail et une vraie stabilité.",
+            "apres_s": 35,
+            "repond_avec": ["annonces", "etude"],
+            "delai_s": 20
+          },
+          "decision": {
+            "gagnee": "Je te propose 43 000 € dès janvier, et je défends la suite à la revue de juin.",
+            "perdue": "Je ne peux pas suivre le marché pour un seul poste. On reste à 38 000 €."
+          },
+          "conseil": "Ouvre sur la fourchette du marché et ta source, puis montre que tu fais ce travail."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "augmentation_resultats",
+    "activite": "augmentation",
+    "titre": "Les meilleurs chiffres du réseau",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ta boutique a la meilleure progression des 22 du réseau. Tu demandes ta part.",
+      "situation": "Tu diriges une boutique de chaussures à Toulouse, dans un réseau de 22 magasins. Ton chiffre a progressé de 14 % en un an. Karim, le responsable régional, fait ton entretien annuel : tu demandes une augmentation.",
+      "decor": {
+        "cle": "bureau",
+        "distribution": [
+          { "personnage": "karim", "place": "recruteur" },
+          { "personnage": "toi", "place": "candidat" }
+        ],
+        "vue": "entretien"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "Prends les deux arguments qui décideront Karim.",
+          "manches": [
+            {
+              "question": "Ta demande tient en deux arguments. Lesquels ?",
+              "nombre": 2,
+              "options": [
+                { "texte": "Ta boutique a progressé de 14 % en un an.", "juste": true, "explication": "C'est ton résultat, chiffré : la base de ta demande." },
+                { "texte": "Le réseau a progressé de 3 % en moyenne.", "juste": true, "explication": "La comparaison montre que la hausse vient de ta boutique." },
+                { "texte": "La crèche de ta fille coûte 400 € par mois.", "juste": false, "explication": "Ta dépense est réelle. Karim décide sur ce que ta boutique rapporte." },
+                { "texte": "Tu es dans l'entreprise depuis six ans.", "juste": false, "explication": "L'ancienneté pèse peu face à des résultats chiffrés." },
+                { "texte": "Une collègue d'une autre boutique a été augmentée l'an dernier.", "juste": false, "explication": "Comparer ton salaire à celui d'une collègue braque Karim et ne dit rien de toi." }
+              ]
+            }
+          ],
+          "minimum": 2
+        },
+        {
+          "mecanique": "plaider",
+          "consigne": "Demande ton augmentation. Montre que tes résultats sortent du lot.",
+          "juge": "karim",
+          "duree_s": 90,
+          "pieces": [
+            { "cle": "progression", "titre": "+14 % en un an", "fait": "Le chiffre de ta boutique a progressé de 14 % en un an, la meilleure hausse des 22.", "poids": "decisive", "explication": "Ton résultat est mesuré, classé, et dépasse celui de tous les autres magasins." },
+            { "cle": "reseau", "titre": "Le réseau à +3 %", "fait": "Sur la même année, le réseau a progressé de 3 % en moyenne.", "poids": "decisive", "explication": "L'écart avec le réseau montre que la hausse vient de ta boutique." },
+            { "cle": "equipe", "titre": "Aucun départ", "fait": "Aucun vendeur n'a quitté ta boutique cette année, contre quatre l'an dernier.", "poids": "utile", "explication": "Une équipe stable coûte moins cher et vend mieux : c'est aussi ton travail." },
+            { "cle": "creche", "titre": "La crèche à payer", "fait": "La crèche de ta fille te coûte 400 € par mois depuis la rentrée.", "poids": "faible", "explication": "Ta dépense est réelle. Elle ne dit rien de ce que ta boutique rapporte." },
+            { "cle": "enveloppe", "titre": "L'enveloppe de 2 %", "fait": "Les augmentations sont fixées à 2 % pour tout le monde cette année.", "poids": "adverse", "explication": "L'enveloppe générale vaut pour des résultats dans la moyenne. Les tiens en sortent." }
+          ],
+          "objection": {
+            "par": "karim",
+            "texte": "L'enveloppe est à 2 % pour tout le monde. Je ne peux pas faire d'exception.",
+            "apres_s": 35,
+            "repond_avec": ["progression", "reseau"],
+            "delai_s": 20
+          },
+          "decision": {
+            "gagnee": "Je défends ton dossier au siège : 5 % au lieu de 2 %, avec mon accord écrit.",
+            "perdue": "Tu auras les 2 % de tout le monde, comme prévu."
+          },
+          "conseil": "Compare ta boutique au réseau : c'est l'écart qui justifie l'exception."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "augmentation_diplome",
+    "activite": "augmentation",
+    "titre": "Le diplôme obtenu",
+    "contenu": {
+      "version": 1,
+      "accroche": "Trois ans de cours du soir, et ton diplôme de comptabilité en poche.",
+      "situation": "Tu es assistant·e comptable dans un cabinet d'expertise comptable à Rouen. Tu viens d'obtenir ton DCG après trois ans de cours du soir, et tu fais déjà des bilans seul·e depuis six mois. Tu demandes à Karim que ton salaire suive.",
+      "decor": {
+        "cle": "bureau",
+        "distribution": [
+          { "personnage": "karim", "place": "recruteur" },
+          { "personnage": "toi", "place": "candidat" }
+        ],
+        "vue": "entretien"
+      },
+      "etapes": [
+        {
+          "mecanique": "plaider",
+          "consigne": "Demande que ton salaire suive ton diplôme. Montre ce que tu en fais déjà.",
+          "juge": "karim",
+          "duree_s": 90,
+          "pieces": [
+            { "cle": "dcg", "titre": "Le DCG obtenu", "fait": "Tu viens d'obtenir le diplôme de comptabilité et de gestion, niveau bac+3.", "poids": "decisive", "explication": "Ta qualification a changé, officiellement." },
+            { "cle": "bilans", "titre": "Douze bilans en six mois", "fait": "Depuis six mois, tu fais seul·e les bilans de douze dossiers clients.", "poids": "decisive", "explication": "Tu fais déjà le travail du poste au-dessus : le diplôme le confirme sur le papier." },
+            { "cle": "grille", "titre": "Le poste au-dessus", "fait": "Au cabinet, le poste de collaborateur comptable commence à 2 300 € brut. Tu es à 2 000 €.", "poids": "utile", "explication": "L'écart avec le poste que tu occupes déjà donne le montant à demander." },
+            { "cle": "credit", "titre": "Le crédit de l'appartement", "fait": "Tu viens d'acheter un appartement et les mensualités pèsent sur ton budget.", "poids": "faible", "explication": "Ton crédit est réel. Il ne dit rien de ce que tu apportes au cabinet." },
+            { "cle": "formation", "titre": "La formation financée", "fait": "Le cabinet a payé la moitié de ta formation.", "poids": "adverse", "explication": "Le cabinet a investi, et il en profite déjà : douze bilans faits par toi depuis six mois." }
+          ],
+          "objection": {
+            "par": "karim",
+            "texte": "On t'a payé la moitié de la formation. C'est déjà un beau geste, non ?",
+            "apres_s": 35,
+            "repond_avec": ["bilans"],
+            "delai_s": 20
+          },
+          "decision": {
+            "gagnee": "Au 1er janvier, tu passes sur le poste au-dessus, à 2 300 € brut.",
+            "perdue": "On garde ton poste actuel pour l'instant. On en reparle à l'entretien annuel."
+          },
+          "conseil": "Montre ce que tu fais déjà avec ton diplôme : les douze bilans parlent pour toi."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "augmentation_depart",
+    "activite": "augmentation",
+    "titre": "Le départ de Marc",
+    "contenu": {
+      "version": 1,
+      "accroche": "Marc est parti en avril. Depuis, tu gères ses clients en plus des tiens.",
+      "situation": "Tu es gestionnaire de comptes dans une société de transport à Strasbourg. Marc est parti en avril, et la direction a décidé de ne pas le remplacer : tu as repris ses 60 clients. Six mois plus tard, tu demandes une augmentation à Karim.",
+      "decor": {
+        "cle": "bureau",
+        "distribution": [
+          { "personnage": "karim", "place": "recruteur" },
+          { "personnage": "toi", "place": "candidat" }
+        ],
+        "vue": "entretien"
+      },
+      "etapes": [
+        {
+          "mecanique": "plaider",
+          "consigne": "Demande ton augmentation. Montre que la charge de Marc est devenue la tienne.",
+          "juge": "karim",
+          "duree_s": 90,
+          "pieces": [
+            { "cle": "clients", "titre": "130 clients au lieu de 70", "fait": "Depuis avril, tu suis 130 clients : tes 70 et les 60 de Marc.", "poids": "decisive", "explication": "Ta charge a presque doublé, et elle restera : Marc n'est pas remplacé." },
+            { "cle": "qualite", "titre": "Aucun client perdu", "fait": "Aucun des 60 clients de Marc n'est parti, et les réclamations n'ont pas augmenté.", "poids": "decisive", "explication": "Tu as absorbé la charge sans perte : c'est ce que vaut ton travail." },
+            { "cle": "economie", "titre": "Un poste économisé", "fait": "Ne pas remplacer Marc fait économiser environ 45 000 € par an à l'entreprise.", "poids": "utile", "explication": "L'entreprise gagne beaucoup sur ce départ : une part peut te revenir." },
+            { "cle": "factures", "titre": "Les factures d'énergie", "fait": "Tes factures d'électricité et de chauffage ont pris 30 % cette année.", "poids": "faible", "explication": "Tout le monde paie plus cher : ça ne distingue pas ton travail." },
+            { "cle": "prime", "titre": "La prime de juin", "fait": "Tu as reçu une prime de 800 € en juin pour la reprise des clients.", "poids": "adverse", "explication": "Une prime paie un effort ponctuel. Ta charge, elle, est permanente." }
+          ],
+          "objection": {
+            "par": "karim",
+            "texte": "Tu as eu 800 € de prime en juin pour ça. On avait réglé la question, non ?",
+            "apres_s": 35,
+            "repond_avec": ["clients", "economie"],
+            "delai_s": 20
+          },
+          "decision": {
+            "gagnee": "D'accord pour 200 € brut de plus par mois, dès le mois prochain.",
+            "perdue": "La prime de juin reste notre réponse. Je ne peux pas faire plus cette année."
+          },
+          "conseil": "Montre que la charge est définitive : 130 clients, et Marc n'est pas remplacé."
+        }
+      ]
+    }
+  },
+
+  {
+    "cle": "recadrage_retards",
+    "activite": "recadrage",
+    "titre": "Les retards de Thomas",
+    "contenu": {
+      "version": 1,
+      "accroche": "Thomas arrive en retard presque chaque matin. L'équipe prend ses appels.",
+      "situation": "Tu encadres l'équipe du service client, qui répond au téléphone dès 9 h. Ce mois-ci, Thomas est arrivé huit fois en retard, souvent de vingt minutes, et ses collègues ont pris ses appels. Tu le reçois seul à seul.",
+      "decor": {
+        "cle": "bureau",
+        "distribution": [
+          { "personnage": "thomas", "place": "recruteur" },
+          { "personnage": "toi", "place": "candidat" }
+        ],
+        "vue": "entretien"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Pars des faits et écoute sa raison avant de proposer un changement.",
+          "avec": "thomas",
+          "objectif": "Obtiens de Thomas un engagement précis sur ses horaires.",
+          "ouverture": "Tu voulais me voir ? Si c'est pour ce matin, le tram était encore bloqué, je te jure.",
+          "coulisses": "Tu es conseiller au service client depuis trois ans, apprécié des clients. Depuis la rentrée, tu déposes ta fille à l'école à 8 h 30 et tu n'as pas osé le dire : tu accuses d'abord le tram. Tu t'ouvres si la personne cite des faits précis sans te juger et te demande ce qui se passe. Tu acceptes un changement concret, commencer à 9 h 30 et finir plus tard ou prévenir avant 9 h, si on te le propose ou si on le cherche avec toi. Tu te fermes si on te menace, si on parle de ton attitude en général ou si on te compare aux autres.",
+          "reussite": "Thomas accepte un changement précis et vérifiable : un horaire décalé, prévenir avant 9 h, ou arriver à l'heure à partir d'une date dite. La personne s'est appuyée sur des faits (les huit retards, les appels repris par l'équipe) sans menace ni reproche sur sa personne.",
+          "tours_max": 5,
+          "conseil": "Cite des faits datés, comme « huit retards ce mois-ci », puis demande ce qui se passe."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "recadrage_delai",
+    "activite": "recadrage",
+    "titre": "Les maquettes en retard",
+    "contenu": {
+      "version": 1,
+      "accroche": "Rania a rendu ses maquettes avec quatre jours de retard. L'équipe a travaillé samedi.",
+      "situation": "Tu es chef·fe de projet dans une agence de communication. Rania, graphiste, a rendu les maquettes du catalogue d'un client avec quatre jours de retard, sans prévenir. Toute l'équipe a travaillé le samedi pour tenir la date. Tu lui en parles lundi.",
+      "decor": {
+        "cle": "bureau",
+        "distribution": [
+          { "personnage": "mansouri", "place": "recruteur" },
+          { "personnage": "toi", "place": "candidat" }
+        ],
+        "vue": "entretien"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Dis ce que le retard a coûté à l'équipe, puis cherche avec elle ce qui a coincé.",
+          "avec": "mansouri",
+          "objectif": "Obtiens que Rania te prévienne dès qu'un délai est menacé.",
+          "ouverture": "Je sais, pour samedi. Je suis désolée. J'avais trois projets en même temps, je n'ai pas vu passer la semaine.",
+          "coulisses": "Tu es graphiste, consciencieuse, et tu as honte de ce retard. Trois chefs de projet t'ont confié des urgences la même semaine, et tu n'as osé ni refuser ni prévenir, de peur de paraître dépassée. Tu t'ouvres si la personne reconnaît ta charge et parle des faits (quatre jours, le samedi travaillé) sans te faire la morale. Tu acceptes de prévenir dès qu'un délai est menacé, ou de faire le point sur tes projets chaque lundi, si on te le propose ou si on construit la règle avec toi. Tu te fermes et t'excuses en boucle si on t'accuse d'avoir lâché l'équipe.",
+          "reussite": "Rania s'engage à un changement précis : prévenir dès qu'un délai est menacé, ou faire le point sur sa charge chaque semaine. La personne a nommé le coût pour l'équipe (le samedi travaillé) sans l'humilier ni l'accuser de mauvaise volonté.",
+          "tours_max": 5,
+          "conseil": "Reconnais sa charge avant de parler du samedi : elle s'ouvrira plus vite."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "recadrage_mails",
+    "activite": "recadrage",
+    "titre": "Le ton des mails",
+    "contenu": {
+      "version": 1,
+      "accroche": "Une cliente se plaint des mails de Martine. Tu les as sous les yeux.",
+      "situation": "Tu diriges le service clients d'un fournisseur de matériel médical. Une pharmacienne s'est plainte : Martine lui a répondu par deux mails secs, dont un qui disait « Lisez la notice ». Martine est dans la maison depuis vingt ans. Tu la reçois.",
+      "decor": {
+        "cle": "bureau",
+        "distribution": [
+          { "personnage": "lefort", "place": "recruteur" },
+          { "personnage": "toi", "place": "candidat" }
+        ],
+        "vue": "entretien"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Montre-lui le mail en cause, écoute sa version, puis convenez ensemble de ce qui change.",
+          "avec": "lefort",
+          "objectif": "Obtiens que Martine change le ton de ses mails aux clients.",
+          "ouverture": "Si c'est pour la pharmacie Leblanc, elle m'appelle quatre fois par semaine pour la même question. À un moment, ça suffit.",
+          "coulisses": "Tu es au service clients depuis vingt ans, tu connais le matériel mieux que personne, et cette pharmacienne t'épuise : elle appelle sans cesse pour la même question. Tu sais que ton mail était sec, mais tu te sens peu soutenue face aux clients difficiles. Tu t'ouvres si la personne reconnaît ton expérience et la difficulté de la cliente avant de parler du ton. Tu acceptes de reprendre le ton de tes mails, et de passer la cliente à un collègue si elle rappelle trop. Tu te fermes si on te lit tes mails comme une accusation, si on parle de sanction ou si on te traite en débutante.",
+          "reussite": "Martine accepte un changement concret : écrire ses réponses autrement, passer la main quand une cliente l'épuise, ou les deux. La personne a cité le mail en cause, reconnu son expérience ou la difficulté de la cliente, et ne l'a ni menacée ni rabaissée.",
+          "tours_max": 5,
+          "conseil": "Reconnais d'abord ce que la cliente lui fait vivre, puis parle du mail précis."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "recadrage_merite",
+    "activite": "recadrage",
+    "titre": "La présentation de Julien",
+    "contenu": {
+      "version": 1,
+      "accroche": "Julien a présenté ton analyse au comité comme la sienne. Tu vas lui en parler.",
+      "situation": "Tu as passé deux semaines sur l'analyse des ventes du trimestre. Jeudi, en comité, Julien l'a présentée sans te citer, et la directrice l'a félicité. Vous êtes au même niveau et vous travaillez ensemble chaque jour. Tu lui parles seul à seul.",
+      "decor": {
+        "cle": "bureau",
+        "distribution": [
+          { "personnage": "roche", "place": "recruteur" },
+          { "personnage": "toi", "place": "candidat" }
+        ],
+        "vue": "entretien"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Décris ce qui s'est passé jeudi, sans l'accuser, et dis ce que tu attends de lui.",
+          "avec": "roche",
+          "objectif": "Obtiens que Julien dise à la directrice que l'analyse est de toi.",
+          "ouverture": "Tu as vu, jeudi ? La directrice a adoré les chiffres. Beau travail d'équipe, hein.",
+          "coulisses": "Tu es commercial, ambitieux, et tu vises le poste de responsable qui se libère. Tu as présenté l'analyse de ton collègue sans le citer : c'était plus simple, et tu te dis que c'est le travail de l'équipe. Tu minimises d'abord. Tu reconnais les faits si la personne décrit calmement ce qui s'est passé, sans te traiter de voleur. Tu acceptes d'écrire à la directrice ou de rectifier au prochain comité si la personne le demande clairement et te laisse sauver la face. Tu te fermes si on t'insulte, si on menace d'aller voir la directrice sans toi, ou si la demande reste vague.",
+          "reussite": "Julien accepte une action précise qui rend l'analyse à la personne : un mail à la directrice, une mise au point au prochain comité, ou les deux. La personne a décrit les faits, dit clairement ce qu'elle attendait, et ne l'a ni insulté ni humilié.",
+          "tours_max": 5,
+          "conseil": "Dis clairement ce que tu attends de lui : un mail à la directrice, cette semaine."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "recadrage_telephone",
+    "activite": "recadrage",
+    "titre": "Le téléphone en réunion",
+    "contenu": {
+      "version": 1,
+      "accroche": "Bernard passe tes réunions sur son téléphone. Les autres commencent à l'imiter.",
+      "situation": "Tu animes la réunion de projet du mardi : une heure, huit personnes. Bernard, responsable des ventes et plus ancien que toi, la passe sur son téléphone. La semaine dernière, il a demandé qu'on lui répète une décision déjà prise. Tu lui parles après la réunion.",
+      "decor": {
+        "cle": "bureau",
+        "distribution": [
+          { "personnage": "fabre", "place": "recruteur" },
+          { "personnage": "toi", "place": "candidat" }
+        ],
+        "vue": "entretien"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Parle de l'effet sur la réunion, puis propose un arrangement qui tient compte de ses clients.",
+          "avec": "fabre",
+          "objectif": "Obtiens de Bernard qu'il range son téléphone pendant tes réunions.",
+          "ouverture": "Tu voulais me voir ? Fais vite, j'ai un client qui attend ma réponse depuis ce matin.",
+          "coulisses": "Tu es responsable des ventes depuis quinze ans, sous pression : tes clients veulent des réponses rapides et ton directeur te juge sur le chiffre. Tu trouves ces réunions trop longues et tu n'aimes pas qu'un collègue plus jeune te fasse la leçon. Tu t'ouvres si la personne cite un effet concret (la décision qu'il a fallu te répéter, l'équipe qui t'imite) et reconnaît ta pression. Tu acceptes de ranger ton téléphone contre un arrangement : réunion plus courte, ton sujet en premier, une pause pour tes messages. Tu te fermes si on te sermonne, parle de politesse ou menace d'en parler à Karim.",
+          "reussite": "Bernard accepte de ranger son téléphone pendant la réunion, avec ou sans arrangement concret (ordre du jour, durée, pause). La personne a cité un effet précis de son attitude, tenu compte de ses contraintes, et ne l'a ni sermonné ni menacé.",
+          "tours_max": 5,
+          "conseil": "Cite la décision qu'il a fallu lui répéter, puis propose de passer son sujet en premier."
+        }
+      ]
+    }
+  },
+
+  {
+    "cle": "dire_non_vendredi",
+    "activite": "dire_non",
+    "titre": "Le dossier du vendredi soir",
+    "contenu": {
+      "version": 1,
+      "accroche": "Vendredi, 17 h 40. Karim te demande une synthèse pour lundi 9 h.",
+      "situation": "Vendredi, 17 h 40. Ta semaine a été chargée, et tu pars dans vingt minutes chercher tes enfants. Karim arrive avec un dossier de quarante pages : il lui faut une synthèse pour son rendez-vous de lundi 9 h.",
+      "decor": {
+        "cle": "bureau",
+        "distribution": [
+          { "personnage": "karim", "place": "recruteur" },
+          { "personnage": "toi", "place": "candidat" }
+        ],
+        "vue": "entretien"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Dis non tout de suite, puis cherche ce dont Karim a vraiment besoin pour lundi.",
+          "avec": "karim",
+          "objectif": "Refuse de travailler ce week-end et propose une autre solution à Karim.",
+          "ouverture": "Je sais, c'est vendredi. Mais il me faut une synthèse de ce dossier pour lundi 9 h. Tu peux t'en charger ?",
+          "coulisses": "Tu es le manager de la personne. Tu as reçu ce dossier il y a une heure, et ton rendez-vous de lundi est important : un client hésite à renouveler. Tu as surtout besoin des trois chiffres clés et des risques. Tu acceptes un refus s'il est clair et poli et s'il vient avec une solution réaliste : une synthèse d'une page lundi à 8 h 30, les points clés ce soir en un quart d'heure, ou un collègue disponible. Tu insistes si la réponse est floue ou hésitante, du genre « je vais essayer ». Tu te fermes si on te reproche de toujours faire ça, ou si on se plaint de sa charge sans rien proposer.",
+          "reussite": "La personne a dit clairement qu'elle ne travaillerait pas ce week-end, et Karim accepte une solution précise à la place : une synthèse courte lundi avant 9 h, les points clés ce soir en quelques minutes, ou une autre personne. Karim termine la conversation sans colère.",
+          "tours_max": 5,
+          "conseil": "Termine sur une proposition avec une heure précise, comme une page lundi à 8 h 30."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "dire_non_samedi",
+    "activite": "dire_non",
+    "titre": "L'inventaire du samedi",
+    "contenu": {
+      "version": 1,
+      "accroche": "Karim cherche du monde pour l'inventaire de samedi. Tu as déjà fait deux samedis.",
+      "situation": "Tu es assistant·e logistique dans un entrepôt fermé le week-end. L'inventaire annuel a lieu samedi, et il manque deux personnes à Karim. Tu as déjà travaillé deux samedis ce mois-ci, et ce week-end, tu vas chez tes parents.",
+      "decor": {
+        "cle": "bureau",
+        "distribution": [
+          { "personnage": "karim", "place": "recruteur" },
+          { "personnage": "toi", "place": "candidat" }
+        ],
+        "vue": "entretien"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Donne ta raison en une phrase, sans t'excuser ni te justifier longtemps.",
+          "avec": "karim",
+          "objectif": "Refuse le samedi et aide Karim à trouver une autre solution.",
+          "ouverture": "Samedi, c'est l'inventaire. Il me manque deux personnes et j'ai pensé à toi. Je peux compter sur toi ?",
+          "coulisses": "Tu es le responsable de l'entrepôt. L'inventaire annuel est obligatoire, il se fait samedi parce que l'entrepôt est fermé, et il te manque deux personnes. Tu ignores que la personne a déjà fait deux samedis ce mois-ci. Tu acceptes un refus clair si la raison est dite simplement et si la personne propose une aide réelle : préparer les zones vendredi soir, recompter une allée lundi matin, ou le nom d'un collègue qui veut des heures. Tu insistes une fois. Tu te fermes si la personne se justifie trop longtemps, s'excuse sans fin ou te reproche de toujours demander aux mêmes.",
+          "reussite": "La personne a refusé clairement de venir samedi, avec une raison courte, et Karim accepte une aide précise à la place : préparer vendredi, finir lundi, ou un collègue volontaire. Karim termine sans rancune.",
+          "tours_max": 5,
+          "conseil": "Propose une aide précise : préparer les zones vendredi soir, ou recompter une allée lundi."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "dire_non_seminaire",
+    "activite": "dire_non",
+    "titre": "Le séminaire à organiser",
+    "contenu": {
+      "version": 1,
+      "accroche": "Karim veut que tu organises le séminaire de l'entreprise. Tu es comptable.",
+      "situation": "Tu es comptable dans une entreprise de 60 personnes, en pleine clôture des comptes jusqu'à fin mars. Karim te demande d'organiser le séminaire de juin : le lieu, les transports, le programme. Aucun collègue ne s'est proposé.",
+      "decor": {
+        "cle": "bureau",
+        "distribution": [
+          { "personnage": "karim", "place": "recruteur" },
+          { "personnage": "toi", "place": "candidat" }
+        ],
+        "vue": "entretien"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Appuie ton refus sur ta charge réelle, avec sa date de fin.",
+          "avec": "karim",
+          "objectif": "Refuse d'organiser le séminaire et propose une aide limitée.",
+          "ouverture": "J'ai pensé à toi pour le séminaire de juin. Tu es la personne la plus organisée de la boîte. Ça te dit ?",
+          "coulisses": "Tu es le manager. La direction t'a confié le séminaire et personne ne s'est proposé. Tu penses à la personne parce qu'elle est fiable, et tu as oublié la clôture des comptes. Tu acceptes un refus si elle rappelle sa charge avec un fait précis, la clôture jusqu'à fin mars par exemple, et propose une aide limitée : tenir le budget du séminaire, valider les devis, ou t'aider à trouver quelqu'un. Tu insistes si elle hésite ou dit « peut-être ». Tu te fermes si elle répond sèchement que ce n'est pas son travail, ou si elle critique la direction.",
+          "reussite": "La personne a refusé clairement d'organiser le séminaire en s'appuyant sur sa charge réelle, et Karim accepte une aide limitée et précise à la place : le budget, les devis, ou une autre personne. Karim termine sans agacement.",
+          "tours_max": 5,
+          "conseil": "Offre une part précise du séminaire, comme le budget ou les devis."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "dire_non_dossiers",
+    "activite": "dire_non",
+    "titre": "Les dossiers de Sophie",
+    "contenu": {
+      "version": 1,
+      "accroche": "Sophie part trois semaines. Karim voudrait que tu reprennes ses dossiers, encore.",
+      "situation": "Tu es gestionnaire de paie. Ta collègue Sophie part trois semaines en congé. C'est la troisième fois cette année que Karim te demande de reprendre tous ses dossiers en plus des tiens. La dernière fois, tu as fini à 20 h pendant un mois.",
+      "decor": {
+        "cle": "bureau",
+        "distribution": [
+          { "personnage": "karim", "place": "recruteur" },
+          { "personnage": "toi", "place": "candidat" }
+        ],
+        "vue": "entretien"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Rappelle les fois précédentes avec des faits, sans t'en prendre à Sophie.",
+          "avec": "karim",
+          "objectif": "Refuse de tout reprendre et obtiens une répartition plus juste.",
+          "ouverture": "Sophie part trois semaines à partir de lundi. Tu connais ses dossiers, tu peux les reprendre comme d'habitude ?",
+          "coulisses": "Tu es le manager. Tu demandes toujours à cette personne parce qu'elle s'en sort bien, et tu n'as pas mesuré ce que ça lui coûte. Tu pourrais répartir les dossiers entre trois personnes ou prendre un intérimaire, mais ça te demande un effort. Tu acceptes de changer si la personne donne des faits (trois fois cette année, des soirées jusqu'à 20 h) et propose une répartition : elle garde les dossiers urgents, le reste va à d'autres. Tu insistes si elle reste vague. Tu te fermes si elle s'en prend à Sophie ou si elle menace de partir.",
+          "reussite": "La personne a refusé de reprendre tous les dossiers en s'appuyant sur des faits, et Karim accepte une répartition précise : une partie seulement pour elle, le reste à d'autres ou à un intérimaire. Karim termine sans tension.",
+          "tours_max": 5,
+          "conseil": "Propose une répartition précise : tu gardes les dossiers urgents, le reste va à d'autres."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "dire_non_delai",
+    "activite": "dire_non",
+    "titre": "L'échéance impossible",
+    "contenu": {
+      "version": 1,
+      "accroche": "Karim a promis le rapport au client pour jeudi. Il te faut encore deux semaines.",
+      "situation": "Tu prépares une étude de marché pour un client, prévue dans deux semaines. Ce matin, Karim lui a promis le rapport pour jeudi. Il te reste huit entretiens clients à mener et toute l'analyse. Tu vas le voir.",
+      "decor": {
+        "cle": "bureau",
+        "distribution": [
+          { "personnage": "karim", "place": "recruteur" },
+          { "personnage": "toi", "place": "candidat" }
+        ],
+        "vue": "entretien"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Dis ce qui reste à faire, sans lui reprocher sa promesse.",
+          "avec": "karim",
+          "objectif": "Refuse la date de jeudi et obtiens un livrable que tu peux tenir.",
+          "ouverture": "Ah, tu tombes bien. Tu as vu mon mail ? Le client aura son rapport jeudi, il était ravi.",
+          "coulisses": "Tu es le manager. Pour rassurer un client important, tu lui as promis le rapport pour jeudi sans vérifier, et tu ne veux pas perdre la face en le rappelant. Tu acceptes de revenir vers lui si la personne explique précisément ce qui reste à faire (huit entretiens, l'analyse) et propose une solution que tu peux lui présenter : les premiers résultats jeudi et le rapport complet à une date donnée, ou une réunion d'étape jeudi. Tu insistes si elle dit seulement que c'est impossible. Tu te fermes si elle te reproche d'avoir promis sans demander.",
+          "reussite": "La personne a dit clairement que le rapport complet ne serait pas prêt jeudi, et Karim accepte une proposition précise à présenter au client : les premiers résultats jeudi, le rapport complet à une date dite. Karim termine sans perdre la face.",
+          "tours_max": 5,
+          "conseil": "Arrive avec ce que tu peux livrer jeudi : Karim pourra le présenter au client."
+        }
+      ]
+    }
+  }
+]

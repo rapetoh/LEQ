@@ -1,0 +1,506 @@
+[
+  {
+    "cle": "toast_30_ans_yasmine",
+    "activite": "toast",
+    "titre": "Les 30 ans de Yasmine",
+    "contenu": {
+      "version": 1,
+      "accroche": "Yasmine a 30 ans, et c'est toi qui portes le toast.",
+      "situation": "Yasmine fête ses 30 ans dans la salle des fêtes de son quartier. Vous vous connaissez depuis la première année de fac. Sa sœur baisse la musique et te fait signe : c'est l'heure du toast.",
+      "decor": {
+        "cle": "salle_des_fetes",
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "yasmine_belkacem", "place": "honneur1" },
+          { "personnage": "ines", "place": "invite1" },
+          { "personnage": "lea", "place": "invite2" },
+          { "personnage": "leo", "place": "invite3" },
+          { "personnage": "sarah", "place": "invite4" },
+          { "personnage": "lin", "place": "invite5" },
+          { "personnage": "thomas", "place": "invite6" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "raconter",
+          "consigne": "Raconte le souvenir et dis sa qualité. Marque une pause, puis fais ton vœu, verre levé.",
+          "cartes": [
+            { "genre": "Un souvenir avec Yasmine", "options": ["Votre rencontre en amphi, le premier jour", "Le road trip où la voiture est tombée en panne", "Son premier appartement, sans un meuble", "La nuit blanche à réviser avant un partiel", "Le karaoké de ses vingt ans"] },
+            { "genre": "Sa qualité", "options": ["Sa franchise", "Sa générosité", "Son courage", "Sa fidélité", "Son rire"] },
+            { "genre": "Ton vœu pour ses 30 ans", "options": ["Le voyage au Japon dont elle rêve", "Un appartement avec un balcon", "Plus de temps pour elle", "Une décennie encore plus folle que la précédente", "Trente ans de plus pour votre amitié"] }
+          ],
+          "duree_s": 45,
+          "pause_finale": true,
+          "conseil": "Raconte le souvenir comme une scène : où vous étiez, ce qu'elle a dit."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "toast_retraite_alain",
+    "activite": "toast",
+    "titre": "La retraite d'Alain",
+    "contenu": {
+      "version": 1,
+      "accroche": "Alain part à la retraite. L'équipe compte sur ton toast.",
+      "situation": "Alain quitte l'imprimerie après 38 ans de métier. C'est lui qui t'a tout appris à ton arrivée. Ce soir, toute l'équipe fête son départ, et c'est toi qu'elle a choisi·e pour le toast.",
+      "decor": {
+        "cle": "salle_des_fetes",
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "alain_riviere", "place": "honneur1" },
+          { "personnage": "karim", "place": "invite1" },
+          { "personnage": "thomas", "place": "invite2" },
+          { "personnage": "diop", "place": "invite3" },
+          { "personnage": "nadia", "place": "invite4" },
+          { "personnage": "habitant", "place": "invite5" },
+          { "personnage": "sam", "place": "invite6" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "raconter",
+          "consigne": "Raconte le souvenir et dis ce qu'il vous laisse. Marque une pause, puis fais ton vœu, verre levé.",
+          "cartes": [
+            { "genre": "Un souvenir avec Alain", "options": ["Ton premier jour, quand il t'a tout montré", "La grande panne de la veille de Noël", "Son café de 7 h, toujours trop fort", "Le jour où il a pris ta défense", "Ses histoires de pêche du lundi matin"] },
+            { "genre": "Ce qu'il vous laisse", "options": ["Sa patience", "Son calme dans les coups durs", "Son carnet de réglages", "Son humour", "Son exigence"] },
+            { "genre": "Ton vœu pour sa retraite", "options": ["Des journées entières au bord de l'eau", "Le potager dont il parle depuis dix ans", "Du temps avec ses petits-enfants", "Le tour de France en camping-car", "Des matins sans réveil"] }
+          ],
+          "duree_s": 45,
+          "pause_finale": true,
+          "conseil": "Adresse ton vœu à Alain lui-même : « Alain, je te souhaite… »"
+        }
+      ]
+    }
+  },
+  {
+    "cle": "toast_80_ans_joseph",
+    "activite": "toast",
+    "titre": "Les 80 ans de Papi Joseph",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton grand-père a 80 ans. Toute la famille attend que tu prennes la parole.",
+      "situation": "Ton grand-père Joseph est arrivé de Martinique à vingt ans. Ce soir, il fête ses 80 ans avec ses enfants et ses petits-enfants. Ta tante tape sur son verre : c'est toi qui portes le toast.",
+      "decor": {
+        "cle": "salle_des_fetes",
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "joseph_celestin", "place": "honneur1" },
+          { "personnage": "diop", "place": "invite1" },
+          { "personnage": "fontaine", "place": "invite2" },
+          { "personnage": "mamadou", "place": "invite3" },
+          { "personnage": "sarah", "place": "invite4" },
+          { "personnage": "leo", "place": "invite5" },
+          { "personnage": "ines", "place": "invite6" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "raconter",
+          "consigne": "Raconte le souvenir et dis ce qu'il t'a appris. Marque une pause, puis fais ton vœu, verre levé.",
+          "cartes": [
+            { "genre": "Un souvenir avec lui", "options": ["Les parties de dominos du dimanche", "Le jour où il t'a appris à faire du vélo", "Ses histoires de la Martinique", "Le jardin que vous avez planté ensemble", "Ses chansons pendant les trajets en voiture"] },
+            { "genre": "Ce qu'il t'a appris", "options": ["À ne jamais arriver les mains vides", "À finir ce que tu commences", "À rire de toi-même", "À écouter avant de répondre", "À dire merci"] },
+            { "genre": "Ton vœu", "options": ["Encore beaucoup de dimanches comme celui-ci", "Un voyage en Martinique avec toute la famille", "Gagner encore longtemps aux dominos", "Fêter ses 90 ans dans cette salle", "Garder sa bonne humeur"] }
+          ],
+          "duree_s": 45,
+          "pause_finale": true,
+          "conseil": "Tourne-toi vers ton grand-père pour le vœu et parle-lui directement."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "toast_equipe_volley",
+    "activite": "toast",
+    "titre": "La victoire de l'équipe de volley",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton équipe de volley est enfin championne. Lève ton verre à la saison.",
+      "situation": "Ton équipe de volley a fini dernière trois saisons de suite. Cette année, elle a gagné le championnat de sa division. Au repas de fin de saison, Bakary, l'entraîneur, te tend un verre : le toast est pour toi.",
+      "decor": {
+        "cle": "salle_des_fetes",
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "bakary_traore", "place": "honneur1" },
+          { "personnage": "thomas", "place": "invite1" },
+          { "personnage": "sarah", "place": "invite2" },
+          { "personnage": "leo", "place": "invite3" },
+          { "personnage": "lin", "place": "invite4" },
+          { "personnage": "sam", "place": "invite5" },
+          { "personnage": "ines", "place": "invite6" },
+          { "personnage": "karim", "place": "invite7" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "raconter",
+          "consigne": "Raconte le moment et salue la personne. Marque une pause, puis fais ton vœu, verre levé.",
+          "cartes": [
+            { "genre": "Un moment de la saison", "options": ["Le premier match, perdu 3 sets à 0", "Les entraînements dans un gymnase glacé", "La balle de match de la finale, à 24 partout", "Le match gagné sans votre passeuse, blessée", "Le trajet de nuit pour un match à l'extérieur"] },
+            { "genre": "Une personne à saluer", "options": ["Bakary et son carnet", "La plus jeune de l'équipe, 19 ans", "Le doyen, 58 ans", "Celle qui n'a manqué aucun entraînement", "Le remplaçant qui a marqué le dernier point"] },
+            { "genre": "Ton vœu", "options": ["Garder la même équipe l'an prochain", "Monter d'une division", "Un gymnase chauffé", "Que les nouveaux trouvent la même ambiance", "Fêter un deuxième titre"] }
+          ],
+          "duree_s": 45,
+          "pause_finale": true,
+          "conseil": "Donne un détail précis du moment tiré : le score, le gymnase, l'heure."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "toast_nouveau_metier_clement",
+    "activite": "toast",
+    "titre": "Le nouveau métier de Clément",
+    "contenu": {
+      "version": 1,
+      "accroche": "Clément a quitté la banque pour devenir boulanger. Ses amis lèvent leur verre.",
+      "situation": "Après quinze ans dans une banque, Clément a passé un CAP de boulanger à 41 ans. Lundi, il commence dans une boulangerie du quartier. Ses amis fêtent ça ce soir, et ils comptent sur toi pour le toast.",
+      "decor": {
+        "cle": "salle_des_fetes",
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "clement_fabre", "place": "honneur1" },
+          { "personnage": "ines", "place": "invite1" },
+          { "personnage": "mamadou", "place": "invite2" },
+          { "personnage": "lea", "place": "invite3" },
+          { "personnage": "okafor", "place": "invite4" },
+          { "personnage": "sarah", "place": "invite5" },
+          { "personnage": "thomas", "place": "invite6" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "raconter",
+          "consigne": "Raconte le souvenir et dis ce qu'il lui a fallu. Marque une pause, puis fais ton vœu, verre levé.",
+          "cartes": [
+            { "genre": "Un souvenir avec Clément", "options": ["Ses premières baguettes, toutes ratées", "Le soir où il t'a annoncé sa démission", "Ses réveils à 4 h pour s'entraîner", "Le gâteau qu'il a fait pour ton anniversaire", "Ses soirées à réviser le CAP"] },
+            { "genre": "Ce qu'il lui a fallu", "options": ["Du courage", "De la patience", "De l'humilité", "De l'obstination", "Le soutien de ses proches"] },
+            { "genre": "Ton vœu", "options": ["Sa propre boulangerie un jour", "Des clients qui reviennent chaque matin", "Le meilleur croissant de la ville", "Ne jamais regretter la banque", "Des journées qui finissent tôt"] }
+          ],
+          "duree_s": 45,
+          "pause_finale": true,
+          "conseil": "Garde son prénom pour la toute fin : « À Clément. »"
+        }
+      ]
+    }
+  },
+  {
+    "cle": "temoin_mariage_chloe_awa",
+    "activite": "temoin_mariage",
+    "titre": "Le mariage de Chloé et Awa",
+    "contenu": {
+      "version": 1,
+      "accroche": "Chloé épouse Awa, et tu es son témoin. Deux minutes, verre en main.",
+      "situation": "Tu connais Chloé depuis la seconde. Aujourd'hui, elle épouse Awa, et c'est toi, son témoin, qui fais le discours. Le dessert est servi, quelqu'un baisse la musique, et la salle se tourne vers toi.",
+      "decor": {
+        "cle": "salle_des_fetes",
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "chloe_bernard", "place": "honneur1" },
+          { "personnage": "awa_ndiaye", "place": "honneur2" },
+          { "personnage": "ines", "place": "invite1" },
+          { "personnage": "yasmine_belkacem", "place": "invite2" },
+          { "personnage": "lea", "place": "invite3" },
+          { "personnage": "sarah", "place": "invite4" },
+          { "personnage": "lin", "place": "invite5" },
+          { "personnage": "leo", "place": "invite6" },
+          { "personnage": "nadia", "place": "invite7" },
+          { "personnage": "sam", "place": "invite8" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "raconter",
+          "consigne": "Raconte leur rencontre et ton anecdote sur Chloé. Marque une pause avant ton vœu.",
+          "cartes": [
+            { "genre": "Leur rencontre", "options": ["Dans un cours de salsa où aucune ne savait danser", "Pendant une panne de RER, sur le quai", "À l'anniversaire d'un ami commun", "Sur une application, après deux rendez-vous annulés", "Dans un refuge de montagne, un soir d'orage"] },
+            { "genre": "Une anecdote sur Chloé", "options": ["Le soir où elle t'a appelé·e pour te dire « c'est elle »", "Sa première rencontre avec la famille d'Awa", "Sa demande en mariage, qui a mal tourné", "Le jour où elle a perdu son passeport", "Sa liste de questions avant le premier rendez-vous"] },
+            { "genre": "Ton vœu pour elles", "options": ["Rire autant qu'aujourd'hui", "Une maison toujours pleine d'amis", "Danser ensemble à 80 ans", "Un voyage au Sénégal avec la famille d'Awa", "Toujours se parler avant de dormir"] }
+          ],
+          "duree_s": 120,
+          "pause_finale": true,
+          "conseil": "Regarde Chloé et Awa en faisant ton vœu, puis lève ton verre."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "temoin_mariage_lucas_manon",
+    "activite": "temoin_mariage",
+    "titre": "Le mariage de ton frère",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton petit frère se marie. Il a un peu peur de ce que tu vas raconter.",
+      "situation": "Lucas, ton petit frère, épouse Manon. Vous avez partagé une chambre pendant quinze ans. Il t'a choisi·e comme témoin en te faisant promettre d'être gentil·le. Ce soir, toute la famille de Manon te découvre.",
+      "decor": {
+        "cle": "salle_des_fetes",
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "lucas_morel", "place": "honneur1" },
+          { "personnage": "manon_morel", "place": "honneur2" },
+          { "personnage": "thomas", "place": "invite1" },
+          { "personnage": "clement_fabre", "place": "invite2" },
+          { "personnage": "ines", "place": "invite3" },
+          { "personnage": "karim", "place": "invite4" },
+          { "personnage": "sarah", "place": "invite5" },
+          { "personnage": "leo", "place": "invite6" },
+          { "personnage": "lin", "place": "invite7" },
+          { "personnage": "habitant", "place": "invite8" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "raconter",
+          "consigne": "Raconte leur rencontre, un souvenir de Lucas et ce que Manon a changé, puis ton vœu après une pause.",
+          "cartes": [
+            { "genre": "Leur rencontre", "options": ["Au travail, le jour de l'arrivée de Manon", "Au mariage d'une cousine", "Dans une colocation à Lyon", "Au club d'escalade", "Dans un TGV, assis à la mauvaise place"] },
+            { "genre": "Un souvenir d'enfance avec Lucas", "options": ["La cabane construite au fond du jardin", "Le jour où il a vendu ton vélo", "Ses imitations des profs à table", "Sa peur des chiens", "Le Noël où il a ouvert tous les cadeaux"] },
+            { "genre": "Ce que Manon a changé chez lui", "options": ["Il arrive à l'heure", "Il cuisine", "Il dit ce qu'il ressent", "Il range ses affaires", "Il fait des projets"] }
+          ],
+          "duree_s": 120,
+          "pause_finale": true,
+          "conseil": "Après la taquinerie, finis sur une phrase sincère, en regardant Lucas et Manon."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "temoin_mariage_kenji_thibault",
+    "activite": "temoin_mariage",
+    "titre": "Le mariage de Kenji et Thibault",
+    "contenu": {
+      "version": 1,
+      "accroche": "Kenji épouse Thibault. Deux familles se découvrent, et elles t'écoutent.",
+      "situation": "Kenji et Thibault se marient après dix ans ensemble. Tu connais Kenji depuis ton premier travail, et tu es son témoin. Sa famille, venue de Lyon, rencontre presque pour la première fois celle de Thibault, venue de Brest.",
+      "decor": {
+        "cle": "salle_des_fetes",
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "kenji_mori", "place": "honneur1" },
+          { "personnage": "thibault_le_gall", "place": "honneur2" },
+          { "personnage": "thomas", "place": "invite1" },
+          { "personnage": "ines", "place": "invite2" },
+          { "personnage": "karim", "place": "invite3" },
+          { "personnage": "lea", "place": "invite4" },
+          { "personnage": "okafor", "place": "invite5" },
+          { "personnage": "nadia", "place": "invite6" },
+          { "personnage": "sam", "place": "invite7" },
+          { "personnage": "sarah", "place": "invite8" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "raconter",
+          "consigne": "Raconte leur rencontre et ton anecdote sur Kenji. Marque une pause avant ton vœu.",
+          "cartes": [
+            { "genre": "Leur rencontre", "options": ["À une fête où Kenji ne voulait pas aller", "Dans une librairie, devant le même livre", "En aidant un ami à déménager", "Sur la ligne d'arrivée d'une course de dix kilomètres", "Au mariage de quelqu'un d'autre"] },
+            { "genre": "Une anecdote sur Kenji", "options": ["Ses tableaux pour tout organiser", "Le dîner qu'il a cuisiné pour vingt personnes", "Sa passion pour les vieux trains", "Votre premier jour au travail, ensemble", "Sa demande en mariage, préparée pendant un an"] },
+            { "genre": "Ton vœu pour eux", "options": ["Garder leurs dimanches rien qu'à eux", "Une maison où les deux familles se retrouvent", "Le voyage au Japon dont ils parlent", "Rire autant qu'au premier jour", "Continuer à se surprendre"] }
+          ],
+          "duree_s": 120,
+          "pause_finale": true,
+          "conseil": "Dis une phrase aux deux familles avant ton vœu."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "temoin_mariage_monique_gerard",
+    "activite": "temoin_mariage",
+    "titre": "Le mariage de ta tante Monique",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ta tante Monique se remarie à 68 ans. Elle t'a choisi·e comme témoin.",
+      "situation": "Veuve depuis dix ans, ta tante Monique épouse Gérard, 71 ans, rencontré au club de randonnée. Ses enfants ont mis du temps à l'accueillir. Ce soir, toute la famille est là, et c'est toi, son témoin, qui prends la parole.",
+      "decor": {
+        "cle": "salle_des_fetes",
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "monique_faure", "place": "honneur1" },
+          { "personnage": "gerard_blanc", "place": "honneur2" },
+          { "personnage": "fontaine", "place": "invite1" },
+          { "personnage": "diop", "place": "invite2" },
+          { "personnage": "habitant", "place": "invite3" },
+          { "personnage": "mamadou", "place": "invite4" },
+          { "personnage": "ines", "place": "invite5" },
+          { "personnage": "leo", "place": "invite6" },
+          { "personnage": "sarah", "place": "invite7" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "raconter",
+          "consigne": "Raconte ton souvenir de Monique et ce que Gérard a changé. Marque une pause avant ton vœu.",
+          "cartes": [
+            { "genre": "Un souvenir avec Monique", "options": ["Les étés chez elle quand tu étais petit·e", "Son permis moto, passé à 60 ans", "Ses gâteaux du mercredi", "La lettre qu'elle t'a écrite pour tes 18 ans", "Le jour où elle t'a présenté Gérard"] },
+            { "genre": "Ce que Gérard a changé", "options": ["Elle chante de nouveau en cuisinant", "Elle est repartie en voyage", "Elle marche 15 km le dimanche", "Elle rit au téléphone", "Elle fait des projets pour dans dix ans"] },
+            { "genre": "Ton vœu pour eux", "options": ["Encore beaucoup de sommets à deux", "Que les deux familles n'en fassent plus qu'une", "Des dimanches pleins de petits-enfants", "Le grand voyage dont ils parlent", "Du temps, beaucoup de temps ensemble"] }
+          ],
+          "duree_s": 120,
+          "pause_finale": true,
+          "conseil": "Accueille Gérard dans la famille en une phrase claire avant ton vœu."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "plan_discours_fiches_temoin",
+    "activite": "plan_discours",
+    "titre": "Les fiches du témoin",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tes fiches de témoin sont tombées. Le discours commence dans dix minutes.",
+      "situation": "Dans dix minutes, tu fais ton discours de témoin au mariage de Kenji et Thibault. En sortant tes fiches de ta poche, tu les fais tomber, et tu ne les avais pas numérotées.",
+      "decor": {
+        "cle": "salle_des_fetes",
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "kenji_mori", "place": "honneur1" },
+          { "personnage": "thibault_le_gall", "place": "honneur2" },
+          { "personnage": "thomas", "place": "invite1" },
+          { "personnage": "ines", "place": "invite2" },
+          { "personnage": "lea", "place": "invite3" },
+          { "personnage": "nadia", "place": "invite4" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "ordonner",
+          "consigne": "Remets tes six fiches dans l'ordre du discours.",
+          "morceaux": [
+            { "role": "L'accroche", "texte": "Il y a dix ans, Kenji m'a téléphoné à minuit pour me dire : « J'ai rencontré quelqu'un. » Il a mis trois semaines à me dire son prénom." },
+            { "role": "Le souvenir", "texte": "Ce prénom, je l'ai appris un dimanche, quand Thibault a sonné chez Kenji avec une tarte aux pommes, comme s'il avait toujours été de la famille." },
+            { "role": "La transition", "texte": "Depuis ce dimanche, j'ai vu mon ami changer." },
+            { "role": "Le message", "texte": "Kenji, qui prévoyait tout, a appris à improviser. Et Thibault, qui n'avait jamais fait une liste de sa vie, en fait maintenant pour deux." },
+            { "role": "Le vœu", "texte": "Je vous souhaite de continuer à vous faire de la place, et de garder vos dimanches rien que pour vous." },
+            { "role": "L'invitation à trinquer", "texte": "Je vous invite à lever vos verres. À Kenji et à Thibault." }
+          ],
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "plan_discours_depart_alain",
+    "activite": "plan_discours",
+    "titre": "Le discours pour Alain",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tes notes pour le départ d'Alain sont dans le désordre. La fête commence bientôt.",
+      "situation": "Toute la semaine, tu as noté sur ton téléphone les idées de ton discours pour la retraite d'Alain, au fil de ce qui te venait. La fête de départ commence dans une heure.",
+      "decor": {
+        "cle": "salle_des_fetes",
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "alain_riviere", "place": "honneur1" },
+          { "personnage": "karim", "place": "invite1" },
+          { "personnage": "thomas", "place": "invite2" },
+          { "personnage": "diop", "place": "invite3" },
+          { "personnage": "habitant", "place": "invite4" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "ordonner",
+          "consigne": "Remets les six morceaux dans l'ordre du discours.",
+          "morceaux": [
+            { "role": "L'accroche", "texte": "Trente-huit ans. La moitié d'entre nous n'était pas née quand Alain a fait tourner sa première machine ici." },
+            { "role": "Le souvenir", "texte": "Le jour de mon arrivée, il m'a tendu un carnet et m'a dit : « Note tout, surtout tes erreurs. » Je l'ai encore dans ma poche." },
+            { "role": "Ce qu'il nous laisse", "texte": "Ce carnet, il l'a donné à chacun de nous. C'est comme ça qu'Alain a formé toute l'équipe : avec patience, une erreur après l'autre." },
+            { "role": "La transition", "texte": "Lundi, les machines tourneront sans lui, et chacun de nous aura son carnet à portée de main." },
+            { "role": "Le vœu", "texte": "Alain, je te souhaite des matins sans réveil, des journées au bord de l'eau, et enfin ce potager dont tu nous parles depuis dix ans." },
+            { "role": "L'invitation à trinquer", "texte": "Levons nos verres. À Alain." }
+          ],
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "plan_discours_papiers_joseph",
+    "activite": "plan_discours",
+    "titre": "Les papiers de Papi Joseph",
+    "contenu": {
+      "version": 1,
+      "accroche": "Le discours pour les 80 ans de Joseph est écrit, mais les papiers sont mélangés.",
+      "situation": "Ta cousine et toi avez écrit à quatre mains le discours pour les 80 ans de ton grand-père, sur six papiers. Ils se sont mélangés au fond de son sac. Le gâteau arrive dans cinq minutes.",
+      "decor": {
+        "cle": "salle_des_fetes",
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "joseph_celestin", "place": "honneur1" },
+          { "personnage": "diop", "place": "invite1" },
+          { "personnage": "fontaine", "place": "invite2" },
+          { "personnage": "mamadou", "place": "invite3" },
+          { "personnage": "leo", "place": "invite4" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "ordonner",
+          "consigne": "Remets les six papiers dans l'ordre du discours.",
+          "morceaux": [
+            { "role": "L'accroche", "texte": "Il y a soixante ans, un jeune homme de vingt ans arrive de Martinique avec une valise et l'adresse d'un cousin." },
+            { "role": "Le retour à ce soir", "texte": "Ce jeune homme, c'est toi, Papi. Et ce soir, ils sont tous là pour toi : tes quatre enfants et tes neuf petits-enfants." },
+            { "role": "Le souvenir", "texte": "Moi, je me souviens surtout des dimanches chez toi : le bruit des dominos sur la table, et toi qui faisais semblant de perdre." },
+            { "role": "Le message", "texte": "Tu nous as appris à ne jamais arriver les mains vides, et à garder une chaise libre pour celui qui passe." },
+            { "role": "Le vœu", "texte": "Je te souhaite encore beaucoup de dimanches comme ceux-là, avec nous tous autour de ta table." },
+            { "role": "L'invitation à trinquer", "texte": "Levez vos verres avec moi. À Papi Joseph, et à ses 80 ans." }
+          ],
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "plan_discours_fin_de_saison",
+    "activite": "plan_discours",
+    "titre": "Le toast de fin de saison",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu as dicté ton toast dans le bus. Les idées sont arrivées dans le désordre.",
+      "situation": "Pendant le trajet, tu as dicté sur ton téléphone tes idées de toast pour le repas de fin de saison de ton équipe de volley. Elles sont arrivées dans le désordre, et Bakary vient de taper sur son verre.",
+      "decor": {
+        "cle": "salle_des_fetes",
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "bakary_traore", "place": "honneur1" },
+          { "personnage": "thomas", "place": "invite1" },
+          { "personnage": "sarah", "place": "invite2" },
+          { "personnage": "leo", "place": "invite3" },
+          { "personnage": "lin", "place": "invite4" },
+          { "personnage": "sam", "place": "invite5" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "ordonner",
+          "consigne": "Remets les six idées dans l'ordre du toast.",
+          "morceaux": [
+            { "role": "L'accroche", "texte": "Il y a un an, on perdait notre premier match 3 sets à 0, en quarante minutes." },
+            { "role": "Le souvenir", "texte": "Ce soir-là, dans le vestiaire, Bakary n'a rien dit. Il a ouvert son carnet et il a écrit une seule ligne : « On revient mardi. »" },
+            { "role": "La transition", "texte": "Alors on est revenus. Tous les mardis, même en janvier, dans un gymnase à 12 degrés." },
+            { "role": "Le message", "texte": "Ce titre, on l'a gagné tous ces mardis-là, bien avant la finale." },
+            { "role": "Le vœu", "texte": "Je nous souhaite de garder la même équipe l'an prochain, et la même envie de revenir le mardi." },
+            { "role": "L'invitation à trinquer", "texte": "Levez vos verres. À Bakary, et à toute l'équipe." }
+          ],
+          "max_erreurs": 2
+        }
+      ]
+    }
+  }
+]

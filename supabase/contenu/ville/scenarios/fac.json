@@ -1,0 +1,1148 @@
+[
+  {
+    "cle": "expose_travail",
+    "activite": "expose",
+    "titre": "Le travail en question",
+    "contenu": {
+      "version": 1,
+      "accroche": "Premier exposé du semestre, sur le travail, et sans tes notes.",
+      "situation": "Lundi, 8 h, TD de sociologie. Le professeur Okafor tire au sort le sujet de ton exposé. Tu as une minute pour bâtir ton plan, puis trois minutes devant le groupe, sans notes.",
+      "decor": {
+        "cle": "fac",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "okafor", "place": "jury2" },
+          { "personnage": "amel_fac", "place": "etudiant2" },
+          { "personnage": "leo", "place": "etudiant5" },
+          { "personnage": "baptiste_fac", "place": "etudiant11" }
+        ],
+        "vue": "orateur"
+      },
+      "etapes": [
+        {
+          "mecanique": "improviser",
+          "consigne": "Annonce ton plan dès ta première phrase, puis suis-le jusqu'à ta conclusion.",
+          "sujets": [
+            "Faut-il travailler pendant ses études ?",
+            "Le télétravail rend-il plus libre ?",
+            "La semaine de quatre jours est-elle une bonne idée ?",
+            "Choisir son métier par passion ou par raison ?",
+            "Que nous apprend un premier job d'été ?",
+            "Peut-on être heureux au travail ?",
+            "Qu'est-ce qu'un bon chef ?"
+          ],
+          "preparation_s": 60,
+          "duree_s": 180,
+          "structure": true,
+          "attendu": [
+            { "cle": "plan", "description": "La personne annonce son plan en deux ou trois parties dans ses premières phrases." },
+            { "cle": "exemple", "description": "Elle appuie une partie sur un exemple concret : un métier, une personne, une situation vécue." },
+            { "cle": "reponse", "description": "Sa conclusion répond clairement à la question du sujet." }
+          ],
+          "conseil": "Deux parties suffisent. Annonce-les, puis dis « deuxième partie » au moment où tu y passes."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "expose_numerique",
+    "activite": "expose",
+    "titre": "La vie connectée",
+    "contenu": {
+      "version": 1,
+      "accroche": "Téléphone, réseaux, intelligence artificielle : à toi de tirer ton sujet.",
+      "situation": "Cours de méthodologie de l'oral, en première année. Chaque semaine, un étudiant tire un sujet sur le numérique et le traite devant la promo. Aujourd'hui, c'est ton tour : quarante-cinq secondes pour préparer, deux minutes et demie pour parler.",
+      "decor": {
+        "cle": "fac",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "okafor", "place": "jury1" },
+          { "personnage": "moussa_fac", "place": "etudiant1" },
+          { "personnage": "linh_fac", "place": "etudiant4" },
+          { "personnage": "amel_fac", "place": "etudiant8" }
+        ],
+        "vue": "orateur"
+      },
+      "etapes": [
+        {
+          "mecanique": "improviser",
+          "consigne": "Annonce tes parties d'entrée, puis donne un exemple dans chacune.",
+          "sujets": [
+            "Faut-il interdire le téléphone au lycée ?",
+            "Les réseaux sociaux rapprochent-ils les gens ?",
+            "Faut-il une majorité numérique à quinze ans ?",
+            "L'intelligence artificielle va-t-elle changer les études ?",
+            "Peut-on encore vivre sans smartphone ?",
+            "Les jeux vidéo sont-ils une culture ?",
+            "Faut-il apprendre à coder à l'école ?"
+          ],
+          "preparation_s": 45,
+          "duree_s": 150,
+          "structure": true,
+          "attendu": [
+            { "cle": "plan", "description": "La personne annonce son plan en deux ou trois parties dans ses premières phrases." },
+            { "cle": "exemple", "description": "Elle cite un exemple précis de la vie numérique : une application, un usage, une scène vécue." },
+            { "cle": "reponse", "description": "Sa conclusion prend position sur la question posée." }
+          ],
+          "conseil": "Pour chaque partie, prends un exemple que tout le monde dans la salle a déjà vécu."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "expose_ecologie",
+    "activite": "expose",
+    "titre": "L'écologie au quotidien",
+    "contenu": {
+      "version": 1,
+      "accroche": "Avion, cantine, vélo : deux minutes pour défendre une idée sur l'écologie.",
+      "situation": "Semaine du développement durable à la fac : des étudiants volontaires font chacun un exposé éclair dans l'amphi. Le professeur Okafor tire ton sujet. Quarante-cinq secondes pour préparer, deux minutes pour parler.",
+      "decor": {
+        "cle": "fac",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "okafor", "place": "jury2" },
+          { "personnage": "baptiste_fac", "place": "etudiant3" },
+          { "personnage": "linh_fac", "place": "etudiant6" },
+          { "personnage": "moussa_fac", "place": "etudiant9" },
+          { "personnage": "amel_fac", "place": "etudiant10" }
+        ],
+        "vue": "orateur"
+      },
+      "etapes": [
+        {
+          "mecanique": "improviser",
+          "consigne": "Dis ta position et ton plan dès le début, puis tiens les deux minutes.",
+          "sujets": [
+            "Faut-il renoncer à l'avion pour les vacances ?",
+            "Les petits gestes suffisent-ils ?",
+            "Faut-il rendre les transports en commun gratuits ?",
+            "Acheter d'occasion change-t-il vraiment quelque chose ?",
+            "Faut-il un menu végétarien chaque jour à la cantine ?",
+            "Le vélo peut-il remplacer la voiture en ville ?",
+            "Faut-il taxer la mode jetable ?"
+          ],
+          "preparation_s": 45,
+          "duree_s": 120,
+          "structure": true,
+          "attendu": [
+            { "cle": "plan", "description": "La personne annonce sa position et son plan en deux parties dans ses premières phrases." },
+            { "cle": "exemple", "description": "Elle appuie son propos sur un geste ou un exemple concret : un trajet, un repas, un achat." },
+            { "cle": "reponse", "description": "Sa conclusion répond à la question par une position claire." }
+          ],
+          "conseil": "Dis ta position dès la première phrase, puis tes deux raisons, dans l'ordre annoncé."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "expose_apprendre",
+    "activite": "expose",
+    "titre": "Apprendre autrement",
+    "contenu": {
+      "version": 1,
+      "accroche": "L'oral noté de fin de semestre. Un sujet sur l'école, trois minutes.",
+      "situation": "Fin de semestre, oral noté de l'option prise de parole. Le sujet porte sur l'école et les études, et il est tiré devant toi. Une minute de préparation, trois minutes d'exposé. Le professeur Okafor note d'abord le plan.",
+      "decor": {
+        "cle": "fac",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "okafor", "place": "jury2" },
+          { "personnage": "leo", "place": "etudiant1" },
+          { "personnage": "amel_fac", "place": "etudiant7" }
+        ],
+        "vue": "orateur"
+      },
+      "etapes": [
+        {
+          "mecanique": "improviser",
+          "consigne": "Annonce ton plan, fais vivre chaque partie avec un exemple, et conclus sur la question.",
+          "sujets": [
+            "Faut-il supprimer les notes ?",
+            "Une année de césure, bonne ou mauvaise idée ?",
+            "Peut-on choisir son orientation à dix-sept ans ?",
+            "Les cours en ligne peuvent-ils remplacer l'amphi ?",
+            "Apprend-on mieux seul ou en groupe ?",
+            "Faut-il encore apprendre par cœur ?",
+            "Le redoublement sert-il à quelque chose ?"
+          ],
+          "preparation_s": 60,
+          "duree_s": 180,
+          "structure": true,
+          "attendu": [
+            { "cle": "plan", "description": "La personne annonce son plan en deux ou trois parties dans ses premières phrases." },
+            { "cle": "exemple", "description": "Elle appuie une partie sur un souvenir de sa scolarité ou sur un exemple précis." },
+            { "cle": "reponse", "description": "Sa conclusion répond clairement à la question du sujet." }
+          ],
+          "conseil": "Termine par une phrase qui répond à la question, et n'ajoute rien après."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "expose_ensemble",
+    "activite": "expose",
+    "titre": "Vivre ensemble",
+    "contenu": {
+      "version": 1,
+      "accroche": "Un exposé improvisé devant tout l'amphi. Tu t'es porté·e volontaire.",
+      "situation": "Cours de science politique, l'amphi est plein. Le professeur Okafor demande un volontaire pour un exposé improvisé sur la vie en société. Tu lèves la main. Trente secondes pour préparer, deux minutes face à la salle.",
+      "decor": {
+        "cle": "fac",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "okafor", "place": "jury1" },
+          { "personnage": "amel_fac", "place": "etudiant1" },
+          { "personnage": "leo", "place": "etudiant3" },
+          { "personnage": "linh_fac", "place": "etudiant5" },
+          { "personnage": "baptiste_fac", "place": "etudiant8" },
+          { "personnage": "moussa_fac", "place": "etudiant10" }
+        ],
+        "vue": "orateur"
+      },
+      "etapes": [
+        {
+          "mecanique": "improviser",
+          "consigne": "Annonce ton plan en une phrase, puis tiens deux minutes sans perdre le fil.",
+          "sujets": [
+            "Faut-il rendre le vote obligatoire ?",
+            "Faut-il connaître ses voisins ?",
+            "La colocation est-elle une école de la vie ?",
+            "Faut-il un service civique obligatoire ?",
+            "Les fêtes de quartier servent-elles à quelque chose ?",
+            "Le bénévolat devrait-il compter dans les études ?",
+            "Faut-il fermer les centres-villes aux voitures ?"
+          ],
+          "preparation_s": 30,
+          "duree_s": 120,
+          "structure": true,
+          "attendu": [
+            { "cle": "plan", "description": "La personne annonce son plan en deux parties dans ses premières phrases." },
+            { "cle": "exemple", "description": "Elle donne un exemple concret : un immeuble, un quartier, une association, un vote." },
+            { "cle": "reponse", "description": "Sa conclusion répond à la question par une position claire." }
+          ],
+          "conseil": "Avec trente secondes de préparation, fixe seulement tes deux parties et ta dernière phrase."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "explique_inflation",
+    "activite": "explique",
+    "titre": "L'inflation",
+    "contenu": {
+      "version": 1,
+      "accroche": "Pourquoi tout coûte plus cher ? Des élèves de dix ans attendent ta réponse.",
+      "situation": "Pour la Fête de la science, une classe de CM2 visite la fac d'économie, et tu tiens l'atelier sur les prix. Avant l'arrivée des élèves, le professeur Okafor joue l'enfant qui pose la question.",
+      "decor": {
+        "cle": "fac",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "okafor", "place": "jury1" }
+        ],
+        "vue": "orateur"
+      },
+      "etapes": [
+        {
+          "mecanique": "improviser",
+          "consigne": "Explique l'inflation comme à un enfant de dix ans, sans un seul mot savant.",
+          "sujets": [
+            "Noé : « Pourquoi le pain coûte plus cher qu'avant ? »",
+            "Lila : « Mon argent de poche achète moins de bonbons qu'avant. Pourquoi ? »",
+            "Sacha : « C'est quoi, l'inflation ? »",
+            "Inaya : « Ma grand-mère dit qu'avant, tout était moins cher. C'est vrai ? »",
+            "Malo : « Pourquoi les magasins augmentent leurs prix ? »",
+            "Jade : « Si tout coûte plus cher, pourquoi on n'imprime pas plus de billets ? »"
+          ],
+          "preparation_s": 20,
+          "duree_s": 75,
+          "structure": false,
+          "interdits": ["pouvoir d'achat", "indice des prix", "masse monétaire", "taux directeur", "banque centrale", "conjoncture", "déflation"],
+          "attendu": [
+            { "cle": "hausse", "description": "La personne dit que presque tous les prix montent en même temps, sur la durée." },
+            { "cle": "moins", "description": "Elle dit qu'avec la même somme d'argent, on peut acheter moins de choses qu'avant." },
+            { "cle": "cause", "description": "Elle donne une cause simple : fabriquer coûte plus cher, ou tout le monde veut la même chose." }
+          ],
+          "conseil": "Pars d'un objet que l'enfant connaît, une baguette ou un paquet de bonbons, et suis son prix."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "explique_vaccin",
+    "activite": "explique",
+    "titre": "Le vaccin",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ta future classe de CM2 veut savoir à quoi sert un vaccin.",
+      "situation": "Tu es en master pour devenir professeur·e des écoles. Demain, tu fais ta première séance en CM2, sur les vaccins. Ce soir, le professeur Okafor joue la classe, et il lève la main.",
+      "decor": {
+        "cle": "fac",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "okafor", "place": "jury2" },
+          { "personnage": "linh_fac", "place": "etudiant2" }
+        ],
+        "vue": "orateur"
+      },
+      "etapes": [
+        {
+          "mecanique": "improviser",
+          "consigne": "Explique comment un vaccin protège, avec les mots d'un enfant de dix ans.",
+          "sujets": [
+            "Ilyes : « Pourquoi on nous pique alors qu'on n'est pas malades ? »",
+            "Rose : « Comment le vaccin sait quel microbe attaquer ? »",
+            "Adam : « Si je suis vacciné, je peux quand même tomber malade ? »",
+            "Lou : « Pourquoi les bébés ont autant de vaccins ? »",
+            "Kenzo : « Ça sert à quoi de me vacciner si je suis en pleine forme ? »",
+            "Mila : « Qu'est-ce qu'il y a dans la seringue ? »"
+          ],
+          "preparation_s": 20,
+          "duree_s": 90,
+          "structure": true,
+          "interdits": ["anticorps", "antigène", "système immunitaire", "lymphocyte", "immunité collective", "pathogène", "ARN"],
+          "attendu": [
+            { "cle": "montre", "description": "Elle dit que le vaccin montre au corps un microbe rendu inoffensif, ou un morceau de ce microbe." },
+            { "cle": "memoire", "description": "Elle dit que le corps apprend à reconnaître le microbe et s'en souvient, pour se défendre vite." },
+            { "cle": "ensemble", "description": "Elle dit que plus on est vaccinés, moins le microbe circule, ce qui protège aussi les plus fragiles." }
+          ],
+          "conseil": "Garde une seule image jusqu'au bout, le portrait-robot du microbe par exemple."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "explique_loi",
+    "activite": "explique",
+    "titre": "Comment naît une loi",
+    "contenu": {
+      "version": 1,
+      "accroche": "Une conseillère municipale de dix ans veut comprendre qui fait les lois.",
+      "situation": "Tu es étudiant·e en droit et tu fais visiter la fac au conseil municipal des enfants. Une conseillère de CM2 te demande comment une idée devient une loi. Le professeur Okafor écoute ta réponse.",
+      "decor": {
+        "cle": "fac",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "okafor", "place": "jury3" }
+        ],
+        "vue": "orateur"
+      },
+      "etapes": [
+        {
+          "mecanique": "improviser",
+          "consigne": "Raconte le chemin d'une loi comme à un enfant de dix ans, étape par étape.",
+          "sujets": [
+            "Zoé : « Qui a le droit d'inventer une loi ? »",
+            "Nathan : « Comment une idée devient une loi ? »",
+            "Aya : « Le président peut faire une loi tout seul ? »",
+            "Gabin : « À quoi ça sert, les députés ? »",
+            "Capucine : « Si je veux une loi contre les devoirs, je fais comment ? »",
+            "Tiago : « Pourquoi il faut autant de temps pour faire une loi ? »"
+          ],
+          "preparation_s": 20,
+          "duree_s": 90,
+          "structure": true,
+          "interdits": ["promulgation", "promulguer", "navette", "commission mixte paritaire", "amendement", "Journal officiel", "hémicycle"],
+          "attendu": [
+            { "cle": "idee", "description": "Elle dit qu'une loi part d'un texte proposé par le gouvernement, des députés ou des sénateurs." },
+            { "cle": "vote", "description": "Elle dit que députés et sénateurs en discutent, le changent et le votent jusqu'à être d'accord." },
+            { "cle": "signature", "description": "Elle dit que le président de la République signe la loi, qui s'applique ensuite à tout le monde." }
+          ],
+          "conseil": "Suis une seule idée du début à la signature, comme une histoire en trois étapes."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "explique_photosynthese",
+    "activite": "explique",
+    "titre": "La photosynthèse",
+    "contenu": {
+      "version": 1,
+      "accroche": "Comment une plante se nourrit ? Une vidéo d'une minute pour les écoles.",
+      "situation": "La fac de sciences tourne de courtes vidéos pour les écoles primaires. Tu enregistres celle sur la photosynthèse, pour des enfants de dix ans. Le professeur Okafor lance l'enregistrement.",
+      "decor": {
+        "cle": "fac",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "okafor", "place": "jury1" }
+        ],
+        "vue": "orateur"
+      },
+      "etapes": [
+        {
+          "mecanique": "improviser",
+          "consigne": "Explique comment une plante fabrique sa nourriture, avec des mots d'enfant.",
+          "sujets": [
+            "Léon : « Comment une plante mange, alors qu'elle n'a pas de bouche ? »",
+            "Maëlle : « Pourquoi les feuilles sont vertes ? »",
+            "Issa : « Pourquoi ma plante est morte dans le placard ? »",
+            "Héloïse : « C'est vrai que les arbres fabriquent l'air qu'on respire ? »",
+            "Timéo : « À quoi sert l'eau qu'on donne aux plantes ? »",
+            "Nour : « Pourquoi les plantes ont besoin de soleil ? »"
+          ],
+          "preparation_s": 20,
+          "duree_s": 60,
+          "structure": true,
+          "interdits": ["chlorophylle", "glucose", "dioxyde de carbone", "CO2", "molécule", "chloroplaste", "stomate"],
+          "attendu": [
+            { "cle": "fabrique", "description": "La personne dit que la plante fabrique elle-même sa nourriture, une sorte de sucre." },
+            { "cle": "ingredients", "description": "Elle cite ce que la plante utilise : la lumière du soleil, l'eau des racines et un gaz de l'air." },
+            { "cle": "oxygene", "description": "Elle dit que la plante rejette de l'oxygène, l'air dont nous avons besoin pour respirer." }
+          ],
+          "conseil": "Présente la feuille comme une cuisine : trois ingrédients, une recette, et un plat pour la plante."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "explique_ciel",
+    "activite": "explique",
+    "titre": "Pourquoi le ciel est bleu",
+    "contenu": {
+      "version": 1,
+      "accroche": "Une question d'élève de CM2 a laissé tout le labo de physique sans réponse.",
+      "situation": "Pendant la visite du labo de physique, un élève de CM2 a demandé pourquoi le ciel est bleu. Personne n'a su répondre simplement. Le professeur Okafor te donne une minute pour essayer.",
+      "decor": {
+        "cle": "fac",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "okafor", "place": "jury2" },
+          { "personnage": "moussa_fac", "place": "etudiant2" },
+          { "personnage": "amel_fac", "place": "etudiant3" }
+        ],
+        "vue": "orateur"
+      },
+      "etapes": [
+        {
+          "mecanique": "improviser",
+          "consigne": "Explique la couleur du ciel comme à un enfant de dix ans, sans mot de physicien.",
+          "sujets": [
+            "Eliott : « Pourquoi le ciel est bleu ? »",
+            "Anaïs : « Pourquoi le ciel devient orange le soir ? »",
+            "Sami : « Si l'air est transparent, pourquoi le ciel a une couleur ? »",
+            "Louise : « Le ciel est bleu parce qu'il reflète la mer, c'est ça ? »",
+            "Hugo : « La lumière du soleil, elle est de quelle couleur ? »",
+            "Ambre : « Sur la Lune, le ciel est bleu aussi ? »"
+          ],
+          "preparation_s": 20,
+          "duree_s": 60,
+          "structure": false,
+          "interdits": ["Rayleigh", "longueur d'onde", "molécule", "spectre", "photon", "rayonnement", "diffusion"],
+          "attendu": [
+            { "cle": "melange", "description": "Elle dit que la lumière du soleil, qui paraît blanche, mêle toutes les couleurs de l'arc-en-ciel." },
+            { "cle": "air", "description": "Elle dit que l'air renvoie le bleu dans tous les sens, bien plus que les autres couleurs." },
+            { "cle": "soir", "description": "Elle explique le soir orange : la lumière traverse plus d'air, le bleu se perd, il reste le rouge." }
+          ],
+          "conseil": "Commence par l'arc-en-ciel : l'enfant a déjà vu que la lumière blanche cache des couleurs."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "soutenance_master",
+    "activite": "soutenance",
+    "titre": "Le mémoire de master",
+    "contenu": {
+      "version": 1,
+      "accroche": "Vingt entretiens, cent pages, et une présidente de jury qui a tout lu.",
+      "situation": "Tu soutiens ton mémoire de master de sociologie : vingt entretiens avec des livreurs à vélo, à Lyon. Le professeur Okafor l'a dirigé. Claire Berthier préside le jury, ton mémoire annoté devant elle.",
+      "decor": {
+        "cle": "fac",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "berthier", "place": "jury1" },
+          { "personnage": "okafor", "place": "jury2" },
+          { "personnage": "linh_fac", "place": "etudiant2" },
+          { "personnage": "amel_fac", "place": "etudiant6" }
+        ],
+        "vue": "jury"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds à Claire Berthier. Commence chaque réponse par l'essentiel.",
+          "par": "berthier",
+          "questions": [
+            {
+              "texte": "Vous avez mené vingt entretiens. Comment avez-vous trouvé vos enquêtés ?",
+              "attendu": [
+                { "cle": "methode", "description": "Elle dit comment elle a trouvé les livreurs : aux points de retrait, par bouche-à-oreille, en ligne." },
+                { "cle": "biais", "description": "Elle reconnaît ce que cette façon de recruter a pu laisser de côté." }
+              ],
+              "duree_max_s": 60,
+              "conseil": "Décris ta méthode en une phrase, puis dis ce qu'elle a pu laisser de côté."
+            },
+            {
+              "texte": "Vos vingt enquêtés sont des hommes. Est-ce un biais de votre enquête ?",
+              "attendu": [
+                { "cle": "terrain", "description": "La personne dit que ce métier est très majoritairement exercé par des hommes." },
+                { "cle": "limite", "description": "Elle admet que son recrutement a pu renforcer cet effet et dit ce que ça change à ses conclusions." }
+              ],
+              "duree_max_s": 60,
+              "conseil": "Reconnais la limite, puis dis ce qu'elle change à tes résultats."
+            },
+            {
+              "texte": "Donc, au fond, tous les livreurs subissent leur travail ?",
+              "attendu": [
+                { "cle": "nuance", "description": "Elle refuse de généraliser : vingt entretiens ne permettent pas de parler de tous les livreurs." },
+                { "cle": "diversite", "description": "Elle rappelle que ses enquêtés le vivent différemment : choisi pour les uns, subi pour d'autres." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Quand la question généralise, ramène-la à ce que ton enquête permet de dire."
+            },
+            {
+              "texte": "Si vous aviez six mois de plus, que feriez-vous ?",
+              "attendu": [
+                { "cle": "suite", "description": "Elle propose une suite précise : une autre ville, un questionnaire, revoir les livreurs un an après." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Propose une seule suite, précise, et dis ce qu'elle t'apprendrait."
+            }
+          ],
+          "minimum": 3
+        }
+      ]
+    }
+  },
+  {
+    "cle": "soutenance_bts",
+    "activite": "soutenance",
+    "titre": "L'oral de BTS",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton samedi d'ateliers vélo a fait vendre. Le jury veut savoir combien, et grâce à qui.",
+      "situation": "Fin de BTS, en alternance dans un magasin de sport. Tu présentes le samedi d'ateliers de réglage vélo que tu as organisé : les ventes d'accessoires ont monté de 18 %. M. Kerbrat, professeur, et Marco Ferreira, chef d'entreprise, t'interrogent.",
+      "decor": {
+        "cle": "fac",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "kerbrat", "place": "jury1" },
+          { "personnage": "ferreira", "place": "jury2" }
+        ],
+        "vue": "jury"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds à M. Kerbrat. Appuie chaque réponse sur un chiffre ou une action.",
+          "par": "kerbrat",
+          "questions": [
+            {
+              "texte": "Plus 18 %, comparé à quoi exactement ?",
+              "attendu": [
+                { "cle": "reference", "description": "Elle donne la base de comparaison : le même samedi l'an dernier, ou la moyenne des samedis d'avant." },
+                { "cle": "montant", "description": "Elle traduit le pourcentage en euros ou en nombre de ventes." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Un pourcentage seul ne suffit pas : donne aussi le point de départ."
+            },
+            {
+              "texte": "Comment avez-vous fait venir les clients ce samedi-là ?",
+              "attendu": [
+                { "cle": "canaux", "description": "Elle cite ses moyens de communication : affiche en magasin, réseaux sociaux, message aux clients." },
+                { "cle": "participation", "description": "Elle donne un chiffre de participation : nombre d'inscrits ou de vélos réglés." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Cite tes canaux, puis le nombre de personnes venues."
+            },
+            {
+              "texte": "Qu'avez-vous fait vous-même, et qu'a fait votre responsable ?",
+              "attendu": [
+                { "cle": "part", "description": "La personne décrit ses propres actions : l'organisation, la communication, l'animation des ateliers." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Dis « j'ai » et décris tes gestes : qui tu as appelé, ce que tu as préparé."
+            }
+          ],
+          "minimum": 2
+        },
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds à Marco Ferreira avec des euros.",
+          "par": "ferreira",
+          "questions": [
+            {
+              "texte": "Combien a coûté l'opération, et qu'a-t-elle rapporté de plus ?",
+              "attendu": [
+                { "cle": "cout", "description": "La personne chiffre le coût : heures de travail, matériel, communication." },
+                { "cle": "gain", "description": "Elle le compare à la marge supplémentaire réalisée ce jour-là." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Mets le coût et le gain dans la même phrase, en euros."
+            },
+            {
+              "texte": "Un samedi de beau temps, les ventes montent toutes seules. Comment savez-vous que c'est grâce à vous ?",
+              "attendu": [
+                { "cle": "preuve", "description": "Elle isole l'effet des ateliers : achats des participants, comparaison avec un samedi semblable." },
+                { "cle": "hasard", "description": "Elle reconnaît ce qui ne dépend pas d'elle, comme la météo." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Admets la part du hasard, puis montre ce qui revient aux ateliers."
+            }
+          ],
+          "minimum": 1
+        }
+      ]
+    }
+  },
+  {
+    "cle": "soutenance_stage",
+    "activite": "soutenance",
+    "titre": "Le rapport de stage",
+    "contenu": {
+      "version": 1,
+      "accroche": "Moins 30 % d'erreurs dans la chambre froide. Explique comment devant ton jury.",
+      "situation": "Fin de BUT en logistique. Pendant ton stage chez un grossiste en fruits et légumes, tu as réorganisé la chambre froide, et les erreurs de préparation ont baissé de 30 %. Ton tuteur, le professeur Okafor, et ton maître de stage, Marco Ferreira, t'écoutent.",
+      "decor": {
+        "cle": "fac",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "okafor", "place": "jury1" },
+          { "personnage": "ferreira", "place": "jury2" },
+          { "personnage": "moussa_fac", "place": "etudiant3" }
+        ],
+        "vue": "jury"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds au professeur Okafor avec des faits tirés de ton stage.",
+          "par": "okafor",
+          "questions": [
+            {
+              "texte": "Les erreurs ont baissé de 30 %. Comment les avez-vous comptées ?",
+              "attendu": [
+                { "cle": "mesure", "description": "Elle explique sa mesure : les erreurs relevées sur les commandes, sur une période avant et après." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Dis d'où vient le chiffre avant de le défendre."
+            },
+            {
+              "texte": "Votre maître de stage écrit que l'équipe du matin a résisté au changement. Comment avez-vous fait ?",
+              "attendu": [
+                { "cle": "ecoute", "description": "La personne dit qu'elle a écouté les préparateurs ou qu'elle les a associés au changement." },
+                { "cle": "ajustement", "description": "Elle cite un ajustement concret fait après leurs remarques." }
+              ],
+              "duree_max_s": 60,
+              "conseil": "Raconte ce que l'équipe t'a dit, puis ce que tu as changé grâce à elle."
+            },
+            {
+              "texte": "Qu'avez-vous appris ici que les cours ne vous avaient pas appris ?",
+              "attendu": [
+                { "cle": "lecon", "description": "La personne cite un apprentissage précis, tiré d'une situation vécue pendant le stage." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Raconte un moment précis du stage, puis ce qu'il t'a appris."
+            },
+            {
+              "texte": "Votre méthode marcherait donc dans n'importe quel entrepôt ?",
+              "attendu": [
+                { "cle": "conditions", "description": "Elle nuance : elle dit ce qui tenait à cet entrepôt, ou à quelles conditions ça marcherait ailleurs." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Ne promets pas plus que ce que tu as vu : dis ce qui dépendait de cet entrepôt."
+            }
+          ],
+          "minimum": 3
+        }
+      ]
+    }
+  },
+  {
+    "cle": "soutenance_ifsi",
+    "activite": "soutenance",
+    "titre": "L'analyse de situation",
+    "contenu": {
+      "version": 1,
+      "accroche": "Une patiente de 86 ans ne veut plus quitter son lit. Ton jury t'interroge.",
+      "situation": "Deuxième année d'IFSI. Tu présentes une situation vécue en stage de gériatrie : Mme Perrot, 86 ans, hospitalisée après une chute, refuse de se lever depuis trois jours. Mme Rakoto, formatrice, et Adjoua Koffi, ta tutrice de stage, t'interrogent.",
+      "decor": {
+        "cle": "fac",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "rakoto", "place": "jury1" },
+          { "personnage": "koffi", "place": "jury2" }
+        ],
+        "vue": "jury"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds à Mme Rakoto. Pars de ce que tu as vu, puis de ce que tu as fait.",
+          "par": "rakoto",
+          "questions": [
+            {
+              "texte": "En entrant dans la chambre, qu'avez-vous observé en premier ?",
+              "attendu": [
+                { "cle": "observation", "description": "Elle décrit des signes observés : douleur, peur, fatigue, position au lit, paroles de la patiente." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Commence par ce que tu as vu et entendu, avant toute interprétation."
+            },
+            {
+              "texte": "Elle refuse de se lever. Vous pouvez la forcer, pour son bien ?",
+              "attendu": [
+                { "cle": "consentement", "description": "La personne répond qu'on ne force pas une patiente : elle a le droit de refuser un soin." },
+                { "cle": "cause", "description": "Elle cherche la raison du refus, comme la douleur ou la peur de tomber, et réessaie autrement." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Pose d'abord le droit de la patiente, puis ce que tu fais pour l'aider."
+            },
+            {
+              "texte": "Qui avez-vous prévenu, et qu'avez-vous écrit ?",
+              "attendu": [
+                { "cle": "equipe", "description": "Elle a prévenu l'infirmière, l'équipe ou le médecin, et a noté ses observations dans le dossier." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Cite la personne prévenue et ce que tu as noté dans le dossier."
+            },
+            {
+              "texte": "Si c'était à refaire, que changeriez-vous ?",
+              "attendu": [
+                { "cle": "changement", "description": "La personne propose un changement concret dans sa façon de faire, tiré de cette situation." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Choisis un seul geste que tu ferais autrement, et dis pourquoi."
+            }
+          ],
+          "minimum": 3
+        }
+      ]
+    }
+  },
+  {
+    "cle": "soutenance_grand_oral",
+    "activite": "soutenance",
+    "titre": "Le grand oral",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ta question est présentée. Les deux professeurs du jury ont les leurs.",
+      "situation": "Ton grand oral du bac. Tu viens de présenter ta question : « Pourquoi les jeunes votent-ils moins que leurs parents ? » Mme Girard, professeure de sciences économiques et sociales, et M. Kerbrat vont t'interroger.",
+      "decor": {
+        "cle": "fac",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "girard", "place": "jury1" },
+          { "personnage": "kerbrat", "place": "jury2" }
+        ],
+        "vue": "jury"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds à Mme Girard. Nuance, et appuie-toi sur des exemples.",
+          "par": "girard",
+          "questions": [
+            {
+              "texte": "Les jeunes votent moins. Est-ce qu'ils s'intéressent moins à la politique pour autant ?",
+              "attendu": [
+                { "cle": "engagement", "description": "Elle distingue le vote des autres formes d'engagement : pétitions, manifestations, associations." }
+              ],
+              "duree_max_s": 60,
+              "conseil": "Distingue le vote des autres façons de s'engager, avec un exemple de chacune."
+            },
+            {
+              "texte": "Rendre le vote obligatoire, ça réglerait le problème, non ?",
+              "attendu": [
+                { "cle": "position", "description": "La personne prend position et la justifie, au lieu de répondre seulement oui ou non." },
+                { "cle": "limite", "description": "Elle note que le vote obligatoire fait voter sans créer d'intérêt, avec l'exemple de la Belgique." }
+              ],
+              "duree_max_s": 60,
+              "conseil": "Prends position, puis donne la limite de ta propre réponse."
+            },
+            {
+              "texte": "Si vous deviez convaincre un ami de dix-huit ans d'aller voter, que lui diriez-vous ?",
+              "attendu": [
+                { "cle": "argument", "description": "Elle donne un argument concret tiré de la vie de cet ami : le logement, les études, les transports." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Parle à l'ami comme s'il était là : un seul argument, tiré de sa vie."
+            }
+          ],
+          "minimum": 2
+        },
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds à M. Kerbrat sur ton projet après le bac.",
+          "par": "kerbrat",
+          "questions": [
+            {
+              "texte": "Quel lien faites-vous entre cette question et ce que vous voulez faire après le bac ?",
+              "attendu": [
+                { "cle": "projet", "description": "La personne nomme une formation ou un métier visé." },
+                { "cle": "lien", "description": "Elle dit ce que sa question lui a appris ou confirmé sur ce choix." }
+              ],
+              "duree_max_s": 60,
+              "conseil": "Nomme la formation visée, puis ce que ta question t'a appris sur ce choix."
+            },
+            {
+              "texte": "Et si vous n'êtes pas pris dans cette formation ?",
+              "attendu": [
+                { "cle": "autre_voie", "description": "La personne cite une autre voie précise et ce qui la relie à son projet." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Cite une deuxième formation précise et ce qui la relie à la première."
+            }
+          ],
+          "minimum": 1
+        }
+      ]
+    }
+  },
+  {
+    "cle": "plan_bu",
+    "activite": "plan",
+    "titre": "La BU le dimanche",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu demandes la BU ouverte le dimanche, et tes fiches viennent de tomber.",
+      "situation": "Tu représentes ta promo au conseil de la vie étudiante : tu demandes l'ouverture de la bibliothèque universitaire le dimanche, pendant les révisions. Tes fiches ont glissé de ton classeur dans le couloir. La séance commence dans deux minutes.",
+      "decor": {
+        "cle": "fac",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "okafor", "place": "jury1" },
+          { "personnage": "berthier", "place": "jury2" },
+          { "personnage": "amel_fac", "place": "etudiant1" },
+          { "personnage": "baptiste_fac", "place": "etudiant4" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "ordonner",
+          "consigne": "Remets tes six fiches dans l'ordre, de l'accroche à la demande de vote.",
+          "morceaux": [
+            { "role": "L'accroche", "texte": "Dimanche dernier, à 14 h, quarante étudiants attendaient devant la BU fermée." },
+            { "role": "La demande", "texte": "Je vous demande d'ouvrir la BU le dimanche, pendant les six semaines de révisions." },
+            { "role": "Le premier argument", "texte": "D'abord, beaucoup d'entre nous n'ont aucun endroit calme pour travailler : une chambre minuscule, des colocataires, des petits frères." },
+            { "role": "Le deuxième argument", "texte": "Ensuite, le coût reste modeste : des moniteurs étudiants tiennent déjà l'accueil le soir en semaine." },
+            { "role": "L'objection", "texte": "On me dira que personne ne viendra un dimanche. Alors faisons l'essai, et comptons les entrées." },
+            { "role": "La conclusion", "texte": "Six dimanches pour savoir. Je vous propose de voter cet essai ce soir." }
+          ],
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "plan_tutorat",
+    "activite": "plan",
+    "titre": "Le tutorat en première année",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton binôme t'a envoyé son discours en vrac. Vous le prononcez demain.",
+      "situation": "Ton binôme et toi défendez demain, devant le conseil de département, un tutorat entre étudiants de troisième et de première année. Il t'a envoyé ses paragraphes dans le désordre. Remets-les dans l'ordre avant ce soir.",
+      "decor": {
+        "cle": "fac",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "okafor", "place": "jury2" },
+          { "personnage": "moussa_fac", "place": "etudiant2" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "ordonner",
+          "consigne": "Remets le discours dans l'ordre, du constat jusqu'au premier pas proposé.",
+          "morceaux": [
+            { "role": "Le constat", "texte": "L'an dernier, sur les 120 inscrits en première année, 38 ont arrêté avant février." },
+            { "role": "La cause", "texte": "Quand on leur demande pourquoi, presque tous répondent la même chose : ils se sentaient seuls." },
+            { "role": "La proposition", "texte": "Nous proposons un tutorat : chaque étudiant volontaire de troisième année suit trois étudiants de première année, une heure par semaine." },
+            { "role": "La preuve", "texte": "En droit, ce tutorat existe depuis trois ans, et les abandons y ont baissé d'un tiers." },
+            { "role": "L'objection", "texte": "Vous allez nous demander qui paiera les tuteurs. Ils pourront faire reconnaître cet engagement dans leur diplôme." },
+            { "role": "Le premier pas", "texte": "Commençons en septembre avec vingt tuteurs, et comptons les abandons en février." }
+          ],
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "plan_fontaines",
+    "activite": "plan",
+    "titre": "Les fontaines à eau",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton diaporama est dans le désordre, et tu passes dans cinq minutes.",
+      "situation": "Tu présentes au service de la vie étudiante ton projet : remplacer les bouteilles d'eau des distributeurs par des fontaines. En ouvrant ton diaporama, tu découvres que les diapositives se sont mélangées. Il te reste cinq minutes.",
+      "decor": {
+        "cle": "fac",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "berthier", "place": "jury1" },
+          { "personnage": "linh_fac", "place": "etudiant3" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "ordonner",
+          "consigne": "Remets tes six diapositives dans l'ordre de ton argumentaire.",
+          "morceaux": [
+            { "role": "L'accroche", "texte": "Chaque jour, les distributeurs du campus vendent environ 600 bouteilles d'eau." },
+            { "role": "La proposition", "texte": "Je propose de les remplacer par quatre fontaines, une dans chaque bâtiment." },
+            { "role": "Le premier argument", "texte": "D'abord, pour un étudiant, c'est 1,20 € économisé à chaque bouteille qu'il n'achète plus." },
+            { "role": "Le deuxième argument", "texte": "Ensuite, pour le campus, ce sont 600 bouteilles en plastique de moins chaque jour." },
+            { "role": "L'objection", "texte": "Reste le coût : environ 3 000 € par fontaine, que l'université peut financer sur son budget de vie étudiante." },
+            { "role": "La conclusion", "texte": "Quatre fontaines, et dès la rentrée, plus personne n'aura besoin d'acheter de l'eau sur le campus." }
+          ],
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "plan_cours_enregistres",
+    "activite": "plan",
+    "titre": "Les cours enregistrés",
+    "contenu": {
+      "version": 1,
+      "accroche": "Lina rate l'amphi du mardi. Ton intervention pour elle est à remettre en ordre.",
+      "situation": "Élu·e étudiant·e, tu demandes au conseil de la formation que les cours magistraux soient enregistrés et mis en ligne. Tu as écrit ton intervention d'un trait, dans le tram, sans ordre. Remets-la d'aplomb avant la séance.",
+      "decor": {
+        "cle": "fac",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "okafor", "place": "jury1" },
+          { "personnage": "berthier", "place": "jury3" },
+          { "personnage": "leo", "place": "etudiant2" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "ordonner",
+          "consigne": "Remets ton intervention dans l'ordre, de l'histoire de Lina à ta proposition d'essai.",
+          "morceaux": [
+            { "role": "L'accroche", "texte": "Lina travaille vingt heures par semaine dans une boulangerie pour payer son loyer. Le mardi, elle rate l'amphi de 8 h." },
+            { "role": "La demande", "texte": "Je demande que les cours magistraux soient enregistrés et mis en ligne." },
+            { "role": "Le premier argument", "texte": "D'abord, pour les étudiants qui travaillent, c'est la seule façon de suivre tout le programme." },
+            { "role": "Le deuxième argument", "texte": "Ensuite, chacun pourra réécouter un passage difficile avant les partiels." },
+            { "role": "L'objection", "texte": "On me répondra que l'amphi va se vider. Mettons alors chaque enregistrement en ligne une semaine après le cours." },
+            { "role": "La conclusion", "texte": "Essayons sur un semestre, en première année, et regardons ensemble la présence et les notes." }
+          ],
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "bon_exemple_lecture",
+    "activite": "bon_exemple",
+    "titre": "La note de lecture",
+    "contenu": {
+      "version": 1,
+      "accroche": "Le Petit Prince et Les Misérables : ta note de lecture passe jeudi en TD.",
+      "situation": "En TD de lettres, chaque idée doit s'appuyer sur un passage précis du livre. Ton brouillon en propose plusieurs : garde celui qui prouve l'idée.",
+      "decor": {
+        "cle": "fac",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "berthier", "place": "jury2" },
+          { "personnage": "amel_fac", "place": "etudiant2" }
+        ],
+        "vue": "orateur"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "Pour chaque idée, choisis le passage qui la prouve.",
+          "manches": [
+            {
+              "question": "« Dans Le Petit Prince, les grandes personnes ne comprennent rien toutes seules. » Quel passage le prouve ?",
+              "nombre": 1,
+              "options": [
+                { "texte": "Les grandes personnes voient un chapeau dans le dessin du serpent boa qui digère un éléphant.", "juste": true, "explication": "Les adultes ne voient pas ce que l'enfant a dessiné : le passage prouve l'idée." },
+                { "texte": "Le renard dit qu'on ne voit bien qu'avec le cœur.", "juste": false, "explication": "La phrase est célèbre, mais elle parle d'amitié et ne dit rien des adultes." },
+                { "texte": "Le Petit Prince est l'un des livres les plus traduits au monde.", "juste": false, "explication": "C'est vrai, et ça ne dit rien de ce que raconte le livre." },
+                { "texte": "Enfant, moi non plus, je ne comprenais pas les adultes.", "juste": false, "explication": "Ton souvenir touche la salle, mais il parle de toi et laisse le livre de côté." }
+              ]
+            },
+            {
+              "question": "« Dans Les Misérables, la loi peut être injuste. » Quel passage le prouve ?",
+              "nombre": 1,
+              "options": [
+                { "texte": "Jean Valjean passe dix-neuf ans au bagne : cinq pour un pain volé, le reste pour ses tentatives d'évasion.", "juste": true, "explication": "La peine est sans commune mesure avec le vol : le passage montre une loi injuste." },
+                { "texte": "Enfant, Cosette sert de bonne chez les Thénardier.", "juste": false, "explication": "Le passage montre la misère et la cruauté, et aucune loi n'y est en cause." },
+                { "texte": "Victor Hugo a vécu près de vingt ans en exil sous Napoléon III.", "juste": false, "explication": "C'est la vie de l'auteur, et ton idée porte sur le roman." },
+                { "texte": "La comédie musicale tirée du roman a été jouée dans le monde entier.", "juste": false, "explication": "Le succès du spectacle ne dit rien de la loi dans le roman." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "bon_exemple_histoire",
+    "activite": "bon_exemple",
+    "titre": "L'oral d'histoire",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton oral d'histoire porte sur le vote des femmes et la naissance du Tour de France.",
+      "situation": "Oral d'histoire contemporaine. Le professeur Okafor t'a prévenu·e : à chaque affirmation sans exemple précis, il pose une question de plus. Choisis tes exemples avant de passer.",
+      "decor": {
+        "cle": "fac",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "okafor", "place": "jury2" }
+        ],
+        "vue": "jury"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "Pour chaque affirmation, garde l'exemple qui la prouve.",
+          "manches": [
+            {
+              "question": "« En France, les femmes ont obtenu le droit de vote tard. » Quel exemple le prouve ?",
+              "nombre": 1,
+              "options": [
+                { "texte": "Les Françaises votent pour la première fois en 1945, près d'un siècle après les hommes, en 1848.", "juste": true, "explication": "Les deux dates côte à côte montrent l'écart : l'exemple prouve le retard." },
+                { "texte": "Olympe de Gouges publie la Déclaration des droits de la femme en 1791.", "juste": false, "explication": "Il montre que la demande est ancienne, sans dire quand le droit a été obtenu." },
+                { "texte": "En Nouvelle-Zélande, les femmes votent dès 1893.", "juste": false, "explication": "La comparaison aide, mais sans la date française, elle ne prouve rien." },
+                { "texte": "Simone Veil est entrée au Panthéon en 2018.", "juste": false, "explication": "C'est un hommage à une femme politique, sans lien avec la date du droit de vote." }
+              ]
+            },
+            {
+              "question": "« Le Tour de France est né pour vendre un journal. » Quel exemple le prouve ?",
+              "nombre": 1,
+              "options": [
+                { "texte": "En 1903, le journal L'Auto crée le Tour pour gagner des lecteurs face à un journal concurrent.", "juste": true, "explication": "Il donne la date, le journal et son but : tout y est." },
+                { "texte": "Le maillot jaune a la couleur des pages de L'Auto.", "juste": false, "explication": "Il montre un lien avec le journal, sans dire pourquoi le Tour a été créé." },
+                { "texte": "Chaque été, des millions de spectateurs regardent le Tour au bord des routes.", "juste": false, "explication": "Il prouve le succès du Tour et ne dit rien de sa naissance." },
+                { "texte": "Mon grand-père n'a jamais raté une étape à la télévision.", "juste": false, "explication": "Un souvenir de famille ne prouve rien sur l'origine du Tour." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "bon_exemple_economie",
+    "activite": "bon_exemple",
+    "titre": "L'exposé d'économie",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton exposé d'économie de jeudi parle de prix bas et de services gratuits.",
+      "situation": "Tu prépares un exposé d'économie pour le TD de jeudi. Ton plan tient en deux idées. Pour chacune, ton groupe a trouvé plusieurs exemples : garde celui qui prouve l'idée.",
+      "decor": {
+        "cle": "fac",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "okafor", "place": "jury1" },
+          { "personnage": "baptiste_fac", "place": "etudiant1" },
+          { "personnage": "linh_fac", "place": "etudiant2" }
+        ],
+        "vue": "orateur"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "Pour chaque idée, choisis l'exemple qui la prouve.",
+          "manches": [
+            {
+              "question": "« Un prix bas peut coûter cher. » Quel exemple le prouve ?",
+              "nombre": 1,
+              "options": [
+                { "texte": "Une imprimante vendue 49 €, dont chaque jeu de cartouches coûte 60 €.", "juste": true, "explication": "Le prix d'achat est bas et l'usage coûte plus cher que l'achat : l'exemple montre le mécanisme." },
+                { "texte": "Le moins cher finit toujours par coûter plus.", "juste": false, "explication": "C'est un proverbe : il répète l'idée sans la prouver." },
+                { "texte": "J'ai acheté des baskets à 15 € qui ont duré un mois.", "juste": false, "explication": "Une anecdote isolée : on ne sait pas si c'est le prix ou la malchance." },
+                { "texte": "Les soldes attirent des millions de clients chaque hiver.", "juste": false, "explication": "Il parle du succès des soldes, sans rapport avec ce que coûte vraiment un achat." }
+              ]
+            },
+            {
+              "question": "« Un service gratuit sur internet se paie autrement. » Quel exemple le prouve ?",
+              "nombre": 1,
+              "options": [
+                { "texte": "Un réseau social gratuit vend aux annonceurs de la publicité ciblée grâce à ce que tu y fais.", "juste": true, "explication": "Tu n'y paies rien, et ce que tu y fais est vendu aux annonceurs : l'exemple prouve l'idée." },
+                { "texte": "Les grandes entreprises du numérique sont parmi les plus riches du monde.", "juste": false, "explication": "Leur richesse est réelle, et l'exemple ne dit pas d'où elle vient." },
+                { "texte": "Ma petite sœur passe trois heures par jour sur des applications gratuites.", "juste": false, "explication": "Il montre un usage, sans dire qui paie le service." },
+                { "texte": "Une application de musique propose un abonnement payant sans publicité.", "juste": false, "explication": "Il parle d'un service payant, et ton idée porte sur ce qui est gratuit." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "bon_exemple_velo",
+    "activite": "bon_exemple",
+    "titre": "L'exposé sur le vélo",
+    "contenu": {
+      "version": 1,
+      "accroche": "Une enseignante d'urbanisme qui connaît le sujet attend tes preuves sur le vélo.",
+      "situation": "TD d'urbanisme : ton exposé défend les pistes cyclables dans ta ville. Claire Berthier connaît le sujet et repère vite un exemple qui ne prouve rien. Garde le bon pour chacune de tes deux idées.",
+      "decor": {
+        "cle": "fac",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "berthier", "place": "jury1" },
+          { "personnage": "moussa_fac", "place": "etudiant1" },
+          { "personnage": "leo", "place": "etudiant4" }
+        ],
+        "vue": "orateur"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "Pour chaque idée, choisis l'exemple qui la prouve.",
+          "manches": [
+            {
+              "question": "« Une piste cyclable fait venir de nouveaux cyclistes. » Quel exemple le prouve ?",
+              "nombre": 1,
+              "options": [
+                { "texte": "Sur l'avenue Jean-Jaurès, le compteur est passé de 900 à 2 300 vélos par jour l'année où la piste a ouvert.", "juste": true, "explication": "Un avant et un après, au même endroit : l'exemple montre l'effet de la piste." },
+                { "texte": "Amsterdam est la ville du vélo.", "juste": false, "explication": "C'est connu, et l'exemple ne dit pas ce qu'une piste y a changé." },
+                { "texte": "Ma cousine s'est mise au vélo l'an dernier.", "juste": false, "explication": "Une seule personne, sans lien prouvé avec une piste." },
+                { "texte": "Le vélo est bon pour la santé et pour la planète.", "juste": false, "explication": "C'est vrai, et c'est une autre idée que la tienne." }
+              ]
+            },
+            {
+              "question": "« Une rue sans voitures ne fait pas forcément fuir les clients des commerces. » Quel exemple le prouve ?",
+              "nombre": 1,
+              "options": [
+                { "texte": "Rue de la République, devenue piétonne, la fréquentation des boutiques a augmenté de 12 % en un an, selon la chambre de commerce.", "juste": true, "explication": "Une mesure avant et après, faite par un organisme neutre : l'exemple tient." },
+                { "texte": "Les commerçants de la rue étaient contre le projet au départ.", "juste": false, "explication": "Il montre leur crainte au départ, et rien de ce qui s'est passé ensuite." },
+                { "texte": "Un fleuriste de la rue dit que ses clients préfèrent venir à pied.", "juste": false, "explication": "Un seul avis : il ne remplace pas une mesure." },
+                { "texte": "Les rues piétonnes sont plus agréables.", "juste": false, "explication": "C'est une opinion, et elle ne parle pas des clients des commerces." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  }
+]

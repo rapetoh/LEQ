@@ -83,8 +83,11 @@ export class MicroJeu {
       { sampleRate: FREQUENCE_JEU_HZ, bufferLength: TRAME_JEU, channelCount: 1 },
       (evenement) => {
         const echantillons = evenement.buffer.getChannelData(0)
-        this.ecoute.pousser(echantillons, Date.now() < this.sourdJusqua)
-        if (this.motsDisponibles) LeqEcoute?.envoyer(echantillons)
+        const sourd = Date.now() < this.sourdJusqua
+        this.ecoute.pousser(echantillons, sourd)
+        // While the phone itself speaks (a character's line, a vibration), the recogniser hears
+        // silence: otherwise the character's words would be taken for the person's.
+        if (this.motsDisponibles) LeqEcoute?.envoyer(sourd ? new Float32Array(echantillons.length) : echantillons)
       },
     )
     recorder.onError((erreur) => console.warn('jeu: erreur micro', erreur.message))

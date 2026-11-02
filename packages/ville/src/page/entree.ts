@@ -1,0 +1,189 @@
+// The page: one canvas, one scene at a time (the city, a decor, a preview), driven by the host's
+// commands. In the app it runs in a web view; in the admin, in an iframe. The two hosts talk to it
+// the same way, and it answers them the same way.
+import * as THREE from 'three'
+
+import { regler } from '../monde/kit.js'
+import { VERSION_PROTOCOLE, type Commande, type Evenement } from '../protocole'
+import { Apercu } from './apercu'
+import { CarteVivante } from './carte'
+import { DecorVivant } from './decor'
+import { appliquerMoment, creerRendu, ombresStatiques } from './rendu'
+
+declare global {
+  interface Window {
+    __ville?: (commande: Commande) => void
+    ReactNativeWebView?: { postMessage(message: string): void }
+  }
+}
+
+function envoyer(evenement: Evenement): void {
+  const message = JSON.stringify(evenement)
+  if (window.ReactNativeWebView) window.ReactNativeWebView.postMessage(message)
+  else if (window.parent !== window) window.parent.postMessage(evenement, '*')
+}
+
+window.addEventListener('error', (e) => envoyer({ type: 'erreur', message: String(e.message) }))
+window.addEventListener('unhandledrejection', (e) =>
+  envoyer({ type: 'erreur', message: String(e.reason) }),
+)
+
+regler('telephone')
+const toile = document.createElement('canvas')
+document.body.appendChild(toile)
+const rendu = creerRendu(toile)
+
+type Scene =
+  | { genre: 'carte'; vivante: CarteVivante }
+  | { genre: 'decor'; vivante: DecorVivant; cle: string }
+  | { genre: 'apercu'; vivante: Apercu }
+
+let courante: Scene | null = null
+/** The city is costly to build: it is kept while a decor plays, and found again after. */
+let carte: CarteVivante | null = null
+let enPause = false
+
+function liberer(scene: THREE.Scene): void {
+  scene.traverse((o) => {
+    const m = o as THREE.Mesh
+    if (m.geometry) m.geometry.dispose()
+  })
+}
+
+function aspect(): number {
+  return window.innerWidth / Math.max(1, window.innerHeight)
+}
+
+function executer(c: Commande): void {
+  switch (c.type) {
+    case 'carte': {
+      if (courante?.genre === 'decor') liberer(courante.vivante.scene)
+      if (!carte) {
+        carte = new CarteVivante(toile, {
+          reperes: c.reperes,
+          joueur: c.joueur,
+          position: c.position,
+          moment: c.moment,
+          ajoutes: c.ajoutes,
+          surLieu: (cle) => envoyer({ type: 'lieu', cle }),
+          surArrivee: (cle) => envoyer({ type: 'arrive', cle }),
+        })
+      } else {
+        carte.mettreAJourReperes(c.reperes)
+        appliquerMoment(carte.scene, c.moment, true)
+      }
+      carte.activer(true)
+      courante = { genre: 'carte', vivante: carte }
+      ombresStatiques(rendu, true)
+      break
+    }
+    case 'reperes':
+      carte?.mettreAJourReperes(c.reperes)
+      break
+    case 'aller':
+      carte?.aller(c.lieu)
+      break
+    case 'vue':
+      carte?.vue(c.vue, c.lieu)
+      break
+    case 'decor': {
+      if (courante?.genre === 'decor') liberer(courante.vivante.scene)
+      carte?.activer(false)
+      const vivante = new DecorVivant(c.decor, c.acteurs, c.options ?? {}, aspect(), c.vue)
+      appliquerMoment(vivante.scene, c.moment, vivante.scene.background instanceof THREE.Color)
+      courante = { genre: 'decor', vivante, cle: c.decor }
+      ombresStatiques(rendu, false)
+      envoyer({
+        type: 'decorPret',
+        decor: c.decor,
+        places: vivante.places,
+        foule: vivante.tailleFoule,
+        vues: vivante.nomsVues,
+      })
+      break
+    }
+    case 'acteur':
+      if (courante?.genre === 'decor') {
+        const v = courante.vivante
+        v.acteur(c.cle)?.agir(c.action, v.regardable)
+      }
+      break
+    case 'apparence':
+      if (courante?.genre === 'decor') courante.vivante.rhabiller(c.cle, c.apparence)
+      break
+    case 'camera':
+      if (courante?.genre === 'decor') courante.vivante.allerVers(c.vue)
+      break
+    case 'foule':
+      if (courante?.genre === 'decor') courante.vivante.foule(c.presents)
+      break
+    case 'apercu': {
+      if (courante?.genre === 'apercu' || courante?.genre === 'decor')
+        liberer(courante.vivante.scene)
+      carte?.activer(false)
+      courante = { genre: 'apercu', vivante: new Apercu(c.reglages, c.acteur) }
+      ombresStatiques(rendu, false)
+      break
+    }
+    case 'pause':
+      enPause = true
+      break
+    case 'reprise':
+      enPause = false
+      break
+  }
+}
+
+// Signs are drawn into textures with the app's font: nothing is built before it has loaded, or
+// the first sign would be drawn in the system's serif.
+const enAttente: Commande[] = []
+let policesPretes = false
+
+function executerSur(commande: Commande): void {
+  try {
+    executer(commande)
+  } catch (e) {
+    envoyer({ type: 'erreur', message: e instanceof Error ? e.message : String(e) })
+  }
+}
+
+window.__ville = (commande) => {
+  if (!policesPretes) enAttente.push(commande)
+  else executerSur(commande)
+}
+window.addEventListener('message', (e: MessageEvent) => {
+  if (e.source !== window.parent || typeof e.data !== 'object' || e.data === null) return
+  window.__ville?.(e.data as Commande)
+})
+
+window.addEventListener('resize', () => {
+  rendu.setSize(window.innerWidth, window.innerHeight, false)
+  if (!courante) return
+  if (courante.genre === 'carte') courante.vivante.redimensionner()
+  else if (courante.genre === 'decor') courante.vivante.redimensionner(aspect())
+  else courante.vivante.redimensionner()
+})
+document.addEventListener('visibilitychange', () => {
+  enPause = document.hidden
+})
+
+let precedent = performance.now()
+function image(maintenant: number): void {
+  requestAnimationFrame(image)
+  const dt = Math.min(0.1, (maintenant - precedent) / 1000)
+  precedent = maintenant
+  if (enPause || !courante) return
+  const t = maintenant / 1000
+  courante.vivante.avancer(t, dt)
+  rendu.render(courante.vivante.scene, courante.vivante.camera)
+  if (courante.genre === 'carte') courante.vivante.dessinerReperes()
+}
+requestAnimationFrame(image)
+
+void Promise.all([document.fonts.load('800 72px Manrope'), document.fonts.load('700 13px Manrope')])
+  .catch(() => undefined)
+  .then(() => {
+    policesPretes = true
+    for (const c of enAttente.splice(0)) executerSur(c)
+    envoyer({ type: 'pret', version: VERSION_PROTOCOLE })
+  })

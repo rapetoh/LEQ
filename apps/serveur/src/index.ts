@@ -10,6 +10,7 @@ import {
   type Canal,
 } from './debat/index.js'
 import { creerOperationsAssistant } from './assistant.js'
+import type { DependancesVille } from './ville/routes.js'
 import { attendreFermeturesDebats, demarrerHttp, type DependancesAssistant } from './http.js'
 import { creerHandlers } from './jobs/index.js'
 import { creerLogger } from './log.js'
@@ -34,6 +35,7 @@ async function principal(): Promise<void> {
   // The public process runs the face-à-face: one session per socket, over its own pool.
   let debat: { creerConduite(canal: Canal): Conduite } | undefined
   let assistant: DependancesAssistant | undefined
+  let ville: DependancesVille | undefined
   if (config.processus === 'temps-reel') {
     const pool = creerPool(config.databaseUrl)
     const supabase = creerClientSupabase(config.supabaseUrl, config.supabaseSecretKey)
@@ -88,6 +90,18 @@ async function principal(): Promise<void> {
         operations: creerOperationsAssistant(pool, config.openai),
       }
     }
+    // La Ville: same key, same pool, the same check of the person's token as the face-à-face.
+    if (config.openai) {
+      ville = {
+        utilisateurDuJeton: async (jeton) => {
+          const { data, error } = await supabase.auth.getUser(jeton)
+          return error ? null : (data.user?.id ?? null)
+        },
+        db: pool,
+        openai: config.openai,
+        supabase,
+      }
+    }
     log.info(
       {
         transcripteur: config.transcripteurFlux,
@@ -98,7 +112,7 @@ async function principal(): Promise<void> {
     )
   }
 
-  const http = demarrerHttp(config, log, debat, assistant)
+  const http = demarrerHttp(config, log, debat, assistant, ville)
   // Order matters on the way out: close the sockets, let every debate finish writing its
   // outcome, and only then end the pool. The other way round charged a session to everyone who
   // was mid-debate during a deploy.

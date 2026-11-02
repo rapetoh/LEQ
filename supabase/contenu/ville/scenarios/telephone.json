@@ -1,0 +1,379 @@
+[
+  {
+    "cle": "appel_dentiste",
+    "activite": "appel",
+    "titre": "Le rendez-vous chez le dentiste",
+    "contenu": {
+      "version": 1,
+      "accroche": "Une dent te réveille la nuit, et l'agenda du cabinet est plein.",
+      "situation": "Depuis samedi, une molaire en bas à gauche te fait mal dès que tu bois froid, et la douleur te réveille la nuit. Tu appelles le cabinet du docteur Arnaud, ton dentiste depuis des années.",
+      "decor": {
+        "cle": "telephone",
+        "options": {},
+        "distribution": [{ "personnage": "dentiste", "place": "appelant" }],
+        "vue": "appel"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Décris ce qui t'arrive avec précision : quelle dent, depuis quand, comment.",
+          "avec": "dentiste",
+          "objectif": "Obtiens un rendez-vous cette semaine.",
+          "ouverture": "Cabinet du docteur Arnaud, bonjour.",
+          "coulisses": "Secrétaire du cabinet, débordée. L'agenda est plein pendant trois semaines, mais elle garde deux créneaux d'urgence cette semaine : jeudi 8 h 15 et vendredi 12 h 30. Elle les donne seulement si elle comprend que c'est une urgence : quelle dent, depuis quand, quel genre de douleur (la nuit, au froid), un gonflement ou de la fièvre. Il lui faut aussi le nom, si la personne est déjà patiente, et un numéro de téléphone. Si la personne dit seulement « j'ai mal aux dents », elle propose le premier rendez-vous ordinaire, dans trois semaines. Elle se ferme si on lui parle sèchement ou si on exige.",
+          "reussite": "Un rendez-vous est fixé cette semaine (jeudi 8 h 15 ou vendredi 12 h 30), et la personne a donné son nom et dit quelle dent lui fait mal et depuis quand.",
+          "tours_max": 5,
+          "conseil": "Dis tout de suite quelle dent, depuis quand, et que la douleur te réveille la nuit : c'est ce qui fait une urgence."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "appel_box",
+    "activite": "appel",
+    "titre": "Cinq jours sans internet",
+    "contenu": {
+      "version": 1,
+      "accroche": "Cinq jours sans internet en plein télétravail. Tu veux être remboursé·e.",
+      "situation": "Ta box n'a pas marché du lundi au vendredi. Tu télétravailles et tu as payé 60 € d'espace de coworking pour tenir la semaine. Ton abonnement coûte 35 € par mois. Ta réclamation porte le numéro 4482.",
+      "decor": {
+        "cle": "telephone",
+        "options": {},
+        "distribution": [{ "personnage": "conseiller", "place": "appelant" }],
+        "vue": "appel"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Reste calme, donne les faits et refuse poliment ce qui ne suffit pas.",
+          "avec": "conseiller",
+          "objectif": "Obtiens un mois d'abonnement remboursé.",
+          "ouverture": "Service client, bonjour, Yanis à votre écoute. Que puis-je faire pour vous ?",
+          "coulisses": "Conseiller d'un fournisseur internet. Il suit son script : il s'excuse, puis propose un geste de 5 €. Il peut accorder jusqu'à un mois offert, 35 €, s'il entend des faits précis : les cinq jours de panne, le numéro de réclamation 4482, le télétravail, le coworking payé. Il cède quand le client reste calme, refuse poliment les 5 € et redit clairement ce qu'il demande. Il ne peut pas rembourser le coworking et le dit. Il s'en tient au script si on crie, si on menace de résilier sans rien demander de précis ou si on reste vague.",
+          "reussite": "Le conseiller accorde clairement un mois d'abonnement offert ou remboursé (35 € ou plus), et la personne n'a pas accepté les 5 € proposés d'abord.",
+          "tours_max": 6,
+          "conseil": "Refuse le premier geste poliment, puis redis ta demande avec les faits : cinq jours, télétravail, numéro de réclamation."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "appel_chauffage",
+    "activite": "appel",
+    "titre": "Le chauffage en panne",
+    "contenu": {
+      "version": 1,
+      "accroche": "Novembre, plus de chauffage, et une propriétaire qui n'a pas le temps.",
+      "situation": "Depuis quatre jours, ta chaudière est en panne et tu dors en pull. Le chauffagiste est passé : une pièce usée par l'âge, 280 € à changer. Tu as fait l'entretien annuel en septembre. Tu appelles Mme Vidal, ta propriétaire.",
+      "decor": {
+        "cle": "telephone",
+        "options": {},
+        "distribution": [{ "personnage": "vidal", "place": "appelant" }],
+        "vue": "appel"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Reste calme et appuie-toi sur les faits : l'entretien, la pièce usée, le devis.",
+          "avec": "vidal",
+          "objectif": "Obtiens que Mme Vidal paie la réparation et la fasse faire cette semaine.",
+          "ouverture": "Oui, allô ? Je suis en rendez-vous, faites vite.",
+          "coulisses": "Mme Vidal, propriétaire pressée. Elle pense d'abord que la panne vient d'un défaut d'entretien et que c'est au locataire de payer. Elle cherche aussi à repousser à la semaine prochaine. Elle accepte de payer et d'envoyer son chauffagiste avant vendredi si la personne dit calmement que l'entretien annuel a été fait en septembre, que le chauffagiste parle d'une pièce usée par l'âge, donne le montant et propose de lui envoyer le devis aujourd'hui. Elle se braque si on la menace d'un avocat dès le début, si on crie ou si on reste vague.",
+          "reussite": "Mme Vidal accepte clairement de payer la réparation et de la faire faire cette semaine (une date, ou « avant vendredi »).",
+          "tours_max": 6,
+          "conseil": "Donne tout de suite les deux faits qui comptent : l'entretien fait en septembre, la pièce usée par l'âge."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "appel_salle_sport",
+    "activite": "appel",
+    "titre": "Résilier la salle de sport",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu veux résilier. Bastien a trois offres à te proposer avant.",
+      "situation": "Tu paies 29,90 € par mois une salle de sport où tu ne vas plus depuis le printemps. Ton engagement d'un an a pris fin en mars. Tu appelles pour résilier.",
+      "decor": {
+        "cle": "telephone",
+        "options": {},
+        "distribution": [{ "personnage": "bastien_lacroix", "place": "appelant" }],
+        "vue": "appel"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Refuse chaque offre poliment et redis ta décision.",
+          "avec": "bastien_lacroix",
+          "objectif": "Résilie ton abonnement et obtiens une confirmation par e-mail.",
+          "ouverture": "Gym du Centre, Bastien à l'appareil, bonjour ! Qu'est-ce que je peux faire pour vous ?",
+          "coulisses": "Bastien, conseiller de la salle, payé pour garder les abonnés. Il demande d'abord pourquoi la personne veut partir, puis propose dans l'ordre : un mois offert, une formule à 19,90 €, une pause de trois mois. Si la personne hésite, répond « peut-être » ou se justifie longuement, il enchaîne sur l'offre suivante. Il accepte la résiliation quand elle dit clairement qu'elle veut résilier et refuse chaque offre poliment. Il donne alors la date de fin, la fin du mois en cours, et promet un e-mail de confirmation si on le demande. Il se ferme si on l'insulte.",
+          "reussite": "Bastien confirme la résiliation, donne une date de fin et promet un e-mail de confirmation. La personne n'a accepté aucune de ses offres.",
+          "tours_max": 6,
+          "conseil": "Dis ta décision dès ta première phrase, sans te justifier, et redis-la à chaque offre."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "appel_restaurant",
+    "activite": "appel",
+    "titre": "La table pour quatorze",
+    "contenu": {
+      "version": 1,
+      "accroche": "Les 70 ans de ta mère, quatorze personnes, et une cousine cœliaque.",
+      "situation": "Dimanche, ta mère fête ses 70 ans. Tu réserves pour quatorze personnes chez Giulia, la trattoria du quartier. Ta cousine Amandine est cœliaque : la moindre trace de gluten la rend malade. Deux invités sont végétariens.",
+      "decor": {
+        "cle": "telephone",
+        "options": {},
+        "distribution": [{ "personnage": "giulia_esposito", "place": "appelant" }],
+        "vue": "appel"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Donne à Giulia tout ce qu'il lui faut, et assure-toi qu'Amandine pourra manger.",
+          "avec": "giulia_esposito",
+          "objectif": "Réserve pour quatorze dimanche midi, avec un plat sans gluten prévu.",
+          "ouverture": "Trattoria Giulia, bonjour ! Je vous écoute, on est en plein service.",
+          "coulisses": "Giulia, gérante de la trattoria, en plein service du midi. Dimanche midi est presque complet. Elle peut ouvrir la petite salle du fond pour quatorze à 12 h 30 si la personne donne d'emblée le nombre exact, le jour, l'heure, son nom et un numéro. Pour la cousine, elle propose un risotto préparé à part, à condition qu'on lui dise clairement que c'est une maladie et que la moindre trace compte. Pour les végétariens, elle a des plats à la carte. Si la personne hésite sur le nombre ou la date, elle s'impatiente et ne propose plus que 13 h 45, en terrasse couverte.",
+          "reussite": "Giulia confirme une table pour quatorze dimanche midi au nom de la personne, et un plat sans gluten préparé à part pour la cousine cœliaque.",
+          "tours_max": 5,
+          "conseil": "Commence par l'essentiel en une phrase : combien, quel jour, quelle heure, à quel nom. Puis parle d'Amandine."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "rappel_transport",
+    "activite": "rappel",
+    "titre": "Transports Bertin",
+    "contenu": {
+      "version": 1,
+      "accroche": "Un numéro inconnu à l'heure du déjeuner. Tu as postulé il y a trois semaines.",
+      "situation": "Mardi, 12 h 40, un numéro inconnu. C'est Nadia Benali, d'un cabinet de recrutement : tu as postulé comme assistant·e administratif·ve chez Transports Bertin. Tu es en poste, avec un mois de préavis.",
+      "decor": {
+        "cle": "telephone",
+        "options": {},
+        "distribution": [{ "personnage": "nadia", "place": "appelant" }],
+        "vue": "appel"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds à Nadia sans te laisser surprendre : court, précis, avec des chiffres.",
+          "par": "nadia",
+          "questions": [
+            {
+              "texte": "Bonjour, Nadia Benali. Vous avez postulé chez Transports Bertin : qu'est-ce qui vous a plu dans ce poste ?",
+              "attendu": [{ "cle": "raison", "description": "Un élément précis du poste (missions, secteur, équipe) relié à son expérience ou à ses goûts." }],
+              "duree_max_s": 45,
+              "conseil": "Cite un élément précis du poste, puis ce que tu as déjà fait qui s'en approche."
+            },
+            {
+              "texte": "Et si ça se fait, vous pourriez commencer quand ?",
+              "attendu": [{ "cle": "date", "description": "Une date de début ou un délai précis, par exemple après un mois de préavis." }],
+              "duree_max_s": 30,
+              "conseil": "Donne un délai précis : « dans un mois, à la fin de mon préavis »."
+            },
+            {
+              "texte": "Dernière chose : vous visez quel salaire ?",
+              "attendu": [{ "cle": "montant", "description": "Un montant ou une fourchette chiffrée, en brut annuel ou mensuel." }],
+              "duree_max_s": 30,
+              "conseil": "Donne un chiffre en brut annuel, sans t'en excuser, puis laisse-la répondre."
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "rappel_supermarche",
+    "activite": "rappel",
+    "titre": "Le rayon frais",
+    "contenu": {
+      "version": 1,
+      "accroche": "Nadia Benali te rappelle pour diriger un rayon. Tu es entre deux palettes.",
+      "situation": "Jeudi, 9 h, en pleine mise en rayon. Nadia Benali, recruteuse, te rappelle pour un poste de chef·fe du rayon frais dans un supermarché de ta ville. Tu travailles depuis quatre ans comme employé·e de rayon dans une autre enseigne.",
+      "decor": {
+        "cle": "telephone",
+        "options": {},
+        "distribution": [{ "personnage": "nadia", "place": "appelant" }],
+        "vue": "appel"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds à Nadia en peu de mots, et parle de l'avenir plutôt que de ton magasin.",
+          "par": "nadia",
+          "questions": [
+            {
+              "texte": "Bonjour, c'est Nadia Benali. Vous êtes bien dans votre magasin actuel, non ? Alors pourquoi partir ?",
+              "attendu": [{ "cle": "evoluer", "description": "Une raison tournée vers le nouveau poste (encadrer, gérer un rayon), sans critiquer son employeur." }],
+              "duree_max_s": 45,
+              "conseil": "Parle de ce que tu viens chercher, et n'ajoute aucun mot contre ton employeur actuel."
+            },
+            {
+              "texte": "Vous avez combien de préavis ?",
+              "attendu": [{ "cle": "preavis", "description": "Une durée de préavis précise, ou la date à laquelle la personne serait libre." }],
+              "duree_max_s": 30,
+              "conseil": "Donne la durée exacte, puis la date à laquelle tu serais libre."
+            },
+            {
+              "texte": "Vous gagnez combien aujourd'hui, et vous visez combien ?",
+              "attendu": [
+                { "cle": "vise", "description": "Le salaire visé, chiffré, en brut annuel ou mensuel." },
+                { "cle": "actuel", "description": "Le salaire actuel, chiffré." }
+              ],
+              "duree_max_s": 40,
+              "conseil": "Donne d'abord le salaire que tu vises, chiffré : c'est de lui que la suite va partir."
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "rappel_hotel",
+    "activite": "rappel",
+    "titre": "La saison à Biarritz",
+    "contenu": {
+      "version": 1,
+      "accroche": "Un hôtel de Biarritz cherche un·e réceptionniste pour la saison.",
+      "situation": "Lundi, 11 h. Mme Etcheverry, qui dirige un hôtel familial à Biarritz, a reçu ta candidature de réceptionniste pour la saison, d'avril à octobre. Tu as déjà travaillé un été à l'accueil d'un camping.",
+      "decor": {
+        "cle": "telephone",
+        "options": {},
+        "distribution": [{ "personnage": "maite_etcheverry", "place": "appelant" }],
+        "vue": "appel"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds à Mme Etcheverry comme tu parlerais à ses clients : calme, clair, précis.",
+          "par": "maite_etcheverry",
+          "questions": [
+            {
+              "texte": "Bonjour, ici Mme Etcheverry. Un client arrive à 23 h, sa réservation n'existe pas, on est complets. Vous faites quoi ?",
+              "attendu": [
+                { "cle": "calme", "description": "La personne s'excuse auprès du client et garde son calme, sans chercher de coupable." },
+                { "cle": "solution", "description": "Une solution concrète : une chambre dans un hôtel voisin, un appel pour vérifier, un taxi." }
+              ],
+              "duree_max_s": 50,
+              "conseil": "Dis ce que tu fais dans l'ordre : t'excuser, chercher une chambre ailleurs, accompagner le client."
+            },
+            {
+              "texte": "La saison commence le 1er avril. Vous pouvez être à Biarritz pour cette date ?",
+              "attendu": [{ "cle": "date", "description": "Une réponse nette sur le 1er avril, ou une date d'arrivée précise." }],
+              "duree_max_s": 30,
+              "conseil": "Réponds oui ou non d'abord, puis dis si tu as un logement sur place."
+            },
+            {
+              "texte": "Et pour le salaire, vous attendez combien par mois ?",
+              "attendu": [{ "cle": "montant", "description": "Un montant mensuel chiffré, en précisant brut ou net." }],
+              "duree_max_s": 30,
+              "conseil": "Donne un chiffre mensuel et précise s'il est brut ou net."
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "rappel_association",
+    "activite": "rappel",
+    "titre": "L'association pour le logement",
+    "contenu": {
+      "version": 1,
+      "accroche": "La directrice d'une association te rappelle et te demande ton avis sur son site.",
+      "situation": "Vendredi, 17 h 30. Fatou Sarr dirige une association qui aide les jeunes à trouver un logement. Elle a lu ta candidature de chargé·e de communication. Tu es en CDD jusqu'à fin janvier.",
+      "decor": {
+        "cle": "telephone",
+        "options": {},
+        "distribution": [{ "personnage": "fatou_sarr", "place": "appelant" }],
+        "vue": "appel"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds à Fatou Sarr avec franchise, et donne des chiffres quand elle en demande.",
+          "par": "fatou_sarr",
+          "questions": [
+            {
+              "texte": "Bonjour, Fatou Sarr. Vous avez regardé notre site ? Qu'est-ce que vous changeriez en premier ?",
+              "attendu": [
+                { "cle": "changement", "description": "Un changement précis sur le site ou la communication de l'association, avec sa raison." },
+                { "cle": "qualite", "description": "Une qualité du site reconnue avant la critique." }
+              ],
+              "duree_max_s": 50,
+              "conseil": "Nomme une chose qui marche, puis un seul changement précis, avec sa raison."
+            },
+            {
+              "texte": "Votre CDD se termine quand ? On aimerait quelqu'un dès février.",
+              "attendu": [{ "cle": "date", "description": "La date de fin du contrat actuel, ou une date de début précise." }],
+              "duree_max_s": 30,
+              "conseil": "Donne la date exacte de fin de ton contrat, puis le jour où tu peux commencer."
+            },
+            {
+              "texte": "On est une association, nos moyens sont limités. Vous attendez quel salaire ?",
+              "attendu": [{ "cle": "montant", "description": "Un montant ou une fourchette chiffrée, en brut annuel ou mensuel." }],
+              "duree_max_s": 30,
+              "conseil": "Donne ton chiffre calmement, même si elle parle de moyens limités : c'est à elle de dire s'il entre dans son budget."
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "rappel_immobilier",
+    "activite": "rappel",
+    "titre": "L'agence immobilière",
+    "contenu": {
+      "version": 1,
+      "accroche": "Un directeur d'agence te rappelle et te demande de lui vendre ton quartier.",
+      "situation": "Lundi, 9 h 15. Olivier Garcia dirige une agence immobilière du centre-ville. Tu as postulé comme négociateur·rice. Tu as travaillé deux ans dans la vente en boutique et tu es libre tout de suite.",
+      "decor": {
+        "cle": "telephone",
+        "options": {},
+        "distribution": [{ "personnage": "olivier_garcia", "place": "appelant" }],
+        "vue": "appel"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds à Olivier Garcia du tac au tac, avec des exemples concrets.",
+          "par": "olivier_garcia",
+          "questions": [
+            {
+              "texte": "Olivier Garcia, de l'agence du Centre. On va faire simple : vendez-moi votre quartier en trente secondes.",
+              "attendu": [
+                { "cle": "atouts", "description": "Deux atouts concrets du quartier : commerces, transports, écoles, calme, prix." },
+                { "cle": "acheteur", "description": "La personne s'adresse à un acheteur précis : une famille, un étudiant, un retraité." }
+              ],
+              "duree_max_s": 40,
+              "conseil": "Choisis un acheteur, une famille par exemple, et donne-lui deux raisons concrètes de venir."
+            },
+            {
+              "texte": "Et vous pourriez commencer quand ?",
+              "attendu": [{ "cle": "date", "description": "Une date de début précise, ou « tout de suite », dit sans hésiter." }],
+              "duree_max_s": 30,
+              "conseil": "Tu es libre : dis-le en une phrase, avec le jour où tu peux commencer."
+            },
+            {
+              "texte": "Chez nous, c'est un fixe plus des commissions. Vous visez combien de fixe ?",
+              "attendu": [{ "cle": "fixe", "description": "Un montant de fixe chiffré, mensuel ou annuel." }],
+              "duree_max_s": 30,
+              "conseil": "Donne un chiffre pour le fixe, puis demande comment se calculent les commissions."
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  }
+]

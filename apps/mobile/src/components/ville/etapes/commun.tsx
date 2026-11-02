@@ -1,0 +1,594 @@
+// What every step of a scene shares: its contract with the scene (what it receives, what it gives
+// back), the pieces drawn over the 3D stage (the sheet, a character's line, an objective, the
+// countdown, a gauge), and the microphone's life for a spoken step (permission, recogniser,
+// countdown on the open microphone, ten steps a second, the end).
+import type { ApparenceVille, Blanc, EtapeDe, Mecanique, Moment, Rang } from '@leq/domaine'
+import type { Commande } from '@leq/ville/protocole'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native'
+import Animated, {
+  FadeIn,
+  FadeInUp,
+  FadeOut,
+  useAnimatedStyle,
+  useSharedValue,
+  withRepeat,
+  withSequence,
+  withTiming,
+  ZoomIn,
+} from 'react-native-reanimated'
+
+import { Bouton } from '@/components/ui/Bouton'
+import { Icone } from '@/components/ui/Icone'
+import { t } from '@/i18n/fr'
+import { Sons } from '@/services/enDirect/sons'
+import { demanderMicro } from '@/services/micro'
+import type { PersonnageVu } from '@/services/ville/donnees'
+import type { MiseEnScene, Plateau } from '@/services/ville/scene'
+import { Seance, type BilanSeance, type OptionsSeance } from '@/services/ville/seance'
+import { vibrerLeger } from '@/services/vibrations'
+import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
+
+// ── The contract ──────────────────────────────────────────────────────────────────────────
+
+export interface LigneBilan {
+  texte: string
+  /** true: done; false: missed; null: a plain fact. */
+  ok: boolean | null
+  /** A second line under it: why it counts. */
+  detail?: string
+}
+
+export interface ResultatEtape {
+  mecanique: Mecanique
+  /** null for a preparation that is not judged (observer). */
+  gagnee: boolean | null
+  parlee: boolean
+  moments: Moment[]
+  lignes: LigneBilan[]
+  conseil: string | null
+  /** What a character decided, in their own words. */
+  decision?: { par: string; texte: string }
+  mesures?: { paroleS: number; blancs: number; motsParMinute: number | null; bequilles: number }
+  resultat: Record<string, unknown>
+}
+
+export type EchecEtape = 'micro' | 'mots' | 'interrompu' | 'rien'
+
+export interface ContexteScene {
+  scenarioId: string
+  rang: Rang
+  plateau: Plateau
+  envoyer: (c: Commande) => void
+  /** A character's name as the city writes it. */
+  nom: (cle: string) => string
+  decor: MiseEnScene
+  personnages: ReadonlyMap<string, PersonnageVu>
+  moi: ApparenceVille | null
+  /** How many passers-by the decor's crowd holds (0 without a crowd). */
+  tailleFoule: number
+  /** The decor's named viewpoints. */
+  vues: readonly string[]
+  haut: number
+  bas: number
+}
+
+export interface PropsEtape<M extends Mecanique> {
+  etape: EtapeDe<M>
+  index: number
+  ctx: ContexteScene
+  surFin: (r: ResultatEtape) => void
+  surEchec: (e: EchecEtape) => void
+}
+
+/** Moves the camera to the first of these views the decor has. */
+export function cadrer(ctx: ContexteScene, ...preferences: string[]): void {
+  const vue = preferences.find((v) => ctx.vues.includes(v))
+  if (vue) ctx.plateau.camera(vue)
+}
+
+/** Minutes and seconds left: « 1:05 ». */
+export function horloge(s: number): string {
+  const total = Math.max(0, Math.ceil(s))
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`
+}
+
+/** Silences heard while a character speaks are the character's, not the person's. */
+export function sansLesRepliques(
+  blancs: readonly Blanc[],
+  plages: readonly [number, number][],
+): Blanc[] {
+  const sortie: Blanc[] = []
+  for (const b of blancs) {
+    let debut = b.t
+    const fin = b.t + b.duree
+    for (const [a, z] of plages) {
+      if (debut >= a && debut < z) debut = z
+    }
+    if (fin - debut >= 0.8) sortie.push({ t: debut, duree: fin - debut })
+  }
+  return sortie
+}
+
+/** The measures a spoken step adds to the ledger. */
+export function mesuresDe(
+  b: BilanSeance,
+  blancMaxS: number,
+): NonNullable<ResultatEtape['mesures']> {
+  return {
+    paroleS: b.paroleS,
+    blancs: b.blancs.filter((x) => x.duree > blancMaxS).length,
+    motsParMinute: b.motsParMinute,
+    bequilles: b.bequilles.length,
+  }
+}
+
+/** Silences longer than the rank allows, as moments. */
+export function momentsBlancs(b: BilanSeance, blancMaxS: number): Moment[] {
+  return b.blancs
+    .filter((x) => x.duree > blancMaxS)
+    .map((x) => ({ t: x.t, genre: 'blanc' as const, detail: x.duree.toFixed(1), effet: -1 }))
+}
+
+// ── The pieces drawn over the stage ───────────────────────────────────────────────────────
+
+export const FOND_FEUILLE = '#071A3D'
+
+/** The sheet at the bottom of the stage, where a step explains itself and where it ends. */
+export function Feuille({
+  children,
+  bas,
+  style,
+}: {
+  children: ReactNode
+  bas: number
+  style?: StyleProp<ViewStyle>
+}) {
+  return (
+    <Animated.View
+      entering={FadeInUp.duration(300)}
+      exiting={FadeOut.duration(160)}
+      style={[styles.feuille, { paddingBottom: bas + espaces.m }, style]}
+    >
+      {children}
+    </Animated.View>
+  )
+}
+
+export function Surtitre({ children }: { children: string }) {
+  return <Text style={styles.surtitre}>{children.toUpperCase()}</Text>
+}
+
+export function TitreFeuille({ children }: { children: string }) {
+  return <Text style={styles.titre}>{children}</Text>
+}
+
+export function Texte({ children, faible }: { children: string; faible?: boolean }) {
+  return <Text style={[styles.texte, faible && styles.texteFaible]}>{children}</Text>
+}
+
+type GenreLigne = 'cible' | 'temps' | 'voix' | 'mot' | 'foule' | 'balance' | 'question'
+
+const ICONES: Record<
+  GenreLigne,
+  { sf: Parameters<typeof Icone>[0]['sf']; material: Parameters<typeof Icone>[0]['material'] }
+> = {
+  cible: { sf: 'scope', material: 'gps-fixed' },
+  temps: { sf: 'clock.fill', material: 'schedule' },
+  voix: { sf: 'mic.fill', material: 'mic' },
+  mot: { sf: 'text.quote', material: 'format-quote' },
+  foule: { sf: 'person.3.fill', material: 'groups' },
+  balance: { sf: 'scalemass.fill', material: 'balance' },
+  question: { sf: 'questionmark.bubble.fill', material: 'help' },
+}
+
+/** One thing to do, in the brief: an icon and a sentence. */
+export function Objectif({ genre, children }: { genre: GenreLigne; children: string }) {
+  const i = ICONES[genre]
+  return (
+    <View style={styles.ligne}>
+      <Icone sf={i.sf} material={i.material} taille={16} couleur={couleurs.or} />
+      <Text style={styles.ligneTexte}>{children}</Text>
+    </View>
+  )
+}
+
+export function Objectifs({ children }: { children: ReactNode }) {
+  return <View style={styles.objectifs}>{children}</View>
+}
+
+/** A line of the result: done, missed, or a plain fact. */
+export function LigneResultat({ ligne }: { ligne: LigneBilan }) {
+  const ok = ligne.ok
+  return (
+    <View style={styles.ligneResultat}>
+      <View style={styles.ligne}>
+        <Icone
+          sf={
+            ok === true
+              ? 'checkmark.circle.fill'
+              : ok === false
+                ? 'xmark.circle.fill'
+                : 'circle.fill'
+          }
+          material={ok === true ? 'check-circle' : ok === false ? 'cancel' : 'circle'}
+          taille={ok === null ? 8 : 18}
+          couleur={
+            ok === true
+              ? couleurs.vertSurNuit
+              : ok === false
+                ? couleurs.orangeSurNuit
+                : couleurs.encre2
+          }
+        />
+        <Text style={[styles.ligneTexte, ok === false && styles.ligneManquee]}>{ligne.texte}</Text>
+      </View>
+      {ligne.detail ? <Text style={styles.ligneDetail}>{ligne.detail}</Text> : null}
+    </View>
+  )
+}
+
+/** A character's line, over the stage: who speaks and what they say, or the dots of a reply. */
+export function Replique({
+  nom,
+  texte,
+  attente = false,
+  personne = false,
+  lignes,
+}: {
+  nom: string
+  texte?: string
+  attente?: boolean
+  personne?: boolean
+  /** Keeps the end of a long text in view (what is being said). */
+  lignes?: number
+}) {
+  return (
+    <Animated.View
+      entering={FadeInUp.duration(220)}
+      style={[styles.bulle, personne && styles.bullePersonne]}
+    >
+      <Text style={[styles.bulleNom, personne && styles.bulleNomPersonne]}>
+        {nom.toUpperCase()}
+      </Text>
+      {attente ? (
+        <Points />
+      ) : (
+        <Text
+          style={[styles.bulleTexte, personne && styles.bulleTextePersonne]}
+          {...(lignes ? { numberOfLines: lignes, ellipsizeMode: 'head' as const } : {})}
+        >
+          {texte}
+        </Text>
+      )}
+    </Animated.View>
+  )
+}
+
+function Points() {
+  return (
+    <View style={styles.points}>
+      {[0, 1, 2].map((i) => (
+        <Point key={i} delai={i * 160} />
+      ))}
+    </View>
+  )
+}
+
+function Point({ delai }: { delai: number }) {
+  const o = useSharedValue(0.25)
+  useEffect(() => {
+    const id = setTimeout(() => {
+      o.set(
+        withRepeat(
+          withSequence(withTiming(1, { duration: 320 }), withTiming(0.25, { duration: 320 })),
+          -1,
+        ),
+      )
+    }, delai)
+    return () => clearTimeout(id)
+  }, [o, delai])
+  const style = useAnimatedStyle(() => ({ opacity: o.get() }))
+  return <Animated.View style={[styles.point, style]} />
+}
+
+/** The big 3, 2, 1 in the middle of the stage. */
+export function CompteARebours({ n }: { n: number }) {
+  if (n <= 0) return null
+  return (
+    <View style={styles.centre} pointerEvents="none">
+      <Animated.Text key={n} entering={ZoomIn.springify().damping(12)} style={styles.compte}>
+        {String(n)}
+      </Animated.Text>
+    </View>
+  )
+}
+
+/** A bar that fills: the crowd, the way to a goal, a held sound. */
+export function Jauge({ valeur, couleur = couleurs.or }: { valeur: number; couleur?: string }) {
+  const largeur = `${Math.round(Math.max(0, Math.min(1, valeur)) * 100)}%` as const
+  return (
+    <View style={styles.jauge}>
+      <View style={[styles.jaugeRemplie, { width: largeur, backgroundColor: couleur }]} />
+    </View>
+  )
+}
+
+/** A word to say or to avoid, lit once it is said. */
+export function Puce({ texte, etat }: { texte: string; etat: 'attente' | 'fait' | 'alerte' }) {
+  return (
+    <View
+      style={[
+        styles.puce,
+        etat === 'fait' && styles.puceFaite,
+        etat === 'alerte' && styles.puceAlerte,
+      ]}
+    >
+      {etat === 'fait' ? (
+        <Icone sf="checkmark" material="check" taille={12} couleur={couleurs.bleuNuit} />
+      ) : null}
+      <Text style={[styles.puceTexte, etat === 'fait' && styles.puceTexteFaite]}>{texte}</Text>
+    </View>
+  )
+}
+
+/** The glass panel the live readings sit in, at the top of the stage. */
+export function Vitre({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
+  return <View style={[styles.vitre, style]}>{children}</View>
+}
+
+/** No network at the end of a step: the verdict waits for the phrases to be read. */
+export function AttenteReseau({
+  bas,
+  onReessayer,
+}: {
+  bas: number
+  onReessayer: () => Promise<void>
+}) {
+  const [enCours, setEnCours] = useState(false)
+  return (
+    <Feuille bas={bas}>
+      <Texte>{t('ville.scene.horsLigne')}</Texte>
+      <Bouton
+        libelle={t('ville.scene.reessayer')}
+        chargement={enCours}
+        onPress={() => {
+          setEnCours(true)
+          void onReessayer().finally(() => setEnCours(false))
+        }}
+      />
+    </Feuille>
+  )
+}
+
+/** The button that ends a turn or a speech early. */
+export function BoutonFini({
+  onPress,
+  style,
+}: {
+  onPress: () => void
+  style?: StyleProp<ViewStyle>
+}) {
+  return (
+    <Animated.View entering={FadeIn.duration(200)} style={style}>
+      <Bouton libelle={t('ville.scene.jaiFini')} onPress={onPress} variante="nuit" />
+    </Animated.View>
+  )
+}
+
+// ── The microphone of a spoken step ───────────────────────────────────────────────────────
+
+export interface Lancement {
+  options: OptionsSeance
+  plateau: Plateau
+  surEchec: (e: EchecEtape) => void
+  /** Called ten times a second once the step runs. */
+  surTic: (s: Seance) => void
+  /** The 3, 2, 1 before the first word; a turn in a conversation starts without it. */
+  compte?: boolean
+}
+
+/**
+ * The microphone's life for one spoken step: asked, opened with the recogniser, the countdown
+ * on the open microphone, the step's ten ticks a second, the end. Leaving the screen gives the
+ * microphone back whatever the moment.
+ */
+export function useSeanceEtape() {
+  const seance = useRef<Seance | null>(null)
+  const sons = useRef<Sons | null>(null)
+  const boucle = useRef<ReturnType<typeof setInterval> | null>(null)
+  const [compte, setCompte] = useState(0)
+
+  const arreterBoucle = useCallback(() => {
+    if (boucle.current) clearInterval(boucle.current)
+    boucle.current = null
+  }, [])
+
+  useEffect(
+    () => () => {
+      arreterBoucle()
+      void seance.current?.abandonner()
+      void sons.current?.fermer()
+    },
+    [arreterBoucle],
+  )
+
+  const lancer = useCallback(
+    async ({ options, plateau, surEchec, surTic, compte: avecCompte = true }: Lancement) => {
+      if ((await demanderMicro()) !== 'accorde') {
+        surEchec('micro')
+        return null
+      }
+      const s = new Seance(options)
+      seance.current = s
+      try {
+        await s.ouvrir(() => {
+          arreterBoucle()
+          void s.abandonner()
+          surEchec('interrompu')
+        })
+      } catch {
+        surEchec('interrompu')
+        return null
+      }
+      if (!s.motsDisponibles) {
+        await s.abandonner()
+        surEchec('mots')
+        return null
+      }
+      await plateau.renouveler()
+      const lesSons = sons.current ?? new Sons()
+      sons.current = lesSons
+      await lesSons.charger()
+      if (avecCompte) {
+        for (const n of [3, 2, 1]) {
+          await new Promise((r) => setTimeout(r, n === 3 ? 350 : 700))
+          if (seance.current !== s) return null
+          setCompte(n)
+          s.micro.assourdir(lesSons.jouer('tic', 0.7) + 60)
+          vibrerLeger()
+        }
+        await new Promise((r) => setTimeout(r, 700))
+        if (seance.current !== s) return null
+        setCompte(0)
+        s.micro.assourdir(lesSons.jouer('top', 0.8) + 80)
+      }
+      s.demarrer()
+      arreterBoucle()
+      boucle.current = setInterval(() => {
+        s.avancer(0.1)
+        surTic(s)
+      }, 100)
+      return s
+    },
+    [arreterBoucle],
+  )
+
+  /** Ends the step and answers its bilan; the session stays for the closing sound. */
+  const arreter = useCallback(async () => {
+    arreterBoucle()
+    const s = seance.current
+    if (!s) return null
+    return s.fermer({ garderSession: true })
+  }, [arreterBoucle])
+
+  /** Gives the session back once the step's last sound has played. */
+  const liberer = useCallback(async () => {
+    const s = seance.current
+    seance.current = null
+    await s?.liberer()
+  }, [])
+
+  const jouer = useCallback((nom: 'gagne' | 'perdu' | 'etoile' | 'tic' | 'top', volume = 1) => {
+    return sons.current?.jouer(nom, volume) ?? 0
+  }, [])
+
+  return { compte, lancer, arreter, liberer, jouer, seance }
+}
+
+const styles = StyleSheet.create({
+  feuille: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: FOND_FEUILLE,
+    borderTopLeftRadius: 28,
+    borderTopRightRadius: 28,
+    borderTopWidth: 1,
+    borderColor: 'rgba(255, 189, 89, 0.25)',
+    paddingHorizontal: espaces.xl,
+    paddingTop: espaces.xl,
+    gap: espaces.s,
+  },
+  surtitre: { fontFamily: polices.extraBold, fontSize: 11, letterSpacing: 1.4, color: couleurs.or },
+  titre: { ...typographie.titreSection, fontSize: 22, lineHeight: 28, color: couleurs.blanc },
+  texte: { ...typographie.corps, color: couleurs.encre3 },
+  texteFaible: { color: couleurs.encre2, fontSize: 14, lineHeight: 20 },
+  objectifs: { gap: 8, paddingVertical: espaces.xxs },
+  ligne: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  ligneTexte: {
+    ...typographie.corpsFort,
+    fontSize: 15,
+    lineHeight: 21,
+    color: couleurs.blanc,
+    flex: 1,
+  },
+  ligneManquee: { color: couleurs.encre3 },
+  ligneResultat: { gap: 2 },
+  ligneDetail: { ...typographie.petit, color: couleurs.encre2, paddingLeft: 28 },
+  bulle: {
+    alignSelf: 'flex-start',
+    maxWidth: '92%',
+    backgroundColor: couleurs.blanc,
+    borderRadius: rayons.xl,
+    borderTopLeftRadius: 6,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    gap: 3,
+    shadowColor: '#000',
+    shadowOpacity: 0.25,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 4 },
+  },
+  bullePersonne: {
+    alignSelf: 'flex-end',
+    backgroundColor: 'rgba(2, 8, 23, 0.78)',
+    borderTopLeftRadius: rayons.xl,
+    borderTopRightRadius: 6,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 189, 89, 0.35)',
+  },
+  bulleNom: {
+    fontFamily: polices.extraBold,
+    fontSize: 10.5,
+    letterSpacing: 1.2,
+    color: couleurs.orange,
+  },
+  bulleNomPersonne: { color: couleurs.or },
+  bulleTexte: { fontFamily: polices.bold, fontSize: 16, lineHeight: 22, color: couleurs.bleuNuit },
+  bulleTextePersonne: { color: couleurs.blanc, fontFamily: polices.semiBold },
+  points: { flexDirection: 'row', gap: 5, paddingVertical: 7 },
+  point: { width: 7, height: 7, borderRadius: 4, backgroundColor: couleurs.encre },
+  centre: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
+  compte: {
+    fontFamily: polices.extraBold,
+    fontSize: 140,
+    lineHeight: 150,
+    color: couleurs.blanc,
+    textShadowColor: 'rgba(255, 189, 89, 0.8)',
+    textShadowRadius: 30,
+  },
+  jauge: {
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: 'rgba(255, 255, 255, 0.14)',
+    overflow: 'hidden',
+  },
+  jaugeRemplie: { height: 8, borderRadius: 4 },
+  puce: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: rayons.pilule,
+    borderWidth: 1,
+    borderColor: couleurs.voileFort,
+    backgroundColor: 'rgba(2, 8, 23, 0.55)',
+  },
+  puceFaite: { backgroundColor: couleurs.or, borderColor: couleurs.or },
+  puceAlerte: { backgroundColor: 'rgba(255, 45, 85, 0.85)', borderColor: '#FF2D55' },
+  puceTexte: { fontFamily: polices.bold, fontSize: 13, color: couleurs.blanc },
+  puceTexteFaite: { color: couleurs.bleuNuit },
+  vitre: {
+    backgroundColor: 'rgba(2, 8, 23, 0.62)',
+    borderRadius: rayons.xl,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.12)',
+    padding: espaces.s,
+    gap: espaces.xs,
+  },
+})
+
+export const stylesEtape = styles

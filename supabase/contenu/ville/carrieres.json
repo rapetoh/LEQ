@@ -1,0 +1,32 @@
+[
+  { "cle": "avocat", "nom": "Avocat·e", "lieu": "tribunal", "rangs": [
+    { "rang": 1, "titre_f": "Stagiaire", "titre_m": "Stagiaire", "seuil": 0 },
+    { "rang": 2, "titre_f": "Collaboratrice", "titre_m": "Collaborateur", "seuil": 4 },
+    { "rang": 3, "titre_f": "Associée", "titre_m": "Associé", "seuil": 10 },
+    { "rang": 4, "titre_f": "Avocate reconnue", "titre_m": "Avocat reconnu", "seuil": 20 },
+    { "rang": 5, "titre_f": "Ténor du barreau", "titre_m": "Ténor du barreau", "seuil": 36 } ] },
+  { "cle": "elu", "nom": "Élu·e", "lieu": "mairie", "rangs": [
+    { "rang": 1, "titre_f": "Bénévole", "titre_m": "Bénévole", "seuil": 0 },
+    { "rang": 2, "titre_f": "Conseillère de quartier", "titre_m": "Conseiller de quartier", "seuil": 4 },
+    { "rang": 3, "titre_f": "Adjointe au maire", "titre_m": "Adjoint au maire", "seuil": 10 },
+    { "rang": 4, "titre_f": "Maire", "titre_m": "Maire", "seuil": 20 },
+    { "rang": 5, "titre_f": "Députée", "titre_m": "Député", "seuil": 36 } ] },
+  { "cle": "fondateur", "nom": "Fondateur·rice", "lieu": "incubateur", "rangs": [
+    { "rang": 1, "titre_f": "Porteuse de projet", "titre_m": "Porteur de projet", "seuil": 0 },
+    { "rang": 2, "titre_f": "Fondatrice", "titre_m": "Fondateur", "seuil": 4 },
+    { "rang": 3, "titre_f": "Dirigeante", "titre_m": "Dirigeant", "seuil": 10 },
+    { "rang": 4, "titre_f": "Entrepreneuse reconnue", "titre_m": "Entrepreneur reconnu", "seuil": 20 },
+    { "rang": 5, "titre_f": "Conférencière invitée", "titre_m": "Conférencier invité", "seuil": 36 } ] },
+  { "cle": "radio", "nom": "Radio", "lieu": "radio", "rangs": [
+    { "rang": 1, "titre_f": "Stagiaire", "titre_m": "Stagiaire", "seuil": 0 },
+    { "rang": 2, "titre_f": "Chroniqueuse", "titre_m": "Chroniqueur", "seuil": 4 },
+    { "rang": 3, "titre_f": "Animatrice", "titre_m": "Animateur", "seuil": 10 },
+    { "rang": 4, "titre_f": "Voix de la matinale", "titre_m": "Voix de la matinale", "seuil": 20 },
+    { "rang": 5, "titre_f": "Éditorialiste", "titre_m": "Éditorialiste", "seuil": 36 } ] },
+  { "cle": "bureau", "nom": "Bureau", "lieu": "bureau", "rangs": [
+    { "rang": 1, "titre_f": "Stagiaire", "titre_m": "Stagiaire", "seuil": 0 },
+    { "rang": 2, "titre_f": "Chargée de projet", "titre_m": "Chargé de projet", "seuil": 4 },
+    { "rang": 3, "titre_f": "Responsable d'équipe", "titre_m": "Responsable d'équipe", "seuil": 10 },
+    { "rang": 4, "titre_f": "Directrice", "titre_m": "Directeur", "seuil": 20 },
+    { "rang": 5, "titre_f": "Membre de la direction", "titre_m": "Membre de la direction", "seuil": 36 } ] }
+]

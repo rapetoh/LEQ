@@ -1,0 +1,353 @@
+[
+  {
+    "cle": "conversation_entretien_ines",
+    "activite": "conversation",
+    "titre": "L'entretien d'Inès",
+    "contenu": {
+      "version": 1,
+      "accroche": "Inès passe un entretien demain. Ce matin, elle veut tout annuler.",
+      "situation": "Inès a décroché un entretien pour devenir responsable de salle dans une grande brasserie, demain à 10 h. Elle sert ici depuis sept ans et forme chaque nouveau. Ce matin, elle te dit qu'elle n'est pas à la hauteur.",
+      "decor": {
+        "cle": "cafe",
+        "distribution": [
+          { "personnage": "ines", "place": "serveuse" },
+          { "personnage": "toi", "place": "table" }
+        ],
+        "vue": "face"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Demande-lui ce qui l'inquiète, puis rappelle-lui ce qu'elle sait faire.",
+          "avec": "ines",
+          "objectif": "Aide Inès à se sentir prête pour son entretien de demain.",
+          "ouverture": "Je crois que je vais annuler demain. Ils veulent quelqu'un qui sort d'une école hôtelière, et moi j'ai tout appris sur le tas.",
+          "coulisses": "Inès sert dans ce café depuis sept ans. Elle forme chaque nouveau, tient la salle seule le samedi midi et parle anglais et espagnol avec les touristes. Elle a peur qu'on lui reproche de ne pas avoir de diplôme. Elle se détend si on lui demande d'abord ce qui l'inquiète, puis si on lui rappelle des faits précis de son travail. Elle se ferme si on lui dit « tu vas gérer » sans rien de concret, ou si on l'assomme de conseils sans l'avoir écoutée. Si on lui propose de répéter une question d'entretien, elle accepte volontiers.",
+          "reussite": "Inès dit qu'elle ira à l'entretien ou qu'elle se sent plus prête. Avant, la personne lui a demandé ce qui l'inquiète, et lui a rappelé au moins un fait concret de son expérience : ses sept ans de métier, la formation des nouveaux, la salle tenue seule, les langues.",
+          "tours_max": 5,
+          "conseil": "Demande-lui d'abord ce qui l'inquiète, puis réponds avec un fait précis de son travail."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "conversation_anniversaire_oublie",
+    "activite": "conversation",
+    "titre": "L'anniversaire oublié",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu as oublié l'anniversaire d'Inès. Elle ne t'a pas écrit depuis.",
+      "situation": "Samedi, Inès fêtait son anniversaire chez elle. Tu avais promis de venir, et tu as oublié. Tu n'as même pas envoyé de message. Ce matin, tu passes au café, et elle t'a vu·e arriver.",
+      "decor": {
+        "cle": "cafe",
+        "distribution": [
+          { "personnage": "ines", "place": "serveuse" },
+          { "personnage": "toi", "place": "table" }
+        ],
+        "vue": "face"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Reconnais ta faute sans te justifier, puis propose de te rattraper.",
+          "avec": "ines",
+          "objectif": "Obtiens le pardon d'Inès pour son anniversaire oublié.",
+          "ouverture": "Tiens, te voilà. Ton café habituel, je suppose ?",
+          "coulisses": "Inès est blessée plus qu'en colère : elle avait gardé une place pour la personne à table et a regardé son téléphone toute la soirée. Elle reste froide et répond court tant que la personne n'a pas reconnu clairement sa faute. Elle se ferme si la personne se justifie (le travail, la fatigue, le téléphone), minimise (« c'était qu'un anniversaire ») ou retourne la faute. Elle s'adoucit quand la personne dit simplement qu'elle a oublié, qu'elle est désolée, et qu'elle comprend que ça l'a blessée. Elle pardonne si la personne propose ensuite un geste concret pour se rattraper.",
+          "reussite": "La personne reconnaît qu'elle a oublié sans avancer d'excuse ni de justification, dit qu'elle est désolée, montre qu'elle comprend ce qu'Inès a ressenti, et propose un geste concret pour se rattraper. Inès accepte les excuses ou la proposition.",
+          "tours_max": 5,
+          "conseil": "Dis que tu as oublié et que tu es désolé·e, en une phrase, sans l'expliquer. Propose ensuite de te rattraper."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "conversation_piece_lea",
+    "activite": "conversation",
+    "titre": "La pièce de Léa",
+    "contenu": {
+      "version": 1,
+      "accroche": "La pièce de Léa se joue samedi. Inès n'aime pas le théâtre.",
+      "situation": "Samedi à 20 h 30, Léa présente la comédie qu'elle met en scène depuis un an : une heure quinze, au théâtre de la ville. Tu as deux places et tu veux y aller avec Inès. Elle finit son service à 19 h ce jour-là.",
+      "decor": {
+        "cle": "cafe",
+        "distribution": [
+          { "personnage": "ines", "place": "serveuse" },
+          { "personnage": "toi", "place": "table" }
+        ],
+        "vue": "face"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Fais-lui dire pourquoi elle hésite, puis réponds à chaque raison.",
+          "avec": "ines",
+          "objectif": "Convaincs Inès de venir voir la pièce de Léa samedi soir.",
+          "ouverture": "Le théâtre ? La dernière fois, c'était trois heures de vers en costume avec le lycée. J'ai dormi tout le deuxième acte.",
+          "coulisses": "Inès a deux raisons de refuser : son seul souvenir de théâtre, une tragédie de trois heures au lycée, et la fatigue après son service du samedi, qui finit à 19 h. Elle aime rire, les histoires vraies et les sorties improvisées. Elle accepte si la personne lui demande pourquoi elle hésite, répond précisément à ses raisons (une comédie d'une heure quinze, le temps de souffler avant, le plaisir de voir le travail de Léa) et la laisse décider. Elle se ferme si on insiste sans l'écouter, si on la culpabilise envers Léa ou si on décrit la pièce en termes vagues.",
+          "reussite": "Inès accepte de venir voir la pièce samedi. Avant, la personne a répondu à au moins une de ses deux raisons (le mauvais souvenir du théâtre, la fatigue après son service) avec un fait précis, sans la culpabiliser.",
+          "tours_max": 5,
+          "conseil": "Demande-lui ce qui la retient, puis réponds à cette raison-là avec un fait précis."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "conversation_retour_portugal",
+    "activite": "conversation",
+    "titre": "Le retour du Portugal",
+    "contenu": {
+      "version": 1,
+      "accroche": "Inès rentre de voyage et n'en dit presque rien. Fais-la raconter.",
+      "situation": "Inès revient de dix jours au Portugal, son premier grand voyage seule. Elle t'a envoyé une seule photo, un tramway jaune, avec « je te raconte ». Tu passes la voir au café avant son service.",
+      "decor": {
+        "cle": "cafe",
+        "distribution": [
+          { "personnage": "ines", "place": "serveuse" },
+          { "personnage": "toi", "place": "table" }
+        ],
+        "vue": "face"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Pose des questions ouvertes et rebondis sur ce qu'elle vient de dire.",
+          "avec": "ines",
+          "objectif": "Fais raconter à Inès le meilleur moment de son voyage.",
+          "ouverture": "Ah, le Portugal… C'était bien. Vraiment bien.",
+          "coulisses": "Inès est fatiguée du retour et répond en une phrase aux questions fermées (« c'était bien ? », « il faisait beau ? »). Aux questions ouvertes (« qu'est-ce qui t'a surprise ? », « raconte-moi une journée »), elle s'anime et lâche des détails : Porto, un train raté. Son meilleur souvenir : à Porto, elle a raté le dernier train, une dame âgée l'a hébergée et lui a appris à cuisiner la morue avec toute sa famille. Elle ne raconte cette soirée en entier que si la personne rebondit sur un détail qu'elle vient de dire. Elle se ferme si la personne parle de ses propres voyages au lieu de l'écouter.",
+          "reussite": "Inès raconte en détail sa soirée à Porto chez la dame qui l'a hébergée. Avant, la personne a posé au moins deux questions ouvertes et a rebondi au moins une fois sur un détail qu'Inès venait de dire.",
+          "tours_max": 5,
+          "conseil": "Reprends un détail de sa dernière réponse et demande la suite, avec « comment » ou « qu'est-ce que »."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "conversation_voiture_ines",
+    "activite": "conversation",
+    "titre": "La voiture d'Inès",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu déménages samedi et il te faut la voiture d'Inès.",
+      "situation": "Tu déménages samedi, à quarante kilomètres d'ici. L'agence vient d'annuler ta location de camionnette. Inès a un petit break qu'elle a mis trois ans à payer, et elle ne le prête à personne.",
+      "decor": {
+        "cle": "cafe",
+        "distribution": [
+          { "personnage": "ines", "place": "serveuse" },
+          { "personnage": "toi", "place": "table" }
+        ],
+        "vue": "face"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Dis quand, pour quel trajet, et ce que tu prends à ta charge.",
+          "avec": "ines",
+          "objectif": "Obtiens qu'Inès te prête sa voiture samedi pour ton déménagement.",
+          "ouverture": "Toi, tu as la tête de quelqu'un qui va me demander un service. Vas-y, je t'écoute.",
+          "coulisses": "Inès tient à sa voiture : elle a mis trois ans à la payer et un ami la lui a déjà rendue rayée, sans rien dire. Elle veut bien aider, mais elle veut savoir exactement quand, pour quel trajet et qui conduit. Elle accepte si la personne fait une demande précise, reconnaît que c'est un gros service et propose des garanties : rendre le plein fait, payer les frais en cas de dégât, la rendre à une heure dite. Elle refuse si la personne minimise (« c'est juste une voiture »), reste floue ou insiste lourdement. Elle peut proposer de conduire elle-même, ce qui compte aussi comme un oui.",
+          "reussite": "Inès accepte de prêter sa voiture, ou de conduire elle-même pour le déménagement. Avant, la personne a dit le jour et le trajet, et a proposé au moins une garantie : le plein, les frais en cas de dégât ou l'heure de retour.",
+          "tours_max": 5,
+          "conseil": "Dis tout de suite le jour, le trajet et l'heure de retour, puis ce que tu prends à ta charge."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "conversation_soirees_annulees",
+    "activite": "conversation",
+    "titre": "Les soirées annulées",
+    "contenu": {
+      "version": 1,
+      "accroche": "Inès a annulé vos trois dernières soirées. Tu veux lui dire que ça te pèse.",
+      "situation": "Depuis deux mois, Inès annule vos soirées au dernier moment. Vendredi, elle a prévenu par message, une heure avant. Tu tiens à elle, et tu as décidé de lui en parler aujourd'hui, au café.",
+      "decor": {
+        "cle": "cafe",
+        "distribution": [
+          { "personnage": "ines", "place": "serveuse" },
+          { "personnage": "toi", "place": "table" }
+        ],
+        "vue": "face"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Dis ce que tu ressens avec un fait précis, puis demande-lui ce qui se passe.",
+          "avec": "ines",
+          "objectif": "Dis à Inès que ses annulations te blessent, sans la braquer.",
+          "ouverture": "Encore désolée pour vendredi, hein. C'était le rush. Alors, tu voulais me parler ?",
+          "coulisses": "Inès suit des cours du soir pour passer un diplôme de gestion, et elle n'en a parlé à personne de peur d'échouer. C'est pour ça qu'elle annule. Si la personne l'accuse (« tu annules tout le temps », « tu t'en fiches de moi »), elle se défend et se ferme. Si la personne parle de ce qu'elle ressent (« ça me fait de la peine », « j'ai l'impression de compter moins »), cite un fait précis et lui demande ce qui se passe, Inès baisse la garde, avoue ses cours du soir et propose un rendez-vous fixe qu'elle tiendra.",
+          "reussite": "La personne dit clairement que les annulations la blessent ou lui pèsent, en parlant de ce qu'elle ressent plutôt qu'en accusant Inès, et lui demande ce qui se passe. Inès parle de ses cours du soir ou propose un moment qu'elle tiendra.",
+          "tours_max": 6,
+          "conseil": "Commence par ce que tu ressens, avec un fait précis, puis demande-lui ce qui se passe en ce moment."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "raconte_journee_catastrophe",
+    "activite": "raconte",
+    "titre": "La journée catastrophe",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ta pire journée en une minute, avec trois cartes tirées.",
+      "situation": "Inès a fini son service et s'est assise avec Léa, la metteuse en scène du théâtre. Léa sort un paquet de cartes et te met au défi : raconte ta pire journée, vraie ou inventée, avec les trois cartes qu'elle tire.",
+      "decor": {
+        "cle": "cafe",
+        "distribution": [
+          { "personnage": "ines", "place": "serveuse" },
+          { "personnage": "lea", "place": "voisine" },
+          { "personnage": "toi", "place": "table" }
+        ],
+        "vue": "face"
+      },
+      "etapes": [
+        {
+          "mecanique": "raconter",
+          "consigne": "Raconte ta pire journée avec les trois cartes. Marque une pause avant ta dernière phrase.",
+          "cartes": [
+            { "genre": "Le lieu", "options": ["Une gare un jour de grève", "Un mariage où tu ne connais personne", "Le premier jour d'un nouveau travail", "Un ascenseur en panne", "La file d'attente de la préfecture"] },
+            { "genre": "L'objet", "options": ["Un parapluie retourné par le vent", "Un téléphone à 2 % de batterie", "Une valise qui ne ferme plus", "Un café renversé sur ta chemise", "Des clés oubliées à l'intérieur"] },
+            { "genre": "Qui t'a sauvé·e", "options": ["Un inconnu", "Ta grand-mère", "Un chien", "Un chauffeur de taxi bavard", "Une collègue que tu n'aimais pas"] }
+          ],
+          "duree_s": 60,
+          "pause_finale": true,
+          "conseil": "Pose le lieu dès ta première phrase, puis garde ton sauveur pour la fin."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "raconte_rencontre",
+    "activite": "raconte",
+    "titre": "La rencontre",
+    "contenu": {
+      "version": 1,
+      "accroche": "Comment tu as rencontré quelqu'un qui compte, en une minute.",
+      "situation": "Inès veut savoir comment tu as rencontré quelqu'un qui compte pour toi. Léa tire trois cartes et pose sa règle : ton histoire doit les contenir toutes les trois.",
+      "decor": {
+        "cle": "cafe",
+        "distribution": [
+          { "personnage": "ines", "place": "serveuse" },
+          { "personnage": "lea", "place": "voisine" },
+          { "personnage": "toi", "place": "table" }
+        ],
+        "vue": "face"
+      },
+      "etapes": [
+        {
+          "mecanique": "raconter",
+          "consigne": "Raconte cette rencontre avec les trois cartes. Marque une pause avant ta dernière phrase.",
+          "cartes": [
+            { "genre": "Où", "options": ["Dans un train de nuit", "À un mariage", "Dans la file d'un concert", "Au guichet d'une banque", "Dans un cours du soir"] },
+            { "genre": "Qui", "options": ["Ton meilleur ami ou ta meilleure amie", "Ton premier amour", "La personne qui t'a appris ton métier", "Un voisin devenu un proche", "Quelqu'un que tu n'as jamais revu"] },
+            { "genre": "Le déclic", "options": ["Une erreur de prénom", "Un parapluie partagé", "Un pari perdu", "Une panne d'électricité", "Un livre oublié"] }
+          ],
+          "duree_s": 60,
+          "pause_finale": true,
+          "conseil": "Commence par l'endroit et le moment, puis raconte le déclic en détail."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "raconte_betise_enfance",
+    "activite": "raconte",
+    "titre": "La bêtise d'enfance",
+    "contenu": {
+      "version": 1,
+      "accroche": "Léa cherche des souvenirs d'enfance. Inès dit que tu en as plein.",
+      "situation": "Léa prépare un spectacle sur les souvenirs d'enfance et cherche de vraies histoires. Inès te désigne tout de suite. Léa tire trois cartes : raconte une bêtise que tu as faite petit·e, en une minute.",
+      "decor": {
+        "cle": "cafe",
+        "distribution": [
+          { "personnage": "ines", "place": "serveuse" },
+          { "personnage": "lea", "place": "voisine" },
+          { "personnage": "toi", "place": "table" }
+        ],
+        "vue": "face"
+      },
+      "etapes": [
+        {
+          "mecanique": "raconter",
+          "consigne": "Raconte ta bêtise avec les trois cartes. Marque une pause avant ta dernière phrase.",
+          "cartes": [
+            { "genre": "Ton âge", "options": ["6 ans", "8 ans", "10 ans", "12 ans", "15 ans"] },
+            { "genre": "Le lieu", "options": ["Chez tes grands-parents", "Dans la cour de récréation", "En colonie de vacances", "Dans la voiture, sur la route des vacances", "À la plage, en août"] },
+            { "genre": "La bêtise", "options": ["Un mensonge qui a mal tourné", "Un animal ramené en cachette", "Une coupe de cheveux faite maison", "Un gâteau préparé sans aucun adulte", "Une fugue jusqu'au bout de la rue"] }
+          ],
+          "duree_s": 60,
+          "pause_finale": true,
+          "conseil": "Commence par ton âge et le lieu, puis raconte la bêtise comme si tu y étais."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "raconte_voyage_imprevu",
+    "activite": "raconte",
+    "titre": "Le voyage imprévu",
+    "contenu": {
+      "version": 1,
+      "accroche": "Un voyage où rien ne s'est passé comme prévu, en une minute.",
+      "situation": "Inès prépare ses vacances et te demande ton souvenir de voyage le plus fou. Léa tire trois cartes pour corser l'affaire : ton histoire doit toutes les contenir.",
+      "decor": {
+        "cle": "cafe",
+        "distribution": [
+          { "personnage": "ines", "place": "serveuse" },
+          { "personnage": "lea", "place": "voisine" },
+          { "personnage": "toi", "place": "table" }
+        ],
+        "vue": "face"
+      },
+      "etapes": [
+        {
+          "mecanique": "raconter",
+          "consigne": "Raconte ce voyage avec les trois cartes. Marque une pause avant ta dernière phrase.",
+          "cartes": [
+            { "genre": "La destination", "options": ["Marseille", "Dakar", "Montréal", "Naples", "Un village des Vosges"] },
+            { "genre": "L'imprévu", "options": ["Un train annulé", "Une valise perdue", "Une tempête", "Un portefeuille oublié", "Une adresse qui n'existe pas"] },
+            { "genre": "La rencontre", "options": ["Un enfant qui parle trois langues", "Un vieux pêcheur", "Une famille en pique-nique", "Un musicien de rue", "Une touriste aussi perdue que toi"] }
+          ],
+          "duree_s": 60,
+          "pause_finale": true,
+          "conseil": "Raconte l'imprévu au présent : « Je suis à Naples, et le train est annulé. »"
+        }
+      ]
+    }
+  },
+  {
+    "cle": "raconte_premier_jour",
+    "activite": "raconte",
+    "titre": "Le premier jour",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton premier jour quelque part, avec une gaffe et quelqu'un qui te sauve.",
+      "situation": "Léa fait passer des auditions demain et cherche une histoire drôle de premier jour. Inès parie que tu en as une. Léa tire trois cartes : à toi de raconter, en une minute.",
+      "decor": {
+        "cle": "cafe",
+        "distribution": [
+          { "personnage": "ines", "place": "serveuse" },
+          { "personnage": "lea", "place": "voisine" },
+          { "personnage": "toi", "place": "table" }
+        ],
+        "vue": "face"
+      },
+      "etapes": [
+        {
+          "mecanique": "raconter",
+          "consigne": "Raconte ton premier jour avec les trois cartes. Marque une pause avant ta dernière phrase.",
+          "cartes": [
+            { "genre": "Le lieu", "options": ["Un restaurant", "Un lycée", "Un hôpital", "Une banque", "Un chantier"] },
+            { "genre": "La gaffe", "options": ["Tu tutoies la directrice", "Tu te trompes d'étage", "Tu renverses un café sur quelqu'un", "Tu oublies le prénom de ton chef", "Tu arrives une heure en avance"] },
+            { "genre": "Qui t'a sauvé·e", "options": ["Le gardien de l'immeuble", "Une stagiaire", "Le plus ancien de l'équipe", "Un client", "La personne qui t'avait fait peur le matin"] }
+          ],
+          "duree_s": 60,
+          "pause_finale": true,
+          "conseil": "Place la gaffe au milieu de l'histoire et garde le sauvetage pour la fin."
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,493 @@
+[
+  {
+    "cle": "criee_fraises",
+    "activite": "criee",
+    "titre": "Les dernières fraises",
+    "contenu": {
+      "version": 1,
+      "accroche": "Douze barquettes de fraises à vendre avant que le marché ferme.",
+      "situation": "Il est 12 h 30 et le marché ferme à 13 h. Il te reste douze barquettes de fraises qui ne tiendront pas jusqu'à mardi. Tu les fais à deux pour 5 €. Lance ta criée.",
+      "decor": {
+        "cle": "marche",
+        "options": {},
+        "distribution": [{ "personnage": "toi", "place": "vendeur" }],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "tenir",
+          "consigne": "Annonce ton prix et garde ta voix haute jusqu'au bout.",
+          "sujet": "Les dernières fraises, deux barquettes pour 5 €",
+          "duree_s": 30,
+          "objectif": 0.5,
+          "mots_imposes": ["sucrées", "dessert"],
+          "conseil": "Dis le prix dès ta première phrase et redis-le avant de finir : les passants arrivent en cours de route."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "criee_livres",
+    "activite": "criee",
+    "titre": "Les livres de ta grand-mère",
+    "contenu": {
+      "version": 1,
+      "accroche": "Trois cartons de livres à 1 €, et des passants qui ne tournent pas la tête.",
+      "situation": "Ta grand-mère part vivre dans un appartement plus petit. Tu vends ses livres au marché aux puces : romans et polars à 1 €, livres de cuisine à 3 €. Les passants marchent sans regarder tes cartons.",
+      "decor": {
+        "cle": "marche",
+        "options": {},
+        "distribution": [{ "personnage": "toi", "place": "vendeur" }],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "tenir",
+          "consigne": "Fais s'arrêter les passants : dis ce qu'on trouve dans tes cartons, et à quel prix.",
+          "sujet": "Des livres à 1 € : romans, polars, livres de cuisine",
+          "duree_s": 30,
+          "objectif": 0.5,
+          "mots_imposes": ["polar", "vacances"],
+          "conseil": "Montre un livre précis et dis pour qui il est : un polar pour la plage, des recettes pour un cadeau."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "criee_miel",
+    "activite": "criee",
+    "titre": "Le miel de ton jardin",
+    "contenu": {
+      "version": 1,
+      "accroche": "Premier samedi au marché, avec quarante pots de ton propre miel.",
+      "situation": "Tu as trois ruches au fond du jardin et cette année, quarante pots de miel toutes fleurs, récolté en juin. C'est ton premier samedi au marché, le pot à 9 €. Personne ne te connaît encore.",
+      "decor": {
+        "cle": "marche",
+        "options": {},
+        "distribution": [{ "personnage": "toi", "place": "vendeur" }],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "tenir",
+          "consigne": "Dis d'où vient ton miel, quel goût il a et combien il coûte.",
+          "sujet": "Ton miel toutes fleurs, récolté en juin au fond de ton jardin",
+          "duree_s": 30,
+          "objectif": 0.55,
+          "mots_imposes": ["abeilles", "tartine"],
+          "conseil": "Raconte tes ruches en une phrase, puis propose aux passants de goûter le miel à la cuillère."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "criee_fleurs",
+    "activite": "criee",
+    "titre": "Les fleurs de la fête des mères",
+    "contenu": {
+      "version": 1,
+      "accroche": "Dimanche matin, et des passants pressés qui n'ont pas encore de fleurs.",
+      "situation": "C'est la fête des mères. Ta tante t'a confié son étal de fleurs pour la matinée : pivoines, roses, petits bouquets à 15 €. Les passants pressés cherchent une idée de cadeau pour midi.",
+      "decor": {
+        "cle": "marche",
+        "options": {},
+        "distribution": [{ "personnage": "toi", "place": "vendeur" }],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "tenir",
+          "consigne": "Arrête ceux qui n'ont rien prévu. Dis ce que tu proposes et à quel prix.",
+          "sujet": "Des bouquets pour la fête des mères, dès 15 €",
+          "duree_s": 30,
+          "objectif": 0.6,
+          "mots_imposes": ["pivoines", "maman"],
+          "conseil": "Pose une question directe aux passants, « Vous avez vos fleurs pour ce midi ? », puis donne ton prix."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "criee_gateaux",
+    "activite": "criee",
+    "titre": "Les gâteaux de la classe de mer",
+    "contenu": {
+      "version": 1,
+      "accroche": "Des gâteaux faits maison pour payer le voyage des CM2.",
+      "situation": "Les parents de l'école ont fait des gâteaux pour financer la classe de mer des CM2. Ce samedi, tu tiens la table devant la halle du marché : la part à 1,50 €, le gâteau entier à 10 €.",
+      "decor": {
+        "cle": "marche",
+        "options": {},
+        "distribution": [{ "personnage": "toi", "place": "vendeur" }],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "tenir",
+          "consigne": "Dis pour qui tu vends, ce qu'il y a sur la table et combien ça coûte.",
+          "sujet": "Des gâteaux faits maison pour la classe de mer des CM2",
+          "duree_s": 30,
+          "objectif": 0.55,
+          "mots_imposes": ["fondant", "voyage"],
+          "conseil": "Ouvre sur les enfants qui partent à la mer, puis annonce le prix de la part."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "marchander_fauteuil",
+    "activite": "marchander",
+    "titre": "Le fauteuil de Mme Leroy",
+    "contenu": {
+      "version": 1,
+      "accroche": "Un fauteuil des années 60 à 180 €. Ton budget s'arrête à 130 €.",
+      "situation": "Au marché aux puces, un fauteuil des années 60 te plaît chez Mme Leroy : 180 € sur l'étiquette. Le velours est taché sur un accoudoir et un pied bouge un peu. Ton budget s'arrête à 130 €.",
+      "decor": {
+        "cle": "marche",
+        "options": {},
+        "distribution": [
+          { "personnage": "brocanteuse", "place": "vendeur" },
+          { "personnage": "toi", "place": "client" }
+        ],
+        "vue": "client"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Reste aimable et appuie-toi sur les défauts que tu as vus.",
+          "avec": "brocanteuse",
+          "objectif": "Repars avec le fauteuil pour 130 € au plus.",
+          "ouverture": "Vous avez l'œil, ce fauteuil vient de chez un vieux notaire d'Angers. Asseyez-vous, essayez-le.",
+          "coulisses": "Mme Leroy, brocanteuse depuis trente ans. Elle a eu le fauteuil pour 60 € dans une succession, l'affiche à 180 € et descend jusqu'à 120 €. Elle l'a depuis deux mois et le recharger seule dans sa camionnette l'épuise, ce qu'elle avoue si on le lui demande. Elle défend son prix par l'histoire de l'objet. Elle baisse par paliers de 10 à 20 € quand on lui montre poliment un défaut précis (la tache, le pied qui bouge, le prix d'un retapissage), qu'on paie en espèces ou qu'on l'emporte tout de suite. Elle se ferme si on dénigre tout l'objet, si on propose moins de 80 € d'entrée ou si on la flatte.",
+          "reussite": "Mme Leroy accepte clairement de vendre le fauteuil pour 130 € ou moins (par exemple « d'accord pour 125 » ou « allez, 130 et il est à vous »).",
+          "tours_max": 6,
+          "conseil": "Montre un défaut précis, puis propose un prix rond avec une raison : « 120 €, je paie et je l'emporte. »"
+        }
+      ]
+    }
+  },
+  {
+    "cle": "marchander_velo",
+    "activite": "marchander",
+    "titre": "Le vélo d'Yvon",
+    "contenu": {
+      "version": 1,
+      "accroche": "Un vélo de ville révisé à 180 €, aux pneus lisses, sans antivol.",
+      "situation": "Tu cherches un vélo pour aller au travail. Au marché du dimanche, Yvon vend un vélo de ville révisé à 180 €. Les pneus sont lisses et il n'y a pas d'antivol. Tu as 160 € pour le tout.",
+      "decor": {
+        "cle": "marche",
+        "options": {},
+        "distribution": [
+          { "personnage": "yvon_le_bihan", "place": "vendeur" },
+          { "personnage": "toi", "place": "client" }
+        ],
+        "vue": "client"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Intéresse-toi au vélo avant de parler prix.",
+          "avec": "yvon_le_bihan",
+          "objectif": "Repars avec le vélo et un antivol pour 160 € en tout.",
+          "ouverture": "Il est beau, hein ? Je l'ai révisé moi-même cette semaine : freins, câbles, chaîne. Vous roulez beaucoup ?",
+          "coulisses": "Yvon, ancien mécanicien, révise lui-même les vélos qu'il vend. Il a payé celui-ci 70 €. Un antivol neuf lui coûte 15 €. Il descend jusqu'à 150 € antivol compris, jamais plus bas. Si on lui demande ce qu'il a changé ou si on regarde les freins, il parle volontiers et devient plus souple. Il cède si on lui montre les pneus lisses (deux pneus neufs, environ 40 € posés), si on propose un prix rond pour le vélo et l'antivol ensemble, et si on paie maintenant. Il se ferme si on dit qu'on trouve mieux sur internet, si on marchande sèchement ou si on critique son travail sans l'avoir regardé.",
+          "reussite": "Yvon accepte clairement de vendre le vélo avec un antivol pour 160 € ou moins au total.",
+          "tours_max": 6,
+          "conseil": "Parle des pneus lisses, puis propose un seul prix rond pour le vélo et l'antivol ensemble."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "marchander_vinyles",
+    "activite": "marchander",
+    "titre": "Le bac de vinyles",
+    "contenu": {
+      "version": 1,
+      "accroche": "Quarante vinyles à 3 € pièce. Tu veux tout le bac.",
+      "situation": "Tu viens d'installer une platine dans ton salon. Chez Malik, un bac de quarante vinyles des années 70 et 80 : 3 € pièce, soit 120 €. Quelques pochettes sont déchirées et deux albums sont en double.",
+      "decor": {
+        "cle": "marche",
+        "options": {},
+        "distribution": [
+          { "personnage": "malik_benamar", "place": "vendeur" },
+          { "personnage": "toi", "place": "client" }
+        ],
+        "vue": "client"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Parle musique avec Malik avant de proposer un prix pour le bac entier.",
+          "avec": "malik_benamar",
+          "objectif": "Prends tout le bac pour 80 € au plus.",
+          "ouverture": "Vous fouillez dans le bon bac ! Il y a du Véronique Sanson là-dedans, et un Bashung en très bon état.",
+          "coulisses": "Malik, disquaire passionné. Le bac lui a coûté 40 € dans un vide-grenier et il veut au moins 75 € pour le tout. Il aime qu'on lui parle de musique : si la personne dit ce qu'elle aime écouter ou pourquoi elle se met au vinyle, il devient généreux. Il baisse si on prend tout le bac d'un coup, si on lui montre les pochettes déchirées et les doublons, si on paie en espèces. Il se vexe et remonte son prix si on traite ses disques comme un tas de vieilleries, si on marchande disque par disque ou si on annonce qu'on va les revendre.",
+          "reussite": "Malik accepte clairement de céder les quarante vinyles pour 80 € ou moins.",
+          "tours_max": 5,
+          "conseil": "Dis pourquoi tu veux ces disques, puis propose un prix pour le lot en citant les pochettes abîmées."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "marchander_tomates",
+    "activite": "marchander",
+    "titre": "Les tomates du gaspacho",
+    "contenu": {
+      "version": 1,
+      "accroche": "Dix kilos de tomates pour un gaspacho, et le marché qui ferme.",
+      "situation": "Ce soir, tu fais un gaspacho pour les trente invités de l'anniversaire de ton frère. Il te faut dix kilos de tomates. Il est 12 h 45, le marché ferme à 13 h, et Mamadou les affiche à 3,50 € le kilo.",
+      "decor": {
+        "cle": "marche",
+        "options": {},
+        "distribution": [
+          { "personnage": "mamadou", "place": "vendeur" },
+          { "personnage": "toi", "place": "client" }
+        ],
+        "vue": "client"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Explique à Mamadou ce que tu vas faire de ses tomates.",
+          "avec": "mamadou",
+          "objectif": "Obtiens les dix kilos de tomates pour 25 € au plus.",
+          "ouverture": "Ah, voilà quelqu'un qui a faim ! Qu'est-ce que je vous mets ?",
+          "coulisses": "Mamadou, primeur rieur, aime les clients qui discutent. Ses belles tomates sont à 3,50 € le kilo, il descend à 3 € pour une grosse quantité. Sous l'étal, il a une cagette de dix kilos de tomates très mûres qui ne tiendront pas jusqu'à mardi : il la cède à 20 € s'il comprend qu'elles serviront à un gaspacho ou une sauce, et la propose lui-même si on lui explique le projet. Il fait un geste si on parle de la fin du marché, si on promet de revenir ou si on plaisante avec lui. Il se ferme si on exige un prix sans rien expliquer ou si on dit que ses tomates sont mauvaises.",
+          "reussite": "Mamadou accepte clairement de vendre environ dix kilos de tomates, ou une cagette de dix kilos, pour 25 € ou moins.",
+          "tours_max": 5,
+          "conseil": "Dis à quoi serviront les tomates : pour un gaspacho, un primeur te propose volontiers les plus mûres."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "marchander_lampe",
+    "activite": "marchander",
+    "titre": "La lampe fêlée",
+    "contenu": {
+      "version": 1,
+      "accroche": "Une jolie lampe à 90 €, et une fêlure que M. Wojcik n'a pas signalée.",
+      "situation": "Chez M. Wojcik, une lampe en laiton avec un globe en opaline te plaît : 90 €. En la tournant, tu vois une fêlure de trois centimètres au dos du globe. Le fil électrique est gainé de tissu, à l'ancienne.",
+      "decor": {
+        "cle": "marche",
+        "options": {},
+        "distribution": [
+          { "personnage": "henri_wojcik", "place": "vendeur" },
+          { "personnage": "toi", "place": "client" }
+        ],
+        "vue": "client"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Montre la fêlure à M. Wojcik sans l'accuser.",
+          "avec": "henri_wojcik",
+          "objectif": "Obtiens la lampe pour 60 € au plus.",
+          "ouverture": "Belle pièce, n'est-ce pas ? Laiton des années 30, globe en opaline d'origine. Elle marche, je l'ai branchée ce matin.",
+          "coulisses": "M. Wojcik, brocanteur honnête et méticuleux. Il n'avait pas vu la fêlure. Il affiche 90 € et descend jusqu'à 55 €. Quand on lui montre la fêlure poliment, il la reconnaît et baisse de lui-même à 70 €. Il va plus bas si la personne ajoute un argument précis : un globe de remplacement coûte environ 30 €, le fil gainé de tissu est à refaire par prudence, elle paie tout de suite. Il se raidit et campe sur 80 € si on l'accuse d'avoir caché le défaut ou si on dit que la lampe ne vaut rien.",
+          "reussite": "M. Wojcik accepte clairement de vendre la lampe pour 60 € ou moins.",
+          "tours_max": 5,
+          "conseil": "Montre la fêlure comme une découverte, puis chiffre ce qu'elle te coûtera à réparer."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "bon_argument_primeur",
+    "activite": "bon_argument",
+    "titre": "L'étal de Mamadou",
+    "contenu": {
+      "version": 1,
+      "accroche": "Mamadou te confie son étal le temps de décharger le camion.",
+      "situation": "Samedi, 9 h. Mamadou décharge son camion et te laisse l'étal un quart d'heure. Trois clients arrivent l'un après l'autre.",
+      "decor": {
+        "cle": "marche",
+        "options": {},
+        "distribution": [{ "personnage": "toi", "place": "vendeur" }],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "Pour chaque client, choisis la phrase qui le fera acheter.",
+          "manches": [
+            {
+              "question": "Un monsieur âgé, qui vit seul, hésite devant les melons.",
+              "options": [
+                { "texte": "« Je vous en coupe un en deux, vous prenez la moitié. »", "juste": true, "explication": "Seul, il ne finira pas un melon entier : la moitié lève ce qui le retient." },
+                { "texte": "« Ce sont les meilleurs melons de la saison. »", "juste": false, "explication": "La qualité ne répond pas à son hésitation, qui tient à la quantité." },
+                { "texte": "« Deux melons pour 5 €, c'est une affaire. »", "juste": false, "explication": "Deux melons pour une personne seule, c'est encore plus à jeter." }
+              ]
+            },
+            {
+              "question": "Une jeune mère, une poussette à la main, regarde sa montre toutes les dix secondes.",
+              "options": [
+                { "texte": "« J'ai des sacs de soupe tout prêts : poireaux, carottes, pommes de terre, 4 €. »", "juste": true, "explication": "Elle est pressée : un sac déjà prêt lui évite de choisir." },
+                { "texte": "« Prenez le temps de goûter cette pomme. »", "juste": false, "explication": "C'est justement le temps qui lui manque." },
+                { "texte": "« Tout vient d'un maraîcher à vingt kilomètres d'ici. »", "juste": false, "explication": "Un bon argument en général, sans rapport avec ce qui la presse." }
+              ]
+            },
+            {
+              "question": "Un cuisinier de restaurant compare le prix des courgettes, carnet en main.",
+              "options": [
+                { "texte": "« À partir de dix kilos, je vous les fais à 1,80 € le kilo. »", "juste": true, "explication": "Un professionnel achète en volume : un prix selon la quantité, c'est ce qu'il note dans son carnet." },
+                { "texte": "« Regardez-moi ces couleurs, elles sont superbes. »", "juste": false, "explication": "Il compare des chiffres, et un compliment sur l'aspect ne pèse rien dans son carnet." },
+                { "texte": "« C'est une variété ancienne, très parfumée. »", "juste": false, "explication": "Un argument de goût, quand il cherche un prix à comparer." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "bon_argument_fromages",
+    "activite": "bon_argument",
+    "titre": "Le stand de fromages",
+    "contenu": {
+      "version": 1,
+      "accroche": "Gaëlle est partie chercher de la monnaie. Trois clients attendent devant ses fromages.",
+      "situation": "Gaëlle, la fromagère du marché, est partie chercher de la monnaie à la banque. Tu gardes son stand, et trois clients se présentent.",
+      "decor": {
+        "cle": "marche",
+        "options": {},
+        "distribution": [{ "personnage": "toi", "place": "vendeur" }],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "Pour chaque client, choisis la phrase qui le fera acheter.",
+          "manches": [
+            {
+              "question": "Un couple prépare un plateau de fromages pour huit amis, ce soir.",
+              "options": [
+                { "texte": "« Je vous compose un plateau pour huit : une pâte molle, une pâte dure, un bleu. »", "juste": true, "explication": "Ils reçoivent ce soir : tu choisis pour eux la variété et la quantité." },
+                { "texte": "« Ce saint-nectaire a été affiné huit semaines en cave. »", "juste": false, "explication": "Un détail de connaisseur, qui ne les aide pas à composer leur plateau." },
+                { "texte": "« Le brie est en promotion cette semaine. »", "juste": false, "explication": "Un seul fromage en promotion ne fait pas un plateau pour huit." }
+              ]
+            },
+            {
+              "question": "Un randonneur cherche un fromage pour son pique-nique en montagne.",
+              "options": [
+                { "texte": "« Prenez un morceau de comté : une pâte dure tient une journée dans le sac. »", "juste": true, "explication": "Il pense au transport, et une pâte dure tient sans frigo jusqu'au déjeuner." },
+                { "texte": "« Ce camembert est à point, il coule parfaitement. »", "juste": false, "explication": "Un fromage qui coule, c'est ce qu'il veut le moins dans son sac." },
+                { "texte": "« C'est le fromage préféré de mes clients. »", "juste": false, "explication": "Le goût des autres ne dit rien de la tenue dans un sac à dos." }
+              ]
+            },
+            {
+              "question": "Une étudiante veut « un bon fromage » avec 5 € en poche.",
+              "options": [
+                { "texte": "« Pour 5 €, je vous coupe un beau morceau de tomme de Savoie. »", "juste": true, "explication": "Elle a un budget précis : tu lui dis ce qu'elle aura pour cette somme." },
+                { "texte": "« Le beaufort d'alpage est exceptionnel, 40 € le kilo. »", "juste": false, "explication": "Excellent fromage, bien au-dessus de son budget." },
+                { "texte": "« Goûtez un peu de tout, puis on verra. »", "juste": false, "explication": "Elle repart avec des dégustations et sans savoir quoi acheter pour 5 €." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "bon_argument_fleurs",
+    "activite": "bon_argument",
+    "titre": "L'étal de fleurs",
+    "contenu": {
+      "version": 1,
+      "accroche": "Rose part livrer un bouquet de mariage et te laisse son étal de fleurs.",
+      "situation": "Rose, la fleuriste du marché, part livrer un bouquet de mariage. Elle te laisse son étal une demi-heure. Trois clients arrivent, et aucun ne cherche la même chose.",
+      "decor": {
+        "cle": "marche",
+        "options": {},
+        "distribution": [{ "personnage": "toi", "place": "vendeur" }],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "Pour chaque client, choisis la phrase qui le fera acheter.",
+          "manches": [
+            {
+              "question": "Une dame âgée veut des fleurs qui tiennent longtemps sur sa table.",
+              "options": [
+                { "texte": "« Les alstroemerias tiennent deux semaines en vase. »", "juste": true, "explication": "Elle demande de la durée : tu lui donnes la fleur qui dure, avec le chiffre." },
+                { "texte": "« Ces pivoines sont magnifiques, elles s'ouvrent en deux jours. »", "juste": false, "explication": "Superbes, et fanées en moins d'une semaine : l'inverse de sa demande." },
+                { "texte": "« Les roses sont à 1 € pièce aujourd'hui. »", "juste": false, "explication": "Elle parle de durée, et le prix ne répond pas à sa question." }
+              ]
+            },
+            {
+              "question": "Un garçon de quinze ans, 10 € en poche, cherche un cadeau pour la fête des mères.",
+              "options": [
+                { "texte": "« Avec 10 €, je te fais un petit bouquet de saison, emballé avec un ruban. »", "juste": true, "explication": "Il a un budget fixe : tu lui montres ce qu'il obtient avec, prêt à offrir." },
+                { "texte": "« Nos compositions commencent à 35 €. »", "juste": false, "explication": "Tu lui annonces ce qu'il ne peut pas payer, et il repart." },
+                { "texte": "« Une plante, ça dure plus longtemps, tu sais. »", "juste": false, "explication": "Tu discutes son idée au lieu de l'aider à la réaliser." }
+              ]
+            },
+            {
+              "question": "Un étudiant veut une plante pour sa chambre, qui donne sur une cour sombre.",
+              "options": [
+                { "texte": "« Le pothos supporte l'ombre et se contente d'un arrosage par semaine. »", "juste": true, "explication": "Son problème, c'est la lumière : tu lui donnes la plante qui s'en passe." },
+                { "texte": "« Ce cactus ne demande presque pas d'eau. »", "juste": false, "explication": "Un cactus réclame du soleil, justement ce qui manque à sa chambre." },
+                { "texte": "« Les orchidées sont très à la mode. »", "juste": false, "explication": "Une orchidée a besoin de lumière, et la mode ne règle pas son problème." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "bon_argument_brocante",
+    "activite": "bon_argument",
+    "titre": "Le stand de brocante",
+    "contenu": {
+      "version": 1,
+      "accroche": "Mme Leroy part prendre un café et te confie son stand de brocante.",
+      "situation": "Dimanche matin, Mme Leroy part prendre un café et te confie son stand. Trois clients s'arrêtent, chacun devant un objet différent.",
+      "decor": {
+        "cle": "marche",
+        "options": {},
+        "distribution": [{ "personnage": "toi", "place": "vendeur" }],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "Pour chaque client, choisis la phrase qui le fera acheter.",
+          "manches": [
+            {
+              "question": "Un jeune couple meuble son premier appartement avec un petit budget.",
+              "options": [
+                { "texte": "« La table et ses quatre chaises, je vous fais le tout à 90 €. »", "juste": true, "explication": "Ils ont une pièce entière à meubler : un lot à prix rond la règle d'un coup." },
+                { "texte": "« Cette commode est d'époque, une vraie pièce de collection. »", "juste": false, "explication": "Une pièce de collection, quand ils cherchent d'abord de quoi s'asseoir et manger." },
+                { "texte": "« Revenez dimanche prochain, j'aurai du nouveau. »", "juste": false, "explication": "Ils sont prêts à acheter aujourd'hui, et tu les envoies ailleurs." }
+              ]
+            },
+            {
+              "question": "Un collectionneur retourne une tasse pour lire la marque dessous.",
+              "options": [
+                { "texte": "« Porcelaine de Limoges, le tampon date des années 30. »", "juste": true, "explication": "Il cherche l'origine et l'époque : tu lui donnes les deux." },
+                { "texte": "« Elle est jolie, non ? »", "juste": false, "explication": "Un collectionneur décide sur des faits, et un avis ne lui apprend rien." },
+                { "texte": "« Je vous fais les six tasses pour 20 €. »", "juste": false, "explication": "Il examine une pièce, et un prix de lot ne répond pas à ce qu'il cherche." }
+              ]
+            },
+            {
+              "question": "Une dame cherche un cadeau pour son petit-fils, qui se met à la photo.",
+              "options": [
+                { "texte": "« Cet appareil argentique marche, j'ai fait développer une pellicule d'essai. »", "juste": true, "explication": "Pour un cadeau, elle doit être sûre qu'il fonctionne, et tu le lui prouves." },
+                { "texte": "« Les jeunes adorent le vintage en ce moment. »", "juste": false, "explication": "Une généralité sur les jeunes ne lui dit rien de l'appareil." },
+                { "texte": "« Il a plus de cinquante ans, c'est une pièce rare. »", "juste": false, "explication": "L'âge de l'appareil ne dit pas s'il marche." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  }
+]

@@ -14,6 +14,7 @@ import { WebSocketServer } from 'ws'
 import type { Config, Processus } from './config.js'
 import type { Canal, Conduite } from './debat/index.js'
 import type { Logger } from './log.js'
+import { routesVille, type DependancesVille } from './ville/routes.js'
 
 /** Routes of apps/web that the browser may open directly: each one is answered with the page. */
 export const CHEMINS_WEB = ['/duel/:jeton', '/confidentialite', '/conditions'] as const
@@ -63,8 +64,13 @@ export function creerApplication(
   debat?: DependancesDebat,
   dossierAdmin?: string,
   assistant?: DependancesAssistant,
+  ville?: DependancesVille,
 ): Hono {
   const app = new Hono()
+
+  // La Ville: the judge of phrases, the characters' replies, the spoken lines, « Ton vrai
+  // rendez-vous » (src/ville/routes.ts). Absent without a database or an OpenAI key.
+  if (processus === 'temps-reel' && ville) routesVille(app, ville)
 
   // Rebecca's assistant: her voice or her text in, a draft out (path rules, exercises, the
   // grid). Nothing is written here; the admin saves what she keeps, under its own row-level
@@ -241,6 +247,7 @@ export function demarrerHttp(
   log: Logger,
   debat?: DependancesDebat,
   assistant?: DependancesAssistant,
+  ville?: DependancesVille,
 ): ServeurHttp {
   const app = creerApplication(
     config.processus,
@@ -248,6 +255,7 @@ export function demarrerHttp(
     debat,
     config.dossierAdmin,
     assistant,
+    ville,
   )
   const wss = new WebSocketServer({ noServer: true })
   // ws types `options.noServer` as `boolean | undefined`; Hono wants `noServer?: boolean`. Same

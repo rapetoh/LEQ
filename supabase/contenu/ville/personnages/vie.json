@@ -1,0 +1,204 @@
+[
+  {
+    "cle": "yasmine_belkacem",
+    "nom": "Yasmine",
+    "role": "Ton amie de fac, qui fête ses 30 ans",
+    "voix": "coral",
+    "apparence": {
+      "peau": "#c98b62",
+      "cheveux": { "style": "long", "couleur": "#231c1a" },
+      "tenue": "chemise",
+      "haut": "#FFBD59",
+      "bas": "#26334f",
+      "levres": "#8a4a42"
+    },
+    "caractere": "Rieuse et franche, se souvient de tout, pleure à chaque discours."
+  },
+  {
+    "cle": "alain_riviere",
+    "nom": "Alain Rivière",
+    "role": "Imprimeur, part à la retraite",
+    "voix": "alloy",
+    "apparence": {
+      "peau": "#f6d3b8",
+      "cheveux": { "style": "court", "couleur": "#a7a2a0" },
+      "tenue": "pull",
+      "haut": "#e9dcc4",
+      "bas": "#4a3b2f",
+      "lunettes": "#5b4a35",
+      "barbe": true,
+      "sourcils": "doux"
+    },
+    "caractere": "Discret et patient, bricoleur, fuit les compliments par une plaisanterie."
+  },
+  {
+    "cle": "joseph_celestin",
+    "nom": "Joseph Célestin",
+    "role": "Ton grand-père, qui fête ses 80 ans",
+    "voix": "fable",
+    "apparence": {
+      "peau": "#5a321d",
+      "cheveux": { "style": "chauve", "couleur": "#a7a2a0" },
+      "tenue": "tailleur",
+      "haut": "#2b3550",
+      "bas": "#2b3550",
+      "cravate": "#f2c14e",
+      "barbe": true,
+      "sourcils": "doux"
+    },
+    "caractere": "Grand-père malicieux, arrivé de Martinique à vingt ans, champion des dominos du dimanche."
+  },
+  {
+    "cle": "bakary_traore",
+    "nom": "Bakary Traoré",
+    "role": "Entraîneur de ton équipe de volley",
+    "voix": "ash",
+    "apparence": {
+      "peau": "#7a4528",
+      "cheveux": { "style": "court", "couleur": "#231c1a" },
+      "tenue": "pull",
+      "haut": "#114DA8",
+      "bas": "#24324f"
+    },
+    "caractere": "Entraîneur exigeant et chaleureux, note tout dans un carnet, parle peu et juste."
+  },
+  {
+    "cle": "clement_fabre",
+    "nom": "Clément Fabre",
+    "role": "Ton ami, ancien banquier devenu boulanger",
+    "voix": "echo",
+    "apparence": {
+      "peau": "#e9b48f",
+      "cheveux": { "style": "court", "couleur": "#7a5034" },
+      "tenue": "chemise",
+      "haut": "#e9dcc4",
+      "bas": "#33415c",
+      "barbe": true
+    },
+    "caractere": "Fier de son nouveau métier et un peu gêné qu'on parle de lui."
+  },
+  {
+    "cle": "chloe_bernard",
+    "nom": "Chloé Bernard",
+    "role": "Ton amie depuis le lycée, la mariée",
+    "voix": "shimmer",
+    "apparence": {
+      "peau": "#f6d3b8",
+      "cheveux": { "style": "long", "couleur": "#d9ab62" },
+      "tenue": "tailleur",
+      "haut": "#f4efe6",
+      "bas": "#f4efe6",
+      "revers": "#d8d0c4"
+    },
+    "caractere": "Organisée, sentimentale, prépare une liste pour tout."
+  },
+  {
+    "cle": "awa_ndiaye",
+    "nom": "Awa Ndiaye",
+    "role": "Épouse de Chloé",
+    "voix": "nova",
+    "apparence": {
+      "peau": "#5a321d",
+      "cheveux": { "style": "tresses", "couleur": "#231c1a" },
+      "tenue": "tailleur",
+      "haut": "#f4efe6",
+      "bas": "#f4efe6",
+      "revers": "#FFBD59"
+    },
+    "caractere": "Calme, drôle à froid, adore danser."
+  },
+  {
+    "cle": "lucas_morel",
+    "nom": "Lucas Morel",
+    "role": "Ton petit frère, le marié",
+    "voix": "verse",
+    "apparence": {
+      "peau": "#e9b48f",
+      "cheveux": { "style": "court", "couleur": "#4a2f22" },
+      "tenue": "tailleur",
+      "haut": "#24324f",
+      "bas": "#24324f",
+      "cravate": "#86c3ec"
+    },
+    "caractere": "Petit frère blagueur, inquiet de ce que tu vas raconter sur lui."
+  },
+  {
+    "cle": "manon_morel",
+    "nom": "Manon Morel",
+    "role": "Épouse de Lucas",
+    "voix": "coral",
+    "apparence": {
+      "peau": "#e9b48f",
+      "cheveux": { "style": "chignon", "couleur": "#7a5034" },
+      "tenue": "tailleur",
+      "haut": "#f4efe6",
+      "bas": "#f4efe6",
+      "revers": "#e9dcc4"
+    },
+    "caractere": "Grimpeuse, directe, a appris à Lucas à arriver à l'heure."
+  },
+  {
+    "cle": "kenji_mori",
+    "nom": "Kenji Mori",
+    "role": "Ton ami depuis ton premier travail, le marié",
+    "voix": "alloy",
+    "apparence": {
+      "peau": "#f6d3b8",
+      "cheveux": { "style": "plaque", "couleur": "#231c1a" },
+      "tenue": "tailleur",
+      "haut": "#3b3a44",
+      "bas": "#3b3a44",
+      "cravate": "#FF5E01",
+      "lunettes": "#1b1c22"
+    },
+    "caractere": "Méthodique, tendre, fait un tableau pour tout organiser."
+  },
+  {
+    "cle": "thibault_le_gall",
+    "nom": "Thibault Le Gall",
+    "role": "Époux de Kenji",
+    "voix": "onyx",
+    "apparence": {
+      "peau": "#f6d3b8",
+      "cheveux": { "style": "court", "couleur": "#d9ab62" },
+      "tenue": "tailleur",
+      "haut": "#2b3550",
+      "bas": "#2b3550",
+      "cravate": "#86c06a",
+      "barbe": true
+    },
+    "caractere": "Brestois spontané et rieur, n'a jamais fait une liste de sa vie."
+  },
+  {
+    "cle": "monique_faure",
+    "nom": "Monique Faure",
+    "role": "Ta tante, la mariée",
+    "voix": "sage",
+    "apparence": {
+      "peau": "#e9b48f",
+      "cheveux": { "style": "court", "couleur": "#a7a2a0" },
+      "tenue": "tailleur",
+      "haut": "#c96f8a",
+      "bas": "#c96f8a",
+      "revers": "#f4efe6",
+      "lunettes": "#7a3b52"
+    },
+    "caractere": "Tante énergique, randonneuse, a retrouvé le goût des projets."
+  },
+  {
+    "cle": "gerard_blanc",
+    "nom": "Gérard Blanc",
+    "role": "Époux de Monique",
+    "voix": "ballad",
+    "apparence": {
+      "peau": "#f6d3b8",
+      "cheveux": { "style": "chauve", "couleur": "#a7a2a0" },
+      "tenue": "tailleur",
+      "haut": "#4a3b2f",
+      "bas": "#4a3b2f",
+      "cravate": "#e33b3b",
+      "sourcils": "doux"
+    },
+    "caractere": "Randonneur timide et attentionné, ému de faire partie d'une nouvelle famille."
+  }
+]

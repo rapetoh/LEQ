@@ -1,0 +1,687 @@
+// A scene of La Ville, from its situation to its result (docs/VILLE.md). The 3D decor plays behind;
+// the steps play over it one after the other, each with its own brief; the last judged step
+// decides, as the judge or the crowd showed it. The play is written to the ledger, which pays the
+// first win at a difficulty and counts a spoken play for the streak.
+import { REGLAGES_RANG, RANGS, type Moment, type Rang } from '@leq/domaine'
+import type { Commande, Evenement } from '@leq/ville/protocole'
+import { useQueryClient } from '@tanstack/react-query'
+import { Redirect, useLocalSearchParams, useRouter } from 'expo-router'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import {
+  Linking,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
+} from 'react-native'
+import Animated, { FadeIn, ZoomIn } from 'react-native-reanimated'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
+
+import { useBarreEtatClaire } from '@/components/BarreEtat'
+import { Bouton } from '@/components/ui/Bouton'
+import { Icone } from '@/components/ui/Icone'
+import {
+  Feuille,
+  horloge,
+  LigneResultat,
+  Replique,
+  Surtitre,
+  Texte,
+  TitreFeuille,
+} from '@/components/ville/etapes/commun'
+import {
+  Etape,
+  type ContexteScene,
+  type EchecEtape,
+  type ResultatEtape,
+} from '@/components/ville/etapes'
+import { PageVille, type PageVilleRef } from '@/components/ville/PageVille'
+import { t } from '@/i18n/fr'
+import { fuseauDuTelephone } from '@/services/fuseau'
+import { nombreDecimal, nombreEntier } from '@/services/nombres'
+import { useSerie } from '@/services/progres'
+import { useSession } from '@/services/supabase'
+import {
+  enregistrerPartie,
+  useMaVille,
+  useMonPersonnage,
+  usePersonnages,
+  useScenario,
+  useScenariosActivite,
+  type ScenarioCharge,
+} from '@/services/ville/donnees'
+import {
+  commandeDecor,
+  dureeEstimeeS,
+  niveauMax,
+  nomNiveau,
+  Plateau,
+  scenarioParle,
+} from '@/services/ville/scene'
+import { FondSombre } from '@/theme/FondSombre'
+import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
+
+type Phase = 'intro' | 'etape' | 'echec' | 'resultat'
+
+export default function EcranScene() {
+  const { id } = useLocalSearchParams<{ id?: string }>()
+  const scenario = useScenario(typeof id === 'string' ? id : null)
+  const personnages = usePersonnages()
+  const moi = useMonPersonnage()
+  useBarreEtatClaire()
+
+  if (typeof id !== 'string') return <Redirect href="/(onglets)/ville" />
+  if (scenario.isError) return <Introuvable />
+  if (!scenario.data || !personnages.data || moi.isPending) return <Chargement />
+  return (
+    <Scene
+      scenario={scenario.data}
+      personnages={personnages.data}
+      moi={moi.data?.personnage ?? null}
+    />
+  )
+}
+
+function Chargement() {
+  return (
+    <View style={[styles.ecran, styles.centre]}>
+      <Text style={styles.chargement}>{t('ville.scene.chargement')}</Text>
+    </View>
+  )
+}
+
+function Introuvable() {
+  const router = useRouter()
+  return (
+    <FondSombre>
+      <View
+        style={[styles.ecran, styles.centre, { paddingHorizontal: espaces.xl, gap: espaces.m }]}
+      >
+        <Texte>{t('ville.scene.introuvable')}</Texte>
+        <Bouton libelle={t('ville.scene.retourVille')} onPress={() => router.back()} />
+      </View>
+    </FondSombre>
+  )
+}
+
+function Scene({
+  scenario,
+  personnages,
+  moi,
+}: {
+  scenario: ScenarioCharge
+  personnages: ContexteScene['personnages']
+  moi: ContexteScene['moi']
+}) {
+  const router = useRouter()
+  const insets = useSafeAreaInsets()
+  const { height } = useWindowDimensions()
+  const client = useQueryClient()
+  const { session } = useSession()
+  const ville = useMaVille()
+  const liste = useScenariosActivite(scenario.activiteId)
+  const serie = useSerie()
+
+  const page = useRef<PageVilleRef>(null)
+  const envoyer = useCallback((c: Commande) => page.current?.envoyer(c), [])
+  const [plateau] = useState(() => new Plateau())
+  useEffect(() => plateau.brancher(envoyer), [plateau, envoyer])
+  const contenu = scenario.contenu
+
+  const meilleur = liste.data?.find((s) => s.id === scenario.id)?.meilleur_rang ?? null
+  const plafond = niveauMax(meilleur)
+  const [rang, setRang] = useState<Rang>(1)
+  const [phase, setPhase] = useState<Phase>('intro')
+  const [index, setIndex] = useState(0)
+  const [manche, setManche] = useState(0)
+  const [echec, setEchec] = useState<EchecEtape | null>(null)
+  const [resultats, setResultats] = useState<ResultatEtape[]>([])
+  const resultatsRef = useRef<ResultatEtape[]>([])
+  const [decor, setDecor] = useState({ foule: 0, vues: [] as string[] })
+  const [enregistrement, setEnregistrement] = useState<
+    { etat: 'en_cours' } | { etat: 'fait'; points: number } | { etat: 'echec' }
+  >({ etat: 'en_cours' })
+  const [serieValidee, setSerieValidee] = useState(false)
+  const debut = useRef(0)
+
+  // The best difficulty is known once the list arrives: start the person where they left off.
+  const rangInitial = useRef(false)
+  useEffect(() => {
+    if (rangInitial.current || !liste.data) return
+    rangInitial.current = true
+    setRang(plafond)
+  }, [liste.data, plafond])
+
+  const activite = ville.data?.activites.find((a) => a.id === scenario.activiteId)
+  const lieu = ville.data?.lieux.find((l) => l.cle === activite?.lieu)
+
+  const monterDecor = useCallback(() => {
+    page.current?.envoyer(commandeDecor(contenu.decor, personnages, moi))
+  }, [contenu.decor, moi, personnages])
+
+  useEffect(() => {
+    monterDecor()
+    return () => {
+      void plateau.fermer()
+    }
+  }, [monterDecor, plateau])
+
+  const surEvenement = useCallback(
+    (e: Evenement) => {
+      if (e.type === 'decorPret' && e.decor === contenu.decor.cle)
+        setDecor({ foule: e.foule, vues: e.vues })
+    },
+    [contenu.decor.cle],
+  )
+
+  const nom = useCallback(
+    (cle: string) => (cle === 'toi' ? t('ville.scene.toi') : (personnages.get(cle)?.nom ?? cle)),
+    [personnages],
+  )
+
+  const ctx: ContexteScene = {
+    scenarioId: scenario.id,
+    rang,
+    plateau,
+    envoyer,
+    nom,
+    decor: contenu.decor,
+    personnages,
+    moi,
+    tailleFoule: decor.foule,
+    vues: decor.vues,
+    haut: insets.top + 56,
+    bas: insets.bottom,
+  }
+
+  const enregistrer = useCallback(
+    async (liste: ResultatEtape[]) => {
+      const uid = session?.user.id
+      if (!uid) return
+      setEnregistrement({ etat: 'en_cours' })
+      const jugees = liste.filter((r) => r.gagnee !== null)
+      const gagnee = jugees[jugees.length - 1]?.gagnee === true
+      const parlees = liste.filter((r) => r.mesures)
+      const moments: Moment[] = liste.flatMap((r) => r.moments).slice(0, 60)
+      try {
+        const { points } = await enregistrerPartie(
+          uid,
+          {
+            scenarioId: scenario.id,
+            activiteId: scenario.activiteId,
+            rang,
+            issue: gagnee ? 'gagnee' : 'perdue',
+            dureeS: (Date.now() - debut.current) / 1000,
+            mesures: {
+              duree_parole_s:
+                Math.round(parlees.reduce((s, r) => s + (r.mesures?.paroleS ?? 0), 0) * 10) / 10,
+              blancs: parlees.reduce((s, r) => s + (r.mesures?.blancs ?? 0), 0),
+              mots_par_minute:
+                parlees.map((r) => r.mesures?.motsParMinute ?? null).find((x) => x !== null) ??
+                null,
+              bequilles: parlees.reduce((s, r) => s + (r.mesures?.bequilles ?? 0), 0),
+            },
+            moments,
+            resultat: {
+              etapes: liste.map((r) => ({
+                mecanique: r.mecanique,
+                gagnee: r.gagnee,
+                ...r.resultat,
+              })),
+            },
+            parlee: liste.some((r) => r.parlee),
+            fuseau: fuseauDuTelephone() ?? 'Europe/Paris',
+          },
+          client,
+        )
+        setEnregistrement({ etat: 'fait', points })
+      } catch {
+        setEnregistrement({ etat: 'echec' })
+      }
+    },
+    [client, rang, scenario.activiteId, scenario.id, session?.user.id],
+  )
+
+  const surFin = useCallback(
+    (r: ResultatEtape) => {
+      const liste = [...resultatsRef.current, r]
+      resultatsRef.current = liste
+      setResultats(liste)
+      if (index + 1 < contenu.etapes.length) {
+        setTimeout(() => setIndex(index + 1), r.gagnee === null ? 0 : 450)
+        return
+      }
+      setSerieValidee(liste.some((x) => x.parlee) && serie.data?.validee_aujourdhui === false)
+      setPhase('resultat')
+      void enregistrer(liste)
+    },
+    [contenu.etapes.length, enregistrer, index, serie.data?.validee_aujourdhui],
+  )
+
+  const surEchec = useCallback((e: EchecEtape) => {
+    setEchec(e)
+    setPhase('echec')
+  }, [])
+
+  const jouer = (r: Rang) => {
+    setRang(r)
+    resultatsRef.current = []
+    setResultats([])
+    setIndex(0)
+    setManche((m) => m + 1)
+    setEchec(null)
+    debut.current = Date.now()
+    monterDecor()
+    setPhase('etape')
+  }
+
+  const reprendre = () => {
+    setEchec(null)
+    setManche((m) => m + 1)
+    setPhase('etape')
+  }
+
+  const quitter = () => {
+    plateau.arreter()
+    router.back()
+  }
+
+  const etape = contenu.etapes[index]
+
+  return (
+    <FondSombre>
+      <View style={styles.ecran}>
+        <PageVille
+          ref={page}
+          onEvenement={surEvenement}
+          interactif={false}
+          fond={couleurs.bleuNuit}
+          style={StyleSheet.absoluteFill}
+        />
+
+        <View style={[styles.barre, { top: insets.top + espaces.xs }]}>
+          <Pressable
+            onPress={quitter}
+            hitSlop={12}
+            style={styles.fermer}
+            accessibilityRole="button"
+            accessibilityLabel={t('commun.fermer')}
+          >
+            <Icone sf="xmark" material="close" taille={18} couleur={couleurs.blanc} />
+          </Pressable>
+          {phase === 'etape' && contenu.etapes.length > 1 ? (
+            <View style={styles.pastille}>
+              <Text style={styles.pastilleTexte}>
+                {t('ville.scene.etape', { i: index + 1, n: contenu.etapes.length })}
+              </Text>
+            </View>
+          ) : null}
+        </View>
+
+        {phase === 'intro' ? (
+          <Feuille bas={insets.bottom} style={{ maxHeight: Math.round(height * 0.8) }}>
+            <ScrollView contentContainerStyle={styles.defile} showsVerticalScrollIndicator={false}>
+              {activite && lieu ? <Surtitre>{`${lieu.nom} · ${activite.titre}`}</Surtitre> : null}
+              <TitreFeuille>{scenario.titre}</TitreFeuille>
+              <Texte>{contenu.situation}</Texte>
+              <View style={styles.niveaux}>
+                <Text style={styles.etiquette}>{t('ville.scene.difficulte').toUpperCase()}</Text>
+                <View style={styles.puces}>
+                  {RANGS.map((r) => {
+                    const ouvert = r <= plafond
+                    const choisi = r === rang
+                    return (
+                      <Pressable
+                        key={r}
+                        disabled={!ouvert}
+                        onPress={() => setRang(r)}
+                        accessibilityRole="button"
+                        accessibilityState={{ selected: choisi, disabled: !ouvert }}
+                        style={[
+                          styles.niveau,
+                          choisi && styles.niveauChoisi,
+                          !ouvert && styles.niveauFerme,
+                        ]}
+                      >
+                        {!ouvert ? (
+                          <Icone
+                            sf="lock.fill"
+                            material="lock"
+                            taille={11}
+                            couleur={couleurs.encre2}
+                          />
+                        ) : null}
+                        <Text style={[styles.niveauTexte, choisi && styles.niveauTexteChoisi]}>
+                          {nomNiveau(r)}
+                        </Text>
+                      </Pressable>
+                    )
+                  })}
+                </View>
+                {plafond < 4 ? (
+                  <Texte faible>
+                    {t('ville.scene.niveauFerme', { niveau: nomNiveau(plafond) })}
+                  </Texte>
+                ) : null}
+              </View>
+              <Meta parle={scenarioParle(contenu)} secondes={dureeEstimeeS(contenu, rang)} />
+            </ScrollView>
+            <Bouton libelle={t('ville.scene.jeMeLance')} onPress={() => jouer(rang)} relief />
+          </Feuille>
+        ) : null}
+
+        {phase === 'etape' && etape ? (
+          <Etape
+            key={`${manche}-${index}`}
+            etape={etape}
+            index={index}
+            ctx={ctx}
+            surFin={surFin}
+            surEchec={surEchec}
+          />
+        ) : null}
+
+        {phase === 'echec' && echec ? (
+          <Echec echec={echec} bas={insets.bottom} onReprendre={reprendre} onQuitter={quitter} />
+        ) : null}
+
+        {phase === 'resultat' ? (
+          <Resultat
+            resultats={resultats}
+            rang={rang}
+            enregistrement={enregistrement}
+            serieValidee={serieValidee}
+            nom={nom}
+            hauteur={Math.round(height * 0.84)}
+            bas={insets.bottom}
+            onRejouer={() => jouer(rang)}
+            onSuivant={rang < 4 ? () => jouer((rang + 1) as Rang) : null}
+            onQuitter={quitter}
+            onReessayer={() => void enregistrer(resultats)}
+          />
+        ) : null}
+      </View>
+    </FondSombre>
+  )
+}
+
+function Meta({ parle, secondes }: { parle: boolean; secondes: number }) {
+  const minutes = Math.round(secondes / 60)
+  return (
+    <View style={styles.meta}>
+      <Icone
+        sf={parle ? 'mic.fill' : 'hand.tap.fill'}
+        material={parle ? 'mic' : 'touch-app'}
+        taille={14}
+        couleur={couleurs.or}
+      />
+      <Text style={styles.metaTexte}>
+        {`${parle ? t('ville.scene.aVoixHaute') : t('ville.scene.sansParler')} · ${
+          minutes < 1 ? t('ville.scene.dureeCourte') : t('ville.scene.duree', { n: minutes })
+        }`}
+      </Text>
+    </View>
+  )
+}
+
+function Echec({
+  echec,
+  bas,
+  onReprendre,
+  onQuitter,
+}: {
+  echec: EchecEtape
+  bas: number
+  onReprendre: () => void
+  onQuitter: () => void
+}) {
+  const reglages = echec === 'micro' || echec === 'mots'
+  return (
+    <Feuille bas={bas}>
+      <Texte>
+        {echec === 'micro'
+          ? t('ville.scene.microRefuse')
+          : echec === 'mots'
+            ? t('ville.scene.motsRefuses')
+            : echec === 'interrompu'
+              ? t('ville.scene.interrompu')
+              : t('ville.scene.rienEntendu')}
+      </Texte>
+      {reglages ? (
+        <Bouton
+          libelle={t('ville.scene.ouvrirReglages')}
+          onPress={() => void Linking.openSettings()}
+        />
+      ) : (
+        <Bouton
+          libelle={echec === 'interrompu' ? t('ville.scene.reprendre') : t('ville.scene.rejouer')}
+          onPress={onReprendre}
+          relief
+        />
+      )}
+      <Bouton libelle={t('ville.scene.retourVille')} onPress={onQuitter} variante="texte" />
+    </Feuille>
+  )
+}
+
+function Resultat({
+  resultats,
+  rang,
+  enregistrement,
+  serieValidee,
+  nom,
+  hauteur,
+  bas,
+  onRejouer,
+  onSuivant,
+  onQuitter,
+  onReessayer,
+}: {
+  resultats: ResultatEtape[]
+  rang: Rang
+  enregistrement: { etat: 'en_cours' } | { etat: 'fait'; points: number } | { etat: 'echec' }
+  serieValidee: boolean
+  nom: (cle: string) => string
+  hauteur: number
+  bas: number
+  onRejouer: () => void
+  onSuivant: (() => void) | null
+  onQuitter: () => void
+  onReessayer: () => void
+}) {
+  const jugees = resultats.filter((r) => r.gagnee !== null)
+  const gagnee = jugees[jugees.length - 1]?.gagnee === true
+  const decision = [...resultats].reverse().find((r) => r.decision)?.decision
+  const conseil =
+    [...resultats].reverse().find((r) => r.gagnee === false && r.conseil)?.conseil ?? null
+  const lignes = jugees.flatMap((r) => r.lignes)
+  const blancMax = REGLAGES_RANG[rang].blancMaxS
+  const silences = resultats
+    .flatMap((r) => r.moments.filter((m) => m.genre === 'blanc'))
+    .map((m) => ({ t: m.t, duree: Number(m.detail ?? 0) }))
+    .filter((b) => b.duree > blancMax)
+    .sort((a, b) => b.duree - a.duree)
+    .slice(0, 2)
+  const parle = resultats.some((r) => r.parlee && r.gagnee !== null)
+
+  return (
+    <Feuille bas={bas} style={{ maxHeight: hauteur }}>
+      <ScrollView contentContainerStyle={styles.defile} showsVerticalScrollIndicator={false}>
+        <Animated.Text
+          entering={ZoomIn.delay(100).springify().damping(11)}
+          style={[styles.verdict, !gagnee && styles.verdictPerdu]}
+        >
+          {gagnee ? t('ville.resultat.gagne') : t('ville.resultat.perdu')}
+        </Animated.Text>
+        <View style={styles.recompenses}>
+          {enregistrement.etat === 'fait' && enregistrement.points > 0 ? (
+            <Animated.View
+              entering={ZoomIn.delay(500).springify()}
+              style={[styles.pilule, styles.piluleOr]}
+            >
+              <Icone sf="bolt.fill" material="bolt" taille={13} couleur={couleurs.bleuNuit} />
+              <Text style={styles.piluleTexteSombre}>
+                {t('ville.resultat.points', { n: nombreEntier(enregistrement.points) })}
+              </Text>
+            </Animated.View>
+          ) : null}
+          {enregistrement.etat === 'fait' && gagnee && enregistrement.points === 0 ? (
+            <View style={styles.pilule}>
+              <Text style={styles.piluleTexte}>
+                {t('ville.resultat.dejaGagnee', { niveau: nomNiveau(rang) })}
+              </Text>
+            </View>
+          ) : null}
+          {enregistrement.etat === 'fait' && serieValidee ? (
+            <Animated.View entering={ZoomIn.delay(650).springify()} style={styles.pilule}>
+              <Icone
+                sf="flame.fill"
+                material="local-fire-department"
+                taille={13}
+                couleur={couleurs.orangeSurNuit}
+              />
+              <Text style={styles.piluleTexte}>{t('ville.resultat.serie')}</Text>
+            </Animated.View>
+          ) : null}
+        </View>
+        {enregistrement.etat === 'echec' ? (
+          <Animated.View entering={FadeIn} style={styles.erreur}>
+            <Texte>{t('ville.resultat.enregistrementEchec')}</Texte>
+            <Bouton libelle={t('ville.scene.reessayer')} onPress={onReessayer} variante="nuit" />
+          </Animated.View>
+        ) : null}
+        {decision ? <Replique nom={nom(decision.par)} texte={decision.texte} /> : null}
+        {lignes.length > 0 ? (
+          <View style={styles.lignes}>
+            {lignes.map((l, i) => (
+              <LigneResultat key={i} ligne={l} />
+            ))}
+            {silences.map((b, i) => (
+              <LigneResultat
+                key={`s${i}`}
+                ligne={{
+                  texte: t('ville.resultat.silence', {
+                    temps: horloge(b.t),
+                    duree: nombreDecimal(b.duree),
+                  }),
+                  ok: false,
+                }}
+              />
+            ))}
+          </View>
+        ) : null}
+        {conseil ? (
+          <View style={styles.conseil}>
+            <Text style={styles.conseilTexte}>{conseil}</Text>
+          </View>
+        ) : null}
+        {parle ? <Text style={styles.automatique}>{t('ville.resultat.automatique')}</Text> : null}
+      </ScrollView>
+      {gagnee && onSuivant ? (
+        <>
+          <Bouton
+            libelle={t('ville.resultat.niveauSuivant', { niveau: nomNiveau((rang + 1) as Rang) })}
+            onPress={onSuivant}
+            relief
+          />
+          <Bouton libelle={t('ville.resultat.rejouer')} onPress={onRejouer} variante="texte" />
+        </>
+      ) : (
+        <>
+          <Bouton libelle={t('ville.resultat.rejouer')} onPress={onRejouer} relief />
+          <Bouton libelle={t('ville.resultat.retourVille')} onPress={onQuitter} variante="texte" />
+        </>
+      )}
+    </Feuille>
+  )
+}
+
+const styles = StyleSheet.create({
+  ecran: { flex: 1, backgroundColor: couleurs.bleuNuit },
+  centre: { alignItems: 'center', justifyContent: 'center' },
+  chargement: { fontFamily: polices.bold, fontSize: 15, color: couleurs.encre3 },
+  barre: {
+    position: 'absolute',
+    left: espaces.m,
+    right: espaces.m,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: espaces.s,
+    zIndex: 2,
+  },
+  fermer: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(2, 8, 23, 0.55)',
+  },
+  pastille: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: rayons.pilule,
+    backgroundColor: 'rgba(2, 8, 23, 0.55)',
+  },
+  pastilleTexte: { fontFamily: polices.extraBold, fontSize: 12, color: couleurs.blanc },
+  defile: { gap: espaces.s, paddingBottom: espaces.xs },
+  niveaux: { gap: 8, paddingTop: espaces.xs },
+  etiquette: {
+    fontFamily: polices.extraBold,
+    fontSize: 11,
+    letterSpacing: 1.2,
+    color: couleurs.or,
+  },
+  puces: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  niveau: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    paddingHorizontal: 14,
+    paddingVertical: 9,
+    borderRadius: rayons.pilule,
+    borderWidth: 1.5,
+    borderColor: 'rgba(255, 255, 255, 0.22)',
+  },
+  niveauChoisi: { backgroundColor: couleurs.or, borderColor: couleurs.or },
+  niveauFerme: { opacity: 0.45 },
+  niveauTexte: { fontFamily: polices.bold, fontSize: 14, color: couleurs.blanc },
+  niveauTexteChoisi: { color: couleurs.bleuNuit },
+  meta: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingTop: 4 },
+  metaTexte: { fontFamily: polices.bold, fontSize: 13, color: couleurs.encre3 },
+  verdict: {
+    fontFamily: polices.extraBold,
+    fontSize: 44,
+    lineHeight: 50,
+    textAlign: 'center',
+    color: couleurs.or,
+    letterSpacing: -0.8,
+  },
+  verdictPerdu: { color: '#FF8A9E' },
+  recompenses: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8 },
+  pilule: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: rayons.pilule,
+    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+  },
+  piluleOr: { backgroundColor: couleurs.or },
+  piluleTexte: { fontFamily: polices.bold, fontSize: 13, color: couleurs.blanc },
+  piluleTexteSombre: { fontFamily: polices.extraBold, fontSize: 13, color: couleurs.bleuNuit },
+  erreur: { gap: espaces.s },
+  lignes: { gap: 10, paddingVertical: espaces.xs },
+  conseil: {
+    borderRadius: rayons.l,
+    backgroundColor: 'rgba(255, 189, 89, 0.1)',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 189, 89, 0.35)',
+    padding: 14,
+  },
+  conseilTexte: { ...typographie.corpsFort, color: couleurs.blanc },
+  automatique: { ...typographie.petit, color: couleurs.encre2, textAlign: 'center' },
+})

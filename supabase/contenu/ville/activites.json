@@ -1,0 +1,59 @@
+[
+  { "cle": "plaider", "lieu": "tribunal", "titre": "Plaider", "description": "Prépare ton dossier, plaide, réponds à Rétor.", "mecanique": "plaider", "competences": ["Structure", "Tenue", "Démarrage"], "ordre": 1 },
+  { "cle": "juger", "lieu": "tribunal", "titre": "Juger", "description": "Écoute deux avocats, trouve ce qui ne tient pas, rends ta décision.", "mecanique": "juger", "competences": ["Structure"], "ordre": 2 },
+  { "cle": "temoin", "lieu": "tribunal", "titre": "Le témoin", "description": "Regarde la scène, puis réponds aux questions de Rétor.", "mecanique": "repondre", "competences": ["Démarrage", "Structure", "Tenue"], "ordre": 3 },
+
+  { "cle": "conversation", "lieu": "cafe", "titre": "La conversation", "description": "Discute avec Inès et obtiens ce que tu es venu·e chercher.", "mecanique": "dialoguer", "competences": ["Présence", "Démarrage"], "ordre": 1 },
+  { "cle": "raconte", "lieu": "cafe", "titre": "Raconte", "description": "Trois cartes tirées, une histoire en une minute.", "mecanique": "raconter", "competences": ["Structure", "Silences", "Voix"], "ordre": 2 },
+
+  { "cle": "echauffement", "lieu": "chez_toi", "titre": "L'échauffement", "description": "Deux minutes devant le miroir pour réveiller ta voix.", "mecanique": "echauffer", "competences": ["Articulation", "Souffle", "Voix"], "ordre": 1 },
+  { "cle": "presentation", "lieu": "chez_toi", "titre": "Parle-moi de toi", "description": "Ta présentation en 45 secondes, à refaire chaque semaine.", "mecanique": "improviser", "competences": ["Démarrage", "Structure", "Débit"], "ordre": 2 },
+
+  { "cle": "caisse", "lieu": "parc", "titre": "La caisse en bois", "description": "Monte sur la caisse et garde les passants autour de toi.", "mecanique": "tenir", "competences": ["Voix", "Silences", "Présence"], "ordre": 1 },
+
+  { "cle": "appel", "lieu": "telephone", "titre": "L'appel", "description": "Appelle, explique, et obtiens ce que tu veux sans t'énerver.", "mecanique": "dialoguer", "competences": ["Démarrage", "Structure", "Tenue"], "ordre": 1 },
+  { "cle": "rappel", "lieu": "telephone", "titre": "Le rappel du recruteur", "description": "Un numéro inconnu, trois questions, aucune préparation.", "mecanique": "repondre", "competences": ["Démarrage", "Structure"], "ordre": 2 },
+
+  { "cle": "criee", "lieu": "marche", "titre": "La criée", "description": "Vends en trente secondes : les passants s'arrêtent si ta voix porte.", "mecanique": "tenir", "competences": ["Voix", "Présence", "Démarrage"], "ordre": 1 },
+  { "cle": "marchander", "lieu": "marche", "titre": "Marchander", "description": "Obtiens le bon prix en restant aimable.", "mecanique": "dialoguer", "competences": ["Tenue", "Présence"], "ordre": 2 },
+  { "cle": "bon_argument", "lieu": "marche", "titre": "Le bon argument", "description": "Trois clients, trois arguments : trouve celui qui parle à chacun.", "mecanique": "choisir", "competences": ["Structure"], "ordre": 3 },
+
+  { "cle": "toast", "lieu": "salle_des_fetes", "titre": "Le toast", "description": "Raconte un souvenir et fais un vœu, verre levé, en 45 secondes.", "mecanique": "raconter", "competences": ["Structure", "Silences", "Présence"], "ordre": 1 },
+  { "cle": "temoin_mariage", "lieu": "salle_des_fetes", "titre": "Le discours du témoin", "description": "Deux minutes au mariage, une anecdote, une pause avant la chute.", "mecanique": "raconter", "competences": ["Structure", "Silences", "Voix"], "ordre": 2 },
+  { "cle": "plan_discours", "lieu": "salle_des_fetes", "titre": "Le plan du discours", "description": "Remets les six parties d'un discours dans l'ordre.", "mecanique": "ordonner", "competences": ["Structure"], "ordre": 3 },
+
+  { "cle": "sujet_surprise", "lieu": "theatre", "titre": "Le sujet surprise", "description": "Un mot tiré, dix secondes pour réfléchir, une minute sur scène.", "mecanique": "improviser", "competences": ["Démarrage", "Structure", "Tenue"], "ordre": 1 },
+  { "cle": "mots_imposes", "lieu": "theatre", "titre": "Les mots imposés", "description": "Trois mots à glisser dans une histoire.", "mecanique": "raconter", "competences": ["Structure", "Tenue"], "ordre": 2 },
+  { "cle": "fable", "lieu": "theatre", "titre": "La fable", "description": "Dis le texte avec ses pauses et sa mélodie.", "mecanique": "dire", "competences": ["Articulation", "Silences", "Voix"], "ordre": 3 },
+  { "cle": "bequilles", "lieu": "theatre", "titre": "Les béquilles", "description": "Écoute une répétition et touche chaque mot béquille.", "mecanique": "reperer", "competences": ["Débit"], "ordre": 4 },
+
+  { "cle": "flash", "lieu": "radio", "titre": "Le flash", "description": "Lis le bulletin et finis pile à l'heure.", "mecanique": "dire", "competences": ["Articulation", "Débit", "Silences"], "ordre": 1 },
+  { "cle": "chronique", "lieu": "radio", "titre": "La chronique", "description": "Une minute sur le sujet du jour.", "mecanique": "improviser", "competences": ["Structure", "Tenue", "Voix"], "ordre": 2 },
+  { "cle": "interview", "lieu": "radio", "titre": "L'interview", "description": "Pose les questions et fais raconter l'invitée.", "mecanique": "dialoguer", "competences": ["Présence", "Structure"], "ordre": 3 },
+  { "cle": "matinale", "lieu": "radio", "titre": "L'invité de la matinale", "description": "C'est toi l'invité·e : réponds court et clair.", "mecanique": "repondre", "competences": ["Démarrage", "Structure", "Débit"], "ordre": 4 },
+  { "cle": "montage", "lieu": "radio", "titre": "Le montage", "description": "Repère chaque béquille dans un enregistrement.", "mecanique": "reperer", "competences": ["Débit"], "ordre": 5 },
+
+  { "cle": "entretien", "lieu": "bureau", "titre": "L'entretien d'embauche", "description": "Réponds aux questions de la recruteuse, exemples à l'appui.", "mecanique": "repondre", "competences": ["Démarrage", "Structure", "Présence"], "ordre": 1 },
+  { "cle": "reunion", "lieu": "bureau", "titre": "La réunion du lundi", "description": "Ton projet en deux minutes, chiffres à l'appui.", "mecanique": "plaider", "competences": ["Structure", "Débit", "Tenue"], "ordre": 2 },
+  { "cle": "augmentation", "lieu": "bureau", "titre": "Demander une augmentation", "description": "Tes résultats face aux objections de Karim.", "mecanique": "plaider", "competences": ["Structure", "Tenue", "Présence"], "ordre": 3 },
+  { "cle": "recadrage", "lieu": "bureau", "titre": "Le recadrage", "description": "Dis ce qui ne va pas, sans casser la relation.", "mecanique": "dialoguer", "competences": ["Tenue", "Présence"], "ordre": 4 },
+  { "cle": "dire_non", "lieu": "bureau", "titre": "Dire non", "description": "Refuse un dossier de plus et garde la confiance.", "mecanique": "dialoguer", "competences": ["Tenue", "Présence"], "ordre": 5 },
+
+  { "cle": "expose", "lieu": "fac", "titre": "L'exposé", "description": "Trois minutes, le plan annoncé dès le début.", "mecanique": "improviser", "competences": ["Structure", "Débit", "Tenue"], "ordre": 1 },
+  { "cle": "explique", "lieu": "fac", "titre": "Explique-le simplement", "description": "Explique à un enfant de dix ans, sans jargon.", "mecanique": "improviser", "competences": ["Structure", "Débit"], "ordre": 2 },
+  { "cle": "soutenance", "lieu": "fac", "titre": "La soutenance", "description": "Le jury pose ses questions, tu réponds.", "mecanique": "repondre", "competences": ["Démarrage", "Structure", "Tenue"], "ordre": 3 },
+  { "cle": "plan", "lieu": "fac", "titre": "Le plan", "description": "Remets un argumentaire dans l'ordre.", "mecanique": "ordonner", "competences": ["Structure"], "ordre": 4 },
+  { "cle": "bon_exemple", "lieu": "fac", "titre": "Le bon exemple", "description": "Choisis l'exemple qui prouve vraiment.", "mecanique": "choisir", "competences": ["Structure"], "ordre": 5 },
+
+  { "cle": "accroche", "lieu": "incubateur", "titre": "L'accroche", "description": "Choisis la première phrase qui donne envie d'écouter.", "mecanique": "choisir", "competences": ["Structure"], "ordre": 1 },
+  { "cle": "ascenseur", "lieu": "incubateur", "titre": "Le pitch d'ascenseur", "description": "Trente secondes pour convaincre avant la porte.", "mecanique": "improviser", "competences": ["Démarrage", "Débit", "Présence"], "ordre": 2 },
+  { "cle": "pitch", "lieu": "incubateur", "titre": "Le pitch", "description": "Quatre-vingt-dix secondes devant trois investisseurs.", "mecanique": "plaider", "competences": ["Structure", "Présence", "Débit"], "ordre": 3 },
+  { "cle": "questions_investisseurs", "lieu": "incubateur", "titre": "Les questions qui fâchent", "description": "Les investisseurs creusent, tu tiens.", "mecanique": "repondre", "competences": ["Démarrage", "Tenue"], "ordre": 4 },
+  { "cle": "demo_day", "lieu": "incubateur", "titre": "Le Demo Day", "description": "Trois minutes sur scène, puis les questions de la salle.", "mecanique": "plaider", "competences": ["Structure", "Présence", "Voix"], "ordre": 5 },
+
+  { "cle": "conseil", "lieu": "mairie", "titre": "Le conseil de quartier", "description": "Défends un projet devant les élus et les habitants.", "mecanique": "plaider", "competences": ["Structure", "Tenue"], "ordre": 1 },
+  { "cle": "meeting", "lieu": "mairie", "titre": "Le meeting", "description": "La place se remplit ou se vide au son de ta voix.", "mecanique": "tenir", "competences": ["Voix", "Présence", "Silences"], "ordre": 2 },
+  { "cle": "presse", "lieu": "mairie", "titre": "La conférence de presse", "description": "Les journalistes te questionnent, et l'un d'eux te tend un piège.", "mecanique": "repondre", "competences": ["Démarrage", "Tenue", "Structure"], "ordre": 3 },
+  { "cle": "debat", "lieu": "mairie", "titre": "Le débat", "description": "Face à Mme Roux, réponse après réponse.", "mecanique": "debattre", "competences": ["Structure", "Tenue", "Démarrage"], "ordre": 4 },
+  { "cle": "programme", "lieu": "mairie", "titre": "Le programme", "description": "Repère la promesse qui ne dit rien.", "mecanique": "choisir", "competences": ["Structure"], "ordre": 5 }
+]

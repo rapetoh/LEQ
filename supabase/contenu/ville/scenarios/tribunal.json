@@ -1,0 +1,565 @@
+[
+  {
+    "cle": "coq",
+    "activite": "plaider",
+    "titre": "L'affaire du coq",
+    "contenu": {
+      "version": 1,
+      "accroche": "Le voisin de Mme Fontaine veut faire taire son coq.",
+      "situation": "M. Garnier a acheté la maison voisine en 2023. Il demande que Fernand, le coq de Mme Fontaine, ne chante plus le matin. Tu la défends devant le tribunal de proximité.",
+      "decor": {
+        "cle": "tribunal",
+        "options": { "cage": true },
+        "distribution": [
+          { "personnage": "president", "place": "president" },
+          { "personnage": "greffiere", "place": "greffiere" },
+          { "personnage": "retor", "place": "adverse" },
+          { "personnage": "voisin", "place": "partie_adverse" },
+          { "personnage": "fontaine", "place": "client" },
+          { "personnage": "toi", "place": "barre" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "Prends les deux pièces qui gagnent ce procès.",
+          "manches": [
+            {
+              "question": "Ton dossier tient en deux pièces. Lesquelles ?",
+              "nombre": 2,
+              "options": [
+                { "texte": "Fernand chante chaque matin depuis 2015.", "juste": true, "explication": "Le coq était là avant les voisins : la loi protège ce qui existait avant leur arrivée." },
+                { "texte": "M. Garnier a acheté la maison voisine en 2023.", "juste": true, "explication": "Sans cette date, rien ne montre que Fernand était là avant lui." },
+                { "texte": "Quatorze voisins ont signé une lettre de soutien.", "juste": false, "explication": "Elles touchent le président, mais un soutien ne compte pas en droit." },
+                { "texte": "Un vétérinaire atteste que Fernand est en bonne santé.", "juste": false, "explication": "La santé du coq ne dit rien du bruit ni de son ancienneté." },
+                { "texte": "Mme Fontaine aime beaucoup son coq.", "juste": false, "explication": "C'est vrai, et c'est sans effet sur le droit." }
+              ]
+            }
+          ],
+          "minimum": 2
+        },
+        {
+          "mecanique": "plaider",
+          "consigne": "Défends Mme Fontaine. Montre que Fernand était là avant.",
+          "juge": "president",
+          "duree_s": 90,
+          "pieces": [
+            { "cle": "depuis_2015", "titre": "Fernand depuis 2015", "fait": "Fernand chante chaque matin vers 6 h 30, depuis 2015.", "poids": "decisive", "explication": "Le coq était là avant les voisins : la loi protège ce qui existait avant leur arrivée." },
+            { "cle": "arrivee_2023", "titre": "Arrivée en 2023", "fait": "M. Garnier a acheté la maison voisine en mars 2023.", "poids": "decisive", "explication": "Sans cette date, rien ne montre que Fernand était là avant lui." },
+            { "cle": "poulailler", "titre": "Le poulailler fermé", "fait": "Mme Fontaine ferme le poulailler chaque soir à 21 h.", "poids": "utile", "explication": "Rien n'a empiré depuis 2015 : c'est la deuxième condition de la loi." },
+            { "cle": "signatures", "titre": "Quatorze signatures", "fait": "Quatorze voisins ont signé une lettre de soutien à Fernand.", "poids": "faible", "explication": "Elles touchent le président, mais un soutien ne compte pas en droit." },
+            { "cle": "decibels", "titre": "Le relevé de 62 dB", "fait": "M. Garnier a mesuré 62 décibels à 6 h 30 depuis sa chambre.", "poids": "adverse", "explication": "Le bruit existe. La question est de savoir s'il était là avant, et il l'était." }
+          ],
+          "objection": {
+            "par": "retor",
+            "texte": "Objection ! Monsieur le président, 62 décibels à 6 h 30, c'est une tondeuse sous la fenêtre de mon client.",
+            "apres_s": 35,
+            "repond_avec": ["depuis_2015", "arrivee_2023", "poulailler"],
+            "delai_s": 20
+          },
+          "decision": {
+            "gagnee": "Le tribunal rejette la demande de M. Garnier. Fernand peut continuer à chanter.",
+            "perdue": "Le tribunal donne raison à M. Garnier. Mme Fontaine devra installer Fernand plus loin."
+          },
+          "conseil": "Ouvre sur les deux dates : 2015 pour Fernand, 2023 pour les voisins."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "caution_leo",
+    "activite": "plaider",
+    "titre": "La caution de Léo",
+    "contenu": {
+      "version": 1,
+      "accroche": "La propriétaire garde 900 € pour repeindre un studio déjà usé.",
+      "situation": "Léo a quitté son studio en juin. Trois mois plus tard, Mme Vidal garde toujours ses 900 € de dépôt de garantie, pour repeindre. Tu défends Léo, qui demande son argent.",
+      "decor": {
+        "cle": "tribunal",
+        "options": { "cage": false },
+        "distribution": [
+          { "personnage": "president", "place": "president" },
+          { "personnage": "greffiere", "place": "greffiere" },
+          { "personnage": "retor", "place": "adverse" },
+          { "personnage": "vidal", "place": "partie_adverse" },
+          { "personnage": "leo", "place": "client" },
+          { "personnage": "toi", "place": "barre" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "plaider",
+          "consigne": "Défends Léo. Montre que les murs étaient usés avant lui.",
+          "juge": "president",
+          "duree_s": 90,
+          "pieces": [
+            { "cle": "edl_entree", "titre": "L'état des lieux d'entrée", "fait": "À l'entrée de Léo, l'état des lieux note déjà « murs à rafraîchir ».", "poids": "decisive", "explication": "Les murs étaient abîmés avant Léo : il ne peut pas payer pour les remettre à neuf." },
+            { "cle": "peinture_2016", "titre": "Peinture de 2016", "fait": "La dernière peinture date de 2016, sept ans avant son départ.", "poids": "decisive", "explication": "Une peinture de sept ans est usée par le temps, et l'usure normale n'est pas à la charge du locataire." },
+            { "cle": "delai", "titre": "Trois mois de retard", "fait": "Le dépôt n'est toujours pas rendu, trois mois après la sortie.", "poids": "utile", "explication": "Passé le délai légal, chaque mois de retard ajoute 10 % du loyer à ce qui est dû." },
+            { "cle": "photos", "titre": "Les photos du départ", "fait": "Léo a pris des photos datées du studio le jour de son départ.", "poids": "utile", "explication": "Les photos montrent un studio propre et rangé." },
+            { "cle": "loyers", "titre": "Loyers payés à l'heure", "fait": "Léo a toujours payé son loyer à la date prévue.", "poids": "faible", "explication": "C'est vrai et ça plaît. Ça ne dit rien de l'état des murs." },
+            { "cle": "facture", "titre": "La facture de 900 €", "fait": "Mme Vidal produit une facture de peinture de 900 €.", "poids": "adverse", "explication": "La facture prouve que Mme Vidal a repeint. Elle ne dit pas qui a usé les murs." }
+          ],
+          "objection": {
+            "par": "retor",
+            "texte": "Monsieur le président, les murs étaient sales. Ma cliente a payé 900 € de peinture, la facture est au dossier.",
+            "apres_s": 40,
+            "repond_avec": ["edl_entree", "peinture_2016"],
+            "delai_s": 20
+          },
+          "decision": {
+            "gagnee": "Le tribunal condamne Mme Vidal à rendre les 900 €, avec la majoration de retard.",
+            "perdue": "Le tribunal autorise Mme Vidal à garder les 900 € pour la peinture."
+          },
+          "conseil": "Commence par l'état des lieux d'entrée : il prouve que les murs étaient déjà usés."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "colis_sarah",
+    "activite": "plaider",
+    "titre": "Le colis jamais livré",
+    "contenu": {
+      "version": 1,
+      "accroche": "Le suivi dit « livré ». Sarah n'a jamais reçu son aspirateur.",
+      "situation": "Sarah a commandé un aspirateur à 249 € sur une boutique en ligne. Le suivi indique « livré », mais elle n'a rien reçu. M. Lambert, le gérant, refuse de la rembourser. Tu défends Sarah.",
+      "decor": {
+        "cle": "tribunal",
+        "options": { "cage": false },
+        "distribution": [
+          { "personnage": "president", "place": "president" },
+          { "personnage": "greffiere", "place": "greffiere" },
+          { "personnage": "retor", "place": "adverse" },
+          { "personnage": "gerant", "place": "partie_adverse" },
+          { "personnage": "sarah", "place": "client" },
+          { "personnage": "toi", "place": "barre" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "plaider",
+          "consigne": "Défends Sarah. Montre que le colis n'est jamais arrivé chez elle.",
+          "juge": "president",
+          "duree_s": 80,
+          "pieces": [
+            { "cle": "risque", "titre": "La règle de la livraison", "fait": "Le vendeur répond du colis jusqu'à ce que le client l'ait en main.", "poids": "decisive", "explication": "Tant que Sarah n'a pas eu le colis en main, sa perte est pour le vendeur." },
+            { "cle": "signature", "titre": "Aucune signature", "fait": "Le bon de livraison ne porte aucune signature.", "poids": "decisive", "explication": "Rien ne montre que Sarah a reçu le colis." },
+            { "cle": "porte", "titre": "La photo de la porte", "fait": "La photo du livreur montre la porte du numéro 14. Sarah habite au 41.", "poids": "utile", "explication": "La photo prouve que le colis a été déposé ailleurs." },
+            { "cle": "relances", "titre": "Trois messages", "fait": "Sarah a écrit trois fois au service client en dix jours.", "poids": "utile", "explication": "Elle a signalé le problème tout de suite." },
+            { "cle": "fidele", "titre": "Cliente depuis cinq ans", "fait": "Sarah commande sur ce site depuis cinq ans.", "poids": "faible", "explication": "Une fidèle cliente peut perdre un colis comme une autre." },
+            { "cle": "suivi", "titre": "Le suivi « livré »", "fait": "Le suivi du transporteur indique « livré » le 12 mars.", "poids": "adverse", "explication": "Le suivi dit qu'un colis a été déposé. Il ne dit pas à qui." }
+          ],
+          "objection": {
+            "par": "retor",
+            "texte": "Le transporteur a marqué le colis livré, Monsieur le président. Mon client a rempli sa part du contrat.",
+            "apres_s": 35,
+            "repond_avec": ["risque", "signature", "porte"],
+            "delai_s": 20
+          },
+          "decision": {
+            "gagnee": "Le tribunal condamne M. Lambert à rembourser les 249 € à Sarah.",
+            "perdue": "Le tribunal rejette la demande de Sarah."
+          },
+          "conseil": "Pose la règle d'abord : le vendeur répond du colis jusqu'à ce qu'il soit entre les mains de Sarah."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "delais_diop",
+    "activite": "plaider",
+    "titre": "Les délais de M. Diop",
+    "contenu": {
+      "version": 1,
+      "accroche": "Quatre mois de loyer en retard. Tu demandes du temps pour rembourser.",
+      "situation": "M. Diop doit quatre mois de loyer après une période sans emploi. Sa propriétaire demande son expulsion. Tu demandes au juge des délais pour qu'il rembourse en gardant son logement.",
+      "decor": {
+        "cle": "tribunal",
+        "options": { "cage": false },
+        "distribution": [
+          { "personnage": "president", "place": "president" },
+          { "personnage": "greffiere", "place": "greffiere" },
+          { "personnage": "retor", "place": "adverse" },
+          { "personnage": "vidal", "place": "partie_adverse" },
+          { "personnage": "diop", "place": "client" },
+          { "personnage": "toi", "place": "barre" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "Choisis ce qui convaincra le juge que M. Diop peut payer.",
+          "manches": [
+            {
+              "question": "Quelles pièces montrent qu'il peut rembourser ?",
+              "nombre": 2,
+              "options": [
+                { "texte": "Il a signé un contrat à durée indéterminée le mois dernier.", "juste": true, "explication": "Un revenu stable : c'est la première chose que le juge regarde." },
+                { "texte": "Il paie son loyer en entier depuis deux mois.", "juste": true, "explication": "Il a déjà repris les paiements : son plan est crédible." },
+                { "texte": "Ses enfants sont scolarisés dans le quartier.", "juste": false, "explication": "Le juge en tient compte, mais ça ne prouve pas qu'il peut payer." },
+                { "texte": "Il regrette sincèrement son retard.", "juste": false, "explication": "Des regrets ne remboursent pas une dette." }
+              ]
+            }
+          ],
+          "minimum": 2
+        },
+        {
+          "mecanique": "plaider",
+          "consigne": "Demande des délais pour M. Diop. Montre qu'il paie de nouveau.",
+          "juge": "president",
+          "duree_s": 90,
+          "pieces": [
+            { "cle": "cdi", "titre": "Un CDI signé", "fait": "M. Diop a signé un contrat à durée indéterminée le mois dernier.", "poids": "decisive", "explication": "Il a de nouveau un revenu stable, ce que le juge regarde d'abord." },
+            { "cle": "reprise", "titre": "Les loyers repris", "fait": "Depuis deux mois, il paie son loyer en entier, à la date prévue.", "poids": "decisive", "explication": "Il a déjà repris les paiements : le plan de remboursement est crédible." },
+            { "cle": "plan", "titre": "150 € par mois", "fait": "Il propose de rembourser la dette en dix-huit mois, 150 € par mois.", "poids": "utile", "explication": "Un montant précis et réaliste montre qu'il a fait ses comptes." },
+            { "cle": "enfants", "titre": "Deux enfants", "fait": "Il vit avec ses deux enfants, scolarisés dans le quartier.", "poids": "faible", "explication": "Le juge en tient compte. Ce n'est pas un moyen de payer." },
+            { "cle": "dette", "titre": "2 800 € de dette", "fait": "La dette de loyers atteint 2 800 €.", "poids": "adverse", "explication": "Elle est réelle. La question est de savoir s'il peut la rembourser, et il le peut." }
+          ],
+          "objection": {
+            "par": "retor",
+            "texte": "Quatre mois sans payer, Monsieur le président. Ma cliente n'est pas une banque.",
+            "apres_s": 40,
+            "repond_avec": ["cdi", "reprise", "plan"],
+            "delai_s": 20
+          },
+          "decision": {
+            "gagnee": "Le tribunal accorde dix-huit mois de délais à M. Diop. Il garde son logement.",
+            "perdue": "Le tribunal prononce l'expulsion de M. Diop."
+          },
+          "conseil": "Montre d'abord qu'il paie de nouveau : le juge regarde l'avenir de la dette."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "juger_terrasse",
+    "activite": "juger",
+    "titre": "L'affaire de la terrasse",
+    "contenu": {
+      "version": 1,
+      "accroche": "Une trottinette a renversé une terrasse. Tu présides.",
+      "situation": "Une trottinette a renversé la terrasse du bar Le Rendez-vous. Le patron demande 600 € pour les dégâts. Tu présides l'audience : écoute les deux avocats, puis rends ta décision.",
+      "decor": {
+        "cle": "tribunal",
+        "options": { "cage": false },
+        "distribution": [
+          { "personnage": "toi", "place": "president" },
+          { "personnage": "greffiere", "place": "greffiere" },
+          { "personnage": "retor", "place": "adverse" },
+          { "personnage": "lemaire", "place": "barre" },
+          { "personnage": "bistrot", "place": "client" }
+        ],
+        "vue": "juge"
+      },
+      "etapes": [
+        {
+          "mecanique": "juger",
+          "consigne": "Écoute les deux avocats et trouve l'argument qui ne tient pas.",
+          "plaidoiries": [
+            { "par": "lemaire", "texte": "Monsieur le président, la mairie a autorisé cette terrasse par arrêté, en mars, sur un mètre cinquante de trottoir. Le conducteur roulait sur le trottoir, où les trottinettes sont interdites. Les dégâts sont chiffrés par facture : 600 €." },
+            { "par": "retor", "texte": "Mon client roulait doucement. Et tout le monde sait que cette terrasse déborde sur le trottoir. Il ne pouvait pas l'éviter." }
+          ],
+          "question": "Quel argument ne tient pas ?",
+          "options": [
+            { "texte": "« Tout le monde sait que cette terrasse déborde. »", "faible": true, "explication": "Aucune mesure, aucun constat : ce que tout le monde sait ne prouve rien." },
+            { "texte": "« La mairie a autorisé la terrasse par arrêté. »", "faible": false, "explication": "C'est un acte écrit et vérifiable, un argument solide." },
+            { "texte": "« Les dégâts sont chiffrés par facture. »", "faible": false, "explication": "Une facture chiffre le dommage : c'est une preuve." }
+          ]
+        },
+        {
+          "mecanique": "repondre",
+          "consigne": "Rends ta décision à voix haute, avec sa raison.",
+          "par": "greffiere",
+          "questions": [
+            {
+              "texte": "Votre décision ?",
+              "attendu": [
+                { "cle": "gagnant", "description": "La personne donne raison au bar, ou dit que le conducteur doit payer les dégâts." },
+                { "cle": "raison", "description": "Elle s'appuie sur l'autorisation de la mairie, l'interdiction de rouler sur le trottoir ou la facture." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Dis qui gagne dès ta première phrase, puis la raison qui l'emporte."
+            }
+          ],
+          "minimum": 1
+        }
+      ]
+    }
+  },
+  {
+    "cle": "juger_parking",
+    "activite": "juger",
+    "titre": "La place numéro 12",
+    "contenu": {
+      "version": 1,
+      "accroche": "Un voisin se gare chaque soir sur la place d'une autre.",
+      "situation": "Dans une résidence, M. Lambert se gare chaque soir sur la place numéro 12, qui appartient à Sarah Haddad. Elle demande qu'il cesse. Tu présides.",
+      "decor": {
+        "cle": "tribunal",
+        "options": { "cage": false },
+        "distribution": [
+          { "personnage": "toi", "place": "president" },
+          { "personnage": "greffiere", "place": "greffiere" },
+          { "personnage": "retor", "place": "adverse" },
+          { "personnage": "gerant", "place": "partie_adverse" },
+          { "personnage": "lemaire", "place": "barre" },
+          { "personnage": "sarah", "place": "client" }
+        ],
+        "vue": "juge"
+      },
+      "etapes": [
+        {
+          "mecanique": "juger",
+          "consigne": "Écoute les deux avocats et trouve l'argument qui ne tient pas.",
+          "plaidoiries": [
+            { "par": "lemaire", "texte": "Le règlement de copropriété attribue la place 12 à ma cliente. Depuis six mois, M. Lambert s'y gare chaque soir. Elle lui a envoyé deux courriers recommandés, restés sans réponse." },
+            { "par": "retor", "texte": "Mon client se gare là depuis des années, Monsieur le président. Personne n'a jamais rien dit. C'est une habitude de la résidence." }
+          ],
+          "question": "Quel argument ne tient pas ?",
+          "options": [
+            { "texte": "« Il se gare là depuis des années. »", "faible": true, "explication": "Une habitude ne donne aucun droit sur la place d'un autre." },
+            { "texte": "« Le règlement attribue la place 12 à Sarah. »", "faible": false, "explication": "Le règlement de copropriété fait la loi entre voisins." },
+            { "texte": "« Deux courriers recommandés sans réponse. »", "faible": false, "explication": "Ils prouvent qu'il a été prévenu." }
+          ]
+        },
+        {
+          "mecanique": "repondre",
+          "consigne": "Rends ta décision à voix haute, avec sa raison.",
+          "par": "greffiere",
+          "questions": [
+            {
+              "texte": "Votre décision ?",
+              "attendu": [
+                { "cle": "gagnant", "description": "La personne donne raison à Sarah Haddad, ou ordonne à M. Lambert de ne plus se garer sur la place." },
+                { "cle": "raison", "description": "Elle s'appuie sur le règlement de copropriété ou sur les courriers restés sans réponse." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Dis qui gagne dès ta première phrase, puis la raison qui l'emporte."
+            }
+          ],
+          "minimum": 1
+        }
+      ]
+    }
+  },
+  {
+    "cle": "juger_concert",
+    "activite": "juger",
+    "titre": "Le concert du samedi",
+    "contenu": {
+      "version": 1,
+      "accroche": "Des habitants contre un bar qui joue de la musique après minuit.",
+      "situation": "Trois habitants accusent le bar Le Rendez-vous de faire de la musique jusqu'à deux heures du matin, le samedi. Ils demandent que ça cesse. Tu présides.",
+      "decor": {
+        "cle": "tribunal",
+        "options": { "cage": false },
+        "distribution": [
+          { "personnage": "toi", "place": "president" },
+          { "personnage": "greffiere", "place": "greffiere" },
+          { "personnage": "retor", "place": "adverse" },
+          { "personnage": "bistrot", "place": "partie_adverse" },
+          { "personnage": "lemaire", "place": "barre" },
+          { "personnage": "habitant", "place": "client" }
+        ],
+        "vue": "juge"
+      },
+      "etapes": [
+        {
+          "mecanique": "juger",
+          "consigne": "Écoute les deux avocats et trouve l'argument qui ne tient pas.",
+          "plaidoiries": [
+            { "par": "lemaire", "texte": "Un commissaire de justice a constaté la musique à deux heures du matin, deux samedis de suite. Le bar n'a pas l'autorisation de diffuser de la musique après minuit." },
+            { "par": "retor", "texte": "Ces plaignants n'aiment pas les jeunes, voilà tout. Le bar fait vivre le quartier depuis trente ans." }
+          ],
+          "question": "Quel argument ne tient pas ?",
+          "options": [
+            { "texte": "« Ces plaignants n'aiment pas les jeunes. »", "faible": true, "explication": "Rétor attaque les personnes au lieu de répondre aux faits constatés." },
+            { "texte": "« Un commissaire de justice a constaté la musique. »", "faible": false, "explication": "Un constat officiel est une preuve solide." },
+            { "texte": "« Pas d'autorisation après minuit. »", "faible": false, "explication": "C'est une règle vérifiable, et elle a été dépassée." }
+          ]
+        },
+        {
+          "mecanique": "repondre",
+          "consigne": "Rends ta décision à voix haute, avec sa raison.",
+          "par": "greffiere",
+          "questions": [
+            {
+              "texte": "Votre décision ?",
+              "attendu": [
+                { "cle": "gagnant", "description": "La personne donne raison aux habitants, ou ordonne au bar d'arrêter la musique après minuit." },
+                { "cle": "raison", "description": "Elle s'appuie sur le constat du commissaire de justice ou sur l'absence d'autorisation après minuit." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Dis qui gagne dès ta première phrase, puis la raison qui l'emporte."
+            }
+          ],
+          "minimum": 1
+        }
+      ]
+    }
+  },
+  {
+    "cle": "temoin_cafe",
+    "activite": "temoin",
+    "titre": "Le témoin du café",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu as vu la terrasse ce matin-là. Rétor veut te faire douter.",
+      "situation": "Un vol a eu lieu près du café, un lundi matin. Tu étais sur le trottoir d'en face. Regarde bien la terrasse, puis réponds aux questions de Rétor au tribunal.",
+      "decor": {
+        "cle": "tribunal",
+        "options": { "cage": false },
+        "distribution": [
+          { "personnage": "president", "place": "president" },
+          { "personnage": "greffiere", "place": "greffiere" },
+          { "personnage": "retor", "place": "adverse" },
+          { "personnage": "toi", "place": "barre" }
+        ],
+        "vue": "barre"
+      },
+      "etapes": [
+        {
+          "mecanique": "observer",
+          "consigne": "Regarde bien la terrasse : on va t'interroger dessus.",
+          "duree_s": 15,
+          "decor": {
+            "cle": "cafe",
+            "distribution": [
+              { "personnage": "ines", "place": "serveuse" },
+              { "personnage": "lea", "place": "voisine" },
+              { "personnage": "habitant", "place": "trottoir" }
+            ],
+            "vue": "large"
+          },
+          "details": [
+            { "cle": "tablier", "description": "La serveuse porte un tablier vert." },
+            { "cle": "rousse", "description": "Une cliente aux cheveux roux est assise seule en terrasse." },
+            { "cle": "pull_jaune", "description": "Un homme en pull jaune se tient sur le trottoir, à droite." },
+            { "cle": "velo", "description": "Un vélo orange est garé devant le café." }
+          ]
+        },
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds à Rétor avec ce que tu as vu, rien de plus.",
+          "par": "retor",
+          "questions": [
+            { "texte": "Combien de personnes étaient assises en terrasse ?", "attendu": [{ "cle": "une", "description": "Une seule personne était assise : une cliente aux cheveux roux." }], "duree_max_s": 30, "conseil": "Donne le chiffre, puis ce qui te permet d'en être sûr·e." },
+            { "texte": "De quelle couleur était le tablier de la serveuse ?", "attendu": [{ "cle": "vert", "description": "Le tablier était vert." }], "duree_max_s": 25, "conseil": "Une réponse courte suffit quand on est sûr." },
+            { "texte": "L'homme sur le trottoir portait bien une veste noire ?", "attendu": [{ "cle": "pull_jaune", "description": "La personne corrige : il portait un pull jaune, pas une veste noire." }], "duree_max_s": 30, "conseil": "Quand la question contient une erreur, corrige-la calmement." },
+            { "texte": "Et devant le café, qu'avez-vous vu ?", "attendu": [{ "cle": "velo", "description": "Un vélo orange garé devant le café." }], "duree_max_s": 30, "conseil": "Décris ce que tu as vu, dans l'ordre où tu l'as vu." }
+          ],
+          "minimum": 3
+        }
+      ]
+    }
+  },
+  {
+    "cle": "temoin_marche",
+    "activite": "temoin",
+    "titre": "Le témoin du marché",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu étais au marché. Dis ce que tu as vu, et seulement ça.",
+      "situation": "Une dispute a éclaté au marché, samedi matin. Tu passais devant l'étal. Regarde bien la scène, puis réponds aux questions de Rétor.",
+      "decor": {
+        "cle": "tribunal",
+        "options": { "cage": false },
+        "distribution": [
+          { "personnage": "president", "place": "president" },
+          { "personnage": "greffiere", "place": "greffiere" },
+          { "personnage": "retor", "place": "adverse" },
+          { "personnage": "toi", "place": "barre" }
+        ],
+        "vue": "barre"
+      },
+      "etapes": [
+        {
+          "mecanique": "observer",
+          "consigne": "Regarde bien l'étal : on va t'interroger dessus.",
+          "duree_s": 15,
+          "decor": {
+            "cle": "marche",
+            "distribution": [
+              { "personnage": "mamadou", "place": "vendeur" },
+              { "personnage": "sarah", "place": "client" }
+            ],
+            "vue": "client"
+          },
+          "details": [
+            { "cle": "tablier", "description": "Le vendeur porte un tablier vert sur un tee-shirt vert clair." },
+            { "cle": "chemise", "description": "La cliente porte une chemise bleu clair." },
+            { "cle": "auvent", "description": "L'étal a un auvent orange et blanc." },
+            { "cle": "fruits", "description": "L'étal présente des tomates, des oranges, des pommes vertes et des citrons." }
+          ]
+        },
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds à Rétor avec ce que tu as vu, rien de plus.",
+          "par": "retor",
+          "questions": [
+            { "texte": "Comment était habillée la cliente ?", "attendu": [{ "cle": "chemise", "description": "Une chemise bleu clair." }], "duree_max_s": 30, "conseil": "Commence par ce qui t'a frappé·e en premier." },
+            { "texte": "La cliente a payé en espèces, n'est-ce pas ?", "attendu": [{ "cle": "pas_vu", "description": "La personne dit qu'elle ne l'a pas vu, sans inventer de réponse." }], "duree_max_s": 30, "conseil": "Ce que tu n'as pas vu, dis-le simplement." },
+            { "texte": "Quelle était la couleur de l'auvent ?", "attendu": [{ "cle": "auvent", "description": "Orange et blanc." }], "duree_max_s": 25, "conseil": "Une réponse courte suffit quand on est sûr." },
+            { "texte": "Que vendait ce commerçant ?", "attendu": [{ "cle": "fruits", "description": "Des fruits et légumes : tomates, oranges, pommes, citrons." }], "duree_max_s": 30, "conseil": "Cite deux ou trois exemples précis." }
+          ],
+          "minimum": 3
+        }
+      ]
+    }
+  },
+  {
+    "cle": "temoin_parc",
+    "activite": "temoin",
+    "titre": "Le témoin du parc",
+    "contenu": {
+      "version": 1,
+      "accroche": "Un homme parlait sur une caisse au parc. Qu'as-tu vu ?",
+      "situation": "Un homme a pris la parole au parc, dimanche, et une plainte a suivi. Tu traversais le parc à ce moment-là. Regarde bien la scène, puis réponds aux questions de Rétor.",
+      "decor": {
+        "cle": "tribunal",
+        "options": { "cage": false },
+        "distribution": [
+          { "personnage": "president", "place": "president" },
+          { "personnage": "greffiere", "place": "greffiere" },
+          { "personnage": "retor", "place": "adverse" },
+          { "personnage": "toi", "place": "barre" }
+        ],
+        "vue": "barre"
+      },
+      "etapes": [
+        {
+          "mecanique": "observer",
+          "consigne": "Regarde bien le parc : on va t'interroger dessus.",
+          "duree_s": 15,
+          "decor": {
+            "cle": "parc",
+            "distribution": [{ "personnage": "habitant", "place": "orateur" }],
+            "vue": "large"
+          },
+          "details": [
+            { "cle": "caisse", "description": "L'homme est debout sur une caisse en bois." },
+            { "cle": "pull_jaune", "description": "Il porte un pull jaune." },
+            { "cle": "kiosque", "description": "Un kiosque à musique vert se trouve derrière lui, à droite." },
+            { "cle": "personne", "description": "Personne ne l'écoute autour de lui." }
+          ]
+        },
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds à Rétor avec ce que tu as vu, rien de plus.",
+          "par": "retor",
+          "questions": [
+            { "texte": "Sur quoi l'homme était-il monté ?", "attendu": [{ "cle": "caisse", "description": "Sur une caisse en bois." }], "duree_max_s": 25, "conseil": "Une réponse courte suffit quand on est sûr." },
+            { "texte": "Une foule l'entourait, n'est-ce pas ?", "attendu": [{ "cle": "personne", "description": "La personne corrige : personne ne l'écoutait autour de lui." }], "duree_max_s": 30, "conseil": "Quand la question contient une erreur, corrige-la calmement." },
+            { "texte": "Qu'y avait-il derrière lui ?", "attendu": [{ "cle": "kiosque", "description": "Un kiosque à musique vert." }], "duree_max_s": 30, "conseil": "Décris ce que tu as vu, dans l'ordre où tu l'as vu." }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "name": "@leq/ville",
+  "version": "0.0.0",
+  "private": true,
+  "description": "La ville de LEQ en 3D : le monde (lieux, personnages, décors), la page qui le dessine et le protocole qui la pilote.",
+  "type": "module",
+  "exports": {
+    "./page": {
+      "types": "./dist/page.d.ts",
+      "import": "./dist/page.js",
+      "default": "./dist/page.js"
+    },
+    "./protocole": {
+      "types": "./dist/protocole.d.ts",
+      "import": "./dist/protocole.js",
+      "default": "./dist/protocole.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node outils/construire.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "prettier --check \"src/**/*.ts\" \"outils/**/*.mjs\"",
+    "test": "vitest run",
+    "rendre": "node outils/rendre.mjs"
+  },
+  "devDependencies": {
+    "@types/three": "0.180.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.56.0",
+    "three": "0.180.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.0.0"
+  }
+}

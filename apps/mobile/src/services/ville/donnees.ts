@@ -1,0 +1,432 @@
+// La Ville seen from the phone: the city in one call (`ma_ville()`), an activity's scenarios, a
+// scenario's content, the plays written to the ledger, the person's character, and the server's
+// help (the judge of phrases, a character's reply, a written line spoken, a real moment prepared).
+// Every progress figure is read back from the database, never counted here (ADR-009).
+import {
+  ApparenceSchema,
+  OuvertureSchema,
+  ScenarioSchema,
+  type ApparenceVille,
+  type Cible,
+  type Moment,
+  type Scenario,
+} from '@leq/domaine'
+import { useQuery, type QueryClient, type UseQueryResult } from '@tanstack/react-query'
+import { z } from 'zod'
+
+import { invaliderProgres } from '../progres'
+import { supabase, useSession } from '../supabase'
+
+export const BASE_SERVEUR = process.env.EXPO_PUBLIC_SERVEUR_URL ?? 'https://leq-serveur.fly.dev'
+
+const LieuVuSchema = z.object({
+  cle: z.string(),
+  nom: z.string(),
+  description: z.string(),
+  contexte: z.string(),
+  carriere: z.string().nullable(),
+  hote: z.string().nullable(),
+  bloc: z.array(z.number()).nullable(),
+  reglages: z.record(z.string(), z.unknown()).nullable(),
+  ouverture: OuvertureSchema,
+  ordre: z.number(),
+  ouvert: z.boolean(),
+})
+export type LieuVu = z.infer<typeof LieuVuSchema>
+
+const ActiviteVueSchema = z.object({
+  id: z.string(),
+  cle: z.string(),
+  lieu: z.string(),
+  titre: z.string(),
+  description: z.string(),
+  mecanique: z.string(),
+  competences: z.array(z.string()),
+  ordre: z.number(),
+  scenarios: z.number(),
+  gagnes: z.number(),
+})
+export type ActiviteVue = z.infer<typeof ActiviteVueSchema>
+
+const RangCarriereSchema = z.object({
+  rang: z.number(),
+  titre_f: z.string(),
+  titre_m: z.string(),
+  seuil: z.number(),
+})
+const CarriereVueSchema = z.object({
+  cle: z.string(),
+  nom: z.string(),
+  lieu: z.string(),
+  rangs: z.array(RangCarriereSchema),
+  reputation: z.number(),
+  rang: z.number(),
+})
+export type CarriereVue = z.infer<typeof CarriereVueSchema>
+
+const AffaireDuJourSchema = z.object({
+  scenario_id: z.string(),
+  activite_id: z.string(),
+  titre: z.string(),
+  accroche: z.string().nullable(),
+  lieu: z.string(),
+})
+
+export const MaVilleSchema = z.object({
+  lieux: z.array(LieuVuSchema),
+  activites: z.array(ActiviteVueSchema),
+  carrieres: z.array(CarriereVueSchema),
+  relations: z.record(z.string(), z.number()),
+  victoires: z.number(),
+  affaire_du_jour: AffaireDuJourSchema.nullable(),
+})
+export type MaVille = z.infer<typeof MaVilleSchema>
+
+const ScenarioVuSchema = z.object({
+  id: z.string(),
+  cle: z.string(),
+  titre: z.string(),
+  accroche: z.string().nullable(),
+  origine: z.string(),
+  provisoire: z.boolean(),
+  meilleur_rang: z.number().nullable(),
+  joues: z.number(),
+})
+export type ScenarioVu = z.infer<typeof ScenarioVuSchema>
+
+export const CLE_VILLE = ['ville'] as const
+
+export async function chargerMaVille(): Promise<MaVille> {
+  const { data, error } = await supabase.rpc('ma_ville')
+  if (error) throw new Error(error.message)
+  return MaVilleSchema.parse(data)
+}
+
+export function useMaVille(): UseQueryResult<MaVille> {
+  const { pret, session } = useSession()
+  return useQuery({
+    queryKey: CLE_VILLE,
+    queryFn: chargerMaVille,
+    enabled: pret && session !== null,
+    staleTime: 15_000,
+  })
+}
+
+export function useScenariosActivite(activiteId: string | null): UseQueryResult<ScenarioVu[]> {
+  const { pret, session } = useSession()
+  return useQuery({
+    queryKey: ['ville', 'activite', activiteId],
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc('scenarios_activite', { p_activite: activiteId })
+      if (error) throw new Error(error.message)
+      return z.array(ScenarioVuSchema).parse(data)
+    },
+    enabled: pret && session !== null && activiteId !== null,
+    staleTime: 15_000,
+  })
+}
+
+export interface ScenarioCharge {
+  id: string
+  titre: string
+  activiteId: string
+  contenu: Scenario
+}
+
+export function useScenario(id: string | null): UseQueryResult<ScenarioCharge> {
+  const { pret, session } = useSession()
+  return useQuery({
+    queryKey: ['ville', 'scenario', id],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('scenarios')
+        .select('id, titre, activite_id, contenu')
+        .eq('id', id!)
+        .single()
+      if (error) throw new Error(error.message)
+      return {
+        id: data.id as string,
+        titre: data.titre as string,
+        activiteId: data.activite_id as string,
+        contenu: ScenarioSchema.parse(data.contenu),
+      }
+    },
+    enabled: pret && session !== null && id !== null,
+    staleTime: 60_000,
+  })
+}
+
+const PersonnageRowSchema = z.object({
+  cle: z.string(),
+  nom: z.string(),
+  apparence: ApparenceSchema,
+  voix: z.string(),
+})
+export type PersonnageVu = z.infer<typeof PersonnageRowSchema>
+
+/** The characters of the city, by key: how they look on stage. */
+export function usePersonnages(): UseQueryResult<Map<string, PersonnageVu>> {
+  const { pret, session } = useSession()
+  return useQuery({
+    queryKey: ['ville', 'personnages'],
+    queryFn: async () => {
+      const { data, error } = await supabase.from('personnages').select('cle, nom, apparence, voix')
+      if (error) throw new Error(error.message)
+      return new Map(
+        z
+          .array(PersonnageRowSchema)
+          .parse(data)
+          .map((p) => [p.cle, p]),
+      )
+    },
+    enabled: pret && session !== null,
+    staleTime: 10 * 60_000,
+  })
+}
+
+// ── The person's character ────────────────────────────────────────────────────────────────
+
+const ProfilVilleSchema = z.object({
+  personnage: ApparenceSchema.nullable(),
+  accord: z.enum(['il', 'elle']).nullable(),
+})
+export type ProfilVille = z.infer<typeof ProfilVilleSchema>
+
+export function useMonPersonnage(): UseQueryResult<ProfilVille> {
+  const { pret, session } = useSession()
+  return useQuery({
+    queryKey: ['ville', 'moi'],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('profils')
+        .select('personnage, accord')
+        .eq('id', session!.user.id)
+        .single()
+      if (error) throw new Error(error.message)
+      return ProfilVilleSchema.parse(data)
+    },
+    enabled: pret && session !== null,
+  })
+}
+
+export async function enregistrerPersonnage(
+  uid: string,
+  personnage: ApparenceVille,
+  accord: 'il' | 'elle',
+): Promise<void> {
+  const { error } = await supabase.from('profils').update({ personnage, accord }).eq('id', uid)
+  if (error) throw new Error(error.message)
+}
+
+// ── The ledger ────────────────────────────────────────────────────────────────────────────
+
+export interface NouvellePartie {
+  scenarioId: string
+  activiteId: string
+  rang: 1 | 2 | 3 | 4
+  issue: 'gagnee' | 'perdue' | 'interrompue'
+  dureeS: number
+  mesures: {
+    duree_parole_s: number
+    blancs: number
+    mots_par_minute: number | null
+    bequilles: number
+  }
+  moments: Moment[]
+  resultat: Record<string, unknown>
+  parlee: boolean
+  fuseau: string
+}
+
+/** Writes the play; answers the points it earned (0 when the scenario was already won at that rank). */
+export async function enregistrerPartie(
+  uid: string,
+  p: NouvellePartie,
+  client: QueryClient,
+): Promise<{ points: number }> {
+  const { data, error } = await supabase
+    .from('parties')
+    .insert({
+      utilisateur_id: uid,
+      scenario_id: p.scenarioId,
+      activite_id: p.activiteId,
+      rang: p.rang,
+      issue: p.issue,
+      duree_s: Math.round(p.dureeS * 100) / 100,
+      mesures: p.mesures,
+      moments: p.moments,
+      resultat: p.resultat,
+      parlee: p.parlee,
+      joue_le: new Date().toISOString(),
+      fuseau_horaire: p.fuseau,
+    })
+    .select('id')
+    .single()
+  if (error) throw new Error(error.message)
+  let points = 0
+  if (p.issue === 'gagnee') {
+    const { data: mouvement } = await supabase
+      .from('mouvements_points')
+      .select('montant')
+      .eq('motif', 'ville')
+      .eq('reference', data.id as string)
+      .maybeSingle()
+    points = Number(mouvement?.montant ?? 0)
+  }
+  void client.invalidateQueries({ queryKey: CLE_VILLE })
+  invaliderProgres(client)
+  return { points }
+}
+
+// ── The server ────────────────────────────────────────────────────────────────────────────
+
+export class ErreurServeurVille extends Error {
+  constructor(
+    readonly statut: number,
+    message: string,
+  ) {
+    super(message)
+  }
+}
+
+async function poster<T>(chemin: string, corps: unknown, delaiMs = 15_000): Promise<T> {
+  const { data } = await supabase.auth.getSession()
+  const jeton = data.session?.access_token
+  if (!jeton) throw new ErreurServeurVille(401, 'session')
+  const controleur = new AbortController()
+  const minuteur = setTimeout(() => controleur.abort(), delaiMs)
+  try {
+    const r = await fetch(`${BASE_SERVEUR}${chemin}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${jeton}` },
+      body: JSON.stringify(corps),
+      signal: controleur.signal,
+    })
+    const lu = (await r.json().catch(() => ({}))) as { ok?: boolean; erreur?: string } & T
+    if (!r.ok || lu.ok === false)
+      throw new ErreurServeurVille(r.status, lu.erreur ?? `HTTP ${r.status}`)
+    return lu
+  } finally {
+    clearTimeout(minuteur)
+  }
+}
+
+/** Which targets a finished phrase carries, read by the judge of phrases. */
+export async function jugerPhrase(entree: {
+  scenarioId: string
+  etape: number
+  question?: number
+  cartes?: Cible[]
+  contexte: string[]
+  phrase: string
+}): Promise<string[]> {
+  const r = await poster<{ cites: string[] }>('/ville/phrase', {
+    scenario_id: entree.scenarioId,
+    etape: entree.etape,
+    ...(entree.question !== undefined ? { question: entree.question } : {}),
+    ...(entree.cartes ? { cartes: entree.cartes } : {}),
+    contexte: entree.contexte,
+    phrase: entree.phrase,
+  })
+  return r.cites
+}
+
+export interface TourConversation {
+  qui: 'personne' | 'personnage'
+  texte: string
+}
+
+export interface RepliquePersonnage {
+  texte: string
+  expression: 'neutre' | 'joie' | 'doute' | 'ennui' | 'colere'
+  atteint: boolean
+  avancee: number
+  raison: string
+  /** The line spoken, mp3 in base64, or null when the voice failed. */
+  audio: string | null
+}
+
+export function repliquer(entree: {
+  scenarioId: string
+  etape: number
+  historique: TourConversation[]
+  phrase: string
+  dernier: boolean
+}): Promise<RepliquePersonnage> {
+  return poster(
+    '/ville/replique',
+    {
+      scenario_id: entree.scenarioId,
+      etape: entree.etape,
+      historique: entree.historique,
+      phrase: entree.phrase,
+      dernier: entree.dernier,
+    },
+    30_000,
+  )
+}
+
+export interface TourAdversaire {
+  texte: string
+  aRepondu: boolean
+  point: string
+  audio: string | null
+}
+
+export function tourDebat(entree: {
+  scenarioId: string
+  etape: number
+  historique: TourConversation[]
+  phrase: string
+}): Promise<TourAdversaire> {
+  return poster(
+    '/ville/replique',
+    {
+      scenario_id: entree.scenarioId,
+      etape: entree.etape,
+      historique: entree.historique,
+      phrase: entree.phrase,
+      dernier: false,
+    },
+    30_000,
+  )
+}
+
+export async function verdictDebat(entree: {
+  scenarioId: string
+  etape: number
+  historique: TourConversation[]
+  phrase: string
+}) {
+  const r = await poster<{
+    verdict: { vainqueur: 'personne' | 'adversaire' | 'egalite'; raison: string }
+  }>(
+    '/ville/replique',
+    {
+      scenario_id: entree.scenarioId,
+      etape: entree.etape,
+      historique: entree.historique,
+      phrase: entree.phrase,
+      dernier: true,
+    },
+    30_000,
+  )
+  return r.verdict
+}
+
+/** The address of a character's written line, spoken (made the first time anyone needs it). */
+export async function voixDeLigne(personnage: string, texte: string): Promise<string> {
+  const r = await poster<{ url: string }>('/ville/voix', { personnage, texte }, 30_000)
+  return r.url
+}
+
+export async function preparerRendezVous(
+  description: string,
+): Promise<{ scenarioId: string; titre: string }> {
+  const r = await poster<{ scenario_id: string; titre: string }>(
+    '/ville/rendez-vous',
+    { description },
+    90_000,
+  )
+  return { scenarioId: r.scenario_id, titre: r.titre }
+}

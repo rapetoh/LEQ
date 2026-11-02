@@ -1,0 +1,1196 @@
+[
+  {
+    "cle": "conseil_piste",
+    "activite": "conseil",
+    "titre": "La piste de la Grand-Rue",
+    "contenu": {
+      "version": 1,
+      "accroche": "Une piste cyclable jusqu'au collège, contre trente places de stationnement.",
+      "situation": "Chaque matin, des collégiens descendent la Grand-Rue à vélo, entre les voitures garées et la circulation. Tu demandes une piste cyclable sur toute la rue. Elle supprime trente places de stationnement, et le maire tranche ce soir.",
+      "decor": {
+        "cle": "mairie",
+        "options": {},
+        "distribution": [
+          { "personnage": "maire", "place": "maire" },
+          { "personnage": "linh_pham", "place": "elu1" },
+          { "personnage": "paulo_ferreira", "place": "elu2" },
+          { "personnage": "roux", "place": "opposante" },
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "gilles_bertin", "place": "habitant1" },
+          { "personnage": "aminata_kone", "place": "habitant2" },
+          { "personnage": "habitant", "place": "habitant3" },
+          { "personnage": "yanis_belaid", "place": "habitant6" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "Prends les deux faits qui feront voter la piste.",
+          "manches": [
+            {
+              "question": "Le maire hésite. Quels faits le décideront ?",
+              "nombre": 2,
+              "options": [
+                { "texte": "Quatre cyclistes blessés en deux ans sur la Grand-Rue, dont trois collégiens.", "juste": true, "explication": "La sécurité des élèves est la raison du projet : c'est ce que le maire pèse en premier." },
+                { "texte": "Le parking de la halle, à 150 m, n'est rempli qu'à 60 % le samedi.", "juste": true, "explication": "Les trente places perdues se retrouvent au parking de la halle, à deux minutes à pied." },
+                { "texte": "800 personnes ont signé la pétition en ligne.", "juste": false, "explication": "Une pétition montre une attente. Elle ne dit rien de la sécurité ni du stationnement." },
+                { "texte": "Le vélo est bon pour la santé et pour la planète.", "juste": false, "explication": "Tout le conseil en convient, et ça ne règle pas la question des trente places." }
+              ]
+            }
+          ],
+          "minimum": 2
+        },
+        {
+          "mecanique": "plaider",
+          "consigne": "Défends la piste. Montre qu'elle protège les élèves et que la rue garde ses clients.",
+          "juge": "maire",
+          "duree_s": 90,
+          "pieces": [
+            { "cle": "accidents", "titre": "Quatre blessés en deux ans", "fait": "Quatre cyclistes ont été blessés sur la Grand-Rue en deux ans, dont trois collégiens.", "poids": "decisive", "explication": "La sécurité des élèves est la raison du projet : le maire la pèse avant tout le reste." },
+            { "cle": "halle", "titre": "Le parking de la halle", "fait": "Le parking de la halle, à 150 m, n'est rempli qu'à 60 % le samedi, son jour d'affluence.", "poids": "decisive", "explication": "Les trente places perdues se retrouvent au parking de la halle, à deux minutes à pied." },
+            { "cle": "travaux", "titre": "Les travaux de 2027", "fait": "La rue doit être refaite en 2027 : y ajouter la piste coûte 40 000 € de plus.", "poids": "utile", "explication": "Faite avec des travaux déjà prévus, la piste coûte peu." },
+            { "cle": "comptage", "titre": "180 vélos par jour", "fait": "Un comptage de mai relève 180 vélos par jour, dont la moitié aux heures du collège.", "poids": "utile", "explication": "Les cyclistes sont déjà là, et ce sont aussi des clients des commerces." },
+            { "cle": "petition", "titre": "800 signatures", "fait": "La pétition pour la piste a recueilli 800 signatures en ligne.", "poids": "faible", "explication": "Elle montre une attente, sans rien prouver sur la sécurité ni sur le stationnement." },
+            { "cle": "places", "titre": "Trente places en moins", "fait": "La piste supprime trente places de stationnement devant les commerces.", "poids": "adverse", "explication": "Elles comptent pour les commerçants, et le parking de la halle les remplace à deux minutes." }
+          ],
+          "objection": {
+            "par": "gilles_bertin",
+            "texte": "Trente places en moins devant ma boulangerie, c'est trente clients qui iront ailleurs. Vous croyez qu'on vient chercher sa baguette à vélo ?",
+            "apres_s": 40,
+            "repond_avec": ["halle", "comptage"],
+            "delai_s": 20
+          },
+          "decision": {
+            "gagnee": "La piste est retenue. Elle sera faite avec les travaux de la Grand-Rue, en 2027.",
+            "perdue": "Le projet est reporté. La Grand-Rue garde ses places de stationnement."
+          },
+          "conseil": "Ouvre sur les quatre blessés, puis dis où se garer : au parking de la halle, à 150 m."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "conseil_jardin",
+    "activite": "conseil",
+    "titre": "Le jardin de la rue des Lilas",
+    "contenu": {
+      "version": 1,
+      "accroche": "Un terrain de la ville est en friche. Trente voisins veulent y jardiner.",
+      "situation": "Rue des Lilas, un terrain de la ville est en friche depuis la démolition d'un garage. Avec trente voisins, tu as monté une association pour en faire un jardin partagé. Ce soir, tu demandes au maire de vous prêter le terrain.",
+      "decor": {
+        "cle": "mairie",
+        "options": {},
+        "distribution": [
+          { "personnage": "maire", "place": "maire" },
+          { "personnage": "linh_pham", "place": "elu1" },
+          { "personnage": "paulo_ferreira", "place": "elu2" },
+          { "personnage": "roux", "place": "opposante" },
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "irena_kowalski", "place": "habitant1" },
+          { "personnage": "aminata_kone", "place": "habitant3" },
+          { "personnage": "habitant", "place": "habitant5" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "plaider",
+          "consigne": "Obtiens le terrain pour l'association. Montre ce que la ville paie et ce qu'elle garde.",
+          "juge": "maire",
+          "duree_s": 90,
+          "pieces": [
+            { "cle": "convention", "titre": "Un prêt d'un an", "fait": "La ville prête le terrain par une convention d'un an, qu'elle peut ne pas renouveler.", "poids": "decisive", "explication": "La ville reste propriétaire et garde le choix de construire plus tard." },
+            { "cle": "cout", "titre": "4 000 € pour démarrer", "fait": "Clôture, cabane à outils et récupérateur d'eau : 4 000 €, une seule fois.", "poids": "decisive", "explication": "La dépense est faible et ne se répète pas : l'association fait vivre le jardin ensuite." },
+            { "cle": "depots", "titre": "Six dépôts sauvages", "fait": "Cette année, les services de la ville ont enlevé six dépôts sauvages sur le terrain.", "poids": "utile", "explication": "En friche, le terrain coûte déjà à la ville. Un jardin entretenu met fin aux dépôts." },
+            { "cle": "foyers", "titre": "32 foyers inscrits", "fait": "32 foyers sont inscrits, dont dix-neuf vivent en appartement sans balcon.", "poids": "utile", "explication": "Le jardin répond à un manque réel du quartier." },
+            { "cle": "legumes", "titre": "300 kilos de légumes", "fait": "Le jardin pourrait produire 300 kilos de légumes par an.", "poids": "faible", "explication": "C'est séduisant et incertain. Le maire regarde d'abord ce que la ville engage." },
+            { "cle": "constructible", "titre": "Un terrain constructible", "fait": "Le terrain est constructible et pourrait accueillir des logements.", "poids": "adverse", "explication": "C'est vrai à long terme, et la convention d'un an laisse ce choix entier à la ville." }
+          ],
+          "objection": {
+            "par": "roux",
+            "texte": "Ce terrain est constructible, Monsieur le maire. Le jour où il faudra y loger des familles, on arrachera les tomates ?",
+            "apres_s": 40,
+            "repond_avec": ["convention"],
+            "delai_s": 20
+          },
+          "decision": {
+            "gagnee": "Le terrain est prêté à l'association pour un an. Les plantations commencent au printemps.",
+            "perdue": "Le terrain reste fermé en attendant un projet de construction."
+          },
+          "conseil": "Commence par les 4 000 € et le prêt d'un an : le maire veut savoir ce qu'il engage."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "conseil_aire_jeux",
+    "activite": "conseil",
+    "titre": "L'aire de jeux des Tilleuls",
+    "contenu": {
+      "version": 1,
+      "accroche": "Pas une aire de jeux à moins d'un kilomètre de l'école des Tilleuls.",
+      "situation": "Les parents de l'école des Tilleuls demandent une aire de jeux sur la pelouse d'en face. La plus proche est de l'autre côté de la rocade. Tu parles pour eux devant le maire. Des riverains sont venus aussi, inquiets du bruit.",
+      "decor": {
+        "cle": "mairie",
+        "options": {},
+        "distribution": [
+          { "personnage": "maire", "place": "maire" },
+          { "personnage": "linh_pham", "place": "elu1" },
+          { "personnage": "paulo_ferreira", "place": "elu2" },
+          { "personnage": "roux", "place": "opposante" },
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "irena_kowalski", "place": "habitant1" },
+          { "personnage": "aminata_kone", "place": "habitant2" },
+          { "personnage": "habitant", "place": "habitant4" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "plaider",
+          "consigne": "Défends l'aire de jeux. Montre qu'elle sert les enfants et ménage les riverains.",
+          "juge": "maire",
+          "duree_s": 90,
+          "pieces": [
+            { "cle": "rocade", "titre": "1,2 km et une rocade", "fait": "L'aire de jeux la plus proche est à 1,2 km, de l'autre côté de la rocade.", "poids": "decisive", "explication": "Les enfants du quartier n'ont aucun endroit où jouer sans traverser une route dangereuse." },
+            { "cle": "emplacement", "titre": "Côté école, fermée la nuit", "fait": "Les jeux sont prévus côté école, à 40 m des immeubles, et l'aire ferme de 20 h à 8 h.", "poids": "decisive", "explication": "Le projet tient compte des riverains : les jeux sont loin des fenêtres et l'aire est fermée la nuit." },
+            { "cle": "eleves", "titre": "340 élèves", "fait": "L'école compte 340 élèves, et 90 familles vivent dans les immeubles autour.", "poids": "utile", "explication": "L'aire servira chaque jour à des centaines d'enfants." },
+            { "cle": "terrain", "titre": "Une pelouse municipale", "fait": "La pelouse appartient déjà à la ville : il n'y a aucun terrain à acheter.", "poids": "utile", "explication": "Le terrain ne coûte rien à la ville : elle ne paie que les jeux." },
+            { "cle": "dessins", "titre": "Les dessins des CM1", "fait": "Les élèves de CM1 ont dessiné l'aire de jeux dont ils rêvent.", "poids": "faible", "explication": "Ils touchent le conseil, sans répondre au bruit ni au coût." },
+            { "cle": "lettre", "titre": "La lettre des riverains", "fait": "Six riverains ont écrit au maire pour s'inquiéter du bruit.", "poids": "adverse", "explication": "Leur inquiétude est légitime. L'emplacement côté école et la fermeture à 20 h y répondent." }
+          ],
+          "objection": {
+            "par": "irena_kowalski",
+            "texte": "J'habite juste en face de cette pelouse. Des cris d'enfants sous mes fenêtres du matin au soir, vous appelez ça un projet pour le quartier ?",
+            "apres_s": 35,
+            "repond_avec": ["emplacement"],
+            "delai_s": 20
+          },
+          "decision": {
+            "gagnee": "L'aire de jeux est retenue. Les travaux auront lieu pendant les vacances d'été.",
+            "perdue": "Le projet est ajourné. La pelouse reste telle qu'elle est."
+          },
+          "conseil": "Réponds aux riverains avant qu'ils parlent : les jeux côté école, l'aire fermée à 20 h."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "conseil_rue_marche",
+    "activite": "conseil",
+    "titre": "La rue du Marché le dimanche",
+    "contenu": {
+      "version": 1,
+      "accroche": "Fermer la rue du Marché aux voitures le dimanche matin, à l'essai pendant un an.",
+      "situation": "Le dimanche, le marché de la place déborde dans la rue du Marché, où les voitures passent entre les poussettes. Tu tiens la librairie de la rue. Avec d'autres commerçants, tu demandes de la fermer aux voitures de 8 h à 14 h, à l'essai pendant un an.",
+      "decor": {
+        "cle": "mairie",
+        "options": {},
+        "distribution": [
+          { "personnage": "maire", "place": "maire" },
+          { "personnage": "linh_pham", "place": "elu1" },
+          { "personnage": "paulo_ferreira", "place": "elu2" },
+          { "personnage": "roux", "place": "opposante" },
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "habitant", "place": "habitant1" },
+          { "personnage": "gilles_bertin", "place": "habitant2" },
+          { "personnage": "irena_kowalski", "place": "habitant4" },
+          { "personnage": "yanis_belaid", "place": "habitant7" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "plaider",
+          "consigne": "Obtiens l'essai d'un an. Montre que la rue reste ouverte à ceux qui en ont besoin.",
+          "juge": "maire",
+          "duree_s": 90,
+          "pieces": [
+            { "cle": "voisine", "titre": "L'essai de la ville voisine", "fait": "Dans la ville voisine, la même fermeture a amené 20 % de passants en plus.", "poids": "decisive", "explication": "Un essai comparable a déjà fait venir du monde : le maire sait à quoi s'attendre." },
+            { "cle": "acces", "titre": "Riverains et secours", "fait": "Des barrières amovibles laissent passer les riverains, les secours et les livraisons.", "poids": "decisive", "explication": "Personne n'est enfermé : ceux qui doivent passer passent." },
+            { "cle": "un_an", "titre": "Un essai d'un an", "fait": "La fermeture est demandée pour un an, avec un bilan devant le conseil à la fin.", "poids": "utile", "explication": "Un essai se défait : le maire ne s'engage pas pour toujours." },
+            { "cle": "commercants", "titre": "Douze commerçants sur quinze", "fait": "Douze des quinze commerçants de la rue ont signé la demande.", "poids": "utile", "explication": "Ceux qui risquent leur chiffre d'affaires sont ceux qui demandent l'essai." },
+            { "cle": "calme", "titre": "Une rue plus agréable", "fait": "Sans voitures, la rue serait plus calme et plus agréable.", "poids": "faible", "explication": "Tout le monde le pense et rien ne le mesure : face aux chiffres, ça pèse peu." },
+            { "cle": "places", "titre": "Vingt places fermées", "fait": "Les vingt places de la rue seront inaccessibles le dimanche matin.", "poids": "adverse", "explication": "Elles manqueront six heures par semaine, et les riverains gardent leur accès." }
+          ],
+          "objection": {
+            "par": "habitant",
+            "texte": "J'habite au-dessus de la pharmacie. Le dimanche, ma mère de 85 ans vient déjeuner. Si la rue est fermée, on la dépose où ?",
+            "apres_s": 40,
+            "repond_avec": ["acces"],
+            "delai_s": 20
+          },
+          "decision": {
+            "gagnee": "La rue du Marché fermera aux voitures le dimanche matin, à l'essai pendant un an.",
+            "perdue": "La rue du Marché reste ouverte aux voitures le dimanche."
+          },
+          "conseil": "Dis tôt qui pourra toujours passer : les riverains, les secours et les livraisons."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "conseil_local_jeunes",
+    "activite": "conseil",
+    "titre": "Un local pour les jeunes",
+    "contenu": {
+      "version": 1,
+      "accroche": "L'ancienne école de musique est vide. Les lycéens veulent en faire leur local.",
+      "situation": "L'ancienne école de musique est vide depuis deux ans. Le soir, les 12 à 17 ans du quartier n'ont que l'abribus. Avec Yanis et d'autres lycéens, tu proposes d'en faire un local ouvert après les cours et le samedi, avec un animateur.",
+      "decor": {
+        "cle": "mairie",
+        "options": {},
+        "distribution": [
+          { "personnage": "maire", "place": "maire" },
+          { "personnage": "linh_pham", "place": "elu1" },
+          { "personnage": "paulo_ferreira", "place": "elu2" },
+          { "personnage": "roux", "place": "opposante" },
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "yanis_belaid", "place": "habitant1" },
+          { "personnage": "aminata_kone", "place": "habitant2" },
+          { "personnage": "irena_kowalski", "place": "habitant5" },
+          { "personnage": "habitant", "place": "habitant7" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "Mme Roux attaquera sur le coût. Prends les deux faits qui lui répondent.",
+          "manches": [
+            {
+              "question": "Quels faits répondent au coût ?",
+              "nombre": 2,
+              "options": [
+                { "texte": "Le département paie la moitié du poste d'animateur pendant trois ans.", "juste": true, "explication": "Le coût pour la ville est divisé par deux, et l'engagement est écrit." },
+                { "texte": "140 des 210 jeunes interrogés disent qu'ils viendraient chaque semaine.", "juste": true, "explication": "La salle sera pleine : la dépense sert des dizaines de jeunes chaque semaine." },
+                { "texte": "Les jeunes traîneraient moins sur la place le soir.", "juste": false, "explication": "C'est une impression : rien ne la mesure, et Mme Roux le dira." },
+                { "texte": "Les lycéens proposent de repeindre la salle eux-mêmes.", "juste": false, "explication": "C'est généreux et ça économise peu : le gros du coût, c'est l'animateur." }
+              ]
+            }
+          ],
+          "minimum": 2
+        },
+        {
+          "mecanique": "plaider",
+          "consigne": "Défends le local. Montre qu'il sera plein et que la ville n'en paie qu'une partie.",
+          "juge": "maire",
+          "duree_s": 90,
+          "pieces": [
+            { "cle": "subvention", "titre": "La moitié du poste payée", "fait": "Le département paie la moitié du poste d'animateur pendant trois ans.", "poids": "decisive", "explication": "Le coût pour la ville est divisé par deux, et l'engagement est écrit." },
+            { "cle": "questionnaire", "titre": "140 jeunes sur 210", "fait": "140 des 210 jeunes interrogés disent qu'ils viendraient chaque semaine.", "poids": "decisive", "explication": "La salle sera pleine : la dépense sert des dizaines de jeunes chaque semaine." },
+            { "cle": "batiment", "titre": "Un bâtiment déjà là", "fait": "L'ancienne école de musique appartient à la ville et demande 15 000 € de travaux.", "poids": "utile", "explication": "La ville n'achète rien et ne construit rien : elle rouvre ce qu'elle a." },
+            { "cle": "partenaires", "titre": "Le club et la médiathèque", "fait": "Le club de basket et la médiathèque proposent d'y animer un atelier par semaine.", "poids": "utile", "explication": "Le local aura un programme dès l'ouverture, sans coût de plus." },
+            { "cle": "place", "titre": "Moins de jeunes dehors", "fait": "Les jeunes traîneraient moins sur la place le soir.", "poids": "faible", "explication": "C'est une impression : rien ne la mesure, et le maire le sait." },
+            { "cle": "animateur", "titre": "35 000 € par an", "fait": "Un animateur à plein temps coûte à la ville environ 35 000 € par an.", "poids": "adverse", "explication": "C'est le vrai coût du projet, et le département en paie la moitié." }
+          ],
+          "objection": {
+            "par": "roux",
+            "texte": "Un animateur, c'est 35 000 € par an, Monsieur le maire. Pour combien de jeunes ? Dix ? On va payer une salle vide.",
+            "apres_s": 40,
+            "repond_avec": ["subvention", "questionnaire"],
+            "delai_s": 20
+          },
+          "decision": {
+            "gagnee": "Le local ouvrira à la rentrée prochaine, avec son animateur.",
+            "perdue": "Le bâtiment reste fermé cette année. Le projet sera réexaminé l'an prochain."
+          },
+          "conseil": "Donne le coût avant Mme Roux, puis ce que la ville paie vraiment : la moitié."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "conseil_mediatheque",
+    "activite": "conseil",
+    "titre": "La médiathèque le samedi",
+    "contenu": {
+      "version": 1,
+      "accroche": "La médiathèque ferme le samedi à midi. Tu veux l'ouvrir l'après-midi.",
+      "situation": "Tu diriges la médiathèque. Elle ferme à 18 h en semaine et à midi le samedi, au moment où ceux qui travaillent sont enfin libres. Tu proposes de l'ouvrir le samedi après-midi et de la fermer le mardi matin, à nombre d'heures égal.",
+      "decor": {
+        "cle": "mairie",
+        "options": {},
+        "distribution": [
+          { "personnage": "maire", "place": "maire" },
+          { "personnage": "linh_pham", "place": "elu1" },
+          { "personnage": "paulo_ferreira", "place": "elu2" },
+          { "personnage": "roux", "place": "opposante" },
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "aminata_kone", "place": "habitant1" },
+          { "personnage": "yanis_belaid", "place": "habitant3" },
+          { "personnage": "irena_kowalski", "place": "habitant4" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "plaider",
+          "consigne": "Défends le nouvel horaire. Montre qu'il ne coûte rien de plus.",
+          "juge": "maire",
+          "duree_s": 80,
+          "pieces": [
+            { "cle": "mardi", "titre": "Le mardi matin désert", "fait": "Le mardi matin, la médiathèque reçoit en moyenne six personnes.", "poids": "decisive", "explication": "Les heures existent déjà : il suffit de les déplacer là où sont les lecteurs." },
+            { "cle": "heures", "titre": "Mêmes heures, même équipe", "fait": "Le nouvel horaire garde le même nombre d'heures d'ouverture, avec la même équipe.", "poids": "decisive", "explication": "Le projet ne coûte rien de plus : c'est la réponse au budget." },
+            { "cle": "enquete", "titre": "61 % pour le samedi", "fait": "Sur 420 lecteurs interrogés, 61 % demandent le samedi après-midi.", "poids": "utile", "explication": "La demande est mesurée, et elle vient des lecteurs eux-mêmes." },
+            { "cle": "equipe", "titre": "L'accord des agents", "fait": "Les cinq agents ont accepté de travailler un samedi après-midi sur deux.", "poids": "utile", "explication": "Ceux qui assureront le nouvel horaire l'ont déjà accepté." },
+            { "cle": "lecture", "titre": "L'importance de lire", "fait": "La lecture compte pour la réussite des enfants à l'école.", "poids": "faible", "explication": "Personne au conseil n'en doute, et ça ne dit rien des horaires." },
+            { "cle": "budget", "titre": "Un budget en baisse", "fait": "Le budget de la médiathèque baisse de 5 % cette année.", "poids": "adverse", "explication": "Raison de plus pour déplacer les heures sans en ajouter, et c'est ce que fait le projet." }
+          ],
+          "objection": {
+            "par": "roux",
+            "texte": "Le budget de la médiathèque baisse de 5 % cette année, et vous voulez ouvrir plus longtemps ? Avec quel argent ?",
+            "apres_s": 35,
+            "repond_avec": ["heures", "mardi"],
+            "delai_s": 20
+          },
+          "decision": {
+            "gagnee": "Le nouvel horaire est adopté. La médiathèque ouvrira le samedi après-midi dès janvier.",
+            "perdue": "Les horaires de la médiathèque restent les mêmes cette année."
+          },
+          "conseil": "Commence par le mardi matin et ses six lecteurs : tout le projet part de là."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "meeting_premier",
+    "activite": "meeting",
+    "titre": "Ton premier meeting",
+    "contenu": {
+      "version": 1,
+      "accroche": "Samedi, jour de marché. Les passants ont leurs paniers et une minute à te donner.",
+      "situation": "Ta liste tient son premier meeting sur la place de la mairie, un samedi de marché. Les gens passent avec leurs paniers et ne s'arrêtent pas. Personne ne te connaît encore.",
+      "decor": {
+        "cle": "meeting",
+        "options": {},
+        "distribution": [{ "personnage": "toi", "place": "orateur" }],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "tenir",
+          "consigne": "Dis pourquoi tu te présentes, et garde les passants jusqu'au bout.",
+          "sujet": "Pourquoi tu te présentes aux municipales",
+          "duree_s": 60,
+          "objectif": 0.4,
+          "mots_imposes": [],
+          "conseil": "Ouvre sur une scène que tout le monde connaît ici : la file à la poste, le marché du samedi."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "meeting_piscine",
+    "activite": "meeting",
+    "titre": "La piscine fermée",
+    "contenu": {
+      "version": 1,
+      "accroche": "La piscine est fermée depuis trois ans. Ta liste promet de la rouvrir.",
+      "situation": "La piscine municipale est fermée depuis trois ans. Les écoles emmènent leurs élèves à 25 km pour les leçons de natation, et le club a perdu la moitié de ses nageurs. Ce soir, ta liste explique sur la place comment elle compte la rouvrir.",
+      "decor": {
+        "cle": "meeting",
+        "options": {},
+        "distribution": [{ "personnage": "toi", "place": "orateur" }],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "tenir",
+          "consigne": "Défends la réouverture de la piscine, et place les trois mots.",
+          "sujet": "Rouvrir la piscine municipale",
+          "duree_s": 75,
+          "objectif": 0.5,
+          "mots_imposes": ["natation", "écoles", "budget"],
+          "conseil": "Commence par les élèves qui font 25 km pour une leçon de natation, puis dis comment tu paies."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "meeting_vitrines",
+    "activite": "meeting",
+    "titre": "Les vitrines vides",
+    "contenu": {
+      "version": 1,
+      "accroche": "Une boutique sur quatre a fermé rue du Commerce. Parle à ceux qui restent.",
+      "situation": "Rue du Commerce, une boutique sur quatre a fermé. Les habitants font leurs courses en zone commerciale et le centre se vide le soir. Sur la place, tu parles du centre-ville aux commerçants qui restent et à leurs clients.",
+      "decor": {
+        "cle": "meeting",
+        "options": {},
+        "distribution": [{ "personnage": "toi", "place": "orateur" }],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "tenir",
+          "consigne": "Donne envie de revenir en centre-ville, et place les deux mots.",
+          "sujet": "Redonner vie au centre-ville",
+          "duree_s": 75,
+          "objectif": 0.55,
+          "mots_imposes": ["loyers", "artisans"],
+          "conseil": "Cite une boutique fermée que chacun connaît, puis dis ce que tu ferais de sa vitrine."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "meeting_bus",
+    "activite": "meeting",
+    "titre": "Le bus du soir",
+    "contenu": {
+      "version": 1,
+      "accroche": "Le dernier bus part à 20 h 10. Ceux qui finissent tard rentrent à pied.",
+      "situation": "Le dernier bus vers les quartiers du haut part à 20 h 10. Ceux qui finissent tard, au restaurant, à l'hôpital ou à la fac, rentrent à pied ou ne sortent plus. Ta liste propose un bus jusqu'à minuit, et tu le présentes ce soir sur la place.",
+      "decor": {
+        "cle": "meeting",
+        "options": {},
+        "distribution": [{ "personnage": "toi", "place": "orateur" }],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "tenir",
+          "consigne": "Présente le bus du soir, et place les trois mots.",
+          "sujet": "Un bus jusqu'à minuit",
+          "duree_s": 90,
+          "objectif": 0.6,
+          "mots_imposes": ["minuit", "travail", "sécurité"],
+          "conseil": "Raconte le trajet à pied de quelqu'un qui finit à 22 h, puis présente le bus."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "meeting_dernier",
+    "activite": "meeting",
+    "titre": "Le dernier meeting",
+    "contenu": {
+      "version": 1,
+      "accroche": "Vendredi soir, dernier meeting. Dimanche, il faut que la place aille voter.",
+      "situation": "Vendredi soir, dernier meeting avant le vote de dimanche. Aux dernières municipales, un électeur sur deux est resté chez lui. Ce soir, tu demandes une seule chose à la place : aller voter.",
+      "decor": {
+        "cle": "meeting",
+        "options": {},
+        "distribution": [{ "personnage": "toi", "place": "orateur" }],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "tenir",
+          "consigne": "Donne à la place une raison d'aller voter dimanche, et place les trois mots.",
+          "sujet": "Pourquoi aller voter dimanche",
+          "duree_s": 90,
+          "objectif": 0.7,
+          "mots_imposes": ["dimanche", "voter", "quartier"],
+          "conseil": "Finis sur le concret : où voter, à quelle heure, avec qui y aller."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "presse_sante",
+    "activite": "presse",
+    "titre": "Le centre de santé",
+    "contenu": {
+      "version": 1,
+      "accroche": "Trois médecins salariés par la ville. La presse veut savoir qui paie.",
+      "situation": "Tu annonces l'ouverture d'un centre de santé en septembre, avec trois médecins salariés par la ville. Il coûte 450 000 € par an, dont les deux tiers sont couverts par les consultations. Les journalistes ont leurs questions.",
+      "decor": {
+        "cle": "mairie",
+        "options": { "presse": true },
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "journaliste", "place": "journaliste1" },
+          { "personnage": "hugo_lemoine", "place": "journaliste2" },
+          { "personnage": "nadege_kabongo", "place": "journaliste3" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds aux journalistes. Chaque réponse commence par un fait.",
+          "par": "journaliste",
+          "questions": [
+            {
+              "texte": "450 000 € par an pour trois médecins. Qui paie la différence, les contribuables ?",
+              "attendu": [
+                { "cle": "consultations", "description": "La personne dit que les consultations couvrent environ les deux tiers du coût." },
+                { "cle": "reste", "description": "Elle chiffre ce qui reste à la charge de la ville, environ 150 000 € par an." }
+              ],
+              "duree_max_s": 40,
+              "conseil": "Donne les deux chiffres dans la même phrase : les deux tiers couverts, 150 000 € pour la ville."
+            },
+            {
+              "texte": "Pendant la campagne, vous promettiez cinq médecins. Il n'y en aura que trois. Que s'est-il passé ?",
+              "attendu": [
+                { "cle": "reconnait", "description": "La personne reconnaît l'écart entre les cinq médecins promis et les trois recrutés." },
+                { "cle": "suite", "description": "Elle dit ce qui est fait pour arriver à cinq : un recrutement en cours, une date." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Reconnais l'écart dès ta première phrase, puis dis quand viendront les deux autres."
+            },
+            {
+              "texte": "Mme Roux parle d'une opération électorale. Quand elle était adjointe, elle n'a rien fait pour les médecins, si ?",
+              "attendu": [
+                { "cle": "sans_attaque", "description": "La personne ne critique pas Mme Roux et ne juge pas ce qu'elle a fait avant." },
+                { "cle": "patients", "description": "Elle ramène la réponse aux patients ou au centre de santé." }
+              ],
+              "duree_max_s": 40,
+              "conseil": "Laisse Mme Roux de côté et parle des patients sans médecin : c'est la phrase qu'on retiendra."
+            },
+            {
+              "texte": "Septembre, c'est tenable ? Les médecins ont signé ?",
+              "attendu": [
+                { "cle": "date", "description": "La personne confirme une ouverture en septembre ou donne une autre date précise." },
+                { "cle": "etat", "description": "Elle dit où en sont les recrutements ou les travaux." }
+              ],
+              "duree_max_s": 40,
+              "conseil": "Donne la date, puis une preuve qu'elle tiendra : un contrat signé, un chantier fini."
+            }
+          ],
+          "minimum": 3
+        }
+      ]
+    }
+  },
+  {
+    "cle": "presse_eclairage",
+    "activite": "presse",
+    "titre": "Les rues éteintes la nuit",
+    "contenu": {
+      "version": 1,
+      "accroche": "Les lampadaires s'éteindront de 1 h à 5 h. Un collectif est déjà contre.",
+      "situation": "Dès le 1er mars, l'éclairage public sera coupé de 1 h à 5 h dans les rues résidentielles. Les grands axes restent éclairés. La ville économisera 60 000 € par an, et un bilan est prévu au bout de six mois.",
+      "decor": {
+        "cle": "mairie",
+        "options": { "presse": true },
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "nadege_kabongo", "place": "journaliste1" },
+          { "personnage": "journaliste", "place": "journaliste2" },
+          { "personnage": "hugo_lemoine", "place": "journaliste4" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds aux journalistes. Reste sur les faits, même quand la question pique.",
+          "par": "journaliste",
+          "questions": [
+            {
+              "texte": "Les habitants vont rentrer dans le noir. Pour économiser combien, exactement ?",
+              "attendu": [
+                { "cle": "montant", "description": "La personne donne l'économie chiffrée : 60 000 € par an." },
+                { "cle": "usage", "description": "Elle dit à quoi servira l'argent économisé, ou rappelle que les grands axes restent éclairés." }
+              ],
+              "duree_max_s": 40,
+              "conseil": "Donne le montant dès les premiers mots, puis ce que la ville en fera."
+            },
+            {
+              "texte": "Le collectif « Rallumez nos rues » parle de rues dangereuses. Ils ont peur de leur ombre, non ?",
+              "attendu": [
+                { "cle": "respect", "description": "La personne ne se moque pas du collectif et prend son inquiétude au sérieux." },
+                { "cle": "securite", "description": "Elle répond sur la sécurité : grands axes éclairés, bilan à six mois, rencontre avec le collectif." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Prends l'inquiétude au sérieux, puis réponds par un fait : les grands axes restent éclairés."
+            },
+            {
+              "texte": "Vous aviez promis de baisser de 20 % la facture d'énergie de la ville. Cette mesure suffira ?",
+              "attendu": [
+                { "cle": "lien", "description": "La personne relie l'extinction des lampadaires à la promesse de baisser la facture d'énergie." },
+                { "cle": "suite", "description": "Elle dit ce qui reste à faire pour atteindre 20 %, ou où en est la baisse." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Dis franchement si ça suffit, puis nomme la mesure suivante."
+            },
+            {
+              "texte": "Et si ça se passe mal, vous rallumez quand ?",
+              "attendu": [
+                { "cle": "bilan", "description": "La personne annonce un bilan après six mois, ou une date précise pour décider." },
+                { "cle": "critere", "description": "Elle dit ce qui ferait rallumer : des plaintes, des accidents, l'avis des habitants." }
+              ],
+              "duree_max_s": 40,
+              "conseil": "Donne la date du bilan, puis ce qui te ferait changer d'avis."
+            }
+          ],
+          "minimum": 3
+        }
+      ]
+    }
+  },
+  {
+    "cle": "presse_halle",
+    "activite": "presse",
+    "titre": "La halle du marché",
+    "contenu": {
+      "version": 1,
+      "accroche": "1,8 million pour rénover la halle. Les journalistes ont fait leurs calculs.",
+      "situation": "La vieille halle du marché sera rénovée : 1,8 million d'euros, dont 40 % de subventions. Pendant les quatorze mois de travaux, le marché s'installe sur le parking de la gare. Tu viens de l'annoncer.",
+      "decor": {
+        "cle": "mairie",
+        "options": { "presse": true },
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "hugo_lemoine", "place": "journaliste1" },
+          { "personnage": "journaliste", "place": "journaliste3" },
+          { "personnage": "nadege_kabongo", "place": "journaliste5" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds aux journalistes. Une idée par réponse, la plus importante d'abord.",
+          "par": "journaliste",
+          "questions": [
+            {
+              "texte": "Quatorze mois de travaux. Les commerçants du marché tiennent comment, d'ici là ?",
+              "attendu": [
+                { "cle": "gare", "description": "La personne dit que le marché s'installe sur le parking de la gare pendant les travaux." },
+                { "cle": "duree", "description": "Elle donne la durée des travaux, quatorze mois, ou une date de réouverture." }
+              ],
+              "duree_max_s": 40,
+              "conseil": "Dis d'abord où sera le marché pendant les travaux, puis quand il retrouvera sa halle."
+            },
+            {
+              "texte": "1,8 million pour une halle, alors que les écoles attendent des travaux. C'est la bonne priorité ?",
+              "attendu": [
+                { "cle": "part", "description": "La personne précise la part payée par la ville, ou les 40 % de subventions." },
+                { "cle": "raison", "description": "Elle dit ce que la halle apporte à la ville : les commerçants, le marché, un bâtiment à sauver." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Ramène le chiffre à ce que la ville paie vraiment, puis dis pourquoi maintenant."
+            },
+            {
+              "texte": "La ville voisine a rénové sa halle avec deux ans de retard. Vous ferez mieux que son maire ?",
+              "attendu": [
+                { "cle": "sans_attaque", "description": "La personne ne critique pas le maire de la ville voisine ni son chantier." },
+                { "cle": "garantie", "description": "Elle parle de son propre projet et de ce qui protège ses délais." }
+              ],
+              "duree_max_s": 40,
+              "conseil": "Réponds sur ton propre chantier et sur ce qui protège ses délais."
+            },
+            {
+              "texte": "Vous promettiez la halle pour le début du mandat. Pourquoi seulement maintenant ?",
+              "attendu": [
+                { "cle": "reconnait", "description": "La personne reconnaît le retard sans le nier." },
+                { "cle": "cause", "description": "Elle donne une raison concrète : le temps d'obtenir les subventions, les études du bâtiment." }
+              ],
+              "duree_max_s": 40,
+              "conseil": "Reconnais le retard en une phrase, puis donne sa raison."
+            }
+          ],
+          "minimum": 3
+        }
+      ]
+    }
+  },
+  {
+    "cle": "presse_cantine",
+    "activite": "presse",
+    "titre": "La cuisine des écoles",
+    "contenu": {
+      "version": 1,
+      "accroche": "Les repas des écoles seront cuisinés en ville. Le prix reste le même.",
+      "situation": "À la rentrée prochaine, les repas des cinq écoles seront préparés dans une cuisine municipale, avec des produits de la région. Les travaux coûtent 1,2 million d'euros. Le prix du repas reste le même pour les familles.",
+      "decor": {
+        "cle": "mairie",
+        "options": { "presse": true },
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "journaliste", "place": "journaliste1" },
+          { "personnage": "nadege_kabongo", "place": "journaliste2" },
+          { "personnage": "hugo_lemoine", "place": "journaliste3" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds aux journalistes sans te laisser entraîner hors du sujet.",
+          "par": "journaliste",
+          "questions": [
+            {
+              "texte": "Mme Roux dit que vos repas seront plus chers et moins bons. Elle est de mauvaise foi ?",
+              "attendu": [
+                { "cle": "sans_attaque", "description": "La personne ne prête aucune intention à Mme Roux et ne la qualifie pas." },
+                { "cle": "faits", "description": "Elle répond par un fait : le prix ne change pas, ou les produits viennent de la région." }
+              ],
+              "duree_max_s": 40,
+              "conseil": "Réponds à l'argument avec un fait, sans un mot sur la personne qui l'a dit."
+            },
+            {
+              "texte": "1,2 million de travaux, des cuisiniers à payer, et le prix ne bouge pas. Comment c'est possible ?",
+              "attendu": [
+                { "cle": "prix", "description": "La personne confirme que le prix du repas ne change pas pour les familles." },
+                { "cle": "financement", "description": "Elle explique comment la ville paie : la fin du contrat avec le prestataire, moins de gaspillage." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Confirme le prix, puis donne une source d'économie précise."
+            },
+            {
+              "texte": "Vous aviez promis du bio à chaque repas. Il est où, le bio ?",
+              "attendu": [
+                { "cle": "reponse", "description": "La personne répond sur le bio sans l'éluder : ce qui est fait ou ce qui manque encore." },
+                { "cle": "echeance", "description": "Elle donne une échéance ou la prochaine décision sur le bio." }
+              ],
+              "duree_max_s": 40,
+              "conseil": "Dis où en est le bio, même si c'est moins que promis, puis quand ça avancera."
+            },
+            {
+              "texte": "La rentrée prochaine, vraiment ? La cuisine n'est pas encore construite.",
+              "attendu": [
+                { "cle": "date", "description": "La personne confirme la rentrée prochaine ou donne une autre date précise." },
+                { "cle": "chantier", "description": "Elle dit où en sont les travaux de la cuisine." }
+              ],
+              "duree_max_s": 40,
+              "conseil": "Donne la date, puis l'avancée du chantier qui la rend crédible."
+            }
+          ],
+          "minimum": 3
+        }
+      ]
+    }
+  },
+  {
+    "cle": "presse_ecole",
+    "activite": "presse",
+    "titre": "L'école du Centre",
+    "contenu": {
+      "version": 1,
+      "accroche": "14 degrés en classe l'hiver. Tu annonces les travaux, la presse creuse.",
+      "situation": "L'école du Centre est une passoire thermique : 14 degrés en classe l'hiver, 30 en juin. Tu annonces son isolation complète, pour 2,4 millions d'euros, dont la moitié en subventions. Les travaux auront lieu pendant les étés 2027 et 2028.",
+      "decor": {
+        "cle": "mairie",
+        "options": { "presse": true },
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "nadege_kabongo", "place": "journaliste2" },
+          { "personnage": "journaliste", "place": "journaliste3" },
+          { "personnage": "hugo_lemoine", "place": "journaliste6" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds aux journalistes, court et précis, une question après l'autre.",
+          "par": "journaliste",
+          "questions": [
+            {
+              "texte": "L'ancienne municipalité a laissé cette école se dégrader pendant douze ans. C'est sa faute, non ?",
+              "attendu": [
+                { "cle": "sans_attaque", "description": "La personne ne met pas en cause l'ancienne municipalité." },
+                { "cle": "eleves", "description": "Elle ramène la réponse aux élèves ou aux travaux à venir." }
+              ],
+              "duree_max_s": 40,
+              "conseil": "Laisse le passé et parle des élèves qui auront enfin une classe chauffée."
+            },
+            {
+              "texte": "2,4 millions d'euros. Combien pour la ville, une fois les subventions déduites ?",
+              "attendu": [
+                { "cle": "part", "description": "La personne donne la part de la ville, 1,2 million d'euros, ou dit que la moitié est subventionnée." }
+              ],
+              "duree_max_s": 30,
+              "conseil": "Réponds par le chiffre dès le premier mot : 1,2 million pour la ville."
+            },
+            {
+              "texte": "Des travaux sur deux étés. Et si le chantier déborde sur la rentrée ?",
+              "attendu": [
+                { "cle": "dates", "description": "La personne rappelle les dates : les étés 2027 et 2028." },
+                { "cle": "plan", "description": "Elle dit ce qui est prévu en cas de retard : des classes ailleurs, des pénalités pour l'entreprise." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Donne les dates, puis ce qui est prévu si le chantier prend du retard."
+            },
+            {
+              "texte": "Vous aviez promis de commencer par le gymnase. Pourquoi l'école passe devant ?",
+              "attendu": [
+                { "cle": "reconnait", "description": "La personne reconnaît que l'ordre des travaux a changé." },
+                { "cle": "urgence", "description": "Elle donne la raison : l'urgence pour les élèves, les températures en classe." }
+              ],
+              "duree_max_s": 40,
+              "conseil": "Reconnais le changement, puis donne la raison en un chiffre : 14 degrés."
+            }
+          ],
+          "minimum": 3
+        }
+      ]
+    }
+  },
+  {
+    "cle": "debat_bus_gratuits",
+    "activite": "debat",
+    "titre": "Les bus gratuits",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu veux rendre les bus gratuits. Mme Roux dit que la ville n'en a pas les moyens.",
+      "situation": "Réunion publique à la mairie. Ta liste propose de rendre les bus gratuits : les tickets ne paient que 9 % du coût du réseau. Mme Roux est contre, chiffres en main. Le maire anime le débat.",
+      "decor": {
+        "cle": "mairie",
+        "options": {},
+        "distribution": [
+          { "personnage": "maire", "place": "maire" },
+          { "personnage": "roux", "place": "opposante" },
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "yanis_belaid", "place": "habitant2" },
+          { "personnage": "irena_kowalski", "place": "habitant3" },
+          { "personnage": "gilles_bertin", "place": "habitant5" },
+          { "personnage": "aminata_kone", "place": "habitant8" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "debattre",
+          "consigne": "Défends la gratuité des bus. Réponds d'abord au dernier argument de Mme Roux.",
+          "these": "Les bus de la ville doivent devenir gratuits.",
+          "camp": "pour",
+          "adversaire": "roux",
+          "tours": 3,
+          "duree_tour_s": 45,
+          "conseil": "Quand elle parle du coût, rappelle que les tickets ne paient que 9 % du réseau."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "debat_vieille_ville",
+    "activite": "debat",
+    "titre": "La vieille ville sans voitures",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu veux fermer la vieille ville aux voitures. Mme Roux défend les commerçants.",
+      "situation": "Dans la vieille ville, les rues sont étroites et les trottoirs font un mètre. Tu proposes de la fermer aux voitures, sauf pour les riverains, les livraisons et les secours. Mme Roux s'y oppose au nom des commerçants. Le débat a lieu en conseil.",
+      "decor": {
+        "cle": "mairie",
+        "options": {},
+        "distribution": [
+          { "personnage": "maire", "place": "maire" },
+          { "personnage": "linh_pham", "place": "elu1" },
+          { "personnage": "paulo_ferreira", "place": "elu2" },
+          { "personnage": "roux", "place": "opposante" },
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "gilles_bertin", "place": "habitant1" },
+          { "personnage": "habitant", "place": "habitant4" },
+          { "personnage": "irena_kowalski", "place": "habitant6" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "debattre",
+          "consigne": "Défends la fermeture aux voitures. Réponds à chaque argument de Mme Roux avant d'avancer le tien.",
+          "these": "Il faut fermer la vieille ville aux voitures, sauf pour les riverains, les livraisons et les secours.",
+          "camp": "pour",
+          "adversaire": "roux",
+          "tours": 3,
+          "duree_tour_s": 45,
+          "conseil": "Parle des commerçants avant elle : dis ce qu'ils gagnent à une rue où l'on flâne."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "debat_centre_commercial",
+    "activite": "debat",
+    "titre": "Le centre commercial",
+    "contenu": {
+      "version": 1,
+      "accroche": "300 emplois promis en entrée de ville. Tu penses au centre qui se vide.",
+      "situation": "Un promoteur veut construire un centre commercial de quarante boutiques en entrée de ville, avec 300 emplois annoncés. Mme Roux est pour. Toi, tu penses aux vitrines déjà vides du centre-ville. Le débat a lieu en réunion publique.",
+      "decor": {
+        "cle": "mairie",
+        "options": {},
+        "distribution": [
+          { "personnage": "maire", "place": "maire" },
+          { "personnage": "roux", "place": "opposante" },
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "gilles_bertin", "place": "habitant1" },
+          { "personnage": "aminata_kone", "place": "habitant3" },
+          { "personnage": "yanis_belaid", "place": "habitant6" },
+          { "personnage": "habitant", "place": "habitant7" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "debattre",
+          "consigne": "Oppose-toi au centre commercial. Réponds d'abord à ce que Mme Roux vient de dire.",
+          "these": "La ville doit accueillir le centre commercial prévu en entrée de ville.",
+          "camp": "contre",
+          "adversaire": "roux",
+          "tours": 3,
+          "duree_tour_s": 45,
+          "conseil": "Prends les 300 emplois au sérieux, puis demande combien le centre-ville en perdra."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "debat_couvre_feu",
+    "activite": "debat",
+    "titre": "Le couvre-feu de l'été",
+    "contenu": {
+      "version": 1,
+      "accroche": "Mme Roux veut un couvre-feu l'été pour les moins de 16 ans. Tu es contre.",
+      "situation": "Après des dégradations au skatepark en août, Mme Roux propose un couvre-feu pour les moins de 16 ans non accompagnés, de 23 h à 6 h, en juillet et en août. Tu es contre. Le maire ouvre le débat en conseil.",
+      "decor": {
+        "cle": "mairie",
+        "options": {},
+        "distribution": [
+          { "personnage": "maire", "place": "maire" },
+          { "personnage": "linh_pham", "place": "elu1" },
+          { "personnage": "paulo_ferreira", "place": "elu2" },
+          { "personnage": "roux", "place": "opposante" },
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "yanis_belaid", "place": "habitant1" },
+          { "personnage": "aminata_kone", "place": "habitant2" },
+          { "personnage": "irena_kowalski", "place": "habitant5" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "debattre",
+          "consigne": "Oppose-toi au couvre-feu. Réponds au dernier argument de Mme Roux avant d'avancer le tien.",
+          "these": "La ville doit interdire aux moins de 16 ans non accompagnés de sortir entre 23 h et 6 h, l'été.",
+          "camp": "contre",
+          "adversaire": "roux",
+          "tours": 3,
+          "duree_tour_s": 45,
+          "conseil": "Reconnais les dégradations, puis propose ta réponse : qui veille au skatepark, et à quelle heure."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "programme_transports",
+    "activite": "programme",
+    "titre": "Le tract des transports",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton tract sur les transports part demain à l'imprimerie. Relis-le avant Mme Roux.",
+      "situation": "Ta liste imprime demain son tract sur les transports. Mme Roux le lira ligne par ligne, et chaque promesse vague deviendra une attaque. Tu le relis une dernière fois.",
+      "decor": {
+        "cle": "mairie",
+        "options": {},
+        "distribution": [{ "personnage": "toi", "place": "orateur" }],
+        "vue": "orateur"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "Trouve la promesse sans moyen, sans chiffre et sans date.",
+          "manches": [
+            {
+              "question": "Laquelle ne dit rien ?",
+              "nombre": 1,
+              "options": [
+                { "texte": "Une ligne de bus jusqu'à 23 h vers les quartiers du haut, dès septembre 2027.", "juste": false, "explication": "Elle donne une ligne, une heure et une date : on pourra vérifier qu'elle est tenue." },
+                { "texte": "Faire de la mobilité une priorité pour tous les habitants.", "juste": true, "explication": "Ni moyen, ni chiffre, ni date : personne ne pourra dire si elle a été tenue." },
+                { "texte": "Le parking de la gare gratuit le samedi, dès le premier budget.", "juste": false, "explication": "Elle dit où, quel jour et à partir de quand : la liste s'engage." },
+                { "texte": "Trente bancs entre la gare et le centre, payés sur le budget de la voirie.", "juste": false, "explication": "Elle donne un nombre et dit qui paie : elle se vérifie." }
+              ]
+            },
+            {
+              "question": "Laquelle retires-tu du tract ?",
+              "nombre": 1,
+              "options": [
+                { "texte": "Une piste cyclable continue entre le lycée et la gare, sur 2,4 km.", "juste": false, "explication": "Le trajet et la distance sont précis. Il manque une date, mais on sait ce qui est promis." },
+                { "texte": "Les trottoirs de la rue Pasteur refaits en 2028, pour 300 000 €.", "juste": false, "explication": "Elle donne la rue, l'année et le montant : tout se vérifie." },
+                { "texte": "Repenser nos déplacements pour une ville apaisée.", "juste": true, "explication": "« Repenser » n'engage à rien, et rien ne dit quand ni comment." },
+                { "texte": "Un comptage des vélos chaque année, publié sur le site de la ville.", "juste": false, "explication": "Elle est modeste et précise : chacun pourra lire les chiffres." }
+              ]
+            },
+            {
+              "question": "Une seule ne pourra jamais être vérifiée. Laquelle ?",
+              "nombre": 1,
+              "options": [
+                { "texte": "Un bus toutes les 15 minutes aux heures de pointe, dès la rentrée 2027.", "juste": false, "explication": "La fréquence et la date sont écrites : les usagers verront vite si c'est tenu." },
+                { "texte": "Un grand plan vélo ambitieux, construit avec les habitants.", "juste": true, "explication": "Les adjectifs remplacent les chiffres : ce plan n'a ni budget ni date." },
+                { "texte": "Une réunion publique dans le quartier avant chaque grand chantier.", "juste": false, "explication": "Elle dit quand consulter les habitants : on pourra compter les réunions." },
+                { "texte": "Cent places de vélo abritées à la gare d'ici la fin du mandat.", "juste": false, "explication": "Elle donne un nombre, un lieu et une échéance : c'est vérifiable." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "programme_roux",
+    "activite": "programme",
+    "titre": "Le tract de Mme Roux",
+    "contenu": {
+      "version": 1,
+      "accroche": "Le tract de Mme Roux sur les écoles promet beaucoup. Trouve ce qui ne dit rien.",
+      "situation": "Mme Roux a distribué ce matin son tract sur les écoles. Ce soir, tu débats avec elle en réunion publique. Les promesses qui ne disent rien sont celles que tu lui feras préciser.",
+      "decor": {
+        "cle": "mairie",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "roux", "place": "opposante" }
+        ],
+        "vue": "orateur"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "Repère la promesse sans moyen, sans chiffre et sans date.",
+          "manches": [
+            {
+              "question": "Laquelle ne dit rien ?",
+              "nombre": 1,
+              "options": [
+                { "texte": "La cantine à 1 € pour les familles aux revenus modestes, dès janvier.", "juste": false, "explication": "Elle dit combien, pour qui et à partir de quand." },
+                { "texte": "Mettre l'enfant au cœur de toutes nos décisions.", "juste": true, "explication": "Une belle phrase sans moyen, sans chiffre ni date : impossible de dire un jour si elle est tenue." },
+                { "texte": "La cour de l'école Pasteur ombragée : vingt arbres plantés l'hiver prochain.", "juste": false, "explication": "Elle donne un lieu, un nombre et une saison : on pourra compter les arbres." },
+                { "texte": "Un agent devant chaque école aux heures d'entrée et de sortie.", "juste": false, "explication": "Elle dit où et quand. Seul le coût manque, et tu peux le lui demander." }
+              ]
+            },
+            {
+              "question": "Laquelle lui feras-tu préciser ce soir ?",
+              "nombre": 1,
+              "options": [
+                { "texte": "Une étude surveillée gratuite jusqu'à 18 h, quatre soirs par semaine.", "juste": false, "explication": "Les horaires et la fréquence sont écrits : il n'y a rien à préciser." },
+                { "texte": "Accompagner chaque enfant vers la réussite.", "juste": true, "explication": "« Accompagner » ne dit pas comment : demande-lui ses moyens, son budget et son calendrier." },
+                { "texte": "Des repas cuisinés sur place dans les trois écoles d'ici 2029.", "juste": false, "explication": "Le lieu, le nombre d'écoles et l'échéance sont clairs." },
+                { "texte": "Le centre de loisirs ouvert aussi en août, dès l'été prochain.", "juste": false, "explication": "Elle dit quoi et à partir de quand : les familles pourront vérifier." }
+              ]
+            },
+            {
+              "question": "Laquelle n'engage à rien ?",
+              "nombre": 1,
+              "options": [
+                { "texte": "Un deuxième terrain de foot synthétique au stade, voté dès le premier budget.", "juste": false, "explication": "Elle dit quoi et quand : le vote du budget le montrera." },
+                { "texte": "Les tarifs du périscolaire gelés pendant tout le mandat.", "juste": false, "explication": "Six ans sans hausse : chaque famille verra tout de suite si c'est tenu." },
+                { "texte": "Une ville où chaque enfant trouve sa place.", "juste": true, "explication": "Qui pourra dire, dans six ans, si chaque enfant a trouvé sa place ? Rien ne se mesure." },
+                { "texte": "Un conseil municipal des enfants, élu chaque année dans les écoles.", "juste": false, "explication": "Elle dit quoi et à quel rythme : on verra s'il est élu chaque année." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "programme_budget",
+    "activite": "programme",
+    "titre": "Les promesses sur le budget",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ta colistière a écrit ses promesses sur le budget. Certaines sonnent creux.",
+      "situation": "Demain soir, ta colistière parle du budget au meeting. Elle t'a envoyé ses promesses à relire. Mme Roux attaque toujours sur les chiffres, et une promesse vague ne passera pas la soirée.",
+      "decor": {
+        "cle": "mairie",
+        "options": {},
+        "distribution": [{ "personnage": "toi", "place": "orateur" }],
+        "vue": "orateur"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "Trouve les promesses qui ne donnent ni moyen, ni chiffre, ni date.",
+          "manches": [
+            {
+              "question": "Laquelle ne dit rien ?",
+              "nombre": 1,
+              "options": [
+                { "texte": "Les taux de la taxe foncière n'augmenteront pas pendant le mandat.", "juste": false, "explication": "Elle n'a pas de chiffre, et chacun la vérifiera sur sa feuille d'impôt." },
+                { "texte": "Une gestion rigoureuse au service de tous les habitants.", "juste": true, "explication": "Personne ne promet d'être laxiste : « rigoureuse » ne dit rien qu'on puisse vérifier." },
+                { "texte": "La dette de la ville réduite de 4 millions d'euros d'ici 2032.", "juste": false, "explication": "Le montant et la date sont écrits : les comptes de la ville diront si c'est tenu." },
+                { "texte": "Les comptes de la ville publiés en ligne chaque année, ligne par ligne.", "juste": false, "explication": "Elle dit quoi et à quel rythme : chacun pourra lire les comptes." }
+              ]
+            },
+            {
+              "question": "Laquelle Mme Roux démontera-t-elle en une phrase ?",
+              "nombre": 1,
+              "options": [
+                { "texte": "Moins de dépenses inutiles et plus d'efficacité.", "juste": true, "explication": "Quelles dépenses, combien, quand ? Rien n'est dit, et Mme Roux le demandera." },
+                { "texte": "Les subventions aux associations maintenues au même montant pendant le mandat.", "juste": false, "explication": "Le montant et la durée sont fixés : chaque association le vérifiera." },
+                { "texte": "La salle des fêtes louée moitié prix aux habitants, dès le 1er janvier.", "juste": false, "explication": "Elle donne le prix et la date." },
+                { "texte": "Un audit des finances publié dans les six mois qui suivent l'élection.", "juste": false, "explication": "Elle dit quoi et quand : six mois après l'élection, on saura." }
+              ]
+            },
+            {
+              "question": "Deux promesses ne disent rien. Lesquelles ?",
+              "nombre": 2,
+              "options": [
+                { "texte": "Des économies d'énergie dans tous les bâtiments publics.", "juste": true, "explication": "Combien, où, quand ? Elle ne le dit pas." },
+                { "texte": "Les lampadaires passés en LED d'ici 2029, pour 900 000 €.", "juste": false, "explication": "Le moyen, le montant et la date sont écrits." },
+                { "texte": "Une ville plus juste, plus verte et mieux gérée.", "juste": true, "explication": "Trois adjectifs et aucun moyen : la phrase n'engage à rien." },
+                { "texte": "Le prix de la cantine gelé pendant tout le mandat.", "juste": false, "explication": "Six ans sans hausse : chaque famille pourra le vérifier." },
+                { "texte": "Un budget participatif de 200 000 € par an, voté par les habitants.", "juste": false, "explication": "Elle donne le montant, la fréquence et qui décide." }
+              ]
+            }
+          ],
+          "minimum": 3
+        }
+      ]
+    }
+  },
+  {
+    "cle": "programme_profession",
+    "activite": "programme",
+    "titre": "La profession de foi",
+    "contenu": {
+      "version": 1,
+      "accroche": "Des promesses creuses se cachent dans ta profession de foi. Trouve-les avant l'imprimeur.",
+      "situation": "Ta profession de foi part demain chez l'imprimeur, puis dans la boîte aux lettres de chaque électeur. Chaque phrase sera une promesse qu'on te rappellera pendant six ans.",
+      "decor": {
+        "cle": "mairie",
+        "options": {},
+        "distribution": [{ "personnage": "toi", "place": "orateur" }],
+        "vue": "orateur"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "Trouve la promesse sans moyen, sans chiffre et sans date.",
+          "manches": [
+            {
+              "question": "Laquelle ne dit rien ?",
+              "nombre": 1,
+              "options": [
+                { "texte": "Un médecin de plus au centre de santé d'ici fin 2027.", "juste": false, "explication": "Elle dit combien, où et quand." },
+                { "texte": "Rompre l'isolement de nos aînés.", "juste": true, "explication": "Ni moyen, ni chiffre, ni date : comment saura-t-on si c'est fait ?" },
+                { "texte": "Un repas livré à domicile aux plus de 75 ans qui le demandent, dès 2027.", "juste": false, "explication": "Elle dit pour qui, quoi et à partir de quand." },
+                { "texte": "Une permanence de la mairie chaque samedi matin au marché.", "juste": false, "explication": "Elle dit où et quand : chacun pourra passer." }
+              ]
+            },
+            {
+              "question": "Laquelle retires-tu ?",
+              "nombre": 1,
+              "options": [
+                { "texte": "Cent arbres plantés chaque hiver dans les rues et les cours d'école.", "juste": false, "explication": "On pourra compter les arbres, hiver après hiver." },
+                { "texte": "Agir résolument pour la planète, à l'échelle de notre ville.", "juste": true, "explication": "« Résolument » ne remplace ni un budget ni une date : rien ne pourra être vérifié." },
+                { "texte": "Les berges de la rivière nettoyées et ouvertes aux promeneurs d'ici l'été 2028.", "juste": false, "explication": "Elle dit quoi et quand : les promeneurs verront si c'est fait." },
+                { "texte": "Une fontaine à eau dans chaque parc de la ville avant l'été prochain.", "juste": false, "explication": "Elle dit combien, où et pour quand." }
+              ]
+            },
+            {
+              "question": "Laquelle n'engage à rien, malgré les apparences ?",
+              "nombre": 1,
+              "options": [
+                { "texte": "Être à l'écoute de chaque habitant, tout au long du mandat.", "juste": true, "explication": "« Tout au long du mandat » sonne comme une date, mais rien ne dit comment ni qui écoutera." },
+                { "texte": "Une réunion de quartier tous les trois mois, ouverte à tous.", "juste": false, "explication": "Elle donne un rythme : on pourra compter les réunions." },
+                { "texte": "La piscine rouverte avant l'été 2029.", "juste": false, "explication": "Elle dit quoi et quand, et la date sera facile à vérifier." },
+                { "texte": "Une salle de quartier rénovée chaque année, en commençant par les Lilas.", "juste": false, "explication": "Elle donne un rythme et un point de départ." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  }
+]

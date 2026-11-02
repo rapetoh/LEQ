@@ -1,0 +1,164 @@
+[
+  {
+    "cle": "caisse_bancs",
+    "activite": "caisse",
+    "titre": "Des bancs pour le parc",
+    "contenu": {
+      "version": 1,
+      "accroche": "Deux bancs pour tout un parc. Une dame âgée s'est assise sur le muret.",
+      "situation": "Dimanche après-midi, le parc est plein et ses deux bancs sont pris. Une dame âgée s'est assise sur le muret, un monsieur se repose contre un arbre. Monte sur la caisse et réclame des bancs.",
+      "decor": {
+        "cle": "parc",
+        "options": {},
+        "distribution": [{ "personnage": "toi", "place": "orateur" }],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "tenir",
+          "consigne": "Réclame des bancs pendant une minute, avec des exemples que les passants reconnaissent.",
+          "sujet": "Il faut plus de bancs dans ce parc",
+          "duree_s": 60,
+          "objectif": 0.55,
+          "mots_imposes": ["ombre", "pause"],
+          "conseil": "Pars de la dame sur le muret, puis dis ce qu'un banc changerait pour elle et pour les autres."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "caisse_voisins",
+    "activite": "caisse",
+    "titre": "Parle à tes voisins",
+    "contenu": {
+      "version": 1,
+      "accroche": "Dans ton immeuble, personne ne se dit bonjour dans l'ascenseur.",
+      "situation": "Dans ton immeuble, on se croise dans l'ascenseur sans un mot. Tu voudrais que ça change. La caisse en bois du parc est libre : donne envie aux passants d'aller frapper chez leurs voisins.",
+      "decor": {
+        "cle": "parc",
+        "options": {},
+        "distribution": [{ "personnage": "toi", "place": "orateur" }],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "tenir",
+          "consigne": "Donne envie aux passants de parler à leurs voisins, avec des exemples de tous les jours.",
+          "sujet": "Pourquoi parler à ses voisins",
+          "duree_s": 60,
+          "objectif": 0.6,
+          "mots_imposes": ["colis", "sel", "ascenseur"],
+          "conseil": "Raconte un service précis, un colis gardé, du sel emprunté : les passants s'y reconnaissent."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "caisse_pigeons",
+    "activite": "caisse",
+    "titre": "Défends les pigeons",
+    "contenu": {
+      "version": 1,
+      "accroche": "Une affiche veut chasser les pigeons du parc. Toi, tu les défends.",
+      "situation": "À l'entrée du parc, une affiche demande de chasser les pigeons. Tu trouves qu'on est injuste avec eux. Monte sur la caisse et défends-les, avec le sourire.",
+      "decor": {
+        "cle": "parc",
+        "options": {},
+        "distribution": [{ "personnage": "toi", "place": "orateur" }],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "tenir",
+          "consigne": "Défends les pigeons pendant une minute. Fais sourire les passants et garde-les autour de toi.",
+          "sujet": "Les pigeons méritent mieux que leur réputation",
+          "duree_s": 60,
+          "objectif": 0.5,
+          "mots_imposes": ["messager", "miettes"],
+          "conseil": "Un sujet léger tient par la voix : varie le ton et ralentis sur ta meilleure phrase."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "caisse_dimanche",
+    "activite": "caisse",
+    "titre": "Un dimanche sans voitures",
+    "contenu": {
+      "version": 1,
+      "accroche": "Et si la grande rue fermait aux voitures un dimanche par mois ?",
+      "situation": "La mairie hésite à fermer la grande rue aux voitures un dimanche par mois. Les commerçants sont partagés. Monte sur la caisse et donne envie aux passants d'essayer.",
+      "decor": {
+        "cle": "parc",
+        "options": {},
+        "distribution": [{ "personnage": "toi", "place": "orateur" }],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "tenir",
+          "consigne": "Fais voir aux passants à quoi ressemblerait la grande rue ce dimanche-là.",
+          "sujet": "Fermer la grande rue aux voitures un dimanche par mois",
+          "duree_s": 60,
+          "objectif": 0.6,
+          "mots_imposes": ["vélo", "terrasse", "silence"],
+          "conseil": "Décris la rue ce dimanche-là, ce qu'on y voit et ce qu'on y entend, avant de répondre aux commerçants."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "caisse_saison",
+    "activite": "caisse",
+    "titre": "La meilleure saison",
+    "contenu": {
+      "version": 1,
+      "accroche": "Deux passants se disputent : l'été ou l'hiver. Tu as ton avis.",
+      "situation": "Sur un banc, deux passants se disputent pour savoir quelle est la meilleure saison de l'année. Tu as ton avis. Monte sur la caisse et rallie le parc à ta saison.",
+      "decor": {
+        "cle": "parc",
+        "options": {},
+        "distribution": [{ "personnage": "toi", "place": "orateur" }],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "tenir",
+          "consigne": "Choisis ta saison et défends-la pendant une minute, avec des images précises.",
+          "sujet": "La meilleure saison de l'année",
+          "duree_s": 60,
+          "objectif": 0.55,
+          "mots_imposes": [],
+          "conseil": "Annonce ta saison dès la première phrase, puis donne trois moments qu'on peut voir."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "caisse_chiens",
+    "activite": "caisse",
+    "titre": "Les chiens au parc",
+    "contenu": {
+      "version": 1,
+      "accroche": "Le parc interdit les chiens. Des habitants demandent qu'ils entrent en laisse.",
+      "situation": "Le règlement du parc interdit les chiens. Des habitants demandent qu'ils puissent entrer, tenus en laisse, comme dans d'autres parcs de la ville. Monte sur la caisse et défends leur demande.",
+      "decor": {
+        "cle": "parc",
+        "options": {},
+        "distribution": [{ "personnage": "toi", "place": "orateur" }],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "tenir",
+          "consigne": "Défends l'entrée des chiens en laisse, et réponds aux inquiétudes avant qu'on te les oppose.",
+          "sujet": "Laisser entrer les chiens tenus en laisse",
+          "duree_s": 60,
+          "objectif": 0.65,
+          "mots_imposes": ["laisse", "sacs", "enfants"],
+          "conseil": "Nomme toi-même les deux craintes, la propreté et les enfants, et réponds à chacune par une règle simple."
+        }
+      ]
+    }
+  }
+]

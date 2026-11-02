@@ -57,6 +57,7 @@ describe('lireDrapeaux', () => {
       duels: false,
       face_a_face: false,
       jeux: false,
+      ville: false,
     })
     expect(
       lireDrapeaux([
@@ -68,6 +69,7 @@ describe('lireDrapeaux', () => {
       duels: false,
       face_a_face: false,
       jeux: false,
+      ville: false,
     })
   })
 })

@@ -1,0 +1,121 @@
+[
+  {
+    "cle": "linh_pham",
+    "nom": "Mme Pham",
+    "role": "Adjointe aux finances",
+    "voix": "sage",
+    "apparence": {
+      "peau": "#e9b48f",
+      "cheveux": { "style": "chignon", "couleur": "#231c1a" },
+      "tenue": "tailleur",
+      "haut": "#f4efe6",
+      "bas": "#24324f",
+      "cravate": "#114DA8",
+      "revers": "#d8d0c4",
+      "lunettes": "#1b1c22"
+    },
+    "caractere": "Adjointe rigoureuse, tient les comptes de la ville. Demande combien ça coûte, qui paie et pendant combien d'années."
+  },
+  {
+    "cle": "paulo_ferreira",
+    "nom": "M. Ferreira",
+    "role": "Adjoint aux travaux",
+    "voix": "alloy",
+    "apparence": {
+      "peau": "#c98b62",
+      "cheveux": { "style": "court", "couleur": "#4a2f22" },
+      "tenue": "chemise",
+      "haut": "#86c3ec",
+      "bas": "#33415c",
+      "barbe": true
+    },
+    "caractere": "Adjoint pragmatique, connaît chaque rue et chaque chantier. S'intéresse aux délais, à l'entretien et à la sécurité."
+  },
+  {
+    "cle": "gilles_bertin",
+    "nom": "M. Bertin",
+    "role": "Boulanger de la Grand-Rue",
+    "voix": "onyx",
+    "apparence": {
+      "peau": "#f6d3b8",
+      "cheveux": { "style": "court", "couleur": "#a7a2a0" },
+      "tenue": "tablier",
+      "haut": "#f4efe6",
+      "bas": "#3b3a44",
+      "tablier": "#e9dcc4"
+    },
+    "caractere": "Commerçant franc, inquiet pour sa clientèle, tient au stationnement devant sa boutique. Se laisse convaincre par des chiffres précis."
+  },
+  {
+    "cle": "irena_kowalski",
+    "nom": "Mme Kowalski",
+    "role": "Retraitée, riveraine",
+    "voix": "shimmer",
+    "apparence": {
+      "peau": "#f6d3b8",
+      "cheveux": { "style": "court", "couleur": "#a7a2a0" },
+      "tenue": "pull",
+      "haut": "#86c06a",
+      "bas": "#3b3a44",
+      "lunettes": "#7a4e8c"
+    },
+    "caractere": "Riveraine polie et tenace, attentive au bruit et à la tranquillité de sa rue. Rappelle ce qu'on lui a promis."
+  },
+  {
+    "cle": "aminata_kone",
+    "nom": "Aminata Koné",
+    "role": "Infirmière, parent d'élève",
+    "voix": "nova",
+    "apparence": {
+      "peau": "#7a4528",
+      "cheveux": { "style": "queue", "couleur": "#231c1a" },
+      "tenue": "pull",
+      "haut": "#e07a5f",
+      "bas": "#2b3550"
+    },
+    "caractere": "Mère de deux enfants, énergique et directe. Parle de ce que vivent les familles du quartier, demande du concret."
+  },
+  {
+    "cle": "yanis_belaid",
+    "nom": "Yanis",
+    "role": "Lycéen",
+    "voix": "verse",
+    "apparence": {
+      "peau": "#c98b62",
+      "cheveux": { "style": "court", "couleur": "#231c1a" },
+      "tenue": "pull",
+      "haut": "#114DA8",
+      "bas": "#26334f"
+    },
+    "caractere": "Lycéen de seize ans, timide en public, sûr de ce que veulent les jeunes de son quartier."
+  },
+  {
+    "cle": "hugo_lemoine",
+    "nom": "Hugo Lemoine",
+    "role": "Journaliste à la radio locale",
+    "voix": "ash",
+    "apparence": {
+      "peau": "#f6d3b8",
+      "cheveux": { "style": "court", "couleur": "#b5562b" },
+      "tenue": "pull",
+      "haut": "#33415c",
+      "bas": "#26334f",
+      "lunettes": "#1b1c22"
+    },
+    "caractere": "Journaliste radio pressé, veut une phrase courte et claire à mettre à l'antenne."
+  },
+  {
+    "cle": "nadege_kabongo",
+    "nom": "Nadège Kabongo",
+    "role": "Correspondante du journal régional",
+    "voix": "coral",
+    "apparence": {
+      "peau": "#5a321d",
+      "cheveux": { "style": "tresses", "couleur": "#231c1a" },
+      "tenue": "chemise",
+      "haut": "#FFBD59",
+      "bas": "#24324f"
+    },
+    "caractere": "Correspondante méticuleuse, vérifie chaque chiffre et relit les promesses de campagne."
+  }
+]

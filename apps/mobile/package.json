@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "expo lint",
     "test": "jest",
-    "eas-build-post-install": "npm run build --prefix ../../packages/domaine"
+    "eas-build-post-install": "npm run build --prefix ../../packages/domaine && npm run build --prefix ../../packages/ville"
   },
   "dependencies": {
     "@expo-google-fonts/manrope": "0.4.2",
@@ -52,7 +52,9 @@
     "react-native-safe-area-context": "~5.7.0",
     "react-native-screens": "~4.26.0",
     "react-native-svg": "15.15.4",
-    "react-native-worklets": "0.10.1"
+    "react-native-webview": "13.16.1",
+    "react-native-worklets": "0.10.1",
+    "@leq/ville": "*"
   },
   "devDependencies": {
     "@testing-library/react-native": "~14.0.1",

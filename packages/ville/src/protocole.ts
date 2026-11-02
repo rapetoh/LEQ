@@ -1,0 +1,150 @@
+// The messages between the 3D page and whoever hosts it: the phone (a web view) or Rebecca's
+// admin (an iframe). The page draws and animates; the host decides everything else, and every
+// word a person reads on the page arrives in a command, never written in the page itself
+// (docs/STRINGS.md: strings live in fr.ts or in the database).
+
+export const VERSION_PROTOCOLE = 1
+
+export type StyleCheveux =
+  'court' | 'plaque' | 'afro' | 'chignon' | 'long' | 'tresses' | 'queue' | 'couronne' | 'chauve'
+
+export type Tenue = 'pull' | 'chemise' | 'robe' | 'tablier' | 'tailleur'
+
+/** How a character looks: what `personnage()` builds. Colours are hex strings. */
+export interface Apparence {
+  peau: string
+  cheveux: { style: StyleCheveux; couleur: string }
+  tenue: Tenue
+  haut?: string
+  bas?: string
+  chaussures?: string
+  tablier?: string
+  cravate?: string
+  /** The lapels of a jacket, over the shirt. */
+  revers?: string
+  lunettes?: string
+  barbe?: boolean
+  sourcils?: 'doux' | 'malin' | 'severe'
+  levres?: string
+}
+
+/** The light of the moment, from the person's local hour: nothing ever closes at night. */
+export type Moment = 'matin' | 'jour' | 'soir' | 'nuit'
+
+/** A place's marker on the map. `libelle` is the place's name as the database writes it. */
+export interface Repere {
+  cle: string
+  libelle: string
+  ouvert: boolean
+  /** A dot on the marker: a case waiting, something new. */
+  signal: boolean
+}
+
+/** A shop or office built from settings, for a place Rebecca creates (`lieuKit` in the world). */
+export interface ReglagesLieu {
+  L: number
+  P: number
+  etages: number
+  couleur: string
+  toit: string
+  rezDeChaussee: string
+  enseigne: string
+  fondEnseigne: string
+  encre: string
+  auvent: [string, string] | null
+  croix: string | null
+}
+
+/** A place added to the city from the database: where it stands and how it is built. */
+export interface LieuAjoute {
+  cle: string
+  /** Block coordinates on the city grid, a free lot. */
+  bloc: [number, number]
+  reglages: ReglagesLieu
+}
+
+/** Someone in a decor: which character, standing in which of the decor's places. */
+export interface Acteur {
+  /** The name the host uses to move them (`retor`, `toi`, `pharmacienne`). */
+  cle: string
+  /** The decor's slot (`president`, `adverse`, `barre`, `public`). Unknown slots are ignored. */
+  place: string
+  apparence: Apparence
+}
+
+export type Expression = 'neutre' | 'joie' | 'doute' | 'ennui' | 'colere'
+
+export type Action =
+  | { nom: 'parler'; actif: boolean }
+  | { nom: 'expression'; valeur: Expression }
+  | { nom: 'hocher' }
+  | { nom: 'noter' }
+  | { nom: 'repos' }
+  | { nom: 'geste'; cote: 'gauche' | 'droit' }
+  | { nom: 'lever'; cote: 'gauche' | 'droit' | 'deux' }
+  | { nom: 'regarder'; cible: string }
+
+/** From the host to the page. */
+export type Commande =
+  | {
+      type: 'carte'
+      reperes: Repere[]
+      joueur: Apparence
+      /** The place the player stands at; null on the square. */
+      position: string | null
+      moment: Moment
+      ajoutes: LieuAjoute[]
+    }
+  | { type: 'reperes'; reperes: Repere[] }
+  | { type: 'aller'; lieu: string }
+  | { type: 'vue'; vue: 'quartier' | 'ville'; lieu?: string }
+  | {
+      type: 'decor'
+      decor: string
+      acteurs: Acteur[]
+      moment: Moment
+      /** The decor's named viewpoint to start on. */
+      vue?: string
+      /** What the decor may vary: the jury at the assises, the rooster's cage. */
+      options?: Record<string, string | number | boolean>
+    }
+  | { type: 'acteur'; cle: string; action: Action }
+  /** A character redressed where it stands: the character editor, one choice at a time. */
+  | { type: 'apparence'; cle: string; apparence: Apparence }
+  | { type: 'camera'; vue: string }
+  /** For a crowd: how many of the decor's passers-by stand listening (0 to its maximum). */
+  | { type: 'foule'; presents: number }
+  | { type: 'apercu'; reglages: ReglagesLieu; acteur: Apparence | null }
+  | { type: 'pause' }
+  | { type: 'reprise' }
+
+/** From the page to the host. */
+export type Evenement =
+  | { type: 'pret'; version: number }
+  | { type: 'lieu'; cle: string }
+  | { type: 'arrive'; cle: string }
+  | { type: 'decorPret'; decor: string; places: string[]; foule: number; vues: string[] }
+  | { type: 'erreur'; message: string }
+
+/** The script a web view runs to deliver a command (react-native-webview `injectJavaScript`). */
+export function scriptCommande(commande: Commande): string {
+  return `window.__ville && window.__ville(${JSON.stringify(commande)}); true;`
+}
+
+const TYPES_EVENEMENT = new Set(['pret', 'lieu', 'arrive', 'decorPret', 'erreur'])
+
+/** Reads an event sent by the page; anything else (another page's message) is null. */
+export function lireEvenement(donnees: unknown): Evenement | null {
+  let brut: unknown = donnees
+  if (typeof donnees === 'string') {
+    try {
+      brut = JSON.parse(donnees)
+    } catch {
+      return null
+    }
+  }
+  if (typeof brut !== 'object' || brut === null) return null
+  const type = (brut as { type?: unknown }).type
+  if (typeof type !== 'string' || !TYPES_EVENEMENT.has(type)) return null
+  return brut as Evenement
+}

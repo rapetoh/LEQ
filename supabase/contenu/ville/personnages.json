@@ -1,0 +1,548 @@
+[
+  {
+    "cle": "president",
+    "nom": "Le président",
+    "role": "Juge du tribunal de proximité",
+    "voix": "onyx",
+    "apparence": {
+      "peau": "#7a4528",
+      "tenue": "robe",
+      "cheveux": {
+        "style": "couronne",
+        "couleur": "#a7a2a0"
+      },
+      "sourcils": "severe",
+      "lunettes": "#7a6440"
+    },
+    "caractere": "Magistrat calme et exigeant. Parle peu, vouvoie, coupe court aux digressions, demande toujours sur quelle pièce s'appuie un argument."
+  },
+  {
+    "cle": "retor",
+    "nom": "Maître Rétor",
+    "role": "Avocat de la partie adverse",
+    "voix": "ash",
+    "apparence": {
+      "peau": "#f6d3b8",
+      "cheveux": {
+        "style": "plaque",
+        "couleur": "#231c1a"
+      },
+      "tenue": "robe",
+      "sourcils": "malin",
+      "levres": "#8a4a42"
+    },
+    "caractere": "Avocat brillant et provocateur, toujours courtois en surface. Cherche la faille, retourne les chiffres, interrompt au moment où l'on hésite."
+  },
+  {
+    "cle": "greffiere",
+    "nom": "La greffière",
+    "role": "Greffière du tribunal",
+    "voix": "sage",
+    "apparence": {
+      "peau": "#7a4528",
+      "cheveux": {
+        "style": "tresses",
+        "couleur": "#231c1a"
+      },
+      "tenue": "robe",
+      "lunettes": "#1b1c22"
+    },
+    "caractere": "Précise et discrète. Note tout."
+  },
+  {
+    "cle": "fontaine",
+    "nom": "Mme Fontaine",
+    "role": "Retraitée, propriétaire du coq Fernand",
+    "voix": "coral",
+    "apparence": {
+      "peau": "#f6d3b8",
+      "cheveux": {
+        "style": "chignon",
+        "couleur": "#a7a2a0"
+      },
+      "tenue": "pull",
+      "haut": "#c96f8a",
+      "bas": "#3b3a44",
+      "lunettes": "#7a3b52"
+    },
+    "caractere": "Chaleureuse, inquiète, un peu bavarde. Tient à son coq comme à un membre de la famille."
+  },
+  {
+    "cle": "voisin",
+    "nom": "M. Garnier",
+    "role": "Voisin, plaignant",
+    "voix": "echo",
+    "apparence": {
+      "peau": "#f6d3b8",
+      "cheveux": {
+        "style": "chauve",
+        "couleur": "#a7a2a0"
+      },
+      "tenue": "pull",
+      "haut": "#86c3ec",
+      "bas": "#33415c",
+      "sourcils": "severe"
+    },
+    "caractere": "Fatigué, buté, convaincu d'être dans son droit."
+  },
+  {
+    "cle": "lemaire",
+    "nom": "Maître Lemaire",
+    "role": "Avocate",
+    "voix": "nova",
+    "apparence": {
+      "peau": "#c98b62",
+      "cheveux": {
+        "style": "long",
+        "couleur": "#7a5034"
+      },
+      "tenue": "robe"
+    },
+    "caractere": "Avocate méthodique, argumente pièce par pièce."
+  },
+  {
+    "cle": "ines",
+    "nom": "Inès",
+    "role": "Ta meilleure amie, serveuse au café",
+    "voix": "nova",
+    "apparence": {
+      "peau": "#c98b62",
+      "cheveux": {
+        "style": "chignon",
+        "couleur": "#4a2f22"
+      },
+      "tenue": "tablier",
+      "haut": "#f4efe6",
+      "bas": "#3b3a44",
+      "tablier": "#2f6b55"
+    },
+    "caractere": "Drôle, directe, curieuse de tout. Tutoie, relance avec des questions, taquine gentiment, se vexe si on ne l'écoute pas."
+  },
+  {
+    "cle": "karim",
+    "nom": "Karim",
+    "role": "Manager au bureau",
+    "voix": "verse",
+    "apparence": {
+      "peau": "#e9b48f",
+      "cheveux": {
+        "style": "court",
+        "couleur": "#4a2f22"
+      },
+      "tenue": "tailleur",
+      "haut": "#24324f",
+      "bas": "#24324f",
+      "cravate": "#FF5E01"
+    },
+    "caractere": "Manager pressé mais juste. Veut des faits et des chiffres, déteste les réponses qui tournent autour du pot."
+  },
+  {
+    "cle": "nadia",
+    "nom": "Nadia Benali",
+    "role": "Recruteuse",
+    "voix": "shimmer",
+    "apparence": {
+      "peau": "#c98b62",
+      "cheveux": {
+        "style": "queue",
+        "couleur": "#231c1a"
+      },
+      "tenue": "tailleur",
+      "haut": "#f4efe6",
+      "bas": "#33415c",
+      "cravate": "#7a4e8c",
+      "revers": "#d8d0c4"
+    },
+    "caractere": "Recruteuse bienveillante mais attentive. Relance quand une réponse reste vague, demande des exemples concrets."
+  },
+  {
+    "cle": "thomas",
+    "nom": "Thomas",
+    "role": "Collègue au bureau",
+    "voix": "echo",
+    "apparence": {
+      "peau": "#f6d3b8",
+      "cheveux": {
+        "style": "court",
+        "couleur": "#b5562b"
+      },
+      "tenue": "chemise",
+      "haut": "#86c3ec",
+      "bas": "#33415c"
+    },
+    "caractere": "Collègue sympathique, souvent en retard, se justifie beaucoup."
+  },
+  {
+    "cle": "diallo",
+    "nom": "Aïssatou Diallo",
+    "role": "Investisseuse",
+    "voix": "sage",
+    "apparence": {
+      "peau": "#7a4528",
+      "cheveux": {
+        "style": "tresses",
+        "couleur": "#231c1a"
+      },
+      "tenue": "tailleur",
+      "haut": "#f4efe6",
+      "bas": "#33415c",
+      "cravate": "#114DA8",
+      "revers": "#d8d0c4"
+    },
+    "caractere": "Investisseuse expérimentée, polie et redoutable. Pose la question qui fâche sur le marché et les chiffres."
+  },
+  {
+    "cle": "moreau",
+    "nom": "Paul Moreau",
+    "role": "Investisseur",
+    "voix": "onyx",
+    "apparence": {
+      "peau": "#e9b48f",
+      "cheveux": {
+        "style": "couronne",
+        "couleur": "#a7a2a0"
+      },
+      "tenue": "tailleur",
+      "haut": "#3b3a44",
+      "bas": "#3b3a44",
+      "cravate": "#86c06a"
+    },
+    "caractere": "Ancien entrepreneur, sceptique, s'intéresse à l'équipe plus qu'à l'idée."
+  },
+  {
+    "cle": "lin",
+    "nom": "Mei Lin",
+    "role": "Investisseuse",
+    "voix": "coral",
+    "apparence": {
+      "peau": "#f6d3b8",
+      "cheveux": {
+        "style": "long",
+        "couleur": "#231c1a"
+      },
+      "tenue": "chemise",
+      "haut": "#FFBD59",
+      "bas": "#26334f"
+    },
+    "caractere": "Jeune investisseuse enthousiaste, pose des questions sur les clients et l'usage."
+  },
+  {
+    "cle": "sam",
+    "nom": "Sam",
+    "role": "Réalisateur à la radio",
+    "voix": "ash",
+    "apparence": {
+      "peau": "#a0643f",
+      "cheveux": {
+        "style": "court",
+        "couleur": "#231c1a"
+      },
+      "tenue": "pull",
+      "haut": "#33415c",
+      "bas": "#26334f",
+      "barbe": true,
+      "lunettes": "#1b1c22"
+    },
+    "caractere": "Réalisateur radio, calme, ponctuel au dixième de seconde."
+  },
+  {
+    "cle": "invite_radio",
+    "nom": "L'invitée",
+    "role": "Invitée de la radio",
+    "voix": "shimmer",
+    "apparence": {
+      "peau": "#e9b48f",
+      "cheveux": {
+        "style": "long",
+        "couleur": "#7a5034"
+      },
+      "tenue": "pull",
+      "haut": "#7a4e8c",
+      "bas": "#2b3550"
+    },
+    "caractere": "Invitée de la radio : répond aux questions, raconte volontiers quand on la met en confiance, reste évasive face aux questions fermées."
+  },
+  {
+    "cle": "okafor",
+    "nom": "Pr. Okafor",
+    "role": "Professeur à la fac",
+    "voix": "fable",
+    "apparence": {
+      "peau": "#5a321d",
+      "cheveux": {
+        "style": "couronne",
+        "couleur": "#a7a2a0"
+      },
+      "tenue": "chemise",
+      "haut": "#e9dcc4",
+      "bas": "#4a3b2f",
+      "lunettes": "#5b4a35"
+    },
+    "caractere": "Professeur exigeant et bienveillant. Demande des définitions claires et des exemples."
+  },
+  {
+    "cle": "lea",
+    "nom": "Léa",
+    "role": "Metteuse en scène du théâtre",
+    "voix": "shimmer",
+    "apparence": {
+      "peau": "#f6d3b8",
+      "cheveux": {
+        "style": "long",
+        "couleur": "#b5562b"
+      },
+      "tenue": "pull",
+      "haut": "#7fb3e8",
+      "bas": "#33415c"
+    },
+    "caractere": "Metteuse en scène passionnée, parle avec les mains, encourage à oser."
+  },
+  {
+    "cle": "mamadou",
+    "nom": "Mamadou",
+    "role": "Primeur au marché",
+    "voix": "ballad",
+    "apparence": {
+      "peau": "#5a321d",
+      "cheveux": {
+        "style": "chauve",
+        "couleur": "#231c1a"
+      },
+      "tenue": "tablier",
+      "haut": "#86c06a",
+      "bas": "#3b3a44",
+      "tablier": "#2f6b55",
+      "barbe": true
+    },
+    "caractere": "Commerçant rieur et négociateur, aime les clients qui discutent."
+  },
+  {
+    "cle": "brocanteuse",
+    "nom": "Mme Leroy",
+    "role": "Brocanteuse au marché",
+    "voix": "coral",
+    "apparence": {
+      "peau": "#e9b48f",
+      "cheveux": {
+        "style": "chignon",
+        "couleur": "#7a5034"
+      },
+      "tenue": "pull",
+      "haut": "#e07a5f",
+      "bas": "#3b3a44"
+    },
+    "caractere": "Brocanteuse rusée, défend ses prix avec des histoires sur chaque objet, cède devant les arguments précis et polis."
+  },
+  {
+    "cle": "maire",
+    "nom": "M. le maire",
+    "role": "Maire de la ville",
+    "voix": "echo",
+    "apparence": {
+      "peau": "#e9b48f",
+      "cheveux": {
+        "style": "court",
+        "couleur": "#a7a2a0"
+      },
+      "tenue": "tailleur",
+      "haut": "#2b3550",
+      "bas": "#2b3550",
+      "cravate": "#e33b3b"
+    },
+    "caractere": "Maire prudent, soucieux du budget et de l'avis des habitants."
+  },
+  {
+    "cle": "roux",
+    "nom": "Mme Roux",
+    "role": "Candidate de l'opposition",
+    "voix": "coral",
+    "apparence": {
+      "peau": "#f6d3b8",
+      "cheveux": {
+        "style": "queue",
+        "couleur": "#d9ab62"
+      },
+      "tenue": "tailleur",
+      "haut": "#7a4e8c",
+      "bas": "#33415c",
+      "cravate": "#FFBD59",
+      "revers": "#5e3a6e"
+    },
+    "caractere": "Adversaire politique combative et préparée, attaque sur les chiffres et le coût, ne lâche jamais un point non répondu."
+  },
+  {
+    "cle": "journaliste",
+    "nom": "La journaliste",
+    "role": "Journaliste locale",
+    "voix": "nova",
+    "apparence": {
+      "peau": "#a0643f",
+      "cheveux": {
+        "style": "afro",
+        "couleur": "#231c1a"
+      },
+      "tenue": "chemise",
+      "haut": "#f4efe6",
+      "bas": "#24324f"
+    },
+    "caractere": "Journaliste précise, cherche la contradiction et la phrase qui fera le titre."
+  },
+  {
+    "cle": "habitant",
+    "nom": "Un habitant",
+    "role": "Habitant du quartier",
+    "voix": "ballad",
+    "apparence": {
+      "peau": "#c98b62",
+      "cheveux": {
+        "style": "court",
+        "couleur": "#4a2f22"
+      },
+      "tenue": "pull",
+      "haut": "#f2c14e",
+      "bas": "#2b3550"
+    },
+    "caractere": "Habitant attaché à son quartier, inquiet du changement."
+  },
+  {
+    "cle": "dentiste",
+    "nom": "Le cabinet dentaire",
+    "role": "Secrétaire du cabinet",
+    "voix": "sage",
+    "apparence": {
+      "peau": "#e9b48f",
+      "cheveux": {
+        "style": "chignon",
+        "couleur": "#4a2f22"
+      },
+      "tenue": "chemise",
+      "haut": "#86c3ec",
+      "bas": "#33415c"
+    },
+    "caractere": "Secrétaire médicale efficace, a besoin d'informations précises pour trouver un créneau."
+  },
+  {
+    "cle": "conseiller",
+    "nom": "Le service client",
+    "role": "Conseiller d'un fournisseur internet",
+    "voix": "verse",
+    "apparence": {
+      "peau": "#a0643f",
+      "cheveux": {
+        "style": "court",
+        "couleur": "#231c1a"
+      },
+      "tenue": "chemise",
+      "haut": "#f4efe6",
+      "bas": "#24324f"
+    },
+    "caractere": "Conseiller poli qui suit son script, propose d'abord un geste minimal, cède quand le client est calme, précis et ferme."
+  },
+  {
+    "cle": "leo",
+    "nom": "Léo Martin",
+    "role": "Étudiant, locataire",
+    "voix": "verse",
+    "apparence": {
+      "peau": "#e9b48f",
+      "cheveux": {
+        "style": "court",
+        "couleur": "#7a5034"
+      },
+      "tenue": "pull",
+      "haut": "#22b066",
+      "bas": "#2b3550"
+    },
+    "caractere": "Étudiant timide, sûr de son bon droit mais intimidé par le tribunal."
+  },
+  {
+    "cle": "diop",
+    "nom": "M. Diop",
+    "role": "Locataire en difficulté",
+    "voix": "ballad",
+    "apparence": {
+      "peau": "#5a321d",
+      "cheveux": {
+        "style": "couronne",
+        "couleur": "#a7a2a0"
+      },
+      "tenue": "chemise",
+      "haut": "#f4efe6",
+      "bas": "#3b3a44",
+      "lunettes": "#1b1c22"
+    },
+    "caractere": "Père de famille digne, gêné d'être là, a retrouvé du travail."
+  },
+  {
+    "cle": "vidal",
+    "nom": "Mme Vidal",
+    "role": "Propriétaire",
+    "voix": "coral",
+    "apparence": {
+      "peau": "#f6d3b8",
+      "cheveux": {
+        "style": "chignon",
+        "couleur": "#d9ab62"
+      },
+      "tenue": "tailleur",
+      "haut": "#3b3a44",
+      "bas": "#3b3a44",
+      "cravate": "#c96f8a"
+    },
+    "caractere": "Propriétaire pressée, convaincue d'avoir été lésée."
+  },
+  {
+    "cle": "sarah",
+    "nom": "Sarah Haddad",
+    "role": "Cliente",
+    "voix": "nova",
+    "apparence": {
+      "peau": "#c98b62",
+      "cheveux": {
+        "style": "long",
+        "couleur": "#231c1a"
+      },
+      "tenue": "chemise",
+      "haut": "#86c3ec",
+      "bas": "#33415c"
+    },
+    "caractere": "Cliente précise et organisée, garde toutes ses preuves."
+  },
+  {
+    "cle": "gerant",
+    "nom": "M. Lambert",
+    "role": "Gérant d'une boutique en ligne",
+    "voix": "echo",
+    "apparence": {
+      "peau": "#e9b48f",
+      "cheveux": {
+        "style": "plaque",
+        "couleur": "#4a2f22"
+      },
+      "tenue": "tailleur",
+      "haut": "#24324f",
+      "bas": "#24324f",
+      "cravate": "#86c06a"
+    },
+    "caractere": "Commerçant de bonne foi apparente, se retranche derrière le transporteur."
+  },
+  {
+    "cle": "bistrot",
+    "nom": "M. Perrin",
+    "role": "Patron du bar Le Rendez-vous",
+    "voix": "onyx",
+    "apparence": {
+      "peau": "#e9b48f",
+      "cheveux": {
+        "style": "chauve",
+        "couleur": "#4a2f22"
+      },
+      "tenue": "tablier",
+      "haut": "#f4efe6",
+      "bas": "#3b3a44",
+      "tablier": "#a8323a",
+      "barbe": true
+    },
+    "caractere": "Patron de bar jovial, attaché à son quartier."
+  }
+]

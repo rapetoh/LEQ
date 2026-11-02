@@ -1,0 +1,318 @@
+/**
+ * One spoken step of a scene, live: the microphone and the listening (services/microJeu.ts), the
+ * words as the phone recognises them, cut into finished phrases, each phrase read by the judge
+ * of phrases on the server, and the silences, the filler words and the speaking time. The screen
+ * steps it ten times a second and draws the audience from it; nothing of the voice is kept.
+ *
+ * A phrase ends when the recogniser finalises it or after 1.2 s of silence, whichever comes
+ * first. Its judgement comes back about a second later (docs/VILLE.md, « One judgement, two
+ * uses »). Without network the phrases wait and are judged when `fermer` is called; if they still
+ * cannot be, the bilan says so instead of guessing.
+ */
+import type { Blanc, PhraseJugee } from '@leq/domaine'
+
+import type { TexteReconnu } from '../../../modules/leq-ecoute'
+import type { EtatVoix } from '../ecoute'
+import { MicroJeu } from '../microJeu'
+import { CompteurExpressions, normaliser, SuiviMots, type Mot } from '../mots'
+
+/** Filler words the recogniser writes (it never writes « euh »). */
+export const BEQUILLES = [
+  'du coup',
+  'en fait',
+  'genre',
+  'voilà',
+  'tu vois',
+  'en gros',
+  'bah',
+  'ben',
+]
+
+const FIN_DE_PHRASE_S = 1.2
+
+export interface PhraseEntendue {
+  t: number
+  texte: string
+  /** What the step was at when the phrase ended (the question being answered). */
+  etiquette?: number
+}
+
+export interface OptionsSeance {
+  /** Reads a phrase; absent for a step that only listens to the voice. */
+  juger?: (contexte: string[], phrase: PhraseEntendue) => Promise<string[]>
+  /** Labels each phrase as it ends: the question being answered. */
+  etiqueter?: () => number
+  /** Words the recogniser leans on: a text to read, the words to place. */
+  motsCles?: string[]
+  /** Called on each judged phrase, so the audience reacts at once. */
+  surJugee?: (j: PhraseJugee, phrase: PhraseEntendue) => void
+  /** Called on each finished phrase, judged or not. */
+  surPhrase?: (p: PhraseEntendue) => void
+  /** Called on each filler word, the moment it is recognised. */
+  surBequille?: (mot: string, t: number) => void
+  /** Other expressions to catch as they are said: words to place, connectors, banned words. */
+  guetter?: string[]
+  surGuette?: (expression: string, t: number) => void
+}
+
+export interface BilanSeance {
+  dureeS: number
+  paroleS: number
+  phrases: PhraseEntendue[]
+  jugees: PhraseJugee[]
+  blancs: Blanc[]
+  bequilles: { mot: string; t: number }[]
+  /** Seconds before the first word, or null when nothing was said. */
+  demarrageS: number | null
+  motsParMinute: number | null
+  /** Words were expected and none came: the recogniser was not running. */
+  motsAbsents: boolean
+  /** Phrases that could not be judged (no network): the verdict cannot rest on them. */
+  nonJugees: number
+  texte: string
+}
+
+export class Seance {
+  readonly micro = new MicroJeu()
+  private readonly suivi = new SuiviMots()
+  private readonly compteur = new CompteurExpressions(BEQUILLES)
+  private readonly guet: CompteurExpressions | null
+  private debutMicroMs = 0
+  private debutMs = 0
+  private consommes = 0
+  private paroleS = 0
+  private dernierSon = 0
+  private premierMot: number | null = null
+  private readonly phrases: PhraseEntendue[] = []
+  private readonly jugees: PhraseJugee[] = []
+  private readonly blancs: Blanc[] = []
+  private readonly bequilles: { mot: string; t: number }[] = []
+  private readonly enAttente: PhraseEntendue[] = []
+  private readonly encours = new Set<Promise<void>>()
+  private motsRecus = false
+  private finie = false
+
+  constructor(private readonly options: OptionsSeance = {}) {
+    this.guet = options.guetter?.length ? new CompteurExpressions(options.guetter) : null
+    this.micro.ecoute.surEvenement((e) => {
+      if (this.debutMs === 0) return
+      const t = this.temps()
+      if (e.type === 'parole') {
+        if (this.premierMot === null) this.premierMot = t
+        else if (e.apresSilenceS >= 0.8)
+          this.blancs.push({ t: Math.max(0, t - e.apresSilenceS), duree: e.apresSilenceS })
+      }
+      if (e.type === 'silence') this.dernierSon = t
+    })
+  }
+
+  /** Opens the microphone: the countdown runs on it, so the first moments learn the room. */
+  async ouvrir(surInterruption: () => void): Promise<void> {
+    this.debutMicroMs = Date.now()
+    await this.micro.demarrer({
+      mots: true,
+      motsCles: this.options.motsCles ?? [],
+      surTexte: (texte: TexteReconnu) => this.recevoir(texte),
+      surInterruption,
+    })
+  }
+
+  /** The step starts now: its clock, its silences, its audience. */
+  demarrer(): void {
+    this.debutMs = Date.now()
+  }
+
+  get demarree(): boolean {
+    return this.debutMs !== 0
+  }
+
+  temps(): number {
+    return this.debutMs === 0 ? 0 : (Date.now() - this.debutMs) / 1000
+  }
+
+  voix(): EtatVoix {
+    return this.micro.ecoute.etat()
+  }
+
+  /** The silence going on, the wait before the first word included. */
+  silenceS(): number {
+    const v = this.voix()
+    if (v.parle) return 0
+    return this.premierMot === null ? this.temps() : v.silenceS
+  }
+
+  /** What is being said right now, not yet a finished phrase. */
+  enCours(): string {
+    return this.suivi
+      .mots()
+      .slice(this.consommes)
+      .map((m) => m.brut)
+      .join(' ')
+  }
+
+  phrasesDites(): readonly PhraseEntendue[] {
+    return this.phrases
+  }
+
+  /** The silences that ended so far (the one going on is `silenceS`). */
+  blancsVus(): readonly Blanc[] {
+    return this.blancs
+  }
+
+  /** Every word heard since the microphone opened, provisional ones included. */
+  mots(): Mot[] {
+    return this.suivi.mots()
+  }
+
+  /** True once the recogniser runs. */
+  get motsDisponibles(): boolean {
+    return this.micro.motsDisponibles
+  }
+
+  /** Ends the phrase going on now, without waiting for the silence (a turn handed over). */
+  finirPhrase(): void {
+    this.couperPhrase()
+  }
+
+  avancer(dt: number): void {
+    if (this.debutMs === 0 || this.finie) return
+    if (this.voix().parle) this.paroleS += dt
+    // A pause long enough ends the phrase the recogniser has not finalised yet.
+    if (!this.voix().parle && this.voix().silenceS >= FIN_DE_PHRASE_S) this.couperPhrase()
+  }
+
+  private recevoir(texte: TexteReconnu): void {
+    if (texte.mots.length > 0) this.motsRecus = true
+    this.suivi.recevoir(texte)
+    const mots = this.suivi.mots()
+    if (this.debutMs !== 0) {
+      for (const o of this.compteur.examiner(mots)) {
+        const t = this.versTemps(o.debut)
+        this.bequilles.push({ mot: o.expression, t })
+        this.options.surBequille?.(o.expression, t)
+      }
+      if (this.guet) {
+        for (const o of this.guet.examiner(mots))
+          this.options.surGuette?.(o.expression, this.versTemps(o.debut))
+      }
+    }
+    if (texte.definitif) this.couperPhrase()
+  }
+
+  /** Recognised time (seconds from the microphone's start) to the step's clock. */
+  private versTemps(s: number): number {
+    return Math.max(0, s - (this.debutMs - this.debutMicroMs) / 1000)
+  }
+
+  private couperPhrase(): void {
+    const mots: Mot[] = this.suivi.mots()
+    if (mots.length <= this.consommes) return
+    const nouveaux = mots.slice(this.consommes)
+    this.consommes = mots.length
+    const texte = nouveaux
+      .map((m) => m.brut)
+      .join(' ')
+      .trim()
+    if (normaliser(texte) === '' || this.debutMs === 0) return
+    const etiquette = this.options.etiqueter?.()
+    const phrase: PhraseEntendue = {
+      t: this.versTemps(nouveaux[nouveaux.length - 1]!.fin),
+      texte,
+      ...(etiquette !== undefined ? { etiquette } : {}),
+    }
+    this.phrases.push(phrase)
+    this.options.surPhrase?.(phrase)
+    this.lancerJugement(phrase)
+  }
+
+  private lancerJugement(phrase: PhraseEntendue): void {
+    const juger = this.options.juger
+    if (!juger) return
+    const contexte = this.phrases
+      .slice(0, -1)
+      .slice(-6)
+      .map((p) => p.texte)
+    const travail = juger(contexte, phrase)
+      .then((cites) => {
+        const j = { t: phrase.t, cites }
+        this.jugees.push(j)
+        this.options.surJugee?.(j, phrase)
+      })
+      .catch(() => {
+        this.enAttente.push(phrase)
+      })
+    this.encours.add(travail)
+    void travail.finally(() => this.encours.delete(travail))
+  }
+
+  private dureeFinale = 0
+
+  /**
+   * The end of the step: listening stops, the last phrase is cut, the phrases still being read
+   * are waited for (a few seconds at most), and those that failed are tried once more. Those that
+   * still fail stay in line: `rejuger` tries them again when the network is back.
+   */
+  async fermer({ garderSession = false }: { garderSession?: boolean } = {}): Promise<BilanSeance> {
+    this.dureeFinale = this.temps()
+    this.couperPhrase()
+    this.finie = true
+    // A silence still going on at the end is a silence too.
+    if (this.premierMot !== null && this.dernierSon > 0 && !this.voix().parle) {
+      const duree = this.dureeFinale - this.dernierSon
+      if (duree >= 0.8) this.blancs.push({ t: this.dernierSon, duree })
+    }
+    await this.micro.arreter({ garderSession })
+    const attendre = (ms: number) => new Promise((r) => setTimeout(r, ms))
+    await Promise.race([Promise.allSettled([...this.encours]), attendre(6000)])
+    return this.rejuger()
+  }
+
+  /** Tries the phrases not judged yet; answers the bilan as it stands. */
+  async rejuger(): Promise<BilanSeance> {
+    const juger = this.options.juger
+    if (juger && this.enAttente.length > 0) {
+      const restantes: PhraseEntendue[] = []
+      for (const phrase of this.enAttente.splice(0)) {
+        try {
+          const contexte = this.phrases
+            .filter((p) => p.t < phrase.t)
+            .slice(-6)
+            .map((p) => p.texte)
+          const cites = await juger(contexte, phrase)
+          const j = { t: phrase.t, cites }
+          this.jugees.push(j)
+          this.options.surJugee?.(j, phrase)
+        } catch {
+          restantes.push(phrase)
+        }
+      }
+      this.enAttente.push(...restantes)
+    }
+    this.jugees.sort((a, b) => a.t - b.t)
+    const nbMots = this.suivi.mots().length
+    return {
+      dureeS: this.dureeFinale,
+      paroleS: this.paroleS,
+      phrases: [...this.phrases],
+      jugees: [...this.jugees],
+      blancs: [...this.blancs],
+      bequilles: [...this.bequilles],
+      demarrageS: this.premierMot,
+      motsParMinute:
+        this.paroleS >= 5 && nbMots > 0 ? Math.round((nbMots / this.paroleS) * 60) : null,
+      motsAbsents: !this.motsRecus && this.paroleS >= 4,
+      nonJugees: this.enAttente.length,
+      texte: this.phrases.map((p) => p.texte).join(' '),
+    }
+  }
+
+  async liberer(): Promise<void> {
+    await this.micro.rendreSession()
+  }
+
+  /** Leaves without a bilan: the person quit, or a call took the microphone. */
+  async abandonner(): Promise<void> {
+    this.finie = true
+    await this.micro.arreter()
+  }
+}

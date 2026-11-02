@@ -1,0 +1,324 @@
+[
+  {
+    "cle": "echauffement_archiduchesse",
+    "activite": "echauffement",
+    "titre": "Les chaussettes de l'archiduchesse",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton entretien est dans une heure. Réveille ta voix d'abord.",
+      "situation": "Ton entretien d'embauche commence dans une heure, et tu n'as encore parlé à personne ce matin. Prends deux minutes devant le miroir pour réveiller ta voix.",
+      "decor": {
+        "cle": "chez_toi",
+        "distribution": [{ "personnage": "toi", "place": "miroir" }],
+        "vue": "miroir"
+      },
+      "etapes": [
+        {
+          "mecanique": "echauffer",
+          "consigne": "Articule chaque syllabe, lentement d'abord, puis plus vite.",
+          "exercices": [
+            { "genre": "souffle", "duree_s": 8 },
+            { "genre": "virelangue", "texte": "Les chaussettes de l'archiduchesse sont-elles sèches, archi-sèches ?" },
+            { "genre": "virelangue", "texte": "Ton thé t'a-t-il ôté ta toux ?" },
+            { "genre": "sirene" }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "echauffement_chasseur",
+    "activite": "echauffement",
+    "titre": "Le chasseur et son chien",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu as mal dormi, et tu présentes ton projet en visio à 9 h.",
+      "situation": "Ton équipe t'attend en visio à 9 h pour la présentation de ton projet. Ta voix traîne encore. Avant d'allumer la caméra, passe deux minutes devant le miroir.",
+      "decor": {
+        "cle": "chez_toi",
+        "distribution": [{ "personnage": "toi", "place": "miroir" }],
+        "vue": "miroir"
+      },
+      "etapes": [
+        {
+          "mecanique": "echauffer",
+          "consigne": "Garde la mâchoire souple et fais claquer chaque consonne.",
+          "exercices": [
+            { "genre": "volume" },
+            { "genre": "virelangue", "texte": "Un chasseur sachant chasser doit savoir chasser sans son chien." },
+            { "genre": "virelangue", "texte": "Cinq chiens chassent six chats." },
+            { "genre": "souffle", "duree_s": 10 }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "echauffement_six_scies",
+    "activite": "echauffement",
+    "titre": "Les six scies",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton oral d'examen est cet après-midi, devant un jury.",
+      "situation": "Ton oral d'examen commence à 14 h, devant un jury de trois personnes. Le trac te serre la gorge. Commence par respirer, puis fais travailler les « s » et les « ch » devant le miroir.",
+      "decor": {
+        "cle": "chez_toi",
+        "distribution": [{ "personnage": "toi", "place": "miroir" }],
+        "vue": "miroir"
+      },
+      "etapes": [
+        {
+          "mecanique": "echauffer",
+          "consigne": "Expire longtemps avant de parler, puis dis chaque phrase sans te presser.",
+          "exercices": [
+            { "genre": "souffle", "duree_s": 12 },
+            { "genre": "virelangue", "texte": "Si six scies scient six cyprès, six cent six scies scient six cent six cyprès." },
+            { "genre": "virelangue", "texte": "Suis-je bien chez ce cher Serge ?" },
+            { "genre": "sirene" },
+            { "genre": "volume" }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "echauffement_exquises_excuses",
+    "activite": "echauffement",
+    "titre": "Les exquises excuses",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ce soir, ta voix doit porter jusqu'à la dernière table.",
+      "situation": "Ce soir, tu fais ton discours de témoin dans une salle des fêtes, sans micro. Échauffe ta voix avant de partir.",
+      "decor": {
+        "cle": "chez_toi",
+        "distribution": [{ "personnage": "toi", "place": "miroir" }],
+        "vue": "miroir"
+      },
+      "etapes": [
+        {
+          "mecanique": "echauffer",
+          "consigne": "Envoie ta voix vers le fond de la pièce, sans forcer sur la gorge.",
+          "exercices": [
+            { "genre": "souffle", "duree_s": 10 },
+            { "genre": "volume" },
+            { "genre": "virelangue", "texte": "Je veux et j'exige d'exquises excuses." },
+            { "genre": "virelangue", "texte": "Dido dîna, dit-on, du dos d'un dodu dindon." },
+            { "genre": "sirene" }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "echauffement_trois_tortues",
+    "activite": "echauffement",
+    "titre": "Les trois tortues",
+    "contenu": {
+      "version": 1,
+      "accroche": "Un recruteur doit te rappeler ce matin. Sois prêt·e à décrocher.",
+      "situation": "Un recruteur doit te rappeler ce matin, sans heure précise. Il n'entendra que ta voix. Échauffe-la maintenant, avant que le téléphone sonne.",
+      "decor": {
+        "cle": "chez_toi",
+        "distribution": [{ "personnage": "toi", "place": "miroir" }],
+        "vue": "miroir"
+      },
+      "etapes": [
+        {
+          "mecanique": "echauffer",
+          "consigne": "Articule en souriant, comme si tu étais déjà au téléphone.",
+          "exercices": [
+            { "genre": "sirene" },
+            { "genre": "virelangue", "texte": "Trois tortues trottaient sur un trottoir très étroit." },
+            { "genre": "virelangue", "texte": "Un généreux déjeuner régénérerait des généraux dégénérés." },
+            { "genre": "souffle", "duree_s": 8 }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "echauffement_chat_natacha",
+    "activite": "echauffement",
+    "titre": "Le chat de Natacha",
+    "contenu": {
+      "version": 1,
+      "accroche": "L'heure du conte à la bibliothèque : vingt enfants t'attendent.",
+      "situation": "Samedi à 10 h, tu lis une histoire à vingt enfants à la bibliothèque du quartier. Il faudra articuler, changer de voix pour chaque personnage et te faire entendre du fond. Échauffe-toi avant de partir.",
+      "decor": {
+        "cle": "chez_toi",
+        "distribution": [{ "personnage": "toi", "place": "miroir" }],
+        "vue": "miroir"
+      },
+      "etapes": [
+        {
+          "mecanique": "echauffer",
+          "consigne": "Ouvre grand la bouche et exagère chaque syllabe.",
+          "exercices": [
+            { "genre": "volume" },
+            { "genre": "virelangue", "texte": "Natacha n'attacha pas son chat Pacha qui s'échappa." },
+            { "genre": "virelangue", "texte": "Pruneau cuit, pruneau cru, pruneau cuit, pruneau cru." },
+            { "genre": "sirene" },
+            { "genre": "souffle", "duree_s": 10 }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "presentation_soiree_rencontres",
+    "activite": "presentation",
+    "titre": "La soirée de rencontres",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ce soir, on va te demander dix fois ce que tu fais. Prépare ta réponse.",
+      "situation": "Ce soir, tu vas à une soirée de rencontres entre professionnels de ta ville. Tu n'y connais personne. Prépare devant le miroir ce que tu diras quand on te demandera qui tu es.",
+      "decor": {
+        "cle": "chez_toi",
+        "distribution": [{ "personnage": "toi", "place": "miroir" }],
+        "vue": "miroir"
+      },
+      "etapes": [
+        {
+          "mecanique": "improviser",
+          "consigne": "Présente-toi en 45 secondes : qui tu es, un fait précis, ce que tu cherches ce soir.",
+          "sujets": [
+            "Au buffet, une inconnue te demande ce que tu fais dans la vie.",
+            "L'organisatrice lance un tour de table : chacun se présente en 45 secondes.",
+            "Un chef d'entreprise te serre la main et demande : « Et vous, vous êtes ? »",
+            "Une personne qui recrute dans ton domaine te demande ton parcours.",
+            "On te présente à trois personnes qui se connaissent déjà. Elles se tournent vers toi.",
+            "Quelqu'un te demande pourquoi tu es venu·e ce soir.",
+            "Ton voisin de table veut savoir ce qui te plaît dans ton métier."
+          ],
+          "preparation_s": 15,
+          "duree_s": 45,
+          "structure": false,
+          "interdits": [],
+          "attendu": [
+            { "cle": "qui", "description": "La personne dit son prénom et ce qu'elle fait aujourd'hui : son métier, ses études ou son activité." },
+            { "cle": "fait_precis", "description": "Elle donne un fait précis qui la distingue : un projet, une réussite, un chiffre, une anecdote." },
+            { "cle": "ce_quelle_cherche", "description": "Elle dit ce qu'elle cherche ou peut apporter : un contact, un poste, un conseil, une collaboration." }
+          ],
+          "conseil": "Termine sur ce que tu cherches : la personne en face saura comment t'aider."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "presentation_nouvelle_formation",
+    "activite": "presentation",
+    "titre": "Le premier jour de formation",
+    "contenu": {
+      "version": 1,
+      "accroche": "Demain, tu commences ta formation. Le tour de table t'attend.",
+      "situation": "Demain, tu commences une formation d'un an avec une vingtaine de personnes que tu ne connais pas. Le premier cours commencera par un tour de table. Prépare tes 45 secondes devant le miroir.",
+      "decor": {
+        "cle": "chez_toi",
+        "distribution": [{ "personnage": "toi", "place": "miroir" }],
+        "vue": "miroir"
+      },
+      "etapes": [
+        {
+          "mecanique": "improviser",
+          "consigne": "Présente-toi en 45 secondes : qui tu es, d'où tu viens, ce que tu attends de l'année.",
+          "sujets": [
+            "Le formateur demande à chacun son prénom, son parcours et ce qu'il attend de l'année.",
+            "Tour de table du premier cours : tu passes en premier.",
+            "Ta voisine de table te demande ce qui t'amène ici.",
+            "Pour le premier projet, présente-toi aux trois personnes de ton groupe.",
+            "La responsable demande qui veut être délégué·e. Présente-toi pour l'être.",
+            "À la pause, deux personnes de la formation te demandent ce que tu faisais avant."
+          ],
+          "preparation_s": 15,
+          "duree_s": 45,
+          "structure": false,
+          "interdits": [],
+          "attendu": [
+            { "cle": "qui", "description": "La personne dit son prénom et ce qu'elle faisait avant : études, métier, ville ou pays d'origine." },
+            { "cle": "detail", "description": "Elle donne un détail personnel précis : une passion, une expérience, une anecdote." },
+            { "cle": "attente", "description": "Elle dit ce qu'elle attend de la formation : un métier visé, une compétence, un projet." }
+          ],
+          "conseil": "Donne un détail précis sur toi : à la pause, c'est de ça qu'on viendra te parler."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "presentation_nouvelle_equipe",
+    "activite": "presentation",
+    "titre": "La nouvelle équipe",
+    "contenu": {
+      "version": 1,
+      "accroche": "Lundi, tu rejoins une nouvelle équipe. Ta manager te passera la parole.",
+      "situation": "Lundi, tu commences à un nouveau poste. À la réunion d'équipe, ta manager te présentera, puis te laissera la parole devant une douzaine de personnes. Prépare ce que tu vas dire devant le miroir.",
+      "decor": {
+        "cle": "chez_toi",
+        "distribution": [{ "personnage": "toi", "place": "miroir" }],
+        "vue": "miroir"
+      },
+      "etapes": [
+        {
+          "mecanique": "improviser",
+          "consigne": "Présente-toi en 45 secondes : ton rôle, ton parcours, ce que tu apportes à l'équipe.",
+          "sujets": [
+            "Ta manager te présente à l'équipe et te laisse la parole.",
+            "Réunion du lundi : présente-toi aux douze personnes du service.",
+            "Un collègue d'un autre service te demande ce que tu vas faire ici.",
+            "À la machine à café, deux collègues te demandent d'où tu arrives.",
+            "Visio avec l'équipe de Lyon : chacun allume sa caméra pour t'écouter.",
+            "Premier déjeuner d'équipe : on te demande de parler un peu de toi."
+          ],
+          "preparation_s": 15,
+          "duree_s": 45,
+          "structure": false,
+          "interdits": [],
+          "attendu": [
+            { "cle": "role", "description": "La personne dit son prénom et le poste ou le rôle qu'elle prend dans l'équipe." },
+            { "cle": "parcours", "description": "Elle cite une expérience précise de son parcours : un ancien poste, un projet, une entreprise." },
+            { "cle": "apport", "description": "Elle dit ce qu'elle apporte à l'équipe ou pour quoi on peut venir la voir." }
+          ],
+          "conseil": "Dis dans quels cas les autres pourront venir te voir."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "presentation_association",
+    "activite": "presentation",
+    "titre": "La première réunion de l'association",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu rejoins une association. Les membres veulent savoir qui tu es.",
+      "situation": "Tu as décidé de donner de ton temps à une association. À ta première réunion, chaque nouveau membre se présente. Prépare tes 45 secondes devant le miroir.",
+      "decor": {
+        "cle": "chez_toi",
+        "distribution": [{ "personnage": "toi", "place": "miroir" }],
+        "vue": "miroir"
+      },
+      "etapes": [
+        {
+          "mecanique": "improviser",
+          "consigne": "Présente-toi en 45 secondes : qui tu es, pourquoi cette association, ce que tu peux donner.",
+          "sujets": [
+            "Première réunion de l'association d'aide aux devoirs : chaque bénévole se présente.",
+            "Le président du club de randonnée te présente aux membres et te passe la parole.",
+            "Assemblée générale de l'association du quartier : les nouveaux membres se présentent.",
+            "À l'épicerie solidaire, la responsable des bénévoles te demande qui tu es.",
+            "Premier soir à la chorale : la cheffe de chœur te demande de te présenter.",
+            "Tu veux entrer au bureau de l'association. Présente-toi aux membres avant le vote."
+          ],
+          "preparation_s": 15,
+          "duree_s": 45,
+          "structure": false,
+          "interdits": [],
+          "attendu": [
+            { "cle": "qui", "description": "La personne dit son prénom et un mot sur sa vie : métier, études, quartier ou famille." },
+            { "cle": "pourquoi", "description": "Elle explique pourquoi elle rejoint cette association, avec une raison personnelle." },
+            { "cle": "don", "description": "Elle dit ce qu'elle peut donner : un temps précis, une compétence, un savoir-faire." }
+          ],
+          "conseil": "Dis précisément ce que tu peux donner : une soirée par semaine, une compétence, un samedi par mois."
+        }
+      ]
+    }
+  }
+]

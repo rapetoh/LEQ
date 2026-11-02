@@ -13,6 +13,8 @@ export const MOTIFS_POINTS = [
   'echange',
   'remboursement',
   'ajustement',
+  'podium_arene',
+  'ville',
 ] as const
 export const MotifPointsSchema = z.enum(MOTIFS_POINTS)
 export type MotifPoints = z.infer<typeof MotifPointsSchema>

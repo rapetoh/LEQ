@@ -1,0 +1,106 @@
+// The 3D city in a web view (docs/VILLE.md, « The 3D city »): the page from @leq/ville, commands
+// in, events out. Commands sent before the page says it is ready wait in line. If the page's
+// process dies (the system reclaims memory), the view reloads and the last scene is sent again.
+import PAGE from '@leq/ville/page'
+import { lireEvenement, scriptCommande, type Commande, type Evenement } from '@leq/ville/protocole'
+import { forwardRef, useCallback, useImperativeHandle, useRef, useState } from 'react'
+import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native'
+import { WebView, type WebViewMessageEvent } from 'react-native-webview'
+
+import { couleurs } from '@/theme/tokens'
+
+export interface PageVilleRef {
+  envoyer(commande: Commande): void
+}
+
+type Props = {
+  onEvenement?: (e: Evenement) => void
+  style?: StyleProp<ViewStyle>
+  /** The page takes touches (the map) or lets them through (a decor behind panels). */
+  interactif?: boolean
+  /** The ground shown while the page loads: the map's warm white, a scene's night blue. */
+  fond?: string
+}
+
+const SOURCE = { html: PAGE, baseUrl: '' }
+
+export const PageVille = forwardRef<PageVilleRef, Props>(function PageVille(
+  { onEvenement, style, interactif = true, fond = couleurs.fondChaud },
+  ref,
+) {
+  const vue = useRef<WebView>(null)
+  const pret = useRef(false)
+  const enAttente = useRef<Commande[]>([])
+  /** The last scene asked for, to rebuild after a reload. */
+  const derniereScene = useRef<Commande | null>(null)
+  const [cle, setCle] = useState(0)
+
+  const injecter = useCallback((c: Commande) => {
+    vue.current?.injectJavaScript(scriptCommande(c))
+  }, [])
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      envoyer(c: Commande) {
+        if (c.type === 'carte' || c.type === 'decor' || c.type === 'apercu')
+          derniereScene.current = c
+        if (pret.current) injecter(c)
+        else enAttente.current.push(c)
+      },
+    }),
+    [injecter],
+  )
+
+  const surMessage = useCallback(
+    (e: WebViewMessageEvent) => {
+      const evenement = lireEvenement(e.nativeEvent.data)
+      if (!evenement) return
+      if (evenement.type === 'pret') {
+        pret.current = true
+        const file = enAttente.current.splice(0)
+        for (const c of file) injecter(c)
+      }
+      onEvenement?.(evenement)
+    },
+    [injecter, onEvenement],
+  )
+
+  const relancer = useCallback(() => {
+    pret.current = false
+    enAttente.current = derniereScene.current ? [derniereScene.current] : []
+    setCle((k) => k + 1)
+  }, [])
+
+  return (
+    <View
+      style={[styles.cadre, { backgroundColor: fond }, style]}
+      pointerEvents={interactif ? 'auto' : 'none'}
+    >
+      <WebView
+        key={cle}
+        ref={vue}
+        source={SOURCE}
+        originWhitelist={['*']}
+        onMessage={surMessage}
+        onContentProcessDidTerminate={relancer}
+        onRenderProcessGone={relancer}
+        javaScriptEnabled
+        scrollEnabled={false}
+        bounces={false}
+        overScrollMode="never"
+        contentInsetAdjustmentBehavior="never"
+        automaticallyAdjustContentInsets={false}
+        allowsInlineMediaPlayback
+        setSupportMultipleWindows={false}
+        style={[styles.vue, { backgroundColor: fond }]}
+        containerStyle={[styles.vue, { backgroundColor: fond }]}
+      />
+    </View>
+  )
+})
+
+const styles = StyleSheet.create({
+  cadre: { overflow: 'hidden' },
+  vue: { flex: 1 },
+})
