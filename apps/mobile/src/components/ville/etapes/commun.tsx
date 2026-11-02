@@ -390,6 +390,8 @@ export interface Lancement {
   compte?: boolean
   /** Asked when the room is loud: true goes on, false leaves the step. */
   bruit?: () => Promise<boolean>
+  /** False for a step judged on the voice alone: it plays on when words cannot be recognised. */
+  motsRequis?: boolean
 }
 
 /** A room louder than this (dBFS of its noise floor) is said to be noisy. */
@@ -421,7 +423,15 @@ export function useSeanceEtape() {
   )
 
   const lancer = useCallback(
-    async ({ options, plateau, surEchec, surTic, compte: avecCompte = true, bruit }: Lancement) => {
+    async ({
+      options,
+      plateau,
+      surEchec,
+      surTic,
+      compte: avecCompte = true,
+      bruit,
+      motsRequis = true,
+    }: Lancement) => {
       if ((await demanderMicro()) !== 'accorde') {
         surEchec('micro')
         return null
@@ -439,13 +449,13 @@ export function useSeanceEtape() {
         }
         await s.ouvrir(
           () => arreterSur('interrompu'),
-          () => arreterSur('mots'),
+          motsRequis ? () => arreterSur('mots') : undefined,
         )
       } catch {
         surEchec('interrompu')
         return null
       }
-      if (!s.motsDisponibles) {
+      if (motsRequis && !s.motsDisponibles) {
         await s.abandonner()
         surEchec('mots')
         return null

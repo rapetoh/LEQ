@@ -58,7 +58,8 @@ export function EtapeTenir({ etape, ctx, surFin, surEchec }: PropsEtape<'tenir'>
   const placesRef = useRef<string[]>([])
 
   useEffect(() => {
-    cadrer(ctx, 'orateur', 'large')
+    // The wide view: the speaker on their box and the crowd gathering in front, from behind it.
+    cadrer(ctx, 'large')
     ctx.envoyer({ type: 'foule', presents: Math.round(DEPART * taille) })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -92,13 +93,18 @@ export function EtapeTenir({ etape, ctx, surFin, surEchec }: PropsEtape<'tenir'>
     const gagnee = final >= objectifN
     const ms = jouer(gagnee ? 'gagne' : 'perdu')
     setTimeout(() => void liberer(), ms + 600)
+    const finale =
+      final === 0
+        ? t('ville.tenir.finaleAucune')
+        : final === 1
+          ? t('ville.tenir.finaleUne', { total: nombreEntier(taille) })
+          : t('ville.tenir.finale', { n: nombreEntier(final), total: nombreEntier(taille) })
+    // Without words recognised, nobody can say whether the words were placed: those lines go.
+    const motsImposes = b.motsAbsents ? [] : etape.mots_imposes
     const lignes: LigneBilan[] = [
-      {
-        texte: t('ville.tenir.finale', { n: nombreEntier(final), total: nombreEntier(taille) }),
-        ok: gagnee,
-      },
+      { texte: finale, ok: gagnee },
       { texte: t('ville.tenir.objectifLigne', { n: nombreEntier(objectifN) }), ok: null },
-      ...etape.mots_imposes.map((m) => ({
+      ...motsImposes.map((m) => ({
         texte: placesRef.current.includes(m)
           ? t('ville.tenir.motPlace', { mot: m })
           : t('ville.tenir.motOublie', { mot: m }),
@@ -152,6 +158,7 @@ export function EtapeTenir({ etape, ctx, surFin, surEchec }: PropsEtape<'tenir'>
     const s = await lancer({
       plateau: ctx.plateau,
       bruit: ctx.bruit,
+      motsRequis: false,
       surEchec,
       surTic: (x) => ticRef.current(x),
       options: {

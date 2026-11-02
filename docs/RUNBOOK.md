@@ -576,6 +576,30 @@ reach another, Metro has to be started with `EXPO_PUBLIC_ECRAN_INITIAL="/(onglet
 free port). And an empty account hides most faults, because the strings that go wrong are the ones
 that only render when there is data.
 
+## La Ville: content, migrations and the 3D page (2026-11-01)
+
+- **Content.** The provisional places, characters, activities and scenes live in
+  `supabase/contenu/ville/*.json` (one scene file per place, characters split by group under
+  `personnages/`). `node supabase/contenu/ville/generer.mjs --verifier` checks everything (schemas,
+  the places each decor offers, the writing rules of STRINGS.md, French typography) and is part of
+  `npm run strings`; without `--verifier` it writes `supabase/migrations/20261102010000_la_ville_contenu.sql`,
+  which inserts only the rows that do not exist. A change to a row already pushed ships as a new
+  data migration guarded by `provisoire = true`, never by regenerating that file.
+- **Migrations without Docker.** `node supabase/tests/rejouer-pglite.mjs [checks.sql]` replays
+  every migration on an in-memory Postgres (PGlite) with stand-ins for Supabase's schemas and
+  roles, then runs the checks file and prints its selects. `supabase/tests/ville-pglite.sql` checks
+  the city on its real content: visibility, a private scene, points paid once per difficulty,
+  places opened, the streak.
+- **The 3D page.** `npm run build -w @leq/ville` writes `packages/ville/dist/page.html` and
+  `page.js` (the page as a string, which the app's web view loads). `node packages/ville/outils/rendre.mjs
+out.png 402 874 '<commands JSON>' 2500` opens it in headless Chrome at a phone's size, sends
+  the commands an app would, and saves what it draws: the way to look at a decor's framing
+  without a phone. Rebuilding the page while the app runs on Metro reloads the web view.
+- **Walking it on the simulator.** `idb ui tap` presses for longer than a finger by default;
+  pass `--duration 0.05`, or the map takes the press for a drag. Spoken steps cannot be walked
+  there: the simulator's recogniser fails to start (« Failed to initialize recognizer »), which
+  the step now reports instead of judging; they are checked on a phone.
+
 ## Continuous integration
 
 `.github/workflows/check.yml` runs on every push to `main` and on pull requests: Node from `.nvmrc`, `npm ci`, build of `@leq/domaine` and `@leq/moteur` if they declare a build script, `npm run check`, `npm run format:check`, and a separate job on Python 3.12 running `pytest apps/serveur/prosodie`. Nothing deploys from CI; deploys and EAS builds are manual.
