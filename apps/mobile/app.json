@@ -18,7 +18,7 @@
         "NSSpeechRecognitionUsageDescription": "Pour reconnaître tes mots pendant les jeux."
       },
       "usesAppleSignIn": true,
-      "buildNumber": "54"
+      "buildNumber": "55"
     },
     "android": {
       "package": "com.leqapp.mobile",
