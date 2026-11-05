@@ -1,0 +1,1846 @@
+[
+  {
+    "cle": "mi_temps_district",
+    "activite": "mi_temps",
+    "titre": "Menés 2 à 0 à la pause",
+    "contenu": {
+      "version": 1,
+      "accroche": "Deux buts encaissés sur corner. Dans le vestiaire, personne ne parle.",
+      "situation": "Championnat de district. Ton équipe de foot est menée 2 à 0 à la mi-temps, après deux buts encaissés sur corner. Dans le vestiaire, chacun refait ses lacets sans un mot. Fanta Diaby se tourne vers toi : en capitaine, tu parles en premier.",
+      "decor": {
+        "cle": "vestiaire",
+        "options": {},
+        "distribution": [
+          { "personnage": "coach", "place": "coach" },
+          { "personnage": "toi", "place": "capitaine" }
+        ],
+        "vue": "equipe"
+      },
+      "etapes": [
+        {
+          "mecanique": "tenir",
+          "consigne": "Relève ton équipe pour la seconde période, et place les trois mots.",
+          "sujet": "Pourquoi ce match n'est pas perdu",
+          "duree_s": 60,
+          "objectif": 0.5,
+          "mots_imposes": ["corners", "pressing", "ensemble"],
+          "conseil": "Ouvre sur un fait du match qui donne de l'espoir, puis donne une seule consigne pour les corners."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "mi_temps_reserve_rugby",
+    "activite": "mi_temps",
+    "titre": "La réserve sous la pluie",
+    "contenu": {
+      "version": 1,
+      "accroche": "Menés 13 à 3, six pénalités concédées. Ta réserve a froid et doute.",
+      "situation": "Tu entraînes bénévolement l'équipe réserve du club de rugby. À la pause, vous êtes menés 13 à 3 sous une pluie froide, après six pénalités concédées. Les joueurs se serrent sur les bancs, le regard dans le vide. Tu as quelques minutes.",
+      "decor": {
+        "cle": "vestiaire",
+        "options": {},
+        "distribution": [{ "personnage": "toi", "place": "coach" }],
+        "vue": "equipe"
+      },
+      "etapes": [
+        {
+          "mecanique": "tenir",
+          "consigne": "Remets ton équipe dans le match, et place les trois mots.",
+          "sujet": "Comment on gagne la seconde période",
+          "duree_s": 75,
+          "objectif": 0.55,
+          "mots_imposes": ["discipline", "mêlée", "patience"],
+          "conseil": "Commence par la discipline : moins de pénalités, c'est déjà moins de points pour eux."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "mi_temps_handball_sans_coach",
+    "activite": "mi_temps",
+    "titre": "La pause sans entraîneuse",
+    "contenu": {
+      "version": 1,
+      "accroche": "Fanta est bloquée sur l'autoroute, vous êtes menés de cinq buts. Tout le monde te regarde.",
+      "situation": "Championnat départemental de handball. Fanta Diaby, l'entraîneuse, est bloquée sur l'autoroute et n'arrivera qu'en seconde période. Vous êtes menés 14 à 9. Dans le vestiaire, tout le monde se tourne vers toi : tu es capitaine.",
+      "decor": {
+        "cle": "vestiaire",
+        "options": {},
+        "distribution": [{ "personnage": "toi", "place": "capitaine" }],
+        "vue": "equipe"
+      },
+      "etapes": [
+        {
+          "mecanique": "tenir",
+          "consigne": "Fais le discours de la pause à la place de Fanta, et place les trois mots.",
+          "sujet": "Ce qu'on change en seconde période",
+          "duree_s": 60,
+          "objectif": 0.6,
+          "mots_imposes": ["défense", "repli", "contre-attaque"],
+          "conseil": "Donne une consigne en défense et une en attaque. Deux suffisent, l'équipe les retiendra."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "mi_temps_basket_u15",
+    "activite": "mi_temps",
+    "titre": "Moins dix-huit à la pause",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tes moins de 15 ans ont dix-huit points de retard et ne se regardent plus.",
+      "situation": "Tu entraînes l'équipe de basket des moins de 15 ans. À la mi-temps, vous perdez 38 à 20. Deux joueurs se renvoient la faute, les autres fixent leurs chaussures. Ils ont quatorze ans et attendent une raison de retourner sur le terrain.",
+      "decor": {
+        "cle": "vestiaire",
+        "options": {},
+        "distribution": [{ "personnage": "toi", "place": "coach" }],
+        "vue": "equipe"
+      },
+      "etapes": [
+        {
+          "mecanique": "tenir",
+          "consigne": "Redonne-leur envie de jouer la seconde mi-temps, et place les trois mots.",
+          "sujet": "Ce qu'on peut encore gagner ce soir",
+          "duree_s": 60,
+          "objectif": 0.45,
+          "mots_imposes": ["rebond", "plaisir", "quart-temps"],
+          "conseil": "Fixe-leur un but à leur portée, comme gagner le troisième quart-temps, même si le match est perdu."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "mot_capitaine_veterans",
+    "activite": "mot_capitaine",
+    "titre": "La finale des vétérans",
+    "contenu": {
+      "version": 1,
+      "accroche": "Vingt ans de club, une finale de coupe, et ton dernier match avec le brassard.",
+      "situation": "Finale de la coupe du district, catégorie vétérans. Tu joues dans ce club depuis vingt ans et c'est ton dernier match avec le brassard. Les crampons sont lacés, Fanta Diaby ferme la porte du vestiaire. Il reste cinq minutes.",
+      "decor": {
+        "cle": "vestiaire",
+        "options": {},
+        "distribution": [
+          { "personnage": "coach", "place": "coach" },
+          { "personnage": "toi", "place": "capitaine" }
+        ],
+        "vue": "equipe"
+      },
+      "etapes": [
+        {
+          "mecanique": "raconter",
+          "consigne": "Raconte un moment de la saison avec les deux cartes. Marque une pause avant ta dernière phrase.",
+          "cartes": [
+            {
+              "genre": "Le moment",
+              "options": [
+                "La défaite 4 à 0 du mois de septembre",
+                "Le match fini à dix contre onze",
+                "L'entraînement sous la neige en janvier",
+                "Le but égalisateur à la dernière minute",
+                "Le car tombé en panne sur l'autoroute"
+              ]
+            },
+            {
+              "genre": "Quelqu'un de l'équipe",
+              "options": [
+                "Le gardien remplaçant",
+                "Le plus jeune, qui a trente-cinq ans",
+                "La bénévole qui lave les maillots",
+                "Le président du club, présent à chaque match",
+                "Celui qui revient de blessure"
+              ]
+            }
+          ],
+          "duree_s": 75,
+          "pause_finale": true,
+          "conseil": "Raconte le moment comme si on y était, puis dis en une phrase ce qu'il montre de l'équipe."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "mot_capitaine_basket_fauteuil",
+    "activite": "mot_capitaine",
+    "titre": "La finale en fauteuil",
+    "contenu": {
+      "version": 1,
+      "accroche": "Il y a deux ans, vous étiez six à l'entraînement. Ce soir, vous jouez la finale.",
+      "situation": "Finale régionale de basket fauteuil. Dans le vestiaire, ton équipe serre ses sangles et vérifie ses pneus. Il y a deux ans, vous étiez six à l'entraînement. Ce soir, vous êtes douze. Fanta Diaby te fait signe : le mot du capitaine, c'est maintenant.",
+      "decor": {
+        "cle": "vestiaire",
+        "options": {},
+        "distribution": [
+          { "personnage": "coach", "place": "coach" },
+          { "personnage": "toi", "place": "capitaine" }
+        ],
+        "vue": "equipe"
+      },
+      "etapes": [
+        {
+          "mecanique": "raconter",
+          "consigne": "Raconte ce qui a fait cette équipe avec les deux cartes. Marque une pause avant ta dernière phrase.",
+          "cartes": [
+            {
+              "genre": "Un souvenir",
+              "options": [
+                "Le premier entraînement, à six dans un gymnase glacé",
+                "La défaite d'un point en novembre",
+                "Le tournoi gagné à l'extérieur",
+                "Le fauteuil réparé la veille d'un match",
+                "Le temps mort où tout a basculé"
+              ]
+            },
+            {
+              "genre": "Quelqu'un",
+              "options": [
+                "La nouvelle arrivée de septembre",
+                "Le meneur qui n'a manqué aucun entraînement",
+                "Le chauffeur du minibus",
+                "Ta coéquipière la plus ancienne",
+                "Le supporter qui vient à chaque match"
+              ]
+            }
+          ],
+          "duree_s": 75,
+          "pause_finale": true,
+          "conseil": "Commence par une image précise : un lieu, un bruit, un geste. Le reste suit."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "mot_capitaine_volley_loisir",
+    "activite": "mot_capitaine",
+    "titre": "La première finale",
+    "contenu": {
+      "version": 1,
+      "accroche": "Trois saisons en bas du classement, et ce soir une finale. Bakary te laisse la parole.",
+      "situation": "Ton équipe de volley loisir, mixte, joue la finale du championnat après trois saisons en bas du classement. Bakary Traoré, l'entraîneur, a fini ses consignes. Il se tourne vers toi : en capitaine, dis ce qui vous a menés jusqu'ici.",
+      "decor": {
+        "cle": "vestiaire",
+        "options": {},
+        "distribution": [
+          { "personnage": "bakary_traore", "place": "coach" },
+          { "personnage": "toi", "place": "capitaine" }
+        ],
+        "vue": "equipe"
+      },
+      "etapes": [
+        {
+          "mecanique": "raconter",
+          "consigne": "Raconte la saison avec les trois cartes. Marque une pause avant ta dernière phrase.",
+          "cartes": [
+            {
+              "genre": "Le moment",
+              "options": [
+                "Le premier set gagné de l'histoire de l'équipe",
+                "La séance de réception un soir de canicule",
+                "Le cinquième set perdu 15 à 13",
+                "La soirée crêpes après la pire défaite",
+                "Le service raté qui a fait rire tout le gymnase"
+              ]
+            },
+            {
+              "genre": "Le geste",
+              "options": [
+                "Une main tendue après une chute",
+                "Un ballon sauvé du pied",
+                "Un cri d'équipe inventé dans le car",
+                "Un service flottant",
+                "Un ballon gardé depuis le premier match"
+              ]
+            },
+            {
+              "genre": "Qui",
+              "options": [
+                "La passeuse arrivée en janvier",
+                "Le libéro qui ne parle jamais",
+                "Bakary et son carnet",
+                "La plus âgée de l'équipe",
+                "Le joueur qui a failli arrêter"
+              ]
+            }
+          ],
+          "duree_s": 90,
+          "pause_finale": true,
+          "conseil": "Relie les trois cartes dans une seule histoire, puis finis sur ce qu'elle dit de vous ce soir."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "mot_capitaine_ultimate",
+    "activite": "mot_capitaine",
+    "titre": "La finale sans arbitre",
+    "contenu": {
+      "version": 1,
+      "accroche": "Finale du tournoi d'ultimate, contre l'équipe qui vous a battus ce matin.",
+      "situation": "Finale du tournoi régional d'ultimate, un sport où les joueurs règlent eux-mêmes leurs fautes, sans arbitre. Ce matin, en poule, cette équipe vous a battus. Ton équipe mixte se met en cercle dans le vestiaire. En capitaine, tu prends la parole.",
+      "decor": {
+        "cle": "vestiaire",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "capitaine" },
+          { "personnage": "q2s_maeva_laurent", "place": "joueur1" }
+        ],
+        "vue": "equipe"
+      },
+      "etapes": [
+        {
+          "mecanique": "raconter",
+          "consigne": "Raconte ce tournoi avec les deux cartes. Marque une pause avant ta dernière phrase.",
+          "cartes": [
+            {
+              "genre": "Un moment du tournoi",
+              "options": [
+                "La défaite de ce matin, en poule",
+                "Le disque rattrapé en plongeon",
+                "La faute reconnue par l'autre équipe",
+                "Le point marqué sous l'averse",
+                "Le cri d'équipe à la mi-temps"
+              ]
+            },
+            {
+              "genre": "Une personne",
+              "options": [
+                "La plus jeune, seize ans",
+                "Le joueur qui a annoncé sa propre faute",
+                "Maëva, capitaine pendant six saisons",
+                "Le remplaçant qui n'a pas encore joué",
+                "La personne qui t'a fait découvrir ce sport"
+              ]
+            }
+          ],
+          "duree_s": 60,
+          "pause_finale": true,
+          "conseil": "Commence par un détail que toute l'équipe a vu, puis dis ce qu'il montre d'elle."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "ton_stade_menes_pause",
+    "activite": "ton_stade",
+    "titre": "Menés à la pause",
+    "contenu": {
+      "version": 1,
+      "accroche": "Si vous êtes menés à la pause, tu parles en premier. Trouve le ton qui relève l'équipe.",
+      "situation": "Dimanche, ton équipe de foot joue la montée et tu portes le brassard. Si vous êtes menés à la pause, c'est toi qui parleras en premier dans le vestiaire, avant Fanta Diaby.",
+      "decor": {
+        "cle": "vestiaire",
+        "options": {},
+        "distribution": [
+          { "personnage": "coach", "place": "coach" },
+          { "personnage": "toi", "place": "capitaine" }
+        ],
+        "vue": "coach"
+      },
+      "etapes": [
+        {
+          "mecanique": "ecouter_ton",
+          "consigne": "Écoute Fanta dire tes premiers mots de trois façons, et choisis la bonne à chaque fois.",
+          "manches": [
+            {
+              "par": "coach",
+              "phrase": "On est menés de deux buts. Il reste quarante-cinq minutes.",
+              "question": "Laquelle remet l'équipe debout ?",
+              "versions": [
+                { "ton": "Voix posée et ferme, débit moyen, une courte pause avant « quarante-cinq minutes », puis l'énergie monte jusqu'au dernier mot.", "juste": true, "explication": "Le calme dit que rien n'est perdu, et l'énergie qui monte donne envie d'y retourner." },
+                { "ton": "Voix forte et en colère, débit rapide, chaque mot claqué comme un reproche.", "juste": false, "explication": "La colère fait entendre une faute à punir : l'équipe baisse encore la tête." },
+                { "ton": "Voix basse et lasse, débit lent, un soupir entre les deux phrases, la fin qui retombe.", "juste": false, "explication": "La lassitude annonce la défaite avant même la reprise." }
+              ]
+            },
+            {
+              "par": "coach",
+              "phrase": "Sacha, ce ballon perdu, on l'oublie. J'ai besoin de toi devant.",
+              "question": "Laquelle rend confiance à Sacha ?",
+              "versions": [
+                { "ton": "Ton ironique, un sourire moqueur dans la voix, appui lourd sur « on l'oublie ».", "juste": false, "explication": "L'ironie retourne les mots : Sacha comprend que personne n'oubliera." },
+                { "ton": "Voix chaleureuse et sûre, débit calme, appui doux sur « besoin de toi ».", "juste": true, "explication": "La chaleur et l'appui sur « besoin de toi » lui rendent sa place dans l'équipe." },
+                { "ton": "Voix sèche et pressée, débit très rapide, aucune chaleur, comme une formalité.", "juste": false, "explication": "Expédié, le pardon sonne comme une formalité, et l'erreur pèse toujours sur Sacha." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "ton_stade_temps_mort",
+    "activite": "ton_stade",
+    "titre": "Le temps mort",
+    "contenu": {
+      "version": 1,
+      "accroche": "Une minute, une salle qui crie, et une consigne qui doit passer.",
+      "situation": "Samedi, Fanta Diaby est suspendue et tu la remplaces sur le banc de l'équipe de handball. Pendant un temps mort, tu auras une minute pour te faire entendre dans une salle qui crie. Ce soir, à l'entraînement, elle te prépare.",
+      "decor": {
+        "cle": "vestiaire",
+        "options": {},
+        "distribution": [
+          { "personnage": "coach", "place": "coach" },
+          { "personnage": "toi", "place": "joueur1" }
+        ],
+        "vue": "coach"
+      },
+      "etapes": [
+        {
+          "mecanique": "ecouter_ton",
+          "consigne": "Écoute Fanta donner chaque consigne de trois façons, et choisis celle qui passe.",
+          "manches": [
+            {
+              "par": "coach",
+              "phrase": "On monte sur leur numéro 7. Et on court au repli.",
+              "question": "Laquelle passe dans le bruit de la salle ?",
+              "versions": [
+                { "ton": "Voix forte mais débit très rapide, les mots enchaînés sans respirer.", "juste": false, "explication": "Trop vite, les mots se collent : dans le bruit, il n'en reste que la moitié." },
+                { "ton": "Voix moyenne et hésitante, débit irrégulier, la fin qui monte comme une question.", "juste": false, "explication": "Une consigne dite comme une question laisse chacun douter de ce qu'il faut faire." },
+                { "ton": "Voix forte et grave, débit lent, chaque mot détaché, un silence net entre les deux phrases.", "juste": true, "explication": "Fort et lent, chaque mot détaché : la consigne passe au-dessus des tribunes." }
+              ]
+            },
+            {
+              "par": "coach",
+              "phrase": "Il reste deux minutes. On a le temps.",
+              "question": "Laquelle calme l'équipe ?",
+              "versions": [
+                { "ton": "Voix basse et posée, débit lent, une respiration audible avant « On a le temps ».", "juste": true, "explication": "Lente et basse, la voix fait redescendre la pression : l'équipe joue juste au lieu de se précipiter." },
+                { "ton": "Voix aiguë et tendue, débit rapide, presque criée.", "juste": false, "explication": "La tension de la voix contredit les mots : l'équipe entend la panique." },
+                { "ton": "Voix détachée, presque ennuyée, débit traînant.", "juste": false, "explication": "Dite sans engagement, la phrase laisse croire que le résultat t'est égal." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "ton_stade_brassard",
+    "activite": "ton_stade",
+    "titre": "Le dernier mot avant d'entrer",
+    "contenu": {
+      "version": 1,
+      "accroche": "Maëva te passe le rôle de capitaine. Samedi, le dernier mot sera le tien.",
+      "situation": "Après six saisons, Maëva Laurent te passe le rôle de capitaine de votre équipe d'ultimate. Samedi, en demi-finale, vous jouez les tenants du titre, et c'est toi qui diras le dernier mot avant d'entrer sur le terrain.",
+      "decor": {
+        "cle": "vestiaire",
+        "options": {},
+        "distribution": [
+          { "personnage": "q2s_maeva_laurent", "place": "capitaine" },
+          { "personnage": "toi", "place": "joueur1" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "ecouter_ton",
+          "consigne": "Écoute Maëva dire ces mots de trois façons, et choisis la bonne à chaque fois.",
+          "manches": [
+            {
+              "par": "q2s_maeva_laurent",
+              "phrase": "Ils ont gagné le tournoi l'an dernier. Nous, on n'a rien à perdre.",
+              "question": "Laquelle donne envie d'entrer sur le terrain ?",
+              "versions": [
+                { "ton": "Voix tendue et basse, débit rapide, la gorge serrée.", "juste": false, "explication": "La peur s'entend, et l'équipe entre sur le terrain avec ta boule au ventre." },
+                { "ton": "Ton moqueur et hautain, petit rire méprisant sur « l'an dernier ».", "juste": false, "explication": "La moquerie fait rire une seconde, puis fait oublier pourquoi l'adversaire a gagné." },
+                { "ton": "Voix claire et souriante, énergie franche, débit vif, appui sur « rien à perdre ».", "juste": true, "explication": "Le sourire fait entendre une chance à saisir, et l'énergie donne envie d'y aller." }
+              ]
+            },
+            {
+              "par": "q2s_maeva_laurent",
+              "phrase": "Je suis fière de jouer avec vous.",
+              "question": "Laquelle sonne sincère ?",
+              "versions": [
+                { "ton": "Voix douce et lente, une pause avant « avec vous », beaucoup de chaleur dans le timbre.", "juste": true, "explication": "La lenteur et la pause laissent arriver les mots : l'équipe y croit." },
+                { "ton": "Voix rapide et plate, comme une formule récitée.", "juste": false, "explication": "Récitée vite, la phrase sonne comme une formule qu'on dit avant chaque match." },
+                { "ton": "Voix très forte, presque criée, comme un cri de guerre.", "juste": false, "explication": "Criée, la phrase devient un slogan et perd ce qu'elle a de personnel." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "ton_stade_soir_de_defaite",
+    "activite": "ton_stade",
+    "titre": "Le soir de la défaite",
+    "contenu": {
+      "version": 1,
+      "accroche": "Demi-finale perdue en trois sets. Un mot au vestiaire avant que chacun rentre.",
+      "situation": "Ce soir, ton équipe de volley a perdu la demi-finale en trois sets. Bakary Traoré, l'entraîneur, te demande de dire un mot au vestiaire avant que chacun rentre chez soi. L'entraînement reprend jeudi.",
+      "decor": {
+        "cle": "vestiaire",
+        "options": {},
+        "distribution": [
+          { "personnage": "bakary_traore", "place": "coach" },
+          { "personnage": "toi", "place": "capitaine" }
+        ],
+        "vue": "coach"
+      },
+      "etapes": [
+        {
+          "mecanique": "ecouter_ton",
+          "consigne": "Écoute Bakary dire tes mots de trois façons, et choisis la bonne à chaque fois.",
+          "manches": [
+            {
+              "par": "bakary_traore",
+              "phrase": "On a perdu en trois sets. Jeudi, on travaille la réception.",
+              "question": "Laquelle donne envie de revenir jeudi ?",
+              "versions": [
+                { "ton": "Ton amer et sarcastique, appui lourd sur « trois sets ».", "juste": false, "explication": "Le sarcasme fait de la défaite un reproche : chacun rentre en se demandant si c'est sa faute." },
+                { "ton": "Ton léger et joyeux, presque rieur, comme si rien ne s'était passé.", "juste": false, "explication": "Trop léger, le ton dit que la défaite ne compte pas, alors que l'équipe a tout donné." },
+                { "ton": "Voix calme et chaleureuse, débit posé, ton factuel, légère fermeté sur « jeudi ».", "juste": true, "explication": "Calme et précise, la phrase prend la défaite au sérieux et donne déjà rendez-vous." }
+              ]
+            },
+            {
+              "par": "bakary_traore",
+              "phrase": "Votre deuxième set, c'est le meilleur volley qu'on ait joué cette année.",
+              "question": "Laquelle sonne vrai ?",
+              "versions": [
+                { "ton": "Voix monotone et rapide, comme une politesse qu'on expédie.", "juste": false, "explication": "Expédié, le compliment sonne comme une consolation obligatoire." },
+                { "ton": "Voix sincère et posée, débit lent, une pause après « deuxième set », la chaleur qui monte.", "juste": true, "explication": "Posé et précis, le compliment montre que tu as vraiment regardé le match." },
+                { "ton": "Voix exagérément enthousiaste, très aiguë, presque théâtrale.", "juste": false, "explication": "Trop appuyé, le compliment sonne faux le soir d'une défaite." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "ton_stade_banc_u17",
+    "activite": "ton_stade",
+    "titre": "Commencer sur le banc",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ilyès commence la finale sur le banc. C'est à toi de le lui annoncer.",
+      "situation": "Samedi, tes moins de 17 ans jouent la finale de la coupe. Ilyès, ton tireur de penalty, commence sur le banc et tu dois le lui annoncer. S'il entre et rate son penalty, il faudra aussi lui parler. Didier Hoarau, ton adjoint, prépare ces phrases avec toi.",
+      "decor": {
+        "cle": "vestiaire",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "coach" },
+          { "personnage": "q2s_didier_hoarau", "place": "joueur1" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "ecouter_ton",
+          "consigne": "Écoute Didier dire chaque phrase de trois façons, et choisis celle que tu garderas.",
+          "manches": [
+            {
+              "par": "q2s_didier_hoarau",
+              "phrase": "Tu commences sur le banc. J'aurai besoin de toi en seconde période.",
+              "question": "Laquelle garde Ilyès dans le match ?",
+              "versions": [
+                { "ton": "Voix gênée, débit hésitant, pauses maladroites, la fin presque murmurée.", "juste": false, "explication": "La gêne fait entendre une sanction cachée : il ne retient que le mot « banc »." },
+                { "ton": "Voix franche et chaleureuse, débit posé, aucune hésitation, appui sur « besoin de toi ».", "juste": true, "explication": "Dite franchement, la nouvelle est claire, et l'appui sur « besoin de toi » lui donne une mission." },
+                { "ton": "Voix froide et administrative, débit rapide, sans aucune variation.", "juste": false, "explication": "Froide et rapide, la phrase sonne comme une mise à l'écart." }
+              ]
+            },
+            {
+              "par": "q2s_didier_hoarau",
+              "phrase": "Tu as raté ce penalty. Le prochain, c'est encore toi qui le tires.",
+              "question": "Laquelle lui rend confiance ?",
+              "versions": [
+                { "ton": "Voix agacée et sèche, un soupir avant la deuxième phrase.", "juste": false, "explication": "Le soupir annule la confiance : il entend une décision prise à contrecœur." },
+                { "ton": "Voix très douce et plaintive, comme pour consoler un petit enfant.", "juste": false, "explication": "Trop de douceur le traite en victime. Il a besoin qu'on le traite en tireur." },
+                { "ton": "Voix calme et sûre, débit lent, appui sur « encore toi », un léger sourire.", "juste": true, "explication": "Calme et sûre, ta voix lui dit que ta confiance n'a pas bougé." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tri_stade_relever_enfoncer",
+    "activite": "tri_stade",
+    "titre": "Relever ou enfoncer",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu as noté en vrac ce que tu voulais dire à la pause. Trie avant de parler.",
+      "situation": "Dimanche, tu es capitaine et ton équipe de foot est menée 1 à 0 à la pause. Sur ton téléphone, tu as noté en vrac ce que tu voulais dire. Avant d'entrer dans le vestiaire, sépare ce qui relève l'équipe de ce qui l'enfonce.",
+      "decor": {
+        "cle": "vestiaire",
+        "options": {},
+        "distribution": [
+          { "personnage": "coach", "place": "coach" },
+          { "personnage": "toi", "place": "capitaine" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "tri",
+          "consigne": "Range chaque phrase : elle relève l'équipe, ou elle l'enfonce.",
+          "categories": [
+            { "cle": "releve", "nom": "Relève l'équipe" },
+            { "cle": "enfonce", "nom": "L'enfonce" }
+          ],
+          "elements": [
+            { "texte": "On a eu trois occasions franches. La prochaine, on la met.", "categorie": "releve", "explication": "Un fait réel montre que le but est à portée." },
+            { "texte": "Si on continue comme ça, on en prend cinq.", "categorie": "enfonce", "explication": "Prédire la défaite l'installe dans les têtes." },
+            { "texte": "Sur leur but, on a tous regardé le ballon. Maintenant, chacun prend son joueur.", "categorie": "releve", "explication": "L'erreur arrive avec sa correction : elle devient une consigne." },
+            { "texte": "Franchement, je ne sais pas ce qui nous arrive.", "categorie": "enfonce", "explication": "Un capitaine qui ne comprend pas laisse l'équipe sans direction." },
+            { "texte": "Les dix premières minutes, on presse tout en haut.", "categorie": "releve", "explication": "Une consigne simple donne à chacun quelque chose à faire en sortant." },
+            { "texte": "Certains ici ne méritent pas leur maillot.", "categorie": "enfonce", "explication": "Une attaque sans nom vise tout le monde : chacun se sent accusé." },
+            { "texte": "Leur numéro 9 ne revient plus défendre.", "categorie": "releve", "explication": "Un fait sur l'adversaire montre où frapper." },
+            { "texte": "On n'a rien montré. Rien.", "categorie": "enfonce", "explication": "Un jugement global ne dit à personne quoi changer." },
+            { "texte": "On a couru plus qu'eux. Maintenant, on court juste.", "categorie": "releve", "explication": "L'effort est reconnu, puis tourné vers ce qui reste à faire." }
+          ],
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tri_stade_fait_reproche_consigne",
+    "activite": "tri_stade",
+    "titre": "Fait, reproche ou consigne",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton carnet de première mi-temps mélange tout. Fais le tri avant de parler.",
+      "situation": "Tu entraînes une équipe de basket en championnat régional. À la mi-temps, vous êtes menés de six points. Pendant le match, tu as griffonné des phrases dans ton carnet. La pause est courte : trie-les avant de parler à l'équipe.",
+      "decor": {
+        "cle": "vestiaire",
+        "options": {},
+        "distribution": [{ "personnage": "toi", "place": "coach" }],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "tri",
+          "consigne": "Range chaque phrase : un fait du match, un reproche, ou une consigne.",
+          "categories": [
+            { "cle": "fait", "nom": "Un fait du match" },
+            { "cle": "reproche", "nom": "Un reproche" },
+            { "cle": "consigne", "nom": "Une consigne" }
+          ],
+          "elements": [
+            { "texte": "Ils ont pris douze rebonds offensifs.", "categorie": "fait", "explication": "C'est un chiffre du match, sans jugement sur personne." },
+            { "texte": "Au rebond, chacun bloque son joueur avant de sauter.", "categorie": "consigne", "explication": "Elle dit quoi faire au prochain tir." },
+            { "texte": "Personne ne veut aller au rebond.", "categorie": "reproche", "explication": "Elle accuse tout le monde sans dire quoi faire au prochain tir." },
+            { "texte": "Leur meneur ne tire jamais de loin.", "categorie": "fait", "explication": "C'est une observation, et une consigne peut en sortir." },
+            { "texte": "On laisse un mètre à leur meneur et on ferme la raquette.", "categorie": "consigne", "explication": "Elle tire du fait observé une place précise pour chacun." },
+            { "texte": "On dirait que vous jouez ensemble pour la première fois.", "categorie": "reproche", "explication": "Elle juge l'équipe sans désigner ce qui ne va pas." },
+            { "texte": "On a marqué neuf lancers francs sur dix.", "categorie": "fait" },
+            { "texte": "Chaque attaque passe d'abord par l'intérieur.", "categorie": "consigne" },
+            { "texte": "Vous ne m'écoutez jamais.", "categorie": "reproche", "explication": "Elle parle de toi plus que du match." }
+          ],
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tri_stade_tete_a_tete",
+    "activite": "tri_stade",
+    "titre": "Devant l'équipe ou en tête-à-tête",
+    "contenu": {
+      "version": 1,
+      "accroche": "Après la défaite, certaines choses se disent à l'équipe, d'autres à une seule joueuse.",
+      "situation": "Tu entraînes l'équipe de volley des moins de 18 ans. Après la défaite de samedi, tu as une liste de choses à dire avant l'entraînement de mardi. Certaines concernent toute l'équipe, d'autres une seule joueuse.",
+      "decor": {
+        "cle": "vestiaire",
+        "options": {},
+        "distribution": [{ "personnage": "toi", "place": "coach" }],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "tri",
+          "consigne": "Range chaque phrase : à dire devant l'équipe, ou en tête-à-tête.",
+          "categories": [
+            { "cle": "equipe", "nom": "Devant l'équipe" },
+            { "cle": "seul", "nom": "En tête-à-tête" }
+          ],
+          "elements": [
+            { "texte": "Ton service raté en fin de match, on en reparle mardi.", "categorie": "seul", "explication": "Une erreur personnelle se dit en tête-à-tête. Devant tout le monde, elle humilie." },
+            { "texte": "On a perdu douze points sur des réceptions trop courtes.", "categorie": "equipe", "explication": "C'est un problème collectif : toute l'équipe le travaillera." },
+            { "texte": "Je te trouve moins investie depuis trois semaines.", "categorie": "seul", "explication": "Un doute sur l'engagement de quelqu'un s'aborde à deux, en l'écoutant." },
+            { "texte": "Mardi, on travaille la réception pendant une heure.", "categorie": "equipe" },
+            { "texte": "Tu commences sur le banc samedi prochain.", "categorie": "seul", "explication": "Une mise sur le banc s'annonce en face, avec sa raison, avant que l'équipe l'apprenne." },
+            { "texte": "On a gagné le deuxième set en jouant vite au centre.", "categorie": "equipe" },
+            { "texte": "Ton retard de samedi a obligé tout le monde à attendre.", "categorie": "seul", "explication": "Un reproche fait devant l'équipe braque la personne au lieu de la faire changer." },
+            { "texte": "Lina a été notre meilleure joueuse au bloc samedi.", "categorie": "equipe", "explication": "Un compliment dit devant l'équipe donne un exemple à suivre." },
+            { "texte": "Merci aux parents qui ont conduit au déplacement.", "categorie": "equipe" }
+          ],
+          "max_erreurs": 1
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tri_stade_precis_vague",
+    "activite": "tri_stade",
+    "titre": "Une consigne qui se joue",
+    "contenu": {
+      "version": 1,
+      "accroche": "Demain, c'est le derby. Garde les consignes que l'équipe peut jouer dès le coup d'envoi.",
+      "situation": "Demain, ton équipe de handball joue le derby. Tu es capitaine et Fanta Diaby te demande trois consignes pour le discours d'avant-match. Dans ta liste, certaines sont précises, d'autres trop vagues pour changer quoi que ce soit sur le terrain.",
+      "decor": {
+        "cle": "vestiaire",
+        "options": {},
+        "distribution": [
+          { "personnage": "coach", "place": "coach" },
+          { "personnage": "toi", "place": "capitaine" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "tri",
+          "consigne": "Range chaque consigne : précise, ou trop vague.",
+          "categories": [
+            { "cle": "precise", "nom": "Précise" },
+            { "cle": "vague", "nom": "Trop vague" }
+          ],
+          "elements": [
+            { "texte": "Dès qu'on perd la balle, tout le monde sprinte au repli.", "categorie": "precise" },
+            { "texte": "Il faut se réveiller.", "categorie": "vague", "explication": "Personne ne sait ce qu'il doit faire de différent." },
+            { "texte": "Leur pivot, on le prend à deux.", "categorie": "precise" },
+            { "texte": "Soyez plus agressifs en défense.", "categorie": "vague", "explication": "« Plus agressifs » : chacun l'entend à sa façon, et personne ne sait quoi changer." },
+            { "texte": "Leur arrière gauche tire à chaque fois : on monte sur lui.", "categorie": "precise" },
+            { "texte": "On ne lâche rien.", "categorie": "vague", "explication": "C'est un état d'esprit. Il ne dit à personne où se placer." },
+            { "texte": "Faites ce qu'on a travaillé.", "categorie": "vague", "explication": "L'équipe a travaillé dix choses à l'entraînement. La phrase n'en désigne aucune." },
+            { "texte": "Sur nos jets francs, on joue la combinaison numéro deux.", "categorie": "precise" },
+            { "texte": "On tire de loin dès qu'on a un mètre d'espace.", "categorie": "precise" }
+          ],
+          "max_erreurs": 1
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tri_stade_ecole_de_rugby",
+    "activite": "tri_stade",
+    "titre": "Ce qu'il a fait, ou ce qu'il est",
+    "contenu": {
+      "version": 1,
+      "accroche": "Après le tournoi, tu dis un mot à chaque enfant. Choisis des phrases qui l'aident.",
+      "situation": "Tu encadres les moins de 10 ans de l'école de rugby. Après le tournoi du samedi, tu dis un mot à chaque enfant, devant les parents. Trie tes phrases : celles qui parlent de ce que l'enfant a fait, et celles qui lui collent une étiquette.",
+      "decor": {
+        "cle": "vestiaire",
+        "options": {},
+        "distribution": [{ "personnage": "toi", "place": "coach" }],
+        "vue": "equipe"
+      },
+      "etapes": [
+        {
+          "mecanique": "tri",
+          "consigne": "Range chaque phrase : elle parle de ce que l'enfant a fait, ou elle lui colle une étiquette.",
+          "categories": [
+            { "cle": "fait", "nom": "Ce qu'il a fait" },
+            { "cle": "etiquette", "nom": "Une étiquette" }
+          ],
+          "elements": [
+            { "texte": "Tu as plaqué le grand numéro 8, c'était courageux.", "categorie": "fait" },
+            { "texte": "Tu es nul en défense.", "categorie": "etiquette", "explication": "« Nul » juge l'enfant tout entier, et il ne sait pas quoi travailler." },
+            { "texte": "Tu as passé le ballon au lieu de foncer seul. Bien vu.", "categorie": "fait" },
+            { "texte": "Tu es doué, toi, ça se voit.", "categorie": "etiquette", "explication": "Même flatteuse, une étiquette fait croire que tout est déjà joué." },
+            { "texte": "Tu t'es relevé tout de suite après ta chute.", "categorie": "fait" },
+            { "texte": "Avec toi, on perd à chaque fois.", "categorie": "etiquette", "explication": "Elle lui met toutes les défaites sur le dos, sans rien qu'il puisse changer." },
+            { "texte": "Tu n'es pas fait pour le rugby.", "categorie": "etiquette", "explication": "À neuf ans, cette phrase peut suffire à le faire arrêter." },
+            { "texte": "Tu as appelé le ballon pendant tout le match.", "categorie": "fait" },
+            { "texte": "Tu es le plus fort de l'équipe.", "categorie": "etiquette", "explication": "Un classement entre enfants met les autres en dessous et lui met la pression." }
+          ],
+          "max_erreurs": 1
+        }
+      ]
+    }
+  },
+  {
+    "cle": "conference_idees_courtes",
+    "activite": "conference",
+    "titre": "La soirée des idées courtes",
+    "contenu": {
+      "version": 1,
+      "accroche": "Un sujet tiré sur scène, trois minutes, trois cents personnes dans le noir.",
+      "situation": "Ce soir, l'auditorium accueille une soirée de conférences courtes. Chaque orateur tire son sujet sur scène, prépare quarante-cinq secondes, puis parle trois minutes. Mme Fournier tient le chronomètre. C'est ton tour.",
+      "decor": {
+        "cle": "auditorium",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "organisatrice", "place": "moderatrice" }
+        ],
+        "vue": "public"
+      },
+      "etapes": [
+        {
+          "mecanique": "improviser",
+          "consigne": "Annonce ton plan dès la première phrase, appuie-le sur un exemple vécu, puis conclus.",
+          "sujets": [
+            "Le meilleur conseil qu'on t'ait donné",
+            "Pourquoi on devrait tous savoir réparer quelque chose",
+            "Ce que l'ennui nous apprend",
+            "Le jour où tu as changé d'avis",
+            "Les petits rituels qui tiennent une journée",
+            "Ce qu'un voyage t'a appris sans prévenir",
+            "Apprendre quelque chose de nouveau à tout âge",
+            "Ce que les enfants voient mieux que les adultes",
+            "Savoir dire non"
+          ],
+          "preparation_s": 45,
+          "duree_s": 180,
+          "structure": true,
+          "interdits": [],
+          "attendu": [
+            { "cle": "plan", "description": "La personne annonce son plan en deux ou trois parties dans ses premières phrases." },
+            { "cle": "exemple", "description": "Elle raconte un exemple vécu ou observé, avec un lieu, un moment ou une personne précise." },
+            { "cle": "idee", "description": "Sa conclusion redit son idée en une phrase que la salle peut retenir." }
+          ],
+          "conseil": "Annonce tes parties, puis marque chaque passage : « d'abord », « ensuite », « pour finir »."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "conference_convention",
+    "activite": "conference",
+    "titre": "La convention annuelle",
+    "contenu": {
+      "version": 1,
+      "accroche": "Deux cents collègues dans la salle. Trois minutes pour une idée qui change le travail.",
+      "situation": "Convention annuelle de ton entreprise. Cette année, la direction ouvre la scène aux salariés : trois minutes chacun pour proposer une idée qui améliorerait le travail de tous. Le sujet est tiré au sort, et tu as une minute pour le préparer.",
+      "decor": {
+        "cle": "auditorium",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "organisatrice", "place": "moderatrice" }
+        ],
+        "vue": "public"
+      },
+      "etapes": [
+        {
+          "mecanique": "improviser",
+          "consigne": "Annonce ton plan, donne un exemple tiré de ton travail, et termine sur ce que tu proposes.",
+          "sujets": [
+            "Mieux accueillir un nouveau collègue",
+            "Des réunions plus courtes",
+            "Dire merci au travail",
+            "Apprendre le métier de son voisin de bureau",
+            "Le droit à l'erreur",
+            "Travailler sans être interrompu",
+            "Transmettre ce qu'on sait avant de partir en congé",
+            "Mieux se parler entre services"
+          ],
+          "preparation_s": 60,
+          "duree_s": 150,
+          "structure": true,
+          "interdits": [],
+          "attendu": [
+            { "cle": "plan", "description": "La personne annonce son plan en deux ou trois parties dans ses premières phrases." },
+            { "cle": "constat", "description": "Elle part d'une situation concrète de son travail : une scène, un chiffre, un problème vécu." },
+            { "cle": "proposition", "description": "Elle termine sur une proposition précise que l'entreprise pourrait essayer rapidement." }
+          ],
+          "conseil": "Finis sur une seule proposition, assez précise pour être essayée dès lundi."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "conference_forum_metiers",
+    "activite": "conference",
+    "titre": "Le forum des métiers",
+    "contenu": {
+      "version": 1,
+      "accroche": "Deux cents lycéens, un micro, et deux minutes pour leur parler de ton parcours.",
+      "situation": "Le lycée du quartier tient son forum des métiers à l'auditorium. Deux cents élèves de première t'écoutent, certains par curiosité, d'autres parce que c'est obligatoire. M. Benhamou, le proviseur, vient de te présenter. Ton sujet est tiré au sort.",
+      "decor": {
+        "cle": "auditorium",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "q2s_benhamou", "place": "moderatrice" }
+        ],
+        "vue": "public"
+      },
+      "etapes": [
+        {
+          "mecanique": "improviser",
+          "consigne": "Annonce ton plan, raconte un moment vrai de ton parcours, et finis sur un conseil.",
+          "sujets": [
+            "Ton métier, ou celui que tu voudrais faire",
+            "Une erreur qui t'a fait avancer",
+            "Ce que tu aurais aimé savoir à dix-sept ans",
+            "Ton premier emploi, même d'été",
+            "Une personne qui t'a donné envie d'apprendre",
+            "Ce qu'on apprend en dehors de l'école",
+            "Changer de voie",
+            "Une compétence qu'aucun diplôme ne t'a donnée"
+          ],
+          "preparation_s": 45,
+          "duree_s": 120,
+          "structure": true,
+          "interdits": [],
+          "attendu": [
+            { "cle": "plan", "description": "La personne annonce son plan en deux ou trois parties dans ses premières phrases." },
+            { "cle": "moment", "description": "Elle raconte un moment précis de son parcours : un lieu, une date, une personne, une décision." },
+            { "cle": "conseil", "description": "Elle termine par un conseil concret que des lycéens peuvent suivre." }
+          ],
+          "conseil": "Raconte ton moment avec des détails qu'un élève de dix-sept ans reconnaît : un lieu, un âge, une peur."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "conference_vie_associative",
+    "activite": "conference",
+    "titre": "Les rencontres associatives",
+    "contenu": {
+      "version": 1,
+      "accroche": "Cent cinquante habitants, trois minutes, et l'envie de s'engager à leur donner.",
+      "situation": "Samedi, l'auditorium accueille les rencontres de la vie associative. Hélène Vasseur, journaliste au quotidien local, anime l'après-midi. Chaque intervenant tire un sujet au sort et a trois minutes pour parler à cent cinquante habitants.",
+      "decor": {
+        "cle": "auditorium",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "q2s_helene_vasseur", "place": "moderatrice" }
+        ],
+        "vue": "public"
+      },
+      "etapes": [
+        {
+          "mecanique": "improviser",
+          "consigne": "Annonce ton plan, appuie-toi sur un exemple du quartier, et finis sur une invitation précise.",
+          "sujets": [
+            "Pourquoi connaître ses voisins",
+            "Ce qu'une association apporte à une rue",
+            "Un lieu de la ville qui mérite d'être connu",
+            "Une heure par semaine pour les autres",
+            "Ce que les anciens peuvent apprendre aux jeunes, et l'inverse",
+            "Une fête de quartier qui marche",
+            "Prêter plutôt qu'acheter",
+            "Le premier pas pour s'engager"
+          ],
+          "preparation_s": 45,
+          "duree_s": 180,
+          "structure": true,
+          "interdits": [],
+          "attendu": [
+            { "cle": "plan", "description": "La personne annonce son plan en deux ou trois parties dans ses premières phrases." },
+            { "cle": "exemple", "description": "Elle donne un exemple local et précis : une rue, une personne, un événement, un chiffre." },
+            { "cle": "invitation", "description": "Elle termine par une invitation concrète : un lieu, un jour, un geste à faire." }
+          ],
+          "conseil": "Termine par un rendez-vous précis : un jour, une heure, un lieu."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "questions_salle_compost",
+    "activite": "questions_salle",
+    "titre": "Le compost de l'immeuble",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ta conférence sur le compost a plu. Maintenant, la salle a des questions.",
+      "situation": "Tu viens de raconter comment ton immeuble de quarante logements a installé un composteur partagé dans la cour. Les questions de la salle arrivent par écrit sur la tablette de Mme Fournier. Elle te les lit une à une.",
+      "decor": {
+        "cle": "auditorium",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "organisatrice", "place": "moderatrice" }
+        ],
+        "vue": "public"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds à chaque question en commençant par l'essentiel.",
+          "par": "organisatrice",
+          "questions": [
+            {
+              "texte": "Combien de temps ça vous prend, chaque semaine ?",
+              "attendu": [
+                { "cle": "duree", "description": "La personne donne une durée chiffrée : quelques minutes par semaine, une heure par mois." },
+                { "cle": "partage", "description": "Elle dit comment le travail est partagé : un tour de rôle, quelques voisins volontaires." }
+              ],
+              "duree_max_s": 40,
+              "conseil": "Donne un chiffre dès ta première phrase, puis dis qui fait quoi."
+            },
+            {
+              "texte": "Mes voisins vont me parler des odeurs et des moucherons. Je leur réponds quoi ?",
+              "attendu": [
+                { "cle": "crainte", "description": "Elle reconnaît que c'est une crainte fréquente et légitime." },
+                { "cle": "geste", "description": "Elle donne un geste concret : ajouter des feuilles sèches ou du carton, brasser, fermer le bac." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Reconnais la crainte, puis donne un geste précis qui la règle."
+            },
+            {
+              "texte": "Donc, pour vous, tout le monde devrait composter ?",
+              "attendu": [
+                { "cle": "nuance", "description": "Elle ne généralise pas : ça dépend de la place, des voisins volontaires, du type d'immeuble." },
+                { "cle": "vecu", "description": "Elle revient à ce que son immeuble a vécu, sans parler pour tous." }
+              ],
+              "duree_max_s": 40,
+              "conseil": "Quand la question généralise, ramène-la à ce que tu as vécu."
+            },
+            {
+              "texte": "Je veux essayer dans mon immeuble. Je commence par quoi, lundi ?",
+              "attendu": [
+                { "cle": "etape", "description": "Elle donne une première étape concrète : réunir des voisins, prévenir le syndic, demander un bac." }
+              ],
+              "duree_max_s": 40,
+              "conseil": "Donne une seule étape, celle de lundi, assez précise pour être faite."
+            }
+          ],
+          "minimum": 3
+        }
+      ]
+    }
+  },
+  {
+    "cle": "questions_salle_reunions",
+    "activite": "questions_salle",
+    "titre": "Les réunions de trente minutes",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu as proposé des réunions de trente minutes. Tes collègues ont des objections.",
+      "situation": "À la convention de ton entreprise, tu viens de proposer qu'aucune réunion ne dépasse trente minutes. Les applaudissements sont polis. Mme Fournier recueille les questions de la salle et te les lit.",
+      "decor": {
+        "cle": "auditorium",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "organisatrice", "place": "moderatrice" }
+        ],
+        "vue": "public"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds à tes collègues. Tiens ta proposition et montre ce qu'elle a de concret.",
+          "par": "organisatrice",
+          "questions": [
+            {
+              "texte": "Et quand le sujet demande plus de trente minutes ?",
+              "attendu": [
+                { "cle": "solution", "description": "La personne propose une solution : découper le sujet, préparer par écrit, faire deux réunions." },
+                { "cle": "principe", "description": "Elle garde le principe des trente minutes au lieu de l'abandonner." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Accepte le cas difficile, puis montre comment ta règle s'y applique."
+            },
+            {
+              "texte": "Vous l'avez déjà testé quelque part ?",
+              "attendu": [
+                { "cle": "essai", "description": "Elle cite un essai concret dans son équipe, ou admet que non et propose un essai limité." }
+              ],
+              "duree_max_s": 40,
+              "conseil": "Si tu n'as rien testé, dis-le, puis propose un essai d'un mois."
+            },
+            {
+              "texte": "Donc, les longues réunions, c'est du temps perdu ?",
+              "attendu": [
+                { "cle": "nuance", "description": "Elle ne généralise pas : certaines longues réunions sont utiles, un séminaire, une grosse décision." }
+              ],
+              "duree_max_s": 40,
+              "conseil": "Ne laisse personne te prêter une idée plus radicale que la tienne."
+            },
+            {
+              "texte": "Concrètement, qui arrête la réunion au bout de trente minutes ?",
+              "attendu": [
+                { "cle": "role", "description": "Elle désigne qui s'en charge : la personne qui organise, un gardien du temps, une alarme." }
+              ],
+              "duree_max_s": 40,
+              "conseil": "Nomme qui s'en charge : une personne, un rôle ou un outil."
+            }
+          ],
+          "minimum": 3
+        }
+      ]
+    }
+  },
+  {
+    "cle": "questions_salle_lyceens",
+    "activite": "questions_salle",
+    "titre": "Les questions des lycéens",
+    "contenu": {
+      "version": 1,
+      "accroche": "Les élèves ont écrit leurs questions sur des papiers. Certaines sont très franches.",
+      "situation": "Au forum des métiers, tu viens de présenter ton métier à deux cents lycéens. Ils ont écrit leurs questions sur des papiers, sans leur nom. M. Benhamou, le proviseur, les déplie et te les lit telles quelles.",
+      "decor": {
+        "cle": "auditorium",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "q2s_benhamou", "place": "moderatrice" }
+        ],
+        "vue": "public"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds aux élèves franchement, avec un exemple de ta vie.",
+          "par": "q2s_benhamou",
+          "questions": [
+            {
+              "texte": "Il faut avoir de bonnes notes pour faire votre métier ?",
+              "attendu": [
+                { "cle": "diplome", "description": "La personne dit honnêtement quel niveau d'études ou quel diplôme son métier demande." },
+                { "cle": "qualite", "description": "Elle cite une autre chose qui compte : la motivation, un stage, la persévérance." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Dis la vérité sur le diplôme, puis ce qui compte autant que les notes."
+            },
+            {
+              "texte": "Vous avez déjà eu envie de tout arrêter ?",
+              "attendu": [
+                { "cle": "doute", "description": "Elle raconte un moment précis de doute ou de découragement." },
+                { "cle": "suite", "description": "Elle dit ce qui l'a fait continuer, ou changer de voie." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Raconte un vrai moment de doute, avec un lieu ou une date."
+            },
+            {
+              "texte": "C'est quoi le pire moment de votre journée ?",
+              "attendu": [
+                { "cle": "moment", "description": "Elle décrit un moment concret et difficile de sa journée de travail." },
+                { "cle": "traverser", "description": "Elle dit comment elle le vit ou s'y prépare." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Décris le moment sans l'adoucir, puis dis comment tu le traverses."
+            },
+            {
+              "texte": "Vous gagnez combien ?",
+              "attendu": [
+                { "cle": "chiffre", "description": "Elle donne un ordre de grandeur du salaire dans son métier, ou dit où trouver ce chiffre." }
+              ],
+              "duree_max_s": 35,
+              "conseil": "Donne une fourchette : la question est légitime, et les élèves verront que tu ne l'esquives pas."
+            }
+          ],
+          "minimum": 3
+        }
+      ]
+    }
+  },
+  {
+    "cle": "questions_salle_benevolat",
+    "activite": "questions_salle",
+    "titre": "Une heure par semaine",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu as donné envie de s'engager. Maintenant, la salle veut des réponses précises.",
+      "situation": "Aux rencontres associatives, tu viens de présenter l'aide aux devoirs où tu donnes une heure par semaine. Hélène Vasseur prend les questions du public et te les relaie, micro en main.",
+      "decor": {
+        "cle": "auditorium",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "q2s_helene_vasseur", "place": "moderatrice" }
+        ],
+        "vue": "public"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds au public. Chaque réponse doit donner envie de venir.",
+          "par": "q2s_helene_vasseur",
+          "questions": [
+            {
+              "texte": "Une heure par semaine, ça change vraiment quelque chose pour un enfant ?",
+              "attendu": [
+                { "cle": "exemple", "description": "La personne donne un exemple concret : un élève, un progrès, un moment précis." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Réponds avec un enfant précis et ce qui a changé pour lui."
+            },
+            {
+              "texte": "Je travaille et j'ai deux enfants. Je la trouve où, cette heure ?",
+              "attendu": [
+                { "cle": "contrainte", "description": "Elle reconnaît que le temps manque quand on travaille et qu'on a des enfants." },
+                { "cle": "souplesse", "description": "Elle propose une forme souple : un créneau le samedi, en ligne, une semaine sur deux." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Reconnais la contrainte, puis propose un créneau qui tient dans une vie chargée."
+            },
+            {
+              "texte": "Au fond, les associations font le travail de l'État, non ?",
+              "attendu": [
+                { "cle": "recentrage", "description": "Elle ne s'enferme pas dans ce débat et revient à ce que l'association apporte concrètement." }
+              ],
+              "duree_max_s": 40,
+              "conseil": "Tu peux reconnaître la question sans la trancher, puis revenir aux enfants."
+            },
+            {
+              "texte": "Je veux essayer. Je fais quoi en sortant d'ici ?",
+              "attendu": [
+                { "cle": "etape", "description": "Elle donne une étape concrète : un stand, une adresse, un jour pour venir voir une séance." }
+              ],
+              "duree_max_s": 35,
+              "conseil": "Donne un lieu et un jour où la personne peut venir voir une séance."
+            }
+          ],
+          "minimum": 3
+        }
+      ]
+    }
+  },
+  {
+    "cle": "lire_auditorium_quatorze_heures",
+    "activite": "lire_auditorium",
+    "titre": "La séance de 14 heures",
+    "contenu": {
+      "version": 1,
+      "accroche": "Conférence à 14 heures, juste après le déjeuner. La salle est-elle encore avec toi ?",
+      "situation": "Tu donnes une conférence sur la sécurité informatique aux agents de la mairie, à 14 heures, juste après le déjeuner. Tu en es à la moitié. Avant d'attaquer la partie la plus technique, regarde la salle.",
+      "decor": {
+        "cle": "auditorium",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "organisatrice", "place": "moderatrice" }
+        ],
+        "vue": "public"
+      },
+      "etapes": [
+        {
+          "mecanique": "lire_salle",
+          "consigne": "Repère les personnes qui décrochent, puis choisis quoi faire.",
+          "manches": [
+            {
+              "public": [
+                { "place": "public1", "expression": "neutre", "geste": "aucun" },
+                { "place": "public2", "expression": "joie", "geste": "aucun" },
+                { "place": "public3", "expression": "ennui", "geste": "tete_baissee" },
+                { "place": "public5", "expression": "neutre", "geste": "aucun" },
+                { "place": "public6", "expression": "neutre", "geste": "aucun" },
+                { "place": "public8", "expression": "ennui", "geste": "detourne" },
+                { "place": "public9", "expression": "joie", "geste": "aucun" },
+                { "place": "public10", "expression": "neutre", "geste": "aucun" },
+                { "place": "public12", "expression": "neutre", "geste": "aucun" },
+                { "place": "public13", "expression": "ennui", "geste": "tete_baissee" },
+                { "place": "public14", "expression": "neutre", "geste": "aucun" }
+              ],
+              "question": "Qui décroche ?",
+              "cibles": ["public3", "public8", "public13"],
+              "ensuite": {
+                "question": "Que fais-tu avant la partie technique ?",
+                "options": [
+                  { "texte": "Poser une question à la salle, à main levée.", "juste": true, "explication": "Une question fait bouger la salle : ceux qui décrochaient reviennent pour répondre." },
+                  { "texte": "Accélérer pour finir plus tôt.", "juste": false, "explication": "Plus vite, tu perds aussi ceux qui suivaient encore." },
+                  { "texte": "Demander aux personnes concernées de ranger leur téléphone.", "juste": false, "explication": "Les désigner gêne toute la salle, et ils ne t'écouteront pas mieux." }
+                ]
+              },
+              "explication": "Tête baissée sur un téléphone ou regard ailleurs : trois personnes ne t'écoutent plus."
+            }
+          ],
+          "minimum": 1
+        }
+      ]
+    }
+  },
+  {
+    "cle": "lire_auditorium_chiffre",
+    "activite": "lire_auditorium",
+    "titre": "Le chiffre qui ne passe pas",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu viens d'annoncer un chiffre fort. Dans la salle, des bras se croisent.",
+      "situation": "Tu présentes le projet de piste cyclable de ta commune à cent cinquante habitants. Tu viens d'annoncer que le passage des vélos a doublé sur l'avenue en un an, d'après les compteurs de la ville. Regarde comment la salle reçoit ce chiffre.",
+      "decor": {
+        "cle": "auditorium",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "organisatrice", "place": "moderatrice" }
+        ],
+        "vue": "public"
+      },
+      "etapes": [
+        {
+          "mecanique": "lire_salle",
+          "consigne": "Repère qui doute, puis choisis comment répondre.",
+          "manches": [
+            {
+              "public": [
+                { "place": "public1", "expression": "neutre", "geste": "aucun" },
+                { "place": "public2", "expression": "doute", "geste": "bras_croises" },
+                { "place": "public4", "expression": "joie", "geste": "aucun" },
+                { "place": "public5", "expression": "neutre", "geste": "aucun" },
+                { "place": "public7", "expression": "neutre", "geste": "aucun" },
+                { "place": "public9", "expression": "doute", "geste": "bras_croises" },
+                { "place": "public10", "expression": "neutre", "geste": "aucun" },
+                { "place": "public11", "expression": "joie", "geste": "aucun" },
+                { "place": "public14", "expression": "neutre", "geste": "aucun" },
+                { "place": "public16", "expression": "neutre", "geste": "aucun" }
+              ],
+              "question": "Qui n'est pas convaincu ?",
+              "cibles": ["public2", "public9"],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  { "texte": "Répéter le chiffre plus fort.", "juste": false, "explication": "Dit plus fort, le chiffre n'en devient pas plus crédible pour qui en doute." },
+                  { "texte": "Dire d'où vient le chiffre : les compteurs de la ville.", "juste": true, "explication": "Une source précise répond au doute sans hausser le ton." },
+                  { "texte": "Passer à la suite sans t'arrêter.", "juste": false, "explication": "Un doute laissé de côté grandit, et il revient pendant les questions." }
+                ]
+              },
+              "explication": "Bras croisés et sourcils froncés : deux personnes doutent de ton chiffre."
+            },
+            {
+              "public": [
+                { "place": "public1", "expression": "neutre", "geste": "aucun" },
+                { "place": "public2", "expression": "joie", "geste": "aucun" },
+                { "place": "public4", "expression": "joie", "geste": "aucun" },
+                { "place": "public5", "expression": "neutre", "geste": "aucun" },
+                { "place": "public7", "expression": "neutre", "geste": "aucun" },
+                { "place": "public9", "expression": "doute", "geste": "bras_croises" },
+                { "place": "public10", "expression": "neutre", "geste": "aucun" },
+                { "place": "public11", "expression": "joie", "geste": "aucun" },
+                { "place": "public14", "expression": "neutre", "geste": "aucun" },
+                { "place": "public16", "expression": "neutre", "geste": "aucun" }
+              ],
+              "question": "Tu as cité les compteurs. Qui doute encore ?",
+              "cibles": ["public9"],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  { "texte": "Lui proposer d'en parler après la présentation.", "juste": true, "explication": "Un dernier sceptique se convainc mieux en tête-à-tête, et la salle peut avancer." },
+                  { "texte": "Reprendre ta démonstration depuis le début.", "juste": false, "explication": "Toute la salle refait pour une seule personne un chemin qu'elle a déjà fait." },
+                  { "texte": "Lui demander devant tout le monde ce qui le gêne.", "juste": false, "explication": "Devant cent cinquante personnes, il défendra sa position au lieu de t'écouter." }
+                ]
+              },
+              "explication": "Une seule personne garde les bras croisés. L'autre sceptique sourit maintenant."
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "lire_auditorium_main_levee",
+    "activite": "lire_auditorium",
+    "titre": "Une main au milieu",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu es au milieu de ta démonstration. Quelqu'un lève la main.",
+      "situation": "Tu présentes les résultats d'une étude sur les jardins partagés de la ville. Tu es au milieu de ta démonstration, avec trois chiffres à enchaîner. En ouvrant, tu as annoncé que les questions viendraient à la fin de chaque partie.",
+      "decor": {
+        "cle": "auditorium",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "organisatrice", "place": "moderatrice" }
+        ],
+        "vue": "public"
+      },
+      "etapes": [
+        {
+          "mecanique": "lire_salle",
+          "consigne": "Repère qui veut intervenir, puis choisis quoi faire.",
+          "manches": [
+            {
+              "public": [
+                { "place": "public1", "expression": "neutre", "geste": "aucun" },
+                { "place": "public3", "expression": "neutre", "geste": "aucun" },
+                { "place": "public4", "expression": "joie", "geste": "aucun" },
+                { "place": "public6", "expression": "neutre", "geste": "aucun" },
+                { "place": "public7", "expression": "neutre", "geste": "aucun" },
+                { "place": "public8", "expression": "doute", "geste": "main_levee" },
+                { "place": "public10", "expression": "joie", "geste": "aucun" },
+                { "place": "public12", "expression": "neutre", "geste": "aucun" },
+                { "place": "public13", "expression": "neutre", "geste": "aucun" },
+                { "place": "public15", "expression": "neutre", "geste": "aucun" }
+              ],
+              "question": "Qui veut intervenir ?",
+              "cibles": ["public8"],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  { "texte": "Faire comme si tu n'avais rien vu.", "juste": false, "explication": "Une main ignorée se lève plus haut, et la salle finit par ne regarder qu'elle." },
+                  { "texte": "T'arrêter net pour donner la parole.", "juste": false, "explication": "Couper ta démonstration au milieu fait perdre le fil à toute la salle." },
+                  { "texte": "Faire un signe de la main, et prendre la question à la fin de la partie.", "juste": true, "explication": "La personne sait qu'elle sera entendue, et ta démonstration garde son fil." }
+                ]
+              },
+              "explication": "Une main levée et un air perplexe : une question attend."
+            }
+          ],
+          "minimum": 1
+        }
+      ]
+    }
+  },
+  {
+    "cle": "lire_auditorium_reunion_publique",
+    "activite": "lire_auditorium",
+    "titre": "La réunion publique",
+    "contenu": {
+      "version": 1,
+      "accroche": "Le nouveau plan de circulation ne plaît pas à tout le monde. Ça se voit.",
+      "situation": "Tu travailles au service urbanisme de la mairie. Ce soir, tu présentes aux habitants du quartier des Tilleuls le nouveau plan de circulation : deux rues vont passer en sens unique. Regarde la salle au moment où tu montres la carte.",
+      "decor": {
+        "cle": "auditorium",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "organisatrice", "place": "moderatrice" }
+        ],
+        "vue": "public"
+      },
+      "etapes": [
+        {
+          "mecanique": "lire_salle",
+          "consigne": "Repère qui est en colère, puis choisis quoi faire.",
+          "manches": [
+            {
+              "public": [
+                { "place": "public1", "expression": "neutre", "geste": "aucun" },
+                { "place": "public2", "expression": "colere", "geste": "bras_croises" },
+                { "place": "public3", "expression": "colere", "geste": "bras_croises" },
+                { "place": "public5", "expression": "neutre", "geste": "aucun" },
+                { "place": "public6", "expression": "doute", "geste": "aucun" },
+                { "place": "public8", "expression": "neutre", "geste": "aucun" },
+                { "place": "public9", "expression": "joie", "geste": "aucun" },
+                { "place": "public11", "expression": "neutre", "geste": "aucun" },
+                { "place": "public12", "expression": "neutre", "geste": "aucun" },
+                { "place": "public14", "expression": "joie", "geste": "aucun" }
+              ],
+              "question": "Qui est en colère ?",
+              "cibles": ["public2", "public3"],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  { "texte": "Continuer sans les regarder.", "juste": false, "explication": "Ignorée, la colère grandit et finit par éclater au pire moment." },
+                  { "texte": "Dire que tu vois leur désaccord, et leur donner la parole juste après la carte.", "juste": true, "explication": "Nommer la colère la fait baisser d'un cran, et un moment promis pour parler aide à patienter." },
+                  { "texte": "Leur répondre tout de suite, sur un ton ferme.", "juste": false, "explication": "Un ton ferme face à la colère sonne comme un combat : toute la salle choisit un camp." }
+                ]
+              },
+              "explication": "Visage fermé et bras croisés : deux habitants sont en colère, sans doute ceux des rues concernées."
+            }
+          ],
+          "minimum": 1
+        }
+      ]
+    }
+  },
+  {
+    "cle": "lire_auditorium_trop_technique",
+    "activite": "lire_auditorium",
+    "titre": "Trop technique",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ta dernière diapositive était trop technique. Qui est perdu, et qui est avec toi ?",
+      "situation": "Tu expliques à des parents d'élèves comment fonctionne la nouvelle application de réservation de la cantine. Ta dernière diapositive était pleine de termes techniques. Regarde la salle avant de continuer, puis une seconde fois quelques minutes plus tard.",
+      "decor": {
+        "cle": "auditorium",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "organisatrice", "place": "moderatrice" }
+        ],
+        "vue": "public"
+      },
+      "etapes": [
+        {
+          "mecanique": "lire_salle",
+          "consigne": "Lis la salle à deux moments, et choisis chaque fois quoi faire.",
+          "manches": [
+            {
+              "public": [
+                { "place": "public1", "expression": "neutre", "geste": "aucun" },
+                { "place": "public2", "expression": "doute", "geste": "aucun" },
+                { "place": "public4", "expression": "neutre", "geste": "aucun" },
+                { "place": "public5", "expression": "doute", "geste": "aucun" },
+                { "place": "public7", "expression": "joie", "geste": "aucun" },
+                { "place": "public8", "expression": "neutre", "geste": "aucun" },
+                { "place": "public10", "expression": "doute", "geste": "aucun" },
+                { "place": "public11", "expression": "neutre", "geste": "aucun" },
+                { "place": "public13", "expression": "neutre", "geste": "aucun" }
+              ],
+              "question": "Qui est perdu ?",
+              "cibles": ["public2", "public5", "public10"],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  { "texte": "Reprendre l'idée avec un exemple de tous les jours.", "juste": true, "explication": "Un exemple concret éclaire ce que les termes techniques cachaient." },
+                  { "texte": "Répéter la même phrase plus lentement.", "juste": false, "explication": "Les mêmes mots, même dits lentement, restent aussi obscurs." },
+                  { "texte": "Demander : « Tout le monde a compris ? »", "juste": false, "explication": "Personne n'ose dire non devant toute une salle." }
+                ]
+              },
+              "explication": "Sourcils froncés, sans un geste : trois parents ne suivent plus."
+            },
+            {
+              "public": [
+                { "place": "public1", "expression": "neutre", "geste": "aucun" },
+                { "place": "public2", "expression": "joie", "geste": "aucun" },
+                { "place": "public4", "expression": "neutre", "geste": "aucun" },
+                { "place": "public5", "expression": "joie", "geste": "aucun" },
+                { "place": "public7", "expression": "joie", "geste": "aucun" },
+                { "place": "public8", "expression": "neutre", "geste": "aucun" },
+                { "place": "public10", "expression": "neutre", "geste": "aucun" },
+                { "place": "public11", "expression": "doute", "geste": "bras_croises" },
+                { "place": "public13", "expression": "neutre", "geste": "aucun" }
+              ],
+              "question": "Qui est déjà conquis ?",
+              "cibles": ["public2", "public5", "public7"],
+              "ensuite": {
+                "question": "Tu veux qu'un parent raconte comment il réserve un repas. À qui le demandes-tu ?",
+                "options": [
+                  { "texte": "À la personne qui a les bras croisés.", "juste": false, "explication": "Mettre un sceptique en avant devant tout le monde le braque." },
+                  { "texte": "À une personne qui sourit.", "juste": true, "explication": "Une personne déjà convaincue parle sans se faire prier, et met la salle en confiance." },
+                  { "texte": "À quelqu'un pris au hasard au fond.", "juste": false, "explication": "Au hasard, tu risques de tomber sur quelqu'un qui ne veut pas parler." }
+                ]
+              },
+              "explication": "Les visages qui sourient sont ceux qui ont compris, et ils sont prêts à t'aider."
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "memoire_auditorium_compost",
+    "activite": "memoire_auditorium",
+    "titre": "Ton plan sur le compost",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ta conférence sur le compost en six points, et tes fiches restées dans la voiture.",
+      "situation": "Dans une heure, tu racontes à l'auditorium comment ton immeuble s'est mis au compost. Tes fiches sont restées dans la voiture, sur le parking d'en face. Relis ton plan une dernière fois, puis retrouve-le de tête.",
+      "decor": {
+        "cle": "auditorium",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "organisatrice", "place": "moderatrice" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "memoire",
+          "consigne": "Lis ton plan, puis remets ses points dans l'ordre.",
+          "titre_plan": "Ta conférence sur le compost de l'immeuble",
+          "points": [
+            "La poubelle qui débordait chaque dimanche",
+            "La réunion avec six voisins volontaires",
+            "Le bac en bois installé dans la cour",
+            "Les trois règles : épluchures, matière sèche, brasser",
+            "Un an après : la poubelle sortie une fois par semaine",
+            "Comment commencer dans votre immeuble"
+          ],
+          "leurres": [
+            "Les odeurs, et comment les éviter",
+            "Le prix d'un composteur en magasin",
+            "Le jardin partagé de la rue voisine"
+          ],
+          "secondes": 20
+        }
+      ]
+    }
+  },
+  {
+    "cle": "memoire_auditorium_tour_a_velo",
+    "activite": "memoire_auditorium",
+    "titre": "De Brest à Nice à vélo",
+    "contenu": {
+      "version": 1,
+      "accroche": "Six souvenirs de route à raconter dans l'ordre, et aucune fiche dans ta poche.",
+      "situation": "Ce soir, le club de cyclotourisme t'invite à raconter ton voyage à vélo de Brest à Nice. Tu veux parler sans notes, en regardant la salle. Relis ton plan, puis retrouve-le de tête.",
+      "decor": {
+        "cle": "auditorium",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "organisatrice", "place": "moderatrice" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "memoire",
+          "consigne": "Lis ton plan, puis remets les étapes du voyage dans l'ordre.",
+          "titre_plan": "Ton voyage à vélo de Brest à Nice",
+          "points": [
+            "Le pari fait avec ta sœur, un soir de janvier",
+            "Le départ de Brest sous la pluie",
+            "La famille qui t'a hébergé·e au bord de la Loire",
+            "La panne dans le Massif central",
+            "Le col des Alpes monté à pied, à côté du vélo",
+            "L'arrivée à Nice, et ce que tu en retiens"
+          ],
+          "leurres": [
+            "La traversée des Pyrénées",
+            "Le choix du vélo et des sacoches",
+            "Le budget du voyage"
+          ],
+          "secondes": 20
+        }
+      ]
+    }
+  },
+  {
+    "cle": "memoire_auditorium_bilan_association",
+    "activite": "memoire_auditorium",
+    "titre": "Le bilan de l'aide aux devoirs",
+    "contenu": {
+      "version": 1,
+      "accroche": "L'assemblée générale commence dans dix minutes. Ton plan doit tenir sans papier.",
+      "situation": "Tu présentes le bilan de l'année de ton association d'aide aux devoirs, devant les adhérents, les familles et l'adjointe au maire. L'auditorium se remplit. Relis ton plan une dernière fois.",
+      "decor": {
+        "cle": "auditorium",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "organisatrice", "place": "moderatrice" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "memoire",
+          "consigne": "Lis ton plan, puis retrouve ses points dans l'ordre.",
+          "titre_plan": "Le bilan de l'année de l'aide aux devoirs",
+          "points": [
+            "Ce que fait l'association, en une phrase",
+            "Les chiffres de l'année : élèves suivis et séances",
+            "L'histoire de Kenza, arrivée en sixième sans aimer lire",
+            "Ce qui a manqué : des bénévoles le jeudi",
+            "Le projet de l'an prochain : un atelier de lecture",
+            "Ce que tu demandes à la salle ce soir"
+          ],
+          "leurres": [
+            "Le budget détaillé, poste par poste",
+            "La liste des partenaires",
+            "La création de l'association en 1998"
+          ],
+          "secondes": 20
+        }
+      ]
+    }
+  },
+  {
+    "cle": "memoire_auditorium_forum_infirmier",
+    "activite": "memoire_auditorium",
+    "titre": "Ton métier en cinq points",
+    "contenu": {
+      "version": 1,
+      "accroche": "Forum des métiers au lycée. Tu passes dans dix minutes, sans une fiche.",
+      "situation": "Tu es infirmier·e de nuit, et le lycée de ton quartier t'invite à son forum des métiers. Tu passes en troisième, après une avocate et un pâtissier. Relis ton plan, puis retrouve-le de tête.",
+      "decor": {
+        "cle": "auditorium",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "q2s_benhamou", "place": "moderatrice" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "memoire",
+          "consigne": "Lis ton plan, puis remets ses points dans l'ordre.",
+          "titre_plan": "Le métier d'infirmier·e de nuit",
+          "points": [
+            "Une nuit type, de la relève au matin",
+            "Ton parcours jusqu'au diplôme",
+            "Ce qui est dur : le rythme et les familles inquiètes",
+            "Ce qui te fait rester : un patient qui t'a marqué·e",
+            "Comment savoir si c'est fait pour toi : un stage"
+          ],
+          "leurres": [
+            "Le salaire en début de carrière",
+            "Les études de médecine",
+            "La différence avec le métier d'aide-soignant·e"
+          ],
+          "secondes": 15
+        }
+      ]
+    }
+  },
+  {
+    "cle": "memoire_auditorium_reunions_courtes",
+    "activite": "memoire_auditorium",
+    "titre": "Ta proposition en six points",
+    "contenu": {
+      "version": 1,
+      "accroche": "Trois minutes à la convention, une idée, et six points à dire dans l'ordre.",
+      "situation": "Demain, à la convention de ton entreprise, tu proposes que les réunions ne dépassent plus trente minutes. Tu parleras sans fiches, comme les autres intervenants. Relis ton plan ce soir, puis retrouve-le de tête.",
+      "decor": {
+        "cle": "auditorium",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "organisatrice", "place": "moderatrice" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "memoire",
+          "consigne": "Lis ton plan, puis retrouve ses points dans l'ordre de ta démonstration.",
+          "titre_plan": "Des réunions de trente minutes",
+          "points": [
+            "Le constat : onze heures de réunion dans ta semaine",
+            "La cause : aucun ordre du jour, aucune heure de fin",
+            "La proposition : trente minutes et une décision à la fin",
+            "La preuve : l'essai de ton équipe en mars",
+            "Le gain : quatre heures rendues chaque semaine",
+            "La demande : un mois d'essai dans chaque service"
+          ],
+          "leurres": [
+            "Le coût d'une heure de réunion",
+            "Les outils de visioconférence",
+            "Les réunions du lundi matin"
+          ],
+          "secondes": 20
+        }
+      ]
+    }
+  },
+  {
+    "cle": "pauses_auditorium_compost",
+    "activite": "pauses_auditorium",
+    "titre": "L'ouverture sur le compost",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tes premières phrases sur le compost sont écrites. Trouve où tu respires.",
+      "situation": "Dans une heure, tu ouvres ta conférence sur le compost de ton immeuble. Ton ouverture est écrite. Il reste à savoir où tu marqueras les silences.",
+      "decor": {
+        "cle": "auditorium",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "organisatrice", "place": "moderatrice" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "pauses",
+          "consigne": "Touche les endroits où tu marques une pause.",
+          "texte": "Il y a deux ans, / la poubelle de notre immeuble débordait chaque dimanche. / Quarante logements, un seul local, / et une odeur que tout le monde connaissait. / Aujourd'hui, on la sort une fois par semaine, / et ce qui a tout changé / tient dans un bac en bois.",
+          "tolerance": 1,
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "pauses_auditorium_boulangerie",
+    "activite": "pauses_auditorium",
+    "titre": "Des avions au fournil",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton ouverture devant deux cents lycéens. Place les silences qui leur font lever la tête.",
+      "situation": "Demain, tu ouvres le forum des métiers du lycée en racontant ton parcours de boulanger·ère. Les élèves seront assis depuis le début de la matinée. Tes premières phrases sont écrites, il reste les silences.",
+      "decor": {
+        "cle": "auditorium",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "q2s_benhamou", "place": "moderatrice" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "pauses",
+          "consigne": "Touche les endroits où tu marques une pause.",
+          "texte": "Quand j'avais votre âge, / je voulais piloter des avions. / Aujourd'hui, je fais le pain de tout un quartier. / Je me lève à trois heures du matin, / et je ne l'ai jamais regretté. / Ce matin, avant de venir ici, j'ai sorti quatre cents baguettes du four. / Je vais vous raconter comment on passe des avions / au fournil.",
+          "tolerance": 1,
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "pauses_auditorium_mains_levees",
+    "activite": "pauses_auditorium",
+    "titre": "Levez la main",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton ouverture fait lever la main à deux cents collègues. Laisse-leur le temps.",
+      "situation": "Demain, à la convention de ton entreprise, tu ouvres ta proposition sur les réunions en faisant lever la main à toute la salle. Tes phrases sont prêtes. Place les silences où les mains se lèvent.",
+      "decor": {
+        "cle": "auditorium",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "organisatrice", "place": "moderatrice" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "pauses",
+          "consigne": "Touche les endroits où tu marques une pause.",
+          "texte": "Levez la main si vous avez eu une réunion cette semaine. / Gardez-la levée si elle a duré plus d'une heure. / Gardez-la encore si vous ne savez plus à quoi elle a servi. / Regardez autour de vous. / Ce soir, je vous propose de récupérer / quatre heures par semaine.",
+          "tolerance": 1,
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "pauses_auditorium_gare_disparue",
+    "activite": "pauses_auditorium",
+    "titre": "La gare disparue",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ce soir, tu racontes l'histoire du quartier. Ta première phrase doit faire taire la salle.",
+      "situation": "L'association d'histoire locale t'a confié l'ouverture de sa conférence sur le quartier de la Gare. Tu commences par une image que personne dans la salle ne connaît. Place tes silences pour qu'elle s'installe.",
+      "decor": {
+        "cle": "auditorium",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "organisatrice", "place": "moderatrice" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "pauses",
+          "consigne": "Touche les endroits où tu marques une pause.",
+          "texte": "En 1900, / à l'endroit exact où vous êtes assis, / il y avait une gare de marchandises. / Chaque matin, trois cents wagons de charbon entraient ici. / Il n'en reste qu'une chose. / Le nom de la rue. / Ce soir, je vais vous raconter comment une gare / est devenue une salle de spectacle.",
+          "tolerance": 1,
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "pauses_auditorium_kenza",
+    "activite": "pauses_auditorium",
+    "titre": "L'histoire de Kenza",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu ouvres ton intervention avec l'histoire de Kenza. Place les silences.",
+      "situation": "Samedi, aux rencontres associatives, tu présentes l'aide aux devoirs où tu donnes une heure par semaine. Tu ouvres sur l'histoire d'une élève, et tu veux que la salle l'écoute jusqu'au bout.",
+      "decor": {
+        "cle": "auditorium",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "orateur" },
+          { "personnage": "q2s_helene_vasseur", "place": "moderatrice" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "pauses",
+          "consigne": "Touche les endroits où tu marques une pause.",
+          "texte": "Il y a quatre ans, / Kenza est arrivée à l'aide aux devoirs avec un cahier vide et l'air de quelqu'un qui voulait être ailleurs. / Le mois dernier, / elle a eu son brevet, avec mention bien. / Entre les deux, / il y a eu une heure par semaine et une personne assise à côté d'elle. / Cette personne, demain, / ça pourrait être vous.",
+          "tolerance": 1,
+          "max_erreurs": 2
+        }
+      ]
+    }
+  }
+]

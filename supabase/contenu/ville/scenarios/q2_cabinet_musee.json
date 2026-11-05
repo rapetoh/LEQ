@@ -1,0 +1,1761 @@
+[
+  {
+    "cle": "explique_patient_rhume",
+    "activite": "explique_patient",
+    "titre": "Le rhume de Baptiste",
+    "contenu": {
+      "version": 1,
+      "accroche": "Baptiste a ses partiels lundi et réclame des antibiotiques pour son rhume.",
+      "situation": "Tu remplaces le Dr Kaplan cette semaine. Baptiste, 20 ans, a le nez qui coule, mal à la gorge et 38 °C depuis deux jours. C'est un rhume. Il a ses partiels lundi et veut des antibiotiques « pour être sûr ».",
+      "decor": {
+        "cle": "cabinet",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "medecin" },
+          { "personnage": "baptiste_fac", "place": "patient" }
+        ],
+        "vue": "patient"
+      },
+      "etapes": [
+        {
+          "mecanique": "improviser",
+          "consigne": "Dis à Baptiste pourquoi un antibiotique ne l'aiderait pas, avec des mots de tous les jours.",
+          "sujets": [
+            "Baptiste : « Sans antibiotiques, je ne serai jamais guéri pour lundi. »",
+            "Baptiste : « La dernière fois, on m'en a donné et j'ai guéri en trois jours. »",
+            "Baptiste : « C'est quoi, la différence entre un virus et une bactérie ? »",
+            "Baptiste : « Donnez-m'en au cas où. Qu'est-ce que je risque ? »",
+            "Baptiste : « Alors je fais quoi ? Je reste au lit et j'attends ? »",
+            "Baptiste : « Et si ça empire pendant le week-end ? »",
+            "Baptiste : « Mon coloc en a eu pour la même chose, lui. »"
+          ],
+          "preparation_s": 15,
+          "duree_s": 60,
+          "structure": false,
+          "interdits": ["rhinopharyngite", "antibiorésistance", "résistance bactérienne", "surinfection", "symptomatique", "pathologie", "infection virale"],
+          "attendu": [
+            { "cle": "virus", "description": "Elle dit que le rhume vient d'un virus, et qu'un antibiotique n'agit que sur les bactéries." },
+            { "cle": "duree", "description": "Elle dit que le rhume guérit seul, en une semaine à dix jours." },
+            { "cle": "revenir", "description": "Elle dit quand revenir : fièvre au-delà de trois jours, mal d'oreille ou gêne pour respirer." }
+          ],
+          "conseil": "Pars de son inquiétude, ses partiels, puis dis pourquoi un antibiotique n'y changerait rien."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "explique_patient_tension",
+    "activite": "explique_patient",
+    "titre": "La tension de M. Lacombe",
+    "contenu": {
+      "version": 1,
+      "accroche": "M. Lacombe a 16 de tension et ne voit pas pourquoi se soigner.",
+      "situation": "Tu fais ton stage d'interne chez le Dr Kaplan, qui te laisse la consultation. M. Lacombe, 67 ans, a mesuré sa tension chez lui trois jours de suite : autour de 16. Il se sent en pleine forme et ne voit pas pourquoi il prendrait un comprimé chaque jour.",
+      "decor": {
+        "cle": "cabinet",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "medecin" },
+          { "personnage": "michel_lacombe", "place": "patient" }
+        ],
+        "vue": "patient"
+      },
+      "etapes": [
+        {
+          "mecanique": "improviser",
+          "consigne": "Explique à M. Lacombe pourquoi soigner une tension qu'il ne sent pas, sans un mot savant.",
+          "sujets": [
+            "M. Lacombe : « Je n'ai mal nulle part. Pourquoi me soigner ? »",
+            "M. Lacombe : « C'est quoi, au juste, la tension ? »",
+            "M. Lacombe : « Mon père a eu de la tension toute sa vie, et il est mort à 90 ans. »",
+            "M. Lacombe : « Si je prends ce comprimé, je pourrai l'arrêter quand les chiffres seront bons ? »",
+            "M. Lacombe : « Je vais manger moins salé. Ça ne suffit pas ? »",
+            "M. Lacombe : « Qu'est-ce qui peut m'arriver, si je ne fais rien ? »",
+            "M. Lacombe : « C'est le stress, voilà tout. J'ai toujours été nerveux. »"
+          ],
+          "preparation_s": 20,
+          "duree_s": 75,
+          "structure": true,
+          "interdits": ["hypertension", "artérielle", "systolique", "diastolique", "antihypertenseur", "cardiovasculaire", "millimètres de mercure"],
+          "attendu": [
+            { "cle": "pression", "description": "Elle explique que le sang pousse trop fort contre la paroi des vaisseaux, comme l'eau d'un tuyau." },
+            { "cle": "silence", "description": "Elle dit que ça ne se sent pas, mais qu'avec les années ça abîme le cœur, le cerveau et les reins." },
+            { "cle": "chaque_jour", "description": "Elle dit que le comprimé se prend chaque jour, même quand les chiffres redeviennent bons." }
+          ],
+          "conseil": "Garde une seule image du début à la fin, un tuyau d'arrosage trop gonflé par exemple."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "explique_patient_dos",
+    "activite": "explique_patient",
+    "titre": "Le dos de Mamadou",
+    "contenu": {
+      "version": 1,
+      "accroche": "Mamadou s'est bloqué le dos. Il veut une radio et quinze jours au lit.",
+      "situation": "Tu partages le cabinet du Dr Kaplan. Mamadou, le primeur du marché, s'est bloqué le dos lundi en soulevant un cageot. Tu l'as examiné : c'est un tour de reins, sans signe de gravité. Il veut une radio et compte rester couché quinze jours.",
+      "decor": {
+        "cle": "cabinet",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "medecin" },
+          { "personnage": "mamadou", "place": "patient" }
+        ],
+        "vue": "patient"
+      },
+      "etapes": [
+        {
+          "mecanique": "improviser",
+          "consigne": "Explique à Mamadou pourquoi il doit bouger, et pourquoi la radio ne servirait à rien.",
+          "sujets": [
+            "Mamadou : « Je ne peux même pas me pencher. Il me faut une radio, non ? »",
+            "Mamadou : « Si je bouge, je vais aggraver les choses. »",
+            "Mamadou : « Mon voisin a eu ça, il est resté trois semaines au lit. »",
+            "Mamadou : « C'est un nerf coincé, c'est ça ? »",
+            "Mamadou : « Combien de temps ça va durer ? »",
+            "Mamadou : « Samedi, c'est le marché. Je fais comment avec mes cageots ? »",
+            "Mamadou : « Ça peut revenir ? »"
+          ],
+          "preparation_s": 15,
+          "duree_s": 60,
+          "structure": false,
+          "interdits": ["lombalgie", "lombaire", "rachis", "contracture", "paravertébral", "imagerie"],
+          "attendu": [
+            { "cle": "benin", "description": "Elle dit que c'est fréquent et sans gravité : rien n'est cassé ni déplacé dans son dos." },
+            { "cle": "bouger", "description": "Elle dit que bouger et marcher aident à guérir, et que rester couché retarde la guérison." },
+            { "cle": "radio", "description": "Elle dit qu'une radio ne montrerait pas ce qui fait mal et ne changerait rien au traitement." }
+          ],
+          "conseil": "Finis sur une chose à faire dès ce soir, marcher un peu par exemple, même doucement."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "explique_patient_gastro",
+    "activite": "explique_patient",
+    "titre": "La gastro d'Adam",
+    "contenu": {
+      "version": 1,
+      "accroche": "Adam, 2 ans, a une gastro. Sa mère veut savoir quoi faire cette nuit.",
+      "situation": "Tu remplaces le Dr Kaplan. Nour Alhassan amène Adam, 2 ans : il vomit et a la diarrhée depuis cette nuit. Tu l'as examiné, il joue et boit encore un peu : c'est une gastro. Nour n'a pas dormi et redoute la nuit qui vient.",
+      "decor": {
+        "cle": "cabinet",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "medecin" },
+          { "personnage": "nour_alhassan", "place": "patient" }
+        ],
+        "vue": "patient"
+      },
+      "etapes": [
+        {
+          "mecanique": "improviser",
+          "consigne": "Explique à Nour quoi faire cette nuit, et quand rappeler, sans un mot de médecin.",
+          "sujets": [
+            "Nour : « Il vomit tout ce qu'il boit. Je fais comment ? »",
+            "Nour : « Vous ne lui donnez rien contre les vomissements ? »",
+            "Nour : « C'est quoi, cette poudre à mettre dans l'eau ? »",
+            "Nour : « Il ne veut plus rien manger. Je dois le forcer ? »",
+            "Nour : « Ma mère me donnait du Coca quand j'avais la gastro. Je peux ? »",
+            "Nour : « À partir de quand je dois m'inquiéter ? »",
+            "Nour : « C'est grave, une gastro, à son âge ? »"
+          ],
+          "preparation_s": 20,
+          "duree_s": 75,
+          "structure": true,
+          "interdits": ["soluté de réhydratation", "SRO", "électrolytes", "antiémétique", "rotavirus", "gastro-entérite aiguë", "hypovolémie"],
+          "attendu": [
+            { "cle": "passe", "description": "Elle dit que c'est un microbe du ventre, très fréquent, qui passe seul en quelques jours." },
+            { "cle": "boire", "description": "Elle dit de le faire boire souvent, par petites gorgées, la solution de pharmacie mélangée à l'eau." },
+            { "cle": "alerte", "description": "Elle dit de rappeler vite s'il refuse de boire, vomit tout ou devient très mou." }
+          ],
+          "conseil": "Donne des gestes précis : quelques gorgées toutes les cinq minutes, à la cuillère s'il le faut."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "symptomes_gorge",
+    "activite": "symptomes",
+    "titre": "La gorge qui brûle",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu as mal à la gorge depuis lundi. Le Dr Kaplan veut des faits précis.",
+      "situation": "Mercredi, 18 h. Depuis lundi soir, tu as mal à la gorge, surtout en avalant. Hier soir, ton thermomètre affichait 38,6 °C. Tu ne tousses pas. Ta collègue de bureau avait une angine la semaine dernière. Le Dr Kaplan t'appelle.",
+      "decor": {
+        "cle": "cabinet",
+        "options": {},
+        "distribution": [
+          { "personnage": "medecin", "place": "medecin" },
+          { "personnage": "toi", "place": "patient" }
+        ],
+        "vue": "medecin"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds au Dr Kaplan avec des faits précis : quand, où, combien.",
+          "par": "medecin",
+          "questions": [
+            {
+              "texte": "Bonjour, asseyez-vous. Qu'est-ce qui vous amène ?",
+              "attendu": [{ "cle": "gorge", "description": "La personne dit qu'elle a mal à la gorge, et que ça fait surtout mal en avalant." }],
+              "duree_max_s": 30,
+              "conseil": "Dis le symptôme principal en une phrase, puis le moment où il fait mal."
+            },
+            {
+              "texte": "Ça a commencé quand ?",
+              "attendu": [{ "cle": "debut", "description": "Un moment précis : lundi soir, ou il y a deux jours." }],
+              "duree_max_s": 25,
+              "conseil": "Donne un jour précis : « depuis lundi soir »."
+            },
+            {
+              "texte": "Vous avez eu de la fièvre ?",
+              "attendu": [{ "cle": "fievre", "description": "Un chiffre, 38,6 °C environ, et le moment de la mesure, hier soir." }],
+              "duree_max_s": 30,
+              "conseil": "Donne le chiffre du thermomètre et le moment où tu l'as lu."
+            },
+            {
+              "texte": "Et vous toussez beaucoup, avec ça ?",
+              "attendu": [{ "cle": "toux", "description": "La personne dit qu'elle ne tousse pas." }],
+              "duree_max_s": 25,
+              "conseil": "Réponds en phrase complète : « non, je ne tousse pas, c'est surtout la gorge »."
+            },
+            {
+              "texte": "Quelqu'un autour de vous a été malade, ces derniers jours ?",
+              "attendu": [{ "cle": "contact", "description": "Elle cite sa collègue de bureau, qui avait une angine la semaine dernière." }],
+              "duree_max_s": 30,
+              "conseil": "Cite la personne et le moment : « ma collègue, la semaine dernière »."
+            }
+          ],
+          "minimum": 4
+        }
+      ]
+    }
+  },
+  {
+    "cle": "symptomes_cheville",
+    "activite": "symptomes",
+    "titre": "La cheville du volley",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ta cheville a tourné au volley. Bakary t'emmène chez le Dr Kaplan.",
+      "situation": "Samedi, au volley, en retombant d'un smash sur le pied d'une adversaire, ta cheville droite a tourné vers l'intérieur. Tu as fait quelques pas en boitant. Le côté extérieur a gonflé dans l'heure. Lundi, Bakary, ton entraîneur, t'accompagne au cabinet.",
+      "decor": {
+        "cle": "cabinet",
+        "options": {},
+        "distribution": [
+          { "personnage": "medecin", "place": "medecin" },
+          { "personnage": "toi", "place": "patient" },
+          { "personnage": "bakary_traore", "place": "accompagnant" }
+        ],
+        "vue": "medecin"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Raconte au Dr Kaplan ce qui s'est passé, dans l'ordre et avec des repères précis.",
+          "par": "medecin",
+          "questions": [
+            {
+              "texte": "Racontez-moi comment c'est arrivé.",
+              "attendu": [{ "cle": "geste", "description": "Elle décrit le geste : en retombant d'un saut sur un pied, la cheville a tourné vers l'intérieur." }],
+              "duree_max_s": 40,
+              "conseil": "Raconte dans l'ordre : le saut, le pied de l'adversaire, la cheville qui tourne."
+            },
+            {
+              "texte": "Vous avez pu marcher, juste après ?",
+              "attendu": [{ "cle": "appui", "description": "Elle dit qu'elle a pu faire quelques pas, en boitant." }],
+              "duree_max_s": 30,
+              "conseil": "Dis combien : « quelques pas, en boitant » renseigne mieux qu'« un peu »."
+            },
+            {
+              "texte": "C'est bien la cheville gauche ?",
+              "attendu": [{ "cle": "droite", "description": "La personne corrige : c'est la cheville droite." }],
+              "duree_max_s": 25,
+              "conseil": "Quand le médecin se trompe, corrige-le tout de suite, calmement."
+            },
+            {
+              "texte": "Montrez-moi où ça fait mal, exactement.",
+              "attendu": [{ "cle": "lieu", "description": "Elle situe la douleur sur le côté extérieur de la cheville." }],
+              "duree_max_s": 30,
+              "conseil": "Situe la douleur avec des repères : quel côté, au-dessus ou sous l'os."
+            },
+            {
+              "texte": "Le gonflement est venu quand ?",
+              "attendu": [{ "cle": "gonflement", "description": "Elle dit que la cheville a gonflé dans l'heure qui a suivi." }],
+              "duree_max_s": 25,
+              "conseil": "Donne le moment : « dans l'heure qui a suivi »."
+            }
+          ],
+          "minimum": 4
+        }
+      ]
+    }
+  },
+  {
+    "cle": "symptomes_brulures",
+    "activite": "symptomes",
+    "titre": "Les brûlures du soir",
+    "contenu": {
+      "version": 1,
+      "accroche": "Une brûlure remonte après chaque repas. Décris-la au Dr Kaplan.",
+      "situation": "Depuis trois semaines, une brûlure te remonte derrière le sternum après les repas, et quand tu te couches. Tu as changé de travail : tu déjeunes en dix minutes et tu bois quatre cafés par jour. Tu n'as jamais mal en montant les escaliers.",
+      "decor": {
+        "cle": "cabinet",
+        "options": {},
+        "distribution": [
+          { "personnage": "medecin", "place": "medecin" },
+          { "personnage": "toi", "place": "patient" }
+        ],
+        "vue": "medecin"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Décris au Dr Kaplan ce que tu ressens : où, quand, depuis quand.",
+          "par": "medecin",
+          "questions": [
+            {
+              "texte": "Décrivez-moi ce que vous ressentez.",
+              "attendu": [{ "cle": "brulure", "description": "Une brûlure qui remonte, située derrière le sternum ou au milieu de la poitrine." }],
+              "duree_max_s": 40,
+              "conseil": "Dis la sensation et l'endroit : « une brûlure qui remonte, derrière le sternum »."
+            },
+            {
+              "texte": "Ça arrive à quel moment de la journée ?",
+              "attendu": [{ "cle": "moment", "description": "Après les repas, et quand elle s'allonge." }],
+              "duree_max_s": 30,
+              "conseil": "Relie la douleur à un moment précis : après les repas, au coucher."
+            },
+            {
+              "texte": "Depuis combien de temps ?",
+              "attendu": [{ "cle": "duree", "description": "Depuis trois semaines, ou depuis son changement de travail." }],
+              "duree_max_s": 25,
+              "conseil": "Donne une durée, puis ce qui a changé à ce moment-là."
+            },
+            {
+              "texte": "Qu'est-ce qui a changé dans vos habitudes ?",
+              "attendu": [
+                { "cle": "rythme", "description": "Des déjeuners pris en dix minutes, depuis le nouveau travail." },
+                { "cle": "cafe", "description": "Quatre cafés par jour." }
+              ],
+              "duree_max_s": 40,
+              "conseil": "Cite des habitudes chiffrées : dix minutes pour déjeuner, quatre cafés."
+            },
+            {
+              "texte": "Et quand vous montez un escalier, vous avez mal à la poitrine ?",
+              "attendu": [{ "cle": "effort", "description": "La personne dit qu'elle n'a jamais mal à la poitrine à l'effort, dans les escaliers." }],
+              "duree_max_s": 25,
+              "conseil": "À une question fermée, réponds d'abord oui ou non, puis précise."
+            }
+          ],
+          "minimum": 4
+        }
+      ]
+    }
+  },
+  {
+    "cle": "symptomes_poignet",
+    "activite": "symptomes",
+    "titre": "Les plaques du poignet",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton poignet gratte sous ta nouvelle montre. Le Dr Kaplan veut comprendre.",
+      "situation": "Il y a dix jours, tu as acheté une montre avec un bracelet en métal. Depuis jeudi, ton poignet gauche a des plaques rouges qui grattent, juste sous le bracelet, surtout la nuit. Tu n'as rien ailleurs, et pas de fièvre.",
+      "decor": {
+        "cle": "cabinet",
+        "options": {},
+        "distribution": [
+          { "personnage": "medecin", "place": "medecin" },
+          { "personnage": "toi", "place": "patient" }
+        ],
+        "vue": "medecin"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds au Dr Kaplan en faits précis : l'endroit, le moment, ce qui a changé.",
+          "par": "medecin",
+          "questions": [
+            {
+              "texte": "Montrez-moi. C'est où, exactement ?",
+              "attendu": [{ "cle": "lieu", "description": "Sur le poignet gauche, juste sous le bracelet de la montre." }],
+              "duree_max_s": 30,
+              "conseil": "Montre et nomme : « le poignet gauche, sous le bracelet »."
+            },
+            {
+              "texte": "Depuis quand c'est là ?",
+              "attendu": [{ "cle": "debut", "description": "Depuis jeudi, ou un nombre de jours précis." }],
+              "duree_max_s": 25,
+              "conseil": "Donne le jour où c'est apparu : « depuis jeudi »."
+            },
+            {
+              "texte": "Ça gratte, ça brûle, ou ça fait mal ?",
+              "attendu": [{ "cle": "sensation", "description": "Ça gratte, surtout la nuit." }],
+              "duree_max_s": 25,
+              "conseil": "Choisis le mot exact, puis dis à quel moment c'est le pire."
+            },
+            {
+              "texte": "Vous avez changé quelque chose, ces derniers temps ? Un savon, un vêtement, un bijou ?",
+              "attendu": [{ "cle": "montre", "description": "La nouvelle montre au bracelet en métal, achetée il y a dix jours." }],
+              "duree_max_s": 30,
+              "conseil": "Cherche ce qui est nouveau, et dis depuis quand tu l'as."
+            },
+            {
+              "texte": "Et vous en avez ailleurs, sur le ventre ou dans le cou ?",
+              "attendu": [{ "cle": "ailleurs", "description": "La personne dit qu'elle n'en a nulle part ailleurs." }],
+              "duree_max_s": 25,
+              "conseil": "Réponds en phrase : « non, seulement au poignet, sous la montre »."
+            }
+          ],
+          "minimum": 4
+        }
+      ]
+    }
+  },
+  {
+    "cle": "essentiel_cabinet_fer",
+    "activite": "essentiel_cabinet",
+    "titre": "Le fer d'Amel",
+    "contenu": {
+      "version": 1,
+      "accroche": "Amel manque de fer, et ton explication noie ce qu'elle doit faire.",
+      "situation": "Tu fais ton stage d'interne chez le Dr Kaplan. Amel, 21 ans, étudiante, est fatiguée depuis des semaines. Sa prise de sang montre qu'elle manque de fer. Tu as préparé ce que tu vas lui dire, et c'est trop long.",
+      "decor": {
+        "cle": "cabinet",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "medecin" },
+          { "personnage": "amel_fac", "place": "patient" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "couper",
+          "consigne": "Garde ce qu'Amel doit retenir pour se soigner.",
+          "passages": [
+            {
+              "segments": [
+                { "texte": "Alors, euh, avant tout, je voulais juste vous dire une chose.", "superflu": true },
+                { "texte": "Votre prise de sang montre que vous manquez de fer.", "superflu": false },
+                { "texte": "C'est ce qui vous fatigue.", "superflu": false },
+                { "texte": "Le fer sert à fabriquer l'hémoglobine, qui transporte l'oxygène dans le sang.", "superflu": true },
+                { "texte": "Je vous prescris du fer, un comprimé par jour pendant trois mois.", "superflu": false },
+                { "texte": "Évitez de le prendre avec du thé ou du café : ils freinent son passage dans le sang.", "superflu": false },
+                { "texte": "Le thé contient des tanins, qui se lient au fer dans l'intestin.", "superflu": true },
+                { "texte": "Vos selles peuvent devenir noires, c'est normal.", "superflu": false },
+                { "texte": "Ça peut un petit peu surprendre, je pense, enfin peut-être.", "superflu": true },
+                { "texte": "Mangez aussi de la viande rouge, du boudin ou des lentilles.", "superflu": false },
+                { "texte": "On refera une prise de sang dans trois mois.", "superflu": false },
+                { "texte": "Voilà, voilà, je crois que c'est à peu près tout.", "superflu": true }
+              ],
+              "explication": "Le préambule, les hésitations et le cours de biologie cachaient l'essentiel : le fer chaque jour, sans thé ni café, pendant trois mois."
+            }
+          ],
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "essentiel_cabinet_repondeur",
+    "activite": "essentiel_cabinet",
+    "titre": "Le message du répondeur",
+    "contenu": {
+      "version": 1,
+      "accroche": "Les patients raccrochent avant d'entendre les horaires du cabinet.",
+      "situation": "Tu remplaces le Dr Kaplan pendant ses congés d'août. Le message du répondeur est si long que les patients raccrochent avant d'entendre les horaires. Tu le réécris avant de l'enregistrer.",
+      "decor": {
+        "cle": "cabinet",
+        "options": {},
+        "distribution": [{ "personnage": "toi", "place": "medecin" }],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "couper",
+          "consigne": "Garde ce qu'un patient doit entendre avant de raccrocher.",
+          "passages": [
+            {
+              "segments": [
+                { "texte": "Bonjour, vous êtes bien au cabinet du docteur Kaplan, médecin généraliste.", "superflu": false },
+                { "texte": "Nous vous remercions sincèrement de votre appel et de votre patience.", "superflu": true },
+                { "texte": "En cas d'urgence vitale, appelez le 15.", "superflu": false },
+                { "texte": "Le cabinet est ouvert du lundi au vendredi, de 8 h 30 à 19 h.", "superflu": false },
+                { "texte": "Le samedi et le dimanche, le cabinet est fermé, je répète, fermé le week-end.", "superflu": true },
+                { "texte": "Pour prendre rendez-vous, rappelez pendant ces horaires ou réservez en ligne.", "superflu": false },
+                { "texte": "Comme vous le savez sans doute, les cabinets médicaux sont très sollicités en ce moment.", "superflu": true },
+                { "texte": "Du 4 au 18 août, le Dr Kaplan est en congé : un médecin le remplace, aux mêmes horaires.", "superflu": false },
+                { "texte": "Voilà, je crois que nous avons fait le tour de l'essentiel.", "superflu": true },
+                { "texte": "Bonne journée.", "superflu": false }
+              ],
+              "explication": "Les remerciements, la répétition et la digression faisaient attendre le patient avant les horaires et le rendez-vous."
+            }
+          ],
+          "max_erreurs": 1
+        }
+      ]
+    }
+  },
+  {
+    "cle": "essentiel_cabinet_patch",
+    "activite": "essentiel_cabinet",
+    "titre": "Le patch de M. Wojcik",
+    "contenu": {
+      "version": 1,
+      "accroche": "M. Wojcik arrête de fumer. Ton explication du patch déborde.",
+      "situation": "Tu partages le cabinet du Dr Kaplan. M. Wojcik, 58 ans, brocanteur, fume depuis quarante ans et veut arrêter. Tu lui prescris des patchs de nicotine. Avant qu'il parte, tu relis ce que tu vas lui dire.",
+      "decor": {
+        "cle": "cabinet",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "medecin" },
+          { "personnage": "henri_wojcik", "place": "patient" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "couper",
+          "consigne": "Garde ce que M. Wojcik doit faire avec son patch.",
+          "passages": [
+            {
+              "segments": [
+                { "texte": "Bon, alors, écoutez, je vais essayer de faire simple.", "superflu": true },
+                { "texte": "Ce patch vous donne de la nicotine, sans la fumée.", "superflu": false },
+                { "texte": "C'est la fumée qui rend malade, bien plus que la nicotine.", "superflu": false },
+                { "texte": "La nicotine agit sur des récepteurs du cerveau, qui libèrent de la dopamine.", "superflu": true },
+                { "texte": "Collez-en un neuf chaque matin, sur une peau sans poils.", "superflu": false },
+                { "texte": "Changez d'endroit chaque jour.", "superflu": false },
+                { "texte": "Enfin, vous voyez ce que je veux dire, je pense.", "superflu": true },
+                { "texte": "Si l'envie de fumer revient souvent, dites-le-moi : on augmentera la dose.", "superflu": false },
+                { "texte": "Les patchs sont remboursés sur ordonnance.", "superflu": false },
+                { "texte": "Pardon, je parle beaucoup, c'est un sujet qui me tient à cœur.", "superflu": true },
+                { "texte": "On se revoit dans un mois.", "superflu": false }
+              ],
+              "explication": "L'entrée en matière, l'excuse et le détour par la dopamine cachaient le geste à retenir : un patch neuf chaque matin, à un autre endroit."
+            }
+          ],
+          "max_erreurs": 1
+        }
+      ]
+    }
+  },
+  {
+    "cle": "essentiel_cabinet_cystite",
+    "activite": "essentiel_cabinet",
+    "titre": "La cystite de Nadège",
+    "contenu": {
+      "version": 1,
+      "accroche": "Nadège a une cystite et un article à rendre. Ton explication dure trop.",
+      "situation": "Samedi matin, tu assures la consultation au cabinet du Dr Kaplan. Nadège Kabongo, 34 ans, journaliste, a des brûlures en urinant depuis hier, sans fièvre. Le test d'urine confirme une cystite simple. Elle doit rendre un article dans une heure et regarde déjà sa montre.",
+      "decor": {
+        "cle": "cabinet",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "medecin" },
+          { "personnage": "nadege_kabongo", "place": "patient" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "couper",
+          "consigne": "Garde ce que Nadège doit retenir en sortant.",
+          "passages": [
+            {
+              "segments": [
+                { "texte": "Le test le confirme : c'est une infection de la vessie.", "superflu": false },
+                { "texte": "On appelle ça une cystite, du grec kustis, qui veut dire vessie.", "superflu": true },
+                { "texte": "C'est très fréquent et ça se soigne bien.", "superflu": false },
+                { "texte": "Prenez ce sachet ce soir, en une seule fois, après avoir uriné.", "superflu": false },
+                { "texte": "Un seul sachet, je dis bien un seul, une seule prise.", "superflu": true },
+                { "texte": "Buvez beaucoup d'eau dans les jours qui viennent.", "superflu": false },
+                { "texte": "Les brûlures passent en général en deux ou trois jours.", "superflu": false },
+                { "texte": "Enfin, normalement, en principe, sauf exception.", "superflu": true },
+                { "texte": "Si vous avez de la fièvre ou mal dans le bas du dos, revenez tout de suite.", "superflu": false },
+                { "texte": "Je dis ça, mais je ne veux surtout pas vous faire peur, hein.", "superflu": true }
+              ],
+              "explication": "L'étymologie, la répétition et les précautions noyaient trois consignes : le sachet ce soir, beaucoup d'eau, revenir en cas de fièvre."
+            }
+          ],
+          "max_erreurs": 1
+        }
+      ]
+    }
+  },
+  {
+    "cle": "essentiel_cabinet_pollen",
+    "activite": "essentiel_cabinet",
+    "titre": "Le pollen de Rania",
+    "contenu": {
+      "version": 1,
+      "accroche": "Rania éternue chaque printemps. Garde les gestes qui vont la soulager.",
+      "situation": "Tu partages le cabinet du Dr Kaplan. Rania, 26 ans, graphiste, éternue et a les yeux qui piquent chaque printemps. C'est une allergie au pollen de bouleau. Tu prépares ton explication, puis tes conseils pour la saison.",
+      "decor": {
+        "cle": "cabinet",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "medecin" },
+          { "personnage": "mansouri", "place": "patient" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "couper",
+          "consigne": "Garde ce que Rania doit comprendre, puis ce qu'elle doit faire.",
+          "passages": [
+            {
+              "segments": [
+                { "texte": "Ce que vous avez chaque printemps, c'est une allergie au pollen de bouleau.", "superflu": false },
+                { "texte": "Comment dire, c'est un petit peu compliqué à expliquer.", "superflu": true },
+                { "texte": "Votre corps prend ce pollen pour un ennemi et se défend trop fort.", "superflu": false },
+                { "texte": "Il fabrique des anticorps, les IgE, qui libèrent de l'histamine.", "superflu": true },
+                { "texte": "D'où le nez qui coule et les yeux qui piquent.", "superflu": false },
+                { "texte": "Un traitement simple calme ces crises.", "superflu": false },
+                { "texte": "C'est une allergie, voilà, une allergie au pollen, comme je disais.", "superflu": true }
+              ],
+              "explication": "L'hésitation, le détail sur l'histamine et la répétition retardaient l'idée à garder : son corps réagit trop fort au pollen."
+            },
+            {
+              "segments": [
+                { "texte": "Le pollen de bouleau vole surtout en mars et en avril.", "superflu": false },
+                { "texte": "Pendant cette période, aérez tôt le matin ou tard le soir.", "superflu": false },
+                { "texte": "Enfin, c'est ce qu'on conseille en général, je crois.", "superflu": true },
+                { "texte": "Rincez-vous les cheveux le soir : le pollen s'y accroche.", "superflu": false },
+                { "texte": "Évitez de faire sécher votre linge dehors.", "superflu": false },
+                { "texte": "Je sais, ce n'est pas très pratique, excusez-moi.", "superflu": true },
+                { "texte": "Prenez le comprimé chaque jour de la saison, même les jours sans crise.", "superflu": false },
+                { "texte": "Les plus récents font beaucoup moins dormir que les anciens.", "superflu": true }
+              ],
+              "explication": "L'hésitation, l'excuse et la comparaison avec les anciens comprimés diluaient les quatre gestes de la saison."
+            }
+          ],
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "mot_juste_cabinet_piqure",
+    "activite": "mot_juste_cabinet",
+    "titre": "La piqûre d'Olivier",
+    "contenu": {
+      "version": 1,
+      "accroche": "Olivier a peur des piqûres. Trouve les mots qui l'aident sans lui mentir.",
+      "situation": "Tu remplaces le Dr Kaplan. Olivier Garcia, 45 ans, vient pour son rappel de vaccin contre le tétanos, prévu à cet âge. Il a toujours eu peur des piqûres, et ça se voit : il fixe la seringue sans un mot.",
+      "decor": {
+        "cle": "cabinet",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "medecin" },
+          { "personnage": "olivier_garcia", "place": "patient" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "Choisis chaque fois la phrase qui rassure Olivier et reste exacte.",
+          "manches": [
+            {
+              "question": "Olivier : « Ça va faire mal ? »",
+              "nombre": 1,
+              "options": [
+                { "texte": "Vous allez sentir une petite piqûre, et le bras peut rester sensible un jour ou deux.", "juste": true, "explication": "C'est vrai, et ça le prépare : il sait ce qu'il va sentir, et pour combien de temps." },
+                { "texte": "Vous ne sentirez rien du tout.", "juste": false, "explication": "Il sentira la piqûre dans dix secondes, et la prochaine fois, il ne te croira plus." },
+                { "texte": "C'est une injection dans le muscle de l'épaule, le deltoïde.", "juste": false, "explication": "C'est exact, et ça ne répond pas à sa question : il voulait savoir s'il aurait mal." },
+                { "texte": "Allons, à votre âge, ce n'est qu'une piqûre.", "juste": false, "explication": "Tu te moques de sa peur : il se sent jugé, et elle grandit." }
+              ]
+            },
+            {
+              "question": "Olivier : « Et après, je dois surveiller quelque chose ? »",
+              "nombre": 1,
+              "options": [
+                { "texte": "Le bras peut être un peu rouge et douloureux ce soir. C'est fréquent, et ça passe en un ou deux jours.", "juste": true, "explication": "Il sait à quoi s'attendre : s'il a mal ce soir, il ne s'inquiétera pas." },
+                { "texte": "Surveillez bien tout ce qui se passe dans les jours qui viennent.", "juste": false, "explication": "Trop vague : il va guetter le moindre signe et s'inquiéter de tout." },
+                { "texte": "Comme tout médicament, un vaccin peut avoir des effets indésirables.", "juste": false, "explication": "C'est exact, mais sans dire lesquels : il imagine le pire." },
+                { "texte": "Rien, ce vaccin ne donne aucun effet.", "juste": false, "explication": "Faux : un bras sensible est fréquent, et ce soir il croira que quelque chose ne va pas." }
+              ]
+            },
+            {
+              "question": "Olivier : « Et le prochain rappel, c'est quand ? »",
+              "nombre": 1,
+              "options": [
+                { "texte": "À 65 ans, puis tous les dix ans.", "juste": true, "explication": "C'est le calendrier des vaccins de l'adulte en France : une réponse courte et exacte." },
+                { "texte": "Tous les dix ans, comme avant.", "juste": false, "explication": "C'était l'ancienne règle. Depuis 2013, après le rappel de 45 ans, le suivant est à 65 ans." },
+                { "texte": "On verra bien, je vous préviendrai.", "juste": false, "explication": "Il repart sans date, et personne ne le préviendra dans vingt ans." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "mot_juste_cabinet_cholesterol",
+    "activite": "mot_juste_cabinet",
+    "titre": "Le cholestérol de M. Bertin",
+    "contenu": {
+      "version": 1,
+      "accroche": "Un seul chiffre est un peu haut. M. Bertin attend tes premiers mots.",
+      "situation": "Tu partages le cabinet du Dr Kaplan. M. Bertin, 52 ans, le boulanger de la Grand-Rue, vient chercher ses résultats de prise de sang. Tout est normal, sauf le cholestérol, un peu au-dessus de la limite. Il n'a aucun autre souci de santé.",
+      "decor": {
+        "cle": "cabinet",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "medecin" },
+          { "personnage": "gilles_bertin", "place": "patient" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "Choisis chaque fois la phrase qui informe M. Bertin sans l'affoler.",
+          "manches": [
+            {
+              "question": "M. Bertin s'assoit : « Alors, docteur ? » Ta première phrase ?",
+              "nombre": 1,
+              "options": [
+                { "texte": "Presque tout est normal. Un seul chiffre est un peu haut, le cholestérol : on va en parler.", "juste": true, "explication": "Il entend d'abord la bonne nouvelle, puis le seul point à voir." },
+                { "texte": "Votre LDL dépasse la valeur cible.", "juste": false, "explication": "C'est exact, mais il ne sait pas ce qu'est le LDL, ni si c'est grave." },
+                { "texte": "Il y a un problème avec votre cholestérol.", "juste": false, "explication": "Il entend « problème » et n'écoute plus la suite, alors que tout le reste est normal." },
+                { "texte": "Rien de grave, ne vous en faites pas.", "juste": false, "explication": "Rassurant, mais flou : il repart sans savoir ce qu'il doit changer." }
+              ]
+            },
+            {
+              "question": "M. Bertin : « C'est grave ? »",
+              "nombre": 1,
+              "options": [
+                { "texte": "Ce n'est pas urgent. Un cholestérol trop haut pendant des années abîme les vaisseaux du cœur : on a le temps d'agir.", "juste": true, "explication": "Il sait que rien ne presse, et pourquoi il faut quand même s'en occuper." },
+                { "texte": "Ça peut provoquer un infarctus.", "juste": false, "explication": "Vrai à long terme, mais dit comme ça, il croit que l'infarctus est pour demain." },
+                { "texte": "Non, aucun souci.", "juste": false, "explication": "Faux réconfort : il n'a plus aucune raison de changer quoi que ce soit." }
+              ]
+            },
+            {
+              "question": "M. Bertin : « Je vais devoir prendre un médicament ? »",
+              "nombre": 1,
+              "options": [
+                { "texte": "Pour l'instant, on essaie trois mois en changeant un peu l'assiette et en marchant plus. Puis on refait une prise de sang.", "juste": true, "explication": "Il sait quoi faire, pendant combien de temps, et comment on saura si ça marche." },
+                { "texte": "Oui, et à vie.", "juste": false, "explication": "Trop tôt pour le dire : avec un chiffre un peu haut, on commence souvent par l'alimentation et l'activité." },
+                { "texte": "Peut-être, on verra.", "juste": false, "explication": "Il repart sans rien à faire, et le chiffre ne bougera pas." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "mot_juste_cabinet_grain",
+    "activite": "mot_juste_cabinet",
+    "titre": "Le grain de beauté de Giulia",
+    "contenu": {
+      "version": 1,
+      "accroche": "Le résultat du laboratoire est bon. Giulia ne le sait pas encore.",
+      "situation": "Tu remplaces le Dr Kaplan. Il y a deux semaines, il a retiré un grain de beauté sur l'épaule de Giulia, la gérante de la trattoria, et l'a fait analyser. Le résultat est arrivé ce matin : rien de grave. Giulia entre, très tendue.",
+      "decor": {
+        "cle": "cabinet",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "medecin" },
+          { "personnage": "giulia_esposito", "place": "patient" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "Choisis chaque fois la phrase la plus claire pour Giulia.",
+          "manches": [
+            {
+              "question": "Giulia s'assoit sans te quitter des yeux. Ta première phrase ?",
+              "nombre": 1,
+              "options": [
+                { "texte": "Bonne nouvelle : ce grain de beauté n'était pas un cancer. Il n'y a plus rien à faire.", "juste": true, "explication": "Elle entend l'essentiel dès les premiers mots, et sait que c'est terminé." },
+                { "texte": "L'analyse montre un nævus sans atypie.", "juste": false, "explication": "C'est exact, mais c'est du jargon : elle ne sait toujours pas si elle doit s'inquiéter." },
+                { "texte": "Asseyez-vous, on va regarder ça ensemble, tranquillement.", "juste": false, "explication": "Elle attend une réponse : chaque seconde de détour l'inquiète un peu plus." },
+                { "texte": "Vous avez eu de la chance.", "juste": false, "explication": "Elle croit avoir frôlé le pire, alors que ce grain de beauté était sans danger." }
+              ]
+            },
+            {
+              "question": "Giulia : « Et les autres grains de beauté, je dois les surveiller ? »",
+              "nombre": 1,
+              "options": [
+                { "texte": "Regardez-les de temps en temps. Si l'un change de taille, de forme ou de couleur, venez me le montrer.", "juste": true, "explication": "Elle sait quoi regarder et quand revenir, sans vivre dans la peur." },
+                { "texte": "Non, vous êtes tranquille maintenant.", "juste": false, "explication": "Ce résultat ne dit rien des autres grains de beauté, et elle ne les regardera plus." },
+                { "texte": "Surveillez-les selon la règle ABCDE.", "juste": false, "explication": "C'est la bonne règle, et elle ne sait pas ce que veut dire ABCDE." }
+              ]
+            },
+            {
+              "question": "Giulia : « Et la cicatrice, elle va partir ? »",
+              "nombre": 1,
+              "options": [
+                { "texte": "Elle restera rouge quelques mois, puis elle va pâlir. Elle ne partira pas tout à fait.", "juste": true, "explication": "C'est exact, et elle ne sera pas déçue dans six mois." },
+                { "texte": "Elle va disparaître complètement.", "juste": false, "explication": "Faux : une cicatrice pâlit avec le temps, mais elle reste visible." },
+                { "texte": "Ça dépend de votre peau.", "juste": false, "explication": "Vrai, mais elle ne sait toujours pas à quoi s'attendre." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "mot_juste_cabinet_fievre",
+    "activite": "mot_juste_cabinet",
+    "titre": "La fièvre de Sami",
+    "contenu": {
+      "version": 1,
+      "accroche": "Sami a 39 °C. Son père n'a pas dormi de la nuit.",
+      "situation": "Tu remplaces le Dr Kaplan. Malik amène son fils Sami, 3 ans : 39 °C depuis hier soir et le nez qui coule. Tu l'as examiné : c'est un virus, rien d'inquiétant. Sami joue avec les cubes du cabinet. Malik, lui, n'a pas dormi.",
+      "decor": {
+        "cle": "cabinet",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "medecin" },
+          { "personnage": "malik_benamar", "place": "patient" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "Choisis chaque fois la phrase qui rassure Malik et lui dit quoi faire.",
+          "manches": [
+            {
+              "question": "Malik : « 39, c'est énorme, non ? »",
+              "nombre": 1,
+              "options": [
+                { "texte": "C'est une fièvre fréquente à son âge. Ce qui compte, c'est son état : il joue et il boit, c'est rassurant.", "juste": true, "explication": "Malik apprend à regarder son fils plutôt que le thermomètre." },
+                { "texte": "Oui, il faut la faire baisser à tout prix.", "juste": false, "explication": "La fièvre n'est pas dangereuse en soi : on la soigne pour le confort de Sami, et ce chiffre l'inquiète pour rien." },
+                { "texte": "Ne vous inquiétez pas, ce n'est rien.", "juste": false, "explication": "Il l'a senti brûlant toute la nuit : « rien » ne le rassure pas, et ne lui dit pas quoi surveiller." },
+                { "texte": "C'est une hyperthermie d'origine virale.", "juste": false, "explication": "Du jargon : Malik n'apprend rien sur l'état de son fils." }
+              ]
+            },
+            {
+              "question": "Malik : « Cette nuit, je le réveille pour lui donner son sirop ? »",
+              "nombre": 1,
+              "options": [
+                { "texte": "S'il dort, laissez-le dormir. Le sommeil lui fait du bien.", "juste": true, "explication": "Un enfant qui dort n'est pas gêné par sa fièvre : le réveiller pour le sirop n'apporte rien." },
+                { "texte": "Oui, toutes les six heures, même la nuit.", "juste": false, "explication": "On soigne la fièvre pour son confort, et un enfant qui dort est tranquille." },
+                { "texte": "Faites comme vous le sentez.", "juste": false, "explication": "Il te demande une consigne : le laisser décider seul l'inquiète davantage." }
+              ]
+            },
+            {
+              "question": "Malik : « À partir de quand je dois m'inquiéter ? »",
+              "nombre": 1,
+              "options": [
+                { "texte": "Si la fièvre dure plus de trois jours, revenez. S'il respire mal, devient très mou ou a des taches violettes, appelez le 15.", "juste": true, "explication": "Il repart avec des signes précis à surveiller, et sait quoi faire pour chacun." },
+                { "texte": "Si la fièvre dépasse 40 °C.", "juste": false, "explication": "Le chiffre seul dit peu de chose : c'est l'état de Sami qu'il faut surveiller." },
+                { "texte": "Au moindre doute, allez aux urgences.", "juste": false, "explication": "Trop vague : il ira au premier frisson, sans savoir ce qui compte." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "mot_juste_cabinet_toux",
+    "activite": "mot_juste_cabinet",
+    "titre": "La toux de Mme Kowalski",
+    "contenu": {
+      "version": 1,
+      "accroche": "La radio est normale. Mme Kowalski a lu le pire sur internet.",
+      "situation": "Tu fais ton stage d'interne chez le Dr Kaplan. Mme Kowalski, 71 ans, tousse depuis un mois, après un gros rhume. Sa radio des poumons est normale, et tu ne trouves rien d'inquiétant. Mais elle a lu sur internet que ça pouvait être grave.",
+      "decor": {
+        "cle": "cabinet",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "medecin" },
+          { "personnage": "irena_kowalski", "place": "patient" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "Choisis chaque fois la phrase qui rassure Mme Kowalski sans rien lui cacher.",
+          "manches": [
+            {
+              "question": "Mme Kowalski : « Alors, cette radio ? »",
+              "nombre": 1,
+              "options": [
+                { "texte": "Votre radio est normale. Vos poumons n'ont rien d'inquiétant.", "juste": true, "explication": "La réponse vient tout de suite, en mots simples, et c'est la vérité." },
+                { "texte": "Aucune opacité ni épanchement.", "juste": false, "explication": "Du jargon : elle entend des mots inquiétants sans savoir si c'est bon ou mauvais." },
+                { "texte": "La radio ne montre rien, mais une radio ne voit pas tout.", "juste": false, "explication": "Elle ne retiendra que la seconde moitié : tu l'inquiètes pour rien." },
+                { "texte": "Je vous l'avais dit, ce n'était rien.", "juste": false, "explication": "Elle s'est inquiétée, et tu le lui reproches : la prochaine fois, elle hésitera à venir." }
+              ]
+            },
+            {
+              "question": "Mme Kowalski : « Mais alors, pourquoi je tousse encore ? »",
+              "nombre": 1,
+              "options": [
+                { "texte": "Après un gros rhume, les bronches restent irritées un moment. La toux peut durer plusieurs semaines.", "juste": true, "explication": "Elle comprend d'où vient sa toux, et pourquoi elle dure." },
+                { "texte": "C'est une toux post-infectieuse.", "juste": false, "explication": "Le bon diagnostic, dit en jargon : elle ne comprend pas pourquoi elle tousse encore." },
+                { "texte": "C'est sûrement l'âge.", "juste": false, "explication": "Faux et blessant : sa toux vient de son rhume." }
+              ]
+            },
+            {
+              "question": "Mme Kowalski : « Et si elle ne passe pas ? »",
+              "nombre": 1,
+              "options": [
+                { "texte": "Si vous toussez encore dans un mois, ou si vous avez de la fièvre ou du sang en toussant, revenez me voir.", "juste": true, "explication": "Elle repart avec une date et des signes précis, et n'a plus à guetter chaque quinte." },
+                { "texte": "Elle finira par passer, ne vous en faites pas.", "juste": false, "explication": "Elle n'a aucun repère : si la toux dure, elle ne saura pas quand revenir." },
+                { "texte": "On fera un scanner, pour être sûrs.", "juste": false, "explication": "Inutile à ce stade, et elle croira qu'on cherche quelque chose de grave." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "visite_impressionnistes",
+    "activite": "visite",
+    "titre": "La salle des impressionnistes",
+    "contenu": {
+      "version": 1,
+      "accroche": "Avant tes premiers groupes, M. Lenoir veut te voir guider.",
+      "situation": "Avant de te confier ses groupes, M. Lenoir, le conservateur, te fait passer une visite d'essai dans la salle des impressionnistes. Il tire au sort l'œuvre, le groupe que tu guides et l'imprévu qui t'attend.",
+      "decor": {
+        "cle": "musee",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "guide" },
+          { "personnage": "guide_musee", "place": "visiteur1" },
+          { "personnage": "q2c_bouvier", "place": "gardien" },
+          { "personnage": "fontaine", "place": "visiteur3" },
+          { "personnage": "leo", "place": "visiteur4" },
+          { "personnage": "amel_fac", "place": "visiteur5" },
+          { "personnage": "diop", "place": "visiteur6" }
+        ],
+        "vue": "groupe"
+      },
+      "etapes": [
+        {
+          "mecanique": "raconter",
+          "consigne": "Présente l'œuvre tirée à ton groupe et fais face à l'imprévu. Marque une pause avant ta dernière phrase.",
+          "cartes": [
+            {
+              "genre": "L'œuvre",
+              "options": [
+                "Impression, soleil levant, de Monet, le tableau qui a donné son nom aux impressionnistes",
+                "Les Raboteurs de parquet, de Caillebotte, refusé au Salon de 1875",
+                "La Gare Saint-Lazare, de Monet, une gare noyée de vapeur, en 1877",
+                "Bal du moulin de la Galette, de Renoir, un dimanche à Montmartre, en 1876",
+                "La Classe de danse, de Degas, une leçon de danse à l'Opéra"
+              ]
+            },
+            {
+              "genre": "Ton groupe",
+              "options": [
+                "Une classe de CM2",
+                "Des retraités venus en car",
+                "Une famille et son ado rivé à son téléphone",
+                "Des étudiants des Beaux-Arts",
+                "Des touristes qui parlent peu le français"
+              ]
+            },
+            {
+              "genre": "L'imprévu",
+              "options": [
+                "Un visiteur demande si c'est l'original",
+                "La gardienne annonce la fermeture dans dix minutes",
+                "Quelqu'un dit qu'un enfant ferait pareil",
+                "L'alarme sonne : un visiteur s'est trop approché",
+                "Un visiteur te corrige sur une date"
+              ]
+            }
+          ],
+          "duree_s": 90,
+          "pause_finale": true,
+          "conseil": "Ta première phrase décrit ce qu'on voit sur la toile : le groupe lève les yeux avec toi."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "visite_sculptures",
+    "activite": "visite",
+    "titre": "Les Journées du patrimoine",
+    "contenu": {
+      "version": 1,
+      "accroche": "Le musée est gratuit ce week-end, et tout le quartier vient voir les sculptures.",
+      "situation": "Pendant les Journées européennes du patrimoine, l'entrée du musée est gratuite et la salle des sculptures ne désemplit pas. M. Lenoir te confie un groupe toutes les demi-heures. Le prochain t'attend déjà.",
+      "decor": {
+        "cle": "musee",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "guide" },
+          { "personnage": "q2c_bouvier", "place": "gardien" },
+          { "personnage": "michel_lacombe", "place": "visiteur2" },
+          { "personnage": "sarah", "place": "visiteur3" },
+          { "personnage": "moussa_fac", "place": "visiteur4" },
+          { "personnage": "irena_kowalski", "place": "visiteur5" },
+          { "personnage": "mamadou", "place": "visiteur6" },
+          { "personnage": "guide_musee", "place": "visiteur8" }
+        ],
+        "vue": "groupe"
+      },
+      "etapes": [
+        {
+          "mecanique": "raconter",
+          "consigne": "Fais vivre la sculpture tirée à ton groupe, malgré l'imprévu. Marque une pause avant ta dernière phrase.",
+          "cartes": [
+            {
+              "genre": "La sculpture",
+              "options": [
+                "Le Penseur, de Rodin, qui devait d'abord représenter le poète Dante",
+                "La Vénus de Milo, dont les bras n'ont jamais été retrouvés",
+                "La Victoire de Samothrace, découverte en morceaux en 1863",
+                "La Petite Danseuse de quatorze ans, de Degas, avec un vrai tutu en tissu",
+                "Les Bourgeois de Calais, de Rodin, six hommes prêts à mourir pour leur ville"
+              ]
+            },
+            {
+              "genre": "Ton groupe",
+              "options": [
+                "Des collégiens en sortie de fin d'année",
+                "Le club de lecture du quartier",
+                "Un couple qui fête ses cinquante ans de mariage",
+                "Des sculpteurs amateurs",
+                "Des collègues en sortie d'équipe"
+              ]
+            },
+            {
+              "genre": "L'imprévu",
+              "options": [
+                "Un enfant tend la main pour toucher",
+                "Un téléphone sonne au milieu de ta phrase",
+                "Quelqu'un demande combien elle vaut",
+                "Le groupe d'à côté parle très fort",
+                "Un flash crépite derrière toi"
+              ]
+            }
+          ],
+          "duree_s": 90,
+          "pause_finale": true,
+          "conseil": "Fais faire au groupe le tour de la sculpture, et dis ce qu'on découvre de chaque côté."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "visite_portraits",
+    "activite": "visite",
+    "titre": "La Nuit des musées",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton premier groupe de la Nuit des musées se forme devant les portraits.",
+      "situation": "Samedi soir, pour la Nuit européenne des musées, le musée ouvre gratuitement jusqu'à minuit. M. Lenoir t'a confié la galerie des portraits, et les groupes se suivent.",
+      "decor": {
+        "cle": "musee",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "guide" },
+          { "personnage": "q2c_bouvier", "place": "gardien" },
+          { "personnage": "jade_tran", "place": "visiteur2" },
+          { "personnage": "linh_fac", "place": "visiteur3" },
+          { "personnage": "malik_benamar", "place": "visiteur4" },
+          { "personnage": "lin", "place": "visiteur5" },
+          { "personnage": "thomas", "place": "visiteur6" }
+        ],
+        "vue": "groupe"
+      },
+      "etapes": [
+        {
+          "mecanique": "raconter",
+          "consigne": "Fais découvrir le portrait tiré à ton groupe, imprévu compris. Marque une pause avant ta dernière phrase.",
+          "cartes": [
+            {
+              "genre": "Le portrait",
+              "options": [
+                "La Joconde, de Léonard de Vinci, volée en 1911 et retrouvée en 1913",
+                "La Jeune Fille à la perle, de Vermeer, dont personne ne sait qui elle est",
+                "L'Autoportrait à l'oreille bandée, de Van Gogh, peint en 1889",
+                "Les Ménines, de Velázquez, où le peintre s'est représenté au travail",
+                "Madame Récamier, de David, un portrait resté inachevé"
+              ]
+            },
+            {
+              "genre": "Ton groupe",
+              "options": [
+                "Des lycéens en option arts plastiques",
+                "Des grands-parents et leurs petits-enfants",
+                "Des amis venus fêter un anniversaire",
+                "Des photographes amateurs",
+                "Des infirmières qui sortent de leur garde"
+              ]
+            },
+            {
+              "genre": "L'imprévu",
+              "options": [
+                "Un enfant imite la pose du portrait",
+                "Un visiteur te pose une question dont tu ignores la réponse",
+                "La gardienne demande au groupe de reculer d'un pas",
+                "Une visiteuse trouve que le visage la met mal à l'aise",
+                "Tout le groupe sort son téléphone pour une photo"
+              ]
+            }
+          ],
+          "duree_s": 90,
+          "pause_finale": true,
+          "conseil": "Fais d'abord remarquer le regard du portrait : c'est ce que le groupe croise en premier."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "visite_histoire",
+    "activite": "visite",
+    "titre": "Les tableaux d'histoire",
+    "contenu": {
+      "version": 1,
+      "accroche": "La guide de 15 h est malade. Son groupe t'attend déjà.",
+      "situation": "14 h 55. La guide qui devait faire la visite des tableaux d'histoire est malade. M. Lenoir te confie son groupe au pied levé. Les visiteurs sont déjà rassemblés devant toi.",
+      "decor": {
+        "cle": "musee",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "guide" },
+          { "personnage": "guide_musee", "place": "visiteur1" },
+          { "personnage": "q2c_bouvier", "place": "gardien" },
+          { "personnage": "yanis_belaid", "place": "visiteur2" },
+          { "personnage": "nadege_kabongo", "place": "visiteur3" },
+          { "personnage": "okafor", "place": "visiteur4" },
+          { "personnage": "giulia_esposito", "place": "visiteur5" }
+        ],
+        "vue": "groupe"
+      },
+      "etapes": [
+        {
+          "mecanique": "raconter",
+          "consigne": "Raconte au groupe l'histoire du tableau tiré, malgré l'imprévu. Marque une pause avant ta dernière phrase.",
+          "cartes": [
+            {
+              "genre": "Le tableau",
+              "options": [
+                "La Liberté guidant le peuple, de Delacroix, sur les journées de juillet 1830",
+                "Le Radeau de la Méduse, de Géricault, d'après un vrai naufrage, en 1816",
+                "Le Sacre de Napoléon, de David, près de dix mètres de large",
+                "Les Glaneuses, de Millet, trois paysannes qui ramassent les épis oubliés",
+                "Le Tres de Mayo, de Goya, des civils fusillés à Madrid en 1808"
+              ]
+            },
+            {
+              "genre": "Ton groupe",
+              "options": [
+                "Une classe de troisième",
+                "L'association d'histoire du quartier",
+                "Des étudiants étrangers en échange",
+                "Une famille avec deux enfants de six et neuf ans",
+                "Des amis qui ne vont jamais au musée"
+              ]
+            },
+            {
+              "genre": "L'imprévu",
+              "options": [
+                "Quelqu'un demande si ça s'est vraiment passé comme ça",
+                "Ton micro de guide tombe en panne",
+                "Un visiteur conteste ta version de l'histoire",
+                "Un autre groupe entre dans la salle",
+                "Quelqu'un demande combien de temps il a fallu pour le peindre"
+              ]
+            }
+          ],
+          "duree_s": 90,
+          "pause_finale": true,
+          "conseil": "Raconte d'abord ce qui s'est passé ce jour-là, puis montre où on le voit sur la toile."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "oeuvre_minute_nocturne",
+    "activite": "oeuvre_minute",
+    "titre": "La nocturne du jeudi",
+    "contenu": {
+      "version": 1,
+      "accroche": "Les visiteurs du soir passent vite. Arrête-les devant une œuvre.",
+      "situation": "Le jeudi, le musée ferme à 21 h. Les visiteurs du soir sortent du travail et traversent les salles sans s'arrêter. M. Lenoir te place devant une œuvre : tu as une minute pour qu'un groupe la regarde vraiment.",
+      "decor": {
+        "cle": "musee",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "guide" },
+          { "personnage": "karim", "place": "visiteur2" },
+          { "personnage": "nadia", "place": "visiteur3" },
+          { "personnage": "mansouri", "place": "visiteur4" },
+          { "personnage": "thomas", "place": "visiteur5" },
+          { "personnage": "guide_musee", "place": "visiteur8" }
+        ],
+        "vue": "groupe"
+      },
+      "etapes": [
+        {
+          "mecanique": "improviser",
+          "consigne": "Donne envie de regarder l'œuvre tirée : ce qu'on voit, un détail, une histoire vraie.",
+          "sujets": [
+            "La Joconde, de Léonard de Vinci, commencée vers 1503",
+            "La Nuit étoilée, de Van Gogh, 1889",
+            "La Liberté guidant le peuple, de Delacroix, 1830",
+            "La Grande Vague de Kanagawa, de Hokusai, vers 1831",
+            "Le Radeau de la Méduse, de Géricault, 1819",
+            "La Jeune Fille à la perle, de Vermeer, vers 1665",
+            "Le Penseur, de Rodin",
+            "Les Glaneuses, de Millet, 1857"
+          ],
+          "preparation_s": 15,
+          "duree_s": 60,
+          "structure": false,
+          "attendu": [
+            { "cle": "regard", "description": "La personne décrit ce que l'on voit en premier en regardant l'œuvre." },
+            { "cle": "detail", "description": "Elle montre un détail précis de l'œuvre que le groupe pourrait manquer." },
+            { "cle": "invitation", "description": "Elle finit en invitant le groupe à s'approcher ou à regarder de plus près." }
+          ],
+          "conseil": "Ta première phrase décrit ce qu'on voit. La date et le nom du peintre peuvent attendre."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "oeuvre_minute_sans_magnifique",
+    "activite": "oeuvre_minute",
+    "titre": "Sans dire « magnifique »",
+    "contenu": {
+      "version": 1,
+      "accroche": "M. Lenoir t'interdit « magnifique » et « chef-d'œuvre » pour toute la visite.",
+      "situation": "À ta dernière visite, M. Lenoir a compté sept « magnifique » et trois « chef-d'œuvre ». Aujourd'hui, il te les interdit, avec « incroyable » et « génie ». Il tire l'œuvre que tu présentes au groupe du matin.",
+      "decor": {
+        "cle": "musee",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "guide" },
+          { "personnage": "guide_musee", "place": "visiteur1" },
+          { "personnage": "q2c_bouvier", "place": "gardien" },
+          { "personnage": "fontaine", "place": "visiteur2" },
+          { "personnage": "michel_lacombe", "place": "visiteur3" },
+          { "personnage": "irena_kowalski", "place": "visiteur4" }
+        ],
+        "vue": "groupe"
+      },
+      "etapes": [
+        {
+          "mecanique": "improviser",
+          "consigne": "Fais aimer l'œuvre tirée sans dire « magnifique », « chef-d'œuvre », « incroyable » ni « génie ».",
+          "sujets": [
+            "Les Coquelicots, de Monet, 1873",
+            "La Petite Danseuse de quatorze ans, de Degas",
+            "Le Déjeuner des canotiers, de Renoir, 1881",
+            "La Victoire de Samothrace, découverte en 1863",
+            "Le Baiser, de Rodin",
+            "Bal du moulin de la Galette, de Renoir, 1876",
+            "La Tour de Babel, de Bruegel l'Ancien, 1563",
+            "La Laitière, de Vermeer, vers 1658"
+          ],
+          "preparation_s": 15,
+          "duree_s": 60,
+          "structure": false,
+          "interdits": ["magnifique", "chef-d'œuvre", "incroyable", "génie", "sublime"],
+          "attendu": [
+            { "cle": "precis", "description": "La personne décrit un élément concret de l'œuvre : une couleur, une matière, un geste, une taille." },
+            { "cle": "detail", "description": "Elle montre un détail que le groupe peut chercher des yeux." }
+          ],
+          "conseil": "Quand « magnifique » arrive, dis à la place ce qui te l'a fait penser : une couleur, un geste."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "oeuvre_minute_cm1",
+    "activite": "oeuvre_minute",
+    "titre": "La classe de Mme Roussel",
+    "contenu": {
+      "version": 1,
+      "accroche": "Mme Roussel amène sa classe de CM1. À toi de leur montrer une œuvre.",
+      "situation": "Mme Roussel amène sa classe de CM1 au musée. Ses élèves ont neuf ans et, d'après elle, décrochent au bout d'une minute. M. Lenoir tire l'œuvre que tu leur présentes.",
+      "decor": {
+        "cle": "musee",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "guide" },
+          { "personnage": "maitresse", "place": "visiteur1" },
+          { "personnage": "q2c_bouvier", "place": "gardien" },
+          { "personnage": "guide_musee", "place": "visiteur8" }
+        ],
+        "vue": "groupe"
+      },
+      "etapes": [
+        {
+          "mecanique": "improviser",
+          "consigne": "Présente l'œuvre à des enfants de neuf ans : commence par une question, garde des mots simples.",
+          "sujets": [
+            "Le Cri, d'Edvard Munch, 1893",
+            "La Grande Vague de Kanagawa, de Hokusai, vers 1831",
+            "La Chambre, de Van Gogh, peinte à Arles en 1888",
+            "Le Rêve, du Douanier Rousseau, 1910",
+            "Les Tournesols, de Van Gogh, 1888",
+            "L'Été, d'Arcimboldo, un visage fait de fruits et de légumes",
+            "Les Joueurs de cartes, de Cézanne",
+            "La Petite Danseuse de quatorze ans, de Degas"
+          ],
+          "preparation_s": 15,
+          "duree_s": 60,
+          "structure": false,
+          "attendu": [
+            { "cle": "question", "description": "La personne commence par poser une question aux enfants sur ce qu'ils voient." },
+            { "cle": "chercher", "description": "Elle donne aux enfants un détail précis à chercher dans l'œuvre." },
+            { "cle": "histoire", "description": "Elle raconte un fait vrai sur l'œuvre ou sur l'artiste, avec des mots d'enfant." }
+          ],
+          "conseil": "Ouvre sur « Qu'est-ce que vous voyez en premier ? », puis réponds avec un détail à chercher."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "oeuvre_minute_video",
+    "activite": "oeuvre_minute",
+    "titre": "La vidéo du dimanche",
+    "contenu": {
+      "version": 1,
+      "accroche": "Cette semaine, c'est toi qui présentes l'œuvre du dimanche, en vidéo.",
+      "situation": "Chaque dimanche, le musée publie une vidéo d'une minute sur une œuvre. Cette semaine, M. Lenoir te filme. Il tire l'œuvre, te laisse vingt secondes pour trouver ton plan, puis lance l'enregistrement.",
+      "decor": {
+        "cle": "musee",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "guide" },
+          { "personnage": "guide_musee", "place": "visiteur1" },
+          { "personnage": "q2c_bouvier", "place": "gardien" }
+        ],
+        "vue": "guide"
+      },
+      "etapes": [
+        {
+          "mecanique": "improviser",
+          "consigne": "Annonce ton plan en une phrase, puis suis-le jusqu'à la dernière seconde.",
+          "sujets": [
+            "Les Raboteurs de parquet, de Caillebotte, 1875",
+            "Le Sacre de Napoléon, de David",
+            "Les Ménines, de Velázquez, 1656",
+            "L'Angélus, de Millet",
+            "Le Fifre, de Manet, 1866",
+            "Un dimanche après-midi à l'île de la Grande Jatte, de Seurat",
+            "La Vénus de Milo, découverte sur l'île de Milos en 1820",
+            "Les Bourgeois de Calais, de Rodin"
+          ],
+          "preparation_s": 20,
+          "duree_s": 60,
+          "structure": true,
+          "attendu": [
+            { "cle": "plan", "description": "La personne annonce dès le début ce qu'elle va montrer, en deux ou trois temps." },
+            { "cle": "fait", "description": "Elle raconte un fait sur la création de l'œuvre ou sur son histoire." },
+            { "cle": "raison", "description": "Elle termine en donnant une raison d'aller voir l'œuvre." }
+          ],
+          "conseil": "Commence par ce qui étonne dans l'œuvre. La date viendra après."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "memoire_musee_parcours",
+    "activite": "memoire_musee",
+    "titre": "Le parcours du dimanche",
+    "contenu": {
+      "version": 1,
+      "accroche": "Dimanche, tu guides le groupe à travers six salles, sans fiche.",
+      "situation": "Dimanche matin, tu mènes la visite générale du musée, de l'Antiquité à aujourd'hui. M. Lenoir te montre le parcours une seule fois, puis range sa feuille.",
+      "decor": {
+        "cle": "musee",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "guide" },
+          { "personnage": "guide_musee", "place": "visiteur1" },
+          { "personnage": "q2c_bouvier", "place": "gardien" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "memoire",
+          "consigne": "Retiens le parcours, puis retrouve les salles dans l'ordre.",
+          "titre_plan": "Ta visite du dimanche",
+          "points": [
+            "Le hall : présente-toi et annonce une heure de visite",
+            "L'Égypte : le sarcophage peint",
+            "La Grèce : les vases à figures noires",
+            "Le Moyen Âge : les vitraux",
+            "Le XIXe siècle : les impressionnistes",
+            "Le jardin : les questions, puis au revoir"
+          ],
+          "leurres": ["La Renaissance : les portraits italiens", "La boutique : les cartes postales", "Le Japon : les estampes"],
+          "secondes": 18
+        }
+      ]
+    }
+  },
+  {
+    "cle": "memoire_musee_methode",
+    "activite": "memoire_musee",
+    "titre": "La méthode de M. Lenoir",
+    "contenu": {
+      "version": 1,
+      "accroche": "M. Lenoir t'apprend sa façon de présenter une œuvre. Retiens-la.",
+      "situation": "Depuis trente ans, M. Lenoir présente chaque œuvre de la même façon, en cinq temps. Il te les dit une fois, juste avant que tu guides ton premier groupe.",
+      "decor": {
+        "cle": "musee",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "guide" },
+          { "personnage": "guide_musee", "place": "visiteur1" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "memoire",
+          "consigne": "Retiens la méthode de M. Lenoir, puis remets les cinq temps dans l'ordre.",
+          "titre_plan": "Présenter une œuvre",
+          "points": [
+            "Laisse le groupe regarder en silence",
+            "Demande ce qu'ils voient en premier",
+            "Montre un détail que personne n'a vu",
+            "Raconte une histoire vraie sur l'œuvre",
+            "Finis sur une question au groupe"
+          ],
+          "leurres": ["Lis le cartel à voix haute", "Donne les dates de l'artiste", "Compare avec l'œuvre voisine"],
+          "secondes": 15
+        }
+      ]
+    }
+  },
+  {
+    "cle": "memoire_musee_joconde",
+    "activite": "memoire_musee",
+    "titre": "Le vol de la Joconde",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ce soir, tu racontes le vol de la Joconde sans tes notes.",
+      "situation": "Ce soir, tu racontes à un groupe d'adultes le vol de la Joconde, en 1911. Tu relis ton plan une dernière fois avant d'entrer dans la salle.",
+      "decor": {
+        "cle": "musee",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "guide" },
+          { "personnage": "guide_musee", "place": "visiteur1" },
+          { "personnage": "q2c_bouvier", "place": "gardien" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "memoire",
+          "consigne": "Retiens ton plan, puis retrouve les étapes de l'histoire dans l'ordre.",
+          "titre_plan": "Le vol de la Joconde",
+          "points": [
+            "Un lundi d'août 1911, jour de fermeture, la Joconde disparaît",
+            "Le voleur, Vincenzo Peruggia, avait travaillé au Louvre",
+            "Il cache le tableau chez lui, à Paris, pendant plus de deux ans",
+            "En 1913, il tente de le vendre à un marchand de Florence",
+            "Il est arrêté, et la Joconde revient au Louvre en 1914"
+          ],
+          "leurres": ["Le Louvre ferme une semaine pour l'enquête", "Le poète Apollinaire est arrêté, puis relâché"],
+          "secondes": 18
+        }
+      ]
+    }
+  },
+  {
+    "cle": "memoire_musee_vernissage",
+    "activite": "memoire_musee",
+    "titre": "Le discours du vernissage",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu prononces le discours d'ouverture de l'exposition Berthe Morisot.",
+      "situation": "Ce soir, le musée inaugure son exposition Berthe Morisot, avec des tableaux prêtés par d'autres musées. M. Lenoir te laisse le discours d'ouverture, cinq minutes devant les invités. Tu le connais, et tu parles sans notes.",
+      "decor": {
+        "cle": "musee",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "guide" },
+          { "personnage": "guide_musee", "place": "visiteur1" },
+          { "personnage": "maire", "place": "visiteur2" },
+          { "personnage": "journaliste", "place": "visiteur3" },
+          { "personnage": "q2c_bouvier", "place": "gardien" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "memoire",
+          "consigne": "Retiens le plan de ton discours, puis remets-le dans l'ordre.",
+          "titre_plan": "Ton discours d'ouverture",
+          "points": [
+            "Souhaite la bienvenue aux invités",
+            "Remercie les musées qui prêtent leurs tableaux",
+            "Présente Berthe Morisot, seule femme de la première exposition impressionniste",
+            "Annonce le tableau à ne pas manquer : Le Berceau",
+            "Invite chacun à entrer dans les salles"
+          ],
+          "leurres": ["Lis la liste des tableaux exposés", "Raconte la construction du musée", "Présente l'équipe de nuit"],
+          "secondes": 16
+        }
+      ]
+    }
+  },
+  {
+    "cle": "memoire_musee_claudel",
+    "activite": "memoire_musee",
+    "titre": "La salle Camille Claudel",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu racontes la vie de Camille Claudel, une sculpture après l'autre.",
+      "situation": "Tu guides un atelier de sculpture amateur dans la salle Camille Claudel. Tu racontes sa vie dans l'ordre, une œuvre après l'autre. Avant que le groupe arrive, tu relis ton plan.",
+      "decor": {
+        "cle": "musee",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "guide" },
+          { "personnage": "henri_wojcik", "place": "visiteur2" },
+          { "personnage": "brocanteuse", "place": "visiteur3" },
+          { "personnage": "lea", "place": "visiteur4" },
+          { "personnage": "guide_musee", "place": "visiteur8" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "memoire",
+          "consigne": "Retiens ton plan, puis retrouve les étapes de sa vie dans l'ordre.",
+          "titre_plan": "Camille Claudel, dans l'ordre",
+          "points": [
+            "Adolescente, à Nogent-sur-Seine, elle sculpte déjà",
+            "À Paris, elle devient l'élève puis l'assistante de Rodin",
+            "La Valse : deux danseurs emportés par le mouvement",
+            "L'Âge mûr, souvent lu comme sa rupture avec Rodin",
+            "1913 : elle est internée et ne sculptera plus"
+          ],
+          "leurres": ["La Petite Châtelaine : le portrait d'une fillette", "Les Causeuses : quatre femmes qui se parlent"],
+          "secondes": 18
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tri_musee_radeau",
+    "activite": "tri_musee",
+    "titre": "Le Radeau de la Méduse",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu sais tout du Radeau de la Méduse. Garde ce qui aide à le regarder.",
+      "situation": "Demain, tu présentes Le Radeau de la Méduse à un groupe, en cinq minutes. Tu as noté tout ce que tu sais sur le tableau. Avant de partir, tu tries tes notes.",
+      "decor": {
+        "cle": "musee",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "guide" },
+          { "personnage": "guide_musee", "place": "visiteur1" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "tri",
+          "consigne": "Range chaque note : aide-t-elle le groupe à comprendre le tableau, ou l'encombre-t-elle ?",
+          "categories": [
+            { "cle": "eclaire", "nom": "Aide à comprendre" },
+            { "cle": "encombre", "nom": "Encombre" }
+          ],
+          "elements": [
+            { "texte": "Le tableau montre les survivants d'un vrai naufrage, en 1816.", "categorie": "eclaire" },
+            { "texte": "Au loin, un minuscule bateau : celui qui finira par les sauver.", "categorie": "eclaire", "explication": "Ce point à l'horizon explique l'homme qui agite un tissu, au sommet du radeau." },
+            { "texte": "Géricault a interrogé des survivants pour peindre la scène.", "categorie": "eclaire", "explication": "Le groupe comprend que la scène est fidèle à ce qu'ils ont vécu." },
+            { "texte": "Les corps forment une pyramide qui monte vers l'homme au tissu.", "categorie": "eclaire" },
+            { "texte": "Géricault est né à Rouen, en 1791.", "categorie": "encombre", "explication": "C'est vrai, et ça ne dit rien de ce que montre le tableau." },
+            { "texte": "Le tableau a été exposé au Salon de 1819.", "categorie": "encombre", "explication": "Une date de plus, qui n'aide pas à regarder la toile." },
+            { "texte": "Tu préfères les tableaux de Delacroix.", "categorie": "encombre", "explication": "Ton goût ne dit rien de ce tableau-ci." },
+            { "texte": "La boutique vend des cartes postales du tableau.", "categorie": "encombre" }
+          ],
+          "max_erreurs": 1
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tri_musee_joconde",
+    "activite": "tri_musee",
+    "titre": "Ce qu'on voit de la Joconde",
+    "contenu": {
+      "version": 1,
+      "accroche": "Sépare ce que le groupe voit de la Joconde et ce que tu dois lui apprendre.",
+      "situation": "Tu prépares ta présentation de la Joconde. M. Lenoir te conseille de commencer par ce que le groupe voit de ses yeux, et de garder pour après ce qu'il ne peut pas deviner.",
+      "decor": {
+        "cle": "musee",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "guide" },
+          { "personnage": "guide_musee", "place": "visiteur1" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "tri",
+          "consigne": "Range chaque note : le groupe peut-il le voir, ou faut-il le lui apprendre ?",
+          "categories": [
+            { "cle": "voit", "nom": "Ça se voit" },
+            { "cle": "sait", "nom": "Ça s'apprend" }
+          ],
+          "elements": [
+            { "texte": "Elle sourit à peine, au coin des lèvres.", "categorie": "voit" },
+            { "texte": "Derrière elle, un paysage avec une route et un pont.", "categorie": "voit" },
+            { "texte": "Ses mains sont posées l'une sur l'autre.", "categorie": "voit" },
+            { "texte": "Elle n'a ni sourcils ni cils.", "categorie": "voit", "explication": "Ça se voit, et peu de visiteurs le remarquent : c'est un détail à montrer." },
+            { "texte": "Léonard de Vinci l'a gardée avec lui jusqu'à sa mort.", "categorie": "sait" },
+            { "texte": "Elle a été volée en 1911.", "categorie": "sait" },
+            { "texte": "Elle s'appelait Lisa Gherardini, épouse d'un marchand de Florence.", "categorie": "sait", "explication": "Rien sur la toile ne donne son nom : c'est à toi de le dire." },
+            { "texte": "Le tableau est peint sur du bois de peuplier.", "categorie": "sait", "explication": "De face, on ne le voit pas : c'est un fait que tu apprends au groupe." }
+          ],
+          "max_erreurs": 1
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tri_musee_liberte",
+    "activite": "tri_musee",
+    "titre": "La Liberté guidant le peuple",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu as trop de notes sur Delacroix pour une classe de première.",
+      "situation": "Une classe de première étudie les révolutions du XIXe siècle. M. Kerbrat, leur professeur, t'a demandé dix minutes devant La Liberté guidant le peuple. Tu gardes les notes qui aident les élèves à lire le tableau.",
+      "decor": {
+        "cle": "musee",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "guide" },
+          { "personnage": "kerbrat", "place": "visiteur1" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "tri",
+          "consigne": "Range chaque note : aide-t-elle les élèves à comprendre le tableau, ou les encombre-t-elle ?",
+          "categories": [
+            { "cle": "eclaire", "nom": "Aide à comprendre" },
+            { "cle": "encombre", "nom": "Encombre" }
+          ],
+          "elements": [
+            { "texte": "Le tableau montre les Trois Glorieuses, trois jours de révolte à Paris en juillet 1830.", "categorie": "eclaire" },
+            { "texte": "La femme au drapeau n'a jamais existé : elle représente la Liberté.", "categorie": "eclaire" },
+            { "texte": "Au fond, à droite, on aperçoit les tours de Notre-Dame.", "categorie": "eclaire", "explication": "Ce détail situe la scène en plein Paris." },
+            { "texte": "L'homme au chapeau haut de forme et l'ouvrier se battent côte à côte.", "categorie": "eclaire", "explication": "Ils montrent que bourgeois et ouvriers ont fait cette révolution ensemble." },
+            { "texte": "Delacroix écrit à son frère : s'il n'a pas vaincu pour la patrie, il peindra pour elle.", "categorie": "eclaire", "explication": "Cette lettre dit pourquoi il a peint le tableau." },
+            { "texte": "Le tableau figurait sur les anciens billets de 100 francs.", "categorie": "encombre", "explication": "Une anecdote amusante, qui ne dit rien de ce que montre le tableau." },
+            { "texte": "Delacroix est né en 1798.", "categorie": "encombre" },
+            { "texte": "Tu as recopié la liste des autres tableaux de Delacroix.", "categorie": "encombre" }
+          ],
+          "max_erreurs": 1
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tri_musee_vague",
+    "activite": "tri_musee",
+    "titre": "La Grande Vague",
+    "contenu": {
+      "version": 1,
+      "accroche": "Range tes notes sur la Grande Vague de Hokusai en trois tas.",
+      "situation": "Le musée expose des estampes japonaises, et tu présentes La Grande Vague de Kanagawa, de Hokusai. Tu ranges tes notes en trois tas : ce qu'on voit, comment l'estampe a été faite, et ce que tu laisses de côté.",
+      "decor": {
+        "cle": "musee",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "guide" },
+          { "personnage": "guide_musee", "place": "visiteur1" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "tri",
+          "consigne": "Range chaque note dans son tas.",
+          "categories": [
+            { "cle": "voit", "nom": "Ce qu'on voit" },
+            { "cle": "fabrication", "nom": "Comment elle est faite" },
+            { "cle": "cote", "nom": "À laisser de côté" }
+          ],
+          "elements": [
+            { "texte": "Le mont Fuji, tout petit, au creux de la vague.", "categorie": "voit" },
+            { "texte": "Trois barques de pêcheurs prises dans la vague.", "categorie": "voit" },
+            { "texte": "L'écume se termine en griffes.", "categorie": "voit" },
+            { "texte": "C'est une gravure sur bois, imprimée à des milliers d'exemplaires.", "categorie": "fabrication" },
+            { "texte": "Chaque couleur demande sa propre planche de bois.", "categorie": "fabrication" },
+            { "texte": "Hokusai a utilisé le bleu de Prusse, une couleur alors nouvelle au Japon.", "categorie": "fabrication", "explication": "C'est un choix de matière : il dit comment l'estampe a été faite." },
+            { "texte": "Hokusai a changé de nom une trentaine de fois.", "categorie": "cote", "explication": "Une anecdote sur l'artiste, qui n'aide pas à regarder l'estampe." },
+            { "texte": "Tu as une affiche de la Vague dans ta cuisine.", "categorie": "cote" },
+            { "texte": "Hokusai est mort en 1849.", "categorie": "cote" }
+          ],
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tri_musee_bourgeois",
+    "activite": "tri_musee",
+    "titre": "Les Bourgeois de Calais",
+    "contenu": {
+      "version": 1,
+      "accroche": "Trie tes notes sur Les Bourgeois de Calais avant l'arrivée du groupe.",
+      "situation": "L'association d'histoire du quartier vient voir Les Bourgeois de Calais, de Rodin. Ses membres connaissent le siège de 1347, moins la sculpture. Tu ranges tes notes : ce qu'on voit, l'histoire, et ce que tu laisses de côté.",
+      "decor": {
+        "cle": "musee",
+        "options": {},
+        "distribution": [
+          { "personnage": "toi", "place": "guide" },
+          { "personnage": "habitant", "place": "visiteur2" },
+          { "personnage": "michel_lacombe", "place": "visiteur3" },
+          { "personnage": "guide_musee", "place": "visiteur8" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "tri",
+          "consigne": "Range chaque note dans son tas.",
+          "categories": [
+            { "cle": "voit", "nom": "Ce qu'on voit" },
+            { "cle": "histoire", "nom": "L'histoire de 1347" },
+            { "cle": "cote", "nom": "À laisser de côté" }
+          ],
+          "elements": [
+            { "texte": "Six hommes pieds nus, la corde au cou.", "categorie": "voit" },
+            { "texte": "L'un se prend la tête dans les mains, un autre tient la clé de la ville.", "categorie": "voit" },
+            { "texte": "Leurs mains et leurs pieds sont plus grands que nature.", "categorie": "voit", "explication": "Ça se voit de près : Rodin les a agrandis pour que les gestes parlent." },
+            { "texte": "En 1347, le roi d'Angleterre assiège Calais depuis près d'un an.", "categorie": "histoire" },
+            { "texte": "Il exige que six notables lui apportent les clés, prêts à mourir.", "categorie": "histoire" },
+            { "texte": "La reine d'Angleterre obtient leur grâce.", "categorie": "histoire" },
+            { "texte": "Rodin est mort en 1917.", "categorie": "cote" },
+            { "texte": "Il en existe douze exemplaires en bronze dans le monde.", "categorie": "cote", "explication": "C'est vrai, et ça ne change rien à ce que le groupe regarde." }
+          ],
+          "max_erreurs": 1
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,4710 @@
+[
+  {
+    "cle": "tac_tribunal_garage",
+    "activite": "tac_tribunal",
+    "titre": "Le devis du garage",
+    "contenu": {
+      "version": 1,
+      "accroche": "850 € de travaux jamais acceptés, et une voiture retenue. Rétor cherche la faille.",
+      "situation": "Mme Lefèvre a payé les 600 € du devis pour changer ses freins. Le garage lui réclame 850 € de plus pour des travaux qu'elle n'a jamais acceptés, et garde sa voiture. Tu la défends au tribunal de proximité, face à Rétor.",
+      "decor": {
+        "cle": "tribunal",
+        "options": {},
+        "distribution": [
+          {
+            "personnage": "president",
+            "place": "president"
+          },
+          {
+            "personnage": "greffiere",
+            "place": "greffiere"
+          },
+          {
+            "personnage": "retor",
+            "place": "adverse"
+          },
+          {
+            "personnage": "q2i_lefevre",
+            "place": "client"
+          },
+          {
+            "personnage": "toi",
+            "place": "barre"
+          }
+        ],
+        "vue": "adverse"
+      },
+      "etapes": [
+        {
+          "mecanique": "reflexe",
+          "consigne": "Rétor attaque à chaque phrase. Choisis ta réplique avant la fin du temps.",
+          "secondes": 7,
+          "minimum": 5,
+          "cartes": [
+            {
+              "situation": "Rétor : « Votre cliente a laissé sa voiture au garage. Elle a donc tout accepté. »",
+              "bonne": "Elle a accepté un devis de 600 €. Le reste, elle ne l'a jamais signé.",
+              "mauvaise": "Elle n'y connaît rien en mécanique, elle a fait confiance.",
+              "pourquoi": "Ramène le débat à la pièce : un devis signé fixe ce que ta cliente a accepté."
+            },
+            {
+              "situation": "Le président : « Maître, que demandez-vous exactement ? »",
+              "bonne": "La voiture, rendue contre les 600 € déjà payés.",
+              "mauvaise": "Pardon, Monsieur le président, je reprends plus simplement.",
+              "pourquoi": "Le juge veut savoir ce que tu demandes : dis-le en une phrase. Une excuse retarde la réponse qu'il attend."
+            },
+            {
+              "situation": "Rétor : « Vous découvrez sans doute le droit des contrats, Maître. »",
+              "bonne": "Monsieur le président, le devis signé est en pièce 2.",
+              "mauvaise": "J'exerce depuis cinq ans, Maître, je vous remercie.",
+              "pourquoi": "Une attaque personnelle ne mérite pas de réponse. Parle au juge, et parle du dossier."
+            },
+            {
+              "situation": "Rétor : « Ces freins étaient dangereux. Mon client lui a peut-être sauvé la vie. »",
+              "bonne": "Alors il devait l'appeler avant de les réparer. Il ne l'a pas fait.",
+              "mauvaise": "Rien ne prouve que ces freins étaient dangereux.",
+              "pourquoi": "Concède ce qui ne te coûte rien, puis reviens à la faute : personne n'a demandé l'accord de Mme Lefèvre."
+            },
+            {
+              "situation": "Rétor te coupe la parole au milieu d'une phrase.",
+              "bonne": "Monsieur le président, je termine, si vous le permettez.",
+              "mauvaise": "Laissez-moi parler, enfin, Maître.",
+              "pourquoi": "C'est le président qui donne la parole. Demande-la-lui calmement : il voit qui garde son sang-froid."
+            },
+            {
+              "situation": "Le président : « Votre cliente a-t-elle reçu un message du garage avant les travaux ? »",
+              "bonne": "Un SMS, oui, à 23 h. Elle travaillait de nuit et n'y a pas répondu.",
+              "mauvaise": "Elle ne s'en souvient pas, Monsieur le président.",
+              "pourquoi": "Réponds à une question gênante par le fait exact. L'esquiver laisse croire que la réponse est pire."
+            },
+            {
+              "situation": "Rétor : « Elle n'a pas répondu. Qui ne dit mot consent. »",
+              "bonne": "Le silence ne vaut pas acceptation. Il fallait son accord.",
+              "mauvaise": "Elle n'a sans doute pas vu le message, elle était épuisée.",
+              "pourquoi": "N'excuse pas ta cliente quand la règle la protège : en droit, se taire ne vaut pas accepter."
+            },
+            {
+              "situation": "Rétor, souriant : « Vous cherchez encore votre pièce, Maître ? Prenez votre temps. »",
+              "bonne": "Pièce 2, Monsieur le président : le devis signé, 600 €.",
+              "mauvaise": "Pardon, je l'avais sous la main il y a une seconde.",
+              "pourquoi": "Ne commente pas ton trouble. Cite la pièce, et l'audience repart de ton côté."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tac_tribunal_velo",
+    "activite": "tac_tribunal",
+    "titre": "Sans avocat face à Rétor",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton vélo électrique a lâché au bout de quatre mois. Le magasin dit que c'est ta faute.",
+      "situation": "Ton vélo électrique, acheté 1 800 €, est tombé en panne au bout de quatre mois. Le magasin refuse de le réparer : selon lui, tu l'as abîmé. Tu viens sans avocat au tribunal de proximité. Rétor représente le magasin.",
+      "decor": {
+        "cle": "tribunal",
+        "options": {},
+        "distribution": [
+          {
+            "personnage": "president",
+            "place": "president"
+          },
+          {
+            "personnage": "greffiere",
+            "place": "greffiere"
+          },
+          {
+            "personnage": "retor",
+            "place": "adverse"
+          },
+          {
+            "personnage": "toi",
+            "place": "barre"
+          }
+        ],
+        "vue": "adverse"
+      },
+      "etapes": [
+        {
+          "mecanique": "reflexe",
+          "consigne": "Rétor compte sur ton trac. Choisis ta réplique avant la fin du temps.",
+          "secondes": 7,
+          "minimum": 5,
+          "cartes": [
+            {
+              "situation": "Rétor : « Vous rouliez sous la pluie, n'est-ce pas ? »",
+              "bonne": "Oui. La notice le permet, page 6.",
+              "mauvaise": "Pas souvent, deux ou trois fois peut-être.",
+              "pourquoi": "Ne minimise pas un usage normal. Assume-le et montre qu'il était prévu."
+            },
+            {
+              "situation": "Le président : « Que demandez-vous au tribunal ? »",
+              "bonne": "La réparation du vélo, ou le remboursement des 1 800 €.",
+              "mauvaise": "Que le magasin reconnaisse qu'il s'est mal comporté.",
+              "pourquoi": "Le juge tranche ce qu'on lui demande : une réparation ou une somme. Un reproche ne lui donne rien à décider."
+            },
+            {
+              "situation": "Rétor : « Sans avocat, vous ignorez sans doute que la garantie a des conditions. »",
+              "bonne": "La panne date du quatrième mois. La loi présume le défaut d'origine.",
+              "mauvaise": "Je ne suis pas juriste, c'est vrai, mais je suis de bonne foi.",
+              "pourquoi": "Ne t'excuse pas de venir seul·e. Un défaut apparu dans les deux ans suivant l'achat est présumé exister dès la vente."
+            },
+            {
+              "situation": "Rétor lève les yeux au ciel pendant que tu parles.",
+              "bonne": "Continuer au même rythme, en regardant le président.",
+              "mauvaise": "T'arrêter et lui demander ce qui l'amuse.",
+              "pourquoi": "Le juge te regarde. Une mimique de l'adversaire ne coûte rien tant que tu ne la relèves pas."
+            },
+            {
+              "situation": "Le président : « Avez-vous une preuve de la date de la panne ? »",
+              "bonne": "Oui, mon mail au magasin, envoyé le jour même. Pièce 3.",
+              "mauvaise": "Je m'en souviens très bien, c'était un lundi matin.",
+              "pourquoi": "Ta mémoire ne prouve rien au juge. Un écrit daté, si."
+            },
+            {
+              "situation": "Rétor : « Notre technicien a vu des traces de choc sur la batterie. »",
+              "bonne": "Ce technicien travaille pour le magasin. Qui d'autre les a vues ?",
+              "mauvaise": "C'est faux, je n'ai jamais fait tomber ce vélo.",
+              "pourquoi": "Une affirmation contre une autre ne départage rien. Interroge la source : qui a écrit ce rapport ?"
+            },
+            {
+              "situation": "Ta voix tremble sur les premiers mots de ta réponse.",
+              "bonne": "Prendre une inspiration et repartir sur la phrase suivante.",
+              "mauvaise": "Dire au président que tu es très stressé·e.",
+              "pourquoi": "Le juge n'a pas besoin de connaître ton trac. Une respiration suffit, et la voix revient."
+            },
+            {
+              "situation": "Rétor : « Si ce vélo était si fragile, pourquoi l'avoir gardé quatre mois ? »",
+              "bonne": "Parce qu'il marchait. Il est tombé en panne au quatrième mois.",
+              "mauvaise": "Je n'avais pas le temps de le rapporter avant.",
+              "pourquoi": "La question cache un piège. Réponds au fait : il marchait, puis il est tombé en panne."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tac_tribunal_temoin",
+    "activite": "tac_tribunal",
+    "titre": "Le témoin du carrefour",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu as vu la voiture passer au rouge. Rétor veut te faire dire orange.",
+      "situation": "Un soir de novembre, tu attendais au feu quand une voiture a renversé une cycliste. Le conducteur est jugé pour l'avoir blessée. Tu témoignes à la barre, et Rétor, son avocat, veut te faire dire que le feu était orange.",
+      "decor": {
+        "cle": "tribunal",
+        "options": {},
+        "distribution": [
+          {
+            "personnage": "president",
+            "place": "president"
+          },
+          {
+            "personnage": "greffiere",
+            "place": "greffiere"
+          },
+          {
+            "personnage": "retor",
+            "place": "adverse"
+          },
+          {
+            "personnage": "toi",
+            "place": "barre"
+          }
+        ],
+        "vue": "adverse"
+      },
+      "etapes": [
+        {
+          "mecanique": "reflexe",
+          "consigne": "Réponds à Rétor du tac au tac, sans dire plus que ce que tu as vu.",
+          "secondes": 7,
+          "minimum": 5,
+          "cartes": [
+            {
+              "situation": "Rétor : « Il faisait nuit, vous étiez à trente mètres. Vous maintenez que le feu était rouge ? »",
+              "bonne": "Oui. J'attendais à ce feu, je le regardais.",
+              "mauvaise": "Je crois, oui. Enfin, il me semble.",
+              "pourquoi": "Ce que tu as vu, dis-le sans l'adoucir. Un « il me semble » efface tout ce qui suit."
+            },
+            {
+              "situation": "Rétor : « La cycliste n'avait pas de lumière, n'est-ce pas ? »",
+              "bonne": "Je n'ai pas regardé son vélo. Je regardais le feu.",
+              "mauvaise": "Je ne crois pas qu'elle en avait une.",
+              "pourquoi": "Ce que tu n'as pas vu, dis-le. Une supposition devient une déclaration contre elle."
+            },
+            {
+              "situation": "Le président : « Parlez plus fort, le tribunal ne vous entend pas. »",
+              "bonne": "Reprendre ta phrase depuis le début, plus fort et plus lentement.",
+              "mauvaise": "Continuer là où tu en étais, en haussant un peu la voix.",
+              "pourquoi": "Ce que le tribunal n'a pas entendu n'a pas été dit. Reprends la phrase entière."
+            },
+            {
+              "situation": "Rétor : « Vous connaissiez la victime ? »",
+              "bonne": "Non. Je l'ai vue pour la première fois ce soir-là.",
+              "mauvaise": "Non, mais j'aurais aidé n'importe qui.",
+              "pourquoi": "Réponds à la question posée, puis arrête-toi. Chaque mot de plus donne une prise à l'avocat."
+            },
+            {
+              "situation": "Rétor : « Vous regardiez votre téléphone en attendant, comme tout le monde ? »",
+              "bonne": "Non. Je regardais le feu, j'attendais de traverser.",
+              "mauvaise": "Peut-être une seconde, je ne sais plus.",
+              "pourquoi": "Ne concède pas par politesse ce qui n'est pas arrivé. Un « peut-être » fait douter de tout le reste."
+            },
+            {
+              "situation": "Rétor : « Dans votre déposition, vous disiez 21 heures. Aujourd'hui, 20 h 45. »",
+              "bonne": "Je n'ai pas noté l'heure. Le feu rouge, je l'ai vu.",
+              "mauvaise": "Je ne sais plus très bien, ça fait des mois maintenant.",
+              "pourquoi": "Accepte le doute sur un détail et tiens ferme sur l'essentiel. Rétor veut étendre ton incertitude à tout."
+            },
+            {
+              "situation": "Rétor enchaîne deux questions sans reprendre son souffle.",
+              "bonne": "Lui demander à laquelle répondre d'abord.",
+              "mauvaise": "Répondre aux deux d'un trait, pour aller vite.",
+              "pourquoi": "Deux questions mêlées appellent une réponse confuse. Fais-les séparer, calmement."
+            },
+            {
+              "situation": "Rétor : « Vous avez quelque chose contre les automobilistes ? »",
+              "bonne": "Non. Je conduis moi aussi. Je dis ce que j'ai vu.",
+              "mauvaise": "Je trouve qu'ils roulent souvent trop vite en ville, oui.",
+              "pourquoi": "Une question sur toi cherche un parti pris. Réponds court et reviens aux faits."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tac_tribunal_presider",
+    "activite": "tac_tribunal",
+    "titre": "La fuite du troisième",
+    "contenu": {
+      "version": 1,
+      "accroche": "Deux avocats s'emportent pour un plafond abîmé. C'est toi qui présides.",
+      "situation": "Le plafond de Mme Caron a été abîmé par une fuite venue de chez son voisin du dessus. Elle lui réclame 2 300 € de travaux. Maître Lemaire plaide pour elle, Rétor pour le voisin. Tu présides : à toi de tenir l'audience.",
+      "decor": {
+        "cle": "tribunal",
+        "options": {},
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "president"
+          },
+          {
+            "personnage": "greffiere",
+            "place": "greffiere"
+          },
+          {
+            "personnage": "retor",
+            "place": "adverse"
+          },
+          {
+            "personnage": "lemaire",
+            "place": "barre"
+          },
+          {
+            "personnage": "q2i_caron",
+            "place": "client"
+          }
+        ],
+        "vue": "juge"
+      },
+      "etapes": [
+        {
+          "mecanique": "reflexe",
+          "consigne": "Tiens l'audience. Choisis ta réaction avant la fin du temps.",
+          "secondes": 7,
+          "minimum": 5,
+          "cartes": [
+            {
+              "situation": "Rétor : « Tout l'immeuble sait que Mme Caron se plaint de tout. »",
+              "bonne": "Maître, sur quelle pièce vous appuyez-vous ?",
+              "mauvaise": "Ce n'est pas très élégant, Maître.",
+              "pourquoi": "Ne juge pas le ton, demande la preuve. Une rumeur sans pièce tombe d'elle-même."
+            },
+            {
+              "situation": "Maître Lemaire et Rétor parlent en même temps.",
+              "bonne": "Maître Lemaire, terminez. Maître, vous répondrez ensuite.",
+              "mauvaise": "Un peu de calme, s'il vous plaît, tous les deux.",
+              "pourquoi": "Donne la parole à une personne précise et dis à l'autre quand viendra son tour. L'ordre revient tout seul."
+            },
+            {
+              "situation": "Rétor sort une facture que Maître Lemaire n'a jamais vue.",
+              "bonne": "Cette pièce a-t-elle été communiquée à votre consœur, Maître ?",
+              "mauvaise": "Montrez-la-moi, nous verrons bien ce qu'elle dit.",
+              "pourquoi": "Chaque partie doit avoir vu les pièces de l'autre avant l'audience. Vérifie-le avant de lire quoi que ce soit."
+            },
+            {
+              "situation": "Mme Caron se lève et interpelle son voisin.",
+              "bonne": "Lui demander de s'asseoir : son avocate parle pour elle.",
+              "mauvaise": "La laisser finir, pour qu'elle se sente entendue.",
+              "pourquoi": "À l'audience, chacun parle quand tu lui donnes la parole. Laisser faire, c'est perdre la main sur la salle."
+            },
+            {
+              "situation": "Rétor : « Le tribunal conviendra que 2 300 €, c'est beaucoup pour un plafond. »",
+              "bonne": "Avez-vous un autre devis à opposer, Maître ?",
+              "mauvaise": "C'est vrai que la somme paraît élevée.",
+              "pourquoi": "Ne donne pas ton avis pendant l'audience. Demande la pièce qui permettrait d'en juger."
+            },
+            {
+              "situation": "Maître Lemaire relit pour la troisième fois le même rapport.",
+              "bonne": "Maître, le tribunal l'a lu. Votre conclusion ?",
+              "mauvaise": "Prenez votre temps, Maître.",
+              "pourquoi": "Couper une redite fait gagner du temps à tous. Fais-le poliment, en demandant la suite."
+            },
+            {
+              "situation": "Rétor : « Je demande le renvoi de l'affaire, mon client est souffrant. »",
+              "bonne": "Avez-vous un certificat médical, Maître ?",
+              "mauvaise": "Très bien. L'affaire est renvoyée au mois prochain.",
+              "pourquoi": "Un renvoi fait attendre l'autre partie. Demande la preuve, et l'avis de Maître Lemaire, avant de l'accorder."
+            },
+            {
+              "situation": "Mme Caron fond en larmes en décrivant son salon.",
+              "bonne": "Lui laisser un instant, puis demander la date du dégât.",
+              "mauvaise": "Lui demander de se reprendre, l'audience continue.",
+              "pourquoi": "Un instant de patience coûte peu. Une question précise l'aide ensuite à revenir aux faits."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tac_tribunal_carreleur",
+    "activite": "tac_tribunal",
+    "titre": "La salle de bains en retard",
+    "contenu": {
+      "version": 1,
+      "accroche": "Les clients réclament 4 000 € au carreleur. Ils avaient changé deux fois de carrelage.",
+      "situation": "M. Rocha, carreleur, devait finir une salle de bains en mars. Il l'a livrée en juin, et ses clients lui réclament 4 000 €. Entre-temps, ils avaient changé deux fois de carrelage. Tu le défends, et Rétor plaide pour eux.",
+      "decor": {
+        "cle": "tribunal",
+        "options": {},
+        "distribution": [
+          {
+            "personnage": "president",
+            "place": "president"
+          },
+          {
+            "personnage": "greffiere",
+            "place": "greffiere"
+          },
+          {
+            "personnage": "retor",
+            "place": "adverse"
+          },
+          {
+            "personnage": "q2i_rocha",
+            "place": "client"
+          },
+          {
+            "personnage": "toi",
+            "place": "barre"
+          }
+        ],
+        "vue": "adverse"
+      },
+      "etapes": [
+        {
+          "mecanique": "reflexe",
+          "consigne": "Défends M. Rocha sous le feu de Rétor. Choisis ta réplique avant la fin du temps.",
+          "secondes": 7,
+          "minimum": 5,
+          "cartes": [
+            {
+              "situation": "Rétor : « Trois mois de retard. Votre client avait-il seulement prévenu ? »",
+              "bonne": "Oui, par écrit, à chaque changement de carrelage. Pièces 4 et 5.",
+              "mauvaise": "Il les a prévenus de vive voix, plusieurs fois.",
+              "pourquoi": "À l'audience, ce qui n'est pas écrit pèse peu. Cite la trace écrite."
+            },
+            {
+              "situation": "Le président : « Le retard est-il contesté, oui ou non ? »",
+              "bonne": "Non. Nous contestons sa cause.",
+              "mauvaise": "C'est plus compliqué que ça, Monsieur le président.",
+              "pourquoi": "Donne d'abord le oui ou le non. Le juge écoute la nuance une fois qu'il a sa réponse."
+            },
+            {
+              "situation": "Rétor : « Votre client a d'autres chantiers en retard, tout le monde le sait. »",
+              "bonne": "Le tribunal juge ce chantier-ci, et ses deux changements de carrelage.",
+              "mauvaise": "C'est faux, il a toujours été sérieux.",
+              "pourquoi": "Ne défends pas sa réputation : ramène le juge au chantier jugé. Une rumeur n'a pas de pièce."
+            },
+            {
+              "situation": "Rétor : « Changer de carrelage, c'est un détail, Maître. »",
+              "bonne": "Chaque commande prend six semaines. Deux commandes, trois mois.",
+              "mauvaise": "Pour un artisan, ce n'est jamais un détail.",
+              "pourquoi": "Réponds à une minimisation par un chiffre : six semaines par commande, et le retard s'explique."
+            },
+            {
+              "situation": "Rétor t'interrompt, et tu perds le fil de ta plaidoirie.",
+              "bonne": "Reprendre ta dernière idée à voix haute : la cause du retard.",
+              "mauvaise": "Dire au président que tu as perdu le fil.",
+              "pourquoi": "Redire ta dernière idée te remet sur les rails, et personne ne voit le trou."
+            },
+            {
+              "situation": "Rétor : « Votre client a encaissé l'acompte et disparu un mois. »",
+              "bonne": "Il attendait le carrelage choisi par les clients. Le bon de commande est daté.",
+              "mauvaise": "Il a eu un souci familial ce mois-là.",
+              "pourquoi": "Une excuse personnelle n'explique rien au juge. La date du bon de commande, si."
+            },
+            {
+              "situation": "Le président regarde l'heure pendant que tu parles.",
+              "bonne": "Annoncer ta conclusion et la dire en deux phrases.",
+              "mauvaise": "Accélérer pour placer tous tes arguments.",
+              "pourquoi": "Un juge pressé retient la fin. Garde-lui ton meilleur argument, dit lentement."
+            },
+            {
+              "situation": "Rétor : « De bonne foi, votre client aurait proposé un geste. »",
+              "bonne": "Il l'a proposé : 300 € de remise, refusés en mai. Pièce 7.",
+              "mauvaise": "Il n'avait rien à se reprocher, il n'avait pas à le faire.",
+              "pourquoi": "Quand le fait est de ton côté, sors la pièce. Elle pèse plus qu'un principe."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "lire_jury_parking",
+    "activite": "lire_jury",
+    "titre": "La nuit du parking",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton client dit qu'il s'est défendu. Six jurés décideront s'ils le croient.",
+      "situation": "Cour d'assises. Un soir, sur un parking, un homme a attaqué Rayan Ferhat, 24 ans, avec un couteau. Rayan le lui a arraché et l'a blessé. Il est accusé de tentative de meurtre et dit qu'il s'est défendu. Tu es son avocat·e devant les six jurés.",
+      "decor": {
+        "cle": "tribunal",
+        "options": {
+          "jury": true
+        },
+        "distribution": [
+          {
+            "personnage": "president",
+            "place": "president"
+          },
+          {
+            "personnage": "greffiere",
+            "place": "greffiere"
+          },
+          {
+            "personnage": "retor",
+            "place": "adverse"
+          },
+          {
+            "personnage": "toi",
+            "place": "barre"
+          }
+        ],
+        "vue": "jury"
+      },
+      "etapes": [
+        {
+          "mecanique": "lire_salle",
+          "consigne": "Lis les visages des jurés pendant que tu parles, puis ajuste-toi.",
+          "minimum": 2,
+          "manches": [
+            {
+              "public": [
+                {
+                  "place": "jure1",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure2",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure3",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure4",
+                  "expression": "neutre",
+                  "geste": "main_levee"
+                },
+                {
+                  "place": "jure5",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure6",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                }
+              ],
+              "question": "Tu interroges l'enquêteur sur la vidéo du parking. Qui veut intervenir ?",
+              "cibles": [
+                "jure4"
+              ],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  {
+                    "texte": "T'interrompre et laisser le président lui donner la parole.",
+                    "juste": true,
+                    "explication": "Un juré pose ses questions en demandant la parole au président. La sienne te dira ce qui le fait encore hésiter."
+                  },
+                  {
+                    "texte": "Finir tes questions d'abord, il attendra.",
+                    "juste": false,
+                    "explication": "Un juré qu'on fait attendre perd le fil de sa question, et tu perds ce qu'elle t'aurait appris."
+                  },
+                  {
+                    "texte": "Lui demander toi-même ce qu'il veut savoir.",
+                    "juste": false,
+                    "explication": "Les avocats ne dialoguent pas avec les jurés. C'est le président qui donne la parole."
+                  }
+                ]
+              },
+              "explication": "Une main levée dans le box, c'est un juré qui a une question. Elle te montre ce qui compte pour lui."
+            },
+            {
+              "public": [
+                {
+                  "place": "jure1",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure2",
+                  "expression": "doute",
+                  "geste": "bras_croises"
+                },
+                {
+                  "place": "jure3",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure4",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure5",
+                  "expression": "doute",
+                  "geste": "bras_croises"
+                },
+                {
+                  "place": "jure6",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                }
+              ],
+              "question": "Tu plaides qu'il n'avait pas le choix. Qui n'est pas convaincu ?",
+              "cibles": [
+                "jure2",
+                "jure5"
+              ],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  {
+                    "texte": "Revenir à la vidéo : c'est l'autre homme qui sort le couteau.",
+                    "juste": true,
+                    "explication": "Un juré qui doute attend une preuve. La vidéo répond à sa question mieux qu'une conviction."
+                  },
+                  {
+                    "texte": "Répéter, plus fort, qu'il n'avait pas le choix.",
+                    "juste": false,
+                    "explication": "Dire plus fort ce qui n'a pas convaincu ne lève pas le doute. Ça l'installe."
+                  },
+                  {
+                    "texte": "Passer à la suite et y revenir à la fin.",
+                    "juste": false,
+                    "explication": "Un doute laissé en route grandit pendant tout le reste de la plaidoirie."
+                  }
+                ]
+              },
+              "explication": "Des bras qui se croisent au moment précis d'un argument : c'est cet argument qui n'est pas passé."
+            },
+            {
+              "public": [
+                {
+                  "place": "jure1",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure2",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure3",
+                  "expression": "ennui",
+                  "geste": "tete_baissee"
+                },
+                {
+                  "place": "jure4",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure5",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure6",
+                  "expression": "ennui",
+                  "geste": "detourne"
+                }
+              ],
+              "question": "Tu détailles ses appels de la soirée depuis cinq minutes. Qui décroche ?",
+              "cibles": [
+                "jure3",
+                "jure6"
+              ],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  {
+                    "texte": "Résumer en une phrase : il a appelé les secours lui-même.",
+                    "juste": true,
+                    "explication": "Les jurés ne retiendront pas cinq minutes d'appels. Ils retiendront qu'il a appelé les secours."
+                  },
+                  {
+                    "texte": "Ralentir pour qu'ils suivent chaque appel.",
+                    "juste": false,
+                    "explication": "Plus lent sur un passage qui les a perdus, c'est encore plus long."
+                  },
+                  {
+                    "texte": "Demander une suspension d'audience.",
+                    "juste": false,
+                    "explication": "Une pause ne règle rien si tu reprends au même endroit."
+                  }
+                ]
+              },
+              "explication": "Une tête baissée, un regard vers la fenêtre : le passage est trop long, et ce que tu dis ne compte plus."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "lire_jury_temoin",
+    "activite": "lire_jury",
+    "titre": "La témoin de la rue Pasteur",
+    "contenu": {
+      "version": 1,
+      "accroche": "Elle a reconnu ton client de sa fenêtre, la nuit. Les jurés la croient sincère.",
+      "situation": "Cour d'assises. Alain Mercier, 52 ans, est accusé d'un meurtre commis une nuit, rue Pasteur. Une seule témoin l'a reconnu, de sa fenêtre, à quarante mètres. Il nie. Tu es son avocat·e, et tu plaides devant les six jurés.",
+      "decor": {
+        "cle": "tribunal",
+        "options": {
+          "jury": true
+        },
+        "distribution": [
+          {
+            "personnage": "president",
+            "place": "president"
+          },
+          {
+            "personnage": "greffiere",
+            "place": "greffiere"
+          },
+          {
+            "personnage": "retor",
+            "place": "adverse"
+          },
+          {
+            "personnage": "toi",
+            "place": "barre"
+          }
+        ],
+        "vue": "jury"
+      },
+      "etapes": [
+        {
+          "mecanique": "lire_salle",
+          "consigne": "Lis les visages des jurés pendant ta plaidoirie, puis ajuste-toi.",
+          "minimum": 2,
+          "manches": [
+            {
+              "public": [
+                {
+                  "place": "jure1",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure2",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure3",
+                  "expression": "colere",
+                  "geste": "bras_croises"
+                },
+                {
+                  "place": "jure4",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure5",
+                  "expression": "colere",
+                  "geste": "detourne"
+                },
+                {
+                  "place": "jure6",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                }
+              ],
+              "question": "Tu dis que la témoin ment. Qui le prend mal ?",
+              "cibles": [
+                "jure3",
+                "jure5"
+              ],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  {
+                    "texte": "Dire qu'elle est sincère, et qu'elle se trompe : la nuit, à quarante mètres.",
+                    "juste": true,
+                    "explication": "Les jurés ont vu une femme de bonne foi. Une erreur sincère, ils peuvent l'admettre. Un mensonge, ils le refusent."
+                  },
+                  {
+                    "texte": "Insister : ses deux dépositions se contredisent.",
+                    "juste": false,
+                    "explication": "Le fait est juste, mais les jurés sont déjà braqués. Change d'abord le mot qui les a fâchés."
+                  },
+                  {
+                    "texte": "Parler du passé sans histoire de ton client.",
+                    "juste": false,
+                    "explication": "Changer de sujet laisse l'idée du mensonge dans la salle, et le passé du client n'y répond pas."
+                  }
+                ]
+              },
+              "explication": "Un visage fermé qui se détourne au moment où tu accuses quelqu'un : le juré se braque contre toi."
+            },
+            {
+              "public": [
+                {
+                  "place": "jure1",
+                  "expression": "doute",
+                  "geste": "bras_croises"
+                },
+                {
+                  "place": "jure2",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure3",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure4",
+                  "expression": "doute",
+                  "geste": "bras_croises"
+                },
+                {
+                  "place": "jure5",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure6",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                }
+              ],
+              "question": "Tu dis qu'à quarante mètres, de nuit, on ne reconnaît personne. Qui doute ?",
+              "cibles": [
+                "jure1",
+                "jure4"
+              ],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  {
+                    "texte": "Citer la reconstitution : de cette fenêtre, aucun enquêteur n'a reconnu son collègue.",
+                    "juste": true,
+                    "explication": "Un juré qui doute d'une affirmation attend une preuve. La reconstitution a été faite pour ça."
+                  },
+                  {
+                    "texte": "Leur demander d'imaginer la scène depuis leur fenêtre.",
+                    "juste": false,
+                    "explication": "Chacun imaginera une fenêtre différente. Un essai fait sur place pèse plus qu'une image."
+                  },
+                  {
+                    "texte": "Répéter que c'est impossible.",
+                    "juste": false,
+                    "explication": "Une affirmation répétée reste une affirmation. Le doute demande un fait."
+                  }
+                ]
+              },
+              "explication": "Des bras croisés juste après une affirmation générale : le juré veut savoir sur quoi tu t'appuies."
+            },
+            {
+              "public": [
+                {
+                  "place": "jure1",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure2",
+                  "expression": "ennui",
+                  "geste": "tete_baissee"
+                },
+                {
+                  "place": "jure3",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure4",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure5",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure6",
+                  "expression": "ennui",
+                  "geste": "detourne"
+                }
+              ],
+              "question": "Tu relis ses quatre dépositions, une par une. Qui décroche ?",
+              "cibles": [
+                "jure2",
+                "jure6"
+              ],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  {
+                    "texte": "Garder la seule différence qui compte : la veste bleue devenue noire.",
+                    "juste": true,
+                    "explication": "Une contradiction se retient quand elle est seule. Quatre lectures la noient."
+                  },
+                  {
+                    "texte": "Lire plus vite pour arriver au bout.",
+                    "juste": false,
+                    "explication": "Plus vite, les jurés décrochent encore plus vite. Ils n'ont besoin que du détail qui change."
+                  },
+                  {
+                    "texte": "Dire que tout est dans le dossier, et passer.",
+                    "juste": false,
+                    "explication": "Les jurés jugent sur ce qu'ils entendent à l'audience. Ce que tu ne dis pas, ils ne l'ont pas."
+                  }
+                ]
+              },
+              "explication": "Quand deux jurés regardent ailleurs pendant une lecture, c'est la lecture qu'il faut couper."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "lire_jury_fusil",
+    "activite": "lire_jury",
+    "titre": "Le coup de fusil",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton client a tiré sur la voiture de son voisin. Voulait-il tuer, ou faire peur ?",
+      "situation": "Cour d'assises. Après des années de dispute, Gérald Picard, 61 ans, a tiré un coup de fusil sur la voiture de son voisin, qui était au volant. Le tir n'a touché que le capot. Il est accusé de tentative de meurtre. Tu plaides qu'il voulait faire peur.",
+      "decor": {
+        "cle": "tribunal",
+        "options": {
+          "jury": true
+        },
+        "distribution": [
+          {
+            "personnage": "president",
+            "place": "president"
+          },
+          {
+            "personnage": "greffiere",
+            "place": "greffiere"
+          },
+          {
+            "personnage": "retor",
+            "place": "adverse"
+          },
+          {
+            "personnage": "toi",
+            "place": "barre"
+          }
+        ],
+        "vue": "jury"
+      },
+      "etapes": [
+        {
+          "mecanique": "lire_salle",
+          "consigne": "Lis les visages des jurés à chaque moment du procès, puis ajuste-toi.",
+          "minimum": 2,
+          "manches": [
+            {
+              "public": [
+                {
+                  "place": "jure1",
+                  "expression": "ennui",
+                  "geste": "tete_baissee"
+                },
+                {
+                  "place": "jure2",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure3",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure4",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure5",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure6",
+                  "expression": "ennui",
+                  "geste": "detourne"
+                }
+              ],
+              "question": "L'expert en balistique parle depuis vingt minutes. Qui ne suit plus ?",
+              "cibles": [
+                "jure1",
+                "jure6"
+              ],
+              "ensuite": {
+                "question": "C'est à toi de l'interroger. Que lui demandes-tu ?",
+                "options": [
+                  {
+                    "texte": "Une seule chose : le tir visait-il le capot ou le pare-brise ?",
+                    "juste": true,
+                    "explication": "Après vingt minutes de technique, une question simple remet les jurés dans le procès, sur le point qui compte."
+                  },
+                  {
+                    "texte": "De reprendre ses mesures une par une, plus simplement.",
+                    "juste": false,
+                    "explication": "Les mesures ont déjà perdu deux jurés. Les reprendre, c'est les perdre une deuxième fois."
+                  },
+                  {
+                    "texte": "Rien : tu en parleras dans ta plaidoirie.",
+                    "juste": false,
+                    "explication": "Ce que l'expert dit lui-même pèse plus que ce que tu en diras ensuite."
+                  }
+                ]
+              },
+              "explication": "Des têtes baissées pendant une expertise : les jurés ont lâché, et chaque détail de plus se perd."
+            },
+            {
+              "public": [
+                {
+                  "place": "jure1",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure2",
+                  "expression": "doute",
+                  "geste": "bras_croises"
+                },
+                {
+                  "place": "jure3",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure4",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure5",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure6",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                }
+              ],
+              "question": "Tu plaides qu'il voulait faire peur. Qui doute ?",
+              "cibles": [
+                "jure2"
+              ],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  {
+                    "texte": "Rappeler où le tir a frappé : le capot, à un mètre du sol.",
+                    "juste": true,
+                    "explication": "Un juré qui doute attend un fait. La hauteur du tir montre où ton client visait."
+                  },
+                  {
+                    "texte": "Parler de ses quarante ans sans casier judiciaire.",
+                    "juste": false,
+                    "explication": "Un passé sans histoire touche, mais il ne dit rien de ce soir-là."
+                  },
+                  {
+                    "texte": "Regarder plutôt les jurés qui t'approuvent.",
+                    "juste": false,
+                    "explication": "Éviter son regard ne lève pas son doute. C'est à lui que ton argument doit arriver."
+                  }
+                ]
+              },
+              "explication": "Un seul juré aux bras croisés, au moment de ta thèse : c'est elle qu'il faut prouver, tout de suite."
+            },
+            {
+              "public": [
+                {
+                  "place": "jure1",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure2",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure3",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure4",
+                  "expression": "colere",
+                  "geste": "bras_croises"
+                },
+                {
+                  "place": "jure5",
+                  "expression": "colere",
+                  "geste": "detourne"
+                },
+                {
+                  "place": "jure6",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                }
+              ],
+              "question": "Tu parles d'un simple coup de semonce. Qui le prend mal ?",
+              "cibles": [
+                "jure4",
+                "jure5"
+              ],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  {
+                    "texte": "Reconnaître la peur du voisin, puis revenir à l'intention.",
+                    "juste": true,
+                    "explication": "Nier la peur de la victime braque les jurés. La reconnaître te laisse plaider l'intention."
+                  },
+                  {
+                    "texte": "Expliquer ce qu'est un coup de semonce.",
+                    "juste": false,
+                    "explication": "C'est le mot qui a choqué. L'expliquer, c'est le répéter."
+                  },
+                  {
+                    "texte": "Continuer : c'est le cœur de ta défense.",
+                    "juste": false,
+                    "explication": "Une défense qui minimise la peur de la victime perd les jurés qu'elle devait convaincre."
+                  }
+                ]
+              },
+              "explication": "La colère d'un juré quand tu minimises ce qu'a vécu la victime se retourne contre ton client."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "lire_jury_pharmacie",
+    "activite": "lire_jury",
+    "titre": "La pharmacie de garde",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu plaides pour la pharmacienne agressée. Ne perds pas les jurés en route.",
+      "situation": "Cour d'assises. Une nuit de garde, Mme Hamel, pharmacienne, a reçu deux coups de couteau d'un homme venu prendre la caisse. Elle a survécu. Il est jugé pour tentative de meurtre. Tu es l'avocat·e de Mme Hamel, et tu plaides pour elle.",
+      "decor": {
+        "cle": "tribunal",
+        "options": {
+          "jury": true
+        },
+        "distribution": [
+          {
+            "personnage": "president",
+            "place": "president"
+          },
+          {
+            "personnage": "greffiere",
+            "place": "greffiere"
+          },
+          {
+            "personnage": "retor",
+            "place": "adverse"
+          },
+          {
+            "personnage": "toi",
+            "place": "barre"
+          }
+        ],
+        "vue": "jury"
+      },
+      "etapes": [
+        {
+          "mecanique": "lire_salle",
+          "consigne": "Lis les visages des jurés pendant ta plaidoirie, puis ajuste-toi.",
+          "minimum": 2,
+          "manches": [
+            {
+              "public": [
+                {
+                  "place": "jure1",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure2",
+                  "expression": "colere",
+                  "geste": "bras_croises"
+                },
+                {
+                  "place": "jure3",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure4",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure5",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure6",
+                  "expression": "colere",
+                  "geste": "detourne"
+                }
+              ],
+              "question": "Tu reproches à la mère de l'accusé de l'avoir mal élevé. Qui se braque ?",
+              "cibles": [
+                "jure2",
+                "jure6"
+              ],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  {
+                    "texte": "Revenir à Mme Hamel : ses nuits, son métier, sa peur.",
+                    "juste": true,
+                    "explication": "Tu plaides pour elle. Chaque minute passée sur la mère de l'accusé est prise à sa cause."
+                  },
+                  {
+                    "texte": "Préciser que tu ne mets pas en cause sa sincérité.",
+                    "juste": false,
+                    "explication": "Revenir sur ta phrase la fait entendre une deuxième fois."
+                  },
+                  {
+                    "texte": "Continuer : les jurés doivent l'entendre.",
+                    "juste": false,
+                    "explication": "Même juste, une attaque contre une mère venue témoigner se retourne contre ta cliente."
+                  }
+                ]
+              },
+              "explication": "Le juré qui se ferme quand tu attaques quelqu'un t'en veut à toi, et ta cliente en paie le prix."
+            },
+            {
+              "public": [
+                {
+                  "place": "jure1",
+                  "expression": "ennui",
+                  "geste": "tete_baissee"
+                },
+                {
+                  "place": "jure2",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure3",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure4",
+                  "expression": "ennui",
+                  "geste": "detourne"
+                },
+                {
+                  "place": "jure5",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure6",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                }
+              ],
+              "question": "Tu lis le compte rendu médical depuis trois minutes. Qui décroche ?",
+              "cibles": [
+                "jure1",
+                "jure4"
+              ],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  {
+                    "texte": "Poser le rapport et dire ce qu'elle ne peut plus faire depuis.",
+                    "juste": true,
+                    "explication": "Un terme médical s'oublie. Une vie changée se retient : elle n'ose plus ouvrir la nuit."
+                  },
+                  {
+                    "texte": "Lire la suite plus lentement, chaque mot compte.",
+                    "juste": false,
+                    "explication": "Le rapport a déjà perdu deux jurés. Plus lentement, il les perd plus longtemps."
+                  },
+                  {
+                    "texte": "Demander aux jurés une peine exemplaire.",
+                    "juste": false,
+                    "explication": "La partie civile ne demande pas de peine : c'est l'avocat général qui la requiert."
+                  }
+                ]
+              },
+              "explication": "Une tête baissée pendant une lecture : le juré attend que tu reviennes vers lui."
+            },
+            {
+              "public": [
+                {
+                  "place": "jure1",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure2",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure3",
+                  "expression": "doute",
+                  "geste": "bras_croises"
+                },
+                {
+                  "place": "jure4",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure5",
+                  "expression": "doute",
+                  "geste": "bras_croises"
+                },
+                {
+                  "place": "jure6",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                }
+              ],
+              "question": "Tu dis qu'il a voulu la tuer. Qui n'est pas convaincu ?",
+              "cibles": [
+                "jure3",
+                "jure5"
+              ],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  {
+                    "texte": "Rappeler les gestes : deux coups au thorax, alors qu'elle lui tendait la caisse.",
+                    "juste": true,
+                    "explication": "L'intention se prouve par les gestes. Deux coups portés à une femme qui ne résistait pas répondent au doute."
+                  },
+                  {
+                    "texte": "Dire que n'importe qui l'aurait compris.",
+                    "juste": false,
+                    "explication": "« N'importe qui » ne prouve rien. Le juré qui doute veut des faits."
+                  },
+                  {
+                    "texte": "Laisser ce point à l'avocat général.",
+                    "juste": false,
+                    "explication": "L'intention compte aussi pour ta cliente : c'est ce qu'elle a vécu cette nuit-là. Réponds au doute."
+                  }
+                ]
+              },
+              "explication": "Des bras croisés au mot « tuer » : le mot est lourd, et le juré veut voir les faits qui le portent."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "lire_jury_billets",
+    "activite": "lire_jury",
+    "titre": "L'atelier de Marc Tessier",
+    "contenu": {
+      "version": 1,
+      "accroche": "Des faux billets ont été imprimés chez lui, la nuit. Il jure qu'il n'en savait rien.",
+      "situation": "Cour d'assises. Des faux billets de 20 € ont été imprimés la nuit dans l'atelier de Marc Tessier, imprimeur. Il est accusé de fausse monnaie et dit que quelqu'un d'autre s'est servi de ses machines. Tu es son avocat·e devant les six jurés.",
+      "decor": {
+        "cle": "tribunal",
+        "options": {
+          "jury": true
+        },
+        "distribution": [
+          {
+            "personnage": "president",
+            "place": "president"
+          },
+          {
+            "personnage": "greffiere",
+            "place": "greffiere"
+          },
+          {
+            "personnage": "retor",
+            "place": "adverse"
+          },
+          {
+            "personnage": "toi",
+            "place": "barre"
+          }
+        ],
+        "vue": "jury"
+      },
+      "etapes": [
+        {
+          "mecanique": "lire_salle",
+          "consigne": "Lis les visages des jurés pendant ta plaidoirie, puis ajuste-toi.",
+          "minimum": 2,
+          "manches": [
+            {
+              "public": [
+                {
+                  "place": "jure1",
+                  "expression": "doute",
+                  "geste": "bras_croises"
+                },
+                {
+                  "place": "jure2",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure3",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure4",
+                  "expression": "doute",
+                  "geste": "bras_croises"
+                },
+                {
+                  "place": "jure5",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure6",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                }
+              ],
+              "question": "Tu affirmes qu'il ne savait rien. Qui n'est pas convaincu ?",
+              "cibles": [
+                "jure1",
+                "jure4"
+              ],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  {
+                    "texte": "Citer le badge : celui de l'apprenti a ouvert l'atelier les trois nuits.",
+                    "juste": true,
+                    "explication": "Un juré qui doute attend un fait vérifiable. Les relevés du badge disent qui est entré."
+                  },
+                  {
+                    "texte": "Rappeler qu'il imprime les menus du quartier depuis trente ans.",
+                    "juste": false,
+                    "explication": "Trente ans d'honnêteté touchent les jurés. Ça ne leur dit pas qui était là ces nuits-là."
+                  },
+                  {
+                    "texte": "Dire qu'il est incapable d'une chose pareille.",
+                    "juste": false,
+                    "explication": "C'est ton avis, et le juré qui doute le sait. Donne-lui un fait."
+                  }
+                ]
+              },
+              "explication": "Des bras croisés après « il ne savait rien » : la défense affirme, et le juré attend la preuve."
+            },
+            {
+              "public": [
+                {
+                  "place": "jure1",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure2",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure3",
+                  "expression": "ennui",
+                  "geste": "tete_baissee"
+                },
+                {
+                  "place": "jure4",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure5",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure6",
+                  "expression": "ennui",
+                  "geste": "detourne"
+                }
+              ],
+              "question": "Tu expliques le fonctionnement de la presse numérique. Qui décroche ?",
+              "cibles": [
+                "jure3",
+                "jure6"
+              ],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  {
+                    "texte": "Le dire en une phrase : la presse démarre avec un code, et l'apprenti le connaissait.",
+                    "juste": true,
+                    "explication": "Les jurés n'ont pas besoin de comprendre la machine. Ils ont besoin du seul fait qui compte."
+                  },
+                  {
+                    "texte": "Continuer : ce détail technique est ta meilleure preuve.",
+                    "juste": false,
+                    "explication": "Une preuve que personne n'écoute ne prouve rien. Dis-la en une phrase."
+                  },
+                  {
+                    "texte": "Faire projeter le manuel de la machine.",
+                    "juste": false,
+                    "explication": "Un manuel à l'écran ajoute de la technique là où les jurés ont déjà décroché."
+                  }
+                ]
+              },
+              "explication": "Des regards qui partent ailleurs pendant une explication technique : la technique t'a coûté la salle."
+            },
+            {
+              "public": [
+                {
+                  "place": "jure1",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure2",
+                  "expression": "colere",
+                  "geste": "bras_croises"
+                },
+                {
+                  "place": "jure3",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure4",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "jure5",
+                  "expression": "colere",
+                  "geste": "bras_croises"
+                },
+                {
+                  "place": "jure6",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                }
+              ],
+              "question": "Tu glisses une plaisanterie sur la qualité des faux billets. Qui ne la goûte pas ?",
+              "cibles": [
+                "jure2",
+                "jure5"
+              ],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  {
+                    "texte": "Reprendre sérieusement, sans revenir sur la plaisanterie.",
+                    "juste": true,
+                    "explication": "Les jurés jugent un crime passible de trente ans. Reprendre sans commentaire referme le moment raté."
+                  },
+                  {
+                    "texte": "T'excuser auprès des jurés.",
+                    "juste": false,
+                    "explication": "S'excuser prolonge le moment raté. Reprends le fil, simplement."
+                  },
+                  {
+                    "texte": "En glisser une autre pour détendre la salle.",
+                    "juste": false,
+                    "explication": "Une deuxième plaisanterie confirme la première : tu ne prendrais pas l'accusation au sérieux."
+                  }
+                ]
+              },
+              "explication": "Des visages fermés après un trait d'humour : la salle ne rit pas, et c'est toi qui perds du crédit."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "essentiel_mairie_creche",
+    "activite": "essentiel_mairie",
+    "titre": "La crèche ouverte le soir",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton discours de samedi dure cinq minutes. Les gens du marché t'en donneront trois.",
+      "situation": "Samedi, ta liste tient meeting sur la place du marché. Ton discours sur la crèche des Tilleuls devait tenir en trois minutes, il en fait cinq. Relis le début et la fin, et enlève ce qui ne sert à rien.",
+      "decor": {
+        "cle": "meeting",
+        "options": {},
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "orateur"
+          }
+        ],
+        "vue": "orateur"
+      },
+      "etapes": [
+        {
+          "mecanique": "couper",
+          "consigne": "Touche les morceaux qui ne servent à rien, puis valide.",
+          "max_erreurs": 2,
+          "passages": [
+            {
+              "segments": [
+                {
+                  "texte": "Bonjour à toutes et à tous.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Alors, je vais essayer de faire court, promis.",
+                  "superflu": true
+                },
+                {
+                  "texte": "La crèche des Tilleuls ferme à 18 h.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Beaucoup d'entre vous finissent le travail à 18 h 30.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Je pense que peut-être, enfin, c'est un sujet un petit peu important.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Chaque soir, des parents courent, paient une nounou ou renoncent à un emploi.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Voilà, c'est un peu ça, le problème, en gros.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Nous ouvrirons la crèche jusqu'à 19 h 30 dès la rentrée.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Quatre agents de plus seront recrutés pour le faire.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Enfin, on essaiera, si tout va bien, on verra.",
+                  "superflu": true
+                }
+              ],
+              "explication": "Les phrases qui annoncent, hésitent ou résument n'apportent rien. Et une promesse suivie de « on verra » n'en est plus une."
+            },
+            {
+              "segments": [
+                {
+                  "texte": "Excusez-moi, je vous ai déjà pris beaucoup de temps.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Dans dix jours, vous choisirez qui s'occupera de la ville pendant six ans.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Six ans, c'est long, c'est vraiment très long, six ans.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Nous avons fait trois promesses.",
+                  "superflu": false
+                },
+                {
+                  "texte": "La crèche jusqu'à 19 h 30.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Un médecin de plus au centre de santé.",
+                  "superflu": false
+                },
+                {
+                  "texte": "La piscine rouverte en juin.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Voilà, en gros, c'est à peu près tout, je crois.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Ce jour-là, venez voter, et faites venir vos voisins.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Merci.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Merci beaucoup, vraiment, merci à tous.",
+                  "superflu": true
+                }
+              ],
+              "explication": "Excuses, redites et « voilà, en gros » affaiblissent une fin. Un discours se termine sur ce que tu demandes aux gens."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "essentiel_mairie_bancs",
+    "activite": "essentiel_mairie",
+    "titre": "Six bancs pour l'avenue",
+    "contenu": {
+      "version": 1,
+      "accroche": "Trois minutes au conseil municipal, et un texte qui hésite à chaque ligne.",
+      "situation": "Tu es conseiller·ère de quartier. Ce soir, le maire te donne trois minutes en ouverture du conseil municipal pour demander des bancs sur l'avenue des Glycines. Relis ton intervention, puis ta réponse à Mme Pham sur le coût.",
+      "decor": {
+        "cle": "mairie",
+        "options": {},
+        "distribution": [
+          {
+            "personnage": "maire",
+            "place": "maire"
+          },
+          {
+            "personnage": "linh_pham",
+            "place": "elu1"
+          },
+          {
+            "personnage": "paulo_ferreira",
+            "place": "elu2"
+          },
+          {
+            "personnage": "roux",
+            "place": "opposante"
+          },
+          {
+            "personnage": "toi",
+            "place": "orateur"
+          },
+          {
+            "personnage": "irena_kowalski",
+            "place": "habitant1"
+          }
+        ],
+        "vue": "orateur"
+      },
+      "etapes": [
+        {
+          "mecanique": "couper",
+          "consigne": "Touche ce qui affaiblit ta demande, puis valide.",
+          "max_erreurs": 2,
+          "passages": [
+            {
+              "segments": [
+                {
+                  "texte": "Monsieur le maire, mesdames et messieurs les élus, bonsoir.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Je ne suis pas spécialiste de ces questions, hein, je le dis tout de suite.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Entre la résidence des Glycines et le marché, il y a 1,2 km d'avenue.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Sur ces 1,2 km, il n'y a pas un seul banc.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Pas un seul banc, je le répète, sur toute l'avenue.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Les 140 résidents des Glycines ont plus de 75 ans.",
+                  "superflu": false
+                },
+                {
+                  "texte": "C'est un petit peu embêtant, quelque part.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Beaucoup ne vont plus au marché à pied.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Peut-être qu'on pourrait éventuellement envisager quelque chose.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Nous demandons six bancs, un tous les 200 mètres.",
+                  "superflu": false
+                }
+              ],
+              "explication": "« Peut-être », « éventuellement », « quelque chose » : trois hésitations dans une phrase effacent ta demande. Dis-la avec son chiffre."
+            },
+            {
+              "segments": [
+                {
+                  "texte": "Alors, c'est une très bonne question, merci de la poser.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Un banc coûte environ 800 €, posé.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Six bancs, c'est donc 4 800 €.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Enfin, je crois, il faudrait revérifier, je ne voudrais pas dire de bêtise.",
+                  "superflu": true
+                },
+                {
+                  "texte": "La résidence propose d'en payer deux.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Il resterait 3 200 € à la charge de la ville.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Voilà, je ne sais pas si j'ai bien répondu à votre question.",
+                  "superflu": true
+                }
+              ],
+              "explication": "« Très bonne question » et « je ne sais pas si j'ai bien répondu » entourent tes chiffres de doute. Donne-les et arrête-toi."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "essentiel_mairie_piscine",
+    "activite": "essentiel_mairie",
+    "titre": "La piscine rouvrira en avril",
+    "contenu": {
+      "version": 1,
+      "accroche": "Trois mois de retard sur les travaux. Le journal régional attend ta réponse.",
+      "situation": "Tu es adjoint·e aux sports. Après sa vidange, la piscine devait rouvrir en janvier : elle rouvrira en avril. Nadège Kabongo, du journal régional, veut te parler. Relis ta réponse et sa suite avant de la rappeler.",
+      "decor": {
+        "cle": "mairie",
+        "options": {
+          "presse": true
+        },
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "orateur"
+          },
+          {
+            "personnage": "nadege_kabongo",
+            "place": "journaliste1"
+          }
+        ],
+        "vue": "orateur"
+      },
+      "etapes": [
+        {
+          "mecanique": "couper",
+          "consigne": "Touche ce qui pourrait se retourner contre toi dans le journal, puis valide.",
+          "max_erreurs": 2,
+          "passages": [
+            {
+              "segments": [
+                {
+                  "texte": "Écoutez, je vais être très honnête avec vous.",
+                  "superflu": true
+                },
+                {
+                  "texte": "La piscine rouvrira en avril, avec trois mois de retard.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Alors oui, c'est vrai, c'est un retard, on ne va pas se le cacher.",
+                  "superflu": true
+                },
+                {
+                  "texte": "En vidant le bassin, les ouvriers ont trouvé une fissure sur toute la longueur.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Il fallait la réparer avant de remettre l'eau.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Voilà, c'est un peu technique, mais bon, c'est comme ça.",
+                  "superflu": true
+                },
+                {
+                  "texte": "D'ici avril, les écoles nageront à Villeneuve, en car payé par la ville.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Je ne sais pas si c'est très clair, ce que je dis.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Les abonnements seront prolongés de trois mois.",
+                  "superflu": false
+                }
+              ],
+              "explication": "« Je vais être honnête » laisse croire que tu ne l'étais pas avant. Face à la presse, chaque phrase de trop peut faire le titre."
+            },
+            {
+              "segments": [
+                {
+                  "texte": "Alors, pour vous répondre, enfin, pour essayer de vous répondre.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Le car coûte 9 000 € pour les trois mois.",
+                  "superflu": false
+                },
+                {
+                  "texte": "La réparation du bassin est couverte par la garantie décennale de l'entreprise.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Ça, c'est quand même une bonne nouvelle, je trouve, honnêtement.",
+                  "superflu": true
+                },
+                {
+                  "texte": "La ville ne paie donc que le car.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Voilà, je pense que j'ai à peu près tout dit.",
+                  "superflu": true
+                }
+              ],
+              "explication": "Ce qui entoure ta réponse la rend hésitante. Combien, et qui paie : c'est toute la réponse qu'attend la journaliste."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "essentiel_mairie_travaux",
+    "activite": "essentiel_mairie",
+    "titre": "Les travaux de la rue Voltaire",
+    "contenu": {
+      "version": 1,
+      "accroche": "Huit semaines de rue fermée à annoncer aux riverains. Ils veulent des dates.",
+      "situation": "Ce soir, en réunion publique, c'est toi qui annonces aux riverains de la rue Voltaire le remplacement des canalisations d'eau. Ils veulent savoir quand, combien de temps, et où se garer. Allège ton texte avant de monter à la tribune.",
+      "decor": {
+        "cle": "mairie",
+        "options": {},
+        "distribution": [
+          {
+            "personnage": "maire",
+            "place": "maire"
+          },
+          {
+            "personnage": "paulo_ferreira",
+            "place": "elu1"
+          },
+          {
+            "personnage": "toi",
+            "place": "orateur"
+          },
+          {
+            "personnage": "irena_kowalski",
+            "place": "habitant2"
+          },
+          {
+            "personnage": "gilles_bertin",
+            "place": "habitant4"
+          },
+          {
+            "personnage": "habitant",
+            "place": "habitant6"
+          },
+          {
+            "personnage": "aminata_kone",
+            "place": "habitant7"
+          }
+        ],
+        "vue": "orateur"
+      },
+      "etapes": [
+        {
+          "mecanique": "couper",
+          "consigne": "Touche ce que les riverains n'ont pas besoin d'entendre, puis valide.",
+          "max_erreurs": 2,
+          "passages": [
+            {
+              "segments": [
+                {
+                  "texte": "Bonsoir, et merci d'être venus.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Vraiment, ça fait très plaisir de voir autant de monde, sincèrement.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Les canalisations d'eau de la rue Voltaire ont quatre-vingts ans.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Elles fuient, et vous avez eu deux coupures d'eau cet hiver.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Donc, comme on dit, il était temps de faire quelque chose, quelque part.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Les travaux commencent le 3 mars et durent huit semaines.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Enfin, huit semaines, normalement, on espère, on croise les doigts.",
+                  "superflu": true
+                },
+                {
+                  "texte": "La rue sera fermée aux voitures de 8 h à 17 h, en semaine.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Les piétons pourront toujours passer.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Je ne sais pas si vous avez des questions, enfin, on verra après.",
+                  "superflu": true
+                }
+              ],
+              "explication": "Une durée suivie de « normalement, on espère » fait douter de toute la date. Dis-la nette : le 3 mars, huit semaines."
+            },
+            {
+              "segments": [
+                {
+                  "texte": "Alors, c'est une question qu'on nous pose beaucoup, et c'est normal.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Pendant les travaux, vous pourrez vous garer gratuitement sur le parking du gymnase.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Le soir et le week-end, la rue reste ouverte.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Donc, en gros, pour résumer ce que je viens de dire, vous pourrez vous garer.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Les livraisons et les ambulances pourront toujours passer.",
+                  "superflu": false
+                },
+                {
+                  "texte": "J'espère que ça répond un peu à votre question, madame.",
+                  "superflu": true
+                }
+              ],
+              "explication": "Résumer ce que tu viens de dire deux phrases plus tôt, c'est le dire deux fois. La réponse tient dans les trois phrases utiles."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "essentiel_mairie_voeux",
+    "activite": "essentiel_mairie",
+    "titre": "Tes premiers vœux de maire",
+    "contenu": {
+      "version": 1,
+      "accroche": "La salle des fêtes est pleine. Ton brouillon remercie tout le monde, trois fois.",
+      "situation": "Tu as été élu·e maire en mars. Ce vendredi de janvier, la salle des fêtes est pleine pour tes premiers vœux. L'année a été marquée par la crue de juin. Ton brouillon dure huit minutes, il en faut quatre.",
+      "decor": {
+        "cle": "salle_des_fetes",
+        "options": {},
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "orateur"
+          },
+          {
+            "personnage": "linh_pham",
+            "place": "honneur1"
+          },
+          {
+            "personnage": "paulo_ferreira",
+            "place": "honneur2"
+          },
+          {
+            "personnage": "aminata_kone",
+            "place": "invite1"
+          },
+          {
+            "personnage": "gilles_bertin",
+            "place": "invite3"
+          },
+          {
+            "personnage": "irena_kowalski",
+            "place": "invite4"
+          },
+          {
+            "personnage": "yanis_belaid",
+            "place": "invite6"
+          }
+        ],
+        "vue": "orateur"
+      },
+      "etapes": [
+        {
+          "mecanique": "couper",
+          "consigne": "Touche ce qui allonge tes vœux sans rien dire, puis valide.",
+          "max_erreurs": 2,
+          "passages": [
+            {
+              "segments": [
+                {
+                  "texte": "Mesdames, messieurs, bonsoir.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Je voudrais d'abord remercier, bien sûr, et je n'oublie personne, enfin j'espère.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Merci aux agents de la ville, qui ont tenu bon pendant la crue de juin.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Merci aussi, évidemment, à toutes celles et ceux qui, de près ou de loin, ont contribué.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Merci aux 300 bénévoles qui ont vidé les caves du bas de la ville.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Et merci, encore une fois, merci à tous, vraiment.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Cette année, nous reconstruirons la passerelle emportée par la rivière.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Elle rouvrira avant l'été.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Enfin, c'est l'objectif, on fera au mieux, comme toujours.",
+                  "superflu": true
+                }
+              ],
+              "explication": "Un merci précis touche. Un merci à ceux qui ont aidé « de près ou de loin » ne touche personne : garde ceux qui nomment."
+            },
+            {
+              "segments": [
+                {
+                  "texte": "Je ne vais pas faire un long discours, rassurez-vous.",
+                  "superflu": true
+                },
+                {
+                  "texte": "En septembre, la maison de santé ouvrira avec quatre médecins.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Quatre médecins, oui, quatre, vous avez bien entendu.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Depuis le départ du docteur Morin, il n'en reste qu'un.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Vous n'aurez plus à faire 30 kilomètres pour un rendez-vous.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Je vous souhaite une très belle année, à vous et à ceux que vous aimez.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Voilà, voilà, je crois que j'ai fini.",
+                  "superflu": true
+                }
+              ],
+              "explication": "Annoncer qu'on sera bref, puis qu'on a fini, encadre le discours de mots vides. Laisse les vœux être ta dernière phrase."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "ton_mairie_classe",
+    "activite": "ton_mairie",
+    "titre": "La classe qui ferme",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ce soir, le maire prévient les parents des Tilleuls. Choisis le ton qui les rassure.",
+      "situation": "L'Éducation nationale ferme une classe à l'école des Tilleuls à la rentrée. Ce soir, le maire l'annonce aux parents, en salle du conseil. Tu es son adjoint·e. Il répète devant toi et te demande quelle version garder.",
+      "decor": {
+        "cle": "mairie",
+        "options": {},
+        "distribution": [
+          {
+            "personnage": "maire",
+            "place": "maire"
+          },
+          {
+            "personnage": "toi",
+            "place": "elu1"
+          },
+          {
+            "personnage": "aminata_kone",
+            "place": "habitant1"
+          },
+          {
+            "personnage": "habitant",
+            "place": "habitant3"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "ecouter_ton",
+          "consigne": "Écoute les trois versions et garde celle qui convainc les parents.",
+          "minimum": 2,
+          "manches": [
+            {
+              "par": "maire",
+              "phrase": "L'Éducation nationale a décidé de fermer une classe aux Tilleuls. Nous allons nous battre pour la garder.",
+              "question": "Laquelle donne confiance aux parents ?",
+              "versions": [
+                {
+                  "ton": "Voix grave et posée, débit lent. Une pause d'une seconde avant « Nous allons nous battre », dit avec fermeté et chaleur, sans hausser le ton.",
+                  "juste": true,
+                  "explication": "Le calme ferme dit aux parents que le maire tient la situation. La pause donne son poids à l'engagement."
+                },
+                {
+                  "ton": "Voix forte et indignée, débit rapide, colère contre l'État qui monte jusqu'à crier « nous battre ».",
+                  "juste": false,
+                  "explication": "La colère fait applaudir une minute, puis inquiète : les parents veulent quelqu'un qui garde la tête froide."
+                },
+                {
+                  "ton": "Voix neutre et monocorde, débit rapide et régulier, comme la lecture d'un compte rendu, sans aucune pause.",
+                  "juste": false,
+                  "explication": "Lue comme un procès-verbal, la promesse de se battre ne convainc personne."
+                }
+              ]
+            },
+            {
+              "par": "maire",
+              "phrase": "Une réunion aura lieu jeudi à 18 heures, ici même. Venez nombreux, avec vos questions.",
+              "question": "Laquelle fera venir le plus de parents jeudi ?",
+              "versions": [
+                {
+                  "ton": "Voix basse et fatiguée, débit traînant, la fin de chaque phrase avalée.",
+                  "juste": false,
+                  "explication": "Une invitation dite sans envie ne donne envie à personne, et l'heure se perd dans la fin avalée."
+                },
+                {
+                  "ton": "Voix claire et énergique, débit modéré, sourire dans la voix. Une courte pause avant « jeudi à 18 heures », bien détaché.",
+                  "juste": true,
+                  "explication": "L'énergie donne envie de venir, et la pause fait retenir le jour et l'heure."
+                },
+                {
+                  "ton": "Voix très rapide et enjouée, comme une publicité à la radio, sans aucune pause.",
+                  "juste": false,
+                  "explication": "Le ton publicitaire sonne faux après une mauvaise nouvelle, et le débit fait rater l'heure."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "ton_mairie_canicule",
+    "activite": "ton_mairie",
+    "titre": "Les appels de la canicule",
+    "contenu": {
+      "version": 1,
+      "accroche": "Aminata va appeler les plus âgés du quartier un par un. Quel ton les aide ?",
+      "situation": "Canicule annoncée pour demain. La mairie appelle les personnes âgées inscrites sur son registre. Aminata Koné, infirmière, s'est portée volontaire. Avant le premier appel, elle s'enregistre trois fois et te demande ton avis.",
+      "decor": {
+        "cle": "mairie",
+        "options": {},
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "orateur"
+          },
+          {
+            "personnage": "aminata_kone",
+            "place": "habitant1"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "ecouter_ton",
+          "consigne": "Écoute les trois versions et garde celle qui sera comprise au premier appel.",
+          "minimum": 2,
+          "manches": [
+            {
+              "par": "aminata_kone",
+              "phrase": "Bonjour madame, c'est la mairie. Il va faire très chaud demain. Avez-vous de l'eau chez vous ?",
+              "question": "Laquelle une personne de 85 ans comprend-elle du premier coup ?",
+              "versions": [
+                {
+                  "ton": "Voix très rapide et enjouée, débit de centre d'appels, phrases enchaînées sans respirer.",
+                  "juste": false,
+                  "explication": "Au rythme d'un centre d'appels, la question arrive avant que la première phrase soit comprise."
+                },
+                {
+                  "ton": "Voix inquiète, presque alarmée, débit précipité, insistance tendue sur « très chaud ».",
+                  "juste": false,
+                  "explication": "L'inquiétude se transmet : la personne retient le danger et oublie la question."
+                },
+                {
+                  "ton": "Voix chaleureuse et posée, débit lent, articulation nette, un peu plus forte que d'habitude. Une courte pause après chaque phrase.",
+                  "juste": true,
+                  "explication": "Lentement, distinctement et un peu plus fort : au téléphone, une oreille de 85 ans suit sans faire répéter."
+                }
+              ]
+            },
+            {
+              "par": "aminata_kone",
+              "phrase": "Si vous avez la tête qui tourne ou très soif, appelez le 15. Je vous rappelle demain à 10 heures.",
+              "question": "Laquelle donne une consigne que l'on retient ?",
+              "versions": [
+                {
+                  "ton": "Voix calme et ferme, débit lent, une pause avant « appelez le 15 », le numéro bien détaché. Ton chaleureux sur la deuxième phrase.",
+                  "juste": true,
+                  "explication": "La pause et le numéro détaché font retenir le 15. Le rappel promis pour demain rassure."
+                },
+                {
+                  "ton": "Voix murmurée et douce, comme pour ne pas déranger, volume faible.",
+                  "juste": false,
+                  "explication": "Une consigne de santé murmurée se perd au téléphone. Elle doit s'entendre nettement."
+                },
+                {
+                  "ton": "Voix dramatique, chaque mot martelé, ton de danger imminent.",
+                  "juste": false,
+                  "explication": "Dramatiser fait peur sans aider : la personne retient l'alarme, et le numéro se perd."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "ton_mairie_reunion",
+    "activite": "ton_mairie",
+    "titre": "La réunion publique qui chauffe",
+    "contenu": {
+      "version": 1,
+      "accroche": "Mme Roux attaque sur la dette. Trois répliques, et un ton à trouver pour chacune.",
+      "situation": "Réunion publique sur le budget, salle comble. Mme Roux accuse ta liste d'avoir creusé la dette. Ta colistière Salomé Bensaïd va lui répondre, le maire devra calmer la salle, et un habitant inquiet attend une réponse.",
+      "decor": {
+        "cle": "mairie",
+        "options": {},
+        "distribution": [
+          {
+            "personnage": "maire",
+            "place": "maire"
+          },
+          {
+            "personnage": "q2i_salome",
+            "place": "elu1"
+          },
+          {
+            "personnage": "toi",
+            "place": "elu2"
+          },
+          {
+            "personnage": "roux",
+            "place": "opposante"
+          },
+          {
+            "personnage": "gilles_bertin",
+            "place": "habitant1"
+          },
+          {
+            "personnage": "irena_kowalski",
+            "place": "habitant3"
+          },
+          {
+            "personnage": "habitant",
+            "place": "habitant5"
+          },
+          {
+            "personnage": "yanis_belaid",
+            "place": "habitant7"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "ecouter_ton",
+          "consigne": "Pour chaque réplique, garde la version qui gagne la salle.",
+          "minimum": 2,
+          "manches": [
+            {
+              "par": "q2i_salome",
+              "phrase": "Madame Roux, la dette de la ville a baissé de 12 % en six ans. Les comptes sont publics.",
+              "question": "Laquelle convainc la salle ?",
+              "versions": [
+                {
+                  "ton": "Voix sarcastique, petit rire au début, ton moqueur sur « Madame Roux ».",
+                  "juste": false,
+                  "explication": "La moquerie fait rire tes soutiens et braque tous les autres. Le chiffre passe au second plan."
+                },
+                {
+                  "ton": "Voix nerveuse, débit précipité, qui monte dans les aigus, sur la défensive.",
+                  "juste": false,
+                  "explication": "Sur la défensive, même un bon chiffre sonne comme une excuse."
+                },
+                {
+                  "ton": "Voix calme et ferme, débit posé, aucune agressivité. Une pause avant « 12 % ». La dernière phrase dite simplement, sans insister.",
+                  "juste": true,
+                  "explication": "Le calme et le chiffre bien posé font le travail. La salle croit la personne qui ne s'énerve pas."
+                }
+              ]
+            },
+            {
+              "par": "maire",
+              "phrase": "Chacun aura la parole. Madame, vous parlerez juste après monsieur. Je vous demande de le laisser finir.",
+              "question": "Laquelle ramène le calme ?",
+              "versions": [
+                {
+                  "ton": "Voix posée, forte sans crier, débit lent et régulier. Ton ferme et courtois, une pause après « Chacun aura la parole ».",
+                  "juste": true,
+                  "explication": "Fort sans crier, lent et précis : la salle entend qu'on la tient, et qu'on la respecte."
+                },
+                {
+                  "ton": "Voix qui crie par-dessus le bruit, débit haché, agacement très audible.",
+                  "juste": false,
+                  "explication": "Crier par-dessus une salle bruyante ajoute du bruit. Le calme revient quand la voix descend."
+                },
+                {
+                  "ton": "Voix hésitante et faible, ton d'excuse, la fin des phrases en suspens.",
+                  "juste": false,
+                  "explication": "Une demande de calme dite comme une excuse ne sera pas suivie."
+                }
+              ]
+            },
+            {
+              "par": "q2i_salome",
+              "phrase": "Je comprends votre inquiétude, monsieur. Le taux de votre taxe foncière ne bougera pas cette année.",
+              "question": "Laquelle rassure l'habitant ?",
+              "versions": [
+                {
+                  "ton": "Voix mielleuse et condescendante, très lente, comme on parle à un enfant.",
+                  "juste": false,
+                  "explication": "Parler à un adulte comme à un enfant le vexe, même pour lui donner une bonne nouvelle."
+                },
+                {
+                  "ton": "Voix chaleureuse et lente, ton direct, sans sourire forcé. Une courte pause avant la deuxième phrase, dite clairement.",
+                  "juste": true,
+                  "explication": "La chaleur lui montre qu'il a été entendu, et la deuxième phrase, claire, lui donne la réponse."
+                },
+                {
+                  "ton": "Voix pressée, débit rapide, une pointe d'impatience, comme pour passer à la question suivante.",
+                  "juste": false,
+                  "explication": "L'impatience dit à l'habitant qu'il dérange. Il n'entend plus la réponse."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "ton_mairie_fete",
+    "activite": "ton_mairie",
+    "titre": "La grande table des Lilas",
+    "contenu": {
+      "version": 1,
+      "accroche": "Il faut annoncer la fête et trouver dix bénévoles. Le ton fera venir les gens.",
+      "situation": "Samedi, la rue des Lilas devient une grande table pour la fête des voisins. Tu présides le comité de quartier. L'annonce passera sur la radio locale : M. Bertin enregistre l'invitation, Yanis l'appel aux bénévoles, et tu choisis les prises.",
+      "decor": {
+        "cle": "mairie",
+        "options": {},
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "orateur"
+          },
+          {
+            "personnage": "gilles_bertin",
+            "place": "habitant1"
+          },
+          {
+            "personnage": "yanis_belaid",
+            "place": "habitant2"
+          },
+          {
+            "personnage": "aminata_kone",
+            "place": "habitant3"
+          },
+          {
+            "personnage": "irena_kowalski",
+            "place": "habitant4"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "ecouter_ton",
+          "consigne": "Écoute les trois prises et garde celle qui fera venir du monde.",
+          "minimum": 2,
+          "manches": [
+            {
+              "par": "gilles_bertin",
+              "phrase": "Samedi, la rue des Lilas devient une grande table. Apportez un plat, on s'occupe du reste.",
+              "question": "Laquelle donne envie de venir ?",
+              "versions": [
+                {
+                  "ton": "Voix solennelle et lente, ton de cérémonie officielle, chaque mot appuyé.",
+                  "juste": false,
+                  "explication": "Une fête annoncée comme une cérémonie sonne comme une obligation."
+                },
+                {
+                  "ton": "Voix plate et monocorde, lue sans intonation, débit régulier.",
+                  "juste": false,
+                  "explication": "Sans intonation, l'annonce passe inaperçue entre deux chansons."
+                },
+                {
+                  "ton": "Voix enjouée et chaleureuse, sourire dans la voix, débit vif avec du rebond. Une petite pause avant « Apportez un plat ».",
+                  "juste": true,
+                  "explication": "Le sourire s'entend et donne envie. La pause met en avant la seule chose à faire : apporter un plat."
+                }
+              ]
+            },
+            {
+              "par": "yanis_belaid",
+              "phrase": "Il nous manque dix bénévoles pour monter les tables, samedi à 8 heures. Qui est partant ?",
+              "question": "Laquelle trouvera des bénévoles ?",
+              "versions": [
+                {
+                  "ton": "Voix plaintive, avec des soupirs, ton de reproche, comme si personne n'aidait jamais.",
+                  "juste": false,
+                  "explication": "La culpabilité fait fuir. On s'engage pour une fête, rarement pour faire taire un reproche."
+                },
+                {
+                  "ton": "Voix directe et énergique, débit franc, une pause avant « Qui est partant ? », la question lancée avec le sourire.",
+                  "juste": true,
+                  "explication": "Une demande directe et joyeuse donne envie de dire oui. La pause laisse la question arriver."
+                },
+                {
+                  "ton": "Voix timide et hésitante, débit lent, la question finale presque inaudible.",
+                  "juste": false,
+                  "explication": "Une demande qu'on n'ose pas faire ne reçoit pas de réponse."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "ton_mairie_hommage",
+    "activite": "ton_mairie",
+    "titre": "Les mots des cérémonies",
+    "contenu": {
+      "version": 1,
+      "accroche": "Un hommage, puis le 11 novembre. Le maire cherche le ton qui respecte le moment.",
+      "situation": "Cette semaine, le maire prend deux fois la parole. D'abord pour saluer Marcel Dubreuil, boulanger de la place pendant quarante ans, mort dimanche. Puis le 11 novembre, devant le monument aux morts. Il s'enregistre et te demande de choisir.",
+      "decor": {
+        "cle": "mairie",
+        "options": {},
+        "distribution": [
+          {
+            "personnage": "maire",
+            "place": "maire"
+          },
+          {
+            "personnage": "toi",
+            "place": "elu1"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "ecouter_ton",
+          "consigne": "Écoute les trois versions et garde celle qui respecte le moment.",
+          "minimum": 2,
+          "manches": [
+            {
+              "par": "maire",
+              "phrase": "Marcel Dubreuil nous a quittés dimanche. Pendant quarante ans, c'est lui qui a réveillé la place, chaque matin.",
+              "question": "Laquelle rend hommage avec justesse ?",
+              "versions": [
+                {
+                  "ton": "Voix enjouée, débit rapide, ton d'annonce de fête.",
+                  "juste": false,
+                  "explication": "Un ton de fête sur un décès choque, même pour un homme aimé de tous."
+                },
+                {
+                  "ton": "Voix grave et chaleureuse, débit lent, une pause après « dimanche ». Un léger sourire sur « réveillé la place ».",
+                  "juste": true,
+                  "explication": "La gravité respecte le deuil, le sourire sur le souvenir dit qui il était. Ensemble, ils sonnent juste."
+                },
+                {
+                  "ton": "Voix tremblante et larmoyante, sanglots retenus, débit très lent.",
+                  "juste": false,
+                  "explication": "Le maire parle au nom de toute la place. S'il s'effondre, l'hommage devient son chagrin à lui."
+                }
+              ]
+            },
+            {
+              "par": "maire",
+              "phrase": "Le 11 novembre 1918, à 11 heures, les cloches ont sonné dans toute la France. La guerre était finie.",
+              "question": "Laquelle respecte le moment ?",
+              "versions": [
+                {
+                  "ton": "Voix emphatique et théâtrale, chaque mot appuyé, montée lyrique.",
+                  "juste": false,
+                  "explication": "L'emphase attire l'attention sur l'orateur. Devant le monument, elle sonne comme un spectacle."
+                },
+                {
+                  "ton": "Voix rapide et neutre, débit de lecture administrative, sans aucune pause.",
+                  "juste": false,
+                  "explication": "Lue à la hâte, la date devient une formalité, et la cérémonie avec elle."
+                },
+                {
+                  "ton": "Voix posée et solennelle, débit lent et régulier, une longue pause avant « La guerre était finie ».",
+                  "juste": true,
+                  "explication": "La lenteur et la pause laissent le silence parler. C'est ce que la place attend devant le monument."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "pauses_radio_orages",
+    "activite": "pauses_radio",
+    "titre": "L'alerte orages de 7 heures",
+    "contenu": {
+      "version": 1,
+      "accroche": "Grêle et rafales cet après-midi. Ton flash part dans deux minutes.",
+      "situation": "Sam vient d'imprimer l'alerte météo : vigilance orange aux orages à partir de 16 heures. Tu lis le flash de 7 heures dans deux minutes. Place tes respirations sur la feuille avant que le voyant rouge s'allume.",
+      "decor": {
+        "cle": "radio",
+        "options": {},
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "animateur"
+          },
+          {
+            "personnage": "sam",
+            "place": "realisateur"
+          }
+        ],
+        "vue": "micro"
+      },
+      "etapes": [
+        {
+          "mecanique": "pauses",
+          "consigne": "Touche les endroits où tu reprendras ton souffle.",
+          "texte": "Il est sept heures. / Le département passe en vigilance orange aux orages, / à partir de seize heures. / Attendez-vous à de la grêle / et à des rafales jusqu'à quatre-vingt-dix kilomètres-heure. / Ce soir, / évitez les bords de rivière et rentrez ce qui traîne sur vos balcons. / Prochain point météo à midi.",
+          "tolerance": 1,
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "pauses_radio_greve",
+    "activite": "pauses_radio",
+    "titre": "La grève des bus",
+    "contenu": {
+      "version": 1,
+      "accroche": "Une ligne sur trois circule ce matin. Les auditeurs doivent retenir lesquelles.",
+      "situation": "Mardi, grève sur le réseau de bus. Les auditeurs s'apprêtent à partir et veulent savoir ce qui roule. Sam te passe le texte du flash de 8 heures. Place tes respirations avant l'antenne.",
+      "decor": {
+        "cle": "radio",
+        "options": {},
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "animateur"
+          },
+          {
+            "personnage": "sam",
+            "place": "realisateur"
+          }
+        ],
+        "vue": "micro"
+      },
+      "etapes": [
+        {
+          "mecanique": "pauses",
+          "consigne": "Touche les endroits où tu reprendras ton souffle.",
+          "texte": "Bonjour à tous, il est huit heures. / Grève sur le réseau de bus ce mardi. / Une ligne sur trois circule. / Les lignes 2 et 5 / sont à l'arrêt toute la journée. / Le tram, lui, roule normalement. / Pour aller à l'hôpital, / une navette part de la gare toutes les vingt minutes. / Bonne route à tous.",
+          "tolerance": 1,
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "pauses_radio_pomme",
+    "activite": "pauses_radio",
+    "titre": "La fête de la pomme",
+    "contenu": {
+      "version": 1,
+      "accroche": "Quarante producteurs à Saint-Aubry ce week-end. Fais-en une annonce qui donne envie.",
+      "situation": "Vendredi, dernier flash de la matinale. La fête de la pomme de Saint-Aubry commence demain, et l'organisatrice compte sur la radio pour remplir la place. Sam te tend l'annonce.",
+      "decor": {
+        "cle": "radio",
+        "options": {},
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "animateur"
+          },
+          {
+            "personnage": "sam",
+            "place": "realisateur"
+          }
+        ],
+        "vue": "micro"
+      },
+      "etapes": [
+        {
+          "mecanique": "pauses",
+          "consigne": "Touche les endroits où une respiration donnera envie de venir.",
+          "texte": "Ce week-end, / Saint-Aubry fête la pomme. / Quarante producteurs s'installent sur la place du marché, samedi et dimanche. / Au programme, / jus pressé devant vous, concours de tartes et bal le samedi soir. / L'entrée est gratuite. / Et dimanche à onze heures, / le pressoir géant sert le premier cidre de l'année.",
+          "tolerance": 1,
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "pauses_radio_basket",
+    "activite": "pauses_radio",
+    "titre": "Le panier de la dernière seconde",
+    "contenu": {
+      "version": 1,
+      "accroche": "Les basketteuses ont gagné de deux points. Ménage ton effet.",
+      "situation": "Les basketteuses de l'Union Sainte-Marthe ont gagné hier soir, sur le fil. Le journaliste des sports est en reportage, et c'est toi qui lis le résultat. Place tes respirations pour que l'antenne vive le match.",
+      "decor": {
+        "cle": "radio",
+        "options": {},
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "animateur"
+          },
+          {
+            "personnage": "sam",
+            "place": "realisateur"
+          }
+        ],
+        "vue": "micro"
+      },
+      "etapes": [
+        {
+          "mecanique": "pauses",
+          "consigne": "Touche les endroits où tu laisseras un silence.",
+          "texte": "Exploit hier soir pour les basketteuses de l'Union Sainte-Marthe. / Menées de quinze points à la mi-temps, / elles reviennent panier après panier. / Et elles l'emportent / 81 à 79, / sur un tir à trois points dans la dernière seconde. / Leur première victoire contre Villemont depuis six ans.",
+          "tolerance": 1,
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "pauses_radio_eau",
+    "activite": "pauses_radio",
+    "titre": "La coupure d'eau",
+    "contenu": {
+      "version": 1,
+      "accroche": "Demain aux Tilleuls, rien au robinet de 8 h à 14 h. Chaque horaire doit être entendu.",
+      "situation": "Une canalisation doit être réparée demain dans le quartier des Tilleuls, et l'eau sera coupée une partie de la journée. La mairie a envoyé son texte à la radio. Tu le lis au flash de 18 heures.",
+      "decor": {
+        "cle": "radio",
+        "options": {},
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "animateur"
+          },
+          {
+            "personnage": "sam",
+            "place": "realisateur"
+          }
+        ],
+        "vue": "micro"
+      },
+      "etapes": [
+        {
+          "mecanique": "pauses",
+          "consigne": "Touche les endroits où tu reprendras ton souffle.",
+          "texte": "Coupure d'eau demain dans le quartier des Tilleuls. / Une canalisation doit être réparée rue des Acacias. / L'eau sera coupée / de huit heures à quatorze heures. / Pensez à remplir quelques bouteilles ce soir. / Une citerne sera installée devant l'école Jean-Moulin. / Et si un voisin âgé vit seul près de chez vous, / passez le voir dans la matinée.",
+          "tolerance": 1,
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "ton_radio_disparition",
+    "activite": "ton_radio",
+    "titre": "L'accordéoniste des bals",
+    "contenu": {
+      "version": 1,
+      "accroche": "Odette Pagès est morte cette nuit, à 91 ans. Anouk doit l'annoncer dans la matinale.",
+      "situation": "Odette Pagès, l'accordéoniste qui a fait danser la région pendant soixante ans, est morte cette nuit, à 91 ans. Anouk l'annonce dans la matinale. Elle enregistre trois prises, et Sam te demande de choisir celle qui passera.",
+      "decor": {
+        "cle": "radio",
+        "options": {},
+        "distribution": [
+          {
+            "personnage": "q2i_anouk",
+            "place": "animateur"
+          },
+          {
+            "personnage": "toi",
+            "place": "invite"
+          },
+          {
+            "personnage": "sam",
+            "place": "realisateur"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "ecouter_ton",
+          "consigne": "Écoute les trois prises et garde celle qui passera à l'antenne.",
+          "minimum": 2,
+          "manches": [
+            {
+              "par": "q2i_anouk",
+              "phrase": "Odette Pagès est morte cette nuit, à 91 ans. Pendant soixante ans, son accordéon a fait danser tous les bals de la région.",
+              "question": "Laquelle annonce la nouvelle avec justesse ?",
+              "versions": [
+                {
+                  "ton": "Voix de matinale très enjouée, débit rapide, énergie haute, comme pour lancer un jeu.",
+                  "juste": false,
+                  "explication": "L'entrain habituel de la matinale, sur un décès, choque les auditeurs."
+                },
+                {
+                  "ton": "Voix basse et chaleureuse, débit lent, une pause après « cette nuit ». De la douceur sur « fait danser ».",
+                  "juste": true,
+                  "explication": "La lenteur annonce la nouvelle, la chaleur dit l'affection de toute une région."
+                },
+                {
+                  "ton": "Voix brisée, sanglots dans la gorge, débit très lent, longues hésitations.",
+                  "juste": false,
+                  "explication": "Une émotion trop forte prend toute la place. Les auditeurs entendent le chagrin d'Anouk et retiennent mal la nouvelle."
+                }
+              ]
+            },
+            {
+              "par": "q2i_anouk",
+              "phrase": "Il est 8 heures 12. Dans un instant, la météo de votre journée.",
+              "question": "Laquelle reprend le fil après l'hommage ?",
+              "versions": [
+                {
+                  "ton": "Voix soudain très enjouée, énergie de jingle, sourire forcé.",
+                  "juste": false,
+                  "explication": "Passer d'un coup à l'enthousiasme efface l'hommage qui vient de passer."
+                },
+                {
+                  "ton": "Voix encore en deuil, très lente et basse, comme si l'hommage continuait.",
+                  "juste": false,
+                  "explication": "Rester dans le deuil sur l'heure et la météo plombe toute la matinale."
+                },
+                {
+                  "ton": "Voix posée, un peu plus claire que pendant l'hommage, débit normal, une douceur qui remonte peu à peu.",
+                  "juste": true,
+                  "explication": "Après une triste nouvelle, la voix remonte doucement. L'antenne reprend sans brusquer personne."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "ton_radio_crue",
+    "activite": "ton_radio",
+    "titre": "L'alerte crue",
+    "contenu": {
+      "version": 1,
+      "accroche": "La Vionne déborde, des routes sont coupées. Le ton comptera autant que les mots.",
+      "situation": "La Vionne est sortie de son lit cette nuit, et des routes de la vallée sont coupées. À 6 heures, Hugo Lemoine lit l'alerte à l'antenne. Sam te fait écouter ses essais : choisis ceux qui passeront.",
+      "decor": {
+        "cle": "radio",
+        "options": {},
+        "distribution": [
+          {
+            "personnage": "hugo_lemoine",
+            "place": "animateur"
+          },
+          {
+            "personnage": "toi",
+            "place": "invite"
+          },
+          {
+            "personnage": "sam",
+            "place": "realisateur"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "ecouter_ton",
+          "consigne": "Écoute les trois essais et garde celui qui protège les auditeurs.",
+          "minimum": 2,
+          "manches": [
+            {
+              "par": "hugo_lemoine",
+              "phrase": "La Vionne est sortie de son lit cette nuit. Ce matin, ne prenez pas la route de la vallée.",
+              "question": "Laquelle fera agir les auditeurs sans les affoler ?",
+              "versions": [
+                {
+                  "ton": "Voix calme et ferme, débit posé, articulation nette, une pause avant « ne prenez pas la route ».",
+                  "juste": true,
+                  "explication": "Le calme ferme donne la consigne sans affoler, et la pause la fait entendre comme une consigne."
+                },
+                {
+                  "ton": "Voix affolée, débit très rapide, qui monte dans les aigus, ton de catastrophe.",
+                  "juste": false,
+                  "explication": "La panique se transmet. Un auditeur affolé retient le danger et oublie la consigne."
+                },
+                {
+                  "ton": "Voix détendue et souriante, ton léger de chronique, petit rire au début.",
+                  "juste": false,
+                  "explication": "Dite avec légèreté, l'alerte ne sonne plus comme une alerte. Certains prendront la route quand même."
+                }
+              ]
+            },
+            {
+              "par": "hugo_lemoine",
+              "phrase": "Si l'eau entre chez vous, montez à l'étage et appelez le 112.",
+              "question": "Laquelle fait retenir le numéro ?",
+              "versions": [
+                {
+                  "ton": "Voix rapide, phrase enchaînée d'un trait, le numéro avalé à la fin.",
+                  "juste": false,
+                  "explication": "Avalé en fin de phrase, le numéro est perdu pour ceux qui en auraient besoin."
+                },
+                {
+                  "ton": "Voix murmurée, très douce, presque confidentielle.",
+                  "juste": false,
+                  "explication": "Une consigne de secours murmurée se perd dans le bruit d'une cuisine ou d'une voiture."
+                },
+                {
+                  "ton": "Voix lente et très claire, une pause avant « appelez le 112 », chaque chiffre détaché : un, un, deux.",
+                  "juste": true,
+                  "explication": "Détaché et précédé d'une pause, le numéro se retient du premier coup."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "ton_radio_nuit",
+    "activite": "ton_radio",
+    "titre": "Minuit à l'antenne",
+    "contenu": {
+      "version": 1,
+      "accroche": "Théo anime la nuit. Sa voix doit tenir compagnie à ceux qui ne dorment pas.",
+      "situation": "Théo Marchal reprend l'émission de minuit, et il hésite sur le ton. Ses auditeurs sont des soignants de garde, des routiers, des boulangers et des insomniaques. Il enregistre ses débuts d'émission devant toi.",
+      "decor": {
+        "cle": "radio",
+        "options": {},
+        "distribution": [
+          {
+            "personnage": "q2i_theo",
+            "place": "animateur"
+          },
+          {
+            "personnage": "toi",
+            "place": "realisateur"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "ecouter_ton",
+          "consigne": "Écoute les trois prises et garde celle qui va avec la nuit.",
+          "minimum": 2,
+          "manches": [
+            {
+              "par": "q2i_theo",
+              "phrase": "Il est minuit passé. Si vous êtes encore debout, restez avec nous, on a de la belle musique.",
+              "question": "Laquelle tient compagnie à ceux qui veillent ?",
+              "versions": [
+                {
+                  "ton": "Voix de matinale très énergique, volume fort, rythme de jingle.",
+                  "juste": false,
+                  "explication": "L'énergie du matin, à minuit, agresse l'oreille de ceux qui veillent."
+                },
+                {
+                  "ton": "Voix douce et proche, débit lent, volume bas, comme quelqu'un assis à côté. Un léger sourire.",
+                  "juste": true,
+                  "explication": "La nuit, la radio parle à une personne seule. Une voix proche et douce lui tient compagnie."
+                },
+                {
+                  "ton": "Voix fatiguée et traînante, bâillement étouffé, ton d'ennui.",
+                  "juste": false,
+                  "explication": "Une voix qui s'ennuie donne envie de changer de station."
+                }
+              ]
+            },
+            {
+              "par": "q2i_theo",
+              "phrase": "Un message de Lucie, infirmière de nuit à Limoges. Elle embrasse toute l'équipe de la maternité.",
+              "question": "Laquelle rend le message chaleureux ?",
+              "versions": [
+                {
+                  "ton": "Voix ironique, léger rire moqueur sur « toute l'équipe ».",
+                  "juste": false,
+                  "explication": "L'ironie blesse celle qui a écrit, et toute l'équipe qui écoute depuis la maternité."
+                },
+                {
+                  "ton": "Voix robotique et neutre, chaque mot au même niveau, comme la lecture d'une liste.",
+                  "juste": false,
+                  "explication": "Lu comme une liste, le message perd la chaleur pour laquelle Lucie l'a envoyé."
+                },
+                {
+                  "ton": "Voix chaleureuse et souriante, naturelle, débit tranquille, une pause avant « Elle embrasse ».",
+                  "juste": true,
+                  "explication": "Lu avec le sourire, le message arrive comme s'il venait d'une amie, ce que Lucie espérait en l'envoyant."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "ton_radio_sport",
+    "activite": "ton_radio",
+    "titre": "Les résultats du week-end",
+    "contenu": {
+      "version": 1,
+      "accroche": "Une victoire arrachée au basket, une relégation au football. Choisis comment les annoncer.",
+      "situation": "Lundi, 7 h 50. La journaliste de la matinale lit les résultats sportifs du week-end : une victoire arrachée au basket, une relégation au football. Elle enregistre trois versions de chaque annonce. Garde celles qui passeront.",
+      "decor": {
+        "cle": "radio",
+        "options": {},
+        "distribution": [
+          {
+            "personnage": "journaliste",
+            "place": "animateur"
+          },
+          {
+            "personnage": "toi",
+            "place": "invite"
+          },
+          {
+            "personnage": "sam",
+            "place": "realisateur"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "ecouter_ton",
+          "consigne": "Écoute les trois versions de chaque résultat et garde la bonne.",
+          "minimum": 2,
+          "manches": [
+            {
+              "par": "journaliste",
+              "phrase": "Victoire de l'Union Sainte-Marthe, 81 à 79, sur un panier à trois points dans la dernière seconde.",
+              "question": "Laquelle fait vivre la victoire ?",
+              "versions": [
+                {
+                  "ton": "Voix neutre et plate, comme pour lire les cours de la Bourse.",
+                  "juste": false,
+                  "explication": "Dit sans émotion, un exploit devient un score de plus."
+                },
+                {
+                  "ton": "Voix qui crie d'un bout à l'autre, débit si rapide que le score se perd.",
+                  "juste": false,
+                  "explication": "Crier tout du long écrase le moment fort, et le score devient inaudible."
+                },
+                {
+                  "ton": "Voix énergique et joyeuse, débit vif qui accélère, une pause avant « dans la dernière seconde », dit avec éclat.",
+                  "juste": true,
+                  "explication": "L'énergie fait vivre le match, et la pause garde le meilleur pour la fin."
+                }
+              ]
+            },
+            {
+              "par": "journaliste",
+              "phrase": "Le FC Villemont descend en Régional 1 après sa défaite 2 à 0 à Brissac. Le club n'avait plus connu ça depuis 1998.",
+              "question": "Laquelle respecte les supporters ?",
+              "versions": [
+                {
+                  "ton": "Voix sobre et posée, débit modéré, une légère tristesse, sans dramatiser.",
+                  "juste": true,
+                  "explication": "La sobriété respecte la déception des supporters, sans en rajouter."
+                },
+                {
+                  "ton": "Voix enjouée et souriante, le même ton que pour la victoire du basket.",
+                  "juste": false,
+                  "explication": "Un sourire sur une relégation sonne comme une moquerie pour les supporters."
+                },
+                {
+                  "ton": "Voix moqueuse, petit rire sur « depuis 1998 ».",
+                  "juste": false,
+                  "explication": "Se moquer d'un club local à l'antenne, c'est se moquer d'une partie de ses auditeurs."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "ton_radio_questions",
+    "activite": "ton_radio",
+    "titre": "Les questions de la matinale",
+    "contenu": {
+      "version": 1,
+      "accroche": "Une lycéenne timide, puis un élu qui esquive. Chaque question demande son ton.",
+      "situation": "Anouk reçoit deux invités ce matin : Jade, 15 ans, qui a construit un robot, puis M. Ferreira, l'adjoint aux travaux, qui évite la question du pont depuis une semaine. Avant l'antenne, elle répète ses questions devant toi.",
+      "decor": {
+        "cle": "radio",
+        "options": {},
+        "distribution": [
+          {
+            "personnage": "q2i_anouk",
+            "place": "animateur"
+          },
+          {
+            "personnage": "jade_tran",
+            "place": "invite"
+          },
+          {
+            "personnage": "toi",
+            "place": "realisateur"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "ecouter_ton",
+          "consigne": "Écoute les trois versions de chaque question et garde celle qui obtiendra une réponse.",
+          "minimum": 2,
+          "manches": [
+            {
+              "par": "q2i_anouk",
+              "phrase": "Jade, qu'est-ce que tu as ressenti quand ton robot a arrosé le potager pour la première fois ?",
+              "question": "Laquelle mettra Jade en confiance ?",
+              "versions": [
+                {
+                  "ton": "Voix douce et curieuse, débit lent, sourire dans la voix, intérêt sincère.",
+                  "juste": true,
+                  "explication": "Une curiosité sincère et douce met en confiance : Jade sent qu'on veut vraiment l'entendre."
+                },
+                {
+                  "ton": "Voix pressante et rapide, ton d'interrogatoire.",
+                  "juste": false,
+                  "explication": "Pressée, une invitée timide se referme et répond par un mot."
+                },
+                {
+                  "ton": "Voix sucrée et exagérée, comme pour parler à une petite fille.",
+                  "juste": false,
+                  "explication": "À 15 ans, ce ton vexe. Jade se sentira prise de haut avant même de répondre."
+                }
+              ]
+            },
+            {
+              "par": "q2i_anouk",
+              "phrase": "Monsieur Ferreira, vous n'avez pas répondu. Le pont rouvrira-t-il avant l'été, oui ou non ?",
+              "question": "Laquelle obtiendra une vraie réponse ?",
+              "versions": [
+                {
+                  "ton": "Voix agressive, débit haché, ton accusateur, volume qui monte.",
+                  "juste": false,
+                  "explication": "L'agressivité offre une sortie à l'élu : il se plaint du ton et oublie la question."
+                },
+                {
+                  "ton": "Voix hésitante, ton d'excuse, la question finale presque murmurée.",
+                  "juste": false,
+                  "explication": "Une relance qui s'excuse invite l'élu à esquiver une deuxième fois."
+                },
+                {
+                  "ton": "Voix polie et ferme, débit lent et calme, une pause avant « oui ou non ».",
+                  "juste": true,
+                  "explication": "Ferme et calme, la relance ne lui laisse ni échappatoire ni prétexte pour se vexer."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tri_pitch_rampe",
+    "activite": "tri_pitch",
+    "titre": "Les commerces sans marche",
+    "contenu": {
+      "version": 1,
+      "accroche": "Rampe dit où l'on entre en fauteuil. Tes fiches sont mélangées.",
+      "situation": "Rampe signale, rue par rue, les commerces où l'on entre en fauteuil roulant. Tu le présentes à Mme Diallo, Paul Moreau et Mei Lin dans dix minutes, et tes fiches sont mélangées.",
+      "decor": {
+        "cle": "incubateur",
+        "options": {},
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "orateur"
+          },
+          {
+            "personnage": "diallo",
+            "place": "investisseur1"
+          },
+          {
+            "personnage": "moreau",
+            "place": "investisseur2"
+          },
+          {
+            "personnage": "lin",
+            "place": "investisseur3"
+          }
+        ],
+        "vue": "pitch"
+      },
+      "etapes": [
+        {
+          "mecanique": "tri",
+          "consigne": "Range chaque phrase dans la bonne partie de ton pitch.",
+          "max_erreurs": 1,
+          "categories": [
+            {
+              "cle": "probleme",
+              "nom": "Problème"
+            },
+            {
+              "cle": "solution",
+              "nom": "Solution"
+            },
+            {
+              "cle": "marche",
+              "nom": "Marché"
+            },
+            {
+              "cle": "demande",
+              "nom": "Demande"
+            }
+          ],
+          "elements": [
+            {
+              "texte": "Avant chaque sortie, Hélène appelle les boutiques pour savoir s'il y a une marche.",
+              "categorie": "probleme",
+              "explication": "C'est ce que vit une cliente aujourd'hui : le problème, raconté par une personne."
+            },
+            {
+              "texte": "Rampe montre, rue par rue, les commerces où l'on entre en fauteuil.",
+              "categorie": "solution",
+              "explication": "Ce que fait ton produit, c'est la solution."
+            },
+            {
+              "texte": "Douze mairies nous paient déjà pour cartographier leur centre-ville.",
+              "categorie": "marche",
+              "explication": "Qui paie, et combien ils sont : c'est le marché. Des clients qui paient déjà le prouvent."
+            },
+            {
+              "texte": "Nous cherchons 300 000 € pour couvrir trente villes en dix-huit mois.",
+              "categorie": "demande",
+              "explication": "La somme et ce qu'elle permet : c'est ta demande."
+            },
+            {
+              "texte": "Aucune carte ne dit si l'entrée d'un magasin a une marche.",
+              "categorie": "probleme",
+              "explication": "Ce qui manque aujourd'hui fait partie du problème, même si la phrase parle déjà de cartes."
+            },
+            {
+              "texte": "Chaque ville de plus de 10 000 habitants est un client possible.",
+              "categorie": "marche",
+              "explication": "Le nombre de clients possibles donne la taille du marché."
+            },
+            {
+              "texte": "Les commerçants ajoutent leur entrée en une photo, vérifiée par notre équipe.",
+              "categorie": "solution",
+              "explication": "La façon dont le service fonctionne fait partie de la solution."
+            },
+            {
+              "texte": "Cet argent paiera trois cartographes et la version Android.",
+              "categorie": "demande",
+              "explication": "Où ira l'argent fait partie de la demande : les investisseurs veulent le savoir."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tri_pitch_troisieme",
+    "activite": "tri_pitch",
+    "titre": "Les stages de troisième",
+    "contenu": {
+      "version": 1,
+      "accroche": "Un stage pour chaque élève, même sans relations. Range tes arguments.",
+      "situation": "En 3e, chaque élève doit trouver un stage d'une semaine. Ton service, Troisième, recense les entreprises prêtes à en accueillir près de chaque collège. Tu passes devant les investisseurs à 14 heures.",
+      "decor": {
+        "cle": "incubateur",
+        "options": {},
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "orateur"
+          },
+          {
+            "personnage": "diallo",
+            "place": "investisseur1"
+          },
+          {
+            "personnage": "moreau",
+            "place": "investisseur2"
+          },
+          {
+            "personnage": "lin",
+            "place": "investisseur3"
+          }
+        ],
+        "vue": "pitch"
+      },
+      "etapes": [
+        {
+          "mecanique": "tri",
+          "consigne": "Range chaque phrase dans la bonne partie de ton pitch.",
+          "max_erreurs": 1,
+          "categories": [
+            {
+              "cle": "probleme",
+              "nom": "Problème"
+            },
+            {
+              "cle": "solution",
+              "nom": "Solution"
+            },
+            {
+              "cle": "marche",
+              "nom": "Marché"
+            },
+            {
+              "cle": "demande",
+              "nom": "Demande"
+            }
+          ],
+          "elements": [
+            {
+              "texte": "Les professeurs principaux passent des soirées à appeler des entreprises.",
+              "categorie": "probleme",
+              "explication": "Le temps perdu par les professeurs fait partie du problème que tu résous."
+            },
+            {
+              "texte": "Quatre académies nous ont demandé d'équiper leurs collèges à la rentrée.",
+              "categorie": "marche",
+              "explication": "Des clients qui te demandent le service : c'est la preuve qu'un marché existe."
+            },
+            {
+              "texte": "L'élève postule en deux clics, et son professeur suit sa candidature.",
+              "categorie": "solution",
+              "explication": "Comment on se sert de ton service, c'est la solution."
+            },
+            {
+              "texte": "Sans relations, Yanis a fait son stage au supermarché d'en bas, faute de mieux.",
+              "categorie": "probleme",
+              "explication": "Un élève qui raconte ce qui lui est arrivé : c'est le problème, vu de près."
+            },
+            {
+              "texte": "Nous levons 250 000 € pour ouvrir le service dans ces quatre académies.",
+              "categorie": "demande",
+              "explication": "La somme et son usage : c'est ta demande."
+            },
+            {
+              "texte": "Troisième affiche les stages proposés autour de chaque collège.",
+              "categorie": "solution",
+              "explication": "Ce que fait ton service, c'est la solution."
+            },
+            {
+              "texte": "Les collèges paient 2 € par élève et par an.",
+              "categorie": "marche",
+              "explication": "Qui paie, et combien : c'est ce qui donne la valeur de ton marché."
+            },
+            {
+              "texte": "Nous cherchons aussi un investisseur qui connaît l'Éducation nationale.",
+              "categorie": "demande",
+              "explication": "Une demande peut porter sur un réseau autant que sur de l'argent."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tri_pitch_repare",
+    "activite": "tri_pitch",
+    "titre": "Le réparateur en 48 heures",
+    "contenu": {
+      "version": 1,
+      "accroche": "Des lave-linge réparés au lieu d'être jetés. Remets ton pitch en ordre.",
+      "situation": "Répare envoie des techniciens réparer les lave-linge, les frigos et les fours chez les gens, en 48 heures. Tu cherches 400 000 €. Mme Diallo t'a prévenu·e : elle veut un pitch en quatre parties nettes.",
+      "decor": {
+        "cle": "incubateur",
+        "options": {},
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "orateur"
+          },
+          {
+            "personnage": "diallo",
+            "place": "investisseur1"
+          },
+          {
+            "personnage": "moreau",
+            "place": "investisseur2"
+          },
+          {
+            "personnage": "lin",
+            "place": "investisseur3"
+          }
+        ],
+        "vue": "pitch"
+      },
+      "etapes": [
+        {
+          "mecanique": "tri",
+          "consigne": "Range chaque phrase dans la bonne partie de ton pitch.",
+          "max_erreurs": 1,
+          "categories": [
+            {
+              "cle": "probleme",
+              "nom": "Problème"
+            },
+            {
+              "cle": "solution",
+              "nom": "Solution"
+            },
+            {
+              "cle": "marche",
+              "nom": "Marché"
+            },
+            {
+              "cle": "demande",
+              "nom": "Demande"
+            }
+          ],
+          "elements": [
+            {
+              "texte": "Il faut parfois trois semaines pour qu'un technicien passe.",
+              "categorie": "probleme",
+              "explication": "Ce chiffre décrit l'attente du client : c'est le problème, même s'il ressemble à une donnée de marché."
+            },
+            {
+              "texte": "Un technicien arrive sous 48 heures, avec les pièces courantes dans sa camionnette.",
+              "categorie": "solution",
+              "explication": "Ce que tu apportes au client, c'est la solution."
+            },
+            {
+              "texte": "Les loueurs de meublés paient un forfait annuel pour tous leurs appareils.",
+              "categorie": "marche",
+              "explication": "Qui paie et comment : c'est ton marché."
+            },
+            {
+              "texte": "Avec 400 000 €, nous passons de huit à trente techniciens.",
+              "categorie": "demande",
+              "explication": "La somme et ce qu'elle change : c'est ta demande."
+            },
+            {
+              "texte": "Quand un lave-linge tombe en panne, beaucoup de familles le jettent et en rachètent un.",
+              "categorie": "probleme",
+              "explication": "Le gâchis que vivent les familles, c'est le problème."
+            },
+            {
+              "texte": "Le client voit le prix de la réparation avant de confirmer.",
+              "categorie": "solution",
+              "explication": "Le fonctionnement du service fait partie de la solution."
+            },
+            {
+              "texte": "Deux enseignes d'électroménager nous confient déjà leurs réparations sous garantie.",
+              "categorie": "marche",
+              "explication": "Des clients qui paient déjà prouvent que le marché existe."
+            },
+            {
+              "texte": "Nous cherchons aussi un partenaire pour acheter les pièces en gros.",
+              "categorie": "demande",
+              "explication": "Une demande peut porter sur un partenaire autant que sur de l'argent."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tri_pitch_halte",
+    "activite": "tri_pitch",
+    "titre": "Le parking des routiers",
+    "contenu": {
+      "version": 1,
+      "accroche": "Des places gardées pour les camions, réservées depuis la cabine. Range ton pitch.",
+      "situation": "Halte permet aux chauffeurs routiers de réserver une place de nuit dans un parking gardé. Tu as conduit des camions pendant douze ans avant de le créer. Tu passes devant Paul Moreau dans un quart d'heure.",
+      "decor": {
+        "cle": "incubateur",
+        "options": {},
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "orateur"
+          },
+          {
+            "personnage": "moreau",
+            "place": "investisseur2"
+          }
+        ],
+        "vue": "pitch"
+      },
+      "etapes": [
+        {
+          "mecanique": "tri",
+          "consigne": "Range chaque phrase dans la bonne partie de ton pitch.",
+          "max_erreurs": 1,
+          "categories": [
+            {
+              "cle": "probleme",
+              "nom": "Problème"
+            },
+            {
+              "cle": "solution",
+              "nom": "Solution"
+            },
+            {
+              "cle": "marche",
+              "nom": "Marché"
+            },
+            {
+              "cle": "demande",
+              "nom": "Demande"
+            }
+          ],
+          "elements": [
+            {
+              "texte": "Le soir, un chauffeur peut tourner une heure avant de trouver où dormir.",
+              "categorie": "probleme",
+              "explication": "Ce que vit le chauffeur chaque soir, c'est le problème."
+            },
+            {
+              "texte": "Nos clients sont les transporteurs, qui paient 25 € la nuit par camion.",
+              "categorie": "marche",
+              "explication": "Qui paie, et combien : c'est le marché."
+            },
+            {
+              "texte": "Halte réserve au chauffeur une place gardée, éclairée, avec douches.",
+              "categorie": "solution",
+              "explication": "Ce que ton service offre, c'est la solution."
+            },
+            {
+              "texte": "Sur les aires non gardées, les vols de gazole et de marchandises sont courants.",
+              "categorie": "probleme",
+              "explication": "Le risque que court le chauffeur aujourd'hui fait partie du problème."
+            },
+            {
+              "texte": "Nous demandons 350 000 € pour signer cent parkings de plus.",
+              "categorie": "demande",
+              "explication": "La somme et ce qu'elle permet : c'est ta demande."
+            },
+            {
+              "texte": "Le chauffeur réserve sa place en trois touches, depuis sa cabine.",
+              "categorie": "solution",
+              "explication": "Comment on se sert du service fait partie de la solution."
+            },
+            {
+              "texte": "Un camion qui dort dehors 200 nuits par an, c'est 5 000 € par an pour nous.",
+              "categorie": "marche",
+              "explication": "Ce que rapporte un client sur un an aide à mesurer le marché."
+            },
+            {
+              "texte": "Nous cherchons aussi des introductions auprès des grands transporteurs.",
+              "categorie": "demande",
+              "explication": "Une demande peut porter sur un réseau autant que sur de l'argent."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tri_pitch_toile",
+    "activite": "tri_pitch",
+    "titre": "Le cinéma qui voyage",
+    "contenu": {
+      "version": 1,
+      "accroche": "Un écran dans la salle des fêtes, une fois par semaine. Range ton pitch.",
+      "situation": "Toile apporte le cinéma dans les villages qui n'en ont plus : un camion, un écran, un projecteur, et la salle des fêtes devient une salle de cinéma. Tu cherches 200 000 €, et Mei Lin t'écoute à 16 heures.",
+      "decor": {
+        "cle": "incubateur",
+        "options": {},
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "orateur"
+          },
+          {
+            "personnage": "lin",
+            "place": "investisseur2"
+          }
+        ],
+        "vue": "pitch"
+      },
+      "etapes": [
+        {
+          "mecanique": "tri",
+          "consigne": "Range chaque phrase dans la bonne partie de ton pitch.",
+          "max_erreurs": 1,
+          "categories": [
+            {
+              "cle": "probleme",
+              "nom": "Problème"
+            },
+            {
+              "cle": "solution",
+              "nom": "Solution"
+            },
+            {
+              "cle": "marche",
+              "nom": "Marché"
+            },
+            {
+              "cle": "demande",
+              "nom": "Demande"
+            }
+          ],
+          "elements": [
+            {
+              "texte": "Les habitants votent sur l'application pour choisir le film du mois.",
+              "categorie": "solution",
+              "explication": "Une façon de se servir du service fait partie de la solution."
+            },
+            {
+              "texte": "À Saint-Aubry, le cinéma le plus proche est à quarante minutes de route.",
+              "categorie": "probleme",
+              "explication": "La distance que vivent les habitants, c'est le problème."
+            },
+            {
+              "texte": "Les communes paient 400 € la séance, et les spectateurs 5 € la place.",
+              "categorie": "marche",
+              "explication": "Qui paie, et combien : c'est le marché."
+            },
+            {
+              "texte": "Nous cherchons 200 000 € pour un deuxième camion et deux projectionnistes.",
+              "categorie": "demande",
+              "explication": "La somme et son usage : c'est ta demande."
+            },
+            {
+              "texte": "Les plus âgés ne conduisent plus le soir, et les adolescents n'ont pas de voiture.",
+              "categorie": "probleme",
+              "explication": "Ceux qui ne peuvent pas aller au cinéma, et pourquoi : c'est le problème."
+            },
+            {
+              "texte": "Douze communes de la vallée ont déjà signé pour un an.",
+              "categorie": "marche",
+              "explication": "Des clients engagés pour un an prouvent que le marché existe."
+            },
+            {
+              "texte": "Toile installe un écran et un projecteur dans la salle des fêtes, chaque semaine.",
+              "categorie": "solution",
+              "explication": "Ce que fait ton service, c'est la solution."
+            },
+            {
+              "texte": "Nous cherchons aussi une introduction auprès du conseil départemental.",
+              "categorie": "demande",
+              "explication": "Une demande peut porter sur un réseau autant que sur de l'argent."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "lire_investisseurs_boussole",
+    "activite": "lire_investisseurs",
+    "titre": "Boussole au Demo Day",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu as trois minutes devant une salle pleine. Repère qui tu perds en route.",
+      "situation": "Demo Day de l'incubateur. Boussole aide les lycéens à faire leurs vœux sur Parcoursup, avec un étudiant de la filière qu'ils visent. Tu lèves 350 000 €. La salle est pleine, et les trois investisseurs sont au premier rang.",
+      "decor": {
+        "cle": "incubateur",
+        "options": {},
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "orateur"
+          },
+          {
+            "personnage": "diallo",
+            "place": "investisseur1"
+          },
+          {
+            "personnage": "moreau",
+            "place": "investisseur2"
+          },
+          {
+            "personnage": "lin",
+            "place": "investisseur3"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "lire_salle",
+          "consigne": "Repère qui doute, qui décroche ou qui se fâche, puis choisis ta réaction.",
+          "minimum": 2,
+          "manches": [
+            {
+              "public": [
+                {
+                  "place": "investisseur1",
+                  "personnage": "diallo",
+                  "expression": "doute",
+                  "geste": "bras_croises"
+                },
+                {
+                  "place": "investisseur2",
+                  "personnage": "moreau",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "investisseur3",
+                  "personnage": "lin",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public1",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public2",
+                  "expression": "joie",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public3",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public4",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public5",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public6",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                }
+              ],
+              "question": "Tu annonces 50 000 lycéens dès la première année. Qui n'y croit pas ?",
+              "cibles": [
+                "investisseur1"
+              ],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  {
+                    "texte": "Dire d'où vient le chiffre : 2 000 inscrits en un mois, sans publicité.",
+                    "juste": true,
+                    "explication": "Une investisseuse qui doute d'une projection veut voir ce qui la fonde. Ce que tu as déjà fait vaut plus qu'une promesse."
+                  },
+                  {
+                    "texte": "Ajouter que ce chiffre est prudent.",
+                    "juste": false,
+                    "explication": "Dire qu'un chiffre est prudent ne le prouve pas. Mme Diallo attend d'où il vient."
+                  },
+                  {
+                    "texte": "Passer vite, tu y reviendras aux questions.",
+                    "juste": false,
+                    "explication": "Un doute laissé pendant le pitch colore tout le reste. Réponds-y tant que tu as la parole."
+                  }
+                ]
+              },
+              "explication": "Des bras croisés juste après un chiffre : c'est ce chiffre qu'il faut appuyer, tout de suite."
+            },
+            {
+              "public": [
+                {
+                  "place": "investisseur1",
+                  "personnage": "diallo",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "investisseur2",
+                  "personnage": "moreau",
+                  "expression": "ennui",
+                  "geste": "detourne"
+                },
+                {
+                  "place": "investisseur3",
+                  "personnage": "lin",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public1",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public2",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public3",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public4",
+                  "expression": "ennui",
+                  "geste": "tete_baissee"
+                },
+                {
+                  "place": "public5",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public6",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                }
+              ],
+              "question": "Tu détailles l'algorithme qui choisit les étudiants. Qui décroche ?",
+              "cibles": [
+                "investisseur2",
+                "public4"
+              ],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  {
+                    "texte": "Couper la technique et présenter l'équipe : qui vous êtes, et pourquoi vous.",
+                    "juste": true,
+                    "explication": "Paul Moreau investit dans des équipes. La technique l'a perdu, l'équipe le fera revenir."
+                  },
+                  {
+                    "texte": "Expliquer l'algorithme plus simplement.",
+                    "juste": false,
+                    "explication": "Plus simple ou pas, c'est encore de la technique. Ceux qui ont décroché attendent autre chose."
+                  },
+                  {
+                    "texte": "Demander à la salle si tout le monde suit.",
+                    "juste": false,
+                    "explication": "La question met Paul Moreau mal à l'aise, et elle te coûte du temps sur trois minutes."
+                  }
+                ]
+              },
+              "explication": "Un regard vers le téléphone, une tête qui baisse : la partie technique dure trop pour cette salle."
+            },
+            {
+              "public": [
+                {
+                  "place": "investisseur1",
+                  "personnage": "diallo",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "investisseur2",
+                  "personnage": "moreau",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "investisseur3",
+                  "personnage": "lin",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public1",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public2",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public3",
+                  "expression": "colere",
+                  "geste": "bras_croises"
+                },
+                {
+                  "place": "public4",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public5",
+                  "expression": "colere",
+                  "geste": "detourne"
+                },
+                {
+                  "place": "public6",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                }
+              ],
+              "question": "Tu dis que les professeurs principaux ne connaissent pas les filières. Qui le prend mal ?",
+              "cibles": [
+                "public3",
+                "public5"
+              ],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  {
+                    "texte": "Rectifier : ils suivent trente élèves chacun et n'ont pas le temps de tout connaître.",
+                    "juste": true,
+                    "explication": "Ton service les aide dans leur travail. Dis-le, et la salle revient vers toi."
+                  },
+                  {
+                    "texte": "Continuer : les chiffres te donnent raison.",
+                    "juste": false,
+                    "explication": "Avoir raison sur le fond ne rattrape pas une phrase qui a blessé une partie de la salle."
+                  },
+                  {
+                    "texte": "Dire en riant que ce n'était pas contre eux.",
+                    "juste": false,
+                    "explication": "Le rire minimise ce qui les a blessés. Une phrase précise répare mieux."
+                  }
+                ]
+              },
+              "explication": "Deux visages fermés dans le public au moment où tu parles d'un métier : ceux qui l'exercent sont dans la salle."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "lire_investisseurs_pluie",
+    "activite": "lire_investisseurs",
+    "titre": "Pluie devant le comité",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tes cuves d'eau de pluie devant trois investisseurs. Lis la table avant de répondre.",
+      "situation": "Pluie pose en une journée des cuves qui récupèrent l'eau de pluie pour le jardin et les toilettes. Tu cherches 250 000 €. Devant toi, les trois investisseurs. Au fond, les fondateurs de ta promotion, qui passent après toi.",
+      "decor": {
+        "cle": "incubateur",
+        "options": {},
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "orateur"
+          },
+          {
+            "personnage": "diallo",
+            "place": "investisseur1"
+          },
+          {
+            "personnage": "moreau",
+            "place": "investisseur2"
+          },
+          {
+            "personnage": "lin",
+            "place": "investisseur3"
+          }
+        ],
+        "vue": "investisseurs"
+      },
+      "etapes": [
+        {
+          "mecanique": "lire_salle",
+          "consigne": "Repère le signal à la table, puis choisis ta réaction.",
+          "minimum": 2,
+          "manches": [
+            {
+              "public": [
+                {
+                  "place": "investisseur1",
+                  "personnage": "diallo",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "investisseur2",
+                  "personnage": "moreau",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "investisseur3",
+                  "personnage": "lin",
+                  "expression": "neutre",
+                  "geste": "main_levee"
+                },
+                {
+                  "place": "public1",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public2",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public3",
+                  "expression": "joie",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public4",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                }
+              ],
+              "question": "Tu présentes la pose en une journée. Qui veut intervenir ?",
+              "cibles": [
+                "investisseur3"
+              ],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  {
+                    "texte": "T'arrêter et lui donner la parole tout de suite.",
+                    "juste": true,
+                    "explication": "Une investisseuse qui interrompt s'intéresse. Sa question te dit ce qu'elle a besoin d'entendre pour investir."
+                  },
+                  {
+                    "texte": "Lui faire signe d'attendre la fin du pitch.",
+                    "juste": false,
+                    "explication": "Le temps que tu finisses, elle aura décidé sans ta réponse."
+                  },
+                  {
+                    "texte": "Répondre à la question que tu devines, sans la laisser parler.",
+                    "juste": false,
+                    "explication": "Tu risques de répondre à côté, et de lui couper la parole en prime."
+                  }
+                ]
+              },
+              "explication": "Une main levée en plein pitch : quelqu'un veut une réponse maintenant, sur ce qui l'intéresse."
+            },
+            {
+              "public": [
+                {
+                  "place": "investisseur1",
+                  "personnage": "diallo",
+                  "expression": "colere",
+                  "geste": "bras_croises"
+                },
+                {
+                  "place": "investisseur2",
+                  "personnage": "moreau",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "investisseur3",
+                  "personnage": "lin",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public1",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public2",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public3",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public4",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                }
+              ],
+              "question": "Mme Diallo t'a demandé ta marge, et tu as parlé de la planète. Qui s'agace ?",
+              "cibles": [
+                "investisseur1"
+              ],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  {
+                    "texte": "Revenir à sa question : 380 € de marge par cuve posée.",
+                    "juste": true,
+                    "explication": "Une question esquivée revient toujours, et plus fâchée. Le chiffre la règle en une phrase."
+                  },
+                  {
+                    "texte": "Dire que la marge viendra avec le volume.",
+                    "juste": false,
+                    "explication": "C'est une deuxième esquive. Mme Diallo attend un nombre."
+                  },
+                  {
+                    "texte": "Continuer : le sens du projet compte davantage.",
+                    "juste": false,
+                    "explication": "Mme Diallo investit dans des entreprises qui gagnent de l'argent. Le sens du projet ne répond pas à sa question."
+                  }
+                ]
+              },
+              "explication": "Des bras croisés et un visage fermé juste après ta réponse : elle a vu que tu esquivais."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "lire_investisseurs_tablee",
+    "activite": "lire_investisseurs",
+    "titre": "Tablée au Demo Day",
+    "contenu": {
+      "version": 1,
+      "accroche": "Les déjeuners des seniors du village, en trois minutes devant une salle pleine.",
+      "situation": "Demo Day. Tablée réunit les seniors isolés d'un village pour déjeuner ensemble au restaurant, deux fois par semaine, transport compris. Les caisses de retraite paient. Tu lèves 300 000 € devant la salle et les investisseurs.",
+      "decor": {
+        "cle": "incubateur",
+        "options": {},
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "orateur"
+          },
+          {
+            "personnage": "diallo",
+            "place": "investisseur1"
+          },
+          {
+            "personnage": "moreau",
+            "place": "investisseur2"
+          },
+          {
+            "personnage": "lin",
+            "place": "investisseur3"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "lire_salle",
+          "consigne": "Repère qui décroche ou qui doute, puis choisis ta réaction.",
+          "minimum": 2,
+          "manches": [
+            {
+              "public": [
+                {
+                  "place": "investisseur1",
+                  "personnage": "diallo",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "investisseur2",
+                  "personnage": "moreau",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "investisseur3",
+                  "personnage": "lin",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public1",
+                  "expression": "ennui",
+                  "geste": "tete_baissee"
+                },
+                {
+                  "place": "public2",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public3",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public4",
+                  "expression": "ennui",
+                  "geste": "detourne"
+                },
+                {
+                  "place": "public5",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public6",
+                  "expression": "ennui",
+                  "geste": "tete_baissee"
+                }
+              ],
+              "question": "Tu lis tes diapositives mot pour mot. Qui décroche dans la salle ?",
+              "cibles": [
+                "public1",
+                "public4",
+                "public6"
+              ],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  {
+                    "texte": "Lâcher l'écran et raconter le premier déjeuner, à Saint-Aubry.",
+                    "juste": true,
+                    "explication": "Une salle décroche quand on lui lit ce qu'elle peut lire seule. Une histoire vraie la ramène."
+                  },
+                  {
+                    "texte": "Lire plus fort pour réveiller la salle.",
+                    "juste": false,
+                    "explication": "Plus fort, c'est toujours une lecture. La salle lit l'écran plus vite que toi."
+                  },
+                  {
+                    "texte": "Passer les diapositives plus vite.",
+                    "juste": false,
+                    "explication": "Accélérer ne change rien : la salle décroche parce que tu lis."
+                  }
+                ]
+              },
+              "explication": "Des têtes qui baissent dans le public pendant que tu lis : la salle a déjà lu l'écran, et elle attend autre chose."
+            },
+            {
+              "public": [
+                {
+                  "place": "investisseur1",
+                  "personnage": "diallo",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "investisseur2",
+                  "personnage": "moreau",
+                  "expression": "doute",
+                  "geste": "bras_croises"
+                },
+                {
+                  "place": "investisseur3",
+                  "personnage": "lin",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public1",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public2",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public3",
+                  "expression": "joie",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public4",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public5",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public6",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                }
+              ],
+              "question": "Tu dis que ton équipe a tout pour réussir. Qui n'est pas convaincu ?",
+              "cibles": [
+                "investisseur2"
+              ],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  {
+                    "texte": "Dire ce que vous avez fait : ton associée a dirigé un Ehpad pendant dix ans.",
+                    "juste": true,
+                    "explication": "Paul Moreau veut des preuves sur l'équipe. Dix ans à diriger un Ehpad en sont une."
+                  },
+                  {
+                    "texte": "Répéter que l'équipe est très motivée.",
+                    "juste": false,
+                    "explication": "Au Demo Day, toutes les équipes sont motivées. La motivation ne départage personne."
+                  },
+                  {
+                    "texte": "Montrer la photo de l'équipe.",
+                    "juste": false,
+                    "explication": "Une photo montre des visages. Paul Moreau veut savoir ce que ces gens ont déjà fait."
+                  }
+                ]
+              },
+              "explication": "Des bras croisés quand tu parles de l'équipe : c'est sur elle qu'il attend des faits."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "lire_investisseurs_duo",
+    "activite": "lire_investisseurs",
+    "titre": "La nounou partagée",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu présentes la garde partagée à trois investisseurs. Leurs signaux vont vite.",
+      "situation": "Duo met en relation deux familles d'un même quartier pour partager une nounou, et s'occupe des contrats et des déclarations. Tu cherches 200 000 €. Les trois investisseurs t'écoutent, et quelques fondateurs de l'incubateur sont restés au fond.",
+      "decor": {
+        "cle": "incubateur",
+        "options": {},
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "orateur"
+          },
+          {
+            "personnage": "diallo",
+            "place": "investisseur1"
+          },
+          {
+            "personnage": "moreau",
+            "place": "investisseur2"
+          },
+          {
+            "personnage": "lin",
+            "place": "investisseur3"
+          }
+        ],
+        "vue": "investisseurs"
+      },
+      "etapes": [
+        {
+          "mecanique": "lire_salle",
+          "consigne": "Repère le signal à la table, puis choisis ta réaction.",
+          "minimum": 2,
+          "manches": [
+            {
+              "public": [
+                {
+                  "place": "investisseur1",
+                  "personnage": "diallo",
+                  "expression": "neutre",
+                  "geste": "main_levee"
+                },
+                {
+                  "place": "investisseur2",
+                  "personnage": "moreau",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "investisseur3",
+                  "personnage": "lin",
+                  "expression": "neutre",
+                  "geste": "main_levee"
+                },
+                {
+                  "place": "public1",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public2",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public3",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                }
+              ],
+              "question": "Tu viens de donner ton prix. Qui veut intervenir ?",
+              "cibles": [
+                "investisseur1",
+                "investisseur3"
+              ],
+              "ensuite": {
+                "question": "Comment les fais-tu parler ?",
+                "options": [
+                  {
+                    "texte": "Donner la parole à l'une, et dire à l'autre qu'elle suit.",
+                    "juste": true,
+                    "explication": "Annoncer l'ordre garde les deux attentives, sans qu'aucune se sente oubliée."
+                  },
+                  {
+                    "texte": "Répondre aux deux d'un coup, sans les écouter.",
+                    "juste": false,
+                    "explication": "Tu répondrais à des questions que tu n'as pas entendues."
+                  },
+                  {
+                    "texte": "Les laisser parler en même temps.",
+                    "juste": false,
+                    "explication": "Deux questions mêlées appellent une réponse confuse, et tu perds la main sur la table."
+                  }
+                ]
+              },
+              "explication": "Deux mains levées après un prix : le prix intéresse, ou il inquiète. Dans les deux cas, écoute avant de défendre."
+            },
+            {
+              "public": [
+                {
+                  "place": "investisseur1",
+                  "personnage": "diallo",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "investisseur2",
+                  "personnage": "moreau",
+                  "expression": "ennui",
+                  "geste": "detourne"
+                },
+                {
+                  "place": "investisseur3",
+                  "personnage": "lin",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public1",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public2",
+                  "expression": "ennui",
+                  "geste": "tete_baissee"
+                },
+                {
+                  "place": "public3",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                }
+              ],
+              "question": "Tu montres le logiciel de paie, écran par écran. Qui décroche ?",
+              "cibles": [
+                "investisseur2",
+                "public2"
+              ],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  {
+                    "texte": "Résumer en une phrase : les parents n'ont plus aucun papier à remplir.",
+                    "juste": true,
+                    "explication": "Le bénéfice tient en une phrase. Le détail des écrans peut attendre une démonstration à part."
+                  },
+                  {
+                    "texte": "Montrer encore deux écrans, les plus parlants.",
+                    "juste": false,
+                    "explication": "Deux écrans de plus, ce sont deux minutes de plus pour ceux qui ont décroché."
+                  },
+                  {
+                    "texte": "Demander à Paul Moreau s'il a une question.",
+                    "juste": false,
+                    "explication": "Le mettre en cause devant la table le gêne, et ne le ramène pas."
+                  }
+                ]
+              },
+              "explication": "Un regard qui part vers le téléphone pendant une démonstration : le détail a pris la place du bénéfice."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "lire_investisseurs_copeaux",
+    "activite": "lire_investisseurs",
+    "titre": "Les meubles d'école",
+    "contenu": {
+      "version": 1,
+      "accroche": "Des meubles de lycée faits de bois de chantier. Lis la table à chaque phrase.",
+      "situation": "Copeaux fabrique des tables et des chaises d'école avec le bois que jettent les chantiers. Trois régions ont déjà équipé des lycées avec. Tu cherches 450 000 €. Les trois investisseurs t'écoutent, et ta promotion est au fond de la salle.",
+      "decor": {
+        "cle": "incubateur",
+        "options": {},
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "orateur"
+          },
+          {
+            "personnage": "diallo",
+            "place": "investisseur1"
+          },
+          {
+            "personnage": "moreau",
+            "place": "investisseur2"
+          },
+          {
+            "personnage": "lin",
+            "place": "investisseur3"
+          }
+        ],
+        "vue": "investisseurs"
+      },
+      "etapes": [
+        {
+          "mecanique": "lire_salle",
+          "consigne": "Repère qui doute ou qui se ferme, puis choisis ta réaction.",
+          "minimum": 2,
+          "manches": [
+            {
+              "public": [
+                {
+                  "place": "investisseur1",
+                  "personnage": "diallo",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "investisseur2",
+                  "personnage": "moreau",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "investisseur3",
+                  "personnage": "lin",
+                  "expression": "doute",
+                  "geste": "bras_croises"
+                },
+                {
+                  "place": "public1",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public2",
+                  "expression": "joie",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public3",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public4",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                }
+              ],
+              "question": "Tu dis que les lycées adorent vos tables. Qui n'est pas convaincu ?",
+              "cibles": [
+                "investisseur3"
+              ],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  {
+                    "texte": "Citer la preuve : les trois régions ont recommandé dans l'année.",
+                    "juste": true,
+                    "explication": "« Ils adorent » est un avis. Une deuxième commande dans l'année est un fait."
+                  },
+                  {
+                    "texte": "Raconter la réaction d'un proviseur ravi.",
+                    "juste": false,
+                    "explication": "Mei Lin regarde ce que font les clients. Une commande le montre mieux qu'un compliment."
+                  },
+                  {
+                    "texte": "Promettre des chiffres de satisfaction pour la semaine prochaine.",
+                    "juste": false,
+                    "explication": "Un chiffre promis pour plus tard laisse le doute en place aujourd'hui."
+                  }
+                ]
+              },
+              "explication": "Une investisseuse qui croise les bras après une phrase enthousiaste attend la preuve qui va derrière."
+            },
+            {
+              "public": [
+                {
+                  "place": "investisseur1",
+                  "personnage": "diallo",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "investisseur2",
+                  "personnage": "moreau",
+                  "expression": "colere",
+                  "geste": "bras_croises"
+                },
+                {
+                  "place": "investisseur3",
+                  "personnage": "lin",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public1",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public2",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public3",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                },
+                {
+                  "place": "public4",
+                  "expression": "neutre",
+                  "geste": "aucun"
+                }
+              ],
+              "question": "Tu lâches : « Les chaises de nos concurrents, c'est de la camelote. » Qui se ferme ?",
+              "cibles": [
+                "investisseur2"
+              ],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  {
+                    "texte": "Parler de ce qui vous distingue, sans plus nommer personne.",
+                    "juste": true,
+                    "explication": "Dénigrer un concurrent te fait paraître petit. Ce qui te distingue suffit à te placer."
+                  },
+                  {
+                    "texte": "T'excuser auprès de Paul Moreau.",
+                    "juste": false,
+                    "explication": "S'excuser en plein pitch attire l'attention sur la phrase ratée."
+                  },
+                  {
+                    "texte": "Donner un exemple de leurs défauts.",
+                    "juste": false,
+                    "explication": "Insister sur le dénigrement confirme ce qui l'a agacé."
+                  }
+                ]
+              },
+              "explication": "Un visage fermé juste après une pique contre un concurrent : c'est ton attitude que Paul Moreau juge."
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,3393 @@
+[
+  {
+    "cle": "ton_marche_fraises",
+    "activite": "ton_marche",
+    "titre": "Les fraises de Mamadou",
+    "contenu": {
+      "version": 1,
+      "accroche": "Mamadou te laisse son étal samedi. Avant, il te fait écouter comment il annonce.",
+      "situation": "Samedi, Mamadou livre un restaurant et te laisse son étal de 10 h à midi. Ce matin, il te fait écouter ses phrases de vendeur, chacune dite de trois façons, et te demande laquelle marche.",
+      "decor": {
+        "cle": "marche",
+        "distribution": [
+          {
+            "personnage": "mamadou",
+            "place": "vendeur"
+          },
+          {
+            "personnage": "toi",
+            "place": "client"
+          }
+        ],
+        "vue": "client"
+      },
+      "etapes": [
+        {
+          "mecanique": "ecouter_ton",
+          "consigne": "Écoute chaque version de Mamadou, puis choisis celle qui marche.",
+          "manches": [
+            {
+              "par": "mamadou",
+              "phrase": "Les fraises de Plougastel, cueillies hier soir. La barquette à 4 €, les deux à 7 €.",
+              "question": "Laquelle fait s'arrêter les passants ?",
+              "versions": [
+                {
+                  "ton": "Voix basse et monotone, débit lent et régulier, sans aucune variation, comme une liste récitée par habitude.",
+                  "juste": false,
+                  "explication": "Sans relief, l'annonce se perd dans le bruit du marché : personne ne tourne la tête."
+                },
+                {
+                  "ton": "Voix forte et joyeuse, débit vif, un sourire dans la voix, une courte pause avant chaque prix, dit nettement.",
+                  "juste": true,
+                  "explication": "La voix porte, elle sourit, et la pause avant le prix fait retenir le chiffre."
+                },
+                {
+                  "ton": "Voix criée et pressée, débit très rapide, les mots collés les uns aux autres, aucune pause, les prix avalés.",
+                  "juste": false,
+                  "explication": "Elle porte, mais tout va trop vite : le passant n'attrape ni l'origine ni le prix."
+                }
+              ]
+            },
+            {
+              "par": "mamadou",
+              "phrase": "Goûtez, madame. Si elles ne vous plaisent pas, vous ne les prenez pas.",
+              "question": "Laquelle rassure la cliente qui hésite ?",
+              "versions": [
+                {
+                  "ton": "Voix pressante et insistante, débit rapide, ton appuyé de vendeur qui force la main.",
+                  "juste": false,
+                  "explication": "L'insistance fait reculer : elle entend qu'on veut lui vendre quoi qu'il arrive."
+                },
+                {
+                  "ton": "Voix sèche, un soupir avant de parler, débit saccadé, ton de quelqu'un qui en a assez d'attendre.",
+                  "juste": false,
+                  "explication": "Le soupir dit l'impatience : elle se sent de trop et repart sans goûter."
+                },
+                {
+                  "ton": "Voix calme et chaleureuse, débit posé, ton complice, une courte pause après « Goûtez, madame ».",
+                  "juste": true,
+                  "explication": "Le calme lui laisse le temps de décider, et la pause lui tend vraiment la fraise."
+                }
+              ]
+            },
+            {
+              "par": "mamadou",
+              "phrase": "Pardon, madame, je me suis trompé sur la monnaie. Je vous dois encore 2 €.",
+              "question": "Laquelle garde la cliente fidèle ?",
+              "versions": [
+                {
+                  "ton": "Voix sincère et tranquille, débit posé, ton simple et direct, un léger sourire sur la fin.",
+                  "juste": true,
+                  "explication": "L'erreur est reconnue simplement, sans drame : la cliente repart en confiance et revient."
+                },
+                {
+                  "ton": "Voix très gênée, débit précipité, voix qui monte dans les aigus, ton de quelqu'un pris en faute.",
+                  "juste": false,
+                  "explication": "Trop de gêne fait douter : elle se demande si c'était vraiment une erreur."
+                },
+                {
+                  "ton": "Voix désinvolte, débit rapide, petit rire, ton de quelqu'un qui trouve ça sans importance.",
+                  "juste": false,
+                  "explication": "Le rire minimise l'erreur, et ces 2 € comptent pour elle."
+                }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "ton_marche_buffet",
+    "activite": "ton_marche",
+    "titre": "Le buffet de Mme Leroy",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu vends les meubles de ta grand-tante. Mme Leroy te montre comment en parler.",
+      "situation": "Dimanche, tu vends les meubles de ta grand-tante au marché aux puces, à côté du stand de Mme Leroy. Avant l'arrivée des clients, elle te fait écouter comment elle présente son buffet en chêne.",
+      "decor": {
+        "cle": "marche",
+        "distribution": [
+          {
+            "personnage": "brocanteuse",
+            "place": "vendeur"
+          },
+          {
+            "personnage": "toi",
+            "place": "client"
+          }
+        ],
+        "vue": "client"
+      },
+      "etapes": [
+        {
+          "mecanique": "ecouter_ton",
+          "consigne": "Écoute les versions de Mme Leroy et choisis celle qui vend le buffet.",
+          "manches": [
+            {
+              "par": "brocanteuse",
+              "phrase": "Ce buffet vient d'une ferme du Morvan. Trois générations y ont rangé leur vaisselle.",
+              "question": "Laquelle donne envie d'entendre la suite ?",
+              "versions": [
+                {
+                  "ton": "Voix forte de criée, débit rapide, ton d'annonce lancée à toute l'allée.",
+                  "juste": false,
+                  "explication": "Criée à toute l'allée, l'histoire devient une réclame : personne ne s'approche pour la suite."
+                },
+                {
+                  "ton": "Voix basse et confiante, débit lent, ton de confidence, une pause avant « Trois générations ».",
+                  "juste": true,
+                  "explication": "Le ton de confidence fait approcher le client, et la pause donne du poids à l'histoire."
+                },
+                {
+                  "ton": "Voix plate et pressée, débit régulier, ton d'inventaire, sans aucune pause.",
+                  "juste": false,
+                  "explication": "Dite comme un inventaire, l'histoire ne fait rien sentir : le buffet reste un meuble parmi d'autres."
+                }
+              ]
+            },
+            {
+              "par": "brocanteuse",
+              "phrase": "Il est à 250 €. C'est du chêne massif, il en a encore pour cent ans.",
+              "question": "Laquelle fait accepter le prix sans marchandage ?",
+              "versions": [
+                {
+                  "ton": "Voix hésitante, débit irrégulier, une longue hésitation avant le chiffre, le prix dit plus bas que le reste.",
+                  "juste": false,
+                  "explication": "L'hésitation sur le chiffre dit au client qu'il peut descendre : il va marchander."
+                },
+                {
+                  "ton": "Voix agressive, débit rapide, ton sur la défensive, comme si le client avait déjà protesté.",
+                  "juste": false,
+                  "explication": "Défendre un prix avant qu'on le conteste fait douter de lui."
+                },
+                {
+                  "ton": "Voix calme et assurée, débit posé, le chiffre dit sans hésiter, ton qui ne s'excuse de rien.",
+                  "juste": true,
+                  "explication": "Un prix dit avec assurance paraît juste, et le client discute moins."
+                }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "ton_marche_velo",
+    "activite": "ton_marche",
+    "titre": "Les vélos d'Yvon",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu vends ton vieux vélo. Yvon, qui en vend dix par matinée, te fait écouter.",
+      "situation": "Dimanche, tu vends ton vélo de ville au marché, à côté du stand d'Yvon, qui en vend une dizaine par matinée. Entre deux clients, il te montre comment il rassure un acheteur et comment il refuse une offre trop basse.",
+      "decor": {
+        "cle": "marche",
+        "distribution": [
+          {
+            "personnage": "yvon_le_bihan",
+            "place": "vendeur"
+          },
+          {
+            "personnage": "toi",
+            "place": "client"
+          }
+        ],
+        "vue": "client"
+      },
+      "etapes": [
+        {
+          "mecanique": "ecouter_ton",
+          "consigne": "Écoute les versions d'Yvon et choisis celle qui fait vendre.",
+          "manches": [
+            {
+              "par": "yvon_le_bihan",
+              "phrase": "Je l'ai révisé moi-même : freins, chaîne, dérailleur. Il est garanti trois mois.",
+              "question": "Laquelle donne confiance à l'acheteur ?",
+              "versions": [
+                {
+                  "ton": "Voix trop enjouée, débit rapide, ton de bonimenteur qui en fait trop, un rire à la fin.",
+                  "juste": false,
+                  "explication": "Trop d'enthousiasme sonne comme un boniment : l'acheteur se demande ce qu'on lui cache."
+                },
+                {
+                  "ton": "Voix lasse, débit traînant, ton de quelqu'un qui répète la même chose pour la centième fois.",
+                  "juste": false,
+                  "explication": "La lassitude fait croire que la révision a été bâclée."
+                },
+                {
+                  "ton": "Voix posée et précise, débit régulier, chaque élément de la liste bien séparé, ton sérieux et tranquille.",
+                  "juste": true,
+                  "explication": "Chaque pièce révisée est entendue, et l'acheteur sait ce qu'il achète."
+                }
+              ]
+            },
+            {
+              "par": "yvon_le_bihan",
+              "phrase": "À 120 €, je ne peux pas. Je vous le laisse à 160, avec l'antivol.",
+              "question": "Laquelle refuse l'offre sans perdre l'acheteur ?",
+              "versions": [
+                {
+                  "ton": "Voix souriante et ferme, débit calme, une courte pause après « je ne peux pas », le nouveau prix dit avec entrain.",
+                  "juste": true,
+                  "explication": "Ferme sur le refus, chaleureux sur la suite : l'acheteur reste dans la discussion."
+                },
+                {
+                  "ton": "Voix vexée et sèche, débit rapide, ton de quelqu'un qui se sent insulté.",
+                  "juste": false,
+                  "explication": "Vexé, le vendeur ferme la porte : l'acheteur part chercher ailleurs."
+                },
+                {
+                  "ton": "Voix gênée et hésitante, débit lent, le nouveau prix dit comme une question.",
+                  "juste": false,
+                  "explication": "Un prix dit comme une question appelle une autre offre, plus basse."
+                }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "ton_marche_vinyles",
+    "activite": "ton_marche",
+    "titre": "Les bacs de Malik",
+    "contenu": {
+      "version": 1,
+      "accroche": "Malik t'apprend à aborder les curieux qui fouillent les bacs de vinyles.",
+      "situation": "Samedi, tu vends ta collection de vinyles au marché aux puces. Malik, le disquaire du stand voisin, te prévient : ceux qui fouillent les bacs partent dès qu'on les brusque. Il te fait écouter comment il les aborde.",
+      "decor": {
+        "cle": "marche",
+        "distribution": [
+          {
+            "personnage": "malik_benamar",
+            "place": "vendeur"
+          },
+          {
+            "personnage": "toi",
+            "place": "client"
+          }
+        ],
+        "vue": "client"
+      },
+      "etapes": [
+        {
+          "mecanique": "ecouter_ton",
+          "consigne": "Écoute les versions de Malik et choisis celle qui retient le client.",
+          "manches": [
+            {
+              "par": "malik_benamar",
+              "phrase": "Vous cherchez quelque chose en particulier ? J'ai du jazz et de la soul dans le bac du fond.",
+              "question": "Laquelle engage la conversation sans faire fuir le client ?",
+              "versions": [
+                {
+                  "ton": "Voix forte et insistante, débit rapide, ton de vendeur qui se jette sur le client.",
+                  "juste": false,
+                  "explication": "Trop fort, trop vite : le client se sent pris et repose le disque."
+                },
+                {
+                  "ton": "Voix murmurée et timide, débit hésitant, presque inaudible.",
+                  "juste": false,
+                  "explication": "Le client n'entend qu'un murmure, et la conversation ne démarre pas."
+                },
+                {
+                  "ton": "Voix détendue et amicale, volume moyen, débit tranquille, ton de conversation, une pause après la question.",
+                  "juste": true,
+                  "explication": "Un ton de conversation laisse le client libre, et la pause l'invite à répondre."
+                }
+              ]
+            },
+            {
+              "par": "malik_benamar",
+              "phrase": "Les trois pour 20 €, et je vous mets une pochette plastique pour chacun.",
+              "question": "Laquelle conclut la vente ?",
+              "versions": [
+                {
+                  "ton": "Voix ennuyée, débit traînant, ton de quelqu'un qui pense à autre chose.",
+                  "juste": false,
+                  "explication": "L'ennui dit que l'offre n'a rien de spécial : le client hésite encore."
+                },
+                {
+                  "ton": "Voix enjouée et nette, débit vif, le prix bien détaché, ton de bonne affaire partagée.",
+                  "juste": true,
+                  "explication": "Le prix détaché et l'entrain font sentir la bonne affaire : le client sort son porte-monnaie."
+                },
+                {
+                  "ton": "Voix suppliante, débit lent, ton de quelqu'un qui a besoin de vendre à tout prix.",
+                  "juste": false,
+                  "explication": "Le client sent le besoin de vendre et attend une offre encore plus basse."
+                }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "ton_marche_lampe",
+    "activite": "ton_marche",
+    "titre": "La lampe de M. Wojcik",
+    "contenu": {
+      "version": 1,
+      "accroche": "M. Wojcik te montre comment avouer un défaut et donner un conseil.",
+      "situation": "Ce dimanche, tu aides M. Wojcik à tenir son stand de brocante. Il vend depuis trente ans. Avant l'ouverture, il te fait écouter comment il parle d'un défaut, et comment il conseille un client qui hésite.",
+      "decor": {
+        "cle": "marche",
+        "distribution": [
+          {
+            "personnage": "henri_wojcik",
+            "place": "vendeur"
+          },
+          {
+            "personnage": "toi",
+            "place": "client"
+          }
+        ],
+        "vue": "client"
+      },
+      "etapes": [
+        {
+          "mecanique": "ecouter_ton",
+          "consigne": "Écoute les versions de M. Wojcik et choisis celle qui inspire confiance.",
+          "manches": [
+            {
+              "par": "henri_wojcik",
+              "phrase": "Elle a une petite fêlure au dos, je préfère vous le dire. C'est pour ça qu'elle est à 60 €.",
+              "question": "Laquelle rend le défaut rassurant ?",
+              "versions": [
+                {
+                  "ton": "Voix basse et gênée, débit qui accélère sur le mot « fêlure », comme pour le cacher.",
+                  "juste": false,
+                  "explication": "Le défaut avalé sonne comme un aveu forcé : le client se demande s'il y en a d'autres."
+                },
+                {
+                  "ton": "Voix franche et tranquille, débit posé, ton honnête, le mot « fêlure » dit au même volume que le reste.",
+                  "juste": true,
+                  "explication": "Dit franchement, le défaut devient une preuve d'honnêteté, et le prix une évidence."
+                },
+                {
+                  "ton": "Voix moqueuse, ton désinvolte, petit rire, comme si le défaut était une plaisanterie.",
+                  "juste": false,
+                  "explication": "Le rire minimise le défaut, et le client se méfie de ce qu'on prend à la légère."
+                }
+              ]
+            },
+            {
+              "par": "henri_wojcik",
+              "phrase": "Celle-ci est plus chère, mais pour lire le soir, prenez plutôt l'autre.",
+              "question": "Laquelle donne envie de suivre son conseil ?",
+              "versions": [
+                {
+                  "ton": "Voix hautaine, débit lent et appuyé, ton de spécialiste qui fait la leçon.",
+                  "juste": false,
+                  "explication": "Le ton de la leçon met le client en position d'élève, et il résiste."
+                },
+                {
+                  "ton": "Voix pressée et distraite, débit rapide, ton de quelqu'un qui veut se débarrasser du client.",
+                  "juste": false,
+                  "explication": "Pressé, le conseil sonne comme une façon d'abréger : le client n'y croit pas."
+                },
+                {
+                  "ton": "Voix complice et posée, débit tranquille, ton de conseil entre amis, une courte pause avant « prenez plutôt l'autre ».",
+                  "juste": true,
+                  "explication": "Le ton complice rend le conseil sincère : le client achète moins cher, et il reviendra."
+                }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "essentiel_marche_miel",
+    "activite": "essentiel_marche",
+    "titre": "Le boniment du miel",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton boniment du miel est trop long. Garde ce qui fait goûter.",
+      "situation": "Demain, deuxième samedi au marché avec ton miel. La semaine dernière, les passants décrochaient au milieu de ta présentation. Tu l'as écrite telle que tu la dis, pour couper ce qui traîne.",
+      "decor": {
+        "cle": "marche",
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "vendeur"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "couper",
+          "consigne": "Touche ce que ton boniment peut perdre, puis valide.",
+          "passages": [
+            {
+              "segments": [
+                {
+                  "texte": "Bonjour, messieurs dames,",
+                  "superflu": false
+                },
+                {
+                  "texte": "alors, euh, voilà,",
+                  "superflu": true
+                },
+                {
+                  "texte": "ce miel vient de mes trois ruches,",
+                  "superflu": false
+                },
+                {
+                  "texte": "au fond de mon jardin.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Je ne sais pas si vous connaissez un peu les abeilles, mais bon.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Il est récolté en juin, toutes fleurs,",
+                  "superflu": false
+                },
+                {
+                  "texte": "c'est vraiment un très bon miel, je pense,",
+                  "superflu": true
+                },
+                {
+                  "texte": "doux et crémeux.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Le pot est à 9 €.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Enfin, si ça vous intéresse, je dis ça comme ça.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Goûtez, la cuillère est là.",
+                  "superflu": false
+                }
+              ],
+              "explication": "« Je pense », « si ça vous intéresse » : chaque précaution fait douter de ton miel avant même qu'on le goûte."
+            },
+            {
+              "segments": [
+                {
+                  "texte": "Et pour ceux qui hésitent,",
+                  "superflu": false
+                },
+                {
+                  "texte": "bon, je ne veux pas insister, hein,",
+                  "superflu": true
+                },
+                {
+                  "texte": "j'ai aussi des petits pots à 5 €,",
+                  "superflu": false
+                },
+                {
+                  "texte": "des petits pots, quoi, des plus petits,",
+                  "superflu": true
+                },
+                {
+                  "texte": "pour goûter à la maison.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Je suis là tous les samedis.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Voilà, voilà, je crois que j'ai tout dit.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Vous me direz ce que vous en pensez.",
+                  "superflu": false
+                }
+              ],
+              "explication": "T'excuser d'insister, redire « petits pots », annoncer la fin : trois façons d'allonger sans rien vendre de plus."
+            }
+          ],
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "essentiel_marche_eplucheur",
+    "activite": "essentiel_marche",
+    "titre": "L'éplucheur de ton oncle",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ta démonstration dure quatre minutes. Les passants en donnent une.",
+      "situation": "Cet été, tu remplaces ton oncle à son stand de démonstration : un éplucheur à 12 € qui taille aussi les légumes en julienne. Son boniment dure quatre minutes, et les passants s'arrêtent une minute. Garde ce qui fait acheter.",
+      "decor": {
+        "cle": "marche",
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "vendeur"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "couper",
+          "consigne": "Touche les morceaux à couper, puis valide.",
+          "passages": [
+            {
+              "segments": [
+                {
+                  "texte": "Approchez, approchez,",
+                  "superflu": false
+                },
+                {
+                  "texte": "ne soyez pas timides, je ne mords pas,",
+                  "superflu": true
+                },
+                {
+                  "texte": "regardez bien cette carotte.",
+                  "superflu": false
+                },
+                {
+                  "texte": "En trois secondes, elle est épluchée.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Trois secondes, hein, je vous ai dit trois, je n'exagère pas.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Je tourne la lame,",
+                  "superflu": false
+                },
+                {
+                  "texte": "et j'ai une julienne pour la salade.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Moi, personnellement, je l'utilise tous les jours depuis des années.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Il passe au lave-vaisselle,",
+                  "superflu": false
+                },
+                {
+                  "texte": "et la lame est garantie deux ans.",
+                  "superflu": false
+                }
+              ],
+              "explication": "Plaisanter, redire « trois secondes », parler de toi : pendant ce temps, la carotte attend et le passant s'en va."
+            },
+            {
+              "segments": [
+                {
+                  "texte": "Qui en veut un ?",
+                  "superflu": false
+                },
+                {
+                  "texte": "C'est 12 € pièce.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Je vous fais les deux à 20 €,",
+                  "superflu": false
+                },
+                {
+                  "texte": "un pour vous, un pour offrir.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Je dis ça, je ne force personne, vous faites comme vous voulez.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Je prends la carte bancaire et les espèces.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Voilà, euh, c'est à peu près tout ce que je voulais vous montrer.",
+                  "superflu": true
+                }
+              ],
+              "explication": "Te défendre de forcer la main, annoncer que tu as fini : deux phrases qui retardent le moment de payer."
+            }
+          ],
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "essentiel_marche_paniers",
+    "activite": "essentiel_marche",
+    "titre": "Les paniers de la ferme",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu fais connaître les paniers de légumes de ta cousine. Ton explication s'égare.",
+      "situation": "Ta cousine est maraîchère à vingt minutes de la ville. Samedi, tu tiens son stand pour faire connaître ses paniers de légumes, 15 € par semaine, à prendre au marché. Tu as noté ce que tu dis aux curieux, et c'est trop long.",
+      "decor": {
+        "cle": "marche",
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "vendeur"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "couper",
+          "consigne": "Touche ce que tu peux retirer sans rien perdre, puis valide.",
+          "passages": [
+            {
+              "segments": [
+                {
+                  "texte": "C'est un panier de légumes de saison,",
+                  "superflu": false
+                },
+                {
+                  "texte": "enfin, de saison, je veux dire, ce qui pousse en ce moment, quoi,",
+                  "superflu": true
+                },
+                {
+                  "texte": "récoltés la veille à la ferme.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Il nourrit deux personnes pour la semaine.",
+                  "superflu": false
+                },
+                {
+                  "texte": "En gros, à peu près, ça dépend de ce que vous mangez, évidemment.",
+                  "superflu": true
+                },
+                {
+                  "texte": "C'est 15 € le panier,",
+                  "superflu": false
+                },
+                {
+                  "texte": "et vous le prenez ici, le samedi matin.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Je ne sais pas si c'est clair, j'explique un peu mal.",
+                  "superflu": true
+                }
+              ],
+              "explication": "Les nuances et l'excuse finale font croire que l'offre est compliquée. Elle tient en trois phrases."
+            },
+            {
+              "segments": [
+                {
+                  "texte": "Vous partez en vacances ?",
+                  "superflu": false
+                },
+                {
+                  "texte": "Ah, c'est une très bonne question, on me la pose souvent.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Prévenez-moi une semaine avant,",
+                  "superflu": false
+                },
+                {
+                  "texte": "et je mets votre panier en pause.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Vous ne payez rien pendant ce temps.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Il n'y a aucun souci, vraiment, ne vous inquiétez pas pour ça.",
+                  "superflu": true
+                },
+                {
+                  "texte": "L'engagement est de trois mois,",
+                  "superflu": false
+                },
+                {
+                  "texte": "voilà, c'est ça, trois mois,",
+                  "superflu": true
+                },
+                {
+                  "texte": "puis vous arrêtez quand vous voulez.",
+                  "superflu": false
+                }
+              ],
+              "explication": "Saluer la question, rassurer deux fois, redire « trois mois » : la réponse tient en trois phrases, le reste la noie."
+            }
+          ],
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "essentiel_marche_jouets",
+    "activite": "essentiel_marche",
+    "titre": "Les jouets du vide-grenier",
+    "contenu": {
+      "version": 1,
+      "accroche": "Trois caisses de jouets à vendre, et des parents qui passent sans s'arrêter.",
+      "situation": "Dimanche, vide-grenier dans ta rue. Tes enfants ont grandi, et tu vends trois caisses de jouets en bon état, de 1 à 10 €. Les parents passent vite. Tu as préparé ce que tu leur dis, mais c'est trop long.",
+      "decor": {
+        "cle": "marche",
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "vendeur"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "couper",
+          "consigne": "Touche ce que les parents n'ont pas besoin d'entendre, puis valide.",
+          "passages": [
+            {
+              "segments": [
+                {
+                  "texte": "Bonjour,",
+                  "superflu": false
+                },
+                {
+                  "texte": "excusez-moi de vous déranger,",
+                  "superflu": true
+                },
+                {
+                  "texte": "vous avez des enfants de quel âge ?",
+                  "superflu": false
+                },
+                {
+                  "texte": "J'ai des jouets de 2 à 8 ans,",
+                  "superflu": false
+                },
+                {
+                  "texte": "enfin, il y en a un peu pour tous les âges, plus ou moins,",
+                  "superflu": true
+                },
+                {
+                  "texte": "tous complets et lavés.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Les puzzles sont à 2 €,",
+                  "superflu": false
+                },
+                {
+                  "texte": "le garage en bois à 10 €.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Après, bon, ce sont des prix de vide-grenier, je ne cherche pas à faire fortune.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Vous pouvez regarder dans les caisses.",
+                  "superflu": false
+                }
+              ],
+              "explication": "T'excuser de déranger et justifier tes prix, c'est demander pardon de vendre. Les parents retiennent l'âge, l'état et le prix."
+            },
+            {
+              "segments": [
+                {
+                  "texte": "Le garage est complet,",
+                  "superflu": false
+                },
+                {
+                  "texte": "avec les quatre voitures et l'ascenseur.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Il est complet, hein, il ne manque rien, tout est là.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Je vous le laisse à 8 €.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Si vous voulez, bien sûr, c'est vous qui voyez.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Je vous le mets dans un sac ?",
+                  "superflu": false
+                }
+              ],
+              "explication": "Redire « complet » et ajouter « c'est vous qui voyez » repousse la décision. La question du sac la provoque."
+            }
+          ],
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "essentiel_marche_collecte",
+    "activite": "essentiel_marche",
+    "titre": "La collecte du samedi",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu demandes aux clients du marché un produit pour l'épicerie solidaire.",
+      "situation": "Samedi, ton association collecte des produits pour l'épicerie solidaire du quartier, à l'entrée du marché. Tu as trente secondes avec chaque passant. Hier soir, tu as écrit ce que tu comptes leur dire.",
+      "decor": {
+        "cle": "marche",
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "vendeur"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "couper",
+          "consigne": "Touche ce qui affaiblit ta demande, puis valide.",
+          "passages": [
+            {
+              "segments": [
+                {
+                  "texte": "Bonjour madame,",
+                  "superflu": false
+                },
+                {
+                  "texte": "pardon, je ne vais pas vous prendre beaucoup de temps,",
+                  "superflu": true
+                },
+                {
+                  "texte": "on collecte pour l'épicerie solidaire du quartier.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Les familles y paient 10 % du prix.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Enfin, c'est le principe, en gros, je simplifie un peu.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Il nous manque surtout de l'huile, du café et des produits pour bébé.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Si vous pouvez prendre un produit en plus,",
+                  "superflu": false
+                },
+                {
+                  "texte": "même tout petit, même un seul, n'importe quoi,",
+                  "superflu": true
+                },
+                {
+                  "texte": "vous me le déposez en sortant.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Ça serait vraiment super sympa, enfin, si vous voulez.",
+                  "superflu": true
+                }
+              ],
+              "explication": "T'excuser de prendre du temps et rabaisser ta demande l'affaiblissent. Le passant doit retenir ce qui manque et où le déposer."
+            },
+            {
+              "segments": [
+                {
+                  "texte": "Merci beaucoup.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Vraiment, merci, merci, c'est super gentil, c'est adorable.",
+                  "superflu": true
+                },
+                {
+                  "texte": "L'huile part en premier,",
+                  "superflu": false
+                },
+                {
+                  "texte": "elle sera dans les rayons mardi.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Si vous voulez voir l'épicerie, elle ouvre le mardi et le vendredi, rue des Écoles.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Enfin, je dis ça, vous n'êtes pas obligée, hein.",
+                  "superflu": true
+                }
+              ],
+              "explication": "Un merci suffit. Dire où va son huile, c'est ce que la cliente retient en partant."
+            }
+          ],
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "memoire_fete_noces_or",
+    "activite": "memoire_fete",
+    "titre": "Les noces d'or d'Odette et René",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tes grands-parents fêtent cinquante ans de mariage. Tu parles sans fiches.",
+      "situation": "Odette et René se sont mariés en 1976 à Lens. Ce soir, la famille fête leurs noces d'or, et c'est toi qui portes le toast. Le dessert arrive : tu relis ton plan une dernière fois, puis tu ranges ton téléphone.",
+      "decor": {
+        "cle": "salle_des_fetes",
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "orateur"
+          },
+          {
+            "personnage": "q2q_odette",
+            "place": "honneur1"
+          },
+          {
+            "personnage": "q2q_rene",
+            "place": "honneur2"
+          },
+          {
+            "personnage": "diop",
+            "place": "invite1"
+          },
+          {
+            "personnage": "fontaine",
+            "place": "invite2"
+          },
+          {
+            "personnage": "sarah",
+            "place": "invite3"
+          },
+          {
+            "personnage": "leo",
+            "place": "invite4"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "memoire",
+          "consigne": "Retiens le fil de ton toast, puis remets ses étapes dans l'ordre.",
+          "titre_plan": "Ton toast pour les noces d'or",
+          "points": [
+            "Le bal du 14 juillet 1975, où René a marché sur les pieds d'Odette",
+            "Le mariage à Lens, sous la neige, six mois plus tard",
+            "La boulangerie qu'ils ont tenue ensemble pendant trente ans",
+            "Les dimanches chez eux, où on était toujours douze à table",
+            "Ce qu'ils m'ont appris : ne jamais se coucher fâchés",
+            "Le verre levé : à Odette et René"
+          ],
+          "leurres": [
+            "Le voyage de noces à Venise",
+            "La naissance de leur premier petit-enfant",
+            "Le jour où René a pris sa retraite"
+          ],
+          "secondes": 18
+        }
+      ]
+    }
+  },
+  {
+    "cle": "memoire_fete_temoin_chloe",
+    "activite": "memoire_fete",
+    "titre": "Le témoin de Chloé",
+    "contenu": {
+      "version": 1,
+      "accroche": "Chloé épouse Awa. Ton discours de témoin, tu le dis par cœur.",
+      "situation": "Chloé épouse Awa. Tu es son témoin, et tu veux parler sans papier, pour la regarder pendant ton discours. Pendant qu'on sert le dessert, tu relis ton plan une dernière fois.",
+      "decor": {
+        "cle": "salle_des_fetes",
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "orateur"
+          },
+          {
+            "personnage": "chloe_bernard",
+            "place": "honneur1"
+          },
+          {
+            "personnage": "awa_ndiaye",
+            "place": "honneur2"
+          },
+          {
+            "personnage": "ines",
+            "place": "invite1"
+          },
+          {
+            "personnage": "yasmine_belkacem",
+            "place": "invite2"
+          },
+          {
+            "personnage": "lea",
+            "place": "invite3"
+          },
+          {
+            "personnage": "sarah",
+            "place": "invite4"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "memoire",
+          "consigne": "Retiens le plan de ton discours, puis retrouve ses étapes dans l'ordre.",
+          "titre_plan": "Ton discours de témoin",
+          "points": [
+            "La seconde, le cours de physique, la blouse brûlée de Chloé",
+            "Le soir où elle m'a parlé d'Awa pour la première fois",
+            "Ce qu'Awa a changé chez elle : elle arrive enfin à l'heure",
+            "Un mot pour Awa, et pour sa famille venue de Dakar",
+            "Le souhait pour elles deux",
+            "Le verre levé : à Chloé et Awa"
+          ],
+          "leurres": [
+            "Le voyage de Chloé en Australie",
+            "La demande en mariage à la gare",
+            "Un mot pour les parents de Chloé"
+          ],
+          "secondes": 16
+        }
+      ]
+    }
+  },
+  {
+    "cle": "memoire_fete_jade",
+    "activite": "memoire_fete",
+    "titre": "Les 18 ans de Jade",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ta filleule Jade a 18 ans, et c'est toi qui prends la parole.",
+      "situation": "Jade, ta filleule, fête ses 18 ans. Elle passe son bac en juin et construit des robots depuis le collège. Elle t'a demandé un discours de deux minutes, sans papier. Ses amis sont là, ses grands-parents aussi.",
+      "decor": {
+        "cle": "salle_des_fetes",
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "orateur"
+          },
+          {
+            "personnage": "jade_tran",
+            "place": "honneur1"
+          },
+          {
+            "personnage": "yanis_belaid",
+            "place": "invite1"
+          },
+          {
+            "personnage": "amel_fac",
+            "place": "invite2"
+          },
+          {
+            "personnage": "michel_lacombe",
+            "place": "invite3"
+          },
+          {
+            "personnage": "ines",
+            "place": "invite4"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "memoire",
+          "consigne": "Retiens le fil de ton discours, puis remets-le dans l'ordre.",
+          "titre_plan": "Ton discours pour les 18 ans de Jade",
+          "points": [
+            "Le jour de sa naissance, et ma peur de la porter",
+            "Ses 6 ans : le grille-pain démonté pour voir dedans",
+            "Le robot du collège qui a fait le tour de la cour",
+            "Ce qu'elle m'apprend, moi qui ne sais pas changer une ampoule",
+            "Mon vœu pour ses 18 ans",
+            "Le verre levé : à Jade"
+          ],
+          "leurres": [
+            "Son premier jour au lycée",
+            "Les vacances en Bretagne avec ses parents",
+            "Ses notes au bac blanc"
+          ],
+          "secondes": 16
+        }
+      ]
+    }
+  },
+  {
+    "cle": "memoire_fete_jardin",
+    "activite": "memoire_fete",
+    "titre": "Les 20 ans du jardin partagé",
+    "contenu": {
+      "version": 1,
+      "accroche": "Le jardin partagé a vingt ans. Tu présides l'association et tu ouvres la fête.",
+      "situation": "Il y a vingt ans, Mme Kowalski a planté les premières tomates sur un terrain vague de la rue des Peupliers. Le jardin compte aujourd'hui quarante parcelles. Tu présides l'association, et c'est toi qui ouvres la fête.",
+      "decor": {
+        "cle": "salle_des_fetes",
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "orateur"
+          },
+          {
+            "personnage": "irena_kowalski",
+            "place": "honneur1"
+          },
+          {
+            "personnage": "mamadou",
+            "place": "invite1"
+          },
+          {
+            "personnage": "habitant",
+            "place": "invite2"
+          },
+          {
+            "personnage": "aminata_kone",
+            "place": "invite3"
+          },
+          {
+            "personnage": "yanis_belaid",
+            "place": "invite4"
+          },
+          {
+            "personnage": "fontaine",
+            "place": "invite5"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "memoire",
+          "consigne": "Retiens les étapes de ton discours, puis retrouve-les dans l'ordre.",
+          "titre_plan": "Ton discours pour les 20 ans du jardin",
+          "points": [
+            "Merci d'être venus, voisins, élus et jardiniers",
+            "2006 : un terrain vague, des pneus, et Mme Kowalski avec sa bêche",
+            "Les premières tomates, volées la nuit même",
+            "Aujourd'hui : quarante parcelles et une liste d'attente",
+            "Le projet de l'année : une parcelle pour l'école",
+            "Un merci à Mme Kowalski, et le buffet est ouvert"
+          ],
+          "leurres": [
+            "Le budget de l'association",
+            "Le concours de la plus grosse citrouille",
+            "Les règles d'arrosage en été"
+          ],
+          "secondes": 18
+        }
+      ]
+    }
+  },
+  {
+    "cle": "memoire_fete_payet",
+    "activite": "memoire_fete",
+    "titre": "La retraite de Mme Payet",
+    "contenu": {
+      "version": 1,
+      "accroche": "Mme Payet part à la retraite. Toute l'équipe de l'Ehpad compte sur toi.",
+      "situation": "Mme Payet coordonne les soins de l'Ehpad depuis vingt-deux ans. Vendredi, l'équipe fête son départ, et c'est toi, aide-soignant·e dans son service, qui prends la parole. Tu as appris ton plan dans le bus.",
+      "decor": {
+        "cle": "salle_des_fetes",
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "orateur"
+          },
+          {
+            "personnage": "payet",
+            "place": "honneur1"
+          },
+          {
+            "personnage": "koffi",
+            "place": "invite1"
+          },
+          {
+            "personnage": "rakoto",
+            "place": "invite2"
+          },
+          {
+            "personnage": "aminata_kone",
+            "place": "invite3"
+          },
+          {
+            "personnage": "thomas",
+            "place": "invite4"
+          },
+          {
+            "personnage": "diop",
+            "place": "invite5"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "memoire",
+          "consigne": "Retiens ton plan, puis remets ses étapes dans l'ordre.",
+          "titre_plan": "Ton discours pour Mme Payet",
+          "points": [
+            "Mon premier jour, perdu·e dans les couloirs, et sa main sur mon épaule",
+            "Ses tournées de nuit, quand elle passait voir chaque résident",
+            "Mme Germaine, 102 ans, qui ne buvait que le café de Mme Payet",
+            "Ce qu'elle laisse à l'équipe : prendre le temps de parler à chacun",
+            "Le cadeau : un vélo pour ses balades sur l'île de Ré",
+            "Le verre levé : à Mme Payet"
+          ],
+          "leurres": [
+            "Les nouveaux horaires du service",
+            "Le départ de l'ancien directeur",
+            "La fête de Noël des résidents"
+          ],
+          "secondes": 18
+        }
+      ]
+    }
+  },
+  {
+    "cle": "pauses_fete_lucas_manon",
+    "activite": "pauses_fete",
+    "titre": "Le mariage de ton frère",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton discours de témoin pour Lucas : place les silences avant les rires.",
+      "situation": "Lucas, ton petit frère, épouse Manon ce soir. Ton discours de témoin est écrit, mais à la répétition, tu l'as lu d'une traite et personne n'a ri. Marque les endroits où tu reprends ton souffle.",
+      "decor": {
+        "cle": "salle_des_fetes",
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "orateur"
+          },
+          {
+            "personnage": "lucas_morel",
+            "place": "honneur1"
+          },
+          {
+            "personnage": "manon_morel",
+            "place": "honneur2"
+          },
+          {
+            "personnage": "thomas",
+            "place": "invite1"
+          },
+          {
+            "personnage": "clement_fabre",
+            "place": "invite2"
+          },
+          {
+            "personnage": "ines",
+            "place": "invite3"
+          },
+          {
+            "personnage": "karim",
+            "place": "invite4"
+          }
+        ],
+        "vue": "orateur"
+      },
+      "etapes": [
+        {
+          "mecanique": "pauses",
+          "consigne": "Touche les endroits où tu marques une pause.",
+          "texte": "Bonsoir à tous. / J'ai partagé une chambre avec Lucas pendant quinze ans. / Quinze ans de chaussettes sous mon lit et de réveils à six heures pour jouer au foot. / Alors quand il m'a annoncé qu'il allait vivre avec quelqu'un, / j'ai d'abord pensé à cette personne. / Manon, / tu es très courageuse. / Et je suis très heureux·se pour vous deux.",
+          "tolerance": 1,
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "pauses_fete_monique_gerard",
+    "activite": "pauses_fete",
+    "titre": "Le remariage de tante Monique",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ta tante se remarie à 68 ans. Ton discours dure une minute, silences compris.",
+      "situation": "Ta tante Monique épouse Gérard, rencontré au club de randonnée. Ses enfants ont mis du temps à l'accueillir, et ils sont au premier rang. Tu es son témoin. Marque les silences de ton discours.",
+      "decor": {
+        "cle": "salle_des_fetes",
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "orateur"
+          },
+          {
+            "personnage": "monique_faure",
+            "place": "honneur1"
+          },
+          {
+            "personnage": "gerard_blanc",
+            "place": "honneur2"
+          },
+          {
+            "personnage": "fontaine",
+            "place": "invite1"
+          },
+          {
+            "personnage": "diop",
+            "place": "invite2"
+          },
+          {
+            "personnage": "habitant",
+            "place": "invite3"
+          },
+          {
+            "personnage": "ines",
+            "place": "invite4"
+          }
+        ],
+        "vue": "orateur"
+      },
+      "etapes": [
+        {
+          "mecanique": "pauses",
+          "consigne": "Touche les endroits où tu laisses un silence.",
+          "texte": "Il y a trois ans, Monique m'a appelé·e un dimanche soir. / Elle avait rencontré quelqu'un au club de randonnée. / Il marchait trop vite, / mais il l'attendait en haut de chaque côte. / Gérard, / merci de l'avoir attendue. / Monique, / merci de nous l'avoir présenté. / À vous deux.",
+          "tolerance": 1,
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "pauses_fete_joseph",
+    "activite": "pauses_fete",
+    "titre": "Les 80 ans de Papi Joseph",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton grand-père a 80 ans. Ton toast raconte sa vie en une minute.",
+      "situation": "Ton grand-père Joseph est arrivé de Martinique à vingt ans, en plein hiver. Ce soir, il fête ses 80 ans avec toute la famille. Ton toast est écrit, mais lu d'une traite, il passe trop vite. Marque les endroits où tu respires.",
+      "decor": {
+        "cle": "salle_des_fetes",
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "orateur"
+          },
+          {
+            "personnage": "joseph_celestin",
+            "place": "honneur1"
+          },
+          {
+            "personnage": "diop",
+            "place": "invite1"
+          },
+          {
+            "personnage": "fontaine",
+            "place": "invite2"
+          },
+          {
+            "personnage": "mamadou",
+            "place": "invite3"
+          },
+          {
+            "personnage": "leo",
+            "place": "invite4"
+          }
+        ],
+        "vue": "orateur"
+      },
+      "etapes": [
+        {
+          "mecanique": "pauses",
+          "consigne": "Touche les endroits où tu marques une pause.",
+          "texte": "Papi, / en 1966, tu es arrivé à Paris en plein mois de janvier, sans manteau. / Tu nous as souvent raconté ce premier hiver. / Tu as trouvé du travail à la poste, puis une maison, / puis Mamie. / Ce soir, nous sommes vingt-trois autour de cette table. / Vingt-trois, / parce qu'un jeune homme a eu froid un jour de janvier. / Joyeux anniversaire, Papi.",
+          "tolerance": 1,
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "pauses_fete_volley",
+    "activite": "pauses_fete",
+    "titre": "Le toast de fin de saison",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton équipe de volley est championne. Ton toast doit faire rire, puis applaudir.",
+      "situation": "Ton équipe de volley a fini dernière trois saisons de suite. Cette année, elle a gagné le championnat de sa division. Au repas de fin de saison, Bakary, l'entraîneur, te tend le micro. Lu d'une traite, ton toast tombe à plat.",
+      "decor": {
+        "cle": "salle_des_fetes",
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "orateur"
+          },
+          {
+            "personnage": "bakary_traore",
+            "place": "honneur1"
+          },
+          {
+            "personnage": "thomas",
+            "place": "invite1"
+          },
+          {
+            "personnage": "sarah",
+            "place": "invite2"
+          },
+          {
+            "personnage": "leo",
+            "place": "invite3"
+          },
+          {
+            "personnage": "lin",
+            "place": "invite4"
+          },
+          {
+            "personnage": "sam",
+            "place": "invite5"
+          }
+        ],
+        "vue": "orateur"
+      },
+      "etapes": [
+        {
+          "mecanique": "pauses",
+          "consigne": "Touche les endroits où tu laisses un silence.",
+          "texte": "Il y a trois ans, Bakary nous a réunis dans ce gymnase et nous a promis de grandes choses. / Cette saison-là, nous avons perdu tous nos matchs. / La suivante aussi. / Cette année, / nous avons gagné le championnat. / Bakary, / tu avais raison. / Ça a seulement pris trois ans. / À l'équipe.",
+          "tolerance": 1,
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "pauses_fete_yasmine",
+    "activite": "pauses_fete",
+    "titre": "Les 30 ans de Yasmine",
+    "contenu": {
+      "version": 1,
+      "accroche": "Yasmine a 30 ans. Ton toast tient en une minute, avec ses silences.",
+      "situation": "Yasmine fête ses 30 ans dans la salle des fêtes de son quartier. Tu l'as rencontrée en première année de fac. Sa sœur va baisser la musique et te faire signe. Avant, marque les pauses de ton toast.",
+      "decor": {
+        "cle": "salle_des_fetes",
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "orateur"
+          },
+          {
+            "personnage": "yasmine_belkacem",
+            "place": "honneur1"
+          },
+          {
+            "personnage": "ines",
+            "place": "invite1"
+          },
+          {
+            "personnage": "lea",
+            "place": "invite2"
+          },
+          {
+            "personnage": "leo",
+            "place": "invite3"
+          },
+          {
+            "personnage": "lin",
+            "place": "invite4"
+          }
+        ],
+        "vue": "orateur"
+      },
+      "etapes": [
+        {
+          "mecanique": "pauses",
+          "consigne": "Touche les endroits où tu marques une pause.",
+          "texte": "Yasmine, / je t'ai vue pour la première fois dans un amphi de huit cents places. / Tu étais la seule à lever la main. / Le prof t'a demandé ton prénom. / Moi aussi, / mais après le cours. / Douze ans plus tard, tu lèves toujours la main, / et je suis toujours là pour t'écouter. / Joyeux anniversaire, Yasmine.",
+          "tolerance": 1,
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tac_parc_bancs",
+    "activite": "tac_parc",
+    "titre": "Les bancs du parc",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu réclames des bancs, et chaque passant a son avis.",
+      "situation": "Dimanche après-midi, tu es monté·e sur la caisse pour réclamer des bancs dans le parc. Une vingtaine de passants s'arrêtent. Certains t'interpellent, et ta réponse doit partir tout de suite.",
+      "decor": {
+        "cle": "parc",
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "orateur"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "reflexe",
+          "consigne": "Réponds à chaque passant, vite, et garde la parole.",
+          "cartes": [
+            {
+              "situation": "Un monsieur crie : « Et qui va payer vos bancs ? »",
+              "bonne": "La ville, sur le budget des parcs. Je demande quatre bancs.",
+              "mauvaise": "Ça, je ne sais pas, ce n'est pas mon problème.",
+              "pourquoi": "Une réponse courte et chiffrée garde la parole. Botter en touche la donne à celui qui crie."
+            },
+            {
+              "situation": "Une dame t'approuve si fort qu'elle se met à parler à ta place.",
+              "bonne": "Merci, madame. Vous voyez, on est déjà deux à le vouloir.",
+              "mauvaise": "Laissez-moi parler, s'il vous plaît.",
+              "pourquoi": "Elle est de ton côté : la remercier te rend la parole sans te la mettre à dos."
+            },
+            {
+              "situation": "Un ado lance : « Les bancs, c'est pour les vieux. »",
+              "bonne": "Et pour ceux qui mangent leur sandwich debout, comme toi tout à l'heure.",
+              "mauvaise": "Ce n'est pas très gentil pour les personnes âgées.",
+              "pourquoi": "Une réponse qui le concerne le fait sourire et rallie la foule. La leçon de morale la perd."
+            },
+            {
+              "situation": "Tu perds le fil au milieu d'une phrase.",
+              "bonne": "Je reprends : il y a deux bancs pour tout le parc.",
+              "mauvaise": "Pardon, je suis un peu stressé·e, je ne sais plus où j'en étais.",
+              "pourquoi": "Revenir à ton idée principale suffit. Personne ne sait que tu t'es perdu·e, sauf si tu le dis."
+            },
+            {
+              "situation": "Un passant demande : « Vous êtes de quel parti ? »",
+              "bonne": "D'aucun. Je viens ici tous les dimanches avec ma grand-mère.",
+              "mauvaise": "Ça n'a rien à voir, la question n'est pas là.",
+              "pourquoi": "Une réponse franche coupe court au soupçon. L'esquiver le fait grandir."
+            },
+            {
+              "situation": "Quelqu'un crie : « On n'a qu'à s'asseoir dans l'herbe. »",
+              "bonne": "Essayez avec des genoux de 80 ans. C'est pour eux que je demande ces bancs.",
+              "mauvaise": "Oui, enfin, ce n'est pas pareil, vous voyez bien.",
+              "pourquoi": "Un exemple concret montre la différence. « Ce n'est pas pareil » ne dit pas pourquoi."
+            },
+            {
+              "situation": "Un monsieur demande : « Vous en voulez combien ? »",
+              "bonne": "Quatre. Deux près des jeux, deux le long de l'allée.",
+              "mauvaise": "Le plus possible, ça dépendra de la mairie.",
+              "pourquoi": "Un chiffre précis montre que ta demande est réfléchie. « Le plus possible » sonne comme un caprice."
+            },
+            {
+              "situation": "Les gens commencent à partir. Il te reste dix secondes.",
+              "bonne": "La pétition est ici, sur la caisse. Signez en partant.",
+              "mauvaise": "Bon, voilà, merci de m'avoir écouté·e.",
+              "pourquoi": "Dans les dernières secondes, donne la seule chose à faire. Un remerciement ne fait signer personne."
+            }
+          ],
+          "secondes": 7,
+          "minimum": 5
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tac_parc_dimanche",
+    "activite": "tac_parc",
+    "titre": "Le dimanche sans voitures",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu défends un dimanche sans voitures. Les commerçants sont venus t'écouter.",
+      "situation": "La mairie hésite à fermer la grande rue aux voitures un dimanche par mois. Tu es pour, et tu le dis du haut de la caisse. Le fleuriste et la boulangère de la rue sont au premier rang, les bras croisés.",
+      "decor": {
+        "cle": "parc",
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "orateur"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "reflexe",
+          "consigne": "Réponds aux commerçants sans les braquer, et vite.",
+          "cartes": [
+            {
+              "situation": "La boulangère : « Et mes clients, ils viennent comment ? »",
+              "bonne": "À pied et à vélo. Et le parking de la gare reste ouvert, à deux minutes.",
+              "mauvaise": "Ils s'adapteront, comme tout le monde.",
+              "pourquoi": "Elle pose une question pratique : une réponse pratique la rassure. « Ils s'adapteront » la balaie."
+            },
+            {
+              "situation": "Un homme : « C'est la mairie qui vous envoie ? »",
+              "bonne": "J'habite au 12 de la grande rue, et je dors mieux le dimanche sans moteurs.",
+              "mauvaise": "Mais pas du tout, c'est n'importe quoi.",
+              "pourquoi": "Dire d'où tu parles désamorce le soupçon. T'indigner le confirme."
+            },
+            {
+              "situation": "Ton téléphone sonne dans ta poche.",
+              "bonne": "Je laisse sonner et je finis ma phrase.",
+              "mauvaise": "Pardon, une seconde, je dois répondre.",
+              "pourquoi": "Décrocher dit au public qu'il peut partir. Finir ta phrase le garde."
+            },
+            {
+              "situation": "Le fleuriste : « Le dimanche, je fais un tiers de ma semaine. »",
+              "bonne": "Alors venez au premier essai, et on compte vos ventes ensemble.",
+              "mauvaise": "Vous exagérez sûrement un peu, non ?",
+              "pourquoi": "Proposer de mesurer prend sa crainte au sérieux. Mettre son chiffre en doute le braque."
+            },
+            {
+              "situation": "Un enfant demande : « On pourra faire du vélo dans la rue ? »",
+              "bonne": "Oui, toute la journée. C'est pour ça que je suis là.",
+              "mauvaise": "Demande à tes parents, je parle aux grands.",
+              "pourquoi": "Sa question est ton meilleur argument : réponds-lui, et toute la foule t'entend."
+            },
+            {
+              "situation": "Quelqu'un crie : « Et les ambulances ? »",
+              "bonne": "Elles passent. La rue reste ouverte aux secours, comme les jours de marché.",
+              "mauvaise": "On verra ça plus tard, ce n'est pas le sujet.",
+              "pourquoi": "Une question de sécurité appelle une réponse nette. La remettre à plus tard fait croire que tu n'y as pas pensé."
+            },
+            {
+              "situation": "Un passant lève les yeux au ciel et soupire bruyamment.",
+              "bonne": "Je continue, en regardant ceux qui m'écoutent.",
+              "mauvaise": "Je m'arrête et je lui demande ce qui ne va pas.",
+              "pourquoi": "Répondre à un soupir donne la scène à celui qui ne veut pas t'écouter."
+            },
+            {
+              "situation": "La boulangère décroise les bras : « Et si on essayait une fois ? »",
+              "bonne": "Une fois, en juin, et on fait le bilan ensemble en juillet.",
+              "mauvaise": "Ah, vous voyez, je vous l'avais dit.",
+              "pourquoi": "Elle fait un pas vers toi : donne-lui une date. Avoir raison devant tout le monde la ferait reculer."
+            }
+          ],
+          "secondes": 7,
+          "minimum": 5
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tac_parc_chiens",
+    "activite": "tac_parc",
+    "titre": "Les chiens en laisse",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu demandes que les chiens entrent au parc en laisse. Les parents s'inquiètent.",
+      "situation": "Le règlement du parc interdit les chiens. Avec d'autres habitants, tu demandes qu'ils puissent entrer, tenus en laisse. Tu montes sur la caisse près de l'aire de jeux, où les parents te regardent de travers.",
+      "decor": {
+        "cle": "parc",
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "orateur"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "reflexe",
+          "consigne": "Rassure les parents, une réponse à la fois, sans traîner.",
+          "cartes": [
+            {
+              "situation": "Une mère : « Et les crottes dans le bac à sable ? »",
+              "bonne": "Le bac à sable reste interdit aux chiens, et on demande des sacs à l'entrée.",
+              "mauvaise": "Les propriétaires ramassent, en général.",
+              "pourquoi": "Une règle précise répond à son inquiétude. « En général » lui dit que parfois, personne ne ramasse."
+            },
+            {
+              "situation": "Un chien aboie juste derrière toi.",
+              "bonne": "Je souris, j'attends deux secondes, et je reprends.",
+              "mauvaise": "Je parle plus fort pour couvrir l'aboiement.",
+              "pourquoi": "Laisser passer le bruit montre ton calme. Crier par-dessus fait monter la tension."
+            },
+            {
+              "situation": "Un homme : « J'ai été mordu quand j'étais petit. »",
+              "bonne": "Je comprends. C'est pour ça qu'on demande la laisse partout.",
+              "mauvaise": "Ça n'arrive presque jamais, vous savez.",
+              "pourquoi": "Reconnaître sa peur avant de répondre la calme. La minimiser le braque."
+            },
+            {
+              "situation": "Un ado : « Vous avez un chien, vous ? »",
+              "bonne": "Oui, Pistache. Je marche quinze minutes pour la promener ailleurs.",
+              "mauvaise": "Ça ne change rien à la question.",
+              "pourquoi": "Une réponse franche te rend crédible. Esquiver fait croire que tu caches quelque chose."
+            },
+            {
+              "situation": "Un joggeur : « Je cours ici le matin. Je ne veux pas de chiens dans les jambes. »",
+              "bonne": "On propose des horaires : les chiens entrent après 10 h.",
+              "mauvaise": "Vous pouvez courir ailleurs, le parc est à tout le monde.",
+              "pourquoi": "Une solution qui tient compte de lui peut le faire changer d'avis. Le renvoyer ailleurs le fait voter contre."
+            },
+            {
+              "situation": "Quelqu'un : « Et si un chien s'échappe ? »",
+              "bonne": "Son maître en répond, comme dans la rue. Et la laisse reste obligatoire.",
+              "mauvaise": "Ça n'arrivera pas, les chiens seront tenus.",
+              "pourquoi": "Personne ne croit qu'un risque n'arrivera jamais. Dire qui en répond rassure davantage."
+            },
+            {
+              "situation": "Tu oublies le chiffre que tu voulais citer.",
+              "bonne": "Je passe au point suivant sans le chiffre.",
+              "mauvaise": "Je sors mon téléphone pour le retrouver.",
+              "pourquoi": "Le public ne sait pas ce qui manque. S'il te voit chercher sur ton téléphone, il le sait."
+            },
+            {
+              "situation": "Une mère : « Vous n'avez pas d'enfants, vous, ça se voit. »",
+              "bonne": "Vos enfants passent d'abord. Les jeux et le bac à sable restent interdits aux chiens.",
+              "mauvaise": "Ça n'a rien à voir avec ma demande.",
+              "pourquoi": "Elle parle de ses enfants : réponds sur eux. Relever l'attaque personnelle t'éloigne du sujet."
+            }
+          ],
+          "secondes": 7,
+          "minimum": 5
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tac_parc_pigeons",
+    "activite": "tac_parc",
+    "titre": "Les pigeons du parc",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu défends les pigeons du parc. La foule rit, et certains te cherchent.",
+      "situation": "À l'entrée du parc, une affiche demande de chasser les pigeons. Tu trouves ça injuste, et tu le dis avec le sourire, du haut de la caisse. La foule s'amuse, et quelques passants veulent te faire perdre ton calme.",
+      "decor": {
+        "cle": "parc",
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "orateur"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "reflexe",
+          "consigne": "Garde le sourire et la parole : choisis vite ta réponse.",
+          "cartes": [
+            {
+              "situation": "Un homme : « Et les rats, vous les défendez aussi ? »",
+              "bonne": "Un combat à la fois. Aujourd'hui, c'est le pigeon.",
+              "mauvaise": "Ça n'a rien à voir, les rats sont dangereux.",
+              "pourquoi": "L'humour lui répond et garde la foule de ton côté. Débattre des rats t'éloigne de ton sujet."
+            },
+            {
+              "situation": "Une dame montre sa veste : « Un pigeon m'a visée ce matin. »",
+              "bonne": "Désolé·e pour votre veste. Il paraît que ça porte chance.",
+              "mauvaise": "Il fallait vous mettre ailleurs, madame.",
+              "pourquoi": "Compatir puis sourire la désarme. La rendre responsable la met en colère, et la foule avec elle."
+            },
+            {
+              "situation": "Quelqu'un crie : « Vous n'avez rien de plus important à défendre ? »",
+              "bonne": "Si, plein de choses. Aujourd'hui, j'ai choisi les pigeons, et vous êtes resté.",
+              "mauvaise": "Chacun ses combats, je n'ai pas de leçon à recevoir.",
+              "pourquoi": "Lui donner raison en souriant le désarme. Te vexer lui montre qu'il a touché juste."
+            },
+            {
+              "situation": "Tu te mets à rire au milieu de ta propre phrase.",
+              "bonne": "Je ris avec eux, je respire, et je reprends la phrase.",
+              "mauvaise": "Je m'excuse et je reprends depuis le début.",
+              "pourquoi": "Un rire partagé rapproche la foule. T'excuser transforme un bon moment en faux pas."
+            },
+            {
+              "situation": "Un monsieur : « Ils salissent les statues. »",
+              "bonne": "C'est vrai. Un pigeonnier au fond du parc les éloignerait des statues.",
+              "mauvaise": "Les statues sont faites pour ça, non ?",
+              "pourquoi": "Reconnaître le problème puis proposer une solution te rend sérieux·se, même sur un sujet léger."
+            },
+            {
+              "situation": "La foule rit à ta blague. Tu sens que tu la tiens.",
+              "bonne": "J'attends la fin des rires avant la phrase suivante.",
+              "mauvaise": "J'enchaîne tout de suite pour garder le rythme.",
+              "pourquoi": "Pendant les rires, personne n'entend ta phrase suivante. Attends qu'ils retombent."
+            },
+            {
+              "situation": "Un ado imite un pigeon derrière toi. La foule rit.",
+              "bonne": "Je me retourne : « Voilà mon assistant. » Et je reprends.",
+              "mauvaise": "Je fais comme si je n'avais rien vu.",
+              "pourquoi": "Toute la foule a vu. En faire ton complice transforme la moquerie en rire avec toi."
+            },
+            {
+              "situation": "Un passant : « Concrètement, vous voulez quoi ? »",
+              "bonne": "Qu'on retire l'affiche et qu'on installe un pigeonnier.",
+              "mauvaise": "Qu'on change notre regard sur les pigeons, en fait.",
+              "pourquoi": "Une demande concrète se retient et se signe. « Changer notre regard » ne dit à personne quoi faire."
+            }
+          ],
+          "secondes": 7,
+          "minimum": 5
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tac_parc_voisins",
+    "activite": "tac_parc",
+    "titre": "La fête des voisins",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu invites tout le quartier à la fête des voisins. Les passants ont leurs excuses.",
+      "situation": "Vendredi soir, c'est la fête des voisins du quartier, ici, dans le parc. Tu montes sur la caisse pour inviter les passants. Ils s'arrêtent, mais beaucoup ont une bonne raison de ne pas venir.",
+      "decor": {
+        "cle": "parc",
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "orateur"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "reflexe",
+          "consigne": "Lève chaque excuse avant que le passant reparte.",
+          "cartes": [
+            {
+              "situation": "Une femme : « Mes voisins, je ne veux pas les connaître. »",
+              "bonne": "Alors venez pour le couscous de Mme Haddou. Les voisins sont en option.",
+              "mauvaise": "C'est dommage, vous devriez faire un effort.",
+              "pourquoi": "Lui donner une autre raison de venir respecte son choix. La faire culpabiliser la fait partir."
+            },
+            {
+              "situation": "Un homme : « Je ne connais personne, je serais tout seul. »",
+              "bonne": "Venez à 19 h, je vous présente mon voisin du dessus. Il ne connaît personne non plus.",
+              "mauvaise": "Mais non, vous verrez, tout le monde est sympa.",
+              "pourquoi": "Une proposition précise lève sa peur. « Tout le monde est sympa » ne lui dit pas avec qui parler."
+            },
+            {
+              "situation": "Quelqu'un : « Il faut apporter quoi ? »",
+              "bonne": "Un plat ou une boisson, de quoi partager à quatre.",
+              "mauvaise": "Ce que vous voulez, ce n'est pas très important.",
+              "pourquoi": "Une réponse précise retire la dernière excuse. « Ce que vous voulez » laisse planer le doute."
+            },
+            {
+              "situation": "Un passant te coupe pour raconter la fête de son ancien immeuble.",
+              "bonne": "Je le laisse finir sa phrase : « Venez nous la raconter vendredi. »",
+              "mauvaise": "Je le laisse raconter toute son histoire.",
+              "pourquoi": "Ramener son souvenir vers ton invitation te rend la parole sans le vexer."
+            },
+            {
+              "situation": "Une dame : « Et s'il pleut ? »",
+              "bonne": "On se replie sous le kiosque. Il abrite cinquante personnes.",
+              "mauvaise": "Il ne pleuvra pas, j'ai regardé la météo.",
+              "pourquoi": "Un plan de repli rassure. Une promesse sur la météo, personne n'y croit."
+            },
+            {
+              "situation": "Tu ne sais plus si le buffet commence à 19 h ou à 19 h 30.",
+              "bonne": "Vendredi soir, à partir de 19 h, au kiosque.",
+              "mauvaise": "Euh, attendez, c'est 19 h ou 19 h 30, je ne sais plus.",
+              "pourquoi": "Donne l'heure sûre et avance. Hésiter à voix haute fait douter de toute l'organisation."
+            },
+            {
+              "situation": "Un ado demande : « Il y aura de la musique ? »",
+              "bonne": "Tu viens avec ta musique ? On a une enceinte.",
+              "mauvaise": "Un peu, mais pas trop fort, à cause des voisins.",
+              "pourquoi": "Lui donner un rôle le fait venir. Commencer par les limites lui dit que la soirée n'est pas pour lui."
+            },
+            {
+              "situation": "La foule commence à se disperser.",
+              "bonne": "Vendredi, 19 h, ici. Venez avec un plat et un voisin.",
+              "mauvaise": "Bon, je ne vais pas vous retenir plus longtemps.",
+              "pourquoi": "Ils emportent ta dernière phrase : qu'elle dise le jour, l'heure et le lieu."
+            }
+          ],
+          "secondes": 7,
+          "minimum": 5
+        }
+      ]
+    }
+  },
+  {
+    "cle": "memoire_chez_toi_entretien",
+    "activite": "memoire_chez_toi",
+    "titre": "Parlez-moi de vous",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton entretien est à 10 h. La première question, tu la connais déjà.",
+      "situation": "Ton entretien pour un poste de technicien·ne de maintenance commence à 10 h. On te demandera de te présenter, et tu veux répondre sans réciter. Avant de partir, tu relis ton plan une dernière fois.",
+      "decor": {
+        "cle": "chez_toi",
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "bureau"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "memoire",
+          "consigne": "Lis ton plan, puis retrouve ses points dans l'ordre.",
+          "titre_plan": "Ta réponse à « Parlez-moi de vous »",
+          "points": [
+            "Mon métier : technicien·ne dans une usine d'emballages",
+            "Ce que je répare : les lignes de production, de jour comme de nuit",
+            "Une réussite : une panne de deux jours réglée en quatre heures",
+            "Pourquoi je pars : travailler sur des machines plus récentes",
+            "Pourquoi chez vous : votre nouvelle ligne automatisée"
+          ],
+          "leurres": [
+            "Mes loisirs : le vélo et la pêche",
+            "Mes études : un BTS en alternance",
+            "Le salaire que j'attends"
+          ],
+          "secondes": 15
+        }
+      ]
+    }
+  },
+  {
+    "cle": "memoire_chez_toi_medecin",
+    "activite": "memoire_chez_toi",
+    "titre": "Le rendez-vous chez le médecin",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu vois le médecin à 18 h, avec un plan pour ne rien oublier.",
+      "situation": "Depuis trois semaines, tu dors mal et tu te réveilles avec mal à la tête. Tu vois le docteur Kaplan à 18 h. La dernière fois, tu as oublié la moitié de ce que tu voulais dire. Cette fois, tu as fait un plan.",
+      "decor": {
+        "cle": "chez_toi",
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "canape"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "memoire",
+          "consigne": "Retiens ton plan, puis retrouve ses points dans l'ordre.",
+          "titre_plan": "Ce que tu dis au médecin",
+          "points": [
+            "Depuis quand : trois semaines, depuis mon passage en horaires décalés",
+            "Ce que je ressens : mal à la tête au réveil, sommeil coupé vers 3 h",
+            "Ce qui aggrave : les écrans tard, le café après 16 h",
+            "Ce que j'ai pris : du paracétamol, deux fois par semaine",
+            "Ma question : est-ce que ça vient de mes horaires décalés ?"
+          ],
+          "leurres": [
+            "Les maladies de mes parents",
+            "Mon arrêt de travail de l'an dernier",
+            "Ma question sur un vaccin"
+          ],
+          "secondes": 15
+        }
+      ]
+    }
+  },
+  {
+    "cle": "memoire_chez_toi_maitresse",
+    "activite": "memoire_chez_toi",
+    "titre": "Le rendez-vous avec la maîtresse",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ta fille n'aime plus l'école. Tu as dix minutes avec sa maîtresse.",
+      "situation": "Depuis la rentrée, Lina pleure le matin avant l'école. Tu as obtenu un rendez-vous avec sa maîtresse de CM1, ce soir à 16 h 45, pour dix minutes. Tu as préparé ce que tu veux lui dire, dans l'ordre.",
+      "decor": {
+        "cle": "chez_toi",
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "bureau"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "memoire",
+          "consigne": "Retiens ton plan, puis retrouve-le dans l'ordre.",
+          "titre_plan": "Ce que tu dis à la maîtresse",
+          "points": [
+            "Ce que je vois : Lina pleure le matin depuis la rentrée",
+            "Ce qu'elle m'a dit : elle n'ose plus lever la main en classe",
+            "Ce que j'ai essayé : lire avec elle le soir, sans effet",
+            "Ma question : avez-vous remarqué quelque chose en classe ?",
+            "Ma proposition : refaire le point ensemble dans un mois"
+          ],
+          "leurres": [
+            "Ses notes du premier trimestre",
+            "Les menus de la cantine",
+            "La sortie de fin d'année"
+          ],
+          "secondes": 15
+        }
+      ]
+    }
+  },
+  {
+    "cle": "memoire_chez_toi_copro",
+    "activite": "memoire_chez_toi",
+    "titre": "L'assemblée de copropriété",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ce soir, tu demandes un local à vélos à l'assemblée de copropriété.",
+      "situation": "Ce soir, assemblée générale de ta copropriété. Tu veux qu'on transforme l'ancien local à poubelles en local à vélos. Ta demande est à l'ordre du jour, tu as trois minutes, et tu as décidé de parler sans tes notes.",
+      "decor": {
+        "cle": "chez_toi",
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "bureau"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "memoire",
+          "consigne": "Retiens ton plan, puis retrouve ses points dans l'ordre.",
+          "titre_plan": "Ton intervention pour le local à vélos",
+          "points": [
+            "Le constat : douze vélos attachés dans le hall et l'escalier",
+            "La proposition : l'ancien local à poubelles, vide depuis 2023",
+            "Le coût : 1 800 € de travaux, pour quarante logements",
+            "Les devis : deux entreprises, je les ai apportés",
+            "Le vote demandé : des travaux avant l'hiver"
+          ],
+          "leurres": [
+            "Le ravalement de la façade",
+            "Le changement de syndic",
+            "Les places du parking souterrain"
+          ],
+          "secondes": 15
+        }
+      ]
+    }
+  },
+  {
+    "cle": "memoire_chez_toi_forum",
+    "activite": "memoire_chez_toi",
+    "titre": "Le forum des associations",
+    "contenu": {
+      "version": 1,
+      "accroche": "Samedi, tu présentes ton club de théâtre au forum des associations.",
+      "situation": "Samedi, c'est le forum des associations de ta ville. Tu animes un club de théâtre amateur, et tu as deux minutes au micro pour donner envie de s'inscrire. Le matin, avant de partir, tu relis ton plan.",
+      "decor": {
+        "cle": "chez_toi",
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "miroir"
+          }
+        ],
+        "vue": "miroir"
+      },
+      "etapes": [
+        {
+          "mecanique": "memoire",
+          "consigne": "Lis ton plan, puis retrouve ses étapes dans l'ordre.",
+          "titre_plan": "Ta présentation du club de théâtre",
+          "points": [
+            "Qui on est : vingt comédiens amateurs, de 16 à 74 ans",
+            "Ce qu'on fait : une pièce par an, jouée en juin à la salle des fêtes",
+            "Le souvenir : le trou de mémoire de Christophe, sauvé par le public",
+            "Les horaires : le mardi soir, de 19 h à 21 h",
+            "Le prix : 90 € l'année, la première séance offerte",
+            "L'invitation : venez essayer mardi prochain"
+          ],
+          "leurres": [
+            "L'histoire du club depuis 1985",
+            "Les costumes cousus main",
+            "La sortie annuelle au théâtre"
+          ],
+          "secondes": 18
+        }
+      ]
+    }
+  },
+  {
+    "cle": "mot_juste_chez_toi_entretien",
+    "activite": "mot_juste_chez_toi",
+    "titre": "Les mots de l'entretien",
+    "contenu": {
+      "version": 1,
+      "accroche": "Demain, entretien d'embauche. Tes réponses sont pleines de « je pense ».",
+      "situation": "Demain, tu passes un entretien pour un poste d'assistant·e de gestion. Hier soir, tu as enregistré tes réponses et tu les as réécoutées : « un peu », « je pense », « essayer » partout. Tu les reprends une à une.",
+      "decor": {
+        "cle": "chez_toi",
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "bureau"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "Pour chaque phrase, choisis la version qui porte.",
+          "manches": [
+            {
+              "question": "« Je pense que je suis quelqu'un d'un peu organisé. »",
+              "options": [
+                {
+                  "texte": "« J'organise le planning de six personnes depuis deux ans. »",
+                  "juste": true,
+                  "explication": "Un fait remplace l'adjectif : le recruteur voit ton organisation au lieu de devoir te croire."
+                },
+                {
+                  "texte": "« Je suis la personne la plus organisée que vous rencontrerez. »",
+                  "juste": false,
+                  "explication": "Les mots faibles sont partis, mais la promesse ne se vérifie pas et sonne faux."
+                },
+                {
+                  "texte": "« Je dirais que je suis plutôt quelqu'un d'organisé. »",
+                  "juste": false,
+                  "explication": "« Je dirais » et « plutôt » remplacent « je pense » et « un peu » : la phrase reste aussi faible."
+                }
+              ]
+            },
+            {
+              "question": "« J'ai essayé d'améliorer un peu le suivi des factures. »",
+              "options": [
+                {
+                  "texte": "« J'ai fait de mon mieux pour améliorer le suivi des factures. »",
+                  "juste": false,
+                  "explication": "« De mon mieux » dit l'effort et cache le résultat."
+                },
+                {
+                  "texte": "« J'ai réduit les retards de paiement de quinze jours en moyenne. »",
+                  "juste": true,
+                  "explication": "Un verbe d'action et un chiffre : le recruteur sait ce que tu as fait et ce que ça a changé."
+                },
+                {
+                  "texte": "« J'ai complètement révolutionné le suivi des factures. »",
+                  "juste": false,
+                  "explication": "Le mot est fort, et le recruteur ne sait toujours pas ce que tu as fait."
+                }
+              ]
+            },
+            {
+              "question": "« Je pense que je pourrais peut-être évoluer vers la comptabilité. »",
+              "options": [
+                {
+                  "texte": "« Je verrai bien ce qui se présente. »",
+                  "juste": false,
+                  "explication": "Les mots faibles ont disparu avec le projet : le recruteur entend que tu n'en as pas."
+                },
+                {
+                  "texte": "« J'aimerais bien, si possible, évoluer un jour. »",
+                  "juste": false,
+                  "explication": "« Si possible » et « un jour » remplacent les mots faibles par d'autres."
+                },
+                {
+                  "texte": "« Dans trois ans, je me vois comptable. Je prépare le DCG en cours du soir. »",
+                  "juste": true,
+                  "explication": "Un horizon et un premier pas concret : ton envie devient un projet."
+                }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "mot_juste_chez_toi_augmentation",
+    "activite": "mot_juste_chez_toi",
+    "titre": "La demande d'augmentation",
+    "contenu": {
+      "version": 1,
+      "accroche": "Demain, tu demandes une augmentation. Ta phrase d'ouverture s'excuse.",
+      "situation": "Demain à 11 h, tu vois ta responsable pour ton entretien annuel, et tu veux demander une augmentation. Tu as écrit ce que tu comptes dire. Relu à voix haute, tout sonne comme une excuse.",
+      "decor": {
+        "cle": "chez_toi",
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "bureau"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "Pour chaque phrase, choisis celle qui dit la même chose avec des mots qui portent.",
+          "manches": [
+            {
+              "question": "« Je voulais un peu vous parler de mon salaire, si vous avez le temps. »",
+              "options": [
+                {
+                  "texte": "« Je souhaite qu'on parle de mon salaire aujourd'hui. »",
+                  "juste": true,
+                  "explication": "Ta demande est posée dès la première phrase, sans t'excuser de la faire."
+                },
+                {
+                  "texte": "« Il faudrait qu'on parle de mon salaire, ce serait bien. »",
+                  "juste": false,
+                  "explication": "« Il faudrait » et « ce serait bien » gardent ta demande au conditionnel."
+                },
+                {
+                  "texte": "« Je veux une augmentation, et c'est non négociable. »",
+                  "juste": false,
+                  "explication": "La fermeté clôt la discussion avant de l'ouvrir : ta responsable se défend au lieu d'écouter."
+                }
+              ]
+            },
+            {
+              "question": "« J'ai un peu plus de responsabilités qu'avant, je pense. »",
+              "options": [
+                {
+                  "texte": "« J'ai beaucoup plus de responsabilités, vraiment beaucoup. »",
+                  "juste": false,
+                  "explication": "Répéter « beaucoup » ne prouve rien. Ta responsable attend des faits."
+                },
+                {
+                  "texte": "« Depuis mars, je gère seul·e nos trois plus gros clients. »",
+                  "juste": true,
+                  "explication": "Une date et un périmètre précis : ta responsable ne peut pas les discuter."
+                },
+                {
+                  "texte": "« J'ai l'impression d'avoir plus de responsabilités. »",
+                  "juste": false,
+                  "explication": "« J'ai l'impression » remplace « je pense » : on peut te répondre que c'est une impression."
+                }
+              ]
+            },
+            {
+              "question": "« J'aimerais essayer de demander une petite augmentation. »",
+              "options": [
+                {
+                  "texte": "« Je demande une augmentation, du montant que vous jugerez juste. »",
+                  "juste": false,
+                  "explication": "Laisser le montant à l'autre, c'est accepter d'avance le plus bas."
+                },
+                {
+                  "texte": "« Une petite augmentation, ce serait déjà pas mal. »",
+                  "juste": false,
+                  "explication": "« Petite » et « déjà pas mal » réduisent ta demande avant même la réponse."
+                },
+                {
+                  "texte": "« Je demande une augmentation de 150 € brut par mois. »",
+                  "juste": true,
+                  "explication": "Un montant précis donne une base à la discussion : ta responsable sait ce que tu attends."
+                }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "mot_juste_chez_toi_passage_pieton",
+    "activite": "mot_juste_chez_toi",
+    "titre": "Le passage piéton de l'école",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu demandes un passage piéton devant l'école. Ta demande hésite.",
+      "situation": "Jeudi soir, au conseil de quartier, tu demandes un passage piéton devant l'école Jules-Ferry. Les voitures y roulent vite, et les enfants traversent entre elles. En relisant ton intervention, tu y trouves trop de mots qui hésitent.",
+      "decor": {
+        "cle": "chez_toi",
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "bureau"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "Pour chaque phrase, choisis celle qui fera agir les élus.",
+          "manches": [
+            {
+              "question": "« On pourrait peut-être essayer de voir pour un passage piéton. »",
+              "options": [
+                {
+                  "texte": "« Il serait sans doute intéressant d'envisager un passage piéton. »",
+                  "juste": false,
+                  "explication": "Plus de mots, autant d'hésitation : « sans doute » et « envisager » remplacent « peut-être » et « essayer »."
+                },
+                {
+                  "texte": "« Il faut un passage piéton, et vite, avant qu'il y ait un mort. »",
+                  "juste": false,
+                  "explication": "La menace force le ton, et les élus se défendent au lieu de décider."
+                },
+                {
+                  "texte": "« Nous demandons un passage piéton devant l'école Jules-Ferry. »",
+                  "juste": true,
+                  "explication": "Un verbe clair et un lieu précis : les élus savent ce qu'on attend d'eux."
+                }
+              ]
+            },
+            {
+              "question": "« Les voitures roulent un peu vite, je trouve. »",
+              "options": [
+                {
+                  "texte": "« Le radar pédagogique affiche 48 km/h en moyenne, dans une zone à 30. »",
+                  "juste": true,
+                  "explication": "Un chiffre mesuré remplace « un peu vite » : personne ne peut le discuter."
+                },
+                {
+                  "texte": "« D'après moi, les voitures roulent assez vite. »",
+                  "juste": false,
+                  "explication": "« D'après moi » et « assez » remplacent les mots faibles par d'autres mots faibles."
+                },
+                {
+                  "texte": "« Les voitures roulent vraiment très, très vite. »",
+                  "juste": false,
+                  "explication": "L'intensité ne prouve rien : « très, très vite » reste une impression."
+                }
+              ]
+            },
+            {
+              "question": "« Je pense que ce serait bien pour la sécurité des enfants. »",
+              "options": [
+                {
+                  "texte": "« Je pense sincèrement que c'est important pour les enfants. »",
+                  "juste": false,
+                  "explication": "« Sincèrement » renforce « je pense » sans rien montrer."
+                },
+                {
+                  "texte": "« Deux cents enfants traversent là chaque matin, à 8 h 20. »",
+                  "juste": true,
+                  "explication": "Un nombre et une heure font voir la scène aux élus. « Ce serait bien » ne montrait rien."
+                },
+                {
+                  "texte": "« Tout le monde sait que c'est dangereux pour les enfants. »",
+                  "juste": false,
+                  "explication": "« Tout le monde sait » ne prouve rien : un élu peut répondre qu'il l'ignorait."
+                }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "mot_juste_chez_toi_equipe",
+    "activite": "mot_juste_chez_toi",
+    "titre": "Ta première réunion d'équipe",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu diriges l'équipe depuis lundi. Tes phrases demandent la permission.",
+      "situation": "Depuis lundi, tu diriges l'accueil de la médiathèque, une équipe de cinq personnes. Demain, à ta première réunion, tu annonces le nouveau planning du samedi. Tu as écrit ce que tu vas dire, et chaque phrase semble demander la permission.",
+      "decor": {
+        "cle": "chez_toi",
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "bureau"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "Pour chaque phrase, choisis celle que ton équipe suivra.",
+          "manches": [
+            {
+              "question": "« Je vais essayer de vous présenter un peu le nouveau planning. »",
+              "options": [
+                {
+                  "texte": "« Je vais tenter de vous expliquer le nouveau planning. »",
+                  "juste": false,
+                  "explication": "« Tenter » remplace « essayer » : tu annonces encore un échec possible."
+                },
+                {
+                  "texte": "« Je vous présente le nouveau planning du samedi. »",
+                  "juste": true,
+                  "explication": "Tu annonces au lieu de t'excuser d'annoncer : l'équipe écoute la suite."
+                },
+                {
+                  "texte": "« Bon, je vous lis le planning, ça ne sera pas long. »",
+                  "juste": false,
+                  "explication": "T'excuser de la durée dit que le sujet t'embarrasse."
+                }
+              ]
+            },
+            {
+              "question": "« Je pense que ce serait bien qu'on tourne un samedi sur deux. »",
+              "options": [
+                {
+                  "texte": "« À partir de janvier, chacun travaille un samedi sur deux. »",
+                  "juste": true,
+                  "explication": "Une date et une règle : chacun sait ce qui change pour lui."
+                },
+                {
+                  "texte": "« Ce serait peut-être mieux de tourner un samedi sur deux. »",
+                  "juste": false,
+                  "explication": "« Peut-être mieux » reste une suggestion : l'équipe peut la laisser passer."
+                },
+                {
+                  "texte": "« Vous allez devoir travailler un samedi sur deux, c'est comme ça. »",
+                  "juste": false,
+                  "explication": "« C'est comme ça » coupe la discussion et braque l'équipe."
+                }
+              ]
+            },
+            {
+              "question": "« Si ça ne vous dérange pas trop, on pourrait faire un point en mars. »",
+              "options": [
+                {
+                  "texte": "« On fera éventuellement un point plus tard, on verra. »",
+                  "juste": false,
+                  "explication": "« Éventuellement » et « on verra » font douter que le point aura lieu."
+                },
+                {
+                  "texte": "« Je déciderai en mars s'il faut changer quelque chose. »",
+                  "juste": false,
+                  "explication": "Les mots faibles sont partis, et l'équipe avec eux : personne ne se sent écouté."
+                },
+                {
+                  "texte": "« On fait le point en mars, et on ajuste ensemble. »",
+                  "juste": true,
+                  "explication": "La date est fixée, et « ensemble » dit à l'équipe qu'elle aura son mot à dire."
+                }
+              ]
+            },
+            {
+              "question": "« J'ai un peu l'impression que les samedis sont compliqués pour vous. »",
+              "options": [
+                {
+                  "texte": "« Je sens bien que les samedis, c'est un peu tendu. »",
+                  "juste": false,
+                  "explication": "« Je sens bien » et « un peu » laissent l'équipe deviner ce que tu sais."
+                },
+                {
+                  "texte": "« Trois d'entre vous m'ont parlé des samedis. Je vous ai entendus. »",
+                  "juste": true,
+                  "explication": "Un fait remplace l'impression, et l'équipe sait que ses remarques ont compté."
+                },
+                {
+                  "texte": "« Je sais que les samedis ne plaisent à personne. »",
+                  "juste": false,
+                  "explication": "Tu parles à la place de tous, et ceux qui aiment le samedi ne s'y retrouvent pas."
+                }
+              ]
+            }
+          ],
+          "minimum": 3
+        }
+      ]
+    }
+  },
+  {
+    "cle": "mot_juste_chez_toi_parents",
+    "activite": "mot_juste_chez_toi",
+    "titre": "L'annonce à tes parents",
+    "contenu": {
+      "version": 1,
+      "accroche": "Dimanche, tu annonces à tes parents que tu reprends des études.",
+      "situation": "Tu as 29 ans, et tu entres en école d'infirmiers à la rentrée. Dimanche, au déjeuner, tu l'annonces à tes parents. Ils vont s'inquiéter pour l'argent. Tu as préparé tes phrases, et elles hésitent toutes.",
+      "decor": {
+        "cle": "chez_toi",
+        "distribution": [
+          {
+            "personnage": "toi",
+            "place": "canape"
+          }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "Pour chaque phrase, choisis celle qui rassurera tes parents.",
+          "manches": [
+            {
+              "question": "« Je pense que je vais peut-être reprendre des études. »",
+              "options": [
+                {
+                  "texte": "« J'envisage sérieusement de reprendre des études. »",
+                  "juste": false,
+                  "explication": "« J'envisage » invite tes parents à te faire changer d'avis."
+                },
+                {
+                  "texte": "« Je reprends des études, et je ne veux pas en discuter. »",
+                  "juste": false,
+                  "explication": "Le ton coupe la discussion, et tes parents s'inquiètent encore plus."
+                },
+                {
+                  "texte": "« J'ai décidé de reprendre des études. Je commence en septembre. »",
+                  "juste": true,
+                  "explication": "Une décision et une date : tes parents comprennent que c'est fait, et ils écoutent la suite."
+                }
+              ]
+            },
+            {
+              "question": "« Pour l'argent, je vais essayer de me débrouiller. »",
+              "options": [
+                {
+                  "texte": "« Pour l'argent, je vais faire attention, promis. »",
+                  "juste": false,
+                  "explication": "« Promis » rassure sans rien dire : tes parents veulent savoir comment."
+                },
+                {
+                  "texte": "« J'ai six mois d'économies, et je garde mes week-ends au restaurant. »",
+                  "juste": true,
+                  "explication": "Des moyens précis répondent à leur inquiétude avant qu'ils la formulent."
+                },
+                {
+                  "texte": "« Pour l'argent, ça devrait aller, normalement. »",
+                  "juste": false,
+                  "explication": "« Normalement » remplace « essayer » : le doute reste entier."
+                }
+              ]
+            },
+            {
+              "question": "« C'est un peu un métier qui me plaît, je crois. »",
+              "options": [
+                {
+                  "texte": "« Depuis l'hospitalisation de Mamie, je sais que je veux faire ce métier. »",
+                  "juste": true,
+                  "explication": "Une raison que tes parents ont vécue avec toi remplace « je crois » par une certitude."
+                },
+                {
+                  "texte": "« C'est vraiment un métier qui me plaît énormément. »",
+                  "juste": false,
+                  "explication": "« Énormément » amplifie sans expliquer : tes parents ne savent toujours pas pourquoi."
+                },
+                {
+                  "texte": "« Au moins, c'est un métier qui recrute. »",
+                  "juste": false,
+                  "explication": "L'argument de l'emploi cache ce qui te motive, et c'est ça qu'ils veulent entendre."
+                }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "ton_telephone_repondeur",
+    "activite": "ton_telephone",
+    "titre": "Le répondeur du plombier",
+    "contenu": {
+      "version": 1,
+      "accroche": "Yacine refait son répondeur et répète ses rappels. Il hésite entre trois tons.",
+      "situation": "Ton ami Yacine vient de s'installer comme plombier à son compte. Il refait l'annonce de son répondeur et répète la façon dont il rappelle ses clients. Pour chaque phrase, il essaie trois tons et te demande lequel garder.",
+      "decor": {
+        "cle": "telephone",
+        "distribution": [
+          {
+            "personnage": "q2q_yacine",
+            "place": "appelant"
+          }
+        ],
+        "vue": "appel"
+      },
+      "etapes": [
+        {
+          "mecanique": "ecouter_ton",
+          "consigne": "Écoute les versions de Yacine et choisis celle qu'il doit garder.",
+          "manches": [
+            {
+              "par": "q2q_yacine",
+              "phrase": "Bonjour, vous êtes chez Yacine Amrouche, plombier. Laissez votre nom, votre adresse et votre problème, je vous rappelle dans l'heure.",
+              "question": "Laquelle donne confiance à quelqu'un qui a une fuite ?",
+              "versions": [
+                {
+                  "ton": "Voix ennuyée et monotone, débit traînant, ton d'annonce enregistrée à contrecœur.",
+                  "juste": false,
+                  "explication": "L'ennui s'entend : le client se demande si ce plombier a envie de venir."
+                },
+                {
+                  "ton": "Voix posée et chaleureuse, débit régulier, articulation nette, une courte pause entre le nom, l'adresse et le problème.",
+                  "juste": true,
+                  "explication": "Le client entend un professionnel calme, et il sait exactement quoi laisser dans son message."
+                },
+                {
+                  "ton": "Voix précipitée, débit très rapide, mots avalés, ton de quelqu'un qui court entre deux chantiers.",
+                  "juste": false,
+                  "explication": "Trop vite : le client n'a pas compris quoi laisser, et il appelle le plombier suivant."
+                }
+              ]
+            },
+            {
+              "par": "q2q_yacine",
+              "phrase": "Bonjour, c'est Yacine, le plombier. J'ai eu votre message. Je peux passer à 14 h, ça vous va ?",
+              "question": "Laquelle rassure le client qui attend depuis ce matin ?",
+              "versions": [
+                {
+                  "ton": "Voix fatiguée, un soupir au début, débit lent, ton de quelqu'un qui rappelle par obligation.",
+                  "juste": false,
+                  "explication": "Le soupir fait croire au client qu'il dérange."
+                },
+                {
+                  "ton": "Voix hésitante, débit irrégulier, l'heure dite comme une question incertaine, plusieurs hésitations.",
+                  "juste": false,
+                  "explication": "Un horaire hésitant fait douter qu'il viendra vraiment à 14 h."
+                },
+                {
+                  "ton": "Voix enjouée et souriante, débit vif et clair, l'heure bien détachée, ton de quelqu'un qui a une solution.",
+                  "juste": true,
+                  "explication": "Le sourire et l'heure bien détachée disent au client que son problème est pris en main."
+                }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "ton_telephone_cabinet",
+    "activite": "ton_telephone",
+    "titre": "Le standard du cabinet dentaire",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu remplaces la secrétaire du cabinet. Elle te montre comment annoncer un report.",
+      "situation": "Lundi, tu remplaces la secrétaire du cabinet dentaire pendant ses congés. Le docteur Arnaud sera absent jeudi, et il faudra appeler ses patients. Avant de partir, elle te fait écouter comment elle s'y prend.",
+      "decor": {
+        "cle": "telephone",
+        "distribution": [
+          {
+            "personnage": "dentiste",
+            "place": "appelant"
+          }
+        ],
+        "vue": "appel"
+      },
+      "etapes": [
+        {
+          "mecanique": "ecouter_ton",
+          "consigne": "Écoute ses versions et choisis celle que tu reprendras au téléphone.",
+          "manches": [
+            {
+              "par": "dentiste",
+              "phrase": "Le docteur Arnaud est absent jeudi. Je peux vous proposer lundi à 9 h, ou mardi à 17 h.",
+              "question": "Laquelle fait accepter le changement sans agacer ?",
+              "versions": [
+                {
+                  "ton": "Voix pressée, débit très rapide, horaires avalés, ton de quelqu'un qui a vingt appels à passer.",
+                  "juste": false,
+                  "explication": "Le patient n'a pas retenu les horaires, et il se sent un numéro de plus."
+                },
+                {
+                  "ton": "Voix désolée à l'excès, débit lent, soupirs, ton dramatique, comme pour une très mauvaise nouvelle.",
+                  "juste": false,
+                  "explication": "Trop de regrets font d'un simple report une catastrophe, et le patient s'en agace."
+                },
+                {
+                  "ton": "Voix souriante et posée, débit régulier, les deux horaires bien détachés, une courte pause entre eux.",
+                  "juste": true,
+                  "explication": "Les deux horaires sont clairs, et le sourire fait du report une simple question d'agenda."
+                }
+              ]
+            },
+            {
+              "par": "dentiste",
+              "phrase": "Je n'ai rien avant le 14. Je vous inscris sur la liste d'attente, et je vous rappelle dès qu'une place se libère.",
+              "question": "Laquelle laisse le patient rassuré ?",
+              "versions": [
+                {
+                  "ton": "Voix sèche et administrative, débit rapide, ton de règlement qu'on applique.",
+                  "juste": false,
+                  "explication": "Le patient entend un refus, et la liste d'attente sonne comme une façon de s'en débarrasser."
+                },
+                {
+                  "ton": "Voix chaleureuse et engagée, débit posé, un appui sur « je vous rappelle », ton de promesse tenue.",
+                  "juste": true,
+                  "explication": "L'appui sur « je vous rappelle » est un engagement : le patient raccroche avec une solution."
+                },
+                {
+                  "ton": "Voix incertaine, débit lent, ton qui doute, la fin de la phrase qui retombe.",
+                  "juste": false,
+                  "explication": "Si la secrétaire doute, le patient doute aussi qu'on le rappelle."
+                }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "ton_telephone_client_colere",
+    "activite": "ton_telephone",
+    "titre": "Le client en colère",
+    "contenu": {
+      "version": 1,
+      "accroche": "Premier jour au service client. Martine te fait écouter trois façons de répondre.",
+      "situation": "Tu commences demain au service client d'un fournisseur d'internet. Martine, conseillère depuis vingt ans, te forme. Elle te fait écouter trois façons de parler à un client privé de connexion depuis quatre jours, qui appelle pour la troisième fois.",
+      "decor": {
+        "cle": "telephone",
+        "distribution": [
+          {
+            "personnage": "lefort",
+            "place": "appelant"
+          }
+        ],
+        "vue": "appel"
+      },
+      "etapes": [
+        {
+          "mecanique": "ecouter_ton",
+          "consigne": "Écoute les versions de Martine et choisis celle qui marche.",
+          "manches": [
+            {
+              "par": "lefort",
+              "phrase": "Je comprends. Quatre jours sans connexion, c'est long. Je regarde votre ligne tout de suite.",
+              "question": "Laquelle calme le client ?",
+              "versions": [
+                {
+                  "ton": "Voix enjouée et commerciale, débit rapide, sourire forcé, ton de publicité.",
+                  "juste": false,
+                  "explication": "L'entrain sonne faux face à sa colère : il entend qu'on ne le prend pas au sérieux."
+                },
+                {
+                  "ton": "Voix calme et grave, débit lent, ton attentif, une vraie pause après « Je comprends ».",
+                  "juste": true,
+                  "explication": "Le calme et la pause lui montrent qu'il est écouté : sa colère retombe."
+                },
+                {
+                  "ton": "Voix monotone et lasse, débit mécanique, ton de phrase lue sur un écran.",
+                  "juste": false,
+                  "explication": "Le client reconnaît un texte récité, et sa colère monte d'un cran."
+                }
+              ]
+            },
+            {
+              "par": "lefort",
+              "phrase": "Un technicien passe demain entre 8 h et 12 h. Je vous rappelle à 13 h pour vérifier que tout fonctionne.",
+              "question": "Laquelle lui donne envie de croire à cette promesse ?",
+              "versions": [
+                {
+                  "ton": "Voix ferme et posée, débit régulier, chaque horaire bien détaché, ton d'engagement.",
+                  "juste": true,
+                  "explication": "Les horaires détachés et le ton ferme font de la promesse un rendez-vous."
+                },
+                {
+                  "ton": "Voix rapide et distraite, débit précipité, les horaires avalés, ton de fin d'appel.",
+                  "juste": false,
+                  "explication": "Le client n'a pas noté les horaires, et il rappellera une quatrième fois."
+                },
+                {
+                  "ton": "Voix hésitante et prudente, débit lent, ton de quelqu'un qui doute que le technicien vienne.",
+                  "juste": false,
+                  "explication": "Si la voix doute, le client doute aussi, et la promesse ne vaut plus rien."
+                }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "ton_telephone_secours",
+    "activite": "ton_telephone",
+    "titre": "L'appel au 15",
+    "contenu": {
+      "version": 1,
+      "accroche": "À ta formation aux premiers secours, trois appels au 15 pour la même chute.",
+      "situation": "Samedi, tu suis une formation aux premiers secours. Hervé, le formateur, joue le même appel de trois façons : un voisin tombé dans l'escalier, qui ne répond plus. Il te demande quel appel les secours comprennent du premier coup.",
+      "decor": {
+        "cle": "telephone",
+        "distribution": [
+          {
+            "personnage": "q2q_herve",
+            "place": "appelant"
+          }
+        ],
+        "vue": "appel"
+      },
+      "etapes": [
+        {
+          "mecanique": "ecouter_ton",
+          "consigne": "Écoute les appels d'Hervé et choisis celui qui aide les secours.",
+          "manches": [
+            {
+              "par": "q2q_herve",
+              "phrase": "Mon voisin est tombé dans l'escalier, il ne répond plus. Je suis au 12 rue des Lilas, à Rennes, au troisième étage.",
+              "question": "Lequel les secours comprennent du premier coup ?",
+              "versions": [
+                {
+                  "ton": "Voix paniquée, souffle court, débit très rapide, mots qui se chevauchent, voix qui monte dans les aigus.",
+                  "juste": false,
+                  "explication": "La panique avale l'adresse : il faudra la redemander, et chaque seconde compte."
+                },
+                {
+                  "ton": "Voix tremblante et faible, débit hésitant, longues hésitations, l'adresse à peine audible.",
+                  "juste": false,
+                  "explication": "Trop bas et trop hésitant : l'adresse se perd."
+                },
+                {
+                  "ton": "Voix ferme et claire, débit lent, chaque mot articulé, l'adresse dite encore plus lentement.",
+                  "juste": true,
+                  "explication": "L'adresse articulée lentement est notée du premier coup, et les secours partent tout de suite."
+                }
+              ]
+            },
+            {
+              "par": "q2q_herve",
+              "phrase": "Il respire. Il saigne un peu à la tête. Je reste à côté de lui.",
+              "question": "Lequel permet aux secours de te guider ?",
+              "versions": [
+                {
+                  "ton": "Voix affolée, débit rapide, phrases enchaînées sans respirer, ton suppliant.",
+                  "juste": false,
+                  "explication": "Les informations sont là, mais noyées : les secours doivent te calmer avant de te guider."
+                },
+                {
+                  "ton": "Voix calme et posée, débit lent, une courte pause après chaque phrase, ton de quelqu'un qui décrit ce qu'il voit.",
+                  "juste": true,
+                  "explication": "Chaque phrase apporte une information, et les pauses laissent aux secours le temps de poser leurs questions."
+                },
+                {
+                  "ton": "Voix détachée et nonchalante, débit traînant, ton presque ennuyé.",
+                  "juste": false,
+                  "explication": "Le ton détaché fait douter de la gravité, et les secours doivent tout vérifier deux fois."
+                }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "ton_telephone_rania",
+    "activite": "ton_telephone",
+    "titre": "Les appels de Rania",
+    "contenu": {
+      "version": 1,
+      "accroche": "Rania doit annoncer un retard et réclamer une facture. Elle répète devant toi.",
+      "situation": "Ton amie Rania est graphiste à son compte. Ce matin, elle doit appeler deux clients : l'un pour annoncer un retard, l'autre pour une facture impayée depuis deux mois. Elle répète devant toi et te demande quelle version sonne juste.",
+      "decor": {
+        "cle": "telephone",
+        "distribution": [
+          {
+            "personnage": "mansouri",
+            "place": "appelant"
+          }
+        ],
+        "vue": "appel"
+      },
+      "etapes": [
+        {
+          "mecanique": "ecouter_ton",
+          "consigne": "Écoute les versions de Rania et choisis celle qu'elle doit garder.",
+          "manches": [
+            {
+              "par": "mansouri",
+              "phrase": "Je préfère vous prévenir : le logo sera prêt jeudi au lieu de mardi. Vous l'aurez à 10 h.",
+              "question": "Laquelle garde la confiance du client ?",
+              "versions": [
+                {
+                  "ton": "Voix gênée, débit hésitant, petits rires nerveux, la nouvelle date dite comme une question.",
+                  "juste": false,
+                  "explication": "La gêne fait craindre un deuxième retard : le client se demande si jeudi tiendra."
+                },
+                {
+                  "ton": "Voix nette et posée, débit régulier, ton direct, la nouvelle date dite avec assurance.",
+                  "juste": true,
+                  "explication": "Le retard est annoncé franchement, et la nouvelle date sonne comme un engagement."
+                },
+                {
+                  "ton": "Voix désinvolte, ton léger, débit rapide, comme si le retard était sans importance.",
+                  "juste": false,
+                  "explication": "Prendre le retard à la légère, c'est dire au client que son projet compte peu."
+                }
+              ]
+            },
+            {
+              "par": "mansouri",
+              "phrase": "Je vous appelle pour la facture de septembre. Elle n'est pas encore réglée, et j'aimerais qu'on fixe une date ensemble.",
+              "question": "Laquelle obtient une date sans fâcher le client ?",
+              "versions": [
+                {
+                  "ton": "Voix agressive, débit sec, ton de reproche, appui lourd sur « pas encore réglée ».",
+                  "juste": false,
+                  "explication": "Le reproche met le client sur la défensive : il cherche une excuse au lieu d'une date."
+                },
+                {
+                  "ton": "Voix timide, débit très lent, excuses dans le ton, la fin de la phrase qui retombe.",
+                  "juste": false,
+                  "explication": "Le ton s'excuse de réclamer : le client comprend qu'il peut encore attendre."
+                },
+                {
+                  "ton": "Voix aimable et ferme, débit calme, ton d'égal à égal, un léger appui sur « une date ».",
+                  "juste": true,
+                  "explication": "Aimable et ferme : le client entend qu'on tient à lui, et qu'on attend une date."
+                }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "essentiel_telephone_chauffe_eau",
+    "activite": "essentiel_telephone",
+    "titre": "Le chauffe-eau en panne",
+    "contenu": {
+      "version": 1,
+      "accroche": "Plus d'eau chaude depuis hier. Ton message à la propriétaire s'éternise.",
+      "situation": "Depuis hier soir, ton chauffe-eau ne chauffe plus, et tu te laves à l'eau froide. Tu appelles Mme Vidal, ta propriétaire, et tu tombes sur sa messagerie. Le message que tu as en tête est trop long pour qu'elle le retienne.",
+      "decor": {
+        "cle": "telephone",
+        "distribution": [
+          {
+            "personnage": "vidal",
+            "place": "appelant"
+          }
+        ],
+        "vue": "appel"
+      },
+      "etapes": [
+        {
+          "mecanique": "couper",
+          "consigne": "Touche ce que ton message peut perdre, puis valide.",
+          "passages": [
+            {
+              "segments": [
+                {
+                  "texte": "Bonjour madame Vidal,",
+                  "superflu": false
+                },
+                {
+                  "texte": "c'est votre locataire du deuxième, au 8 rue Danton.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Alors, je ne sais pas trop par où commencer, désolé·e de vous déranger.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Depuis hier soir, le chauffe-eau ne chauffe plus.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Enfin, je crois que c'est le chauffe-eau, je ne suis pas plombier, hein.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Le voyant rouge clignote,",
+                  "superflu": false
+                },
+                {
+                  "texte": "et j'ai déjà essayé de le rallumer deux fois.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Deux fois, oui, et ça n'a rien donné.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Je n'ai plus d'eau chaude du tout.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Bon, ce n'est pas dramatique, je me débrouille, mais quand même.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Est-ce que vous pouvez envoyer quelqu'un cette semaine ?",
+                  "superflu": false
+                },
+                {
+                  "texte": "Je suis là tous les jours après 18 h.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Voilà, voilà, je pense que j'ai tout dit.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Merci, à bientôt.",
+                  "superflu": false
+                }
+              ],
+              "explication": "T'excuser, douter de toi, répéter, minimiser : ta propriétaire doit retenir la panne, ce que tu as essayé et quand passer."
+            }
+          ],
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "essentiel_telephone_ecole",
+    "activite": "essentiel_telephone",
+    "titre": "Lina est malade",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ta fille a de la fièvre. Ton message à l'école doit tenir en trente secondes.",
+      "situation": "Lina, ta fille, a 39 de fièvre ce matin. Tu appelles l'école pour prévenir de son absence et tu tombes sur le répondeur de la directrice. Tu pars travailler dans cinq minutes, et ton message s'allonge.",
+      "decor": {
+        "cle": "telephone",
+        "distribution": [
+          {
+            "personnage": "q2q_directrice",
+            "place": "appelant"
+          }
+        ],
+        "vue": "appel"
+      },
+      "etapes": [
+        {
+          "mecanique": "couper",
+          "consigne": "Touche ce que ton message peut perdre, puis valide.",
+          "passages": [
+            {
+              "segments": [
+                {
+                  "texte": "Bonjour,",
+                  "superflu": false
+                },
+                {
+                  "texte": "oui, bonjour, excusez-moi,",
+                  "superflu": true
+                },
+                {
+                  "texte": "j'appelle pour ma fille, Lina Benoît,",
+                  "superflu": false
+                },
+                {
+                  "texte": "en CM1 B.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Alors, euh, voilà, comment vous dire.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Elle a de la fièvre ce matin,",
+                  "superflu": false
+                },
+                {
+                  "texte": "je l'ai prise deux fois, presque 39,5,",
+                  "superflu": true
+                },
+                {
+                  "texte": "et elle ne viendra pas aujourd'hui.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Je vous rappelle demain matin pour la suite.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Je suis vraiment désolé·e, je sais que ce n'est pas pratique pour vous.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Si elle a des devoirs,",
+                  "superflu": false
+                },
+                {
+                  "texte": "son frère peut les prendre à 16 h 30.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Enfin, s'il y en a, je ne sais pas, c'est comme vous voulez.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Merci, bonne journée.",
+                  "superflu": false
+                }
+              ],
+              "explication": "La température, les excuses, le « comme vous voulez » : l'école a besoin du nom, de la classe, de l'absence et de la suite."
+            }
+          ],
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "essentiel_telephone_surprise",
+    "activite": "essentiel_telephone",
+    "titre": "La surprise de Yasmine",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton message vocal à Thomas pour la fête surprise part dans tous les sens.",
+      "situation": "Samedi, vous organisez une fête surprise pour les 30 ans de Yasmine. Thomas doit apporter les boissons et la retenir jusqu'à 20 h. Tu lui envoies un message vocal, et à ce rythme, il ne l'écoutera pas jusqu'au bout.",
+      "decor": {
+        "cle": "telephone",
+        "distribution": [
+          {
+            "personnage": "thomas",
+            "place": "appelant"
+          }
+        ],
+        "vue": "appel"
+      },
+      "etapes": [
+        {
+          "mecanique": "couper",
+          "consigne": "Touche ce que ton message peut perdre, puis valide.",
+          "passages": [
+            {
+              "segments": [
+                {
+                  "texte": "Salut Thomas, c'est moi.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Bon, je fais vite, enfin, j'essaie, tu me connais.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Pour samedi, tu t'occupes des boissons,",
+                  "superflu": false
+                },
+                {
+                  "texte": "vingt bouteilles, dont la moitié sans alcool.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Enfin, vingt, à peu près, tu vois l'idée.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Surtout, tu retiens Yasmine jusqu'à 20 h.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Pas avant 20 h, hein, vraiment, sinon tout tombe à l'eau.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Emmène-la boire un verre au Rendez-vous,",
+                  "superflu": false
+                },
+                {
+                  "texte": "enfin, tu fais comme tu le sens, c'est toi qui vois,",
+                  "superflu": true
+                },
+                {
+                  "texte": "et à 20 h, vous montez chez Inès, au troisième.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Le code, c'est 4512B.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Et ne dis rien à Yasmine.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Voilà, je crois que je n'ai rien oublié, normalement.",
+                  "superflu": true
+                },
+                {
+                  "texte": "À samedi.",
+                  "superflu": false
+                }
+              ],
+              "explication": "Les hésitations et les redites noient ce que Thomas doit retenir : les boissons, 20 h, l'adresse et le code."
+            }
+          ],
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "essentiel_telephone_stage_leo",
+    "activite": "essentiel_telephone",
+    "titre": "Le stage de Léo",
+    "contenu": {
+      "version": 1,
+      "accroche": "Léo rappelle une agence pour un stage. Il te lit son message avant d'appeler.",
+      "situation": "Léo, étudiant en deuxième année, a manqué l'appel d'une agence de communication qui a reçu sa candidature de stage. Avant de la rappeler, il t'appelle et te lit le message qu'il compte laisser. Il dure presque deux minutes.",
+      "decor": {
+        "cle": "telephone",
+        "distribution": [
+          {
+            "personnage": "leo",
+            "place": "appelant"
+          }
+        ],
+        "vue": "appel"
+      },
+      "etapes": [
+        {
+          "mecanique": "couper",
+          "consigne": "Touche ce que le message de Léo peut perdre, puis valide.",
+          "passages": [
+            {
+              "segments": [
+                {
+                  "texte": "Bonjour,",
+                  "superflu": false
+                },
+                {
+                  "texte": "c'est Léo Martin,",
+                  "superflu": false
+                },
+                {
+                  "texte": "je ne sais pas si vous vous souvenez de moi,",
+                  "superflu": true
+                },
+                {
+                  "texte": "vous m'avez appelé ce matin à 10 h",
+                  "superflu": false
+                },
+                {
+                  "texte": "au sujet de ma candidature de stage.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Désolé, je n'ai pas pu décrocher, j'étais en cours, enfin, en TD, bref.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Le stage m'intéresse beaucoup.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Vraiment beaucoup, c'est exactement ce que je cherche, je pense.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Je suis libre à partir du 2 mars, pour six mois.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Enfin, si c'est toujours d'actualité, vous avez peut-être déjà trouvé quelqu'un.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Vous pouvez me rappeler au 07 61 22 84 15,",
+                  "superflu": false
+                },
+                {
+                  "texte": "tous les jours après 17 h.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Merci beaucoup, bonne journée.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Voilà, euh, au revoir.",
+                  "superflu": true
+                }
+              ],
+              "explication": "S'excuser, douter que le stage soit encore libre, insister sur son envie : l'agence retient le nom, la date de début et quand rappeler."
+            }
+          ],
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "essentiel_telephone_visite",
+    "activite": "essentiel_telephone",
+    "titre": "La visite du T2",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu veux visiter un T2 avant les autres candidats. Ton message doit aller droit au but.",
+      "situation": "Un T2 vient d'être mis en location rue Carnot, à 640 € charges comprises. L'agence d'Olivier Garcia ne décroche pas. Tu laisses un message, et d'autres candidats appellent en même temps que toi.",
+      "decor": {
+        "cle": "telephone",
+        "distribution": [
+          {
+            "personnage": "olivier_garcia",
+            "place": "appelant"
+          }
+        ],
+        "vue": "appel"
+      },
+      "etapes": [
+        {
+          "mecanique": "couper",
+          "consigne": "Touche ce que ton message peut perdre, puis valide.",
+          "passages": [
+            {
+              "segments": [
+                {
+                  "texte": "Bonjour monsieur Garcia,",
+                  "superflu": false
+                },
+                {
+                  "texte": "excusez-moi de vous déranger,",
+                  "superflu": true
+                },
+                {
+                  "texte": "je vous appelle pour le T2 de la rue Carnot.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Celui à 640 €, si j'ai bien lu l'annonce, je crois.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Je voudrais le visiter cette semaine.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Je suis libre tous les jours après 18 h,",
+                  "superflu": false
+                },
+                {
+                  "texte": "et le samedi toute la journée.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Enfin, je peux m'arranger, hein, ça dépend, je suis assez flexible.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Mon dossier est complet : CDI, trois fiches de paie et un garant.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Je suis quelqu'un de très calme, très sérieux, vraiment, je vous assure.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Je peux vous l'envoyer ce soir.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Mon numéro, c'est le 06 74 19 52 08.",
+                  "superflu": false
+                },
+                {
+                  "texte": "Voilà, j'espère vraiment que vous me rappellerez.",
+                  "superflu": true
+                },
+                {
+                  "texte": "Merci, bonne soirée.",
+                  "superflu": false
+                }
+              ],
+              "explication": "Les précautions et les « je vous assure » ralentissent le message. Garde tes horaires et ton dossier : c'est ce qui fait rappeler."
+            }
+          ],
+          "max_erreurs": 2
+        }
+      ]
+    }
+  }
+]

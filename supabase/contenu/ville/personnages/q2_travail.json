@@ -1,0 +1,73 @@
+[
+  {
+    "cle": "q2t_gaspard",
+    "nom": "Gaspard Rivet",
+    "role": "Comédien de la troupe du théâtre",
+    "voix": "onyx",
+    "apparence": {
+      "peau": "#f6d3b8",
+      "cheveux": {
+        "style": "couronne",
+        "couleur": "#a7a2a0"
+      },
+      "tenue": "pull",
+      "haut": "#7a4e8c",
+      "bas": "#3b3a44",
+      "barbe": true,
+      "sourcils": "severe"
+    },
+    "caractere": "Comédien amateur de soixante ans, voix grave, amoureux des grands rôles classiques. Essaie chaque réplique de plusieurs façons avant que Léa tranche."
+  },
+  {
+    "cle": "q2t_zoe",
+    "nom": "Zoé Mercier",
+    "role": "Comédienne de la troupe du théâtre",
+    "voix": "coral",
+    "apparence": {
+      "peau": "#a0643f",
+      "cheveux": {
+        "style": "afro",
+        "couleur": "#231c1a"
+      },
+      "tenue": "chemise",
+      "haut": "#c96f8a",
+      "bas": "#26334f"
+    },
+    "caractere": "Comédienne de vingt-cinq ans, intense, passe du rire aux larmes d'une réplique à l'autre."
+  },
+  {
+    "cle": "q2t_anatole",
+    "nom": "Anatole Ngoma",
+    "role": "Comédien de la troupe du théâtre",
+    "voix": "verse",
+    "apparence": {
+      "peau": "#5a321d",
+      "cheveux": {
+        "style": "court",
+        "couleur": "#231c1a"
+      },
+      "tenue": "pull",
+      "haut": "#2f6b55",
+      "bas": "#33415c",
+      "lunettes": "#1b1c22"
+    },
+    "caractere": "Comédien de trente ans, drôle et précis, adore jouer les vieux grincheux."
+  },
+  {
+    "cle": "q2t_teva",
+    "nom": "Teva Tetuanui",
+    "role": "Ton nouveau collègue, arrivé de Papeete",
+    "voix": "alloy",
+    "apparence": {
+      "peau": "#a0643f",
+      "cheveux": {
+        "style": "queue",
+        "couleur": "#231c1a"
+      },
+      "tenue": "chemise",
+      "haut": "#86c3ec",
+      "bas": "#26334f"
+    },
+    "caractere": "Graphiste de vingt-huit ans, arrivé de Papeete il y a trois semaines. Discret au début, s'ouvre dès qu'on s'intéresse vraiment à lui."
+  }
+]

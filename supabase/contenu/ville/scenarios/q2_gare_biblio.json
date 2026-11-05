@@ -1,0 +1,1677 @@
+[
+  {
+    "cle": "annonce_gare_changement_voie",
+    "activite": "annonce_gare",
+    "titre": "Changement de voie",
+    "contenu": {
+      "version": 1,
+      "accroche": "Le train pour Bordeaux arrive voie 5. Deux cents personnes l'attendent voie 2.",
+      "situation": "17 h 40, heure de pointe. Le train de 17 h 52 pour Bordeaux, annoncé voie 2, arrivera finalement voie 5. Deux cents personnes attendent sur le mauvais quai. Mme Aubry te tend le micro.",
+      "decor": {
+        "cle": "gare",
+        "distribution": [
+          { "personnage": "toi", "place": "micro" },
+          { "personnage": "chef_gare", "place": "guichet" },
+          { "personnage": "yannick_kervella", "place": "voyageur1" },
+          { "personnage": "irena_kowalski", "place": "voyageur2" },
+          { "personnage": "baptiste_fac", "place": "voyageur3" }
+        ],
+        "vue": "micro"
+      },
+      "etapes": [
+        {
+          "mecanique": "dire",
+          "consigne": "Annonce le changement de voie. Respire à chaque « / » et appuie sur la voie 5.",
+          "texte": "Votre attention, s'il vous plaît. / Changement de voie pour le train de 17 h 52 à destination de Bordeaux Saint-Jean. / Ce train, annoncé voie 2, arrivera voie 5. / Je répète : le train pour Bordeaux arrivera voie 5. / Pour rejoindre la voie 5, empruntez le passage souterrain, puis le premier escalier à droite. / Les personnes à mobilité réduite peuvent prendre l'ascenseur, au bout du quai. / Le départ reste prévu à 17 h 52. / Merci de votre attention.",
+          "duree_cible_s": 32,
+          "conseil": "Ralentis sur « voie 5 » : c'est la seule information que tout le quai doit retenir."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "annonce_gare_arbre",
+    "activite": "annonce_gare",
+    "titre": "Un arbre sur la voie",
+    "contenu": {
+      "version": 1,
+      "accroche": "Après la tempête, le train de Lille partira avec quarante minutes de retard.",
+      "situation": "Il y a eu une tempête cette nuit. Un arbre est tombé sur la voie, et le train de 7 h 15 pour Lille partira avec environ quarante minutes de retard. Le quai est plein de gens qui partent travailler. Tu es au micro.",
+      "decor": {
+        "cle": "gare",
+        "distribution": [
+          { "personnage": "toi", "place": "micro" },
+          { "personnage": "chef_gare", "place": "guichet" },
+          { "personnage": "nguyen", "place": "voyageur1" },
+          { "personnage": "roche", "place": "voyageur2" },
+          { "personnage": "aminata_kone", "place": "voyageur4" }
+        ],
+        "vue": "micro"
+      },
+      "etapes": [
+        {
+          "mecanique": "dire",
+          "consigne": "Annonce le retard d'une voix posée. Marque une pause à chaque « / ».",
+          "texte": "Mesdames et messieurs, / le train de 7 h 15 à destination de Lille Flandres partira avec un retard estimé à quarante minutes. / Ce retard est dû à la chute d'un arbre sur la voie, pendant la tempête de cette nuit. / Nos équipes sont sur place pour dégager la voie. / Nous vous donnerons de nouvelles informations à 7 h 30. / Les voyageurs en correspondance peuvent se présenter à l'accueil, dans le hall principal. / Nous vous prions de nous excuser pour la gêne occasionnée.",
+          "duree_cible_s": 34,
+          "conseil": "Pose ta voix sur « quarante minutes » et sur « 7 h 30 » : ce sont les deux chiffres que le quai attend."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "annonce_gare_car",
+    "activite": "annonce_gare",
+    "titre": "Le car de remplacement",
+    "contenu": {
+      "version": 1,
+      "accroche": "Le train pour Nantes est supprimé. Un car part dans vingt minutes, en face de la gare.",
+      "situation": "Le train de 9 h 05 pour Nantes est en panne et ne partira pas. Un car de remplacement partira à 9 h 25 de la gare routière, juste en face de la sortie nord. Des voyageurs sont déjà sur le quai. Tu as le micro.",
+      "decor": {
+        "cle": "gare",
+        "distribution": [
+          { "personnage": "toi", "place": "micro" },
+          { "personnage": "chef_gare", "place": "guichet" },
+          { "personnage": "michel_lacombe", "place": "voyageur1" },
+          { "personnage": "linh_fac", "place": "voyageur3" },
+          { "personnage": "dasilva", "place": "voyageur5" }
+        ],
+        "vue": "micro"
+      },
+      "etapes": [
+        {
+          "mecanique": "dire",
+          "consigne": "Annonce la suppression et le car. Respire à chaque « / » et détache bien l'heure du car.",
+          "texte": "Information aux voyageurs du train de 9 h 05 à destination de Nantes. / Ce train est supprimé, à la suite d'une panne. / Un car de remplacement partira à 9 h 25 de la gare routière. / Pour la rejoindre, prenez la sortie nord : la gare routière est juste en face. / Vos billets sont valables dans ce car. / Le trajet durera environ une heure et demie. / Pour toute question, nos agents sont à votre disposition dans le hall. / Merci de votre compréhension.",
+          "duree_cible_s": 33,
+          "conseil": "Donne l'heure et le lieu du car lentement : c'est ce que les voyageurs vont se répéter entre eux."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "annonce_gare_deux_rames",
+    "activite": "annonce_gare",
+    "titre": "Un train, deux destinations",
+    "contenu": {
+      "version": 1,
+      "accroche": "La moitié du train va à Quimper, l'autre à Brest. Que personne ne se trompe de rame.",
+      "situation": "Le train de 14 h 10 roule en deux rames : celle de tête va à Quimper, celle de queue à Brest. Chaque semaine, des voyageurs montent dans la mauvaise et le découvrent trop tard. Tu fais l'annonce avant son entrée en gare.",
+      "decor": {
+        "cle": "gare",
+        "distribution": [
+          { "personnage": "toi", "place": "micro" },
+          { "personnage": "chef_gare", "place": "guichet" },
+          { "personnage": "maite_etcheverry", "place": "voyageur2" },
+          { "personnage": "moussa_fac", "place": "voyageur4" },
+          { "personnage": "joseph_celestin", "place": "voyageur6" }
+        ],
+        "vue": "micro"
+      },
+      "etapes": [
+        {
+          "mecanique": "dire",
+          "consigne": "Annonce les deux destinations. Respire à chaque « / », surtout avant chaque rame.",
+          "texte": "Mesdames et messieurs, votre attention, s'il vous plaît. / Le train de 14 h 10 à destination de Quimper et de Brest va entrer en gare voie 1. / Attention : ce train est composé de deux rames. / La rame de tête, voitures 1 à 8, va à Quimper. / La rame de queue, voitures 11 à 18, va à Brest. / Vérifiez le numéro de voiture inscrit sur votre billet avant de monter. / Éloignez-vous de la bordure du quai, s'il vous plaît.",
+          "duree_cible_s": 33,
+          "conseil": "Fais une vraie pause entre les deux rames : chaque groupe de voyageurs doit entendre sa destination."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "voyageur_presse_correspondance",
+    "activite": "voyageur_presse",
+    "titre": "La naissance à Lille",
+    "contenu": {
+      "version": 1,
+      "accroche": "Son train est arrivé en retard, sa correspondance est partie. Sa fille accouche ce soir.",
+      "situation": "M. Carré, 64 ans, a raté sa correspondance pour Lille : son train régional est arrivé avec vingt minutes de retard. Sa fille accouche ce soir. Le prochain direct part à 15 h 12, voie 3, et tu peux l'y placer sans frais.",
+      "decor": {
+        "cle": "gare",
+        "distribution": [
+          { "personnage": "toi", "place": "guichet" },
+          { "personnage": "q2g_carre", "place": "client" },
+          { "personnage": "yannick_kervella", "place": "voyageur1" }
+        ],
+        "vue": "guichet"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Laisse-le dire sa colère, puis propose-lui une solution précise.",
+          "avec": "q2g_carre",
+          "objectif": "Obtiens que M. Carré accepte le train de 15 h 12.",
+          "ouverture": "Vingt minutes de retard, et votre train de Lille part sans nous attendre ? Ma fille accouche, vous comprenez ça ?",
+          "coulisses": "Tu es Patrick Carré, 64 ans, électricien à la retraite. Ta fille accouche ce soir à Lille de ton premier petit-enfant. Ton train régional est arrivé en retard et ta correspondance est partie. Tu es furieux et tu parles fort. Tu te calmes si l'agent reconnaît que le retard ne vient pas de toi et te donne un horaire précis : le direct de 15 h 12, voie 3, arrivée à Lille à 17 h 41, sans frais. Tu acceptes quand tu sais où et quand monter. Tu te fermes si on te répond par le règlement, si on te demande de te calmer ou si on reste vague.",
+          "reussite": "M. Carré accepte le train de 15 h 12. La personne a reconnu que le retard ne venait pas de lui, lui a donné l'heure et la voie du train, et a précisé que c'est sans frais. Elle ne lui a jamais demandé de se calmer.",
+          "tours_max": 5,
+          "conseil": "Commence par lui donner raison sur le retard, puis donne l'heure et la voie du prochain train."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "voyageur_presse_supprime",
+    "activite": "voyageur_presse",
+    "titre": "Le train supprimé",
+    "contenu": {
+      "version": 1,
+      "accroche": "Son train est supprimé. Elle rentre à Angers avec deux enfants à bout.",
+      "situation": "Le train de 15 h 50 pour Angers est supprimé. Kadiatou Camara voyage avec ses enfants de 3 et 7 ans. Tu as deux solutions : un car de remplacement à 16 h 30, devant la sortie nord, ou le train de 18 h 05. Son billet vaut pour les deux.",
+      "decor": {
+        "cle": "gare",
+        "distribution": [
+          { "personnage": "toi", "place": "guichet" },
+          { "personnage": "q2g_camara", "place": "client" },
+          { "personnage": "roche", "place": "voyageur1" },
+          { "personnage": "irena_kowalski", "place": "voyageur2" }
+        ],
+        "vue": "guichet"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Donne-lui les deux solutions clairement, puis aide-la à choisir.",
+          "avec": "q2g_camara",
+          "objectif": "Aide Mme Camara à choisir une solution et dis-lui où aller.",
+          "ouverture": "Supprimé. Et on fait quoi, nous ? J'ai deux enfants qui n'en peuvent plus, et personne ne sait rien.",
+          "coulisses": "Tu es Kadiatou Camara, 34 ans, aide-soignante. Tu rentres à Angers avec Fatim, 3 ans, qui pleure, et Ousmane, 7 ans, qui a faim. Tu es épuisée et inquiète plus qu'en colère. Tu veux arriver le plus tôt possible, avec le moins de changements. Le car part à 16 h 30 devant la sortie nord et arrive à 18 h 20 ; le train de 18 h 05 arrive à 19 h 40. Tu choisis le car si on te donne son heure d'arrivée et le chemin pour y aller. Tu te fermes si on te récite des excuses, si on te dit « on ne sait pas » ou si on parle trop vite.",
+          "reussite": "Mme Camara choisit une solution, le car de 16 h 30 ou le train de 18 h 05. La personne lui a donné l'heure de départ, l'endroit où aller et l'heure d'arrivée à Angers, et lui a dit que son billet vaut pour ce trajet.",
+          "tours_max": 5,
+          "conseil": "Donne les deux solutions avec leur heure d'arrivée, puis laisse-la choisir."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "voyageur_presse_deux_minutes",
+    "activite": "voyageur_presse",
+    "titre": "Deux minutes trop tard",
+    "contenu": {
+      "version": 1,
+      "accroche": "Il a raté son train de deux minutes. Son billet n'est pas échangeable.",
+      "situation": "Théo, 20 ans, a raté de deux minutes son train pour Toulouse. Il passe un oral demain à 9 h. Son billet à petit prix n'est ni échangeable ni remboursable. Le dernier train part à 20 h 45, et il y reste des places à 32 €.",
+      "decor": {
+        "cle": "gare",
+        "distribution": [
+          { "personnage": "toi", "place": "guichet" },
+          { "personnage": "q2g_theo", "place": "client" },
+          { "personnage": "giulia_esposito", "place": "voyageur1" }
+        ],
+        "vue": "guichet"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Dis-lui ce qui est possible et ce qui ne l'est pas, sans le sermonner.",
+          "avec": "q2g_theo",
+          "objectif": "Aide Théo à partir ce soir sans lui promettre ce que tu ne peux pas.",
+          "ouverture": "J'ai raté le train de deux minutes. Deux. Vous pouvez bien me mettre dans le suivant, c'est la même chose.",
+          "coulisses": "Tu es Théo Marchetti, 20 ans, étudiant en BTS à Toulouse. Tu passes un oral demain à 9 h. Ton tram a eu du retard et tu as raté ton train de deux minutes. Ton billet à 19 € n'est ni échangeable ni remboursable, et il te reste 40 € sur ton compte. Tu insistes pour avoir une place gratuite. Tu acceptes d'acheter une place à 32 € dans le train de 20 h 45 si l'agent te dit clairement ce qui est possible, sans te faire la morale. Tu te braques si on te reproche ton retard, si on te promet une place gratuite puis qu'on recule, ou si on te cite le règlement sans rien proposer.",
+          "reussite": "Théo accepte de prendre le train de 20 h 45 avec une nouvelle place. La personne a dit clairement que son billet ne pouvait pas être échangé, ne lui a pas promis de place gratuite et ne lui a pas reproché son retard.",
+          "tours_max": 5,
+          "conseil": "Dis tôt ce qui est impossible, en une phrase, puis passe vite à ce qui reste possible."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "voyageur_presse_valise",
+    "activite": "voyageur_presse",
+    "titre": "La valise partie seule",
+    "contenu": {
+      "version": 1,
+      "accroche": "Son train est reparti pendant qu'elle achetait un sandwich. Sa valise est à bord.",
+      "situation": "Hélène Texier est descendue acheter un sandwich pendant l'arrêt, et le train pour Marseille est reparti avec sa valise et son ordinateur. Tu peux joindre le contrôleur du train, qui gardera la valise jusqu'à Marseille. Le prochain train part à 13 h 20.",
+      "decor": {
+        "cle": "gare",
+        "distribution": [
+          { "personnage": "toi", "place": "guichet" },
+          { "personnage": "q2g_vasseur", "place": "client" },
+          { "personnage": "chef_gare", "place": "micro" }
+        ],
+        "vue": "guichet"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Agis vite : pose-lui des questions précises sur la valise, puis propose la suite.",
+          "avec": "q2g_vasseur",
+          "objectif": "Obtiens la description de la valise et fais accepter le train de 13 h 20.",
+          "ouverture": "Mon train est parti avec ma valise. Mon ordinateur est dedans, je présente un projet demain matin. Faites quelque chose !",
+          "coulisses": "Tu es Hélène Texier, 52 ans, architecte. Tu es descendue acheter un sandwich pendant l'arrêt et le train est reparti sans toi. Ta valise est à bord : grise, rigide, avec un ruban jaune sur la poignée, dans la voiture 14, au-dessus de la place 63. Ton ordinateur est dedans et tu présentes un projet demain à Marseille. Tu paniques et tu parles vite. Tu te calmes si l'agent agit tout de suite et te pose des questions précises. Tu donnes la description dès qu'on te la demande clairement. Tu te fermes si on te dit que c'est de ta faute ou si on te répond que ça arrive souvent.",
+          "reussite": "La personne a obtenu au moins la couleur de la valise et le numéro de la voiture, a dit qu'elle prévenait le contrôleur, et Hélène accepte de prendre le train de 13 h 20 pour récupérer sa valise à Marseille.",
+          "tours_max": 6,
+          "conseil": "Pose des questions courtes et précises : la couleur, la voiture, la place. Elle se calme en y répondant."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "essentiel_gare_voie",
+    "activite": "essentiel_gare",
+    "titre": "Le quai qui change",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton annonce de changement de voie fait dix phrases. Garde celles qui comptent.",
+      "situation": "Dans cinq minutes, tu annonces au micro que le train pour Clermont-Ferrand part voie 4 au lieu de la voie 1. Tu as écrit ton annonce trop vite. Relis-la avant d'appuyer sur le bouton.",
+      "decor": {
+        "cle": "gare",
+        "distribution": [
+          { "personnage": "toi", "place": "micro" },
+          { "personnage": "chef_gare", "place": "guichet" }
+        ],
+        "vue": "micro"
+      },
+      "etapes": [
+        {
+          "mecanique": "couper",
+          "consigne": "Retire ce que le quai n'a pas besoin d'entendre.",
+          "passages": [
+            {
+              "segments": [
+                { "texte": "Alors, euh, bonjour à tous, juste une petite information.", "superflu": true },
+                { "texte": "Votre attention, s'il vous plaît.", "superflu": false },
+                { "texte": "Le train de 10 h 32 pour Clermont-Ferrand partira voie 4.", "superflu": false },
+                { "texte": "Ce changement vient d'une réorganisation des voies décidée ce matin.", "superflu": true },
+                { "texte": "Pour rejoindre la voie 4, prenez le passage souterrain.", "superflu": false },
+                { "texte": "Les personnes à mobilité réduite peuvent prendre l'ascenseur du quai 1.", "superflu": false },
+                { "texte": "Le départ reste prévu à 10 h 32.", "superflu": false },
+                { "texte": "Enfin, normalement, sauf imprévu, mais a priori ça devrait aller.", "superflu": true },
+                { "texte": "Merci de votre attention.", "superflu": false },
+                { "texte": "Et encore désolé pour ce petit désagrément, vraiment.", "superflu": true }
+              ],
+              "explication": "Les raisons internes, les « normalement » et les excuses en trop noient l'information. Le quai retient l'heure et la voie."
+            }
+          ],
+          "max_erreurs": 1
+        }
+      ]
+    }
+  },
+  {
+    "cle": "essentiel_gare_retard",
+    "activite": "essentiel_gare",
+    "titre": "Le retard sans détour",
+    "contenu": {
+      "version": 1,
+      "accroche": "Annonce vingt-cinq minutes de retard sans t'excuser trois fois.",
+      "situation": "Le train de 19 h 04 pour Toulouse aura vingt-cinq minutes de retard. Tu as préparé l'annonce et sa mise à jour de 19 h 15. Mme Aubry te demande de les couper de moitié avant de les lire.",
+      "decor": {
+        "cle": "gare",
+        "distribution": [
+          { "personnage": "toi", "place": "micro" },
+          { "personnage": "chef_gare", "place": "guichet" }
+        ],
+        "vue": "micro"
+      },
+      "etapes": [
+        {
+          "mecanique": "couper",
+          "consigne": "Coupe tout ce qui n'aide pas le quai à savoir quand il part.",
+          "passages": [
+            {
+              "segments": [
+                { "texte": "Mesdames et messieurs, votre attention, s'il vous plaît.", "superflu": false },
+                { "texte": "Nous sommes vraiment, sincèrement, profondément désolés.", "superflu": true },
+                { "texte": "Le train de 19 h 04 pour Toulouse partira avec environ vingt-cinq minutes de retard.", "superflu": false },
+                { "texte": "C'est un petit peu embêtant, on le sait bien.", "superflu": true },
+                { "texte": "Il partira de la voie 3, comme prévu.", "superflu": false },
+                { "texte": "Je pense que peut-être il pourrait arriver un tout petit peu plus tôt.", "superflu": true },
+                { "texte": "Nous vous donnerons de nouvelles informations à 19 h 15.", "superflu": false },
+                { "texte": "Encore une fois, toutes nos excuses, vraiment.", "superflu": true },
+                { "texte": "Nous vous prions de nous excuser pour la gêne occasionnée.", "superflu": false }
+              ],
+              "explication": "Une seule excuse suffit, en fin d'annonce. Les « un petit peu » et les « peut-être » font douter de l'horaire."
+            },
+            {
+              "segments": [
+                { "texte": "Rebonjour à tous, c'est encore moi au micro.", "superflu": true },
+                { "texte": "Information pour les voyageurs du train de 19 h 04 à destination de Toulouse.", "superflu": false },
+                { "texte": "Il entrera en gare à 19 h 27, voie 3.", "superflu": false },
+                { "texte": "Bon, ça reste du retard, mais moins qu'annoncé, c'est déjà ça.", "superflu": true },
+                { "texte": "Son départ est prévu à 19 h 31.", "superflu": false },
+                { "texte": "Éloignez-vous de la bordure du quai à l'arrivée du train.", "superflu": false },
+                { "texte": "Voilà, merci, et bon courage à tous.", "superflu": true }
+              ],
+              "explication": "Une mise à jour donne l'heure, la voie et le départ. Commenter le retard n'aide personne à monter."
+            }
+          ],
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "essentiel_gare_guichet",
+    "activite": "essentiel_gare",
+    "titre": "La réponse au guichet",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tout le monde va te demander où prendre le car. Garde l'essentiel de ta réponse.",
+      "situation": "Demain, le train de 8 h 10 pour Poitiers est remplacé par un car. Au guichet, les voyageurs vont tous te demander où le prendre. Tu as noté ta réponse : relis-la avant d'ouvrir.",
+      "decor": {
+        "cle": "gare",
+        "distribution": [
+          { "personnage": "toi", "place": "guichet" },
+          { "personnage": "chef_gare", "place": "micro" }
+        ],
+        "vue": "guichet"
+      },
+      "etapes": [
+        {
+          "mecanique": "couper",
+          "consigne": "Garde seulement ce dont le voyageur a besoin pour monter dans le car.",
+          "passages": [
+            {
+              "segments": [
+                { "texte": "Alors, en fait, du coup, pour le car, euh.", "superflu": true },
+                { "texte": "Il part à 8 h 10 de la gare routière, juste en face de la sortie nord.", "superflu": false },
+                { "texte": "La gare routière, c'est l'endroit d'où partent les cars.", "superflu": true },
+                { "texte": "Vous verrez un panneau jaune « Car de remplacement ».", "superflu": false },
+                { "texte": "Je ne sais pas si vous voyez, mais bon, il est assez visible.", "superflu": true },
+                { "texte": "Votre billet de train est valable dans le car.", "superflu": false },
+                { "texte": "Il arrive à Poitiers vers 9 h 20.", "superflu": false },
+                { "texte": "Soyez-y cinq minutes avant le départ.", "superflu": false },
+                { "texte": "Voilà, voilà, je crois que j'ai à peu près tout dit.", "superflu": true }
+              ],
+              "explication": "Les « en fait », les définitions inutiles et les « voilà, voilà » allongent la réponse. Le voyageur veut l'heure, le lieu, le billet."
+            }
+          ],
+          "max_erreurs": 1
+        }
+      ]
+    }
+  },
+  {
+    "cle": "essentiel_gare_point_equipe",
+    "activite": "essentiel_gare",
+    "titre": "Le point de 6 heures",
+    "contenu": {
+      "version": 1,
+      "accroche": "Demain, tu fais le point d'équipe à 6 h. Huit agents t'écoutent debout.",
+      "situation": "Demain matin, tu remplaces Mme Aubry au point de 6 h avec les agents du quai. Des travaux ferment la voie 2 toute la journée. Tu as écrit ce que tu vas dire : coupe avant d'aller dormir.",
+      "decor": {
+        "cle": "gare",
+        "distribution": [
+          { "personnage": "toi", "place": "micro" },
+          { "personnage": "chef_gare", "place": "guichet" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "couper",
+          "consigne": "Retire ce qui affaiblit tes consignes. Garde qui fait quoi, et quand.",
+          "passages": [
+            {
+              "segments": [
+                { "texte": "Bon, bonjour tout le monde, merci d'être là si tôt, je sais que c'est dur.", "superflu": true },
+                { "texte": "La voie 2 est fermée toute la journée pour des travaux.", "superflu": false },
+                { "texte": "Je ne sais pas trop pourquoi, c'est la direction qui a décidé.", "superflu": true },
+                { "texte": "Tous les trains de la voie 2 partent voie 3.", "superflu": false },
+                { "texte": "Le premier train concerné part à 6 h 42.", "superflu": false },
+                { "texte": "Malika et Julien, vous restez sur le quai 3 pour orienter les voyageurs.", "superflu": false },
+                { "texte": "Enfin, si ça vous va, je ne veux rien imposer, hein.", "superflu": true },
+                { "texte": "Les annonces de changement de voie passent toutes les dix minutes.", "superflu": false },
+                { "texte": "On refait un point à midi, ici.", "superflu": false },
+                { "texte": "Voilà, je crois que c'est tout, je ne vais pas vous embêter plus longtemps.", "superflu": true }
+              ],
+              "explication": "Devant une équipe, les « si ça vous va » et les justifications transforment une consigne en suggestion."
+            }
+          ],
+          "max_erreurs": 1
+        }
+      ]
+    }
+  },
+  {
+    "cle": "essentiel_gare_sans_arret",
+    "activite": "essentiel_gare",
+    "titre": "Le train sans arrêt",
+    "contenu": {
+      "version": 1,
+      "accroche": "Un train va traverser la gare sans s'arrêter. Ton annonce part dans dix secondes.",
+      "situation": "Un train de marchandises va traverser la gare sans arrêt, voie 1, dans deux minutes. Des voyageurs attendent au bord du quai, des enfants avec eux. Ton annonce de sécurité doit partir tout de suite.",
+      "decor": {
+        "cle": "gare",
+        "distribution": [
+          { "personnage": "toi", "place": "micro" },
+          { "personnage": "chef_gare", "place": "guichet" }
+        ],
+        "vue": "micro"
+      },
+      "etapes": [
+        {
+          "mecanique": "couper",
+          "consigne": "Coupe tout ce qui retarde la consigne de sécurité.",
+          "passages": [
+            {
+              "segments": [
+                { "texte": "Mesdames et messieurs, si vous le permettez, une petite information.", "superflu": true },
+                { "texte": "Attention, un train va passer sans arrêt voie 1.", "superflu": false },
+                { "texte": "C'est un train de marchandises qui transporte du fret vers Le Havre.", "superflu": true },
+                { "texte": "Éloignez-vous de la bordure du quai.", "superflu": false },
+                { "texte": "Enfin, si possible, ce serait mieux pour votre sécurité.", "superflu": true },
+                { "texte": "Tenez les enfants par la main.", "superflu": false },
+                { "texte": "Ne traversez pas les voies.", "superflu": false },
+                { "texte": "Je répète : un train va passer sans arrêt voie 1.", "superflu": false },
+                { "texte": "Merci beaucoup, et passez une excellente journée.", "superflu": true }
+              ],
+              "explication": "Une annonce de sécurité commence par « Attention ». Les politesses et le « si possible » transforment l'ordre en conseil."
+            }
+          ],
+          "max_erreurs": 1
+        }
+      ]
+    }
+  },
+  {
+    "cle": "ton_gare_quarante_minutes",
+    "activite": "ton_gare",
+    "titre": "Quarante minutes de retard",
+    "contenu": {
+      "version": 1,
+      "accroche": "Le train pour Lyon aura quarante minutes de retard. Choisis la voix qui calme le quai.",
+      "situation": "Le train de 18 h 12 pour Lyon aura quarante minutes de retard. Avant de te laisser le micro, Mme Aubry dit l'annonce de trois façons, puis sa mise à jour. Ce soir, c'est toi qui les fais.",
+      "decor": {
+        "cle": "gare",
+        "distribution": [
+          { "personnage": "chef_gare", "place": "micro" },
+          { "personnage": "toi", "place": "guichet" }
+        ],
+        "vue": "micro"
+      },
+      "etapes": [
+        {
+          "mecanique": "ecouter_ton",
+          "consigne": "Écoute chaque version, puis choisis celle que tu feras ce soir.",
+          "manches": [
+            {
+              "par": "chef_gare",
+              "phrase": "Le train de 18 h 12 pour Lyon partira avec quarante minutes de retard. Prochaine information à 18 h 30.",
+              "question": "Laquelle calme le quai ?",
+              "versions": [
+                { "ton": "Débit très rapide, voix basse et monocorde, aucune pause, comme une liste lue à la chaîne.", "juste": false, "explication": "Trop vite et sans relief : le quai entend « retard » et rate le chiffre." },
+                { "ton": "Voix posée et chaleureuse, débit lent, une courte pause avant « quarante minutes » et avant « 18 h 30 ».", "juste": true, "explication": "Le calme s'entend : le débit lent et la pause avant chaque chiffre laissent le temps de comprendre." },
+                { "ton": "Voix tendue et aiguë, débit saccadé, un soupir audible avant le chiffre, ton d'excuse inquiète.", "juste": false, "explication": "Une voix inquiète inquiète le quai : chacun se demande ce qu'on ne lui dit pas." }
+              ]
+            },
+            {
+              "par": "chef_gare",
+              "phrase": "Le train pour Lyon entrera en gare à 18 h 49, voie 2. Merci de votre patience.",
+              "question": "Laquelle garde la confiance du quai ?",
+              "versions": [
+                { "ton": "Voix lasse et traînante, débit lent, chaque mot étiré, comme une corvée.", "juste": false, "explication": "La lassitude s'entend, et le quai doute que l'horaire soit tenu." },
+                { "ton": "Voix ironique, appui moqueur sur « patience », petit rire à la fin.", "juste": false, "explication": "L'ironie vexe des gens qui attendent depuis quarante minutes." },
+                { "ton": "Voix claire et assurée, débit moyen, un peu plus d'énergie sur « voie 2 », sourire dans la voix sur le remerciement.", "juste": true, "explication": "Une bonne nouvelle se dit avec un peu d'énergie : la voix assurée rend l'horaire crédible." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "ton_gare_sans_arret",
+    "activite": "ton_gare",
+    "titre": "Le train qui ne s'arrête pas",
+    "contenu": {
+      "version": 1,
+      "accroche": "Un train va traverser la gare. Quelle voix fait reculer le quai ?",
+      "situation": "Un train de marchandises va passer sans arrêt voie 1. Des lycéens chahutent au bord du quai. Mme Aubry dit l'annonce de sécurité de trois façons : demain, c'est toi qui la feras.",
+      "decor": {
+        "cle": "gare",
+        "distribution": [
+          { "personnage": "chef_gare", "place": "micro" },
+          { "personnage": "toi", "place": "guichet" },
+          { "personnage": "yanis_belaid", "place": "voyageur1" },
+          { "personnage": "jade_tran", "place": "voyageur2" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "ecouter_ton",
+          "consigne": "Écoute les trois versions et choisis celle qui fait bouger les gens.",
+          "manches": [
+            {
+              "par": "chef_gare",
+              "phrase": "Attention, un train va passer sans arrêt voie 1. Éloignez-vous de la bordure du quai.",
+              "question": "Laquelle fait reculer les voyageurs ?",
+              "versions": [
+                { "ton": "Voix douce et chantante, débit lent, ton d'accueil, comme une annonce de bienvenue.", "juste": false, "explication": "Trop douce : le quai l'entend comme une information de plus, et personne ne bouge." },
+                { "ton": "Voix forte, ferme et nette, débit soutenu, chaque mot détaché, appui sur « Attention » et sur « Éloignez-vous ».", "juste": true, "explication": "Une consigne de sécurité se dit fort et net : on obéit à « Éloignez-vous » sans y réfléchir." },
+                { "ton": "Voix qui crie, paniquée, qui monte dans les aigus et se casse sur la fin.", "juste": false, "explication": "La panique fige les gens au lieu de les faire reculer." }
+              ]
+            }
+          ],
+          "minimum": 1
+        }
+      ]
+    }
+  },
+  {
+    "cle": "ton_gare_guichet",
+    "activite": "ton_gare",
+    "titre": "La mauvaise nouvelle au guichet",
+    "contenu": {
+      "version": 1,
+      "accroche": "Son train pour Strasbourg est supprimé. Choisis la voix qui le garde de ton côté.",
+      "situation": "Au guichet, un voyageur apprend que son train pour Strasbourg est supprimé. Mme Aubry te montre trois façons de le lui annoncer, puis trois façons de lui donner son nouveau billet. Tu tiens le guichet seul cet après-midi.",
+      "decor": {
+        "cle": "gare",
+        "distribution": [
+          { "personnage": "chef_gare", "place": "guichet" },
+          { "personnage": "ferreira", "place": "client" },
+          { "personnage": "toi", "place": "micro" }
+        ],
+        "vue": "guichet"
+      },
+      "etapes": [
+        {
+          "mecanique": "ecouter_ton",
+          "consigne": "Écoute chaque version, puis choisis celle que tu garderas au guichet.",
+          "manches": [
+            {
+              "par": "chef_gare",
+              "phrase": "Votre train est supprimé, je suis désolée. Le prochain part à 19 h 05, et votre billet reste valable.",
+              "question": "Laquelle montre que tu es de son côté ?",
+              "versions": [
+                { "ton": "Voix neutre et administrative, débit régulier, aucune chaleur, comme on lit un formulaire.", "juste": false, "explication": "Le ton de formulaire dit au voyageur qu'il est un dossier de plus." },
+                { "ton": "Voix plaintive, soupirs, débit traînant, appui insistant sur « désolée », comme si la peine était la sienne.", "juste": false, "explication": "Trop d'excuses : c'est le voyageur qui finit par consoler l'agent." },
+                { "ton": "Voix chaleureuse et directe, débit calme, courte pause après « désolée », énergie qui remonte sur « Le prochain part ».", "juste": true, "explication": "L'excuse est sincère et courte, puis la voix remonte vers la solution, et le voyageur suit." }
+              ]
+            },
+            {
+              "par": "chef_gare",
+              "phrase": "Voici votre nouveau billet. Voie 6, départ 19 h 05, voiture 12.",
+              "question": "Laquelle l'aide à retenir les trois informations ?",
+              "versions": [
+                { "ton": "Débit lent, voix claire, une pause nette après « Voie 6 » et après « départ 19 h 05 ».", "juste": true, "explication": "Trois informations, trois pauses : chacune a le temps de rester." },
+                { "ton": "Débit rapide, les trois informations enchaînées d'un seul souffle, voix pressée.", "juste": false, "explication": "D'un seul souffle, les chiffres se mélangent et le voyageur repart avec le mauvais." },
+                { "ton": "Voix chuchotée, très basse, presque confidentielle.", "juste": false, "explication": "Chuchotés dans un hall bruyant, les chiffres se perdent." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "ton_gare_enfant",
+    "activite": "ton_gare",
+    "titre": "Le petit Noé",
+    "contenu": {
+      "version": 1,
+      "accroche": "Un garçon de cinq ans a perdu sa mère dans le hall. Quelle voix le rassure ?",
+      "situation": "Noé, cinq ans, pleure devant le guichet : il a perdu sa mère dans la foule du hall. Mme Aubry s'accroupit pour lui parler, puis appelle sa mère au micro. La prochaine fois, ce sera peut-être toi.",
+      "decor": {
+        "cle": "gare",
+        "distribution": [
+          { "personnage": "chef_gare", "place": "guichet" },
+          { "personnage": "toi", "place": "micro" },
+          { "personnage": "q2g_noe", "place": "client" }
+        ],
+        "vue": "guichet"
+      },
+      "etapes": [
+        {
+          "mecanique": "ecouter_ton",
+          "consigne": "Écoute chaque version, puis choisis celle qui marche.",
+          "manches": [
+            {
+              "par": "chef_gare",
+              "phrase": "Tu as perdu ta maman ? On va l'appeler ensemble au micro, et tu restes avec moi.",
+              "question": "Laquelle rassure Noé ?",
+              "versions": [
+                { "ton": "Voix aiguë et surexcitée, débit rapide, ton de jeu forcé.", "juste": false, "explication": "L'excitation forcée sonne faux : l'enfant ne sait plus s'il doit rire ou pleurer." },
+                { "ton": "Voix basse et douce, débit lent, sourire dans la voix, courte pause après la question.", "juste": true, "explication": "Un enfant qui pleure se calme sur une voix lente et basse, qui lui laisse le temps de répondre." },
+                { "ton": "Voix sèche et pressée, débit rapide, ton d'agent débordé.", "juste": false, "explication": "La hâte s'entend : l'enfant croit qu'il dérange et pleure plus fort." }
+              ]
+            },
+            {
+              "par": "chef_gare",
+              "phrase": "Le petit Noé attend sa maman à l'accueil, dans le hall principal.",
+              "question": "Laquelle fait venir sa mère au plus vite ?",
+              "versions": [
+                { "ton": "Voix alarmée, débit précipité, ton d'urgence grave.", "juste": false, "explication": "Le ton d'alerte affole la mère et tout le hall, pour un enfant déjà en sécurité." },
+                { "ton": "Voix chantante et détachée, comme une annonce publicitaire.", "juste": false, "explication": "Dite comme une publicité, l'annonce se perd dans le bruit du hall." },
+                { "ton": "Voix claire et posée, débit lent, appui sur « Noé » et sur « à l'accueil ».", "juste": true, "explication": "Le prénom et le lieu, dits lentement : la mère comprend du premier coup où aller." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "ton_gare_samedi_departs",
+    "activite": "ton_gare",
+    "titre": "Le samedi des départs",
+    "contenu": {
+      "version": 1,
+      "accroche": "Demain, la gare attend douze mille voyageurs. Choisis le ton qui met l'équipe en route.",
+      "situation": "Demain, premier samedi des vacances d'été, la gare attend douze mille voyageurs. Ce soir, tu présentes l'organisation aux agents. Mme Aubry te fait entendre trois façons de conclure.",
+      "decor": {
+        "cle": "gare",
+        "distribution": [
+          { "personnage": "chef_gare", "place": "micro" },
+          { "personnage": "toi", "place": "guichet" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "ecouter_ton",
+          "consigne": "Écoute les trois versions et choisis celle qui donne envie d'y aller.",
+          "manches": [
+            {
+              "par": "chef_gare",
+              "phrase": "Demain sera une grosse journée. Chacun connaît son poste, et on se parle à la radio dès qu'un quai déborde.",
+              "question": "Laquelle donne confiance à l'équipe ?",
+              "versions": [
+                { "ton": "Voix hésitante, débit irrégulier, petites pauses de doute, fins de phrase qui retombent.", "juste": false, "explication": "Si la cheffe doute, l'équipe doute : les fins qui retombent sonnent comme des questions." },
+                { "ton": "Voix sèche et menaçante, débit rapide, ton de reproche.", "juste": false, "explication": "Le reproche met l'équipe sur la défensive avant même que la journée commence." },
+                { "ton": "Voix énergique et confiante, débit moyen, sourire dans la voix, appui sur « Chacun connaît son poste ».", "juste": true, "explication": "Une énergie calme dit à l'équipe qu'elle est prête, et donne envie d'y aller." }
+              ]
+            }
+          ],
+          "minimum": 1
+        }
+      ]
+    }
+  },
+  {
+    "cle": "heure_conte_mercredi",
+    "activite": "heure_conte",
+    "titre": "Le conte du mercredi",
+    "contenu": {
+      "version": 1,
+      "accroche": "Huit enfants t'attendent sur le tapis. Raconte avec les trois cartes qu'ils ont tirées.",
+      "situation": "Mercredi, 15 h. Huit enfants de 5 à 8 ans sont assis sur le tapis de la bibliothèque. M. Morin fait tirer trois cartes par les plus petits : ton histoire doit les contenir toutes les trois.",
+      "decor": {
+        "cle": "bibliotheque",
+        "distribution": [
+          { "personnage": "toi", "place": "lecteur" },
+          { "personnage": "bibliothecaire", "place": "bibliothecaire" },
+          { "personnage": "q2g_lina", "place": "enfant1" },
+          { "personnage": "q2g_noe", "place": "enfant2" },
+          { "personnage": "q2g_aya", "place": "enfant3" },
+          { "personnage": "q2g_sacha", "place": "enfant4" },
+          { "personnage": "aminata_kone", "place": "adulte1" }
+        ],
+        "vue": "enfants"
+      },
+      "etapes": [
+        {
+          "mecanique": "raconter",
+          "consigne": "Raconte une histoire avec les trois cartes. Marque une pause avant ta dernière phrase.",
+          "cartes": [
+            {
+              "genre": "Le héros",
+              "options": [
+                "Un hérisson qui rêve de voler",
+                "Une petite sorcière qui rate tous ses sorts",
+                "Un robot qui a perdu sa clé",
+                "Une girafe qui a le vertige",
+                "Un garçon qui parle aux arbres"
+              ]
+            },
+            {
+              "genre": "Le lieu",
+              "options": [
+                "Au sommet d'une montagne",
+                "Dans une ville où il pleut tout le temps",
+                "Sur une île minuscule",
+                "Dans un grand magasin, la nuit",
+                "Au fond d'un jardin"
+              ]
+            },
+            {
+              "genre": "Le problème",
+              "options": [
+                "Une tempête arrive",
+                "Quelqu'un a volé la lune",
+                "Tout le monde s'est endormi d'un coup",
+                "Le seul pont s'est écroulé",
+                "Les couleurs ont disparu"
+              ]
+            }
+          ],
+          "duree_s": 90,
+          "pause_finale": true,
+          "conseil": "Dès la première phrase, dis qui, où, et ce qui ne va pas. Les enfants veulent savoir tout de suite."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "heure_conte_pyjama",
+    "activite": "heure_conte",
+    "titre": "La soirée pyjama",
+    "contenu": {
+      "version": 1,
+      "accroche": "Les enfants sont venus en pyjama, doudou sous le bras. Raconte l'histoire du soir.",
+      "situation": "Vendredi soir, la bibliothèque reste ouverte pour une lecture en pyjama. Les enfants ont apporté leur doudou et un coussin, les parents sont assis au fond. Tire tes trois cartes : c'est la dernière histoire avant de rentrer dormir.",
+      "decor": {
+        "cle": "bibliotheque",
+        "distribution": [
+          { "personnage": "toi", "place": "lecteur" },
+          { "personnage": "bibliothecaire", "place": "bibliothecaire" },
+          { "personnage": "q2g_noe", "place": "enfant1" },
+          { "personnage": "q2g_lina", "place": "enfant3" },
+          { "personnage": "q2g_aya", "place": "enfant5" },
+          { "personnage": "clement_fabre", "place": "adulte1" },
+          { "personnage": "awa_ndiaye", "place": "adulte2" }
+        ],
+        "vue": "enfants"
+      },
+      "etapes": [
+        {
+          "mecanique": "raconter",
+          "consigne": "Raconte l'histoire du soir avec les trois cartes. Ralentis, puis marque une pause avant la dernière phrase.",
+          "cartes": [
+            {
+              "genre": "Qui n'arrive pas à dormir",
+              "options": [
+                "Un ours qui a mangé trop de miel",
+                "Une étoile qui a peur du noir",
+                "Un louveteau qui compte les moutons",
+                "Une chouette qui voudrait dormir la nuit",
+                "Un dragon qui a le hoquet"
+              ]
+            },
+            {
+              "genre": "Ce qui l'aide",
+              "options": [
+                "La berceuse de sa grand-mère",
+                "Une couverture tricotée",
+                "Le bruit de la pluie",
+                "Un ami qui lui raconte sa journée",
+                "Une lanterne qui dessine des ombres"
+              ]
+            },
+            {
+              "genre": "Où il s'endort enfin",
+              "options": [
+                "Dans un nid de plumes",
+                "Au creux d'un nuage",
+                "Sous un grand chêne",
+                "Dans un hamac accroché entre deux étoiles",
+                "Au fond d'une barque"
+              ]
+            }
+          ],
+          "duree_s": 90,
+          "pause_finale": true,
+          "conseil": "Baisse la voix et ralentis à mesure que ton héros s'endort : les enfants suivent ton rythme."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "heure_conte_frisson",
+    "activite": "heure_conte",
+    "titre": "Le conte qui fait un peu peur",
+    "contenu": {
+      "version": 1,
+      "accroche": "Les enfants veulent frissonner, et bien dormir quand même ce soir.",
+      "situation": "M. Morin a éteint la moitié des lumières et posé une petite lampe près de toi. Les grands de 8 ans réclament une histoire qui fait peur, les petits de 5 ans se serrent les uns contre les autres. Tire tes trois cartes.",
+      "decor": {
+        "cle": "bibliotheque",
+        "distribution": [
+          { "personnage": "toi", "place": "lecteur" },
+          { "personnage": "bibliothecaire", "place": "bibliothecaire" },
+          { "personnage": "q2g_sacha", "place": "enfant1" },
+          { "personnage": "q2g_aya", "place": "enfant2" },
+          { "personnage": "q2g_noe", "place": "enfant6" },
+          { "personnage": "q2g_lina", "place": "enfant7" }
+        ],
+        "vue": "enfants"
+      },
+      "etapes": [
+        {
+          "mecanique": "raconter",
+          "consigne": "Fais monter le suspense avec les trois cartes, puis marque une pause avant de dire ce que c'était.",
+          "cartes": [
+            {
+              "genre": "Le bruit",
+              "options": [
+                "Un plancher qui grince",
+                "Des pas dans la neige",
+                "Un frottement derrière la porte",
+                "Un souffle dans le noir",
+                "Un toc-toc à la fenêtre"
+              ]
+            },
+            {
+              "genre": "Le lieu",
+              "options": [
+                "Une vieille maison",
+                "Un château vide",
+                "Une cabane au bord d'un lac",
+                "La bibliothèque, la nuit",
+                "Un phare au bord de la mer"
+              ]
+            },
+            {
+              "genre": "Ce que c'était",
+              "options": [
+                "Un chaton perdu",
+                "Le vent dans les volets",
+                "Un grand-père qui cherchait ses lunettes",
+                "Un hibou qui avait froid",
+                "Un fantôme qui voulait un ami"
+              ]
+            }
+          ],
+          "duree_s": 90,
+          "pause_finale": true,
+          "conseil": "Ralentis et baisse la voix quand le bruit approche, puis tiens la pause une seconde avant la réponse."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "heure_conte_randonnee",
+    "activite": "heure_conte",
+    "titre": "Le conte en randonnée",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton héros fait trois rencontres. À chaque fois, les enfants répètent la phrase avec toi.",
+      "situation": "Samedi matin, une classe de CP est venue à la bibliothèque. M. Morin propose un conte en randonnée : ton héros cherche quelque chose, rencontre trois personnages et leur pose chaque fois la même question. Tire tes cartes.",
+      "decor": {
+        "cle": "bibliotheque",
+        "distribution": [
+          { "personnage": "toi", "place": "lecteur" },
+          { "personnage": "bibliothecaire", "place": "bibliothecaire" },
+          { "personnage": "q2g_lina", "place": "enfant1" },
+          { "personnage": "q2g_sacha", "place": "enfant2" },
+          { "personnage": "q2g_aya", "place": "enfant4" },
+          { "personnage": "q2g_noe", "place": "enfant5" },
+          { "personnage": "girard", "place": "adulte1" }
+        ],
+        "vue": "enfants"
+      },
+      "etapes": [
+        {
+          "mecanique": "raconter",
+          "consigne": "Raconte avec les trois cartes. Répète la même question à chaque rencontre, et marque une pause avant la fin.",
+          "cartes": [
+            {
+              "genre": "Le héros",
+              "options": [
+                "Une petite souris",
+                "Un escargot pressé",
+                "Une fourmi qui a faim",
+                "Un lapin très curieux",
+                "Une poule rousse"
+              ]
+            },
+            {
+              "genre": "Ce qu'il cherche",
+              "options": [
+                "Son chapeau rouge",
+                "Le chemin de la mer",
+                "Un ami pour jouer",
+                "Le plus beau fruit du verger",
+                "Sa maman"
+              ]
+            },
+            {
+              "genre": "Qui l'aide à la fin",
+              "options": [
+                "Le plus petit des insectes",
+                "La lune",
+                "Un vieux chien",
+                "Le vent",
+                "Une petite fille"
+              ]
+            }
+          ],
+          "duree_s": 100,
+          "pause_finale": true,
+          "conseil": "Choisis une question courte, comme « Tu n'as pas vu mon chapeau ? ». Les enfants finiront par la dire avec toi."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "coup_coeur_classique",
+    "activite": "coup_coeur",
+    "titre": "Un classique pour des lycéens",
+    "contenu": {
+      "version": 1,
+      "accroche": "Une classe de seconde visite la bibliothèque. Donne-leur envie d'un classique.",
+      "situation": "Une classe de seconde découvre la bibliothèque. M. Morin prend un classique au hasard sur l'étagère et te le tend : tu as une minute pour donner envie de l'emprunter à des lycéens qui n'y croient pas.",
+      "decor": {
+        "cle": "bibliotheque",
+        "distribution": [
+          { "personnage": "toi", "place": "lecteur" },
+          { "personnage": "bibliothecaire", "place": "bibliothecaire" },
+          { "personnage": "jade_tran", "place": "adulte1" },
+          { "personnage": "yanis_belaid", "place": "adulte2" },
+          { "personnage": "kerbrat", "place": "adulte4" }
+        ],
+        "vue": "lecteur"
+      },
+      "etapes": [
+        {
+          "mecanique": "improviser",
+          "consigne": "Donne envie de lire ce classique en une minute. Annonce ton plan, puis suis-le.",
+          "sujets": [
+            "Le Comte de Monte-Cristo, d'Alexandre Dumas",
+            "Les Trois Mousquetaires, d'Alexandre Dumas",
+            "Les Misérables, de Victor Hugo",
+            "Vingt mille lieues sous les mers, de Jules Verne",
+            "Germinal, d'Émile Zola",
+            "Bel-Ami, de Guy de Maupassant",
+            "Le Petit Prince, d'Antoine de Saint-Exupéry",
+            "L'Étranger, d'Albert Camus",
+            "Frankenstein, de Mary Shelley"
+          ],
+          "preparation_s": 30,
+          "duree_s": 60,
+          "structure": true,
+          "attendu": [
+            { "cle": "histoire", "description": "La personne dit de quoi parle le livre en une ou deux phrases, sans en raconter la fin." },
+            { "cle": "lien", "description": "Elle relie le livre à la vie d'un lycéen : une injustice, un amour, une ambition, une peur." },
+            { "cle": "raison", "description": "Elle donne une raison précise de le lire : un personnage, une scène, une question qu'il pose." }
+          ],
+          "conseil": "Ouvre sur une situation du livre, comme une série ouvre sur une scène : un homme enfermé à tort, une ville qui a faim."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "coup_coeur_jeunesse",
+    "activite": "coup_coeur",
+    "titre": "Le livre à lire avec son enfant",
+    "contenu": {
+      "version": 1,
+      "accroche": "Les parents ne savent pas quoi choisir au rayon jeunesse. Défends ton livre.",
+      "situation": "Samedi matin, le rayon jeunesse est plein de parents qui hésitent. M. Morin te confie la table des coups de cœur : une minute pour convaincre une famille de rapporter ce livre à la maison.",
+      "decor": {
+        "cle": "bibliotheque",
+        "distribution": [
+          { "personnage": "toi", "place": "lecteur" },
+          { "personnage": "bibliothecaire", "place": "bibliothecaire" },
+          { "personnage": "aminata_kone", "place": "adulte1" },
+          { "personnage": "thibault_le_gall", "place": "adulte2" },
+          { "personnage": "q2g_lina", "place": "enfant1" },
+          { "personnage": "q2g_sacha", "place": "enfant2" }
+        ],
+        "vue": "lecteur"
+      },
+      "etapes": [
+        {
+          "mecanique": "improviser",
+          "consigne": "Convaincs un parent d'emprunter ce livre. Dis pour quel enfant, et pourquoi.",
+          "sujets": [
+            "Max et les Maximonstres, de Maurice Sendak",
+            "Le Petit Nicolas, de René Goscinny et Jean-Jacques Sempé",
+            "Matilda, de Roald Dahl",
+            "Charlie et la chocolaterie, de Roald Dahl",
+            "Harry Potter à l'école des sorciers, de J. K. Rowling",
+            "Ernest et Célestine, de Gabrielle Vincent",
+            "Le Loup qui voulait changer de couleur, d'Orianne Lallemand",
+            "La Belle Lisse Poire du prince de Motordu, de Pef",
+            "Tobie Lolness, de Timothée de Fombelle"
+          ],
+          "preparation_s": 30,
+          "duree_s": 60,
+          "structure": false,
+          "attendu": [
+            { "cle": "age", "description": "La personne dit à quel âge ou à quel enfant elle conseille ce livre." },
+            { "cle": "histoire", "description": "Elle résume l'histoire en une phrase qui donne envie, sans la fin." },
+            { "cle": "moment", "description": "Elle décrit un moment de lecture partagée : le soir, à voix haute, à deux voix, en riant." }
+          ],
+          "conseil": "Dis tôt pour quel âge il est fait : c'est la première question que se pose un parent."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "coup_coeur_sans_genial",
+    "activite": "coup_coeur",
+    "titre": "Sans dire « génial »",
+    "contenu": {
+      "version": 1,
+      "accroche": "Défends un roman au club de lecture, sans dire « génial » ni « incroyable ».",
+      "situation": "Jeudi soir, club de lecture. Chaque membre défend un roman en une minute. La règle de M. Morin ce mois-ci : dire pourquoi un livre est bon sans aucun adjectif passe-partout.",
+      "decor": {
+        "cle": "bibliotheque",
+        "distribution": [
+          { "personnage": "toi", "place": "lecteur" },
+          { "personnage": "bibliothecaire", "place": "bibliothecaire" },
+          { "personnage": "irena_kowalski", "place": "adulte1" },
+          { "personnage": "alain_riviere", "place": "adulte2" },
+          { "personnage": "rakoto", "place": "adulte3" },
+          { "personnage": "amel_fac", "place": "adulte4" }
+        ],
+        "vue": "lecteur"
+      },
+      "etapes": [
+        {
+          "mecanique": "improviser",
+          "consigne": "Défends ce roman en une minute, sans « génial », « incroyable », « trop bien » ni « super ».",
+          "sujets": [
+            "Au revoir là-haut, de Pierre Lemaitre",
+            "Petit Pays, de Gaël Faye",
+            "L'Élégance du hérisson, de Muriel Barbery",
+            "Chanson douce, de Leïla Slimani",
+            "La Vérité sur l'affaire Harry Quebert, de Joël Dicker",
+            "L'Amie prodigieuse, d'Elena Ferrante",
+            "La Tresse, de Laetitia Colombani",
+            "Le Liseur du 6 h 27, de Jean-Paul Didierlaurent",
+            "Les Choses, de Georges Perec"
+          ],
+          "preparation_s": 30,
+          "duree_s": 60,
+          "structure": false,
+          "interdits": ["génial", "incroyable", "trop bien", "super"],
+          "attendu": [
+            { "cle": "scene", "description": "La personne décrit une scène ou un moment précis du livre." },
+            { "cle": "effet", "description": "Elle dit ce que le livre lui a fait : rire, peur, colère, envie de relire un passage." },
+            { "cle": "lecteur", "description": "Elle dit à quel lecteur, ou à quel moment de la vie, elle le conseille." }
+          ],
+          "conseil": "Remplace chaque adjectif par une scène : ce que tu as ressenti en lisant tel passage."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "coup_coeur_bd",
+    "activite": "coup_coeur",
+    "titre": "La BD qui fait changer d'avis",
+    "contenu": {
+      "version": 1,
+      "accroche": "Mme Kowalski n'a jamais ouvert une BD. Tu as une minute pour la convaincre.",
+      "situation": "Mme Kowalski vient à la bibliothèque chaque semaine et n'a jamais ouvert une bande dessinée : pour elle, c'est pour les enfants. M. Morin parie qu'une minute suffira à la faire changer d'avis. Il te tend un album.",
+      "decor": {
+        "cle": "bibliotheque",
+        "distribution": [
+          { "personnage": "toi", "place": "lecteur" },
+          { "personnage": "bibliothecaire", "place": "bibliothecaire" },
+          { "personnage": "irena_kowalski", "place": "adulte1" }
+        ],
+        "vue": "lecteur"
+      },
+      "etapes": [
+        {
+          "mecanique": "improviser",
+          "consigne": "Convaincs Mme Kowalski d'ouvrir cette BD : d'abord l'histoire, ensuite le dessin.",
+          "sujets": [
+            "Persepolis, de Marjane Satrapi",
+            "L'Arabe du futur, de Riad Sattouf",
+            "Maus, d'Art Spiegelman",
+            "Le Secret de la Licorne, d'Hergé",
+            "Astérix le Gaulois, de René Goscinny et Albert Uderzo",
+            "Le Chat du rabbin, de Joann Sfar",
+            "Les Vieux Fourneaux, de Wilfrid Lupano et Paul Cauuet",
+            "Blacksad, de Juan Díaz Canales et Juanjo Guarnido",
+            "Quartier lointain, de Jirō Taniguchi"
+          ],
+          "preparation_s": 30,
+          "duree_s": 60,
+          "structure": true,
+          "attendu": [
+            { "cle": "histoire", "description": "La personne dit de quoi parle l'album en une ou deux phrases." },
+            { "cle": "dessin", "description": "Elle parle du dessin : une image, un style, ce qu'il montre mieux que des mots." },
+            { "cle": "objection", "description": "Elle répond à l'idée que la bande dessinée est pour les enfants, avec un argument précis." }
+          ],
+          "conseil": "Décris une image précise de l'album : c'est ce qu'un roman ne peut pas lui offrir."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "memoire_petit_poucet",
+    "activite": "memoire_biblio",
+    "titre": "Le Petit Poucet, sans le livre",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tout à l'heure, tu racontes le Petit Poucet sans le livre. Retiens le fil.",
+      "situation": "Tout à l'heure, tu racontes Le Petit Poucet, de Charles Perrault, aux enfants, sans le livre sous les yeux. M. Morin t'a noté le fil de l'histoire sur une fiche. Lis-la bien.",
+      "decor": {
+        "cle": "bibliotheque",
+        "distribution": [
+          { "personnage": "toi", "place": "lecteur" },
+          { "personnage": "bibliothecaire", "place": "bibliothecaire" }
+        ],
+        "vue": "lecteur"
+      },
+      "etapes": [
+        {
+          "mecanique": "memoire",
+          "consigne": "Lis le fil de l'histoire, puis remets les étapes dans l'ordre, de mémoire.",
+          "titre_plan": "Le Petit Poucet, de Perrault",
+          "points": [
+            "Trop pauvres, les parents perdent leurs sept enfants dans la forêt.",
+            "Poucet a semé des cailloux blancs et ramène ses frères.",
+            "Perdus une deuxième fois : les oiseaux ont mangé les miettes de pain.",
+            "Les enfants frappent à la porte d'un ogre.",
+            "Poucet échange leurs bonnets contre les couronnes des filles de l'ogre.",
+            "Il prend les bottes de sept lieues de l'ogre endormi."
+          ],
+          "leurres": [
+            "Les miettes de pain ramènent les enfants chez eux.",
+            "Une fée donne des bottes magiques à Poucet.",
+            "L'ogre tombe dans la rivière en les poursuivant."
+          ],
+          "secondes": 18
+        }
+      ]
+    }
+  },
+  {
+    "cle": "memoire_tour_du_monde",
+    "activite": "memoire_biblio",
+    "titre": "Le tour du monde en six étapes",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ce soir, tu résumes Jules Verne au club de lecture, sans tes notes.",
+      "situation": "Ce soir, au club de lecture, tu résumes Le Tour du monde en quatre-vingts jours avant la discussion. M. Morin n'aime pas qu'on lise ses notes : tu as quelques secondes pour retenir ton plan.",
+      "decor": {
+        "cle": "bibliotheque",
+        "distribution": [
+          { "personnage": "toi", "place": "lecteur" },
+          { "personnage": "bibliothecaire", "place": "bibliothecaire" },
+          { "personnage": "alain_riviere", "place": "adulte1" }
+        ],
+        "vue": "lecteur"
+      },
+      "etapes": [
+        {
+          "mecanique": "memoire",
+          "consigne": "Lis ton plan, puis remets ses points dans l'ordre, de mémoire.",
+          "titre_plan": "Le Tour du monde en quatre-vingts jours, de Jules Verne",
+          "points": [
+            "À Londres, Phileas Fogg parie de faire le tour du monde en 80 jours.",
+            "Il part le soir même avec Passepartout, son nouveau domestique.",
+            "L'inspecteur Fix le suit, persuadé qu'il a volé une banque.",
+            "En Inde, Fogg sauve Aouda, une jeune veuve promise au bûcher.",
+            "Arrêté à Liverpool, il arrive à Londres avec cinq minutes de retard.",
+            "Il a gagné un jour en voyageant vers l'est : il remporte son pari."
+          ],
+          "leurres": [
+            "Fogg traverse les Alpes en montgolfière.",
+            "Passepartout trahit Fogg pour la prime de Fix.",
+            "Aouda refuse d'épouser Fogg à la fin."
+          ],
+          "secondes": 20
+        }
+      ]
+    }
+  },
+  {
+    "cle": "memoire_monte_cristo",
+    "activite": "memoire_biblio",
+    "titre": "Monte-Cristo en six points",
+    "contenu": {
+      "version": 1,
+      "accroche": "Un lycéen hésite devant Monte-Cristo. Raconte-lui le début sans tes notes.",
+      "situation": "Un lycéen hésite devant les deux tomes du Comte de Monte-Cristo. Tu vas lui raconter la première moitié du livre, sans rien dire de la fin. Tu as quelques secondes pour retenir ton plan.",
+      "decor": {
+        "cle": "bibliotheque",
+        "distribution": [
+          { "personnage": "toi", "place": "lecteur" },
+          { "personnage": "bibliothecaire", "place": "bibliothecaire" },
+          { "personnage": "yanis_belaid", "place": "adulte1" }
+        ],
+        "vue": "lecteur"
+      },
+      "etapes": [
+        {
+          "mecanique": "memoire",
+          "consigne": "Lis ton plan, puis remets ses points dans l'ordre, de mémoire.",
+          "titre_plan": "Le Comte de Monte-Cristo, d'Alexandre Dumas",
+          "points": [
+            "Le jour de ses fiançailles, Edmond Dantès est arrêté sur dénonciation.",
+            "Il est enfermé au château d'If, sans procès.",
+            "En prison, l'abbé Faria l'instruit et lui révèle un trésor.",
+            "Il s'évade en prenant la place du corps de Faria.",
+            "Il trouve le trésor sur l'île de Monte-Cristo.",
+            "Des années plus tard, il revient à Paris en comte de Monte-Cristo."
+          ],
+          "leurres": [
+            "Mercédès l'aide à s'évader du château d'If.",
+            "Faria s'évade avec lui par le tunnel.",
+            "Dantès est condamné à mort, puis gracié."
+          ],
+          "secondes": 18
+        }
+      ]
+    }
+  },
+  {
+    "cle": "memoire_chevre_seguin",
+    "activite": "memoire_biblio",
+    "titre": "La Chèvre de M. Seguin",
+    "contenu": {
+      "version": 1,
+      "accroche": "Les résidents de la maison de retraite viennent écouter un conte. Retiens le fil.",
+      "situation": "Jeudi, les résidents de la maison de retraite voisine viennent écouter un conte. Tu as choisi La Chèvre de M. Seguin, d'Alphonse Daudet, et tu veux la raconter en les regardant. Retiens le fil.",
+      "decor": {
+        "cle": "bibliotheque",
+        "distribution": [
+          { "personnage": "toi", "place": "lecteur" },
+          { "personnage": "bibliothecaire", "place": "bibliothecaire" },
+          { "personnage": "joseph_celestin", "place": "adulte1" },
+          { "personnage": "monique_faure", "place": "adulte2" },
+          { "personnage": "payet", "place": "adulte3" }
+        ],
+        "vue": "lecteur"
+      },
+      "etapes": [
+        {
+          "mecanique": "memoire",
+          "consigne": "Lis le fil du conte, puis remets les étapes dans l'ordre, de mémoire.",
+          "titre_plan": "La Chèvre de M. Seguin, d'Alphonse Daudet",
+          "points": [
+            "M. Seguin a déjà perdu six chèvres, toutes mangées par le loup.",
+            "Il achète Blanquette, une chèvre toute jeune.",
+            "Blanquette s'ennuie et veut partir dans la montagne.",
+            "Enfermée dans l'étable, elle s'échappe par la fenêtre.",
+            "Le soir, elle entend la trompe de M. Seguin et choisit de rester.",
+            "Elle se bat contre le loup toute la nuit, et il la mange à l'aube."
+          ],
+          "leurres": [
+            "Blanquette casse sa corde dès le premier jour.",
+            "M. Seguin vient la chercher avec une lanterne.",
+            "Un berger la sauve au petit matin."
+          ],
+          "secondes": 18
+        }
+      ]
+    }
+  },
+  {
+    "cle": "memoire_vilain_petit_canard",
+    "activite": "memoire_biblio",
+    "titre": "Le Vilain Petit Canard",
+    "contenu": {
+      "version": 1,
+      "accroche": "Une classe de CE1 arrive demain. Tu racontes Andersen avec les gestes, sans livre.",
+      "situation": "Une classe de CE1 vient à la bibliothèque demain matin. La maîtresse a demandé Le Vilain Petit Canard, d'Andersen. Tu veux le raconter sans livre, pour avoir les mains libres. Retiens le fil.",
+      "decor": {
+        "cle": "bibliotheque",
+        "distribution": [
+          { "personnage": "toi", "place": "lecteur" },
+          { "personnage": "bibliothecaire", "place": "bibliothecaire" }
+        ],
+        "vue": "lecteur"
+      },
+      "etapes": [
+        {
+          "mecanique": "memoire",
+          "consigne": "Lis le fil de l'histoire, puis remets les étapes dans l'ordre, de mémoire.",
+          "titre_plan": "Le Vilain Petit Canard, d'Andersen",
+          "points": [
+            "Le dernier œuf, le plus gros, éclot : il en sort un caneton gris et laid.",
+            "Dans la basse-cour, tout le monde se moque de lui.",
+            "Il s'enfuit et erre seul, de marais en marais.",
+            "L'hiver, il manque de mourir, pris dans la glace.",
+            "Au printemps, il s'approche de grands oiseaux blancs.",
+            "Dans l'eau, il voit son reflet : il est devenu un cygne."
+          ],
+          "leurres": [
+            "Sa mère le cache des chasseurs dans les roseaux.",
+            "Une fée le transforme en cygne au printemps.",
+            "Les cygnes l'emmènent vers les pays chauds."
+          ],
+          "secondes": 18
+        }
+      ]
+    }
+  },
+  {
+    "cle": "pauses_chaperon_rouge",
+    "activite": "pauses_biblio",
+    "titre": "Le début du Petit Chaperon rouge",
+    "contenu": {
+      "version": 1,
+      "accroche": "Les premières lignes de Perrault. Marque où tu respireras devant les enfants.",
+      "situation": "Dans dix minutes, tu lis Le Petit Chaperon rouge aux enfants, dans le texte de Perrault. Ses phrases sont longues et anciennes. Prépare tes respirations avant de t'asseoir devant eux.",
+      "decor": {
+        "cle": "bibliotheque",
+        "distribution": [
+          { "personnage": "toi", "place": "lecteur" },
+          { "personnage": "bibliothecaire", "place": "bibliothecaire" }
+        ],
+        "vue": "lecteur"
+      },
+      "etapes": [
+        {
+          "mecanique": "pauses",
+          "consigne": "Touche les endroits où tu respireras en lisant.",
+          "texte": "Il était une fois une petite fille de village, / la plus jolie qu'on eût su voir ; / sa mère en était folle, / et sa mère-grand plus folle encore. / Cette bonne femme lui fit faire un petit chaperon rouge, / qui lui seyait si bien, / que partout on l'appelait le Petit Chaperon rouge.",
+          "tolerance": 1,
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "pauses_chevre_seguin",
+    "activite": "pauses_biblio",
+    "titre": "Le début de la Chèvre de M. Seguin",
+    "contenu": {
+      "version": 1,
+      "accroche": "Daudet à voix haute, pour la lecture du samedi. Marque où le texte respire.",
+      "situation": "Samedi, tu ouvres la lecture à voix haute pour les adultes avec La Chèvre de M. Seguin, d'Alphonse Daudet. Le premier paragraphe donne le ton de tout le conte. Prépare tes respirations.",
+      "decor": {
+        "cle": "bibliotheque",
+        "distribution": [
+          { "personnage": "toi", "place": "lecteur" },
+          { "personnage": "bibliothecaire", "place": "bibliothecaire" },
+          { "personnage": "michel_lacombe", "place": "adulte1" },
+          { "personnage": "nour_alhassan", "place": "adulte2" }
+        ],
+        "vue": "lecteur"
+      },
+      "etapes": [
+        {
+          "mecanique": "pauses",
+          "consigne": "Touche les endroits où tu respireras en lisant.",
+          "texte": "M. Seguin n'avait jamais eu de bonheur avec ses chèvres. / Il les perdait toutes de la même façon : / un beau matin, / elles cassaient leur corde, / s'en allaient dans la montagne, / et là-haut le loup les mangeait. / Ni les caresses de leur maître, ni la peur du loup, / rien ne les retenait.",
+          "tolerance": 1,
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "pauses_loup_agneau",
+    "activite": "pauses_biblio",
+    "titre": "Le Loup et l'Agneau",
+    "contenu": {
+      "version": 1,
+      "accroche": "Une classe de CM1 vient écouter La Fontaine. Trouve où la fable respire.",
+      "situation": "Une classe de CM1 vient écouter des fables à la bibliothèque. Tu ouvres avec Le Loup et l'Agneau, de La Fontaine. Tu respireras au fil du sens, qui ne suit pas toujours la fin des vers.",
+      "decor": {
+        "cle": "bibliotheque",
+        "distribution": [
+          { "personnage": "toi", "place": "lecteur" },
+          { "personnage": "bibliothecaire", "place": "bibliothecaire" },
+          { "personnage": "maitresse", "place": "adulte1" }
+        ],
+        "vue": "lecteur"
+      },
+      "etapes": [
+        {
+          "mecanique": "pauses",
+          "consigne": "Touche les endroits où tu respireras en lisant la fable.",
+          "texte": "La raison du plus fort est toujours la meilleure : / Nous l'allons montrer tout à l'heure. / Un Agneau se désaltérait Dans le courant d'une onde pure. / Un Loup survient à jeun, qui cherchait aventure, / Et que la faim en ces lieux attirait. / Qu'est-ce qui te rend si hardi de troubler mon breuvage ? / Dit cet animal plein de rage : / Tu seras châtié de ta témérité.",
+          "tolerance": 1,
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "pauses_dragon_barnabe",
+    "activite": "pauses_biblio",
+    "titre": "Le dragon qui avait peur du noir",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu as écrit ton propre conte. Marque où il respire avant de le lire.",
+      "situation": "Pour l'heure du conte de mercredi, tu as écrit ta propre histoire. M. Morin te conseille de marquer tes respirations au crayon avant de la lire aux enfants.",
+      "decor": {
+        "cle": "bibliotheque",
+        "distribution": [
+          { "personnage": "toi", "place": "lecteur" },
+          { "personnage": "bibliothecaire", "place": "bibliothecaire" }
+        ],
+        "vue": "lecteur"
+      },
+      "etapes": [
+        {
+          "mecanique": "pauses",
+          "consigne": "Touche les endroits où tu respireras, surtout avant la chute.",
+          "texte": "Tout en haut de la montagne vivait un dragon nommé Barnabé. / Il crachait du feu et volait plus vite que le vent. / Et pourtant, chaque soir, / il tremblait sous sa couverture. / Barnabé avait peur du noir. / Une nuit, sa lampe s'éteignit d'un coup. / Et dans le noir, / quelqu'un toussa.",
+          "tolerance": 1,
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "pauses_vingt_mille_lieues",
+    "activite": "pauses_biblio",
+    "titre": "Ton coup de cœur à voix haute",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu présentes Vingt mille lieues sous les mers. Place tes respirations.",
+      "situation": "Ce soir, au club de lecture, tu présentes Vingt mille lieues sous les mers, de Jules Verne. Tu as écrit ta présentation. Place tes respirations pour la dire en levant les yeux de ta feuille.",
+      "decor": {
+        "cle": "bibliotheque",
+        "distribution": [
+          { "personnage": "toi", "place": "lecteur" },
+          { "personnage": "bibliothecaire", "place": "bibliothecaire" },
+          { "personnage": "rakoto", "place": "adulte1" },
+          { "personnage": "henri_wojcik", "place": "adulte2" }
+        ],
+        "vue": "lecteur"
+      },
+      "etapes": [
+        {
+          "mecanique": "pauses",
+          "consigne": "Touche les endroits où tu respireras en présentant le livre.",
+          "texte": "En 1866, / des navires du monde entier croisent une chose immense, plus rapide qu'une baleine. / Un professeur, son domestique et un harponneur partent la chasser. / Ils finissent prisonniers de ce qu'ils chassaient : / un sous-marin, le Nautilus, / et son capitaine, Nemo. / Si vous aimez la mer et les secrets, / ce livre est pour vous.",
+          "tolerance": 1,
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tri_chaperon_deux_minutes",
+    "activite": "tri_biblio",
+    "titre": "Le Chaperon rouge en deux minutes",
+    "contenu": {
+      "version": 1,
+      "accroche": "Deux minutes pour le Petit Chaperon rouge : garde ce qui fait avancer l'histoire.",
+      "situation": "Le centre de loisirs arrive avec vingt minutes de retard, et il ne te reste que deux minutes pour raconter Le Petit Chaperon rouge. Trie ce que tu gardes et ce qui attendra une autre fois.",
+      "decor": {
+        "cle": "bibliotheque",
+        "distribution": [
+          { "personnage": "toi", "place": "lecteur" },
+          { "personnage": "bibliothecaire", "place": "bibliothecaire" }
+        ],
+        "vue": "lecteur"
+      },
+      "etapes": [
+        {
+          "mecanique": "tri",
+          "consigne": "Range chaque idée : elle fait avancer l'histoire, ou elle peut attendre.",
+          "categories": [
+            { "cle": "histoire", "nom": "Fait avancer l'histoire" },
+            { "cle": "decor", "nom": "Peut attendre" }
+          ],
+          "elements": [
+            { "texte": "Sa mère l'envoie porter une galette à sa mère-grand.", "categorie": "histoire" },
+            { "texte": "La galette sort tout juste du four.", "categorie": "decor", "explication": "Un détail agréable : l'histoire avance très bien sans lui." },
+            { "texte": "Dans le bois, elle rencontre le loup et lui dit où elle va.", "categorie": "histoire" },
+            { "texte": "Des bûcherons travaillent non loin de là.", "categorie": "decor", "explication": "Ils expliquent pourquoi le loup attend, mais l'histoire tient sans eux." },
+            { "texte": "Le loup prend le chemin le plus court et arrive avant elle.", "categorie": "histoire" },
+            { "texte": "Elle cueille des noisettes et fait des bouquets de fleurs.", "categorie": "decor", "explication": "Le loup arrive déjà le premier par le chemin court : les fleurs peuvent attendre." },
+            { "texte": "Le loup frappe chez la mère-grand en imitant la voix de la petite.", "categorie": "histoire" },
+            { "texte": "Elle s'étonne des grands bras, des grandes oreilles, puis des grandes dents.", "categorie": "histoire", "explication": "C'est le moment que les enfants attendent : il prépare la fin." }
+          ],
+          "max_erreurs": 1
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tri_monte_cristo_sans_fin",
+    "activite": "tri_biblio",
+    "titre": "Donner envie sans tout dire",
+    "contenu": {
+      "version": 1,
+      "accroche": "Présente Monte-Cristo à un ado sans lui gâcher les surprises.",
+      "situation": "Un ado de quinze ans te demande si Le Comte de Monte-Cristo vaut ses deux gros tomes. Tu veux lui donner envie sans lui gâcher la lecture. Trie ce que tu vas lui dire.",
+      "decor": {
+        "cle": "bibliotheque",
+        "distribution": [
+          { "personnage": "toi", "place": "lecteur" },
+          { "personnage": "bibliothecaire", "place": "bibliothecaire" },
+          { "personnage": "yanis_belaid", "place": "adulte1" }
+        ],
+        "vue": "lecteur"
+      },
+      "etapes": [
+        {
+          "mecanique": "tri",
+          "consigne": "Range chaque idée : tu la dis, ou tu la gardes pour sa lecture.",
+          "categories": [
+            { "cle": "a_dire", "nom": "Je le dis" },
+            { "cle": "a_garder", "nom": "Je le garde pour sa lecture" }
+          ],
+          "elements": [
+            { "texte": "Un jeune marin est arrêté le jour de ses fiançailles.", "categorie": "a_dire" },
+            { "texte": "Ce sont ses amis qui l'ont dénoncé, par jalousie.", "categorie": "a_dire", "explication": "On l'apprend dès les premiers chapitres, et c'est ce qui donne envie de lire la vengeance." },
+            { "texte": "Il passe quatorze ans enfermé au château d'If.", "categorie": "a_dire" },
+            { "texte": "Comment il s'évade du château d'If.", "categorie": "a_garder", "explication": "C'est une des grandes scènes du livre : elle se découvre en lisant." },
+            { "texte": "Il revient riche, sous un faux nom, pour se venger.", "categorie": "a_dire", "explication": "C'est l'idée même du livre, écrite au dos de chaque édition." },
+            { "texte": "Ce que deviennent, un à un, ceux qui l'ont trahi.", "categorie": "a_garder" },
+            { "texte": "Ce que devient Mercédès, sa fiancée.", "categorie": "a_garder" },
+            { "texte": "La phrase qui termine le roman.", "categorie": "a_garder" }
+          ],
+          "max_erreurs": 1
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tri_petit_prince_fait_avis",
+    "activite": "tri_biblio",
+    "titre": "Un fait ou un avis",
+    "contenu": {
+      "version": 1,
+      "accroche": "Au club de lecture, sépare ce que dit le livre de ce que tu en penses.",
+      "situation": "Jeudi soir, tu présentes Le Petit Prince au club de lecture. M. Morin aime qu'on sépare ce que dit le livre de ce qu'on en pense. Trie tes notes avant de parler.",
+      "decor": {
+        "cle": "bibliotheque",
+        "distribution": [
+          { "personnage": "toi", "place": "lecteur" },
+          { "personnage": "bibliothecaire", "place": "bibliothecaire" },
+          { "personnage": "irena_kowalski", "place": "adulte1" },
+          { "personnage": "amel_fac", "place": "adulte2" }
+        ],
+        "vue": "lecteur"
+      },
+      "etapes": [
+        {
+          "mecanique": "tri",
+          "consigne": "Range chaque note : ce que dit le livre, ou ce que tu en penses.",
+          "categories": [
+            { "cle": "fait", "nom": "Ce que dit le livre" },
+            { "cle": "avis", "nom": "Ce que j'en pense" }
+          ],
+          "elements": [
+            { "texte": "Le narrateur est un aviateur tombé en panne dans le Sahara.", "categorie": "fait" },
+            { "texte": "Le petit prince vient d'une toute petite planète, l'astéroïde B 612.", "categorie": "fait" },
+            { "texte": "C'est un livre pour adultes déguisé en livre pour enfants.", "categorie": "avis", "explication": "C'est une façon de lire le livre, et d'autres le lisent comme un conte." },
+            { "texte": "Le petit prince a laissé une rose sur sa planète.", "categorie": "fait" },
+            { "texte": "Le renard est le personnage le plus touchant.", "categorie": "avis" },
+            { "texte": "Le livre a été publié en 1943, à New York.", "categorie": "fait" },
+            { "texte": "Les dessins de l'auteur comptent autant que le texte.", "categorie": "avis", "explication": "Ça se discute : c'est ton regard sur le livre." },
+            { "texte": "Il visite six planètes avant d'arriver sur la Terre.", "categorie": "fait" },
+            { "texte": "La fin m'a fait pleurer à vingt ans.", "categorie": "avis" }
+          ],
+          "max_erreurs": 1
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tri_plan_arabe_du_futur",
+    "activite": "tri_biblio",
+    "titre": "Le plan d'une minute",
+    "contenu": {
+      "version": 1,
+      "accroche": "Une minute pour ton coup de cœur. Range chaque phrase à sa place.",
+      "situation": "Samedi, tu présentes L'Arabe du futur, de Riad Sattouf, à la table des coups de cœur. Tu as noté tes phrases en vrac. Range-les dans les trois temps de ta minute.",
+      "decor": {
+        "cle": "bibliotheque",
+        "distribution": [
+          { "personnage": "toi", "place": "lecteur" },
+          { "personnage": "bibliothecaire", "place": "bibliothecaire" }
+        ],
+        "vue": "lecteur"
+      },
+      "etapes": [
+        {
+          "mecanique": "tri",
+          "consigne": "Range chaque phrase : pour ouvrir, pour raconter, ou pour finir.",
+          "categories": [
+            { "cle": "ouvrir", "nom": "Pour ouvrir" },
+            { "cle": "raconter", "nom": "Pour raconter" },
+            { "cle": "finir", "nom": "Pour finir" }
+          ],
+          "elements": [
+            { "texte": "Une question pour commencer : vous souvenez-vous de vos six ans ?", "categorie": "ouvrir" },
+            { "texte": "Riad Sattouf raconte sa propre enfance, en bande dessinée.", "categorie": "raconter" },
+            { "texte": "Commencez par le premier tome : vous lirez la suite dans la foulée.", "categorie": "finir" },
+            { "texte": "Son père est syrien, sa mère est bretonne.", "categorie": "raconter" },
+            { "texte": "Imaginez grandir entre la Libye, la Syrie et la Bretagne avant six ans.", "categorie": "ouvrir", "explication": "Une image forte et surprenante : elle accroche avant même qu'on sache de quoi parle le livre." },
+            { "texte": "On voit tout à hauteur d'enfant, avec ses peurs et ses fous rires.", "categorie": "raconter" },
+            { "texte": "Si vous avez aimé Persepolis, vous aimerez celui-ci.", "categorie": "finir", "explication": "Une comparaison qui dit à qui le livre plaira : elle sert à conclure." },
+            { "texte": "Le dessin est simple, et chaque pays a sa couleur.", "categorie": "raconter" },
+            { "texte": "Il vous attend sur la table, juste là.", "categorie": "finir" }
+          ],
+          "max_erreurs": 1
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tri_mots_des_enfants",
+    "activite": "tri_biblio",
+    "titre": "Des mots pour les 5 à 8 ans",
+    "contenu": {
+      "version": 1,
+      "accroche": "Garde les phrases qu'un enfant de 6 ans comprend du premier coup.",
+      "situation": "Mercredi, tu racontes une histoire de loup à des enfants de 5 à 8 ans. En relisant ta version, tu trouves des phrases écrites pour des adultes. Trie-les avant de t'asseoir sur le tapis.",
+      "decor": {
+        "cle": "bibliotheque",
+        "distribution": [
+          { "personnage": "toi", "place": "lecteur" },
+          { "personnage": "bibliothecaire", "place": "bibliothecaire" },
+          { "personnage": "q2g_noe", "place": "enfant1" },
+          { "personnage": "q2g_lina", "place": "enfant2" }
+        ],
+        "vue": "enfants"
+      },
+      "etapes": [
+        {
+          "mecanique": "tri",
+          "consigne": "Range chaque phrase : elle parle aux enfants, ou elle est trop compliquée pour eux.",
+          "categories": [
+            { "cle": "enfants", "nom": "Pour les 5 à 8 ans" },
+            { "cle": "adultes", "nom": "Trop compliqué pour eux" }
+          ],
+          "elements": [
+            { "texte": "Le loup avait très, très faim.", "categorie": "enfants" },
+            { "texte": "Le loup, affamé, ourdissait un stratagème.", "categorie": "adultes", "explication": "« Ourdir un stratagème » : aucun enfant de 6 ans ne voit ce que fait le loup." },
+            { "texte": "Il frappa trois fois à la porte : toc, toc, toc.", "categorie": "enfants" },
+            { "texte": "Une appréhension sourde envahit la fillette.", "categorie": "adultes", "explication": "« Elle avait peur » dit la même chose, et l'enfant le ressent." },
+            { "texte": "La forêt était si noire qu'on ne voyait plus ses mains.", "categorie": "enfants" },
+            { "texte": "Nonobstant sa crainte, elle poursuivit son chemin.", "categorie": "adultes" },
+            { "texte": "Elle avait peur, mais elle continua.", "categorie": "enfants" },
+            { "texte": "Le loup, dont la ruse n'avait d'égale que la faim, sourit.", "categorie": "adultes", "explication": "Une phrase coupée en deux : l'enfant a perdu le loup avant le verbe." },
+            { "texte": "Et le loup ouvrit une grande, grande bouche.", "categorie": "enfants" }
+          ],
+          "max_erreurs": 1
+        }
+      ]
+    }
+  }
+]

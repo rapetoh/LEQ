@@ -1,15 +1,295 @@
 [
-  { "cle": "tribunal", "nom": "Tribunal", "description": "Défends une cause devant le juge, puis prends sa place.", "contexte": "public", "carriere": "avocat", "hote": "retor", "ouverture": { "genre": "toujours" }, "ordre": 1 },
-  { "cle": "cafe", "nom": "Café", "description": "Inès t'attend pour un café.", "contexte": "quotidien", "carriere": null, "hote": "ines", "ouverture": { "genre": "toujours" }, "ordre": 2 },
-  { "cle": "chez_toi", "nom": "Chez toi", "description": "Échauffe ta voix et prépare ta présentation.", "contexte": "quotidien", "carriere": null, "hote": null, "ouverture": { "genre": "toujours" }, "ordre": 3 },
-  { "cle": "parc", "nom": "Parc", "description": "Monte sur la caisse et retiens les passants.", "contexte": "public", "carriere": null, "hote": null, "ouverture": { "genre": "toujours" }, "ordre": 4 },
-  { "cle": "telephone", "nom": "Téléphone", "description": "Décroche, appelle, laisse un message.", "contexte": "quotidien", "carriere": null, "hote": null, "ouverture": { "genre": "toujours" }, "ordre": 5 },
-  { "cle": "marche", "nom": "Marché", "description": "Vends à la criée et négocie au bon prix.", "contexte": "quotidien", "carriere": null, "hote": "mamadou", "ouverture": { "genre": "victoires", "n": 1 }, "ordre": 6 },
-  { "cle": "salle_des_fetes", "nom": "Salle des fêtes", "description": "Porte un toast, fais le discours du témoin.", "contexte": "quotidien", "carriere": null, "hote": "ines", "ouverture": { "genre": "victoires", "n": 2 }, "ordre": 7 },
-  { "cle": "theatre", "nom": "Théâtre", "description": "Monte sur scène : un sujet surprise, des mots imposés, une fable.", "contexte": "public", "carriere": null, "hote": "lea", "ouverture": { "genre": "victoires", "n": 3 }, "ordre": 8 },
-  { "cle": "radio", "nom": "Radio", "description": "Lis le flash, tiens ta chronique, interviewe l'invité du jour.", "contexte": "public", "carriere": "radio", "hote": "sam", "ouverture": { "genre": "victoires", "n": 3 }, "ordre": 9 },
-  { "cle": "bureau", "nom": "Bureau", "description": "Passe l'entretien, présente tes résultats, demande ce qui t'est dû.", "contexte": "travail", "carriere": "bureau", "hote": "karim", "ouverture": { "genre": "victoires", "n": 4 }, "ordre": 10 },
-  { "cle": "fac", "nom": "Fac", "description": "Fais ton exposé, explique simplement, soutiens devant le jury.", "contexte": "etudes", "carriere": null, "hote": "okafor", "ouverture": { "genre": "victoires", "n": 4 }, "ordre": 11 },
-  { "cle": "incubateur", "nom": "Incubateur", "description": "Présente ton projet à trois investisseurs et réponds à leurs questions.", "contexte": "travail", "carriere": "fondateur", "hote": "diallo", "ouverture": { "genre": "victoires", "n": 6 }, "ordre": 12 },
-  { "cle": "mairie", "nom": "Mairie", "description": "Défends un projet devant le conseil, tiens un meeting, affronte la presse.", "contexte": "public", "carriere": "elu", "hote": "maire", "ouverture": { "genre": "victoires", "n": 8 }, "ordre": 13 }
+  {
+    "cle": "tribunal",
+    "nom": "Tribunal",
+    "description": "Défends une cause devant le juge, puis prends sa place.",
+    "contexte": "public",
+    "carriere": "avocat",
+    "hote": "retor",
+    "ouverture": {
+      "genre": "toujours"
+    },
+    "ordre": 1
+  },
+  {
+    "cle": "cafe",
+    "nom": "Café",
+    "description": "Inès t'attend pour un café.",
+    "contexte": "quotidien",
+    "carriere": null,
+    "hote": "ines",
+    "ouverture": {
+      "genre": "toujours"
+    },
+    "ordre": 2
+  },
+  {
+    "cle": "chez_toi",
+    "nom": "Chez toi",
+    "description": "Échauffe ta voix et prépare ta présentation.",
+    "contexte": "quotidien",
+    "carriere": null,
+    "hote": null,
+    "ouverture": {
+      "genre": "toujours"
+    },
+    "ordre": 3
+  },
+  {
+    "cle": "parc",
+    "nom": "Parc",
+    "description": "Monte sur la caisse et retiens les passants.",
+    "contexte": "public",
+    "carriere": null,
+    "hote": null,
+    "ouverture": {
+      "genre": "toujours"
+    },
+    "ordre": 4
+  },
+  {
+    "cle": "telephone",
+    "nom": "Téléphone",
+    "description": "Décroche, appelle, laisse un message.",
+    "contexte": "quotidien",
+    "carriere": null,
+    "hote": null,
+    "ouverture": {
+      "genre": "toujours"
+    },
+    "ordre": 5
+  },
+  {
+    "cle": "marche",
+    "nom": "Marché",
+    "description": "Vends à la criée et négocie au bon prix.",
+    "contexte": "quotidien",
+    "carriere": null,
+    "hote": "mamadou",
+    "ouverture": {
+      "genre": "victoires",
+      "n": 1
+    },
+    "ordre": 6
+  },
+  {
+    "cle": "salle_des_fetes",
+    "nom": "Salle des fêtes",
+    "description": "Porte un toast, fais le discours du témoin.",
+    "contexte": "quotidien",
+    "carriere": null,
+    "hote": "ines",
+    "ouverture": {
+      "genre": "victoires",
+      "n": 2
+    },
+    "ordre": 7
+  },
+  {
+    "cle": "theatre",
+    "nom": "Théâtre",
+    "description": "Monte sur scène : un sujet surprise, des mots imposés, une fable.",
+    "contexte": "public",
+    "carriere": null,
+    "hote": "lea",
+    "ouverture": {
+      "genre": "victoires",
+      "n": 3
+    },
+    "ordre": 8
+  },
+  {
+    "cle": "radio",
+    "nom": "Radio",
+    "description": "Lis le flash, tiens ta chronique, interviewe l'invité du jour.",
+    "contexte": "public",
+    "carriere": "radio",
+    "hote": "sam",
+    "ouverture": {
+      "genre": "victoires",
+      "n": 3
+    },
+    "ordre": 9
+  },
+  {
+    "cle": "bureau",
+    "nom": "Bureau",
+    "description": "Passe l'entretien, présente tes résultats, demande ce qui t'est dû.",
+    "contexte": "travail",
+    "carriere": "bureau",
+    "hote": "karim",
+    "ouverture": {
+      "genre": "victoires",
+      "n": 4
+    },
+    "ordre": 10
+  },
+  {
+    "cle": "fac",
+    "nom": "Fac",
+    "description": "Fais ton exposé, explique simplement, soutiens devant le jury.",
+    "contexte": "etudes",
+    "carriere": null,
+    "hote": "okafor",
+    "ouverture": {
+      "genre": "victoires",
+      "n": 4
+    },
+    "ordre": 11
+  },
+  {
+    "cle": "incubateur",
+    "nom": "Incubateur",
+    "description": "Présente ton projet à trois investisseurs et réponds à leurs questions.",
+    "contexte": "travail",
+    "carriere": "fondateur",
+    "hote": "diallo",
+    "ouverture": {
+      "genre": "victoires",
+      "n": 6
+    },
+    "ordre": 12
+  },
+  {
+    "cle": "mairie",
+    "nom": "Mairie",
+    "description": "Défends un projet devant le conseil, tiens un meeting, affronte la presse.",
+    "contexte": "public",
+    "carriere": "elu",
+    "hote": "maire",
+    "ouverture": {
+      "genre": "victoires",
+      "n": 8
+    },
+    "ordre": 13
+  },
+  {
+    "cle": "gare",
+    "nom": "Gare",
+    "description": "Fais les annonces, renseigne les voyageurs pressés, garde ton calme quand tout part en retard.",
+    "contexte": "quotidien",
+    "carriere": null,
+    "hote": "chef_gare",
+    "ouverture": {
+      "genre": "toujours"
+    },
+    "ordre": 14
+  },
+  {
+    "cle": "restaurant",
+    "nom": "Restaurant",
+    "description": "Réclame poliment, tiens la conversation d'un dîner d'affaires, lis ta table.",
+    "contexte": "quotidien",
+    "carriere": null,
+    "hote": "patron_resto",
+    "ouverture": {
+      "genre": "victoires",
+      "n": 2
+    },
+    "ordre": 15
+  },
+  {
+    "cle": "bibliotheque",
+    "nom": "Bibliothèque",
+    "description": "Lis l'heure du conte aux enfants, défends ton livre préféré en une minute.",
+    "contexte": "etudes",
+    "carriere": null,
+    "hote": "bibliothecaire",
+    "ouverture": {
+      "genre": "victoires",
+      "n": 2
+    },
+    "ordre": 16
+  },
+  {
+    "cle": "ecole",
+    "nom": "École",
+    "description": "Explique aux enfants, rencontre les parents, trouve les mots simples.",
+    "contexte": "etudes",
+    "carriere": null,
+    "hote": "maitresse",
+    "ouverture": {
+      "genre": "victoires",
+      "n": 3
+    },
+    "ordre": 17
+  },
+  {
+    "cle": "cabinet",
+    "nom": "Cabinet médical",
+    "description": "Décris tes symptômes avec précision, ou explique un diagnostic sans jargon.",
+    "contexte": "quotidien",
+    "carriere": null,
+    "hote": "medecin",
+    "ouverture": {
+      "genre": "victoires",
+      "n": 3
+    },
+    "ordre": 18
+  },
+  {
+    "cle": "banque",
+    "nom": "Banque",
+    "description": "Défends ton dossier de prêt, conteste des frais, range tes arguments.",
+    "contexte": "travail",
+    "carriere": null,
+    "hote": "banquiere",
+    "ouverture": {
+      "genre": "victoires",
+      "n": 5
+    },
+    "ordre": 19
+  },
+  {
+    "cle": "musee",
+    "nom": "Musée",
+    "description": "Guide un groupe, présente une œuvre en une minute, garde le fil de ta visite.",
+    "contexte": "public",
+    "carriere": null,
+    "hote": "guide_musee",
+    "ouverture": {
+      "genre": "victoires",
+      "n": 5
+    },
+    "ordre": 20
+  },
+  {
+    "cle": "stade",
+    "nom": "Stade",
+    "description": "Remobilise ton équipe à la mi-temps, trouve les mots du capitaine.",
+    "contexte": "public",
+    "carriere": null,
+    "hote": "coach",
+    "ouverture": {
+      "genre": "victoires",
+      "n": 6
+    },
+    "ordre": 21
+  },
+  {
+    "cle": "studio_tv",
+    "nom": "Studio télé",
+    "description": "Réponds en direct, débats face caméra, lis le public du plateau.",
+    "contexte": "public",
+    "carriere": null,
+    "hote": "presentatrice",
+    "ouverture": {
+      "genre": "victoires",
+      "n": 7
+    },
+    "ordre": 22
+  },
+  {
+    "cle": "auditorium",
+    "nom": "Auditorium",
+    "description": "Donne ta conférence, réponds aux questions de la salle, sans tes notes.",
+    "contexte": "travail",
+    "carriere": null,
+    "hote": "organisatrice",
+    "ouverture": {
+      "genre": "victoires",
+      "n": 10
+    },
+    "ordre": 23
+  }
 ]

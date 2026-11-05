@@ -1,0 +1,92 @@
+[
+  {
+    "cle": "q2i_anouk",
+    "nom": "Anouk Ferrer",
+    "role": "Animatrice de la matinale",
+    "voix": "coral",
+    "apparence": {
+      "peau": "#e9b48f",
+      "cheveux": { "style": "court", "couleur": "#231c1a" },
+      "tenue": "pull",
+      "haut": "#e07a5f",
+      "bas": "#2b3550",
+      "lunettes": "#1b1c22"
+    },
+    "caractere": "Animatrice de la matinale depuis douze ans, rapide et chaleureuse. Connaît ses auditeurs fidèles par leur prénom et déteste les silences morts."
+  },
+  {
+    "cle": "q2i_theo",
+    "nom": "Théo Marchal",
+    "role": "Animateur de la nuit",
+    "voix": "verse",
+    "apparence": {
+      "peau": "#a0643f",
+      "cheveux": { "style": "afro", "couleur": "#231c1a" },
+      "tenue": "chemise",
+      "haut": "#33415c",
+      "bas": "#26334f",
+      "barbe": true
+    },
+    "caractere": "Anime l'émission de minuit à deux heures. Voix douce, aime lire les messages de ceux qui travaillent la nuit."
+  },
+  {
+    "cle": "q2i_salome",
+    "nom": "Salomé Bensaïd",
+    "role": "Ta colistière",
+    "voix": "shimmer",
+    "apparence": {
+      "peau": "#c98b62",
+      "cheveux": { "style": "long", "couleur": "#4a2f22" },
+      "tenue": "tailleur",
+      "haut": "#f4efe6",
+      "bas": "#33415c",
+      "cravate": "#22b066",
+      "revers": "#d8d0c4"
+    },
+    "caractere": "Colistière énergique, kinésithérapeute de métier. Connaît ses dossiers, parle vite quand on la pique au vif."
+  },
+  {
+    "cle": "q2i_lefevre",
+    "nom": "Mme Lefèvre",
+    "role": "Cliente d'un garage",
+    "voix": "sage",
+    "apparence": {
+      "peau": "#f6d3b8",
+      "cheveux": { "style": "court", "couleur": "#a7a2a0" },
+      "tenue": "pull",
+      "haut": "#7fb3e8",
+      "bas": "#3b3a44",
+      "lunettes": "#7a3b52"
+    },
+    "caractere": "Aide-soignante de nuit, a besoin de sa voiture pour aller travailler. Calme, mais à bout de patience."
+  },
+  {
+    "cle": "q2i_rocha",
+    "nom": "M. Rocha",
+    "role": "Carreleur",
+    "voix": "onyx",
+    "apparence": {
+      "peau": "#c98b62",
+      "cheveux": { "style": "court", "couleur": "#4a2f22" },
+      "tenue": "chemise",
+      "haut": "#f4efe6",
+      "bas": "#24324f",
+      "barbe": true
+    },
+    "caractere": "Artisan depuis vingt ans, fier de son travail, mal à l'aise au tribunal. Garde tous ses bons de commande."
+  },
+  {
+    "cle": "q2i_caron",
+    "nom": "Mme Caron",
+    "role": "Locataire du deuxième étage",
+    "voix": "coral",
+    "apparence": {
+      "peau": "#7a4528",
+      "cheveux": { "style": "tresses", "couleur": "#231c1a" },
+      "tenue": "chemise",
+      "haut": "#FFBD59",
+      "bas": "#33415c"
+    },
+    "caractere": "Professeure de piano, émotive, a vu son plafond se gorger d'eau au-dessus de son piano."
+  }
+]

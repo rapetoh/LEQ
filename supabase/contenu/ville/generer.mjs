@@ -20,6 +20,7 @@ import {
   ActiviteSchema,
   CarriereSchema,
   LieuSchema,
+  longueursDepassees,
   PersonnageSchema,
   PLACES_DECORS,
   ScenarioSchema,
@@ -114,10 +115,25 @@ for (const fichier of readdirSync(dossierScenarios).filter((f) => f.endsWith('.j
         for (const c of etape.objection.repond_avec) if (!etape.pieces.some((p) => p.cle === c)) erreur(ou, `l'objection répond avec une pièce absente ${c}`)
       }
       if (etape.mecanique === 'repondre' && etape.minimum > etape.questions.length) erreur(ou, 'minimum supérieur au nombre de questions')
+      if (etape.mecanique === 'ecouter_ton') {
+        for (const m of etape.manches) {
+          if (!clesPersonnages.has(m.par)) erreur(ou, `personnage inconnu ${m.par}`)
+          if (m.versions.filter((v) => v.juste).length !== 1) erreur(ou, 'une seule version juste par manche')
+        }
+      }
+      if (etape.mecanique === 'lire_salle') {
+        const places = PLACES_DECORS[contenu.decor.cle]?.places ?? []
+        for (const m of etape.manches) {
+          for (const q of m.public) {
+            if (!places.includes(q.place)) erreur(ou, `place inconnue ${q.place} dans le décor ${contenu.decor.cle}`)
+            if (q.personnage && !clesPersonnages.has(q.personnage)) erreur(ou, `personnage inconnu ${q.personnage}`)
+          }
+          for (const c of m.cibles) if (!m.public.some((q) => q.place === c)) erreur(ou, `cible hors du public ${c}`)
+        }
+      }
     }
-    if (brut.titre.length > 40) erreur(ou, `titre de ${brut.titre.length} caractères`)
-    if (contenu.accroche.length > 90) erreur(ou, `accroche de ${contenu.accroche.length} caractères`)
-    if (contenu.situation.length > 280) erreur(ou, `situation de ${contenu.situation.length} caractères`)
+    // Every length the screens are drawn for (docs/VILLE-CONTENU.md), the same contract as Rebecca's.
+    for (const d of longueursDepassees(brut.titre, contenu)) erreur(ou, `${d.chemin} de ${d.longueur} caractères (${d.max} au plus)`)
     if (/[–—]/.test(JSON.stringify(contenu))) erreur(ou, 'tiret long ou demi-cadratin')
     scenarios.push({ ...brut, contenu })
   }

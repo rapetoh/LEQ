@@ -1,0 +1,20 @@
+[
+ {
+  "cle": "q2c_bouvier",
+  "nom": "Mme Bouvier",
+  "role": "Gardienne de salle au musée",
+  "voix": "sage",
+  "apparence": {
+   "peau": "#a0643f",
+   "cheveux": {
+    "style": "court",
+    "couleur": "#a7a2a0"
+   },
+   "tenue": "tailleur",
+   "haut": "#24324f",
+   "bas": "#24324f",
+   "lunettes": "#1b1c22"
+  },
+  "caractere": "Gardienne de salle depuis vingt ans. Connaît chaque œuvre par cœur, rappelle les règles d'un ton calme, sourit aux guides qui tiennent leur groupe."
+ }
+]

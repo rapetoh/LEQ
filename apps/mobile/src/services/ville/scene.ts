@@ -173,6 +173,27 @@ export function dureeEstimeeS(scenario: Scenario, rang: Rang): number {
       case 'reperer':
         total += 45
         break
+      case 'couper':
+        total += e.passages.reduce((n, x) => n + 12 + x.segments.length * 3, 0)
+        break
+      case 'reflexe':
+        total += e.cartes.length * (e.secondes + 3)
+        break
+      case 'ecouter_ton':
+        total += e.manches.reduce((n, m) => n + 12 + m.versions.length * 6, 0)
+        break
+      case 'lire_salle':
+        total += e.manches.length * 30
+        break
+      case 'pauses':
+        total += 30 + e.texte.split(/\s+/).length
+        break
+      case 'memoire':
+        total += e.secondes + 20 + e.points.length * 3
+        break
+      case 'tri':
+        total += e.elements.length * 5
+        break
     }
   }
   return total

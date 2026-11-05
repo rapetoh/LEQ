@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-11-01, La Ville built, its content pushed and its server deployed (section « La Ville »). Update this file in the same commit as any change of state.
+Last updated: 2026-11-05, La Ville half silent, ten places more, the voice answered while it speaks (section « La Ville, moitié sans parler »). Update this file in the same commit as any change of state.
 
 How to read it: one line per phase, then the checklist of the phase in progress, then what has actually been verified on a machine versus what has only been written, then what is blocked and by whom, then the next actions in order.
 
@@ -2008,6 +2008,33 @@ parle pour gagner, avec cinq fois plus de contenu avant le lancement. Le dessin 
 
 Reste : le drapeau `ville` allumé dans l'admin (Fonctions) ; la partie
 jouée sur le téléphone ; dans le créateur, jouer le brouillon au micro et créer un lieu neuf.
+
+## La Ville, moitié sans parler, plus grande, la voix entendue (2026-11-05)
+
+Roch, le 2026-11-05 : la moitié des jeux sans la voix, plus de jeux ; quand il parle, rien ne
+bouge, il a l'impression de ne pas parler ; la ville est trop petite.
+
+- **La voix.** La phrase en cours est lue tous les quatre nouveaux mots (une lecture à la fois,
+  au plus une toutes les 0,9 s) et coupée après 0,8 s de silence au lieu de 1,2 s : une pièce
+  citée au milieu d'une longue phrase fait réagir la salle avant la fin de la phrase
+  (`__tests__/seance.test.ts`). Sous la feuille, l'anneau du micro suit la voix dès la première
+  syllabe et les mots reconnus défilent en sous-titre ; l'auditeur se tourne vers la personne et
+  hoche la tête ; dans une conversation, la réplique s'affiche dès qu'elle est écrite et sa voix
+  suit (`/ville/dire`). Le prompteur de « Dire » lit les nombres (« 6 h 30 », « 2015 »).
+- **Sept jeux sans parler** : Va à l'essentiel (`couper`), Du tac au tac (`reflexe`), Le ton
+  juste (`ecouter_ton`, une phrase dite sur plusieurs tons), Lis la salle (`lire_salle`, le public
+  en 3D avec visages et postures, on touche qui décroche), Place les pauses (`pauses`), Sans notes
+  (`memoire`), Trie les idées (`tri`). 112 activités : 56 parlées, 56 sans parler.
+- **Dix lieux de plus** : gare, restaurant, bibliothèque, école, cabinet médical, banque, musée,
+  stade, studio télé, auditorium, chacun avec son hôte, son décor et quatre ou cinq activités.
+  **529 scènes** (214 avant), 134 personnages, écrites par huit agents d'après
+  `docs/VILLE-CONTENU.md`, vérifiées par `generer.mjs` ; les homonymes entre les nouveaux
+  personnages renommés.
+- **Migrations** `20261105000000_ville_jeux_silencieux` (les sept mécaniques dans la contrainte)
+  et `20261105010000_la_ville_contenu_2` (le contenu entier, inséré seulement s'il manque),
+  rejouées avec les 77 migrations sur PGlite.
+- **L'admin** lit, montre et fait reformuler les sept nouvelles étapes ; le serveur de création
+  les connaît et vérifie leur contrat.
 
 ## Next
 

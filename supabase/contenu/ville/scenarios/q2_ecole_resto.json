@@ -1,0 +1,1809 @@
+[
+  {
+    "cle": "explique_enfants_vote",
+    "activite": "explique_enfants",
+    "titre": "Le vote des délégués",
+    "contenu": {
+      "version": 1,
+      "accroche": "Vendredi, la classe élit ses délégués. Personne ne sait vraiment comment on vote.",
+      "situation": "Vendredi, la classe de CM1 de Mme Roussel élit ses deux délégués. Tu tiens un bureau de vote à chaque élection de la ville, et elle t'a demandé de venir expliquer comment on vote. Les élèves ont préparé leurs questions.",
+      "decor": {
+        "cle": "ecole",
+        "distribution": [
+          { "personnage": "toi", "place": "tableau" },
+          { "personnage": "maitresse", "place": "maitresse" }
+        ],
+        "vue": "tableau"
+      },
+      "etapes": [
+        {
+          "mecanique": "improviser",
+          "consigne": "Explique comment on vote, avec des mots qu'un enfant de neuf ans comprend.",
+          "sujets": [
+            "Ayoub : « Pourquoi on vote en cachette ? »",
+            "Léna : « Et si deux élèves sont à égalité ? »",
+            "Capucine : « Pourquoi on n'a pas le droit de voter deux fois ? »",
+            "Tiago : « Si je n'ai pas voté pour lui et qu'il gagne, il est quand même mon délégué ? »",
+            "Ambre : « Ça sert à quoi de voter ? »",
+            "Kenzo : « Comment on sait qui a gagné ? »",
+            "Rose : « Mon papa dit que son vote ne change rien. C'est vrai ? »",
+            "Soan : « Pourquoi les enfants ne votent pas pour le maire ? »"
+          ],
+          "preparation_s": 20,
+          "duree_s": 60,
+          "structure": true,
+          "interdits": ["scrutin", "suffrage", "majorité absolue", "dépouillement", "démocratie", "procuration", "électeur"],
+          "attendu": [
+            { "cle": "secret", "description": "La personne dit que chacun vote une seule fois, en secret, pour choisir librement." },
+            { "cle": "compte", "description": "Elle dit qu'on compte les bulletins à la fin, et que celui qui en a le plus est élu." },
+            { "cle": "tous", "description": "Elle dit que l'élu parle pour toute la classe, même pour ceux qui n'ont pas voté pour lui." }
+          ],
+          "conseil": "Raconte un vote de la classe pas à pas : le bulletin, l'urne, le comptage, le résultat."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "explique_enfants_saisons",
+    "activite": "explique_enfants",
+    "titre": "Les saisons",
+    "contenu": {
+      "version": 1,
+      "accroche": "Pourquoi fait-il froid en hiver, alors que le soleil brille toujours ?",
+      "situation": "Tu fais ton stage de futur·e professeur·e des écoles dans la classe de Mme Roussel. Cet après-midi, la leçon sur les saisons est pour toi. La classe sait que la Terre tourne autour du Soleil, et beaucoup pensent qu'en été, on en est plus près.",
+      "decor": {
+        "cle": "ecole",
+        "distribution": [
+          { "personnage": "toi", "place": "tableau" },
+          { "personnage": "maitresse", "place": "maitresse" }
+        ],
+        "vue": "tableau"
+      },
+      "etapes": [
+        {
+          "mecanique": "improviser",
+          "consigne": "Explique d'où viennent les saisons, sans un seul mot de savant.",
+          "sujets": [
+            "Maxence : « Pourquoi il fait froid en hiver, alors que le soleil est toujours là ? »",
+            "Lou : « En été, on est plus près du soleil, c'est ça ? »",
+            "Nathan : « Pourquoi c'est l'été en Australie quand c'est Noël chez nous ? »",
+            "Sirine : « Pourquoi les journées sont plus longues en été ? »",
+            "Camille : « Qui décide du jour où l'hiver commence ? »",
+            "Éden : « Pourquoi le soleil monte plus haut dans le ciel en été ? »",
+            "Mila : « Si la Terre ne penchait pas, il y aurait encore des saisons ? »"
+          ],
+          "preparation_s": 20,
+          "duree_s": 60,
+          "structure": false,
+          "interdits": ["axe", "inclinaison", "orbite", "solstice", "équinoxe", "hémisphère", "rayonnement"],
+          "attendu": [
+            { "cle": "tour", "description": "La personne dit que la Terre fait le tour du Soleil en un an." },
+            { "cle": "penchee", "description": "Elle dit que la Terre est penchée, et que chaque moitié reçoit le soleil plus en face à son tour." },
+            { "cle": "distance", "description": "Elle dit que les saisons ne viennent pas de la distance entre la Terre et le Soleil." }
+          ],
+          "conseil": "Décris une lampe pour le Soleil et une orange penchée pour la Terre : le côté éclairé de face a l'été."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "explique_enfants_coeur",
+    "activite": "explique_enfants",
+    "titre": "Le cœur qui bat",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu présentes ton métier d'infirmier·e. Toutes les questions portent sur le cœur.",
+      "situation": "Mme Roussel invite des parents à présenter leur métier à sa classe de CM1. Tu es infirmier·e aux urgences. Tu as apporté un stéthoscope, et chaque élève a écouté son propre cœur. Maintenant, les mains se lèvent.",
+      "decor": {
+        "cle": "ecole",
+        "distribution": [
+          { "personnage": "toi", "place": "tableau" },
+          { "personnage": "maitresse", "place": "maitresse" }
+        ],
+        "vue": "tableau"
+      },
+      "etapes": [
+        {
+          "mecanique": "improviser",
+          "consigne": "Explique à quoi sert le cœur et comment le sang voyage, sans un mot de médecin.",
+          "sujets": [
+            "Jules : « Pourquoi mon cœur bat plus vite quand je cours ? »",
+            "Aya : « Ça sert à quoi, le sang ? »",
+            "Noam : « Pourquoi le cœur ne s'arrête jamais, même quand on dort ? »",
+            "Clémence : « Où il va, le sang, quand il sort du cœur ? »",
+            "Ilyes : « Pourquoi on voit des traits bleus sous la peau du poignet ? »",
+            "Louise : « Le cœur, il a vraiment la forme d'un cœur ? »",
+            "Wassim : « Qu'est-ce qu'on entend, dans le stéthoscope ? »"
+          ],
+          "preparation_s": 20,
+          "duree_s": 60,
+          "structure": false,
+          "interdits": ["artère", "veine", "ventricule", "oreillette", "circulation sanguine", "globules", "cardiaque", "oxygène"],
+          "attendu": [
+            { "cle": "pompe", "description": "La personne dit que le cœur est un muscle qui pousse le sang comme une pompe, sans s'arrêter." },
+            { "cle": "voyage", "description": "Elle dit que le sang part du cœur dans des tuyaux jusqu'à tout le corps, puis revient au cœur." },
+            { "cle": "apporte", "description": "Elle dit que le sang apporte au corps l'air et la nourriture, et qu'en courant il en faut plus." }
+          ],
+          "conseil": "Fais serrer le poing à la classe : c'est la taille de leur cœur, et il serre comme ça toute la journée."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "explique_enfants_internet",
+    "activite": "explique_enfants",
+    "titre": "Le voyage d'un message",
+    "contenu": {
+      "version": 1,
+      "accroche": "Comment une vidéo de la classe arrive-t-elle à Montréal en quelques secondes ?",
+      "situation": "La classe de Mme Roussel échange des vidéos avec une école de Montréal. Tu installes la fibre dans la ville, et elle t'a demandé d'expliquer aux élèves comment leurs messages traversent l'océan.",
+      "decor": {
+        "cle": "ecole",
+        "distribution": [
+          { "personnage": "toi", "place": "tableau" },
+          { "personnage": "maitresse", "place": "maitresse" }
+        ],
+        "vue": "tableau"
+      },
+      "etapes": [
+        {
+          "mecanique": "improviser",
+          "consigne": "Explique comment un message voyage d'un écran à l'autre, avec des mots simples.",
+          "sujets": [
+            "Malia : « Comment notre vidéo arrive à Montréal ? »",
+            "Gabin : « Le message passe par le ciel ? »",
+            "Lyna : « Pourquoi une vidéo met plus de temps à partir qu'un message écrit ? »",
+            "Eliott : « Où il va, mon message, quand je l'efface ? »",
+            "Anaïs : « Comment le message sait chez qui il doit aller ? »",
+            "Samuel : « C'est vrai qu'il y a des fils sous la mer ? »",
+            "Zélie : « Pourquoi plus rien ne marche quand la box est éteinte ? »"
+          ],
+          "preparation_s": 20,
+          "duree_s": 60,
+          "structure": true,
+          "interdits": ["serveur", "données", "réseau", "fibre optique", "protocole", "data center", "bande passante", "adresse IP"],
+          "attendu": [
+            { "cle": "morceaux", "description": "La personne dit que le message est découpé en tout petits morceaux, changés en lumière ou en ondes." },
+            { "cle": "chemin", "description": "Elle dit que les morceaux voyagent dans des câbles, sous la terre et sous la mer, puis par les airs." },
+            { "cle": "adresse", "description": "Elle dit que chaque morceau porte l'adresse de l'appareil qui doit le recevoir, comme une lettre." }
+          ],
+          "conseil": "Compare avec le courrier : une lettre découpée en cartes postales, chacune avec l'adresse, recollées à l'arrivée."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "parents_profs_ventre",
+    "activite": "parents_profs",
+    "titre": "Le mal de ventre du dimanche",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton fils a mal au ventre chaque dimanche soir. Tu veux comprendre pourquoi.",
+      "situation": "Tu es le parent de Nolan, en CM1 chez Mme Roussel. Depuis la Toussaint, il a mal au ventre le dimanche soir et ne veut plus aller à l'école. Il ne dit pas pourquoi. Tu as demandé à voir Mme Roussel après la classe.",
+      "decor": {
+        "cle": "ecole",
+        "distribution": [
+          { "personnage": "maitresse", "place": "maitresse" },
+          { "personnage": "toi", "place": "parent" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Décris ce que tu vois à la maison, puis demande à Mme Roussel ce qu'elle voit en classe.",
+          "avec": "maitresse",
+          "objectif": "Repars avec une action précise pour Nolan et une date pour en reparler.",
+          "ouverture": "Bonjour, entrez, asseyez-vous. Vous m'avez écrit dans le cahier de liaison, c'est au sujet de Nolan ?",
+          "coulisses": "Tu es Mme Roussel, enseignante de CM1 depuis douze ans. Depuis que son ami Ethan a déménagé à la Toussaint, Nolan est seul à la récréation et ne lève plus la main. Tu n'as vu aucune moquerie. Si le parent décrit des faits précis (depuis quand, quels jours, ce que dit Nolan) et te demande ce que tu observes, tu proposes de le mettre en binôme avec Sacha pour l'atelier jardin, de lui confier la bibliothèque de la classe, et de faire le point dans deux semaines. Tu te fermes si on t'accuse de laisser faire du harcèlement sans faits, ou si on exige un changement de classe.",
+          "reussite": "L'enseignante et le parent conviennent d'au moins une action concrète pour Nolan (un binôme, une responsabilité en classe) et d'une date ou d'un délai pour faire le point. Le parent a décrit des faits précis et a demandé ce que l'enseignante observe.",
+          "tours_max": 5,
+          "conseil": "Donne un fait daté, comme « chaque dimanche depuis la Toussaint », puis demande ce qu'elle voit en classe."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "parents_profs_zoe",
+    "activite": "parents_profs",
+    "titre": "Zoé s'ennuie en classe",
+    "contenu": {
+      "version": 1,
+      "accroche": "Deux mots dans le cahier pour bavardage. Ta fille dit qu'elle s'ennuie.",
+      "situation": "Ta fille Zoé est en CM1 chez Mme Roussel. Ce mois-ci, elle a eu deux mots dans le cahier de liaison pour bavardage. À la maison, elle dit qu'elle finit toujours avant les autres et qu'elle s'ennuie. Tu vois Mme Roussel à 16 h 30.",
+      "decor": {
+        "cle": "ecole",
+        "distribution": [
+          { "personnage": "maitresse", "place": "maitresse" },
+          { "personnage": "toi", "place": "parent" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Reconnais d'abord les bavardages, puis cherche avec Mme Roussel ce qui occuperait Zoé.",
+          "avec": "maitresse",
+          "objectif": "Trouve avec Mme Roussel ce que fera Zoé quand elle a fini avant les autres.",
+          "ouverture": "Bonjour. Zoé m'a dit que vous vouliez me voir. C'est pour les mots dans le cahier ?",
+          "coulisses": "Tu es Mme Roussel. Zoé est une bonne élève, mais elle bavarde dès qu'elle a fini et entraîne ses voisines. Tu as vingt-sept élèves et tu ne peux pas lui préparer un travail à part chaque jour. Tu acceptes une solution qui ne te donne pas de travail en plus, comme la boîte de défis de maths qui existe déjà dans la classe, un livre à elle dans son casier, ou aider un camarade, à condition que le parent reconnaisse d'abord le bavardage. Tu te fermes si on dit que Zoé est surdouée, qu'elle s'ennuie à cause de toi, ou si on minimise les mots dans le cahier.",
+          "reussite": "Le parent a reconnu les bavardages de Zoé. L'enseignante et le parent conviennent de ce que Zoé fait quand elle a fini : la boîte de défis, un livre, ou aider un camarade. Le parent n'a pas accusé l'enseignante.",
+          "tours_max": 5,
+          "conseil": "Commence par reconnaître les mots dans le cahier. Mme Roussel t'écoutera ensuite sur l'ennui."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "parents_profs_bilan",
+    "activite": "parents_profs",
+    "titre": "Le bilan d'Elif",
+    "contenu": {
+      "version": 1,
+      "accroche": "Elif lit très lentement. Sa mère pense que tout va bien.",
+      "situation": "Tu es l'enseignant·e de CM1 d'Elif. Elle met quatre minutes à lire un texte que la classe lit en une, et elle inverse des lettres. Tu penses qu'un bilan chez l'orthophoniste l'aiderait. Sa mère, Mme Öztürk, arrive pour le rendez-vous.",
+      "decor": {
+        "cle": "ecole",
+        "distribution": [
+          { "personnage": "toi", "place": "maitresse" },
+          { "personnage": "q2e_ozturk", "place": "parent" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Pars de ce que tu as vu en classe, puis propose le bilan sans faire peur.",
+          "avec": "q2e_ozturk",
+          "objectif": "Obtiens que Mme Öztürk prenne rendez-vous pour un bilan d'Elif.",
+          "ouverture": "Bonjour. Je n'ai pas beaucoup de temps, je reprends le travail à 18 h. Il y a un problème avec Elif ?",
+          "coulisses": "Tu es Mme Öztürk, mère d'Elif, aide à domicile. À la maison, Elif lit lentement mais elle lit, et tu l'aides tous les soirs. Au collège, on a traité son grand frère de bête, et tu as peur qu'on colle une étiquette à ta fille. Tu acceptes de prendre rendez-vous si l'enseignant cite des faits précis (les quatre minutes de lecture, les lettres inversées), dit que le bilan sert à savoir comment aider Elif, et t'explique comment faire : en parler au médecin traitant. Tu te fermes si on parle de maladie ou de handicap, si on emploie des mots savants, ou si on te reproche de ne pas assez l'aider.",
+          "reussite": "Mme Öztürk accepte de prendre rendez-vous, chez le médecin ou chez l'orthophoniste, pour un bilan d'Elif. La personne s'est appuyée sur des faits observés en classe, sans parler de maladie ni reprocher quoi que ce soit à la mère.",
+          "tours_max": 5,
+          "conseil": "Commence par un fait vu en classe, comme les quatre minutes de lecture, avant de prononcer le mot « orthophoniste »."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "parents_profs_calcul",
+    "activite": "parents_profs",
+    "titre": "Les soirées de M. Lopes",
+    "contenu": {
+      "version": 1,
+      "accroche": "Un père fait faire trois heures de calcul par soir à son fils. Enzo n'en peut plus.",
+      "situation": "Tu es l'enseignant·e d'Enzo, en CM1. Depuis le livret du premier trimestre, son père, M. Lopes, le fait travailler trois heures de calcul chaque soir. Enzo arrive épuisé et pleure dès qu'il se trompe. M. Lopes a demandé à te voir.",
+      "decor": {
+        "cle": "ecole",
+        "distribution": [
+          { "personnage": "toi", "place": "maitresse" },
+          { "personnage": "q2e_lopes", "place": "parent" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Rassure M. Lopes sur Enzo, puis propose une habitude courte, avec des mots simples.",
+          "avec": "q2e_lopes",
+          "objectif": "Obtiens que M. Lopes passe à un quart d'heure de calcul par jour.",
+          "ouverture": "Bonjour. Je viens pour les maths. Je fais ce que je peux à la maison, mais il n'avance pas. Il faut lui donner plus d'exercices ?",
+          "coulisses": "Tu es M. Lopes, maçon, père d'Enzo. Tu as quitté l'école à seize ans et tu as peur qu'Enzo rate le collège. Tu crois que plus on travaille, plus on progresse. Tu acceptes de réduire si l'enseignant te dit ce qu'Enzo sait déjà faire (il connaît ses tables jusqu'à 5), te propose une habitude précise (un quart d'heure par jour, du calcul mental en jouant, aux courses ou en voiture) et te donne un rôle dans ce plan. Tu te fermes si tu te sens jugé comme un mauvais père, ou si on te parle avec des mots d'école comme « compétences », « remédiation » ou « socle ».",
+          "reussite": "M. Lopes accepte de remplacer les longues soirées par une séance courte et précise, autour d'un quart d'heure par jour ou du calcul mental en jouant. La personne a dit au moins une chose qu'Enzo sait déjà faire et n'a employé aucun mot de jargon scolaire.",
+          "tours_max": 5,
+          "conseil": "Commence par ce qu'Enzo réussit, puis donne une habitude chiffrée : quinze minutes, quel moment, quel jeu."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "mot_juste_ecole_gateau",
+    "activite": "mot_juste_ecole",
+    "titre": "L'atelier gâteau",
+    "contenu": {
+      "version": 1,
+      "accroche": "Préchauffer, incorporer, fariner : ta recette parle comme un chef. La classe a neuf ans.",
+      "situation": "Jeudi, tu animes l'atelier cuisine de la classe de Mme Roussel : un gâteau au yaourt, par groupes de quatre. La recette que tu as trouvée est écrite pour des adultes. Tu la relis pour la dire à voix haute.",
+      "decor": {
+        "cle": "ecole",
+        "distribution": [
+          { "personnage": "toi", "place": "tableau" },
+          { "personnage": "maitresse", "place": "maitresse" }
+        ],
+        "vue": "tableau"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "Pour chaque étape, choisis la phrase qu'un enfant de neuf ans suit sans aide.",
+          "manches": [
+            {
+              "question": "La recette dit « Préchauffer le four ». Que dis-tu à la classe ?",
+              "nombre": 1,
+              "options": [
+                { "texte": "On allume le four maintenant, pour qu'il soit bien chaud quand la pâte sera prête.", "juste": true, "explication": "La phrase dit le geste et pourquoi le faire tout de suite : l'enfant comprend « préchauffer » sans entendre le mot." },
+                { "texte": "On préchauffe le four à 180 degrés.", "juste": false, "explication": "« Préchauffer » est le mot de la recette, et beaucoup d'enfants de neuf ans ne le connaissent pas." },
+                { "texte": "On met le four sur 180.", "juste": false, "explication": "L'enfant sait quoi tourner, mais rien ne lui dit de le faire avant de mélanger." }
+              ]
+            },
+            {
+              "question": "La recette dit « Incorporer les œufs un à un ». Que dis-tu ?",
+              "nombre": 1,
+              "options": [
+                { "texte": "Casse un œuf dans le saladier, mélange bien, puis casse le suivant.", "juste": true, "explication": "Deux gestes dans l'ordre : l'enfant sait quoi faire, et quand passer à l'œuf suivant." },
+                { "texte": "Incorpore les œufs un par un.", "juste": false, "explication": "Tu as gardé le mot difficile : « incorporer » ne dit rien à un enfant de neuf ans." },
+                { "texte": "Ajoute les œufs.", "juste": false, "explication": "L'enfant comprend, et il verse les trois œufs d'un coup." }
+              ]
+            },
+            {
+              "question": "La recette dit « Beurrer et fariner le moule ». Que dis-tu ?",
+              "nombre": 1,
+              "options": [
+                { "texte": "Frotte le moule avec un peu de beurre, puis verse une cuillère de farine et secoue-le.", "juste": true, "explication": "Chaque geste a un verbe que l'enfant connaît : frotter, verser, secouer." },
+                { "texte": "Beurre et farine le moule.", "juste": false, "explication": "Les mots sont plus courts, et ils ne disent toujours pas comment s'y prendre." },
+                { "texte": "Prépare le moule pour la cuisson.", "juste": false, "explication": "La phrase est simple, et elle ne dit aucun geste : l'enfant ne saura pas quoi faire." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "mot_juste_ecole_evacuation",
+    "activite": "mot_juste_ecole",
+    "titre": "L'exercice d'évacuation",
+    "contenu": {
+      "version": 1,
+      "accroche": "Jeudi, l'alarme incendie sonne pour un exercice. La classe doit savoir quoi faire.",
+      "situation": "Tu remplaces Mme Roussel cette semaine, et la directrice a prévu un exercice d'évacuation jeudi matin. Avant, tu expliques à la classe ce qui va se passer. La fiche de consignes de l'école est écrite pour les adultes.",
+      "decor": {
+        "cle": "ecole",
+        "distribution": [
+          { "personnage": "toi", "place": "tableau" }
+        ],
+        "vue": "classe"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "Choisis les mots que la classe comprend et retient du premier coup.",
+          "manches": [
+            {
+              "question": "La fiche dit « Au signal, évacuez dans le calme ». Que dis-tu ?",
+              "nombre": 1,
+              "options": [
+                { "texte": "Quand tu entends la sonnerie, tu te lèves, tu laisses tout et tu me suis en marchant.", "juste": true, "explication": "Chaque action est dite dans l'ordre, avec des verbes simples : l'enfant n'a rien à deviner." },
+                { "texte": "Au signal, on évacue calmement.", "juste": false, "explication": "« Évacuer » et « signal » restent des mots d'adulte pour beaucoup d'enfants de neuf ans." },
+                { "texte": "Quand ça sonne, on sort vite.", "juste": false, "explication": "« Vite » fait courir, et c'est en courant dans un couloir qu'on tombe." }
+              ]
+            },
+            {
+              "question": "La fiche dit « Rejoignez le point de rassemblement ». Que dis-tu ?",
+              "nombre": 1,
+              "options": [
+                { "texte": "On va tous près du portail de la cour, sous le panneau vert, et on se met en rang.", "juste": true, "explication": "Un endroit que l'enfant voit chaque jour, décrit par ce qu'on y voit : il saura y aller seul." },
+                { "texte": "On rejoint le point de rassemblement.", "juste": false, "explication": "Le mot ne dit pas où c'est, et un enfant perdu dans la foule ne saura pas où aller." },
+                { "texte": "On sort dans la cour et on attend.", "juste": false, "explication": "La cour est grande : sans un endroit précis, la classe se disperse." }
+              ]
+            },
+            {
+              "question": "La fiche dit « Ne revenez jamais chercher vos affaires ». Que dis-tu ?",
+              "nombre": 1,
+              "options": [
+                { "texte": "Tu laisses ton cartable et ton manteau. On les reprendra tous ensemble après.", "juste": true, "explication": "L'enfant sait quoi laisser et qu'il retrouvera ses affaires : il n'a plus de raison de faire demi-tour." },
+                { "texte": "Interdiction de retourner chercher ses affaires.", "juste": false, "explication": "La règle est claire, mais un enfant qui tient à sa trousse neuve fera demi-tour s'il croit la perdre." },
+                { "texte": "Les affaires, ce n'est pas important.", "juste": false, "explication": "Pour un enfant, son cartable compte : il ne te croira pas." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "mot_juste_ecole_mairie",
+    "activite": "mot_juste_ecole",
+    "titre": "La visite de la mairie",
+    "contenu": {
+      "version": 1,
+      "accroche": "Conseil municipal, budget, écharpe tricolore : la classe visite la mairie lundi.",
+      "situation": "Lundi, la classe de Mme Roussel visite la mairie. Tu travailles à l'accueil et c'est toi qui guides la visite, de la salle du conseil au bureau du maire. Les élèves ont neuf ans et beaucoup de questions.",
+      "decor": {
+        "cle": "ecole",
+        "distribution": [
+          { "personnage": "toi", "place": "tableau" },
+          { "personnage": "maitresse", "place": "maitresse" }
+        ],
+        "vue": "classe"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "Choisis la réponse qu'un enfant de neuf ans comprend, et qui reste juste.",
+          "manches": [
+            {
+              "question": "Comment dis-tu ce qu'est le conseil municipal ?",
+              "nombre": 1,
+              "options": [
+                { "texte": "Ce sont des personnes élues par les habitants pour décider ensemble de ce qui se fait dans la ville.", "juste": true, "explication": "Elle dit qui ils sont, comment ils sont choisis et ce qu'ils font, avec des mots de tous les jours." },
+                { "texte": "C'est l'assemblée délibérante de la commune.", "juste": false, "explication": "C'est exact, mais « assemblée délibérante » et « commune » sont des mots d'adulte." },
+                { "texte": "Ce sont les gens qui aident le maire.", "juste": false, "explication": "C'est simple, et c'est faux : le conseil vote les grandes décisions de la ville, avec le maire." }
+              ]
+            },
+            {
+              "question": "Un élève demande ce qu'est le budget de la ville.",
+              "nombre": 1,
+              "options": [
+                { "texte": "C'est la liste de tout l'argent que la ville va recevoir, et de ce qu'elle va en faire dans l'année.", "juste": true, "explication": "Recevoir, dépenser, sur une année : l'enfant a tout le budget en une phrase." },
+                { "texte": "C'est l'argent de la mairie.", "juste": false, "explication": "L'enfant imagine une tirelire, alors qu'un budget prévoit à l'avance ce qui sera dépensé." },
+                { "texte": "C'est l'acte qui prévoit et autorise les recettes et les dépenses.", "juste": false, "explication": "La définition est juste, et « recettes » fera penser l'enfant à la cuisine." }
+              ]
+            },
+            {
+              "question": "Une élève demande pourquoi le maire porte une écharpe bleu, blanc, rouge.",
+              "nombre": 1,
+              "options": [
+                { "texte": "Pour qu'on le reconnaisse quand il agit comme maire, par exemple quand il marie deux personnes.", "juste": true, "explication": "Un exemple que les enfants ont déjà vu en photo rend l'écharpe concrète." },
+                { "texte": "C'est l'insigne de sa fonction.", "juste": false, "explication": "C'est vrai, mais « insigne » et « fonction » sont deux mots qu'un enfant ne connaît pas." },
+                { "texte": "Parce que c'est le chef de la ville.", "juste": false, "explication": "L'enfant comprend, et il croit désormais que le maire décide seul." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "mot_juste_ecole_foret",
+    "activite": "mot_juste_ecole",
+    "titre": "La sortie en forêt",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton dépliant parle d'écosystème et d'espèce protégée. Ta classe a neuf ans.",
+      "situation": "Tu es animateur·rice nature, et tu emmènes la classe de Mme Roussel en forêt pour la matinée. Le dépliant du parc est plein de mots savants. Avant de partir, tu prépares ce que tu diras sur le chemin.",
+      "decor": {
+        "cle": "ecole",
+        "distribution": [
+          { "personnage": "toi", "place": "tableau" },
+          { "personnage": "maitresse", "place": "maitresse" }
+        ],
+        "vue": "classe"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "Choisis la réponse qui fait comprendre la forêt à un enfant de neuf ans.",
+          "manches": [
+            {
+              "question": "Devant une souche couverte de champignons, une élève demande à quoi ils servent.",
+              "nombre": 1,
+              "options": [
+                { "texte": "Ils mangent le bois mort, tout doucement, et le changent en terre pour les plantes.", "juste": true, "explication": "L'enfant voit le bois mort devenir de la terre : il comprend leur rôle sans le mot « décomposer »." },
+                { "texte": "Ce sont des décomposeurs.", "juste": false, "explication": "Le mot est juste, et il ne dit rien à un enfant de neuf ans." },
+                { "texte": "Ils poussent là parce que c'est humide.", "juste": false, "explication": "C'est vrai, mais l'élève voulait savoir à quoi ils servent." }
+              ]
+            },
+            {
+              "question": "Le dépliant dit « Le triton crêté est une espèce protégée ». Que dis-tu ?",
+              "nombre": 1,
+              "options": [
+                { "texte": "La loi interdit de l'attraper ou de le déranger, pour qu'il ne disparaisse pas.", "juste": true, "explication": "L'enfant retient la règle et sa raison : on ne le touche pas, pour qu'il en reste." },
+                { "texte": "Il est protégé.", "juste": false, "explication": "L'enfant imagine un garde à côté du triton, et ne sait toujours pas qu'il ne doit pas y toucher." },
+                { "texte": "C'est une espèce menacée, inscrite sur une liste nationale.", "juste": false, "explication": "C'est exact, mais l'enfant ne sait toujours pas ce qu'il a le droit de faire." }
+              ]
+            },
+            {
+              "question": "Un élève demande pourquoi on laisse les feuilles mortes par terre, en forêt.",
+              "nombre": 1,
+              "options": [
+                { "texte": "Elles pourrissent doucement et deviennent de la nourriture pour les arbres.", "juste": true, "explication": "Le mot « nourriture » relie les feuilles aux arbres : l'enfant comprend pourquoi on les laisse." },
+                { "texte": "Elles font partie de l'écosystème.", "juste": false, "explication": "C'est le mot du dépliant, et il n'explique rien à un enfant." },
+                { "texte": "Parce que personne ne passe le balai en forêt.", "juste": false, "explication": "La classe rira, et elle n'aura rien appris sur ce que deviennent les feuilles." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "mot_juste_ecole_harcelement",
+    "activite": "mot_juste_ecole",
+    "titre": "Le mot harcèlement",
+    "contenu": {
+      "version": 1,
+      "accroche": "Un élève est mis à l'écart depuis des semaines. Tu en parles à toute la classe.",
+      "situation": "Tu diriges l'école. En CM1, un élève est mis à l'écart et moqué depuis plusieurs semaines. Avec Mme Roussel, tu as décidé d'en parler à toute la classe, sans nommer personne. Tu choisis tes mots avant d'entrer.",
+      "decor": {
+        "cle": "ecole",
+        "distribution": [
+          { "personnage": "toi", "place": "tableau" },
+          { "personnage": "maitresse", "place": "maitresse" }
+        ],
+        "vue": "classe"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "Choisis les mots qu'un enfant de neuf ans comprend et qui l'aident à agir.",
+          "manches": [
+            {
+              "question": "Comment dis-tu ce qu'est le harcèlement ?",
+              "nombre": 1,
+              "options": [
+                { "texte": "C'est quand on s'en prend au même enfant, encore et encore : moqueries, coups, ou le laisser toujours seul.", "juste": true, "explication": "Tout y est : le même enfant, la répétition, et les formes que ça prend." },
+                { "texte": "C'est quand on est méchant avec quelqu'un.", "juste": false, "explication": "C'est trop large : une dispute d'un jour n'est pas du harcèlement, c'est la répétition qui compte." },
+                { "texte": "C'est une violence répétée, physique ou psychologique.", "juste": false, "explication": "La définition est juste, mais « psychologique » n'est pas un mot de CM1." }
+              ]
+            },
+            {
+              "question": "Un élève demande ce qu'il doit faire s'il voit ça dans la cour.",
+              "nombre": 1,
+              "options": [
+                { "texte": "Tu vas tout de suite voir un adulte de l'école et tu lui racontes ce que tu as vu.", "juste": true, "explication": "L'enfant sait à qui parler et quoi dire, et c'est ce geste qui protège la victime." },
+                { "texte": "Tu t'interposes pour défendre ton camarade.", "juste": false, "explication": "C'est courageux, mais à neuf ans, on peut être frappé à son tour : un adulte doit venir d'abord." },
+                { "texte": "Tu attends de voir si ça recommence.", "juste": false, "explication": "Attendre laisse la victime seule un jour de plus : on prévient dès la première fois." }
+              ]
+            },
+            {
+              "question": "Une élève demande pourquoi toute la classe est concernée.",
+              "nombre": 1,
+              "options": [
+                { "texte": "Parce que ceux qui regardent et qui rient comptent aussi. Quand plus personne ne rit, ça s'arrête souvent.", "juste": true, "explication": "Chaque enfant comprend qu'il a un rôle, même s'il n'a rien fait." },
+                { "texte": "Parce que tout le monde doit connaître le règlement.", "juste": false, "explication": "C'est vrai, et l'enfant n'y voit pas ce qu'il peut faire, lui." },
+                { "texte": "Parce qu'on ne sait pas qui a commencé.", "juste": false, "explication": "La phrase rend tout le monde suspect, et la classe se ferme." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "ton_ecole_recre",
+    "activite": "ton_ecole",
+    "titre": "Le retour de récré",
+    "contenu": {
+      "version": 1,
+      "accroche": "Vingt-six élèves rentrent de la récré, essoufflés et bruyants. Il te faut le silence.",
+      "situation": "Tu débutes comme enseignant·e de CM1, dans l'école de Mme Roussel. Le retour de récréation est ton moment le plus difficile : vingt-six élèves rentrent essoufflés, et le silence ne vient pas. Demain, tu essaies autrement.",
+      "decor": {
+        "cle": "ecole",
+        "distribution": [
+          { "personnage": "maitresse", "place": "tableau" },
+          { "personnage": "toi", "place": "parent" }
+        ],
+        "vue": "classe"
+      },
+      "etapes": [
+        {
+          "mecanique": "ecouter_ton",
+          "consigne": "Écoute chaque version, puis choisis celle que la classe suit.",
+          "manches": [
+            {
+              "par": "maitresse",
+              "phrase": "On s'assoit, on sort le cahier rouge. Je compte jusqu'à trois.",
+              "question": "Laquelle ramène le calme ?",
+              "versions": [
+                { "ton": "Voix forte et aiguë, débit rapide, agacée, presque criée, sans aucune pause.", "juste": false, "explication": "Crier par-dessus le bruit ajoute du bruit : la classe monte d'un cran pour se faire entendre." },
+                { "ton": "Voix grave et posée, volume moyen, débit lent, une pause nette après « On s'assoit » et avant « Je compte ».", "juste": true, "explication": "Une voix plus basse et plus lente que la classe oblige à se taire pour l'entendre." },
+                { "ton": "Voix douce et hésitante, l'intonation monte à la fin de chaque phrase, comme une question.", "juste": false, "explication": "Dite comme une question, la consigne devient une proposition, et la classe la discute." }
+              ]
+            },
+            {
+              "par": "maitresse",
+              "phrase": "Je vois des tables prêtes au fond. Merci, Adèle et Rayan.",
+              "question": "Laquelle donne envie aux autres de suivre ?",
+              "versions": [
+                { "ton": "Voix ironique et appuyée, un soupir avant « Merci », comme un reproche adressé aux autres.", "juste": false, "explication": "L'ironie vise ceux qui ne sont pas prêts : ils se braquent au lieu de suivre." },
+                { "ton": "Voix plate et monotone, débit rapide, comme une liste lue sans regarder personne.", "juste": false, "explication": "Un merci récité ne félicite personne, et les autres n'ont aucune raison de s'y mettre." },
+                { "ton": "Voix chaleureuse et sincère, un sourire dans la voix, débit tranquille, les deux prénoms bien détachés.", "juste": true, "explication": "Un merci sincère, avec les prénoms, montre aux autres ce qui est attendu, et ils veulent leur tour." }
+              ]
+            },
+            {
+              "par": "maitresse",
+              "phrase": "Chut. Ceux qui m'entendent posent un doigt sur la bouche.",
+              "question": "Laquelle fait baisser le bruit le plus vite ?",
+              "versions": [
+                { "ton": "Voix forte et claire, débit normal, comme une annonce dans un couloir.", "juste": false, "explication": "À voix forte, tout le monde entend sans effort, et personne n'a besoin de se taire." },
+                { "ton": "Voix aiguë et pressée, un « chut » appuyé et agacé, répété deux fois.", "juste": false, "explication": "Un « chut » agacé fait un bruit de plus, et la classe l'imite en riant." },
+                { "ton": "Presque chuchoté, très lent, calme et un peu mystérieux, une longue pause après « Chut ».", "juste": true, "explication": "Le chuchotement oblige à se taire pour entendre, et ceux qui entendent font taire les autres." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "ton_ecole_evaluation",
+    "activite": "ton_ecole",
+    "titre": "La consigne de l'évaluation",
+    "contenu": {
+      "version": 1,
+      "accroche": "L'évaluation de maths commence. Trois élèves ont déjà le ventre noué.",
+      "situation": "Demain matin, Mme Roussel est en réunion et tu surveilles l'évaluation de maths de sa classe. Elle t'a prévenu·e : trois élèves paniquent dès qu'ils voient une feuille de contrôle. C'est toi qui donnes les consignes.",
+      "decor": {
+        "cle": "ecole",
+        "distribution": [
+          { "personnage": "maitresse", "place": "tableau" },
+          { "personnage": "toi", "place": "parent" }
+        ],
+        "vue": "classe"
+      },
+      "etapes": [
+        {
+          "mecanique": "ecouter_ton",
+          "consigne": "Écoute chaque version, puis choisis celle qui aide la classe à réussir.",
+          "manches": [
+            {
+              "par": "maitresse",
+              "phrase": "Vous avez vingt minutes. Lisez chaque question jusqu'au bout avant d'écrire.",
+              "question": "Laquelle aide la classe à bien démarrer ?",
+              "versions": [
+                { "ton": "Débit très rapide, voix tendue et sèche, les mots enchaînés comme si le temps pressait déjà.", "juste": false, "explication": "La précipitation se transmet : les élèves partent vite et sautent la fin des questions." },
+                { "ton": "Débit lent et régulier, voix calme et claire, une courte pause avant « vingt minutes » et avant « jusqu'au bout ».", "juste": true, "explication": "Le débit lent rassure, et les pauses font ressortir les deux choses à retenir : le temps et la lecture." },
+                { "ton": "Voix grave et sévère, lente, chaque mot martelé comme un avertissement.", "juste": false, "explication": "Un ton menaçant fait de la consigne un danger, et les élèves anxieux se bloquent." }
+              ]
+            },
+            {
+              "par": "maitresse",
+              "phrase": "Si une question vous bloque, passez à la suivante. Vous y reviendrez à la fin.",
+              "question": "Laquelle rassure les élèves qui paniquent ?",
+              "versions": [
+                { "ton": "Voix douce et chaleureuse, débit posé, un léger sourire dans la voix, une pause après « passez à la suivante ».", "juste": true, "explication": "La chaleur dit à l'élève bloqué que c'est normal, et la pause lui laisse le temps d'entendre la solution." },
+                { "ton": "Voix plate et monotone, débit moyen, sans aucune variation, comme un règlement lu à voix haute.", "juste": false, "explication": "Récitée, la phrase passe inaperçue, et l'élève qui panique ne l'entend pas comme une permission." },
+                { "ton": "Voix très enjouée et forte, exagérée, comme pour annoncer un jeu.", "juste": false, "explication": "Trop d'entrain sonne faux pour un élève inquiet, et il ne croit pas ce qu'on lui dit." }
+              ]
+            },
+            {
+              "par": "maitresse",
+              "phrase": "Il reste cinq minutes. Relisez votre dernière réponse.",
+              "question": "Laquelle annonce le temps sans affoler la classe ?",
+              "versions": [
+                { "ton": "Voix forte et pressante, accent appuyé sur « cinq », débit qui accélère.", "juste": false, "explication": "Appuyer sur le chiffre en fait une alarme, et les élèves bâclent leur fin." },
+                { "ton": "Voix chuchotée, très lente, presque inaudible.", "juste": false, "explication": "Trop bas, la moitié de la classe n'entend pas, et l'autre moitié lève la tête pour demander." },
+                { "ton": "Voix calme, volume moyen, débit normal, ton neutre et informatif, une pause après « cinq minutes ».", "juste": true, "explication": "Une information donnée calmement reste une information : la classe s'organise au lieu de s'affoler." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "ton_ecole_sortie",
+    "activite": "ton_ecole",
+    "titre": "La sortie annulée",
+    "contenu": {
+      "version": 1,
+      "accroche": "La sortie au zoo est annulée. Deux classes l'attendaient depuis un mois.",
+      "situation": "Tu enseignes en CM1, dans la classe voisine de celle de Mme Roussel. Le car qui devait emmener vos deux classes au zoo demain ne viendra pas, et la sortie est reportée au 12 juin. Tu l'annonces à tes élèves au retour de la cantine.",
+      "decor": {
+        "cle": "ecole",
+        "distribution": [
+          { "personnage": "maitresse", "place": "tableau" },
+          { "personnage": "toi", "place": "parent" }
+        ],
+        "vue": "classe"
+      },
+      "etapes": [
+        {
+          "mecanique": "ecouter_ton",
+          "consigne": "Écoute chaque version, puis choisis celle qui fait passer la nouvelle.",
+          "manches": [
+            {
+              "par": "maitresse",
+              "phrase": "J'ai une mauvaise nouvelle. La sortie au zoo de demain est annulée.",
+              "question": "Laquelle annonce la nouvelle sans faire monter la déception ?",
+              "versions": [
+                { "ton": "Voix très triste et traînante, longs soupirs, débit lent, comme pour une catastrophe.", "juste": false, "explication": "Ton chagrin donne l'ampleur de la nouvelle : la classe en fait un drame avec toi." },
+                { "ton": "Voix claire et calme, débit posé, franche, sans aucune dramatisation, une courte pause après « nouvelle ».", "juste": true, "explication": "Dite simplement, la nouvelle reste une nouvelle : la classe est déçue, mais elle écoute la suite." },
+                { "ton": "Voix rapide et basse, marmonnée, la fin des mots avalée, comme pressée d'en finir.", "juste": false, "explication": "Marmonnée, la nouvelle sonne comme une faute qu'on cache, et les questions fusent." }
+              ]
+            },
+            {
+              "par": "maitresse",
+              "phrase": "Le car ne peut pas venir demain. Je l'ai appris ce midi, comme vous.",
+              "question": "Laquelle évite que la classe cherche un coupable ?",
+              "versions": [
+                { "ton": "Voix sur la défensive, un peu trop forte, débit rapide, comme pour se justifier.", "juste": false, "explication": "Se justifier laisse croire qu'on a quelque chose à se reprocher, et la classe cherche à qui en vouloir." },
+                { "ton": "Voix ironique et lasse, avec un petit rire, comme si c'était une habitude.", "juste": false, "explication": "Le petit rire dit que l'adulte s'en moque, et la déception de la classe tourne à la colère." },
+                { "ton": "Voix posée et sincère, débit normal, ton de confidence, une pause avant « comme vous ».", "juste": true, "explication": "Le ton de confidence met l'adulte du côté de la classe, et personne ne cherche de coupable." }
+              ]
+            },
+            {
+              "par": "maitresse",
+              "phrase": "On ira le 12 juin. Et ce jour-là, on restera pour le repas des girafes.",
+              "question": "Laquelle redonne envie à la classe ?",
+              "versions": [
+                { "ton": "Énergie qui monte, voix plus vive et souriante, débit qui accélère un peu, une pause avant « des girafes ».", "juste": true, "explication": "L'énergie qui monte sur la bonne nouvelle fait passer la classe de la déception à l'attente." },
+                { "ton": "La même voix calme et neutre que pour la mauvaise nouvelle, sans aucun changement.", "juste": false, "explication": "Sans changement de ton, la bonne nouvelle passe inaperçue derrière la mauvaise." },
+                { "ton": "Voix très forte, presque criée, surexcitée, débit précipité.", "juste": false, "explication": "Crier la bonne nouvelle déclenche des cris en retour, et la date du 12 juin se perd dans le bruit." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "ton_ecole_lecture",
+    "activite": "ton_ecole",
+    "titre": "Lina lit à voix haute",
+    "contenu": {
+      "version": 1,
+      "accroche": "Lina bloque sur un mot devant toute la classe. Deux élèves pouffent.",
+      "situation": "Le vendredi, tu viens en bénévole écouter lire les élèves de Mme Roussel. Lina lit son passage devant la classe et bloque sur « chrysanthème ». Deux élèves pouffent de rire. Lina ne lève plus les yeux de son livre.",
+      "decor": {
+        "cle": "ecole",
+        "distribution": [
+          { "personnage": "maitresse", "place": "maitresse" },
+          { "personnage": "toi", "place": "parent" }
+        ],
+        "vue": "classe"
+      },
+      "etapes": [
+        {
+          "mecanique": "ecouter_ton",
+          "consigne": "Écoute chaque version, puis choisis celle qui aide Lina.",
+          "manches": [
+            {
+              "par": "maitresse",
+              "phrase": "Prends ton temps, Lina. On t'attend.",
+              "question": "Laquelle aide Lina à continuer ?",
+              "versions": [
+                { "ton": "Voix impatiente, débit rapide, un soupir à la fin, comme un adulte pressé.", "juste": false, "explication": "Le soupir dit le contraire des mots : Lina entend qu'on s'impatiente, et elle bloque encore plus." },
+                { "ton": "Voix douce et basse, débit lent, chaleureuse, une pause après « Lina ».", "juste": true, "explication": "Une voix lente et douce donne à Lina le temps qu'elle n'osait pas prendre." },
+                { "ton": "Voix forte et apitoyée, très appuyée, pour que toute la classe entende.", "juste": false, "explication": "La pitié à voix haute met Lina encore plus en vue, au moment où elle voudrait disparaître." }
+              ]
+            },
+            {
+              "par": "maitresse",
+              "phrase": "Noé, Sacha, chacun ici a le droit de chercher un mot.",
+              "question": "Laquelle arrête les rires sans humilier personne ?",
+              "versions": [
+                { "ton": "Voix ferme et calme, volume moyen, débit lent, sans colère, les deux prénoms bien détachés.", "juste": true, "explication": "Le calme et la fermeté posent la règle sans faire de Noé et Sacha des victimes à leur tour." },
+                { "ton": "Voix forte, sèche et en colère, comme une punition devant tout le monde.", "juste": false, "explication": "La colère en public humilie à son tour, et la classe retient l'incident plus que la règle." },
+                { "ton": "Voix amusée, avec un petit rire complice.", "juste": false, "explication": "Le rire complice approuve les moqueries, et Lina comprend que les adultes rient d'elle aussi." }
+              ]
+            },
+            {
+              "par": "maitresse",
+              "phrase": "Chry-san-thè-me. C'est un mot difficile, même pour les grands. Tu reprends la phrase ?",
+              "question": "Laquelle donne envie à Lina de reprendre ?",
+              "versions": [
+                { "ton": "Voix professorale et monotone, comme une correction au tableau.", "juste": false, "explication": "Dit comme une correction, le mot devient une faute, et Lina relit avec la peur de se tromper." },
+                { "ton": "Voix rapide et légère, sans pause entre les syllabes, comme si rien ne s'était passé.", "juste": false, "explication": "Trop vite, Lina n'a pas entendu les syllabes, et elle bloquera au même endroit." },
+                { "ton": "Voix claire et encourageante, syllabes posées lentement, une petite montée enthousiaste sur la question finale.", "juste": true, "explication": "Découper le mot lentement l'aide à le dire, et la question finale lui rend la parole." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "ton_ecole_enquete",
+    "activite": "ton_ecole",
+    "titre": "Le jeu de l'enquête",
+    "contenu": {
+      "version": 1,
+      "accroche": "Il est 16 h 30, la classe est fatiguée, et tu lances un jeu d'enquête.",
+      "situation": "Tu animes l'atelier théâtre du mardi soir, dans la classe de Mme Roussel. Il est 16 h 30 et les élèves sont fatigués. Tu lances un jeu : chacun devient enquêteur pour retrouver la boîte à craies, qui a disparu.",
+      "decor": {
+        "cle": "ecole",
+        "distribution": [
+          { "personnage": "maitresse", "place": "tableau" },
+          { "personnage": "toi", "place": "parent" }
+        ],
+        "vue": "classe"
+      },
+      "etapes": [
+        {
+          "mecanique": "ecouter_ton",
+          "consigne": "Écoute chaque version, puis choisis celle qui fait jouer la classe.",
+          "manches": [
+            {
+              "par": "maitresse",
+              "phrase": "Ce soir, vous êtes des enquêteurs. Quelqu'un a volé la boîte à craies du tableau.",
+              "question": "Laquelle donne envie de jouer ?",
+              "versions": [
+                { "ton": "Voix neutre et monotone, débit régulier, comme une consigne d'exercice lue dans un manuel.", "juste": false, "explication": "Lue comme une consigne, l'histoire n'a pas commencé, et la fatigue reste." },
+                { "ton": "Voix très forte et surexcitée, débit précipité, sans aucune pause.", "juste": false, "explication": "La classe s'excite avec toi, et personne n'a entendu l'histoire." },
+                { "ton": "Voix vive et mystérieuse, débit varié, plus basse sur « Quelqu'un », une longue pause avant « volé ».", "juste": true, "explication": "Le mystère et la pause créent une attente : la classe se penche pour connaître la suite." }
+              ]
+            },
+            {
+              "par": "maitresse",
+              "phrase": "Premier indice : une trace de craie, juste à côté de la porte.",
+              "question": "Laquelle fait chercher la classe en silence ?",
+              "versions": [
+                { "ton": "Presque chuchoté, lent, complice, une pause après « indice ».", "juste": true, "explication": "Le chuchotement fait du silence une partie du jeu : pour entendre l'indice, il faut se taire." },
+                { "ton": "Voix forte et joyeuse, comme une annonce au micro.", "juste": false, "explication": "Annoncé fort, l'indice met tout le monde debout, et la recherche tourne à la cohue." },
+                { "ton": "Voix rapide et affairée, la fin de la phrase avalée.", "juste": false, "explication": "La moitié de la classe n'a pas entendu où chercher, et les questions couvrent la suite." }
+              ]
+            },
+            {
+              "par": "maitresse",
+              "phrase": "Bravo, vous avez trouvé le coupable. Mardi prochain, une nouvelle enquête vous attend.",
+              "question": "Laquelle donne envie de revenir ?",
+              "versions": [
+                { "ton": "Voix plate et fatiguée, débit lent, comme pressée de ranger.", "juste": false, "explication": "Une fin sans énergie dit que le jeu était une corvée, même pour l'adulte." },
+                { "ton": "Voix chaleureuse et fière, débit posé, puis une touche de mystère sur la dernière phrase.", "juste": true, "explication": "La fierté récompense, et le mystère final laisse une question ouverte jusqu'à mardi." },
+                { "ton": "Voix forte et emballée, « Bravo » presque crié, débit très rapide.", "juste": false, "explication": "L'emballement relance l'agitation au moment où les parents arrivent, et la dernière phrase se perd." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "reclamation_cuisson",
+    "activite": "reclamation",
+    "titre": "L'entrecôte trop cuite",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu as demandé ton entrecôte saignante. Elle arrive cuite à cœur.",
+      "situation": "Tu déjeunes chez Rossi avec une amie qui n'a qu'une heure de pause. Tu as commandé l'entrecôte saignante, et la serveuse l'a noté. Elle arrive grise jusqu'au centre. M. Rossi passe entre les tables.",
+      "decor": {
+        "cle": "restaurant",
+        "distribution": [
+          { "personnage": "toi", "place": "convive" },
+          { "personnage": "patron_resto", "place": "patron" }
+        ],
+        "vue": "table"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Dis précisément ce qui ne va pas, calmement, puis demande ce que tu veux.",
+          "avec": "patron_resto",
+          "objectif": "Obtiens une nouvelle entrecôte saignante, servie rapidement.",
+          "ouverture": "Alors, tout se passe bien à cette table ? L'entrecôte, c'est notre fierté, vous savez.",
+          "coulisses": "Tu es M. Rossi, patron du restaurant. L'entrecôte, c'est ta fierté. Si on te dit que la viande est mauvaise ou immangeable, tu te vexes et tu défends ta cuisine. Si on te dit calmement et précisément qu'elle était commandée saignante et qu'elle est arrivée cuite à cœur, tu vérifies le bon de commande, tu reconnais l'erreur de la cuisine et tu proposes d'en refaire une. Tu annonces d'abord vingt minutes ; si la personne explique que son amie doit repartir et demande plus vite, tu la fais passer en priorité, dix minutes. Tu te fermes si on menace de laisser un mauvais avis.",
+          "reussite": "M. Rossi s'engage à servir une nouvelle entrecôte saignante, en priorité ou dans un délai court. La personne a dit clairement la cuisson commandée et la cuisson servie, sans dénigrer la cuisine ni menacer.",
+          "tours_max": 5,
+          "conseil": "Donne les deux faits : « commandée saignante, servie cuite à cœur ». Puis dis ce que tu veux."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "reclamation_lardons",
+    "activite": "reclamation",
+    "titre": "La salade aux lardons",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu ne manges pas de viande. Ta salade arrive couverte de lardons.",
+      "situation": "Tu as dit à Bilal, qui sert ta table, que tu ne manges pas de viande, et il t'a conseillé la salade du chef. Elle arrive couverte de lardons, que la carte ne mentionne pas. Bilal s'en rend compte en même temps que toi.",
+      "decor": {
+        "cle": "restaurant",
+        "distribution": [
+          { "personnage": "toi", "place": "convive" },
+          { "personnage": "q2e_bilal", "place": "serveur" },
+          { "personnage": "patron_resto", "place": "patron" }
+        ],
+        "vue": "serveur"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Explique pourquoi les retirer ne suffit pas, sans accabler Bilal.",
+          "avec": "q2e_bilal",
+          "objectif": "Obtiens une nouvelle salade, préparée sans viande.",
+          "ouverture": "Oh, désolé, je n'avais pas vu les lardons. Je vous les enlève en cuisine, ça prend deux minutes ?",
+          "coulisses": "Tu es Bilal, 22 ans, serveur depuis trois mois. Tu as oublié que la salade du chef a des lardons, et tu as peur que M. Rossi te le reproche, parce que refaire une salade coûte. Tu proposes d'abord de retirer les lardons. Tu acceptes de faire refaire une salade si la personne explique calmement que les retirer ne suffit pas (le gras et le goût restent sur la salade) et dit clairement ce qu'elle veut. Tu te détends si elle ne te met pas en faute. Tu te fermes et tu appelles M. Rossi si on t'humilie ou si on parle fort.",
+          "reussite": "Bilal accepte de faire préparer une nouvelle salade sans lardons ni viande. La personne a dit pourquoi les retirer ne suffisait pas, sans humilier Bilal ni hausser le ton.",
+          "tours_max": 5,
+          "conseil": "Dis ce que tu veux en une phrase : « Une nouvelle salade, sans viande. » Puis dis pourquoi."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "reclamation_formule",
+    "activite": "reclamation",
+    "titre": "La formule du midi",
+    "contenu": {
+      "version": 1,
+      "accroche": "L'ardoise annonce la formule à 19 €. L'addition dit 27 €.",
+      "situation": "Tu as pris la formule du midi, entrée et plat à 19 €, écrite sur l'ardoise. L'addition compte l'entrée et le plat à la carte : 27 €. Le ticket de commande, posé sur ta table, indique 13 h 50. M. Rossi vient encaisser.",
+      "decor": {
+        "cle": "restaurant",
+        "distribution": [
+          { "personnage": "toi", "place": "convive" },
+          { "personnage": "patron_resto", "place": "patron" }
+        ],
+        "vue": "table"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Appuie-toi sur l'heure de ta commande pour faire corriger l'addition, calmement.",
+          "avec": "patron_resto",
+          "objectif": "Obtiens que l'addition soit corrigée à 19 €.",
+          "ouverture": "C'est pour régler ? La formule s'arrête à 14 h, c'est écrit sur l'ardoise, alors je vous ai compté la carte.",
+          "coulisses": "Tu es M. Rossi. Ta formule du midi est servie jusqu'à 14 h, et tu as compté la carte parce que le plat est sorti de cuisine à 14 h 15. Tu crois être dans ton droit. Tu corriges l'addition à 19 € si la personne montre calmement que la commande a été passée à 13 h 50, comme l'indique le ticket, et que l'attente n'est pas de son fait. Tu offres alors le café si elle est restée aimable. Tu te fermes si on t'accuse de voler les clients ou si on menace de te dénoncer.",
+          "reussite": "M. Rossi corrige l'addition au prix de la formule, 19 €. La personne s'est appuyée sur l'heure de la commande, 13 h 50, sans accuser M. Rossi de malhonnêteté.",
+          "tours_max": 5,
+          "conseil": "Commence par l'heure du ticket : « Commandé à 13 h 50, avant la fin de la formule. »"
+        }
+      ]
+    }
+  },
+  {
+    "cle": "reclamation_oubli",
+    "activite": "reclamation",
+    "titre": "Le plat oublié",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tes cinq amis ont fini leur plat. Le tien n'est jamais arrivé.",
+      "situation": "Vous êtes six chez Rossi pour les trente ans de Romane. Les plats sont arrivés il y a vingt minutes, sauf le tien, et tes amis ont fini. Toute la table t'attend pour commander le dessert. M. Rossi arrive avec un grand sourire.",
+      "decor": {
+        "cle": "restaurant",
+        "distribution": [
+          { "personnage": "toi", "place": "convive" },
+          { "personnage": "patron_resto", "place": "patron" }
+        ],
+        "vue": "table"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Reste calme devant la table. Propose une réparation juste et obtiens-la.",
+          "avec": "patron_resto",
+          "objectif": "Obtiens que ton plat oublié ne soit pas sur l'addition.",
+          "ouverture": "Alors, ce dessert ? Je vous offre les cafés pour fêter l'anniversaire !",
+          "coulisses": "Tu es M. Rossi. Tu ne sais pas qu'un plat a été oublié : le bon s'est perdu en cuisine. Quand on te le dit, tu t'excuses et tu proposes de le faire tout de suite, en quinze minutes. Si la personne explique calmement que la table a fini et ne veut plus attendre, et propose de ne pas payer ce plat, tu acceptes de le retirer de l'addition, et tu offres un dessert de plus si elle reste aimable devant ses amis. Tu te braques si on te fait une scène devant la table, si on parle d'avis en ligne, ou si on exige que tout le repas soit offert.",
+          "reussite": "M. Rossi accepte que le plat oublié ne soit pas facturé. La personne a dit le fait (son plat jamais arrivé, vingt minutes après les autres), a proposé une réparation raisonnable, et n'a ni fait de scène ni menacé.",
+          "tours_max": 5,
+          "conseil": "Dis le fait, puis la réparation que tu veux : « Mon plat n'est jamais arrivé, je préfère ne pas le payer. »"
+        }
+      ]
+    }
+  },
+  {
+    "cle": "diner_affaires_cafe",
+    "activite": "diner_affaires",
+    "titre": "Le café de Mme Perret",
+    "contenu": {
+      "version": 1,
+      "accroche": "Mme Perret dirige douze cafés. Ce dîner peut faire d'elle ta plus grosse cliente.",
+      "situation": "Tu vends le café d'une petite torréfaction. Mme Perret, qui dirige douze cafés dans la région, a accepté de dîner avec toi chez Rossi. Ton café coûte 20 % plus cher que celui de son fournisseur actuel, et elle le sait.",
+      "decor": {
+        "cle": "restaurant",
+        "distribution": [
+          { "personnage": "toi", "place": "convive" },
+          { "personnage": "q2e_kessler", "place": "face" },
+          { "personnage": "patron_resto", "place": "patron" }
+        ],
+        "vue": "table"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds à Mme Perret sans détour, comme on parle à table.",
+          "par": "q2e_kessler",
+          "questions": [
+            {
+              "texte": "Avant de parler café : comment on arrive dans une torréfaction, vous ?",
+              "attendu": [
+                { "cle": "parcours", "description": "La personne raconte en quelques phrases le parcours personnel qui l'a menée à ce métier." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Raconte un moment précis de ton parcours en trois phrases, puis laisse-la rebondir."
+            },
+            {
+              "texte": "Mon fournisseur me livre en deux jours, sans histoire. Pourquoi changer ?",
+              "attendu": [
+                { "cle": "avantage", "description": "Elle donne un avantage concret de son café pour les cafés de Mme Perret : goût, fraîcheur, service." },
+                { "cle": "preuve", "description": "Elle appuie cet avantage sur un fait : une date de torréfaction, un client, un chiffre." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Donne un avantage, puis le fait qui le prouve : une date, un client, un chiffre."
+            },
+            {
+              "texte": "Votre café coûte 20 % plus cher. Qu'est-ce que j'y gagne ?",
+              "attendu": [
+                { "cle": "valeur", "description": "Elle relie le prix à ce que Mme Perret y gagne : clients fidèles, tasse mieux vendue." },
+                { "cle": "tasse", "description": "Elle ramène le surcoût à un ordre de grandeur parlant, par exemple quelques centimes par tasse." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Ramène le prix à la tasse : quelques centimes de plus, sur une tasse vendue plusieurs euros."
+            },
+            {
+              "texte": "Entre nous, vous pensez quoi de la Maison Dubreuil ? Ils disent que vous êtes trop petits.",
+              "attendu": [
+                { "cle": "courtois", "description": "Elle ne dénigre pas le concurrent et ramène la conversation vers ce que sa torréfaction fait bien." }
+              ],
+              "duree_max_s": 40,
+              "conseil": "Ne critique jamais un concurrent à table. Parle de ce que tu fais bien, toi."
+            },
+            {
+              "texte": "Admettons que je fasse un essai dans un de mes cafés. Ça se passe comment ?",
+              "attendu": [
+                { "cle": "essai", "description": "Elle propose un essai concret : un café, une durée, une date, ou ce qu'elle apporte pour le lancer." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Propose un essai précis : un café, un mois, une date de début."
+            }
+          ],
+          "minimum": 4
+        }
+      ]
+    }
+  },
+  {
+    "cle": "diner_affaires_libraire",
+    "activite": "diner_affaires",
+    "titre": "Le libraire de Montréal",
+    "contenu": {
+      "version": 1,
+      "accroche": "Un libraire québécois découvre la ville et tes bandes dessinées, entre deux plats.",
+      "situation": "Tu travailles pour une petite maison d'édition de bandes dessinées. M. Tremblay, qui dirige huit librairies au Québec, passe deux jours en ville, et tu l'as invité à dîner chez Rossi. Il veut découvrir la ville autant que ton catalogue.",
+      "decor": {
+        "cle": "restaurant",
+        "distribution": [
+          { "personnage": "toi", "place": "convive" },
+          { "personnage": "q2e_tremblay", "place": "face" },
+          { "personnage": "patron_resto", "place": "patron" }
+        ],
+        "vue": "table"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds avec des exemples précis, en gardant le ton d'un dîner.",
+          "par": "q2e_tremblay",
+          "questions": [
+            {
+              "texte": "C'est ma première fois ici. Qu'est-ce que je dois voir demain matin, avant mon train ?",
+              "attendu": [
+                { "cle": "lieu", "description": "La personne recommande un lieu ou une activité précise, et dit ce qui le rend intéressant." }
+              ],
+              "duree_max_s": 40,
+              "conseil": "Recommande un seul endroit, et dis pourquoi tu l'aimes, toi."
+            },
+            {
+              "texte": "Votre maison publie combien de titres par année, et pour quels lecteurs ?",
+              "attendu": [
+                { "cle": "chiffre", "description": "Elle donne un nombre de titres publiés par an." },
+                { "cle": "lecteurs", "description": "Elle décrit les lecteurs visés : âge, goûts, genre d'histoires." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Commence par le chiffre, puis décris un lecteur type en une phrase."
+            },
+            {
+              "texte": "Si je ne devais prendre qu'un seul album pour mes libraires, ce serait lequel, et pourquoi ?",
+              "attendu": [
+                { "cle": "album", "description": "Elle cite un album précis et le résume en une ou deux phrases." },
+                { "cle": "raison", "description": "Elle dit pourquoi cet album plairait aux libraires ou aux lecteurs québécois." }
+              ],
+              "duree_max_s": 50,
+              "conseil": "Choisis un seul album et raconte-le comme à un ami, en trente secondes."
+            },
+            {
+              "texte": "Honnêtement, la bande dessinée française, elle ne se vend pas un peu moins qu'avant ?",
+              "attendu": [
+                { "cle": "nuance", "description": "Elle répond sans se braquer ni inventer de chiffre, et parle de ce qui se vend bien chez elle." }
+              ],
+              "duree_max_s": 40,
+              "conseil": "Ne te défends pas. Dis ce que tu observes, puis ce qui marche dans ton catalogue."
+            },
+            {
+              "texte": "Et vous, qu'est-ce que vous pouvez faire pour mes libraires, si je prends vos titres ?",
+              "attendu": [
+                { "cle": "soutien", "description": "Elle propose un soutien concret : venue d'un auteur, affiches, exemplaires de lecture, conditions." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Propose une chose précise, comme la venue d'un auteur dans ses librairies au printemps."
+            }
+          ],
+          "minimum": 4
+        }
+      ]
+    }
+  },
+  {
+    "cle": "diner_affaires_directrice",
+    "activite": "diner_affaires",
+    "titre": "La nouvelle directrice",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ta nouvelle directrice s'assoit en face de toi au dîner d'équipe.",
+      "situation": "Hélène Lebrun dirige ton agence de voyages depuis lundi. Pour faire connaissance, elle invite l'équipe à dîner chez Rossi et s'assoit en face de toi. Tu travailles à l'agence depuis quatre ans.",
+      "decor": {
+        "cle": "restaurant",
+        "distribution": [
+          { "personnage": "toi", "place": "convive" },
+          { "personnage": "q2e_vasseur", "place": "face" },
+          { "personnage": "patron_resto", "place": "patron" }
+        ],
+        "vue": "table"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds franchement, avec des exemples, comme on parle à table.",
+          "par": "q2e_vasseur",
+          "questions": [
+            {
+              "texte": "Vous êtes là depuis quatre ans. Qu'est-ce qui vous fait rester ?",
+              "attendu": [
+                { "cle": "raison", "description": "La personne donne une raison précise et personnelle de rester : des clients, l'équipe, un voyage." }
+              ],
+              "duree_max_s": 40,
+              "conseil": "Donne une raison vraie et précise, avec un exemple récent."
+            },
+            {
+              "texte": "Qu'est-ce qui marche bien ici, et que je ne dois surtout pas casser ?",
+              "attendu": [
+                { "cle": "pratique", "description": "Elle cite une habitude précise de l'agence qui fonctionne bien." },
+                { "cle": "effet", "description": "Elle dit ce que cette habitude apporte aux clients ou à l'équipe." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Cite une habitude précise de l'équipe, et ce qu'elle apporte aux clients."
+            },
+            {
+              "texte": "Et si vous pouviez changer une seule chose dès demain matin ?",
+              "attendu": [
+                { "cle": "changement", "description": "Elle propose un changement précis et réaliste, lié au travail de l'agence." },
+                { "cle": "gain", "description": "Elle dit ce que ce changement améliorerait, pour les clients ou pour l'équipe." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Une seule chose, précise, et ce qu'elle changerait pour les clients."
+            },
+            {
+              "texte": "Entre nous, il y a quelqu'un dans l'équipe qui pose problème ?",
+              "attendu": [
+                { "cle": "loyal", "description": "Elle ne nomme et n'accable aucun collègue, et parle d'organisation plutôt que de personnes." }
+              ],
+              "duree_max_s": 40,
+              "conseil": "Parle de l'organisation. Un nom lâché à table fait le tour de l'agence avant lundi."
+            }
+          ],
+          "minimum": 3
+        }
+      ]
+    }
+  },
+  {
+    "cle": "diner_affaires_livraison",
+    "activite": "diner_affaires",
+    "titre": "Les trois retards",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton plus gros client a eu trois retards en octobre. Il t'attend chez Rossi.",
+      "situation": "Tu diriges une petite entreprise de livraison en vélo cargo. La chaîne de supermarchés de M. Mendy, ton plus gros client, a subi trois retards de livraison en octobre. Il décide en décembre s'il renouvelle le contrat, et il t'a proposé ce dîner.",
+      "decor": {
+        "cle": "restaurant",
+        "distribution": [
+          { "personnage": "toi", "place": "convive" },
+          { "personnage": "q2e_mendy", "place": "face" },
+          { "personnage": "patron_resto", "place": "patron" }
+        ],
+        "vue": "table"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Reconnais les faits, puis réponds avec des mesures précises.",
+          "par": "q2e_mendy",
+          "questions": [
+            {
+              "texte": "Trois retards en octobre. Qu'est-ce qui s'est passé ?",
+              "attendu": [
+                { "cle": "reconnait", "description": "La personne reconnaît clairement les retards dès le début de sa réponse." },
+                { "cle": "cause", "description": "Elle explique la cause des retards sans accuser quelqu'un d'autre ni minimiser." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Reconnais les trois retards dans ta première phrase, puis donne la cause."
+            },
+            {
+              "texte": "Qu'est-ce qui me garantit que ça ne se reproduira pas ?",
+              "attendu": [
+                { "cle": "mesure", "description": "Elle décrit une mesure concrète déjà prise : un vélo de réserve, un livreur en plus, un horaire." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Cite une mesure déjà en place, avec sa date."
+            },
+            {
+              "texte": "Un concurrent me propose 15 % de moins, en camionnette. Pourquoi je resterais chez vous ?",
+              "attendu": [
+                { "cle": "atout", "description": "Elle cite un avantage concret du vélo cargo pour ses magasins : centre-ville, horaires, image." },
+                { "cle": "preuve", "description": "Elle appuie cet avantage sur un fait ou un chiffre de leur travail ensemble." }
+              ],
+              "duree_max_s": 50,
+              "conseil": "Parle de ce que ses magasins y gagnent, avec un chiffre de vos mois de travail ensemble."
+            },
+            {
+              "texte": "Et vous livrez par tous les temps ? Même sous la neige ?",
+              "attendu": [
+                { "cle": "franchise", "description": "Elle répond franchement sur les limites, et dit ce qui est prévu ces jours-là." }
+              ],
+              "duree_max_s": 40,
+              "conseil": "Dis la vérité sur les jours difficiles, puis ce que tu fais ces jours-là."
+            },
+            {
+              "texte": "Si je vous demande 15 % de remise pour compenser les retards, vous me répondez quoi ?",
+              "attendu": [
+                { "cle": "contrepartie", "description": "Elle ne cède pas tout de suite, et propose un geste mesuré ou une contrepartie liée aux retards." }
+              ],
+              "duree_max_s": 45,
+              "conseil": "Ne dis ni oui ni non tout de suite. Propose un geste mesuré, lié aux trois retards."
+            }
+          ],
+          "minimum": 4
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tac_resto_famille",
+    "activite": "tac_resto",
+    "titre": "Les 75 ans de ton grand-père",
+    "contenu": {
+      "version": 1,
+      "accroche": "Le déjeuner des 75 ans de ton grand-père. Ta tante pose des questions directes.",
+      "situation": "Dimanche, toute la famille fête les 75 ans de ton grand-père chez Rossi. Tu es assis·e entre ta tante, qui aime les questions directes, et ton cousin, qui n'a pas dit un mot depuis l'entrée.",
+      "decor": {
+        "cle": "restaurant",
+        "distribution": [
+          { "personnage": "toi", "place": "convive" },
+          { "personnage": "patron_resto", "place": "patron" }
+        ],
+        "vue": "table"
+      },
+      "etapes": [
+        {
+          "mecanique": "reflexe",
+          "consigne": "Choisis vite la réponse qui garde la fête joyeuse.",
+          "cartes": [
+            { "situation": "Ta tante : « Alors, toujours célibataire ? »", "bonne": "Toujours. Et toi, tu fais encore tes randonnées du dimanche ?", "mauvaise": "Oui, mais c'est compliqué en ce moment, avec le travail.", "pourquoi": "Une réponse courte et sans gêne clôt le sujet, et ta question lui donne autre chose à raconter." },
+            { "situation": "Ton cousin n'a rien dit depuis l'entrée.", "bonne": "Tu m'avais parlé d'un stage à Lille. Ça a donné quoi ?", "mauvaise": "Tu es bien silencieux, aujourd'hui.", "pourquoi": "Une question précise sur sa vie l'invite à parler ; commenter son silence le met mal à l'aise." },
+            { "situation": "Ta tante : « Tu gagnes combien, dans ton nouveau travail ? »", "bonne": "Assez pour t'offrir le café. Tu en prends un ?", "mauvaise": "Je préfère ne pas en parler, c'est personnel.", "pourquoi": "Une pirouette aimable évite le sujet sans refroidir la table, là où un refus sec jette un froid." },
+            { "situation": "Un silence tombe. Ton grand-père regarde son verre.", "bonne": "Papi, raconte-nous ton premier jour à l'usine.", "mauvaise": "Il fait beau, aujourd'hui.", "pourquoi": "Une question sur sa vie remet le héros du jour au centre ; la météo ne relance rien." },
+            { "situation": "Ton oncle : « Les jeunes ne veulent plus travailler. »", "bonne": "Moi, je travaille depuis mes dix-huit ans. Et toi, tu as commencé à quel âge ?", "mauvaise": "C'est faux, et c'est ta génération qui nous a laissé ce bazar.", "pourquoi": "Un fait sur toi et une question sur lui désamorcent la généralité ; l'attaque lance la dispute." },
+            { "situation": "Ta tante dit que son plat est trop salé, assez fort pour que M. Rossi l'entende.", "bonne": "Le mien est parfait. Tu veux qu'on échange ?", "mauvaise": "C'est vrai que le mien aussi est un peu raté.", "pourquoi": "Proposer une solution calme la scène ; en rajouter devant le patron gâche le repas de toute la table." },
+            { "situation": "Ton grand-père : « De mon temps, on gardait le même travail toute sa vie. »", "bonne": "C'est vrai. Comment tu as fait, toi, pour rester quarante ans à l'usine ?", "mauvaise": "Les temps ont changé, Papi.", "pourquoi": "Reconnaître ce qu'il dit, puis lui poser une question, l'honore ; le contredire ferme la conversation." },
+            { "situation": "On te demande de dire un mot pour ton grand-père.", "bonne": "Je me lève : « À Papi, qui m'a appris à faire du vélo dans cette rue. »", "mauvaise": "Oh non, je ne sais pas faire ça. Demandez à quelqu'un d'autre.", "pourquoi": "Te dérober déçoit le héros du jour ; un souvenir court, dit debout, suffit à le toucher." }
+          ],
+          "secondes": 8,
+          "minimum": 5
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tac_resto_client",
+    "activite": "tac_resto",
+    "titre": "Le client exigeant",
+    "contenu": {
+      "version": 1,
+      "accroche": "Un dîner avec un client exigeant. Chaque blanc et chaque question comptent.",
+      "situation": "Demain soir, tu dînes chez Rossi avec ta responsable et un client que ton entreprise veut garder. Il est exigeant, il aime les réponses courtes, et il teste les gens à table.",
+      "decor": {
+        "cle": "restaurant",
+        "distribution": [
+          { "personnage": "toi", "place": "convive" },
+          { "personnage": "patron_resto", "place": "patron" }
+        ],
+        "vue": "table"
+      },
+      "etapes": [
+        {
+          "mecanique": "reflexe",
+          "consigne": "Choisis vite la réponse qui garde le client de ton côté.",
+          "cartes": [
+            { "situation": "Le client : « Alors, vous aimez votre travail ? »", "bonne": "Oui, surtout quand un projet comme le vôtre arrive au bout.", "mauvaise": "Ça dépend des jours, comme tout le monde.", "pourquoi": "Un oui franc, relié à son projet, montre ton engagement ; une plainte, même légère, inquiète un client." },
+            { "situation": "Un long silence, en attendant les plats.", "bonne": "Vous m'aviez parlé d'un salon à Milan. Il s'est bien passé ?", "mauvaise": "C'est long, le service, ce soir.", "pourquoi": "Reprendre ce qu'il t'a dit montre que tu l'as écouté ; te plaindre du service met mal à l'aise." },
+            { "situation": "Le client : « Votre concurrent me fait 10 % de moins. »", "bonne": "Qu'est-ce qui compte le plus pour vous, dans son offre ?", "mauvaise": "On peut s'aligner, je regarde ça dès demain.", "pourquoi": "Ta question le fait parler de ses vrais critères ; un rabais promis à table ne se reprend plus." },
+            { "situation": "Ta responsable fait une blague. Personne ne rit.", "bonne": "Vous partez quelque part, pour les fêtes ?", "mauvaise": "Elle voulait dire que le projet a pris du retard, en fait.", "pourquoi": "Expliquer une blague ratée la prolonge ; une question légère tourne la page." },
+            { "situation": "Le client : « Entre nous, vous pensez quoi de votre direction ? »", "bonne": "Elle nous laisse décider sur le terrain, et ça m'aide avec des clients comme vous.", "mauvaise": "Entre nous, ce n'est pas toujours simple.", "pourquoi": "Un client qui teste ta loyauté retient la confidence ; parle de ce qui marche, avec un fait." },
+            { "situation": "Tu renverses un peu de vin sur la nappe.", "bonne": "Pardon. Je disais donc : la livraison est prévue lundi.", "mauvaise": "Oh, je suis vraiment désolé·e, je suis tellement maladroit·e, pardon.", "pourquoi": "Une excuse courte, puis la suite de ta phrase, effacent l'incident ; trois excuses le font durer." },
+            { "situation": "Le client regarde son téléphone pendant que tu parles.", "bonne": "Je vous laisse répondre, on reprendra après.", "mauvaise": "Donc, comme je disais, le troisième point du devis...", "pourquoi": "Lui laisser le temps de répondre montre du respect, et tu retrouves toute son attention ensuite." },
+            { "situation": "Le client : « Pourquoi je vous ferais confiance ? »", "bonne": "Parce qu'on a livré vos trois derniers projets à la date prévue.", "mauvaise": "Parce que nous sommes une équipe passionnée et très sérieuse.", "pourquoi": "Un fait vérifiable convainc ; les adjectifs sur soi-même, n'importe qui peut les dire." }
+          ],
+          "secondes": 8,
+          "minimum": 5
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tac_resto_rendez_vous",
+    "activite": "tac_resto",
+    "titre": "Le premier rendez-vous",
+    "contenu": {
+      "version": 1,
+      "accroche": "Un premier dîner en tête-à-tête. Les blancs arrivent vite.",
+      "situation": "Ce soir, tu dînes chez Rossi avec quelqu'un rencontré au club de lecture du quartier. Vous vous êtes parlé trois fois, toujours de livres. Le dîner commence bien, puis les silences arrivent.",
+      "decor": {
+        "cle": "restaurant",
+        "distribution": [
+          { "personnage": "toi", "place": "convive" },
+          { "personnage": "patron_resto", "place": "patron" }
+        ],
+        "vue": "table"
+      },
+      "etapes": [
+        {
+          "mecanique": "reflexe",
+          "consigne": "Choisis vite la réponse qui donne envie de continuer la soirée.",
+          "cartes": [
+            { "situation": "Premier silence, juste après la commande.", "bonne": "Tu en es où, du livre du mois ? Moi, j'ai calé page 40.", "mauvaise": "C'est un peu gênant, les silences, non ?", "pourquoi": "Repartir de ce que vous avez en commun relance la conversation ; nommer le malaise l'agrandit." },
+            { "situation": "« Tu fais quoi, dans la vie ? »", "bonne": "Je travaille dans une boulangerie. Je commence à quatre heures du matin.", "mauvaise": "Oh, rien de très intéressant, je suis dans un bureau.", "pourquoi": "Un détail concret donne à l'autre une question à poser ; te dévaloriser ferme le sujet." },
+            { "situation": "« Ta dernière histoire, elle s'est finie comment ? »", "bonne": "Simplement. Je te raconterai, si on se revoit.", "mauvaise": "Alors, c'est une longue histoire, en fait, au début...", "pourquoi": "Une réponse brève et souriante garde du mystère ; raconter ton ex au premier dîner l'installe à votre table." },
+            { "situation": "L'autre parle de son voyage au Japon depuis dix minutes.", "bonne": "Qu'est-ce qui t'a le plus surpris, là-bas ?", "mauvaise": "Moi aussi, je suis allé·e en Asie. Au Vietnam, j'ai...", "pourquoi": "Une question sur son récit montre que tu écoutes ; ramener la conversation à toi la lui prend." },
+            { "situation": "On t'apporte le mauvais plat. L'autre te regarde.", "bonne": "Excusez-moi, j'avais demandé le risotto. Je veux bien attendre.", "mauvaise": "Sérieusement ? Ils ne savent pas lire une commande, ici ?", "pourquoi": "Ta façon de parler à ceux qui servent en dit beaucoup sur toi à la personne en face." },
+            { "situation": "« Tu es plutôt chat ou chien ? »", "bonne": "Chat. Le mien s'appelle Victor Hugo. Et toi ?", "mauvaise": "Je ne sais pas, un peu les deux.", "pourquoi": "Un choix net, avec un détail, amuse et relance ; « un peu les deux » ne laisse rien à quoi rebondir." },
+            { "situation": "L'autre adore un film que tu as détesté, et te demande ton avis.", "bonne": "Je ne l'ai pas aimé. Dis-moi ce qui te plaît dedans.", "mauvaise": "Ah oui, il est génial, je l'adore.", "pourquoi": "Un avis franc et curieux ouvre une vraie discussion ; faire semblant se voit vite." },
+            { "situation": "L'addition arrive.", "bonne": "On partage ? Et la prochaine fois, c'est moi qui choisis le restaurant.", "mauvaise": "Euh... on fait comment, du coup ?", "pourquoi": "Proposer clairement évite le flottement, et parler de la prochaine fois dit ton envie de revoir l'autre." }
+          ],
+          "secondes": 8,
+          "minimum": 5
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tac_resto_depart",
+    "activite": "tac_resto",
+    "titre": "Le départ de Patrick",
+    "contenu": {
+      "version": 1,
+      "accroche": "Le déjeuner de départ de Patrick. Ton voisin a déjà bu deux verres.",
+      "situation": "Toute l'équipe déjeune chez Rossi pour le départ à la retraite de Patrick, après trente ans dans l'entreprise. Ta cheffe est en bout de table. Ton voisin a déjà bu deux verres et parle fort.",
+      "decor": {
+        "cle": "restaurant",
+        "distribution": [
+          { "personnage": "toi", "place": "convive" },
+          { "personnage": "patron_resto", "place": "patron" }
+        ],
+        "vue": "table"
+      },
+      "etapes": [
+        {
+          "mecanique": "reflexe",
+          "consigne": "Choisis vite la réponse qui garde la fête pour Patrick.",
+          "cartes": [
+            { "situation": "Ton voisin, fort : « De toute façon, ici, personne n'écoute les anciens. »", "bonne": "Patrick, en trente ans, qui t'a le mieux écouté ici ?", "mauvaise": "C'est vrai, et la direction ne fait rien.", "pourquoi": "Ramener la conversation à Patrick évite le règlement de comptes devant la cheffe." },
+            { "situation": "Ta cheffe : « Et vous, vous vous voyez où, dans cinq ans ? »", "bonne": "Responsable d'équipe. J'aimerais qu'on en parle à mon entretien de janvier.", "mauvaise": "Oh, je ne sais pas trop, on verra bien.", "pourquoi": "Un projet net, et le bon moment pour en parler, montrent ton ambition sans changer le déjeuner en entretien." },
+            { "situation": "Patrick a les larmes aux yeux. Silence.", "bonne": "Tu nous racontes ton premier jour ici ?", "mauvaise": "Allez, ne pleure pas, c'est une fête.", "pourquoi": "Une question douce lui laisse son émotion et lui donne la parole ; lui dire de ne pas pleurer la lui retire." },
+            { "situation": "Une collègue : « Tu es au courant, pour les licenciements ? »", "bonne": "Je ne sais rien de sûr. Aujourd'hui, c'est la journée de Patrick.", "mauvaise": "Il paraît qu'il y en aurait cinq, à la compta.", "pourquoi": "Relayer une rumeur à table la rend vraie pour tous ; dire que tu ne sais pas l'arrête." },
+            { "situation": "On te demande de lever ton verre à Patrick.", "bonne": "À Patrick, qui a formé la moitié de cette table.", "mauvaise": "Je ne sais pas faire ça, moi. Quelqu'un d'autre ?", "pourquoi": "Une phrase vraie et précise suffit pour un toast ; refuser laisse un blanc au pire moment." },
+            { "situation": "Ta cheffe parle de ton dossier en retard devant tout le monde.", "bonne": "Il part vendredi. On en parle lundi, si vous voulez bien.", "mauvaise": "Ce n'est pas ma faute, le service juridique ne répond jamais.", "pourquoi": "Une date et un rendez-vous ferment le sujet ; te justifier devant tous ouvre un procès à table." },
+            { "situation": "Ton voisin raconte la même anecdote pour la troisième fois.", "bonne": "Patrick, c'est vrai que tu as connu l'entreprise à six salariés ?", "mauvaise": "Tu nous l'as déjà racontée deux fois.", "pourquoi": "Relancer quelqu'un d'autre change de sujet sans humilier ton voisin devant l'équipe." },
+            { "situation": "Patrick : « Et toi, tu comptes rester longtemps ici ? »", "bonne": "Assez longtemps pour avoir un pot de départ aussi réussi que le tien.", "mauvaise": "Franchement, je regarde ailleurs en ce moment.", "pourquoi": "Une réponse aimable garde tes projets pour toi ; une confidence à table fait vite le tour de l'étage." }
+          ],
+          "secondes": 8,
+          "minimum": 5
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tac_resto_beaux_parents",
+    "activite": "tac_resto",
+    "titre": "Les parents de Samir",
+    "contenu": {
+      "version": 1,
+      "accroche": "Premier dîner avec les parents de Samir. Son père parle peu et observe beaucoup.",
+      "situation": "Samir, avec qui tu vis depuis un an, te présente enfin à ses parents. Ils ont réservé chez Rossi. Sa mère est chaleureuse et curieuse. Son père parle peu, observe beaucoup, et pose des questions directes.",
+      "decor": {
+        "cle": "restaurant",
+        "distribution": [
+          { "personnage": "toi", "place": "convive" },
+          { "personnage": "patron_resto", "place": "patron" }
+        ],
+        "vue": "table"
+      },
+      "etapes": [
+        {
+          "mecanique": "reflexe",
+          "consigne": "Choisis vite la réponse qui met ses parents à l'aise.",
+          "cartes": [
+            { "situation": "Son père : « Et vous faites quoi, exactement ? »", "bonne": "Je suis comptable dans une fabrique de meubles. Je compte les chaises, en somme.", "mauvaise": "C'est un peu technique, ce serait long à expliquer.", "pourquoi": "Une réponse simple, avec une pointe d'humour, ouvre la conversation ; « c'est technique » sonne comme du mépris." },
+            { "situation": "Sa mère : « Samir était un enfant très difficile, vous savez. »", "bonne": "Ah oui ? Racontez-moi.", "mauvaise": "Ça ne m'étonne pas, il l'est encore un peu.", "pourquoi": "L'inviter à raconter lui fait plaisir ; critiquer son fils, même pour rire, la met mal à l'aise." },
+            { "situation": "Son père : « Vous votez pour qui ? »", "bonne": "Ça, je le garde pour l'isoloir. En revanche, je veux bien votre avis sur le vin.", "mauvaise": "Pour être honnête, je vote toujours pour...", "pourquoi": "Garder ton vote pour toi, avec le sourire, évite le débat qui fâche et rend la parole au père." },
+            { "situation": "Un long silence pendant le plat.", "bonne": "Samir m'a dit que vous aviez fait le chemin de Compostelle. C'était comment ?", "mauvaise": "C'est très bon, ce plat. Vraiment très bon.", "pourquoi": "Une question préparée sur leur vie montre ton intérêt pour eux ; un compliment répété ne relance rien." },
+            { "situation": "Sa mère : « Vous comptez vous marier ? »", "bonne": "On en parle tous les deux. Vous serez parmi les premiers à le savoir.", "mauvaise": "Le mariage, c'est un peu dépassé, non ?", "pourquoi": "Une réponse qui t'associe à Samir les rassure sans rien promettre ; juger le mariage peut les blesser." },
+            { "situation": "Son père contredit Samir sur un souvenir. Samir se crispe.", "bonne": "Je ne connaissais pas cette histoire. Vous l'avez vécue comment, vous ?", "mauvaise": "Samir a raison, c'est vous qui vous trompez.", "pourquoi": "Prendre parti entre un père et son fils te met dans la dispute ; une question la désamorce." },
+            { "situation": "Son père, enfin souriant : « Vous aimez la pêche ? »", "bonne": "Je n'ai jamais essayé. Vous m'emmèneriez ?", "mauvaise": "Non, je trouve ça un peu ennuyeux.", "pourquoi": "Il te montre sa passion : ta curiosité, même sans savoir pêcher, crée un lien." },
+            { "situation": "Sa mère insiste pour payer l'addition.", "bonne": "Merci beaucoup. La prochaine fois, c'est nous qui vous invitons.", "mauvaise": "Ah non, j'insiste, c'est pour moi.", "pourquoi": "Accepter avec grâce et rendre l'invitation respecte leur geste ; insister peut les vexer." }
+          ],
+          "secondes": 8,
+          "minimum": 5
+        }
+      ]
+    }
+  },
+  {
+    "cle": "lire_table_equipe",
+    "activite": "lire_table",
+    "titre": "Le dîner d'équipe",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu racontes l'année de l'équipe entre le plat et le dessert. Regarde qui t'écoute.",
+      "situation": "L'équipe fête la fin du projet chez Rossi. Ta responsable t'a demandé de raconter l'année en quelques minutes, avant le dessert. Neuf collègues sont à table avec toi.",
+      "decor": {
+        "cle": "restaurant",
+        "distribution": [
+          { "personnage": "toi", "place": "convive" },
+          { "personnage": "patron_resto", "place": "patron" }
+        ],
+        "vue": "table"
+      },
+      "etapes": [
+        {
+          "mecanique": "lire_salle",
+          "consigne": "Repère qui décroche et qui doute, puis choisis ta réaction.",
+          "manches": [
+            {
+              "public": [
+                { "place": "face", "expression": "neutre" },
+                { "place": "voisin_gauche", "expression": "joie" },
+                { "place": "voisin_droite", "expression": "neutre" },
+                { "place": "client1", "expression": "ennui", "geste": "tete_baissee" },
+                { "place": "client2", "expression": "neutre" },
+                { "place": "client3", "expression": "joie" },
+                { "place": "client4", "expression": "ennui", "geste": "detourne" },
+                { "place": "client5", "expression": "neutre" },
+                { "place": "client6", "expression": "joie" }
+              ],
+              "question": "Qui décroche ?",
+              "cibles": ["client1", "client4"],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  { "texte": "Tu poses une question à toute la table : « Qui se souvient de la nuit de la mise en ligne ? »", "juste": true, "explication": "Une question à toute la table remet chacun dans l'histoire, sans montrer du doigt ceux qui décrochaient." },
+                  { "texte": "Tu demandes à ton collègue de ranger son téléphone.", "juste": false, "explication": "Le rappel à l'ordre en public gêne toute la table, et ton collègue décroche pour de bon." },
+                  { "texte": "Tu accélères pour finir plus vite.", "juste": false, "explication": "Accélérer montre que tu sens l'ennui, et la fin bâclée perd aussi ceux qui t'écoutaient." }
+                ]
+              },
+              "explication": "Une tête baissée vers un téléphone, un regard parti ailleurs : ces deux collègues ne suivent plus ton histoire."
+            },
+            {
+              "public": [
+                { "place": "face", "expression": "doute", "geste": "bras_croises" },
+                { "place": "voisin_gauche", "expression": "joie" },
+                { "place": "voisin_droite", "expression": "neutre" },
+                { "place": "client1", "expression": "neutre" },
+                { "place": "client2", "expression": "joie" },
+                { "place": "client3", "expression": "neutre" },
+                { "place": "client4", "expression": "neutre" },
+                { "place": "client5", "expression": "doute", "geste": "bras_croises" },
+                { "place": "client6", "expression": "joie" }
+              ],
+              "question": "Tu annonces le nouvel outil de l'an prochain. Qui n'est pas convaincu ?",
+              "cibles": ["face", "client5"],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  { "texte": "Tu leur demandes ce qui les inquiète, et tu proposes d'en reparler lundi.", "juste": true, "explication": "Faire parler les sceptiques montre que tu les as vus, et lundi laisse le dîner rester une fête." },
+                  { "texte": "Tu ajoutes trois arguments pour les convaincre tout de suite.", "juste": false, "explication": "Des arguments en plus, à table, durcissent les bras croisés : ces collègues ont d'abord besoin d'être écoutés." },
+                  { "texte": "Tu fais comme si de rien n'était.", "juste": false, "explication": "Les doutes laissés de côté reviennent lundi, plus forts, devant toute l'équipe." }
+                ]
+              },
+              "explication": "Les bras croisés et le visage qui doute disent la même chose : ces deux collègues ne sont pas d'accord."
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "lire_table_famille",
+    "activite": "lire_table",
+    "titre": "Les 80 ans de ta grand-mère",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu racontes votre voyage en Bretagne. Autour de la table, trois générations.",
+      "situation": "Ta grand-mère fête ses 80 ans chez Rossi, avec toute la famille. Tu racontes le voyage en Bretagne que tu as fait avec elle l'été dernier. Neuf personnes t'écoutent, de ton petit cousin à ta grand-tante.",
+      "decor": {
+        "cle": "restaurant",
+        "distribution": [
+          { "personnage": "toi", "place": "convive" },
+          { "personnage": "patron_resto", "place": "patron" }
+        ],
+        "vue": "table"
+      },
+      "etapes": [
+        {
+          "mecanique": "lire_salle",
+          "consigne": "Repère qui veut parler et qui a mal pris la blague, puis choisis ta réaction.",
+          "manches": [
+            {
+              "public": [
+                { "place": "face", "expression": "joie", "geste": "main_levee" },
+                { "place": "voisin_gauche", "expression": "joie" },
+                { "place": "voisin_droite", "expression": "neutre" },
+                { "place": "client1", "expression": "joie" },
+                { "place": "client2", "expression": "neutre" },
+                { "place": "client3", "expression": "ennui", "geste": "tete_baissee" },
+                { "place": "client4", "expression": "joie" },
+                { "place": "client5", "expression": "neutre" },
+                { "place": "client6", "expression": "joie" }
+              ],
+              "question": "Qui veut prendre la parole ?",
+              "cibles": ["face"],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  { "texte": "Tu t'arrêtes et tu lui passes la parole : « Mamie, raconte-leur la crêperie. »", "juste": true, "explication": "C'est sa fête et son souvenir : lui passer la parole lui offre le plus beau moment du repas." },
+                  { "texte": "Tu finis ton histoire d'abord, elle parlera après.", "juste": false, "explication": "Elle lève la main maintenant : dans cinq minutes, l'envie de raconter sera passée." },
+                  { "texte": "Tu demandes à ton cousin de lâcher son téléphone.", "juste": false, "explication": "Il décroche, c'est vrai, mais ta grand-mère attend, et c'est elle que la table fête ce soir." }
+                ]
+              },
+              "explication": "Une main levée et un grand sourire : ta grand-mère a quelque chose à ajouter à ton histoire."
+            },
+            {
+              "public": [
+                { "place": "face", "expression": "neutre" },
+                { "place": "voisin_gauche", "expression": "colere", "geste": "bras_croises" },
+                { "place": "voisin_droite", "expression": "joie" },
+                { "place": "client1", "expression": "joie" },
+                { "place": "client2", "expression": "neutre" },
+                { "place": "client3", "expression": "joie" },
+                { "place": "client4", "expression": "colere", "geste": "detourne" },
+                { "place": "client5", "expression": "neutre" },
+                { "place": "client6", "expression": "joie" }
+              ],
+              "question": "Ton oncle fait une blague sur l'âge de ta grand-mère. Qui l'a mal prise ?",
+              "cibles": ["voisin_gauche", "client4"],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  { "texte": "Tu enchaînes sur un souvenir où ta grand-mère a eu le dernier mot.", "juste": true, "explication": "Un souvenir à son avantage efface la blague, sans reprocher quoi que ce soit à ton oncle devant tout le monde." },
+                  { "texte": "Tu dis à ton oncle que sa blague n'était pas drôle.", "juste": false, "explication": "Le reproche en public ouvre une dispute au milieu de la fête." },
+                  { "texte": "Tu ris pour détendre l'atmosphère.", "juste": false, "explication": "Ton rire donne raison à la blague, et ceux qu'elle a blessés se sentent seuls." }
+                ]
+              },
+              "explication": "La colère au visage, les bras croisés ou le regard qui se détourne : ces deux convives ont mal pris la blague."
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "lire_table_clients",
+    "activite": "lire_table",
+    "titre": "Six clients à table",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu présentes ton logiciel entre l'entrée et le plat. Six clients t'écoutent.",
+      "situation": "Ton entreprise invite six directeurs de cliniques à dîner chez Rossi. Entre l'entrée et le plat, tu présentes en trois minutes le nouveau logiciel de planning des équipes soignantes. Trois collègues sont à table avec toi.",
+      "decor": {
+        "cle": "restaurant",
+        "distribution": [
+          { "personnage": "toi", "place": "convive" },
+          { "personnage": "patron_resto", "place": "patron" }
+        ],
+        "vue": "table"
+      },
+      "etapes": [
+        {
+          "mecanique": "lire_salle",
+          "consigne": "Repère qui ne suit plus et qui veut parler, puis choisis ta réaction.",
+          "manches": [
+            {
+              "public": [
+                { "place": "face", "expression": "joie" },
+                { "place": "voisin_gauche", "expression": "neutre" },
+                { "place": "voisin_droite", "expression": "neutre" },
+                { "place": "client1", "expression": "neutre" },
+                { "place": "client2", "expression": "doute" },
+                { "place": "client3", "expression": "joie" },
+                { "place": "client4", "expression": "neutre" },
+                { "place": "client5", "expression": "ennui", "geste": "detourne" },
+                { "place": "client6", "expression": "neutre" }
+              ],
+              "question": "Tu détailles le calcul des plannings. Quels clients ne suivent plus ?",
+              "cibles": ["client2", "client5"],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  { "texte": "Tu laisses le calcul et tu racontes ce que ça change pour une infirmière, un lundi matin.", "juste": true, "explication": "Un exemple concret ramène ceux que les détails techniques avaient perdus." },
+                  { "texte": "Tu reprends le calcul depuis le début, plus lentement.", "juste": false, "explication": "Plus de détails n'aident pas quelqu'un que les détails ont perdu." },
+                  { "texte": "Tu demandes si tout le monde a bien compris.", "juste": false, "explication": "À table, devant ses pairs, personne n'avoue qu'il n'a pas compris." }
+                ]
+              },
+              "explication": "Un visage qui doute, un regard parti ailleurs : ces deux clients ont lâché l'explication."
+            },
+            {
+              "public": [
+                { "place": "face", "expression": "neutre" },
+                { "place": "voisin_gauche", "expression": "joie" },
+                { "place": "voisin_droite", "expression": "neutre" },
+                { "place": "client1", "expression": "joie" },
+                { "place": "client2", "expression": "neutre" },
+                { "place": "client3", "expression": "neutre", "geste": "main_levee" },
+                { "place": "client4", "expression": "joie" },
+                { "place": "client5", "expression": "neutre" },
+                { "place": "client6", "expression": "joie", "geste": "main_levee" }
+              ],
+              "question": "Tu parles du prix. Quels clients veulent poser une question ?",
+              "cibles": ["client3", "client6"],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  { "texte": "Tu t'arrêtes et tu leur donnes la parole, l'un après l'autre.", "juste": true, "explication": "Une question posée à chaud montre l'intérêt : y répondre tout de suite l'entretient." },
+                  { "texte": "Tu leur dis que tu prendras les questions à la fin.", "juste": false, "explication": "Le plat arrive dans une minute : reportée, leur question sera oubliée, et leur intérêt avec." },
+                  { "texte": "Tu accélères pour finir avant le plat.", "juste": false, "explication": "Accélérer devant des mains levées leur dit que tu ne veux pas les entendre." }
+                ]
+              },
+              "explication": "Deux mains levées au moment du prix : ces deux clients sont intéressés et veulent en savoir plus."
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "lire_table_chorale",
+    "activite": "lire_table",
+    "titre": "La cotisation de la chorale",
+    "contenu": {
+      "version": 1,
+      "accroche": "Au repas de fin de saison, tu annonces que la cotisation augmente.",
+      "situation": "Tu es trésorier·e de la chorale du quartier. Au repas de fin de saison, chez Rossi, tu annonces que la cotisation passe de 90 € à 110 € l'an prochain. Neuf choristes sont à table avec toi.",
+      "decor": {
+        "cle": "restaurant",
+        "distribution": [
+          { "personnage": "toi", "place": "convive" },
+          { "personnage": "patron_resto", "place": "patron" }
+        ],
+        "vue": "table"
+      },
+      "etapes": [
+        {
+          "mecanique": "lire_salle",
+          "consigne": "Repère qui refuse et qui décroche, puis choisis ta réaction.",
+          "manches": [
+            {
+              "public": [
+                { "place": "face", "expression": "neutre" },
+                { "place": "voisin_gauche", "expression": "joie" },
+                { "place": "voisin_droite", "expression": "colere", "geste": "bras_croises" },
+                { "place": "client1", "expression": "neutre" },
+                { "place": "client2", "expression": "doute", "geste": "bras_croises" },
+                { "place": "client3", "expression": "joie" },
+                { "place": "client4", "expression": "neutre" },
+                { "place": "client5", "expression": "neutre" },
+                { "place": "client6", "expression": "joie" }
+              ],
+              "question": "Qui n'accepte pas la hausse ?",
+              "cibles": ["voisin_droite", "client2"],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  { "texte": "Tu dis à quoi servent les 20 € de plus, et tu proposes de payer en trois fois.", "juste": true, "explication": "Une raison concrète répond au doute, et le paiement en trois fois répond à l'inquiétude d'argent." },
+                  { "texte": "Tu rappelles que la hausse a déjà été votée.", "juste": false, "explication": "Rappeler le vote ferme la discussion, sans répondre à ce qui inquiète les choristes." },
+                  { "texte": "Tu continues : la hausse est faible, ils s'y feront.", "juste": false, "explication": "Les bras croisés qu'on ignore au repas, on les retrouve à l'assemblée générale." }
+                ]
+              },
+              "explication": "Les bras croisés, avec la colère ou le doute au visage : ces deux choristes refusent la hausse."
+            },
+            {
+              "public": [
+                { "place": "face", "expression": "neutre" },
+                { "place": "voisin_gauche", "expression": "joie" },
+                { "place": "voisin_droite", "expression": "neutre" },
+                { "place": "client1", "expression": "ennui", "geste": "tete_baissee" },
+                { "place": "client2", "expression": "neutre" },
+                { "place": "client3", "expression": "joie" },
+                { "place": "client4", "expression": "neutre" },
+                { "place": "client5", "expression": "joie" },
+                { "place": "client6", "expression": "ennui", "geste": "detourne" }
+              ],
+              "question": "Tu détailles le budget ligne par ligne. Qui décroche ?",
+              "cibles": ["client1", "client6"],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  { "texte": "Tu t'en tiens aux trois chiffres qui comptent, et tu enverras le détail par e-mail.", "juste": true, "explication": "Trois chiffres se retiennent à table ; le détail se lit mieux chez soi, au calme." },
+                  { "texte": "Tu continues : le budget doit être lu en entier.", "juste": false, "explication": "Lu ligne par ligne à table, le budget perd la moitié des choristes avant la fin." },
+                  { "texte": "Tu demandes à ceux qui décrochent de suivre.", "juste": false, "explication": "Les rappeler à l'ordre devant tous les vexe, sans leur rendre l'envie d'écouter." }
+                ]
+              },
+              "explication": "Une tête baissée, un regard parti ailleurs : ces deux choristes ont lâché les chiffres."
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "lire_table_amis",
+    "activite": "lire_table",
+    "titre": "Les amis d'Adrien",
+    "contenu": {
+      "version": 1,
+      "accroche": "Premier dîner avec la bande d'Adrien. Ils se connaissent tous depuis le collège.",
+      "situation": "Adrien, avec qui tu sors depuis deux mois, fête son anniversaire chez Rossi avec ses amis d'enfance. Tu n'en connais aucun. On te demande comment vous vous êtes rencontrés, et toute la table se tourne vers toi.",
+      "decor": {
+        "cle": "restaurant",
+        "distribution": [
+          { "personnage": "toi", "place": "convive" },
+          { "personnage": "patron_resto", "place": "patron" }
+        ],
+        "vue": "table"
+      },
+      "etapes": [
+        {
+          "mecanique": "lire_salle",
+          "consigne": "Repère qui se sent à l'écart et qui a mal pris ta blague, puis choisis ta réaction.",
+          "manches": [
+            {
+              "public": [
+                { "place": "face", "expression": "joie" },
+                { "place": "voisin_gauche", "expression": "joie" },
+                { "place": "voisin_droite", "expression": "neutre" },
+                { "place": "client1", "expression": "joie" },
+                { "place": "client2", "expression": "neutre" },
+                { "place": "client3", "expression": "ennui", "geste": "detourne" },
+                { "place": "client4", "expression": "joie" },
+                { "place": "client5", "expression": "neutre" },
+                { "place": "client6", "expression": "joie" }
+              ],
+              "question": "Qui se sent à l'écart ?",
+              "cibles": ["client3"],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  { "texte": "Tu demandes à cette personne comment elle a connu Adrien.", "juste": true, "explication": "Ta question l'inclut dans la conversation, et tu n'es plus seul·e à découvrir la bande." },
+                  { "texte": "Tu continues ton histoire, la table rit.", "juste": false, "explication": "La table rit, et cette personne reste à l'écart pour toute la soirée." },
+                  { "texte": "Tu glisses à Adrien de s'occuper d'elle.", "juste": false, "explication": "Tu as vu le problème et tu le confies à un autre, au milieu de sa propre fête." }
+                ]
+              },
+              "explication": "Le regard tourné ailleurs et l'air absent : cette personne ne se sent pas de la bande."
+            },
+            {
+              "public": [
+                { "place": "face", "expression": "joie" },
+                { "place": "voisin_gauche", "expression": "colere", "geste": "bras_croises" },
+                { "place": "voisin_droite", "expression": "joie" },
+                { "place": "client1", "expression": "joie" },
+                { "place": "client2", "expression": "neutre" },
+                { "place": "client3", "expression": "neutre" },
+                { "place": "client4", "expression": "joie" },
+                { "place": "client5", "expression": "joie" },
+                { "place": "client6", "expression": "neutre" }
+              ],
+              "question": "Tu fais une blague sur Adrien au collège. Qui l'a mal prise ?",
+              "cibles": ["voisin_gauche"],
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  { "texte": "Tu t'excuses en une phrase, et tu demandes une vraie histoire du collège.", "juste": true, "explication": "Une excuse courte répare, et ta question lui laisse raconter le collège à sa façon." },
+                  { "texte": "Tu fais une deuxième blague pour détendre.", "juste": false, "explication": "Une deuxième blague sur le même sujet appuie là où ça fait mal." },
+                  { "texte": "Tu ne dis rien, ça passera.", "juste": false, "explication": "Une blague mal prise et jamais réparée reste entre vous toute la soirée." }
+                ]
+              },
+              "explication": "Bras croisés et visage fermé, juste à côté de toi : ce convive a mal pris la blague."
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  }
+]

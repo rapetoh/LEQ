@@ -280,7 +280,7 @@
               "texte": "Votre décision ?",
               "attendu": [
                 { "cle": "gagnant", "description": "La personne donne raison au bar, ou dit que le conducteur doit payer les dégâts." },
-                { "cle": "raison", "description": "Elle s'appuie sur l'autorisation de la mairie, l'interdiction de rouler sur le trottoir ou la facture." }
+                { "cle": "raison", "description": "Elle cite l'autorisation de la mairie, l'interdiction de rouler sur le trottoir ou la facture." }
               ],
               "duree_max_s": 45,
               "conseil": "Dis qui gagne dès ta première phrase, puis la raison qui l'emporte."

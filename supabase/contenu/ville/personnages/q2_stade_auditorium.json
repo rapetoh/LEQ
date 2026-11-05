@@ -1,0 +1,61 @@
+[
+  {
+    "cle": "q2s_maeva_laurent",
+    "nom": "Maëva Laurent",
+    "role": "Capitaine de l'équipe d'ultimate",
+    "voix": "coral",
+    "apparence": {
+      "peau": "#a0643f",
+      "cheveux": { "style": "queue", "couleur": "#231c1a" },
+      "tenue": "pull",
+      "haut": "#e85d4a",
+      "bas": "#1f2a44"
+    },
+    "caractere": "Capitaine depuis six saisons, voix claire et énergique. Parle peu avant un match, toujours au bon moment, et sait faire rire l'équipe quand la tension monte."
+  },
+  {
+    "cle": "q2s_didier_hoarau",
+    "nom": "Didier Hoarau",
+    "role": "Entraîneur adjoint du club de foot",
+    "voix": "onyx",
+    "apparence": {
+      "peau": "#c98b62",
+      "cheveux": { "style": "court", "couleur": "#a7a2a0" },
+      "tenue": "pull",
+      "haut": "#2f6b55",
+      "bas": "#26334f",
+      "barbe": true
+    },
+    "caractere": "Entraîneur adjoint calme, trente ans de terrain. Connaît chaque joueur par son prénom et préfère une phrase juste à un long discours."
+  },
+  {
+    "cle": "q2s_benhamou",
+    "nom": "M. Benhamou",
+    "role": "Proviseur du lycée",
+    "voix": "echo",
+    "apparence": {
+      "peau": "#e9b48f",
+      "cheveux": { "style": "court", "couleur": "#231c1a" },
+      "tenue": "tailleur",
+      "haut": "#33415c",
+      "bas": "#33415c",
+      "cravate": "#114DA8",
+      "lunettes": "#1b1c22"
+    },
+    "caractere": "Proviseur attentif et un peu solennel. Lit les questions des élèves telles qu'elles sont écrites, même les plus directes, et vouvoie les invités."
+  },
+  {
+    "cle": "q2s_helene_vasseur",
+    "nom": "Hélène Vasseur",
+    "role": "Journaliste au quotidien local",
+    "voix": "shimmer",
+    "apparence": {
+      "peau": "#f6d3b8",
+      "cheveux": { "style": "long", "couleur": "#d9ab62" },
+      "tenue": "chemise",
+      "haut": "#7a4e8c",
+      "bas": "#24324f"
+    },
+    "caractere": "Journaliste vive et bienveillante. Relaie les questions du public sans les adoucir et relance quand une réponse reste vague."
+  }
+]

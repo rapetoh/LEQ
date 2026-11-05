@@ -1,0 +1,77 @@
+[
+  {
+    "cle": "q2q_odette",
+    "nom": "Odette Marchand",
+    "role": "Ta grand-mère, cinquante ans de mariage",
+    "voix": "sage",
+    "apparence": {
+      "peau": "#f6d3b8",
+      "cheveux": { "style": "chignon", "couleur": "#a7a2a0" },
+      "tenue": "robe",
+      "haut": "#7a4e8c",
+      "lunettes": "#7a3b52",
+      "sourcils": "doux"
+    },
+    "caractere": "Grand-mère rieuse, ancienne boulangère. S'émeut dès qu'on parle de René, et rit la première des histoires sur elle."
+  },
+  {
+    "cle": "q2q_rene",
+    "nom": "René Marchand",
+    "role": "Ton grand-père, cinquante ans de mariage",
+    "voix": "ballad",
+    "apparence": {
+      "peau": "#e9b48f",
+      "cheveux": { "style": "chauve", "couleur": "#a7a2a0" },
+      "tenue": "chemise",
+      "haut": "#f4efe6",
+      "bas": "#3b3a44",
+      "cravate": "#2f6b55"
+    },
+    "caractere": "Ancien boulanger, peu bavard, qui cache son émotion derrière une blague."
+  },
+  {
+    "cle": "q2q_yacine",
+    "nom": "Yacine Amrouche",
+    "role": "Plombier à son compte, ton ami",
+    "voix": "ash",
+    "apparence": {
+      "peau": "#a0643f",
+      "cheveux": { "style": "court", "couleur": "#231c1a" },
+      "tenue": "pull",
+      "haut": "#2f6b55",
+      "bas": "#33415c",
+      "barbe": true
+    },
+    "caractere": "Plombier qui vient de s'installer, travailleur et un peu stressé. Parle vite quand il est pressé, veut que ses clients se sentent pris en charge."
+  },
+  {
+    "cle": "q2q_herve",
+    "nom": "Hervé Le Goff",
+    "role": "Formateur aux premiers secours",
+    "voix": "onyx",
+    "apparence": {
+      "peau": "#f6d3b8",
+      "cheveux": { "style": "court", "couleur": "#a7a2a0" },
+      "tenue": "chemise",
+      "haut": "#e33b3b",
+      "bas": "#24324f",
+      "lunettes": "#1b1c22"
+    },
+    "caractere": "Formateur patient et précis. Joue les situations sans dramatiser, corrige en une phrase, insiste sur l'adresse et le calme."
+  },
+  {
+    "cle": "q2q_directrice",
+    "nom": "Mme Sylla",
+    "role": "Directrice de l'école élémentaire",
+    "voix": "nova",
+    "apparence": {
+      "peau": "#5a321d",
+      "cheveux": { "style": "tresses", "couleur": "#231c1a" },
+      "tenue": "tailleur",
+      "haut": "#f4efe6",
+      "bas": "#33415c",
+      "cravate": "#FFBD59"
+    },
+    "caractere": "Directrice d'école attentive et pressée. Écoute les messages des parents entre deux classes, retient le nom, la classe et ce qu'il faut faire."
+  }
+]

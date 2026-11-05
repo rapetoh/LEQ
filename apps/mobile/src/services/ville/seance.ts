@@ -4,9 +4,9 @@
  * of phrases on the server, and the silences, the filler words and the speaking time. The screen
  * steps it ten times a second and draws the audience from it; nothing of the voice is kept.
  *
- * A phrase ends when the recogniser finalises it or after 1.2 s of silence, whichever comes
- * first. Its judgement comes back about a second later (docs/VILLE.md, « One judgement, two
- * uses »). Without network the phrases wait and are judged when `fermer` is called; if they still
+ * A phrase ends when the recogniser finalises it or after 0.8 s of silence, whichever comes
+ * first, and is read while it is still being said, every four new words. Each reading comes back
+ * in 1.3 to 2.4 s (docs/VILLE.md, « One judgement, two uses »). Without network the phrases wait and are judged when `fermer` is called; if they still
  * cannot be, the bilan says so instead of guessing.
  */
 import type { Blanc, PhraseJugee } from '@leq/domaine'

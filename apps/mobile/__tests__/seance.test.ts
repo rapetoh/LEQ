@@ -1,0 +1,101 @@
+// The live reading of a spoken step (2026-11-05): a piece cited in the middle of a long sentence
+// must move the audience while the person is still talking, and a phrase ends after 0.8 s of
+// silence. The recogniser and the microphone are stood in for; the clock is Jest's.
+import type { TexteReconnu } from '../modules/leq-ecoute'
+
+const voix = { parle: true, silenceS: 0, niveauDb: -30 }
+let surTexte: ((t: TexteReconnu) => void) | null = null
+
+jest.mock('@/services/microJeu', () => ({
+  MicroJeu: class {
+    ecoute = { surEvenement: () => () => undefined, etat: () => voix }
+    motsDisponibles = true
+    async demarrer(o: { surTexte: (t: TexteReconnu) => void }) {
+      surTexte = o.surTexte
+    }
+    async arreter() {}
+  },
+}))
+
+// eslint-disable-next-line import/first
+import { Seance } from '@/services/ville/seance'
+
+const PHRASE = 'je vous montre la facture du mois de mars qui prouve le paiement'.split(' ')
+
+/** The recogniser's provisional text after `n` words, one word every 300 ms. */
+function provisoire(n: number): TexteReconnu {
+  const mots = PHRASE.slice(0, n).map((mot, i) => ({ mot, debut: i * 0.3, fin: i * 0.3 + 0.25 }))
+  return { texte: mots.map((m) => m.mot).join(' '), definitif: false, mots }
+}
+
+describe('Seance', () => {
+  beforeEach(() => {
+    jest.useFakeTimers({ now: 1_000_000 })
+    voix.parle = true
+    voix.silenceS = 0
+  })
+  afterEach(() => jest.useRealTimers())
+
+  it('reads the phrase while it is said, then once more when it ends', async () => {
+    const lectures: { texte: string; ms: number }[] = []
+    const jugees: { cites: string[]; ms: number }[] = []
+    const debut = Date.now()
+    const seance = new Seance({
+      juger: (_contexte, p) => {
+        lectures.push({ texte: p.texte, ms: Date.now() - debut })
+        // The judge answers in 1.3 s, the fast end of what was measured on 2026-11-05.
+        return new Promise((r) =>
+          setTimeout(() => r(p.texte.includes('facture') ? ['facture'] : []), 1300),
+        )
+      },
+      surJugee: (j) => jugees.push({ cites: j.cites, ms: Date.now() - debut }),
+    })
+    await seance.ouvrir(() => undefined)
+    seance.demarrer()
+
+    for (let n = 1; n <= PHRASE.length; n += 1) {
+      surTexte!(provisoire(n))
+      await jest.advanceTimersByTimeAsync(300)
+    }
+
+    // « facture » is the fifth word, said at 1.2 s: it is read, and judged, before the phrase is over.
+    const premiere = lectures.find((l) => l.texte.includes('facture'))!
+    expect(premiere.ms).toBeLessThan(2700)
+    expect(jugees[0]!.cites).toEqual(['facture'])
+    expect(jugees[0]!.ms).toBeLessThan(PHRASE.length * 300)
+
+    // The person stops: 0.8 s later the phrase is cut and read whole.
+    voix.parle = false
+    voix.silenceS = 0.8
+    seance.avancer(0.1)
+    expect(lectures.at(-1)!.texte).toBe(PHRASE.join(' '))
+    expect(seance.phrasesDites()).toHaveLength(1)
+  })
+
+  it('reads at most one partial phrase at a time, every four new words', async () => {
+    let enVol = 0
+    let maxEnVol = 0
+    const textes: string[] = []
+    const seance = new Seance({
+      juger: (_c, p) => {
+        enVol += 1
+        maxEnVol = Math.max(maxEnVol, enVol)
+        textes.push(p.texte)
+        return new Promise((r) =>
+          setTimeout(() => {
+            enVol -= 1
+            r([])
+          }, 400),
+        )
+      },
+    })
+    await seance.ouvrir(() => undefined)
+    seance.demarrer()
+    for (let n = 1; n <= PHRASE.length; n += 1) {
+      surTexte!(provisoire(n))
+      await jest.advanceTimersByTimeAsync(300)
+    }
+    expect(maxEnVol).toBe(1)
+    expect(textes.map((t) => t.split(' ').length)).toEqual([4, 8, 12])
+  })
+})

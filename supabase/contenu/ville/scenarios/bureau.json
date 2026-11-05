@@ -62,7 +62,7 @@
             {
               "texte": "Pourquoi la Banque des Tilleuls plutôt qu'une grande banque nationale ?",
               "attendu": [
-                { "cle": "fait", "description": "Cite un trait de la Banque des Tilleuls : banque régionale, agences de proximité, ouvertes le samedi." },
+                { "cle": "fait", "description": "Cite un trait de la Banque des Tilleuls : régionale, agences de proximité, ouvertes le samedi." },
                 { "cle": "lien", "description": "Relie ce trait à ce qu'elle cherche : connaître ses clients, apprendre le métier au contact." }
               ],
               "duree_max_s": 45,

@@ -1,0 +1,1898 @@
+[
+  {
+    "cle": "plateau_direct_ressourcerie",
+    "activite": "plateau_direct",
+    "titre": "Les objets sauvés de la benne",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ta ressourcerie a sauvé 62 tonnes d'objets. Fais-la connaître en direct.",
+      "situation": "Tu as fondé Le Grenier, une ressourcerie à Saint-Brieuc. Les gens y déposent meubles, vaisselle et vélos ; huit salariés en insertion les réparent, puis tout est revendu à petit prix. L'an dernier, 62 tonnes ont échappé à la benne. Clara Delmas te reçoit en direct.",
+      "decor": {
+        "cle": "studio_tv",
+        "distribution": [
+          { "personnage": "presentatrice", "place": "presentatrice" },
+          { "personnage": "q2b_chroniqueur", "place": "chroniqueur" },
+          { "personnage": "toi", "place": "invite" }
+        ],
+        "vue": "invite"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds en une ou deux phrases. Mets un fait ou une image dans chaque réponse.",
+          "par": "presentatrice",
+          "questions": [
+            {
+              "texte": "Bonsoir. Une ressourcerie, c'est quoi, en une phrase ?",
+              "attendu": [{ "cle": "definition", "description": "La personne dit qu'on y dépose des objets dont on ne veut plus, réparés puis revendus à petit prix." }],
+              "duree_max_s": 25,
+              "conseil": "Une phrase : ce qu'on vous apporte, ce que vous en faites, à qui vous le revendez."
+            },
+            {
+              "texte": "62 tonnes, ça représente quoi, concrètement ?",
+              "attendu": [{ "cle": "image", "description": "La personne traduit les 62 tonnes en image concrète : des camions, des meubles, des objets par jour." }],
+              "duree_max_s": 30,
+              "conseil": "Traduis le chiffre en quelque chose qu'on voit : des camions, des armoires, des vélos."
+            },
+            {
+              "texte": "Les brocanteurs du coin disent que vous leur volez des clients. Que leur répondez-vous ?",
+              "attendu": [
+                { "cle": "benne", "description": "La personne répond sans attaquer les brocanteurs : vous sauvez ce qui allait être jeté." },
+                { "cle": "lien", "description": "Elle cite un lien avec eux : ils achètent au Grenier, ou vous leur envoyez les objets de valeur." }
+              ],
+              "duree_max_s": 35,
+              "conseil": "Reste calme et ramène la réponse à ce que vous faites : sauver ce qui partait à la benne."
+            },
+            {
+              "texte": "Qui travaille au Grenier ?",
+              "attendu": [{ "cle": "insertion", "description": "La personne parle des salariés en insertion et de ce qu'ils apprennent ou deviennent." }],
+              "duree_max_s": 30,
+              "conseil": "Parle d'une personne de l'équipe : ce qu'elle faisait avant, ce qu'elle sait faire aujourd'hui."
+            },
+            {
+              "texte": "Un téléspectateur a une armoire à donner. Il fait comment ?",
+              "attendu": [{ "cle": "depot", "description": "La personne dit où et quand déposer l'objet, ou comment joindre le Grenier." }],
+              "duree_max_s": 25,
+              "conseil": "Finis sur un geste simple : où venir et quels jours."
+            }
+          ],
+          "minimum": 4
+        }
+      ]
+    }
+  },
+  {
+    "cle": "plateau_direct_pompier",
+    "activite": "plateau_direct",
+    "titre": "Pompier volontaire",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton centre de secours manque de volontaires. Donne envie de vous rejoindre.",
+      "situation": "Tu travailles à la fruitière de ton village du Jura, où l'on fait le comté, et tu es sapeur-pompier volontaire. Quand le bip sonne, la fruitière te laisse partir. Votre centre compte 14 volontaires, il en faudrait 25. Samedi, il ouvre ses portes. Clara Delmas t'a invité·e.",
+      "decor": {
+        "cle": "studio_tv",
+        "distribution": [
+          { "personnage": "presentatrice", "place": "presentatrice" },
+          { "personnage": "toi", "place": "invite" }
+        ],
+        "vue": "invite"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds net à chaque question, et donne envie de pousser la porte du centre samedi.",
+          "par": "presentatrice",
+          "questions": [
+            {
+              "texte": "Volontaire, ça veut dire que vous avez un autre métier ?",
+              "attendu": [{ "cle": "deux_metiers", "description": "La personne explique qu'elle travaille à la fruitière et part en intervention quand le bip sonne." }],
+              "duree_max_s": 25,
+              "conseil": "Dis tes deux métiers en une phrase, puis comment tu passes de l'un à l'autre."
+            },
+            {
+              "texte": "Il vous manque onze volontaires. Concrètement, ça change quoi ?",
+              "attendu": [{ "cle": "consequence", "description": "La personne donne une conséquence concrète : les secours viennent de plus loin, donc plus tard." }],
+              "duree_max_s": 30,
+              "conseil": "Dis ce qui arrive à un habitant quand personne n'est disponible : c'est ça qui fait réagir."
+            },
+            {
+              "texte": "Et votre employeur, il accepte que vous partiez en plein travail ?",
+              "attendu": [{ "cle": "employeur", "description": "La personne explique que la fruitière la laisse partir quand le bip sonne, et comment ça s'organise." }],
+              "duree_max_s": 30,
+              "conseil": "Réponds avec ton cas : ce que fait la fruitière quand le bip sonne."
+            },
+            {
+              "texte": "Les volontaires ont un autre métier. Ils sont forcément moins bien formés que les professionnels, non ?",
+              "attendu": [{ "cle": "formation", "description": "La personne répond calmement que les volontaires sont formés et s'entraînent, avec un exemple." }],
+              "duree_max_s": 35,
+              "conseil": "Ne te vexe pas : dis ce que tu as appris et à quel rythme tu t'entraînes."
+            },
+            {
+              "texte": "Quelqu'un nous regarde et hésite. Que lui dites-vous ?",
+              "attendu": [{ "cle": "rendez_vous", "description": "La personne invite à venir aux portes ouvertes samedi, ou dit qui contacter pour s'engager." }],
+              "duree_max_s": 25,
+              "conseil": "Finis sur un rendez-vous : samedi, au centre, à quelle heure."
+            }
+          ],
+          "minimum": 4
+        }
+      ]
+    }
+  },
+  {
+    "cle": "plateau_direct_cinema",
+    "activite": "plateau_direct",
+    "titre": "Le cinéma des habitants",
+    "contenu": {
+      "version": 1,
+      "accroche": "340 habitants ont repris le cinéma de la ville avec toi. Raconte-le en direct.",
+      "situation": "Le Rex, seul cinéma de ta ville de 5 000 habitants, allait fermer ; le plus proche est à quarante minutes. Avec 340 habitants qui ont pris des parts, tu l'as repris il y a un an : 21 000 entrées depuis. Clara Delmas te reçoit en direct.",
+      "decor": {
+        "cle": "studio_tv",
+        "distribution": [
+          { "personnage": "presentatrice", "place": "presentatrice" },
+          { "personnage": "toi", "place": "invite" }
+        ],
+        "vue": "invite"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds en deux phrases au plus, avec un chiffre ou un exemple dans chacune.",
+          "par": "presentatrice",
+          "questions": [
+            {
+              "texte": "Un cinéma qui ferme dans une petite ville, c'est si grave que ça ?",
+              "attendu": [{ "cle": "perte", "description": "La personne dit ce que la ville perdait : son seul cinéma, un lieu où l'on se retrouve." }],
+              "duree_max_s": 30,
+              "conseil": "Dis ce que les habitants perdaient, avec la distance jusqu'au cinéma suivant."
+            },
+            {
+              "texte": "Racheter un cinéma sans argent, comment on fait ?",
+              "attendu": [{ "cle": "parts", "description": "La personne explique que 340 habitants ont pris des parts pour financer la reprise." }],
+              "duree_max_s": 30,
+              "conseil": "Donne le mécanisme en une phrase, avec le chiffre : 340 habitants, chacun sa part."
+            },
+            {
+              "texte": "Tout le monde regarde des films sur son canapé. Vous n'arrivez pas un peu tard ?",
+              "attendu": [
+                { "cle": "entrees", "description": "La personne répond avec les 21 000 entrées en un an." },
+                { "cle": "salle", "description": "Elle dit ce que la salle offre de plus que le canapé : grand écran, rencontres, soirées." }
+              ],
+              "duree_max_s": 30,
+              "conseil": "Réponds par ton chiffre : 21 000 entrées en un an."
+            },
+            {
+              "texte": "Qu'est-ce qu'on vient voir chez vous ce week-end ?",
+              "attendu": [{ "cle": "programme", "description": "La personne cite une séance précise de ce week-end, avec un jour ou une heure." }],
+              "duree_max_s": 25,
+              "conseil": "Donne un film, un jour et une heure : on retient un rendez-vous."
+            }
+          ],
+          "minimum": 3
+        }
+      ]
+    }
+  },
+  {
+    "cle": "plateau_direct_poulets",
+    "activite": "plateau_direct",
+    "titre": "Le poulet à 22 €",
+    "contenu": {
+      "version": 1,
+      "accroche": "Le chroniqueur trouve tes poulets trop chers. Il a quatre questions.",
+      "situation": "Tu élèves des poulets en plein air dans la Drôme et tu les vends toi-même, à la ferme et au marché. Ils vivent quatre mois dehors, et un poulet entier coûte 22 €. Au journal de 18 h, c'est Antoine Kessler, le chroniqueur, qui t'interroge.",
+      "decor": {
+        "cle": "studio_tv",
+        "distribution": [
+          { "personnage": "presentatrice", "place": "presentatrice" },
+          { "personnage": "q2b_chroniqueur", "place": "chroniqueur" },
+          { "personnage": "toi", "place": "invite" }
+        ],
+        "vue": "invite"
+      },
+      "etapes": [
+        {
+          "mecanique": "repondre",
+          "consigne": "Réponds au chroniqueur avec un fait par réponse, et garde la même ligne jusqu'au bout.",
+          "par": "q2b_chroniqueur",
+          "questions": [
+            {
+              "texte": "Pourquoi vendre vous-même plutôt que passer par les supermarchés ?",
+              "attendu": [{ "cle": "raison", "description": "La personne donne une raison concrète : un meilleur prix, le lien avec les clients, sa liberté." }],
+              "duree_max_s": 30,
+              "conseil": "Une raison, la plus concrète : ce que la vente directe change pour toi."
+            },
+            {
+              "texte": "Vingt-deux euros le poulet. C'est un produit pour les riches, non ?",
+              "attendu": [
+                { "cle": "prix", "description": "La personne explique calmement ce que paie le prix : quatre mois d'élevage en plein air." },
+                { "cle": "repas", "description": "Elle ramène le prix au repas : un poulet nourrit une famille sur deux ou trois repas." }
+              ],
+              "duree_max_s": 35,
+              "conseil": "Ramène le prix à ce qu'il nourrit : un poulet, c'est plusieurs repas pour une famille."
+            },
+            {
+              "texte": "Concrètement, votre journée commence à quelle heure ?",
+              "attendu": [{ "cle": "journee", "description": "La personne donne une heure et décrit les premiers gestes de sa journée à la ferme." }],
+              "duree_max_s": 30,
+              "conseil": "Une heure, puis deux gestes précis : on voit la ferme."
+            },
+            {
+              "texte": "Si demain un supermarché vous propose de tout vous acheter, vous dites oui ?",
+              "attendu": [{ "cle": "coherence", "description": "La personne répond nettement et reste cohérente avec la vente directe défendue plus tôt." }],
+              "duree_max_s": 30,
+              "conseil": "Reste fidèle à ce que tu as dit plus tôt : oui ou non, puis ta raison."
+            }
+          ],
+          "minimum": 3
+        }
+      ]
+    }
+  },
+  {
+    "cle": "debat_tele_quatre_jours",
+    "activite": "debat_tele",
+    "titre": "La semaine de quatre jours",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton atelier travaille quatre jours par semaine. Un patron du transport n'y croit pas.",
+      "situation": "Tu diriges une menuiserie de 35 salariés près d'Angers, passée à quatre jours par semaine il y a deux ans, sans baisse de salaire. Depuis, personne n'a démissionné et tu as recruté deux apprentis. Ce soir, Patrick Rolland, patron d'une entreprise de transport, te répond.",
+      "decor": {
+        "cle": "studio_tv",
+        "distribution": [
+          { "personnage": "presentatrice", "place": "presentatrice" },
+          { "personnage": "q2b_rolland", "place": "chroniqueur" },
+          { "personnage": "toi", "place": "invite" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "debattre",
+          "consigne": "Défends la semaine de quatre jours avec ce que tu vois dans ton atelier. Réponds d'abord à son point.",
+          "these": "Les entreprises devraient passer à la semaine de quatre jours.",
+          "camp": "pour",
+          "adversaire": "q2b_rolland",
+          "tours": 3,
+          "duree_tour_s": 45,
+          "conseil": "Réponds à chaque objection par un fait de ton atelier : les départs, les recrutements, les délais tenus."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "debat_tele_meubles_tourisme",
+    "activite": "debat_tele",
+    "titre": "Les meublés de tourisme",
+    "contenu": {
+      "version": 1,
+      "accroche": "Les logements du centre partent en location aux touristes. Tu veux une limite.",
+      "situation": "Plateau régional sur le logement. Tu es infirmier·e et tu cherches un appartement dans le centre depuis huit mois : les annonces partent en location aux touristes. Tu demandes à la ville de limiter ces locations. En face, Sylvie Bonnet loue trois appartements aux touristes.",
+      "decor": {
+        "cle": "studio_tv",
+        "distribution": [
+          { "personnage": "presentatrice", "place": "presentatrice" },
+          { "personnage": "q2b_bonnet", "place": "chroniqueur" },
+          { "personnage": "toi", "place": "invite" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "debattre",
+          "consigne": "Défends la limite. Réponds à son argument avant d'avancer le tien.",
+          "these": "La ville doit limiter fortement les locations de courte durée aux touristes.",
+          "camp": "pour",
+          "adversaire": "q2b_bonnet",
+          "tours": 3,
+          "duree_tour_s": 45,
+          "conseil": "Quand elle parle de liberté, parle des habitants qui ne trouvent plus à se loger : c'est ton terrain."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "debat_tele_lampadaires",
+    "activite": "debat_tele",
+    "titre": "Les lampadaires éteints",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ta ville veut éteindre les lampadaires la nuit. Tu rentres à pied à une heure du matin.",
+      "situation": "Ta ville envisage d'éteindre l'éclairage public de minuit à cinq heures. Tu fais le service du soir dans une brasserie et tu rentres à pied vers une heure du matin. Rachid Amrani, maire d'une commune qui éteint déjà la nuit, défend la mesure sur le plateau.",
+      "decor": {
+        "cle": "studio_tv",
+        "distribution": [
+          { "personnage": "presentatrice", "place": "presentatrice" },
+          { "personnage": "q2b_amrani", "place": "chroniqueur" },
+          { "personnage": "toi", "place": "invite" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "debattre",
+          "consigne": "Défends l'éclairage la nuit. Réponds d'abord à son argument, puis parle de ceux qui vivent la nuit.",
+          "these": "Les villes doivent éteindre l'éclairage public au milieu de la nuit.",
+          "camp": "contre",
+          "adversaire": "q2b_amrani",
+          "tours": 3,
+          "duree_tour_s": 45,
+          "conseil": "Reconnais les économies, puis montre qui les paie : ceux qui travaillent et rentrent la nuit."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "debat_tele_tenue_unique",
+    "activite": "debat_tele",
+    "titre": "La tenue unique au collège",
+    "contenu": {
+      "version": 1,
+      "accroche": "La principale veut imposer une tenue unique. Les parents que tu représentes sont contre.",
+      "situation": "Le collège de ton fils veut imposer une tenue unique à tous les élèves. Tu représentes les parents au conseil d'administration, et la plupart sont contre. Hélène Chevalier, la principale, défend son projet face à toi sur le plateau.",
+      "decor": {
+        "cle": "studio_tv",
+        "distribution": [
+          { "personnage": "presentatrice", "place": "presentatrice" },
+          { "personnage": "q2b_chevalier", "place": "chroniqueur" },
+          { "personnage": "toi", "place": "invite" }
+        ],
+        "vue": "large"
+      },
+      "etapes": [
+        {
+          "mecanique": "debattre",
+          "consigne": "Défends l'avis des parents. Réponds à chaque exemple de la principale avant d'avancer le tien.",
+          "these": "Les collèges doivent imposer une tenue unique à tous les élèves.",
+          "camp": "contre",
+          "adversaire": "q2b_chevalier",
+          "tours": 3,
+          "duree_tour_s": 45,
+          "conseil": "Quand elle parle des moqueries, dis ce qui les arrête vraiment : des adultes présents et des règles appliquées."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tac_tele_festival",
+    "activite": "tac_tele",
+    "titre": "Le festival annulé",
+    "contenu": {
+      "version": 1,
+      "accroche": "Un orage a fait annuler ton festival. Le journal du soir t'attend.",
+      "situation": "Samedi, un orage a fait annuler la deuxième soirée des Nuits du Port, le festival que tu organises. 6 000 billets vendus. Ce soir, tu réponds en direct aux questions du journal régional.",
+      "decor": {
+        "cle": "studio_tv",
+        "distribution": [
+          { "personnage": "presentatrice", "place": "presentatrice" },
+          { "personnage": "q2b_chroniqueur", "place": "chroniqueur" },
+          { "personnage": "toi", "place": "invite" }
+        ],
+        "vue": "invite"
+      },
+      "etapes": [
+        {
+          "mecanique": "reflexe",
+          "consigne": "Choisis la réponse qui tient face à la caméra. Tu as quelques secondes.",
+          "secondes": 7,
+          "minimum": 5,
+          "cartes": [
+            {
+              "situation": "« Vous avez gâché la soirée de 6 000 personnes. Vous vous excusez ? »",
+              "bonne": "« Annuler était la seule décision sûre. Chaque billet sera remboursé. »",
+              "mauvaise": "« Pardon, vraiment, on s'en veut énormément, c'est terrible. »",
+              "pourquoi": "Dis la décision et ce qu'elle donne au public. Des excuses qui s'étirent font oublier le remboursement."
+            },
+            {
+              "situation": "« Combien ça vous coûte ? »",
+              "bonne": "« Je n'ai pas encore le chiffre exact. Je le donnerai lundi. »",
+              "mauvaise": "« Beaucoup, mais l'argent n'est pas le sujet aujourd'hui. »",
+              "pourquoi": "Quand tu n'as pas le chiffre, dis quand tu l'auras. L'esquive laisse croire que tu le caches."
+            },
+            {
+              "situation": "« L'orage était annoncé. Pourquoi ne pas avoir annulé plus tôt ? »",
+              "bonne": "« L'alerte est tombée à 17 h. L'annulation a été annoncée à 17 h 20. »",
+              "mauvaise": "« La météo se trompe souvent, on ne pouvait pas savoir. »",
+              "pourquoi": "Des heures précises répondent au reproche. Accuser la météo laisse entendre que tu as parié sur le beau temps."
+            },
+            {
+              "situation": "« On dit que le site était mal préparé. »",
+              "bonne": "« Il a été inspecté jeudi avec les pompiers, et évacué en vingt minutes samedi. »",
+              "mauvaise": "« Ce sont des rumeurs lancées par des gens jaloux. »",
+              "pourquoi": "Un fait vérifiable répond à la critique. Attaquer ceux qui la portent la rend plus crédible."
+            },
+            {
+              "situation": "« L'an prochain, le festival aura lieu ? Oui ou non ? »",
+              "bonne": "« Oui. Même port, deuxième week-end de juillet. »",
+              "mauvaise": "« On verra. Il est trop tôt, tout dépendra de beaucoup de choses. »",
+              "pourquoi": "Une question fermée attend une réponse nette. Le flou fera le titre de demain : « le festival menacé »."
+            },
+            {
+              "situation": "« Un mot pour les festivaliers en colère ? »",
+              "bonne": "« Votre billet sera remboursé sous quinze jours, sans démarche à faire. »",
+              "mauvaise": "« Je comprends leur colère, mais il faut aussi comprendre la nôtre. »",
+              "pourquoi": "Ils attendent une réponse pratique. Parler de ta propre déception ramène la question sur toi."
+            },
+            {
+              "situation": "« Une équipe de bénévoles… Un peu amateurs, non ? »",
+              "bonne": "« Quarante bénévoles, et une sécurité confiée à des professionnels. »",
+              "mauvaise": "« On fait de notre mieux avec les moyens qu'on a. »",
+              "pourquoi": "Réponds au mot « amateurs » par un fait. « Faire de son mieux » le confirme."
+            },
+            {
+              "situation": "La présentatrice te coupe au milieu de ta réponse.",
+              "bonne": "« Je finis ma phrase, et je vous réponds. »",
+              "mauvaise": "Tu t'arrêtes et tu attends la question suivante.",
+              "pourquoi": "Garde la parole poliment. Sinon, l'information que tu voulais donner n'arrive jamais."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tac_tele_municipales",
+    "activite": "tac_tele",
+    "titre": "Le grand oral des municipales",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu mènes ta première liste aux municipales. Dix minutes de questions rapides.",
+      "situation": "Tu conduis une liste aux élections municipales de ta ville, ta première campagne. Ce soir, le journal régional reçoit chaque tête de liste pour dix minutes de questions rapides. Ton programme : rénover les écoles sans hausse d'impôts. Le chroniqueur l'a lu de près.",
+      "decor": {
+        "cle": "studio_tv",
+        "distribution": [
+          { "personnage": "presentatrice", "place": "presentatrice" },
+          { "personnage": "q2b_chroniqueur", "place": "chroniqueur" },
+          { "personnage": "toi", "place": "invite" }
+        ],
+        "vue": "invite"
+      },
+      "etapes": [
+        {
+          "mecanique": "reflexe",
+          "consigne": "Choisis la réponse qu'un électeur retiendra. Tu as quelques secondes.",
+          "secondes": 7,
+          "minimum": 5,
+          "cartes": [
+            {
+              "situation": "« Votre programme coûte combien ? »",
+              "bonne": "« 4,2 millions sur six ans, sans hausse d'impôts. Le détail est en ligne. »",
+              "mauvaise": "« Moins que ce que la majorité actuelle a gaspillé. »",
+              "pourquoi": "Un chiffre répond à la question. Attaquer l'adversaire montre que tu n'as pas le tien."
+            },
+            {
+              "situation": "« C'est votre première élection. Pourquoi vous ferait-on confiance ? »",
+              "bonne": "« J'ai dirigé huit ans une association de 300 familles. Je sais tenir un budget. »",
+              "mauvaise": "« Les élus d'expérience ont-ils fait mieux ? Regardez le résultat. »",
+              "pourquoi": "Réponds par ce que tu as fait. Retourner la question laisse croire que tu n'as rien à montrer."
+            },
+            {
+              "situation": "« Oui ou non, vous fermerez la rue Gambetta aux voitures ? »",
+              "bonne": "« Oui, le samedi, dès le printemps. Les livraisons resteront possibles le matin. »",
+              "mauvaise": "« C'est une question complexe, il faudra consulter tout le monde. »",
+              "pourquoi": "Une réponse nette, puis sa limite. « C'est complexe » s'entend comme un non qu'on n'ose pas dire."
+            },
+            {
+              "situation": "« Votre numéro deux a dit l'inverse de vous sur la piscine. Qui croire ? »",
+              "bonne": "« Nous avons tranché ensemble : la piscine reste ouverte toute l'année. »",
+              "mauvaise": "« Il faudra lui poser la question, je ne parle pas à sa place. »",
+              "pourquoi": "Donne la position de ta liste. Renvoyer vers ton colistier confirme la division."
+            },
+            {
+              "situation": "« Le maire sortant dit que vous promettez tout à tout le monde. »",
+              "bonne": "« Trois engagements, chiffrés, avec un calendrier. Je les tiendrai. »",
+              "mauvaise": "« Le maire sortant devrait balayer devant sa porte. »",
+              "pourquoi": "Réponds au reproche par ton programme. La pique ferait le titre, et ton programme disparaîtrait."
+            },
+            {
+              "situation": "« En une phrase : pourquoi vous ? »",
+              "bonne": "« Pour rénover les quatre écoles de la ville, avec un plan pour les payer. »",
+              "mauvaise": "« Parce que les gens veulent du changement, et que le moment est venu. »",
+              "pourquoi": "Une raison concrète se retient. « Le changement » et « le moment » se disent de tous les candidats."
+            },
+            {
+              "situation": "Le chroniqueur cite un chiffre faux sur ton programme.",
+              "bonne": "« Le chiffre est 4,2 millions. Il est page 12, je vous laisse vérifier. »",
+              "mauvaise": "Tu laisses passer pour éviter l'accrochage.",
+              "pourquoi": "Corrige tout de suite et calmement. Un chiffre faux laissé à l'antenne devient le tien."
+            },
+            {
+              "situation": "« Il nous reste dix secondes. Un dernier mot ? »",
+              "bonne": "« Dimanche, votez pour des écoles rénovées et des impôts stables. »",
+              "mauvaise": "« Merci pour l'invitation, c'était un plaisir d'être avec vous ce soir. »",
+              "pourquoi": "Dix secondes, c'est ton message. Les remerciements les prennent toutes."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tac_tele_handball",
+    "activite": "tac_tele",
+    "titre": "Le lendemain de la défaite",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton équipe est éliminée en demi-finale. Le plateau sport cherche des coupables.",
+      "situation": "Tu entraînes l'équipe de handball de la ville. Hier soir, elle a perdu la demi-finale de la coupe régionale d'un but, après avoir mené de cinq. Ce midi, tu es l'invité·e du plateau sport.",
+      "decor": {
+        "cle": "studio_tv",
+        "distribution": [
+          { "personnage": "presentatrice", "place": "presentatrice" },
+          { "personnage": "q2b_chroniqueur", "place": "chroniqueur" },
+          { "personnage": "toi", "place": "invite" }
+        ],
+        "vue": "invite"
+      },
+      "etapes": [
+        {
+          "mecanique": "reflexe",
+          "consigne": "Choisis la réponse qui protège ton équipe et dit la vérité. Tu as quelques secondes.",
+          "secondes": 7,
+          "minimum": 5,
+          "cartes": [
+            {
+              "situation": "« C'est la faute de l'arbitre ? »",
+              "bonne": "« Non. On a perdu ce match en seconde période, sur nos erreurs. »",
+              "mauvaise": "« Je ne veux pas polémiquer, mais certaines décisions posent question. »",
+              "pourquoi": "Assume la défaite. Le « mais » qui suit « je ne veux pas polémiquer » lance la polémique."
+            },
+            {
+              "situation": "« Votre gardien est passé à côté de son match. »",
+              "bonne": "« On perd ensemble. Et il a fait douze arrêts hier soir. »",
+              "mauvaise": "« C'est vrai qu'il n'était pas dans son meilleur soir. »",
+              "pourquoi": "Défends ton joueur en public, avec un fait. Le reste se dit au vestiaire."
+            },
+            {
+              "situation": "« Cinq buts d'avance, et vous perdez. Vous avez paniqué ? »",
+              "bonne": "« On a reculé au lieu de continuer à jouer. C'est à moi de le corriger. »",
+              "mauvaise": "« Paniqué, c'est un grand mot. Disons qu'on a eu un passage difficile. »",
+              "pourquoi": "Nomme l'erreur et prends-la à ton compte. Discuter le mot du journaliste le fait répéter."
+            },
+            {
+              "situation": "« Votre poste est menacé ? »",
+              "bonne": "« Le président décide. Moi, je prépare le match de samedi. »",
+              "mauvaise": "« Je ne sais pas, il faudra lui demander, je n'ai aucune information. »",
+              "pourquoi": "Ramène la question à ce qui dépend de toi. Une incertitude dite à l'antenne devient la rumeur du lendemain."
+            },
+            {
+              "situation": "« Un mot pour les supporters ? »",
+              "bonne": "« Merci aux 800 qui étaient là. Samedi, on joue à domicile, venez. »",
+              "mauvaise": "« Ils sont déçus, nous aussi. C'est le sport, il faut l'accepter. »",
+              "pourquoi": "Un merci précis et un rendez-vous donnent une raison de revenir. La fatalité n'en donne aucune."
+            },
+            {
+              "situation": "« Votre capitaine dit que l'équipe manquait de préparation. »",
+              "bonne": "« On en a parlé ce matin. On ajoute une séance le jeudi. »",
+              "mauvaise": "« Il était sous le coup de l'émotion, il ne pensait pas ce qu'il disait. »",
+              "pourquoi": "Réponds sur le fond et dis ce qui change. Démentir ton capitaine à l'antenne ouvre une crise au vestiaire."
+            },
+            {
+              "situation": "« Franchement, vous étiez meilleurs qu'eux ? »",
+              "bonne": "« Pendant quarante minutes, oui. Un match en dure soixante. »",
+              "mauvaise": "« Sur le papier, on était largement au-dessus, tout le monde le sait. »",
+              "pourquoi": "Dis ce qui s'est passé sur le terrain. « Sur le papier » sonne comme une excuse et vexe l'adversaire."
+            },
+            {
+              "situation": "« Combien de temps pour vous en remettre ? »",
+              "bonne": "« Jusqu'à demain matin. Samedi, on joue le championnat. »",
+              "mauvaise": "« C'est dur, il va falloir du temps pour digérer tout ça. »",
+              "pourquoi": "Montre le cap. Dire que l'équipe est sonnée, c'est l'annoncer à ses prochains adversaires."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tac_tele_etude_cafe",
+    "activite": "tac_tele",
+    "titre": "L'étude sur le café",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton étude sur le café fait parler. Le plateau veut un titre simple.",
+      "situation": "Tu es chercheur·se en nutrition. Ton équipe a suivi 9 000 adultes pendant dix ans : ceux qui boivent deux ou trois cafés par jour ont un peu moins de maladies du foie. Le journal de midi t'invite à en parler.",
+      "decor": {
+        "cle": "studio_tv",
+        "distribution": [
+          { "personnage": "presentatrice", "place": "presentatrice" },
+          { "personnage": "toi", "place": "invite" }
+        ],
+        "vue": "invite"
+      },
+      "etapes": [
+        {
+          "mecanique": "reflexe",
+          "consigne": "Choisis la réponse exacte qu'on comprend du premier coup. Tu as quelques secondes.",
+          "secondes": 7,
+          "minimum": 5,
+          "cartes": [
+            {
+              "situation": "« Donc le café protège le foie ? »",
+              "bonne": "« Nous avons observé un lien. Pour parler de protection, il faut d'autres études. »",
+              "mauvaise": "« Oui, c'est ce que montre notre étude, c'est assez clair. »",
+              "pourquoi": "Une étude d'observation montre un lien. Dire « protège », c'est promettre plus que tes données."
+            },
+            {
+              "situation": "« Combien de cafés faut-il boire ? »",
+              "bonne": "« Dans notre étude, le lien apparaît à deux ou trois tasses par jour. »",
+              "mauvaise": "« Le plus possible, dans la limite du raisonnable. »",
+              "pourquoi": "Donne le chiffre de ton étude. « Le plus possible » serait retenu, et ton étude ne dit pas ça."
+            },
+            {
+              "situation": "« Mon voisin boit dix cafés par jour et il va très bien. »",
+              "bonne": "« Tant mieux pour lui. Notre étude parle de 9 000 personnes, en moyenne. »",
+              "mauvaise": "« C'est une exception, il a de la chance, ça ne veut rien dire. »",
+              "pourquoi": "Reviens à ton nombre, avec le sourire. Un cas isolé ne contredit pas une moyenne."
+            },
+            {
+              "situation": "« Qui a financé votre étude ? »",
+              "bonne": "« Des fonds publics. La liste est à la fin de l'article. »",
+              "mauvaise": "« Je ne vois pas le rapport avec nos résultats. »",
+              "pourquoi": "Réponds franchement et dis où vérifier. Te braquer fait naître le soupçon."
+            },
+            {
+              "situation": "« En une phrase, pour quelqu'un qui n'y connaît rien ? »",
+              "bonne": "« Les buveurs de café de notre étude ont eu un peu moins de maladies du foie. »",
+              "mauvaise": "« C'est une étude de cohorte prospective, avec un suivi sur dix ans. »",
+              "pourquoi": "Dis le résultat avec des mots de tous les jours. La méthode viendra si on te la demande."
+            },
+            {
+              "situation": "« Et les femmes enceintes, elles peuvent en boire, alors ? »",
+              "bonne": "« Notre étude ne les a pas suivies. Leur médecin est la bonne personne à qui demander. »",
+              "mauvaise": "« Je pense que oui, avec modération, ça ne devrait poser aucun souci. »",
+              "pourquoi": "Dis ce que ton étude ne couvre pas. Une réponse au hasard, à la télévision, devient un conseil."
+            },
+            {
+              "situation": "« Alors je peux arrêter mon traitement et boire du café ? »",
+              "bonne": "« Non. Le café ne remplace aucun traitement. Parlez-en à votre médecin. »",
+              "mauvaise": "« Ce n'est pas exactement ce qu'on dit, mais ça peut aider, oui. »",
+              "pourquoi": "Quand une phrase peut mettre quelqu'un en danger, la réponse est nette et immédiate."
+            },
+            {
+              "situation": "La présentatrice conclut : « Le café, c'est bon pour la santé. »",
+              "bonne": "« Pour le foie, à deux ou trois tasses. Je tiens à la précision. »",
+              "mauvaise": "Tu souris et tu laisses passer le résumé.",
+              "pourquoi": "Corrige le résumé tout de suite et en douceur. C'est lui que les gens retiendront."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tac_tele_premier_roman",
+    "activite": "tac_tele",
+    "titre": "Le premier roman",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton premier roman sort mardi. Le chroniqueur littéraire l'a lu, et il a des questions.",
+      "situation": "Ton premier roman, Les Mains de Lucienne, raconte ta grand-mère, couturière à Roubaix dans les années 1960. Il sort mardi. Tu es l'invité·e de l'émission culturelle du dimanche, face à Clara Delmas et à Antoine Kessler.",
+      "decor": {
+        "cle": "studio_tv",
+        "distribution": [
+          { "personnage": "presentatrice", "place": "presentatrice" },
+          { "personnage": "q2b_chroniqueur", "place": "chroniqueur" },
+          { "personnage": "toi", "place": "invite" }
+        ],
+        "vue": "invite"
+      },
+      "etapes": [
+        {
+          "mecanique": "reflexe",
+          "consigne": "Choisis la réponse qui donne envie d'ouvrir le livre. Tu as quelques secondes.",
+          "secondes": 7,
+          "minimum": 5,
+          "cartes": [
+            {
+              "situation": "« Résumez votre livre en une phrase. »",
+              "bonne": "« Une couturière de Roubaix qui a élevé six enfants avec ses mains. »",
+              "mauvaise": "« C'est difficile, il y a beaucoup de thèmes : la famille, le travail, la mémoire. »",
+              "pourquoi": "Une phrase avec une personne et ce qu'elle fait se retient. Une liste de thèmes ne donne envie de rien."
+            },
+            {
+              "situation": "« C'est votre grand-mère. Ce n'est donc pas vraiment un roman ? »",
+              "bonne": "« Tout part d'elle, et j'ai inventé ce que personne ne m'a raconté. C'est un roman. »",
+              "mauvaise": "« C'est un peu des deux, je ne sais pas trop comment le classer. »",
+              "pourquoi": "Assume ton choix. Si tu hésites sur ce qu'est ton livre, le public hésitera à l'ouvrir."
+            },
+            {
+              "situation": "« Votre famille l'a lu ? Personne n'a été blessé ? »",
+              "bonne": "« Ma mère l'a lu la première. Elle y a corrigé deux dates. »",
+              "mauvaise": "« Je préfère ne pas parler de ma famille, c'est privé. »",
+              "pourquoi": "Une anecdote vraie et courte rassure. Fermer la porte sur un livre qui parle de ta famille sonne faux."
+            },
+            {
+              "situation": "« Pourquoi lirait-on ce livre plutôt qu'un autre ? »",
+              "bonne": "« Pour entrer dans un atelier de Roubaix en 1962, au bruit des machines. »",
+              "mauvaise": "« Chacun lit ce qu'il veut, je ne me compare à personne. »",
+              "pourquoi": "Dis ce que ton livre offre au lecteur. La fausse modestie lui conseille d'en lire un autre."
+            },
+            {
+              "situation": "Le chroniqueur trouve le milieu du livre un peu long.",
+              "bonne": "« C'est voulu : ce sont les années d'usine, et elles étaient longues. »",
+              "mauvaise": "« Vous avez peut-être lu ce passage un peu vite. »",
+              "pourquoi": "Accueille la critique et dis ton intention. Mettre en doute sa lecture fait de toi le sujet."
+            },
+            {
+              "situation": "« Vous écrivez déjà le suivant ? »",
+              "bonne": "« Oui. Il racontera son mari, qui travaillait à la filature d'en face. »",
+              "mauvaise": "« On verra, je ne veux pas me mettre de pression. »",
+              "pourquoi": "Un projet précis montre que tu continues d'écrire. Le flou laisse croire que ce livre restera le seul."
+            },
+            {
+              "situation": "« Si Lucienne vous voyait ce soir, que dirait-elle ? »",
+              "bonne": "« Elle rirait, puis elle demanderait combien coûte le livre. »",
+              "mauvaise": "« Je ne peux pas répondre à ça, c'est trop d'émotion pour moi. »",
+              "pourquoi": "Un détail vrai sur elle la fait exister à l'écran. Refuser la question laisse un blanc que le plateau doit combler."
+            },
+            {
+              "situation": "« Il nous reste dix secondes. Où trouver le livre ? »",
+              "bonne": "« Dès mardi, chez votre libraire. Les Mains de Lucienne. »",
+              "mauvaise": "« Un peu partout, je crois, il faudra demander à mon éditeur. »",
+              "pourquoi": "Dix secondes : le titre et la date. C'est ce que le téléspectateur doit retenir."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "lire_plateau_jardins",
+    "activite": "lire_plateau",
+    "titre": "Les jardins partagés",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu présentes les jardins de ton quartier devant le public du plateau.",
+      "situation": "Samedi midi, l'émission de Clara Delmas te reçoit pour parler des Jardins du Ruisseau, quarante parcelles cultivées par les habitants de ton quartier. Huit personnes du public sont assises face à toi. Regarde-les pendant que tu parles.",
+      "decor": {
+        "cle": "studio_tv",
+        "distribution": [
+          { "personnage": "presentatrice", "place": "presentatrice" },
+          { "personnage": "toi", "place": "invite" }
+        ],
+        "vue": "public"
+      },
+      "etapes": [
+        {
+          "mecanique": "lire_salle",
+          "consigne": "Regarde le public, puis touche les personnes concernées.",
+          "minimum": 1,
+          "manches": [
+            {
+              "public": [
+                { "place": "public1", "expression": "neutre", "geste": "aucun" },
+                { "place": "public2", "expression": "joie", "geste": "aucun" },
+                { "place": "public3", "expression": "ennui", "geste": "detourne" },
+                { "place": "public4", "expression": "neutre", "geste": "aucun" },
+                { "place": "public5", "expression": "doute", "geste": "bras_croises" },
+                { "place": "public6", "expression": "ennui", "geste": "tete_baissee" },
+                { "place": "public7", "expression": "joie", "geste": "aucun" },
+                { "place": "public8", "expression": "neutre", "geste": "aucun" }
+              ],
+              "question": "Tu viens d'enchaîner six chiffres sur le budget. Qui a décroché ?",
+              "cibles": ["public3", "public6"],
+              "explication": "Regard ailleurs, tête baissée : ces deux-là ne suivent plus. Les bras croisés écoutent encore, mais ils doutent.",
+              "ensuite": {
+                "question": "Comment les ramènes-tu ?",
+                "options": [
+                  { "texte": "Raconter la première récolte d'une voisine de 82 ans.", "juste": true, "explication": "Une histoire avec une personne rattrape ceux que les chiffres ont perdus." },
+                  { "texte": "Redire les chiffres, plus lentement.", "juste": false, "explication": "Les mêmes chiffres, plus lents, perdent les mêmes personnes." },
+                  { "texte": "Demander au public s'il suit toujours.", "juste": false, "explication": "La question gêne ceux qui ont décroché, et le temps d'antenne file." }
+                ]
+              }
+            },
+            {
+              "public": [
+                { "place": "public1", "expression": "neutre", "geste": "aucun" },
+                { "place": "public2", "expression": "joie", "geste": "aucun" },
+                { "place": "public3", "expression": "neutre", "geste": "aucun" },
+                { "place": "public4", "expression": "neutre", "geste": "main_levee" },
+                { "place": "public5", "expression": "doute", "geste": "bras_croises" },
+                { "place": "public6", "expression": "joie", "geste": "aucun" },
+                { "place": "public7", "expression": "joie", "geste": "aucun" },
+                { "place": "public8", "expression": "neutre", "geste": "aucun" }
+              ],
+              "question": "Tu parles de la liste d'attente pour une parcelle. Qui veut intervenir ?",
+              "cibles": ["public4"],
+              "explication": "La main levée demande la parole. Les bras croisés doutent, sans la demander.",
+              "ensuite": {
+                "question": "Clara ne l'a pas vue. Que fais-tu ?",
+                "options": [
+                  { "texte": "Finir ta phrase, puis la signaler à Clara.", "juste": true, "explication": "Tu gardes ton fil, et c'est la présentatrice qui donne la parole sur son plateau." },
+                  { "texte": "T'arrêter et lui donner la parole toi-même.", "juste": false, "explication": "Tu prends le rôle de la présentatrice, et ton propos reste en suspens." },
+                  { "texte": "Continuer sans rien dire.", "juste": false, "explication": "La question viendra quand même, plus tard, d'une personne agacée d'avoir attendu." }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "lire_plateau_rue_pietonne",
+    "activite": "lire_plateau",
+    "titre": "La rue piétonne",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu défends la rue piétonne devant des commerçants inquiets.",
+      "situation": "Tu portes le projet de rendre la rue du Marché piétonne. L'émission locale t'invite, avec dans le public des commerçants et des habitants de la rue. Tu as deux minutes pour les convaincre, et tu les vois réagir.",
+      "decor": {
+        "cle": "studio_tv",
+        "distribution": [
+          { "personnage": "presentatrice", "place": "presentatrice" },
+          { "personnage": "toi", "place": "invite" }
+        ],
+        "vue": "public"
+      },
+      "etapes": [
+        {
+          "mecanique": "lire_salle",
+          "consigne": "Regarde le public, puis touche les personnes concernées.",
+          "minimum": 1,
+          "manches": [
+            {
+              "public": [
+                { "place": "public1", "expression": "neutre", "geste": "aucun" },
+                { "place": "public2", "expression": "doute", "geste": "bras_croises" },
+                { "place": "public3", "expression": "joie", "geste": "aucun" },
+                { "place": "public4", "expression": "ennui", "geste": "detourne" },
+                { "place": "public5", "expression": "neutre", "geste": "aucun" },
+                { "place": "public6", "expression": "doute", "geste": "bras_croises" },
+                { "place": "public7", "expression": "neutre", "geste": "aucun" }
+              ],
+              "question": "Tu annonces la fermeture de la rue aux voitures. Qui n'est pas convaincu ?",
+              "cibles": ["public2", "public6"],
+              "explication": "Bras croisés et visage fermé : ces deux-là doutent. Le regard ailleurs, c'est quelqu'un qui a décroché.",
+              "ensuite": {
+                "question": "Que fais-tu avant ton argument suivant ?",
+                "options": [
+                  { "texte": "Nommer ce qui inquiète les commerçants, les livraisons, et y répondre.", "juste": true, "explication": "Tu réponds à l'objection avant qu'on te la pose : ceux qui doutaient t'écoutent de nouveau." },
+                  { "texte": "Redire ton meilleur argument, plus fort.", "juste": false, "explication": "Le volume ne répond à aucun doute : les bras restent croisés." },
+                  { "texte": "Leur demander en direct pourquoi ils croisent les bras.", "juste": false, "explication": "Tu les mets en cause devant la caméra, et ils se ferment." }
+                ]
+              }
+            },
+            {
+              "public": [
+                { "place": "public1", "expression": "neutre", "geste": "aucun" },
+                { "place": "public2", "expression": "neutre", "geste": "main_levee" },
+                { "place": "public3", "expression": "joie", "geste": "aucun" },
+                { "place": "public4", "expression": "neutre", "geste": "aucun" },
+                { "place": "public5", "expression": "neutre", "geste": "aucun" },
+                { "place": "public6", "expression": "doute", "geste": "bras_croises" },
+                { "place": "public7", "expression": "joie", "geste": "main_levee" }
+              ],
+              "question": "Tu viens de répondre sur les livraisons. Qui veut intervenir ?",
+              "cibles": ["public2", "public7"],
+              "explication": "Deux mains levées : deux personnes demandent la parole. Les bras croisés doutent toujours, sans la demander.",
+              "ensuite": {
+                "question": "Clara te laisse prendre une question. Laquelle ?",
+                "options": [
+                  { "texte": "Celle de la personne qui croisait les bras tout à l'heure.", "juste": true, "explication": "Sa question est celle des sceptiques : y répondre en direct en rassure plusieurs." },
+                  { "texte": "Celle de la personne qui sourit depuis le début.", "juste": false, "explication": "Elle est déjà convaincue : sa question te fait plaisir et ne gagne personne." },
+                  { "texte": "Aucune, pour garder ton temps de parole.", "juste": false, "explication": "Refuser une question sur un plateau ressemble à une fuite." }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "lire_plateau_lyceens",
+    "activite": "lire_plateau",
+    "titre": "Ton métier devant les lycéens",
+    "contenu": {
+      "version": 1,
+      "accroche": "Une émission sur l'orientation : huit lycéens, et toi pour parler de ton métier.",
+      "situation": "Tu es géomètre-topographe : tu mesures les terrains avant qu'on y construise. L'émission spéciale orientation t'invite face à huit lycéens qui choisissent leur voie cette année. Ton métier ne leur dit rien.",
+      "decor": {
+        "cle": "studio_tv",
+        "distribution": [
+          { "personnage": "presentatrice", "place": "presentatrice" },
+          { "personnage": "toi", "place": "invite" }
+        ],
+        "vue": "public"
+      },
+      "etapes": [
+        {
+          "mecanique": "lire_salle",
+          "consigne": "Regarde les lycéens, puis touche ceux qui sont concernés.",
+          "minimum": 2,
+          "manches": [
+            {
+              "public": [
+                { "place": "public1", "expression": "ennui", "geste": "tete_baissee" },
+                { "place": "public2", "expression": "neutre", "geste": "aucun" },
+                { "place": "public3", "expression": "joie", "geste": "aucun" },
+                { "place": "public4", "expression": "ennui", "geste": "detourne" },
+                { "place": "public5", "expression": "neutre", "geste": "aucun" },
+                { "place": "public6", "expression": "ennui", "geste": "tete_baissee" },
+                { "place": "public7", "expression": "neutre", "geste": "aucun" },
+                { "place": "public8", "expression": "joie", "geste": "aucun" }
+              ],
+              "question": "Tu détailles ton diplôme et ses débouchés. Qui a décroché ?",
+              "cibles": ["public1", "public4", "public6"],
+              "explication": "Têtes baissées, regard ailleurs : ces trois-là ne suivent plus.",
+              "ensuite": {
+                "question": "Comment les récupères-tu ?",
+                "options": [
+                  { "texte": "Leur demander s'ils ont déjà vu un drone mesurer un terrain.", "juste": true, "explication": "Une question sur ce qu'ils connaissent les ramène, et un drone parle mieux qu'un diplôme." },
+                  { "texte": "Leur dire de ranger leur téléphone.", "juste": false, "explication": "Un reproche devant la caméra les braque, et le reste du public avec eux." },
+                  { "texte": "Accélérer pour finir plus vite.", "juste": false, "explication": "Ceux qui suivaient décrochent à leur tour." }
+                ]
+              }
+            },
+            {
+              "public": [
+                { "place": "public1", "expression": "joie", "geste": "main_levee" },
+                { "place": "public2", "expression": "neutre", "geste": "aucun" },
+                { "place": "public3", "expression": "joie", "geste": "aucun" },
+                { "place": "public4", "expression": "neutre", "geste": "aucun" },
+                { "place": "public5", "expression": "doute", "geste": "bras_croises" },
+                { "place": "public6", "expression": "neutre", "geste": "main_levee" },
+                { "place": "public7", "expression": "neutre", "geste": "aucun" },
+                { "place": "public8", "expression": "joie", "geste": "aucun" }
+              ],
+              "question": "Tu montres ton drone. Qui veut poser une question ?",
+              "cibles": ["public1", "public6"],
+              "explication": "Deux mains levées. Les bras croisés doutent encore, sans rien demander.",
+              "ensuite": {
+                "question": "Il reste une minute d'antenne. Que fais-tu ?",
+                "options": [
+                  { "texte": "Répondre à chacun en une phrase.", "juste": true, "explication": "Deux questions, deux réponses courtes : personne ne reste la main en l'air." },
+                  { "texte": "Prendre la première et y répondre en détail.", "juste": false, "explication": "La deuxième main redescend sans réponse, et la minute est passée." },
+                  { "texte": "Leur proposer de t'écrire après l'émission.", "juste": false, "explication": "Leurs questions se posent maintenant, et le reste du public les attend aussi." }
+                ]
+              }
+            },
+            {
+              "public": [
+                { "place": "public1", "expression": "joie", "geste": "aucun" },
+                { "place": "public2", "expression": "doute", "geste": "bras_croises" },
+                { "place": "public3", "expression": "neutre", "geste": "aucun" },
+                { "place": "public4", "expression": "ennui", "geste": "detourne" },
+                { "place": "public5", "expression": "doute", "geste": "bras_croises" },
+                { "place": "public6", "expression": "joie", "geste": "aucun" },
+                { "place": "public7", "expression": "neutre", "geste": "aucun" },
+                { "place": "public8", "expression": "neutre", "geste": "aucun" }
+              ],
+              "question": "Tu dis qu'on gagne bien sa vie dans ce métier. Qui n'y croit pas ?",
+              "cibles": ["public2", "public5"],
+              "explication": "Bras croisés, sourcils froncés : ces deux-là doutent. Celui qui regarde ailleurs a simplement décroché.",
+              "ensuite": {
+                "question": "Que dis-tu ensuite ?",
+                "options": [
+                  { "texte": "Le salaire d'un débutant, en euros.", "juste": true, "explication": "Un chiffre précis répond au doute mieux qu'une promesse." },
+                  { "texte": "« Faites-moi confiance, vous verrez. »", "juste": false, "explication": "Une promesse vague nourrit le doute qu'elle voulait éteindre." },
+                  { "texte": "Rien, tu passes au sujet suivant.", "juste": false, "explication": "Le doute reste, et c'est lui qu'ils retiendront de ton métier." }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "lire_plateau_blague",
+    "activite": "lire_plateau",
+    "titre": "La blague sur Lyon",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ta blague a fait rire le plateau. Une personne croise les bras.",
+      "situation": "Tu présentes ton premier spectacle d'humour, sur tes dix ans à Lyon. Sur le plateau, tu viens de lancer une blague sur la pluie lyonnaise, et le public rit.",
+      "decor": {
+        "cle": "studio_tv",
+        "distribution": [
+          { "personnage": "presentatrice", "place": "presentatrice" },
+          { "personnage": "q2b_chroniqueur", "place": "chroniqueur" },
+          { "personnage": "toi", "place": "invite" }
+        ],
+        "vue": "public"
+      },
+      "etapes": [
+        {
+          "mecanique": "lire_salle",
+          "consigne": "Regarde le public, puis touche les personnes concernées.",
+          "minimum": 1,
+          "manches": [
+            {
+              "public": [
+                { "place": "public1", "expression": "joie", "geste": "aucun" },
+                { "place": "public2", "expression": "joie", "geste": "aucun" },
+                { "place": "public3", "expression": "neutre", "geste": "aucun" },
+                { "place": "public4", "expression": "colere", "geste": "bras_croises" },
+                { "place": "public5", "expression": "joie", "geste": "aucun" },
+                { "place": "public6", "expression": "neutre", "geste": "aucun" },
+                { "place": "public7", "expression": "joie", "geste": "aucun" }
+              ],
+              "question": "Qui a mal pris ta blague ?",
+              "cibles": ["public4"],
+              "explication": "Visage fermé et bras croisés au milieu des rires : cette personne l'a mal prise.",
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  { "texte": "Lui adresser un sourire et un mot gentil pour Lyon.", "juste": true, "explication": "Un mot direct montre que tu l'as vue, et la salle rit avec elle." },
+                  { "texte": "Enchaîner sur une deuxième blague sur Lyon.", "juste": false, "explication": "Tu appuies là où ça pique : le public se range de son côté." },
+                  { "texte": "T'excuser longuement.", "juste": false, "explication": "Une longue excuse casse le rythme et fait d'une blague une affaire." }
+                ]
+              }
+            },
+            {
+              "public": [
+                { "place": "public1", "expression": "neutre", "geste": "aucun" },
+                { "place": "public2", "expression": "ennui", "geste": "tete_baissee" },
+                { "place": "public3", "expression": "joie", "geste": "aucun" },
+                { "place": "public4", "expression": "joie", "geste": "aucun" },
+                { "place": "public5", "expression": "ennui", "geste": "detourne" },
+                { "place": "public6", "expression": "neutre", "geste": "aucun" },
+                { "place": "public7", "expression": "neutre", "geste": "aucun" }
+              ],
+              "question": "Ton histoire d'arrivée à Lyon dure depuis trois minutes. Qui a décroché ?",
+              "cibles": ["public2", "public5"],
+              "explication": "Tête baissée, regard ailleurs : l'histoire s'étire, et deux personnes ont lâché.",
+              "ensuite": {
+                "question": "Que fais-tu ?",
+                "options": [
+                  { "texte": "Aller directement à la chute de l'histoire.", "juste": true, "explication": "Une histoire trop longue se rattrape par sa fin : la chute ramène tout le monde." },
+                  { "texte": "Ajouter un détail drôle pour relancer.", "juste": false, "explication": "Un détail de plus allonge ce qui est déjà trop long." },
+                  { "texte": "Demander au public qui connaît Lyon.", "juste": false, "explication": "La question tombe au milieu de l'histoire et la coupe en deux." }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "lire_plateau_don_sang",
+    "activite": "lire_plateau",
+    "titre": "La collecte de sang",
+    "contenu": {
+      "version": 1,
+      "accroche": "Il te faut 120 donneurs jeudi. Le public du plateau hésite.",
+      "situation": "Tu es bénévole à l'association des donneurs de sang de ta ville et tu prépares la collecte de jeudi, à la salle des fêtes. Il te faut 120 donneurs. L'émission du midi t'offre trois minutes devant son public pour en trouver.",
+      "decor": {
+        "cle": "studio_tv",
+        "distribution": [
+          { "personnage": "presentatrice", "place": "presentatrice" },
+          { "personnage": "toi", "place": "invite" }
+        ],
+        "vue": "public"
+      },
+      "etapes": [
+        {
+          "mecanique": "lire_salle",
+          "consigne": "Regarde le public, puis touche les personnes concernées.",
+          "minimum": 1,
+          "manches": [
+            {
+              "public": [
+                { "place": "public1", "expression": "neutre", "geste": "aucun" },
+                { "place": "public2", "expression": "joie", "geste": "aucun" },
+                { "place": "public3", "expression": "doute", "geste": "bras_croises" },
+                { "place": "public4", "expression": "neutre", "geste": "aucun" },
+                { "place": "public5", "expression": "ennui", "geste": "detourne" },
+                { "place": "public6", "expression": "neutre", "geste": "aucun" },
+                { "place": "public7", "expression": "doute", "geste": "bras_croises" },
+                { "place": "public8", "expression": "joie", "geste": "aucun" }
+              ],
+              "question": "Tu parles de l'aiguille. Qui hésite à venir ?",
+              "cibles": ["public3", "public7"],
+              "explication": "Bras croisés, visage inquiet : ces deux-là hésitent. Le regard ailleurs, c'est de l'ennui.",
+              "ensuite": {
+                "question": "Que leur dis-tu ?",
+                "options": [
+                  { "texte": "Combien de temps dure le prélèvement, et ce qu'on ressent.", "juste": true, "explication": "La peur vient de l'inconnu : une piqûre, une dizaine de minutes, une collation, et elle baisse." },
+                  { "texte": "« Ça ne fait absolument aucun mal. »", "juste": false, "explication": "Ils savent qu'une aiguille pique : la promesse te coûte leur confiance." },
+                  { "texte": "Rien, tu passes vite à la suite.", "juste": false, "explication": "Le doute reste, et ils ne viendront pas jeudi." }
+                ]
+              }
+            },
+            {
+              "public": [
+                { "place": "public1", "expression": "neutre", "geste": "aucun" },
+                { "place": "public2", "expression": "joie", "geste": "aucun" },
+                { "place": "public3", "expression": "neutre", "geste": "aucun" },
+                { "place": "public4", "expression": "neutre", "geste": "aucun" },
+                { "place": "public5", "expression": "neutre", "geste": "aucun" },
+                { "place": "public6", "expression": "doute", "geste": "main_levee" },
+                { "place": "public7", "expression": "joie", "geste": "aucun" },
+                { "place": "public8", "expression": "neutre", "geste": "aucun" }
+              ],
+              "question": "Qui veut te poser une question ?",
+              "cibles": ["public6"],
+              "explication": "Une main levée : cette personne attend la parole.",
+              "ensuite": {
+                "question": "Il demande s'il peut donner après un tatouage récent. Tu ne connais pas la règle exacte. Que fais-tu ?",
+                "options": [
+                  { "texte": "Lui dire que l'entretien avant le don, jeudi, répondra précisément.", "juste": true, "explication": "Une règle de santé ne s'invente pas en direct. L'entretien qui précède chaque don sert à ça." },
+                  { "texte": "Lui répondre que ça ne pose aucun problème.", "juste": false, "explication": "Une réponse inventée à l'antenne peut mettre quelqu'un en danger." },
+                  { "texte": "Dire que tu ne sais pas, et passer à la suite.", "juste": false, "explication": "Il reste sans réponse, et sans raison de venir jeudi." }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cle": "pret_librairie",
+    "activite": "pret",
+    "titre": "La librairie du quartier",
+    "contenu": {
+      "version": 1,
+      "accroche": "Le libraire part à la retraite. Tu veux reprendre sa boutique.",
+      "situation": "Tu travailles depuis trois ans à La Page, la librairie de ton quartier. M. Arnaud, son propriétaire, part à la retraite et te la cède pour 90 000 €. Tu apportes 25 000 € et demandes 65 000 € sur sept ans. La directrice de l'agence assiste au rendez-vous.",
+      "decor": {
+        "cle": "banque",
+        "distribution": [
+          { "personnage": "banquiere", "place": "conseiller" },
+          { "personnage": "q2b_directrice", "place": "directrice" },
+          { "personnage": "toi", "place": "client" }
+        ],
+        "vue": "bureau"
+      },
+      "etapes": [
+        {
+          "mecanique": "plaider",
+          "consigne": "Convaincs Mme Carvalho. Cite tes chiffres et réponds à la question de la directrice.",
+          "juge": "banquiere",
+          "duree_s": 90,
+          "pieces": [
+            { "cle": "ventes", "titre": "320 000 € par an", "fait": "La Page vend pour 320 000 € par an depuis cinq ans, à 3 % près.", "poids": "decisive", "explication": "Cinq ans de ventes stables, même après l'arrivée de l'enseigne : la clientèle est là, et c'est elle qui rembourse." },
+            { "cle": "apport", "titre": "25 000 € d'apport", "fait": "Tu apportes 25 000 €, dont 10 000 € de prêt d'honneur à taux zéro.", "poids": "decisive", "explication": "Tu finances plus d'un quart du prix : la banque ne porte pas le risque seule." },
+            { "cle": "colleges", "titre": "Les trois collèges", "fait": "Les trois collèges du secteur achètent leurs livres à La Page : 18 % des ventes.", "poids": "utile", "explication": "Des commandes qui reviennent à chaque rentrée, quelle que soit la concurrence." },
+            { "cle": "experience", "titre": "Trois ans au comptoir", "fait": "Tu travailles à La Page depuis trois ans et tu passes déjà les commandes.", "poids": "utile", "explication": "Tu connais les clients et les éditeurs : la reprise ne part pas de zéro." },
+            { "cle": "soutien", "titre": "400 messages", "fait": "400 habitants ont écrit pour soutenir la reprise quand la vente a été annoncée.", "poids": "faible", "explication": "Ça touche, et ça ne dit pas combien ils achètent." },
+            { "cle": "enseigne", "titre": "L'enseigne voisine", "fait": "Une grande enseigne de livres a ouvert il y a deux ans, à dix minutes.", "poids": "adverse", "explication": "La concurrence est réelle. Les ventes n'ont pas baissé depuis son ouverture : c'est ta réponse." }
+          ],
+          "objection": {
+            "par": "q2b_directrice",
+            "texte": "Une grande enseigne vend les mêmes livres à dix minutes d'ici. Qu'est-ce qui me dit que vos clients resteront ?",
+            "apres_s": 40,
+            "repond_avec": ["ventes", "colleges"],
+            "delai_s": 20
+          },
+          "decision": {
+            "gagnee": "Votre dossier est solide. Je le présente au comité avec un avis favorable.",
+            "perdue": "En l'état, je ne peux pas présenter ce dossier au comité."
+          },
+          "conseil": "Ouvre sur les cinq ans de ventes stables : c'est ce qui rembourse le prêt."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "pret_food_truck",
+    "activite": "pret",
+    "titre": "Le food truck créole",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu lances ton food truck de cuisine réunionnaise. Il te manque 38 000 €.",
+      "situation": "Après dix ans en cuisine, tu lances Ti Kaz, un food truck de cuisine réunionnaise à Lyon. Camion équipé et stock de départ : 52 000 €. Tu apportes 14 000 € et demandes 38 000 € sur cinq ans. Mme Carvalho a lu ton prévisionnel.",
+      "decor": {
+        "cle": "banque",
+        "distribution": [
+          { "personnage": "banquiere", "place": "conseiller" },
+          { "personnage": "toi", "place": "client" }
+        ],
+        "vue": "bureau"
+      },
+      "etapes": [
+        {
+          "mecanique": "plaider",
+          "consigne": "Convaincs Mme Carvalho. Dis d'où viendra l'argent dès le premier mois.",
+          "juge": "banquiere",
+          "duree_s": 90,
+          "pieces": [
+            { "cle": "emplacements", "titre": "Trois emplacements signés", "fait": "Trois parcs d'entreprises t'accueillent le midi, du lundi au vendredi, par contrat.", "poids": "decisive", "explication": "Des places sous contrat, c'est du chiffre d'affaires dès le premier mois." },
+            { "cle": "marche", "titre": "Six mois au marché", "fait": "De septembre à février, ton stand du samedi au marché a servi 110 repas par jour.", "poids": "decisive", "explication": "Des ventes réelles, mesurées six mois et en plein hiver : ton prévisionnel repose sur des clients qui paient déjà." },
+            { "cle": "apport", "titre": "14 000 € d'apport", "fait": "Tu apportes 14 000 €, dont 8 000 € de prêt d'honneur à taux zéro.", "poids": "utile", "explication": "Tu finances plus du quart du projet : la banque ne porte pas le risque seule." },
+            { "cle": "cuisine", "titre": "Quatre ans de second", "fait": "Tu as secondé le chef quatre ans dans un restaurant de 80 couverts.", "poids": "utile", "explication": "Tu sais tenir un rythme et un coût par assiette." },
+            { "cle": "abonnes", "titre": "3 000 abonnés", "fait": "La page de Ti Kaz compte 3 000 abonnés sur les réseaux sociaux.", "poids": "faible", "explication": "Un abonné qui aime une photo n'achète pas forcément un repas." },
+            { "cle": "meteo", "titre": "La pluie et l'hiver", "fait": "Un food truck vend dehors : la pluie et le froid font baisser les ventes.", "poids": "adverse", "explication": "Le risque est réel. Tes six mois au marché, hiver compris, montrent que tes clients viennent quand même." }
+          ],
+          "objection": {
+            "par": "banquiere",
+            "texte": "Un camion, ça dépend de la météo et des places qu'on vous laisse. En janvier, qui viendra manger dehors ?",
+            "apres_s": 40,
+            "repond_avec": ["marche", "emplacements"],
+            "delai_s": 20
+          },
+          "decision": {
+            "gagnee": "Vos ventes sont mesurées et vos places signées. Je défends votre dossier au comité.",
+            "perdue": "Il me manque des preuves de chiffre d'affaires. Je ne peux pas présenter votre dossier."
+          },
+          "conseil": "Ouvre sur les emplacements signés et les 110 repas du marché : ce sont des ventes réelles."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "pret_appartement",
+    "activite": "pret",
+    "titre": "Le premier appartement",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu as trouvé ton premier appartement. Il reste à convaincre la banque.",
+      "situation": "Tu es technicien·ne chez un sous-traitant de l'aéronautique, près de Nantes. Tu achètes un deux-pièces à 175 000 € et demandes 166 000 € sur vingt-cinq ans. Tu as changé d'employeur il y a sept mois. Mme Carvalho reprend ton dossier avec toi.",
+      "decor": {
+        "cle": "banque",
+        "distribution": [
+          { "personnage": "banquiere", "place": "conseiller" },
+          { "personnage": "toi", "place": "client" }
+        ],
+        "vue": "bureau"
+      },
+      "etapes": [
+        {
+          "mecanique": "plaider",
+          "consigne": "Convaincs Mme Carvalho. Montre que ton budget tient, et réponds sur ton nouvel emploi.",
+          "juge": "banquiere",
+          "duree_s": 90,
+          "pieces": [
+            { "cle": "cdi", "titre": "CDI confirmé", "fait": "Ta période d'essai est terminée, et tu exerces ce métier depuis onze ans.", "poids": "decisive", "explication": "Sept mois chez ton employeur, onze ans dans le métier : la stabilité est là." },
+            { "cle": "endettement", "titre": "30 % de tes revenus", "fait": "La mensualité, assurance comprise, prend 30 % de tes 2 900 € net par mois.", "poids": "decisive", "explication": "Les banques s'arrêtent en principe à 35 % : ton budget tient, avec de la marge." },
+            { "cle": "epargne", "titre": "22 000 € épargnés", "fait": "Tu as mis de côté 22 000 € en cinq ans, de quoi payer les frais de notaire.", "poids": "utile", "explication": "Une épargne régulière montre que tu sais mettre de côté chaque mois." },
+            { "cle": "loyer", "titre": "790 € de loyer", "fait": "Depuis cinq ans, tu paies 790 € de loyer, sans un seul retard.", "poids": "utile", "explication": "Tu paies déjà presque la future mensualité : ton budget l'a prouvé." },
+            { "cle": "tram", "titre": "Le futur tram", "fait": "Une ligne de tram doit passer au bout de la rue d'ici quatre ans.", "poids": "faible", "explication": "L'appartement prendra peut-être de la valeur. La banque prête sur tes revenus d'aujourd'hui." },
+            { "cle": "anciennete", "titre": "Sept mois d'ancienneté", "fait": "Tu as rejoint ton employeur actuel il y a sept mois.", "poids": "adverse", "explication": "C'est récent. Ton CDI est confirmé, dans un métier que tu exerces depuis onze ans." }
+          ],
+          "objection": {
+            "par": "banquiere",
+            "texte": "Sept mois chez votre employeur, c'est court pour un engagement de vingt-cinq ans.",
+            "apres_s": 35,
+            "repond_avec": ["cdi", "loyer"],
+            "delai_s": 20
+          },
+          "decision": {
+            "gagnee": "Votre dossier tient. Je vous envoie l'offre de prêt dans la semaine.",
+            "perdue": "Je préfère attendre votre première année chez votre employeur. Revenez au printemps."
+          },
+          "conseil": "Parle de ton emploi avant qu'on te le demande : CDI confirmé, onze ans dans le métier."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "pret_annee_montreal",
+    "activite": "pret",
+    "titre": "L'année à Montréal",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu pars un an étudier à Montréal. Il te manque 6 500 €.",
+      "situation": "Tu es en master à Grenoble et tu pars un an à Montréal, en échange avec ta fac. Il faut 13 000 € pour l'année et tu en as réuni 6 500. Tu demandes le reste à Mme Carvalho, remboursable après ton diplôme.",
+      "decor": {
+        "cle": "banque",
+        "distribution": [
+          { "personnage": "banquiere", "place": "conseiller" },
+          { "personnage": "toi", "place": "client" }
+        ],
+        "vue": "bureau"
+      },
+      "etapes": [
+        {
+          "mecanique": "plaider",
+          "consigne": "Convaincs Mme Carvalho que le prêt sera remboursé, même sans revenu pendant ton année.",
+          "juge": "banquiere",
+          "duree_s": 80,
+          "pieces": [
+            { "cle": "caution", "titre": "Ta mère se porte caution", "fait": "Ta mère se porte caution : elle est professeure des écoles depuis vingt ans.", "poids": "decisive", "explication": "Une caution solide garantit le remboursement, même sans revenu de ton côté." },
+            { "cle": "debouches", "titre": "92 % en emploi", "fait": "92 % des diplômés de ton master ont un emploi six mois après le diplôme.", "poids": "decisive", "explication": "Pour un prêt étudiant, la banque regarde le métier au bout : c'est lui qui remboursera." },
+            { "cle": "moitie", "titre": "La moitié réunie", "fait": "Tu as déjà 6 500 € : 5 000 € de jobs d'été et 1 500 € de bourse de mobilité.", "poids": "utile", "explication": "Tu finances la moitié de l'année toi-même : la banque n'avance que le reste." },
+            { "cle": "budget", "titre": "Le budget mois par mois", "fait": "Ton budget détaille chaque mois : colocation, transports, assurance, nourriture.", "poids": "utile", "explication": "Un budget ligne par ligne montre que les 6 500 € suffiront." },
+            { "cle": "reve", "titre": "Un rêve d'enfance", "fait": "Tu rêves de vivre au Québec depuis le collège.", "poids": "faible", "explication": "Ça explique ton envie. Ça ne dit rien du remboursement." },
+            { "cle": "sans_revenu", "titre": "Aucun revenu là-bas", "fait": "Pendant ton année à Montréal, tu n'auras aucun revenu.", "poids": "adverse", "explication": "C'est vrai pendant un an. La caution et le métier au bout du master répondent à la question." }
+          ],
+          "objection": {
+            "par": "banquiere",
+            "texte": "Vous n'aurez aucun revenu pendant un an. Si quelque chose tourne mal, qui rembourse ?",
+            "apres_s": 35,
+            "repond_avec": ["caution", "debouches"],
+            "delai_s": 20
+          },
+          "decision": {
+            "gagnee": "Je vous accorde les 6 500 €, remboursables après votre diplôme. Bon voyage.",
+            "perdue": "Sans garantie plus solide, je ne peux pas vous suivre sur ce prêt."
+          },
+          "conseil": "Réponds tout de suite sur le remboursement : la caution de ta mère, puis le métier au bout du master."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "frais_prelevement_double",
+    "activite": "frais",
+    "titre": "Le prélèvement en double",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton fournisseur d'électricité t'a prélevé deux fois. Ta banque t'a facturé le découvert.",
+      "situation": "Le 5 octobre, ton fournisseur d'électricité a prélevé deux fois ta facture de 118 €. Ton compte est resté à découvert quatre jours : 32 € de commissions et 6 € d'agios. Le fournisseur a reconnu son erreur par écrit et rendu les 118 €. Tu as rendez-vous avec Mme Carvalho.",
+      "decor": {
+        "cle": "banque",
+        "distribution": [
+          { "personnage": "banquiere", "place": "conseiller" },
+          { "personnage": "toi", "place": "client" }
+        ],
+        "vue": "bureau"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Explique les faits dans l'ordre, cite la lettre du fournisseur, et demande clairement.",
+          "avec": "banquiere",
+          "objectif": "Obtiens le remboursement des 38 € de frais.",
+          "ouverture": "Bonjour, asseyez-vous. Vous m'avez écrit au sujet de frais sur votre compte, c'est bien ça ?",
+          "coulisses": "Conseillère de la personne depuis trois ans. Les frais sont réguliers : la banque n'a fait aucune erreur, le double prélèvement vient du fournisseur. Elle peut accorder un geste commercial et propose d'abord la moitié, 19 €. Elle rembourse les 38 € si la personne explique calmement l'enchaînement (le double prélèvement du 5 octobre, quatre jours de découvert), mentionne la lettre où le fournisseur reconnaît son erreur et rappelle que son compte n'est jamais à découvert d'habitude. Elle se ferme si on l'accuse d'une faute, si on menace de partir ou si on reste vague sur les montants.",
+          "reussite": "Mme Carvalho accepte clairement de rembourser les 38 € en entier, et la personne a cité le double prélèvement du fournisseur ou sa lettre de reconnaissance d'erreur.",
+          "tours_max": 5,
+          "conseil": "Raconte l'enchaînement avec les dates, puis cite la lettre du fournisseur : l'erreur vient de lui."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "frais_loyer_rejete",
+    "activite": "frais",
+    "titre": "Le loyer rejeté",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton salaire est arrivé trois jours en retard. Le prélèvement du loyer a été rejeté.",
+      "situation": "Ton employeur a changé de logiciel de paie : ton salaire d'octobre est arrivé le 3 novembre au lieu du 31. Le prélèvement de ton loyer, 640 €, a été rejeté le 1er : 20 € de frais. C'est ton premier incident en quatre ans, et tu veux éviter que ça recommence.",
+      "decor": {
+        "cle": "banque",
+        "distribution": [
+          { "personnage": "banquiere", "place": "conseiller" },
+          { "personnage": "toi", "place": "client" }
+        ],
+        "vue": "bureau"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Explique le retard avec ses dates, puis demande un découvert avec un chiffre et sa raison.",
+          "avec": "banquiere",
+          "objectif": "Fais annuler les 20 € de frais et obtiens un découvert autorisé de 500 €.",
+          "ouverture": "Bonjour. Je vois un prélèvement rejeté le 1er novembre. Que s'est-il passé ?",
+          "coulisses": "Conseillère méthodique. Elle voit un compte sain depuis quatre ans, sans incident, et un salaire régulier de 1 950 €. Elle peut annuler les 20 € une fois, à titre exceptionnel, si la personne explique le retard du salaire avec une date et une cause (le changement de logiciel de paie). Pour le découvert, elle propose d'abord 200 € ; elle monte à 500 € si la personne justifie le montant (le loyer de 640 € prélevé le 1er, un salaire qui arrive en fin de mois) et dit qu'il servira aux imprévus. Elle refuse tout si on lui parle sèchement ou si on demande « le maximum » sans chiffre.",
+          "reussite": "Mme Carvalho annule les 20 € de frais et accorde un découvert autorisé d'au moins 500 €, après que la personne a expliqué le retard du salaire.",
+          "tours_max": 6,
+          "conseil": "Justifie le montant du découvert : ton loyer part le 1er, ton salaire arrive le 31."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "frais_option_etranger",
+    "activite": "frais",
+    "titre": "Les frais du Japon",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu as payé 46 € de frais au Japon, avec une option censée les supprimer.",
+      "situation": "En mars, tu as souscrit l'option qui supprime les frais de paiement à l'étranger, 2 € par mois. Au Japon, en septembre, tu as quand même payé 46 € de frais : l'option, facturée chaque mois, n'a jamais été activée. Mme Carvalho est en congé, la directrice te reçoit.",
+      "decor": {
+        "cle": "banque",
+        "distribution": [
+          { "personnage": "q2b_directrice", "place": "directrice" },
+          { "personnage": "toi", "place": "client" }
+        ],
+        "vue": "bureau"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Elle a peu de temps : donne les dates et les montants, puis demande le tout.",
+          "avec": "q2b_directrice",
+          "objectif": "Obtiens 60 € : les 46 € de frais et les 14 € d'option jamais activée.",
+          "ouverture": "Bonjour. Mme Carvalho est absente, je reprends votre dossier. Je vous écoute, j'ai un autre rendez-vous dans un quart d'heure.",
+          "coulisses": "Directrice de l'agence, pressée, qui découvre le dossier. Dans le système, l'option a été souscrite le 14 mars et facturée 2 € par mois, mais jamais activée : l'erreur vient de l'agence. Elle propose d'abord d'activer l'option dès aujourd'hui avec un geste de 10 €. Elle rembourse 60 € si la personne cite la date de souscription, les 46 € de frais et les sept mois d'option facturés, et refuse calmement le premier geste. Elle apprécie qu'on aille droit au but ; elle se ferme si on raconte le voyage, si on hausse le ton ou si on menace de changer de banque.",
+          "reussite": "La directrice accepte de rembourser au moins 60 € (les 46 € de frais et les 14 € d'option), et la personne a refusé le premier geste de 10 €.",
+          "tours_max": 5,
+          "conseil": "Va droit aux trois faits : l'option souscrite en mars, facturée chaque mois et jamais activée."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "frais_mois_difficile",
+    "activite": "frais",
+    "titre": "Le mois difficile",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu as perdu ton emploi, et les frais d'incident s'accumulent sur ton compte.",
+      "situation": "L'entreprise où tu travaillais a fermé en septembre. En attendant ta première allocation chômage, ton compte a enchaîné les incidents en octobre : 74 € de frais. L'allocation arrive le mois prochain, et tu as un entretien d'embauche mardi. Tu viens voir Mme Carvalho.",
+      "decor": {
+        "cle": "banque",
+        "distribution": [
+          { "personnage": "banquiere", "place": "conseiller" },
+          { "personnage": "toi", "place": "client" }
+        ],
+        "vue": "bureau"
+      },
+      "etapes": [
+        {
+          "mecanique": "dialoguer",
+          "consigne": "Dis ta situation simplement, puis demande ce dont tu as besoin, avec un chiffre.",
+          "avec": "banquiere",
+          "objectif": "Obtiens un remboursement des frais et une solution pour les mois à venir.",
+          "ouverture": "Bonjour. J'ai vu passer plusieurs incidents sur votre compte ce mois-ci. On en parle ?",
+          "coulisses": "Conseillère bienveillante, qui suit la personne depuis six ans. Elle peut rembourser la moitié des frais, 37 €, et proposer une formule pour les clients en difficulté qui plafonne les frais d'incident. Elle le fait si la personne explique sa situation simplement (la fermeture de l'entreprise, l'allocation qui arrive le mois prochain), montre qu'elle a un plan (l'entretien de mardi, un budget serré) et demande clairement. Elle ne propose rien d'elle-même si la personne reste évasive ou se justifie longtemps sans rien demander ; elle se ferme si on l'accuse de profiter de la situation.",
+          "reussite": "Mme Carvalho rembourse au moins 37 € de frais et propose une solution pour les mois suivants : un plafonnement des frais, une formule adaptée ou un découvert encadré.",
+          "tours_max": 6,
+          "conseil": "Demande-le clairement : la moitié des frais, et une formule qui plafonne les suivants."
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tri_banque_garage",
+    "activite": "tri_banque",
+    "titre": "Le garage à reprendre",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu reprends le garage où tu travailles. Trie tes arguments avant le rendez-vous.",
+      "situation": "Lundi, tu demandes 120 000 € à Mme Carvalho pour reprendre le garage où tu es mécanicien·ne depuis douze ans. Ton patron part à la retraite. Tu as noté tes arguments en vrac : trie-les avant d'y aller.",
+      "decor": {
+        "cle": "banque",
+        "distribution": [
+          { "personnage": "banquiere", "place": "conseiller" },
+          { "personnage": "toi", "place": "client" }
+        ],
+        "vue": "bureau"
+      },
+      "etapes": [
+        {
+          "mecanique": "tri",
+          "consigne": "Range chaque argument dans sa case.",
+          "categories": [
+            { "cle": "solide", "nom": "Argument solide" },
+            { "cle": "faible", "nom": "Argument faible" },
+            { "cle": "hors_sujet", "nom": "Hors sujet" }
+          ],
+          "elements": [
+            { "texte": "Le garage dégage 18 000 € de bénéfice par an sur ses trois derniers bilans.", "categorie": "solide", "explication": "Trois bilans vérifiables : c'est ce qui montre que le prêt peut être remboursé." },
+            { "texte": "Tu apportes 30 000 €, un quart du prix.", "categorie": "solide", "explication": "Ton apport montre que tu prends ta part du risque." },
+            { "texte": "Le garage entretient les 40 véhicules de la mairie, par contrat.", "categorie": "solide", "explication": "Un contrat signé, c'est du chiffre d'affaires assuré." },
+            { "texte": "Ton patron reste six mois à mi-temps pour te présenter aux clients.", "categorie": "solide", "explication": "La clientèle suit plus facilement quand l'ancien patron fait le lien." },
+            { "texte": "Les clients disent que tu es le meilleur mécanicien du coin.", "categorie": "faible", "explication": "Un compliment rapporté ne se vérifie pas : la banque ne peut pas s'appuyer dessus." },
+            { "texte": "Les voitures électriques vont donner beaucoup de travail aux garages.", "categorie": "faible", "explication": "Une tendance générale, sans chiffre pour ton garage." },
+            { "texte": "Le local est le plus grand de la zone artisanale.", "categorie": "faible", "explication": "La taille du local ne dit pas combien il rapporte." },
+            { "texte": "Tu rêves d'avoir ton propre garage depuis l'apprentissage.", "categorie": "faible", "explication": "Ta motivation compte, et elle ne rembourse rien." },
+            { "texte": "Tu as restauré une Peugeot 204 pendant tes week-ends.", "categorie": "hors_sujet", "explication": "Une belle passion, sans rapport avec la reprise." },
+            { "texte": "Ta fille entre en sixième en septembre.", "categorie": "hors_sujet", "explication": "Ta vie de famille ne change rien aux comptes du garage." }
+          ],
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tri_banque_voiture",
+    "activite": "tri_banque",
+    "titre": "La voiture du nouveau poste",
+    "contenu": {
+      "version": 1,
+      "accroche": "Un CDI à 25 km, sans bus. Il te faut une voiture, et donc un prêt.",
+      "situation": "Tu commences un CDI d'aide-soignant·e à domicile en septembre, à 25 km de chez toi, sans bus pour y aller. Demain, tu demandes 9 000 € à Mme Carvalho pour une voiture d'occasion. Avant d'y aller, trie ce que tu sais.",
+      "decor": {
+        "cle": "banque",
+        "distribution": [
+          { "personnage": "banquiere", "place": "conseiller" },
+          { "personnage": "toi", "place": "client" }
+        ],
+        "vue": "bureau"
+      },
+      "etapes": [
+        {
+          "mecanique": "tri",
+          "consigne": "Trie ce que tu sais : ce qui rassure la banque, ce qui l'inquiète, ce qui n'a rien à voir.",
+          "categories": [
+            { "cle": "rassure", "nom": "Rassurant" },
+            { "cle": "inquiete", "nom": "Inquiétant" },
+            { "cle": "sans_rapport", "nom": "Sans rapport" }
+          ],
+          "elements": [
+            { "texte": "Ton contrat est un CDI signé, qui commence le 1er septembre.", "categorie": "rassure", "explication": "Un revenu stable et écrit : c'est la première chose qu'elle regarde." },
+            { "texte": "Ton employeur rembourse les kilomètres entre deux patients.", "categorie": "rassure", "explication": "Une partie des trajets est payée : la voiture pèse moins sur ton budget." },
+            { "texte": "Tu as 2 000 € d'économies pour l'apport.", "categorie": "rassure", "explication": "Tu finances une partie de la voiture toi-même." },
+            { "texte": "Tu rembourses déjà un crédit de 140 € par mois, jusqu'en mars.", "categorie": "inquiete", "explication": "Un crédit en cours pèse sur ton budget : dis-le avant qu'elle le découvre." },
+            { "texte": "Ta période d'essai dure deux mois.", "categorie": "inquiete", "explication": "Pendant l'essai, le contrat peut s'arrêter : mieux vaut y répondre que l'éviter." },
+            { "texte": "Ton compte a été à découvert deux fois cet été.", "categorie": "inquiete", "explication": "Elle le verra sur tes relevés : prépare l'explication." },
+            { "texte": "Tu as choisi une voiture rouge.", "categorie": "sans_rapport", "explication": "La couleur ne change rien au prêt." },
+            { "texte": "Tu fais du théâtre amateur le jeudi soir.", "categorie": "sans_rapport", "explication": "Ta vie en dehors du travail ne joue pas sur le dossier." }
+          ],
+          "max_erreurs": 1
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tri_banque_tenue_compte",
+    "activite": "tri_banque",
+    "titre": "Les frais qui ont doublé",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tes frais de tenue de compte ont doublé sans prévenir. Prépare ta réclamation.",
+      "situation": "Depuis janvier, tes frais de tenue de compte sont passés de 2 € à 4 € par mois, et tu n'as reçu aucun courrier. Demain, tu vas en parler à Mme Carvalho. Tu as noté tes phrases à chaud : trie-les.",
+      "decor": {
+        "cle": "banque",
+        "distribution": [
+          { "personnage": "banquiere", "place": "conseiller" },
+          { "personnage": "toi", "place": "client" }
+        ],
+        "vue": "bureau"
+      },
+      "etapes": [
+        {
+          "mecanique": "tri",
+          "consigne": "Trie tes phrases : un fait, un ressenti ou une menace.",
+          "categories": [
+            { "cle": "fait", "nom": "Un fait" },
+            { "cle": "ressenti", "nom": "Un ressenti" },
+            { "cle": "menace", "nom": "Une menace" }
+          ],
+          "elements": [
+            { "texte": "« Les frais sont passés de 2 € à 4 € par mois en janvier. »", "categorie": "fait", "explication": "Elle peut le vérifier sur ton relevé." },
+            { "texte": "« Je n'ai reçu aucun courrier annonçant cette hausse. »", "categorie": "fait", "explication": "La banque peut vérifier ce qu'elle t'a envoyé." },
+            { "texte": "« J'ai mon compte chez vous depuis quinze ans. »", "categorie": "fait", "explication": "Ton ancienneté se vérifie dans ton dossier." },
+            { "texte": "« Sur un an, ça fait 24 € de plus. »", "categorie": "fait", "explication": "Un calcul exact, que la conseillère peut refaire." },
+            { "texte": "« Je trouve ça scandaleux. »", "categorie": "ressenti", "explication": "C'est ton avis : il se dit, il ne se vérifie pas." },
+            { "texte": "« J'ai l'impression qu'on me prend pour un pigeon. »", "categorie": "ressenti", "explication": "Une impression, que la conseillère ne peut ni vérifier ni corriger." },
+            { "texte": "« Ça m'a gâché la journée. »", "categorie": "ressenti", "explication": "Ce que tu as ressenti, sans fait à vérifier." },
+            { "texte": "« Si rien ne bouge, je ferme mon compte demain. »", "categorie": "menace", "explication": "Tu poses une condition pour faire pression : c'est une menace." },
+            { "texte": "« Je vais raconter ça à tout le quartier. »", "categorie": "menace", "explication": "Une pression sur la réputation de l'agence : c'est une menace." }
+          ],
+          "max_erreurs": 1
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tri_banque_kine",
+    "activite": "tri_banque",
+    "titre": "Le cabinet de kiné",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu t'installes comme kiné là où il n'y en a plus. Trie tes arguments.",
+      "situation": "Tu es kinésithérapeute et tu t'installes dans un bourg où le dernier cabinet a fermé. Tu demandes 35 000 € pour l'équiper. Jeudi, tu présentes ton projet à Mme Carvalho : range d'abord tes arguments.",
+      "decor": {
+        "cle": "banque",
+        "distribution": [
+          { "personnage": "banquiere", "place": "conseiller" },
+          { "personnage": "toi", "place": "client" }
+        ],
+        "vue": "bureau"
+      },
+      "etapes": [
+        {
+          "mecanique": "tri",
+          "consigne": "Range chaque argument dans sa case.",
+          "categories": [
+            { "cle": "solide", "nom": "Argument solide" },
+            { "cle": "faible", "nom": "Argument faible" },
+            { "cle": "hors_sujet", "nom": "Hors sujet" }
+          ],
+          "elements": [
+            { "texte": "Le dernier kiné du bourg est parti à la retraite en juin.", "categorie": "solide", "explication": "Ces patients n'ont plus de kiné près de chez eux : la demande est là." },
+            { "texte": "112 patients sont déjà inscrits sur ta liste d'attente.", "categorie": "solide", "explication": "Des patients comptés, avant même l'ouverture." },
+            { "texte": "La mairie te loue le local 300 € par mois pendant trois ans.", "categorie": "solide", "explication": "Un loyer bas et fixé par écrit : tes charges sont connues." },
+            { "texte": "« La région manque de kinés, tout le monde le dit. »", "categorie": "faible", "explication": "« Tout le monde le dit » ne se vérifie pas. Ta liste d'attente, elle, se compte." },
+            { "texte": "Tu as adoré tes stages à la campagne.", "categorie": "faible", "explication": "Ton envie est sincère, et elle ne dit rien de tes recettes." },
+            { "texte": "Les kinés gagnent bien leur vie.", "categorie": "faible", "explication": "Une idée générale, quand la banque attend tes chiffres à toi." },
+            { "texte": "Tu cours un semi-marathon chaque année.", "categorie": "hors_sujet", "explication": "Ton sport n'a aucun lien avec le prêt." },
+            { "texte": "Une amie graphiste a dessiné ton logo.", "categorie": "hors_sujet", "explication": "Le logo ne change rien au remboursement." }
+          ],
+          "max_erreurs": 1
+        }
+      ]
+    }
+  },
+  {
+    "cle": "tri_banque_minibus",
+    "activite": "tri_banque",
+    "titre": "Le minibus du club",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton club de basket veut un minibus. Tu tiens les comptes, tu fais la demande.",
+      "situation": "Tu es trésorier·e du club de basket de ta ville. Le club veut emprunter 28 000 € pour un minibus qui emmène les jeunes aux matchs. Jeudi, tu présentes la demande à Mme Carvalho. Les dirigeants du club t'ont envoyé leurs arguments : trie-les.",
+      "decor": {
+        "cle": "banque",
+        "distribution": [
+          { "personnage": "banquiere", "place": "conseiller" },
+          { "personnage": "toi", "place": "client" }
+        ],
+        "vue": "bureau"
+      },
+      "etapes": [
+        {
+          "mecanique": "tri",
+          "consigne": "Range chaque argument dans sa case.",
+          "categories": [
+            { "cle": "solide", "nom": "Argument solide" },
+            { "cle": "faible", "nom": "Argument faible" },
+            { "cle": "hors_sujet", "nom": "Hors sujet" }
+          ],
+          "elements": [
+            { "texte": "Le club paie 6 000 € par an pour louer un minibus les week-ends.", "categorie": "solide", "explication": "Cette location disparaît avec l'achat : c'est l'argent qui remboursera le prêt." },
+            { "texte": "Les comptes du club sont à l'équilibre depuis cinq ans.", "categorie": "solide", "explication": "Cinq ans de comptes tenus : le club sait gérer son argent." },
+            { "texte": "Les cotisations rapportent 21 000 € par an, en hausse depuis trois ans.", "categorie": "solide", "explication": "Des recettes régulières et qui augmentent." },
+            { "texte": "La mairie verse 8 000 € de subvention par an, votée pour trois ans.", "categorie": "solide", "explication": "Une recette garantie par écrit sur trois ans." },
+            { "texte": "Les parents sont fatigués de faire les trajets.", "categorie": "faible", "explication": "C'est la raison du projet, et ça ne prouve pas que le club peut rembourser." },
+            { "texte": "Les moins de 15 ans ont gagné le championnat départemental.", "categorie": "faible", "explication": "Une belle victoire, qui ne paie pas le minibus." },
+            { "texte": "Un sponsor pourrait mettre son logo sur le minibus.", "categorie": "faible", "explication": "Un sponsor qui n'a rien signé ne compte pas dans un plan de remboursement." },
+            { "texte": "Le club a été fondé en 1962 par des cheminots.", "categorie": "hors_sujet", "explication": "Son histoire est belle, sans rapport avec le prêt." },
+            { "texte": "Le gymnase aurait besoin d'un nouveau parquet.", "categorie": "hors_sujet", "explication": "C'est un autre dossier, celui de la mairie." },
+            { "texte": "Ton fils joue dans l'équipe des moins de 13 ans.", "categorie": "hors_sujet", "explication": "Ta place au club ne change rien au dossier." }
+          ],
+          "max_erreurs": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "mot_juste_travaux",
+    "activite": "mot_juste_banque",
+    "titre": "Les travaux d'isolation",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu veux 18 000 € pour isoler ta maison. Chaque réponse compte.",
+      "situation": "Ta maison chauffe mal et ta facture de chauffage atteint 2 600 € par an. Tu veux emprunter 18 000 € pour isoler les combles et changer les fenêtres. Mme Carvalho te pose ses questions, une par une.",
+      "decor": {
+        "cle": "banque",
+        "distribution": [
+          { "personnage": "banquiere", "place": "conseiller" },
+          { "personnage": "toi", "place": "client" }
+        ],
+        "vue": "bureau"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "À chaque question, choisis la réponse la plus précise.",
+          "manches": [
+            {
+              "question": "« Combien gagnez-vous ? »",
+              "options": [
+                { "texte": "« 2 340 € net par mois, plus une prime de 900 € en décembre. »", "juste": true, "explication": "Le montant exact et sa forme : elle peut faire son calcul tout de suite." },
+                { "texte": "« Correctement, je ne suis pas à plaindre. »", "juste": false, "explication": "Elle ne peut rien calculer avec une impression." },
+                { "texte": "« Entre 2 000 et 2 500 €, selon les mois. »", "juste": false, "explication": "Une fourchette fait croire à un revenu instable, alors que le tien est fixe." }
+              ]
+            },
+            {
+              "question": "« Ces travaux vous feront économiser combien ? »",
+              "options": [
+                { "texte": "« L'artisan estime 1 100 € de chauffage en moins par an. »", "juste": true, "explication": "L'estimation d'un professionnel, qu'elle peut comparer à la mensualité." },
+                { "texte": "« Beaucoup, la maison est une vraie passoire. »", "juste": false, "explication": "L'image frappe, et elle ne se compare à rien." },
+                { "texte": "« Autour de 40 %, d'après ce que j'ai lu. »", "juste": false, "explication": "Un pourcentage lu ailleurs ne dit rien de ta maison." }
+              ]
+            },
+            {
+              "question": "« Et si vos revenus baissent ? »",
+              "options": [
+                { "texte": "« J'ai 6 000 € d'épargne, plus de deux ans de mensualités. »", "juste": true, "explication": "Une réserve chiffrée et rapportée à la mensualité : c'est le plan qu'elle attend." },
+                { "texte": "« Ça n'arrivera pas, mon poste est très stable. »", "juste": false, "explication": "Personne ne peut le promettre, et tu as mieux à dire : ton épargne." },
+                { "texte": "« Je me débrouillerai, j'ai toujours su m'en sortir. »", "juste": false, "explication": "« Se débrouiller » ne se note pas dans un dossier." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "mot_juste_independant",
+    "activite": "mot_juste_banque",
+    "titre": "Des revenus irréguliers",
+    "contenu": {
+      "version": 1,
+      "accroche": "Graphiste indépendant·e, tu demandes un prêt immobilier. La banque se méfie.",
+      "situation": "Tu es graphiste indépendant·e depuis quatre ans. Sur les trois derniers bilans, tu as gagné en moyenne 2 650 € net par mois, avec quatorze clients réguliers. Tu demandes un prêt pour acheter ton appartement. Mme Carvalho a des doutes.",
+      "decor": {
+        "cle": "banque",
+        "distribution": [
+          { "personnage": "banquiere", "place": "conseiller" },
+          { "personnage": "toi", "place": "client" }
+        ],
+        "vue": "bureau"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "Choisis la formulation qui rassure Mme Carvalho.",
+          "manches": [
+            {
+              "question": "« Vos revenus sont irréguliers, non ? »",
+              "options": [
+                { "texte": "« 2 650 € net par mois en moyenne, sur trois ans de bilans. »", "juste": true, "explication": "Trois ans de moyenne : c'est ce que la banque retient pour un indépendant." },
+                { "texte": "« Ça dépend des mois, mais en gros ça va bien. »", "juste": false, "explication": "Tu confirmes l'irrégularité sans donner de chiffre." },
+                { "texte": "« Certains mois, je fais 6 000 €. »", "juste": false, "explication": "Ton meilleur mois inquiète plus qu'il ne rassure : elle pense aussitôt aux mois creux." }
+              ]
+            },
+            {
+              "question": "« Combien de clients avez-vous ? »",
+              "options": [
+                { "texte": "« Quatorze clients réguliers. Le plus gros pèse 20 % de mon chiffre. »", "juste": true, "explication": "Tu réponds aussi à sa vraie crainte, un gros client qui partirait." },
+                { "texte": "« Beaucoup, des petites et des grandes entreprises. »", "juste": false, "explication": "« Beaucoup » ne se compte pas." },
+                { "texte": "« Une bonne quinzaine, je crois. Je n'ai jamais compté. »", "juste": false, "explication": "Ne pas connaître le nombre de ses clients inquiète une banque." }
+              ]
+            },
+            {
+              "question": "« Et votre apport ? »",
+              "options": [
+                { "texte": "« 32 000 €, sur mon livret A et mon plan d'épargne logement. »", "juste": true, "explication": "Le montant et où il se trouve : elle sait qu'il est disponible." },
+                { "texte": "« J'ai un peu de côté, ça devrait suffire. »", "juste": false, "explication": "« Un peu » et « devrait » : deux doutes en une phrase." },
+                { "texte": "« Assez pour les frais de notaire, à peu près. »", "juste": false, "explication": "« À peu près » laisse un doute là où tu as un chiffre exact." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "mot_juste_cotisation",
+    "activite": "mot_juste_banque",
+    "titre": "La cotisation prélevée deux fois",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ta carte t'a été facturée deux fois le même jour. Tu viens la récupérer.",
+      "situation": "Le 8 novembre, ta banque a prélevé deux fois la cotisation de ta carte, 54 €. Tu as une seule carte depuis 2019, et les deux lignes de ton relevé portent le même numéro. Tu passes à l'agence demander ton remboursement.",
+      "decor": {
+        "cle": "banque",
+        "distribution": [
+          { "personnage": "banquiere", "place": "conseiller" },
+          { "personnage": "toi", "place": "client" }
+        ],
+        "vue": "bureau"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "À chaque moment, choisis la phrase qui te fera rembourser.",
+          "manches": [
+            {
+              "question": "Ta première phrase à Mme Carvalho :",
+              "options": [
+                { "texte": "« Je viens pour 54 € prélevés deux fois le 8 novembre. »", "juste": true, "explication": "Le montant, la date et l'objet : elle sait tout de suite de quoi tu parles." },
+                { "texte": "« Bonjour, alors voilà, j'ai un petit souci avec mon compte. »", "juste": false, "explication": "« Un petit souci » l'oblige à te poser les questions que tu pouvais devancer." },
+                { "texte": "« Vous m'avez encore pris des frais, ça commence à bien faire. »", "juste": false, "explication": "Tu ouvres sur un reproche : elle se défend avant de t'écouter." }
+              ]
+            },
+            {
+              "question": "« Ce ne serait pas la cotisation de votre ancienne carte ? »",
+              "options": [
+                { "texte": "« J'ai une seule carte depuis 2019. Les deux lignes portent le même numéro. »", "juste": true, "explication": "Deux faits vérifiables sur ton relevé règlent la question." },
+                { "texte": "« Je ne crois pas, mais j'ai un doute maintenant. »", "juste": false, "explication": "Ton doute lui donne une raison de garder l'argent." },
+                { "texte": "« Ça m'étonnerait, je fais très attention à mes comptes. »", "juste": false, "explication": "Un avis sur toi-même ne prouve rien. Ton relevé, si." }
+              ]
+            },
+            {
+              "question": "Elle propose un geste de 20 € « pour la gêne ».",
+              "options": [
+                { "texte": "« Merci. Je demande le remboursement des 54 € prélevés en double. »", "juste": true, "explication": "Tu remercies et tu redis le montant exact : une erreur se corrige en entier." },
+                { "texte": "« 20 €, c'est mieux que rien, j'accepte. »", "juste": false, "explication": "Tu renonces à 34 € qui te sont dus." },
+                { "texte": "« C'est ridicule, vous vous moquez de moi. »", "juste": false, "explication": "La colère lui fait défendre son geste au lieu de corriger l'erreur." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  {
+    "cle": "mot_juste_creperie",
+    "activite": "mot_juste_banque",
+    "titre": "La crêperie de la place",
+    "contenu": {
+      "version": 1,
+      "accroche": "Tu reprends la crêperie où tu as tenu la salle cinq ans. Trouve les mots justes.",
+      "situation": "Tu reprends la crêperie de la place du marché, quarante places, où tu as tenu la salle pendant cinq ans. Tu demandes 60 000 € sur sept ans. Ton prévisionnel compte 70 couverts par jour ; l'ancien patron en faisait 85. Mme Carvalho t'interroge.",
+      "decor": {
+        "cle": "banque",
+        "distribution": [
+          { "personnage": "banquiere", "place": "conseiller" },
+          { "personnage": "toi", "place": "client" }
+        ],
+        "vue": "bureau"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "Choisis les formulations que la banque peut vérifier.",
+          "manches": [
+            {
+              "question": "Choisis les deux phrases qui ouvrent le mieux ton rendez-vous.",
+              "nombre": 2,
+              "options": [
+                { "texte": "« Je demande 60 000 € sur sept ans pour reprendre la crêperie de la place. »", "juste": true, "explication": "La demande, le montant, l'objet : elle sait ce qu'elle examine." },
+                { "texte": "« J'ai tenu la salle de cette crêperie pendant cinq ans. »", "juste": true, "explication": "Ton expérience dans ce lieu précis répond à sa première inquiétude." },
+                { "texte": "« Depuis l'enfance, je rêve d'avoir ma crêperie. »", "juste": false, "explication": "Ton rêve explique ton envie, et ne dit rien du remboursement." },
+                { "texte": "« Je pense sincèrement que c'est un très bon projet. »", "juste": false, "explication": "Ton avis sur ton projet, elle se le fera elle-même." },
+                { "texte": "« Je ne vais pas vous prendre beaucoup de temps. »", "juste": false, "explication": "Tu t'excuses d'être là. Commence par ce que tu demandes." }
+              ]
+            },
+            {
+              "question": "« Combien de couverts par jour ? »",
+              "options": [
+                { "texte": "« 70 par jour. L'ancien patron en faisait 85. »", "juste": true, "explication": "Un chiffre prudent, appuyé sur ce que la crêperie a déjà fait : elle peut le vérifier." },
+                { "texte": "« Beaucoup, la place est très passante. »", "juste": false, "explication": "« Beaucoup » ne se calcule pas : elle a besoin d'un nombre de couverts." },
+                { "texte": "« Au moins 120, en été on fera le plein. »", "juste": false, "explication": "Un chiffre tiré de la meilleure saison fait douter de tout le reste." }
+              ]
+            },
+            {
+              "question": "« Et l'hiver ? »",
+              "options": [
+                { "texte": "« On descend à 45 couverts. Le prévisionnel est calculé sur douze mois. »", "juste": true, "explication": "Tu as prévu la basse saison, et tu le prouves." },
+                { "texte": "« Les crêpes, ça se mange toute l'année. »", "juste": false, "explication": "Une idée générale, quand elle demande ton chiffre d'hiver." },
+                { "texte": "« On verra bien, on s'adaptera. »", "juste": false, "explication": "Elle entend que tu n'y as pas pensé." }
+              ]
+            }
+          ],
+          "minimum": 3
+        }
+      ]
+    }
+  },
+  {
+    "cle": "mot_juste_decouvert",
+    "activite": "mot_juste_banque",
+    "titre": "Le découvert de fin de mois",
+    "contenu": {
+      "version": 1,
+      "accroche": "Ton loyer part avant que ta bourse arrive. Tu demandes un découvert autorisé.",
+      "situation": "Tu es étudiant·e. Ton loyer part le 1er, ta bourse arrive quelques jours plus tard, et ton compte passe à découvert entre les deux. Tu vis avec 680 € par mois : 450 € de bourse et 230 € de babysitting. Tu demandes 200 € de découvert autorisé.",
+      "decor": {
+        "cle": "banque",
+        "distribution": [
+          { "personnage": "banquiere", "place": "conseiller" },
+          { "personnage": "toi", "place": "client" }
+        ],
+        "vue": "bureau"
+      },
+      "etapes": [
+        {
+          "mecanique": "choisir",
+          "consigne": "À chaque question, choisis la réponse la plus précise.",
+          "manches": [
+            {
+              "question": "« Pourquoi avez-vous besoin d'un découvert ? »",
+              "options": [
+                { "texte": "« Mon loyer part le 1er, ma bourse arrive après. Il me faut 200 € entre les deux. »", "juste": true, "explication": "La cause, les dates et le montant : la demande se justifie d'elle-même." },
+                { "texte": "« Pour avoir un peu de marge, au cas où. »", "juste": false, "explication": "« Au cas où » ne dit ni combien ni pourquoi." },
+                { "texte": "« Tous mes amis en ont un. »", "juste": false, "explication": "Ce que font les autres ne dit rien de ton budget." }
+              ]
+            },
+            {
+              "question": "« Quels sont vos revenus ? »",
+              "options": [
+                { "texte": "« 680 € par mois : 450 € de bourse et 230 € de babysitting. »", "juste": true, "explication": "Le total et sa composition : elle voit ce qui est fixe et ce qui varie." },
+                { "texte": "« Pas grand-chose, je suis étudiant·e. »", "juste": false, "explication": "Tu te dévalorises, et elle n'a toujours aucun chiffre." },
+                { "texte": "« Ça varie, surtout avec le babysitting. »", "juste": false, "explication": "Tu mets en avant ce qui varie et tu caches la bourse, qui est fixe." }
+              ]
+            },
+            {
+              "question": "« Vous seriez à découvert combien de jours par mois ? »",
+              "options": [
+                { "texte": "« Quatre ou cinq jours, du 1er à l'arrivée de la bourse. »", "juste": true, "explication": "Une durée courte et prévisible : c'est exactement ce qu'un découvert autorisé couvre." },
+                { "texte": "« Le moins possible, je vous le promets. »", "juste": false, "explication": "Une promesse à la place d'un nombre de jours." },
+                { "texte": "« Je ne sais pas, je n'ai jamais regardé. »", "juste": false, "explication": "Tes relevés le disent : regarde-les avant le rendez-vous." }
+              ]
+            }
+          ],
+          "minimum": 2
+        }
+      ]
+    }
+  }
+]

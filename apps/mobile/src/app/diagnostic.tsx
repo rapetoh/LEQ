@@ -44,7 +44,8 @@ export default function Diagnostic() {
           .from('scenarios')
           .select('id, cle')
           .in('cle', ['coq', 'marchander_fauteuil', 'debat_bus_gratuits'])
-        const idScene = (cle: string) => scenes?.find((x) => x.cle === cle)?.id as string | undefined
+        const idScene = (cle: string) =>
+          scenes?.find((x) => x.cle === cle)?.id as string | undefined
         const mesurer = async <T,>(nom: string, f: () => Promise<T>) => {
           const t0 = Date.now()
           try {
@@ -74,6 +75,25 @@ export default function Diagnostic() {
             }),
           )
           await mesurer('voix', () => voixDeLigne('retor', 'Objection ! Monsieur le président.'))
+          // « Le ton juste » (2026-11-05): the same words in two tones must not sound alike. The
+          // addresses go to the log, where their length and loudness are compared.
+          for (const ton of [
+            'Voix forte et aiguë, débit rapide, agacée, presque criée, sans aucune pause.',
+            'Voix grave et posée, volume moyen, débit lent, une pause nette après chaque phrase.',
+          ]) {
+            const t0 = Date.now()
+            try {
+              const url = await voixDeLigne(
+                'retor',
+                "On s'assoit, on sort le cahier rouge. Je compte jusqu'à trois.",
+                ton,
+              )
+              console.log(`[diagnostic] ton ${ton.slice(0, 12)} : ${url}`)
+              dire(`ville : ton « ${ton.slice(0, 18)} » en ${Date.now() - t0} ms`)
+            } catch (e) {
+              dire(`ÉCHEC ville : ton : ${e instanceof Error ? e.message : String(e)}`)
+            }
+          }
         } else dire('ÉCHEC ville : scène coq introuvable')
         const fauteuil = idScene('marchander_fauteuil')
         if (fauteuil)

@@ -1,0 +1,122 @@
+[
+  {
+    "cle": "q2g_carre",
+    "nom": "M. Carré",
+    "role": "Voyageur, bientôt grand-père",
+    "voix": "onyx",
+    "apparence": {
+      "peau": "#e9b48f",
+      "cheveux": { "style": "court", "couleur": "#a7a2a0" },
+      "tenue": "pull",
+      "haut": "#7a1f2b",
+      "bas": "#26334f",
+      "sourcils": "severe"
+    },
+    "caractere": "Retraité de 64 ans, franc et sanguin. Parle fort quand il a peur, se calme dès qu'on le prend au sérieux et qu'on lui donne un horaire précis."
+  },
+  {
+    "cle": "q2g_camara",
+    "nom": "Mme Camara",
+    "role": "Voyageuse, mère de deux enfants",
+    "voix": "shimmer",
+    "apparence": {
+      "peau": "#7a4528",
+      "cheveux": { "style": "tresses", "couleur": "#231c1a" },
+      "tenue": "chemise",
+      "haut": "#2f6b55",
+      "bas": "#33415c"
+    },
+    "caractere": "Aide-soignante de 34 ans, épuisée après une longue journée. Plus inquiète que fâchée, elle veut des heures et des lieux, et perd patience devant les phrases vagues."
+  },
+  {
+    "cle": "q2g_theo",
+    "nom": "Théo",
+    "role": "Étudiant, voyageur",
+    "voix": "verse",
+    "apparence": {
+      "peau": "#f6d3b8",
+      "cheveux": { "style": "court", "couleur": "#4a2f22" },
+      "tenue": "pull",
+      "haut": "#114DA8",
+      "bas": "#26334f",
+      "chaussures": "#f4f1ea",
+      "sourcils": "malin"
+    },
+    "caractere": "Étudiant de 20 ans, débrouillard et un peu de mauvaise foi. Insiste pour tenter sa chance, accepte un non clair quand il vient avec une vraie solution."
+  },
+  {
+    "cle": "q2g_vasseur",
+    "nom": "Mme Texier",
+    "role": "Voyageuse, architecte",
+    "voix": "sage",
+    "apparence": {
+      "peau": "#f6d3b8",
+      "cheveux": { "style": "long", "couleur": "#b5562b" },
+      "tenue": "tailleur",
+      "haut": "#33415c",
+      "bas": "#33415c",
+      "lunettes": "#1b1c22"
+    },
+    "caractere": "Architecte de 52 ans, organisée et pressée. Parle vite quand elle panique, retrouve son calme dès qu'on agit et qu'on lui pose des questions précises."
+  },
+  {
+    "cle": "q2g_lina",
+    "nom": "Lina",
+    "role": "Six ans, fidèle de l'heure du conte",
+    "voix": "shimmer",
+    "apparence": {
+      "peau": "#c98b62",
+      "cheveux": { "style": "queue", "couleur": "#231c1a" },
+      "tenue": "pull",
+      "haut": "#FFBD59",
+      "bas": "#33415c",
+      "sourcils": "doux"
+    },
+    "caractere": "Petite fille de 6 ans, bavarde et curieuse. Pose des questions pendant l'histoire et réclame toujours la suite."
+  },
+  {
+    "cle": "q2g_noe",
+    "nom": "Noé",
+    "role": "Cinq ans, son doudou dans les bras",
+    "voix": "alloy",
+    "apparence": {
+      "peau": "#f6d3b8",
+      "cheveux": { "style": "court", "couleur": "#d9ab62" },
+      "tenue": "pull",
+      "haut": "#2f6b55",
+      "bas": "#26334f",
+      "sourcils": "doux"
+    },
+    "caractere": "Garçon de 5 ans, timide. Serre son doudou et rit très fort dès que l'histoire devient drôle."
+  },
+  {
+    "cle": "q2g_aya",
+    "nom": "Aya",
+    "role": "Sept ans, connaît toutes les histoires",
+    "voix": "nova",
+    "apparence": {
+      "peau": "#5a321d",
+      "cheveux": { "style": "tresses", "couleur": "#231c1a" },
+      "tenue": "chemise",
+      "haut": "#c2410c",
+      "bas": "#33415c",
+      "sourcils": "malin"
+    },
+    "caractere": "Fille de 7 ans qui connaît beaucoup d'histoires et devine les fins à voix haute."
+  },
+  {
+    "cle": "q2g_sacha",
+    "nom": "Sacha",
+    "role": "Huit ans, se dit trop grand pour les contes",
+    "voix": "echo",
+    "apparence": {
+      "peau": "#e9b48f",
+      "cheveux": { "style": "court", "couleur": "#7a5034" },
+      "tenue": "pull",
+      "haut": "#114DA8",
+      "bas": "#1f2a44",
+      "lunettes": "#2b2b33"
+    },
+    "caractere": "Garçon de 8 ans qui se dit trop grand pour les contes et finit toujours au premier rang."
+  }
+]
