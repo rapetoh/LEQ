@@ -2035,6 +2035,19 @@ bouge, il a l'impression de ne pas parler ; la ville est trop petite.
   rejouées avec les 77 migrations sur PGlite.
 - **L'admin** lit, montre et fait reformuler les sept nouvelles étapes ; le serveur de création
   les connaît et vérifie leur contrat.
+- **La carte** : vingt-deux bâtiments, un quatrième anneau de maisons, des champs autour ; moins
+  d'appels de dessin qu'avant (736 au lieu de 1 485 pour toute la ville, Chrome sur le Mac ; le
+  téléphone reste à mesurer). Dix décors intérieurs, rendus vue par vue au format du téléphone.
+- **Mesuré contre le serveur déployé (simulateur)** : réplique d'un personnage 1,5 s (4,9 s le
+  2026-11-01, la voix ne la retient plus), tour de débat 1,4 s, juge d'une phrase 0,8 à 1,4 s.
+- **« Le ton juste » sonnait plat** : `gpt-4o-mini-tts` suit à peine une consigne (crié ou neutre :
+  5,7 s et 110 Hz contre 6,3 s et 115 Hz), son instantané `2025-03-20` la suit (2,8 s, 213 Hz).
+  Les lignes jouées sur un ton passent par lui (`apps/serveur/src/ville/voix.ts`).
+- **Marché sur le simulateur, compte réel** : « Lis le jury » joué jusqu'au résultat (points
+  enregistrés, carrière avancée), « Du tac au tac » gagné et perdu. Corrigé en route : la feuille
+  cachait le sujet de la caméra (chaque feuille donne maintenant sa hauteur au décor), la vue
+  « adverse » visait au-dessus de Rétor, la vue large de « Chez toi » coupait le bureau, le public
+  de « Lis la salle » disparaissait sur le résultat, « Pas cette personne » restait affiché.
 
 ## Next
 

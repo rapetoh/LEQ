@@ -146,7 +146,7 @@ export function chezToi(scene) {
   return {
     vue: 'large',
     vues: {
-      large: vue([3.9, 7.6, 10.2], [-0.1, 0.9, -0.3], 34),
+      large: vue([6.4, 8.2, 7.4], [0.75, 0.5, -0.7], 44),
       miroir: vue([0.4, 2.2, 0.6], [-L / 2 + 0.2, 1.6, -1.4], 40),
     },
   }

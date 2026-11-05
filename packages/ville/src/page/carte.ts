@@ -1,11 +1,13 @@
-// The city on the map: built once, drawn with shadows computed once, people walking the
-// sidewalks, the hosts outside their places, and the person's own character walking the streets
-// to the place they tap. One finger moves the map, two zoom between the neighbourhood and the
-// whole city, a tap on a building or its marker tells the host which place it is.
+// The city on the map: built once, its shadows drawn only when the view moves to a part they do
+// not cover, people walking the sidewalks, the hosts outside their places, and the person's own
+// character walking the streets to the place they tap. One finger moves the map, two zoom between
+// the neighbourhood and the whole city, a tap on a building or its marker tells the host which
+// place it is.
 import * as THREE from 'three'
 
 import {
   ANNEAUX,
+  BORD_VILLE,
   DEPART,
   ECHELLE_PERSO,
   HOTES,
@@ -15,7 +17,7 @@ import {
   orienterCamera,
 } from '../monde/carte.js'
 import { CASTING, PASSANTS } from '../monde/casting.js'
-import { fusionner } from '../monde/fusion.js'
+import { compacter, fusionner } from '../monde/fusion.js'
 import { lumieres } from '../monde/kit.js'
 import { personnage } from '../monde/perso.js'
 import type { Apparence, LieuAjoute, Moment, Repere } from '../protocole'
@@ -39,13 +41,28 @@ interface Marcheur {
 }
 
 const VITESSE_JOUEUR = 3.2 // m/s at the map's scale
+/** A walk across the whole town takes no longer than this: the character hurries on long ones. */
+const DUREE_MAX_MARCHE = 12
 const VITESSE_PASSANTS = 0.9
 const FOULEE = 0.95
 const LARGEUR_QUARTIER = 18.5
-const LARGEUR_VILLE = 42
+/**
+ * « Toute la ville »: the town from its north edge to the stadium, every place's marker apart
+ * from the others. The phone is narrow, so the town's east and west run off the sides.
+ */
+const LARGEUR_VILLE = 48
 const LARGEUR_MIN = 12
-const LIMITE = 24
+/** How far the view's centre goes: the outer boulevard and a strip of fields come into view. */
+const LIMITE = BORD_VILLE - 7
 const ELEVATION = 48
+/** Wider than this, a face is a few pixels: its small parts (eyes, mouth, hands) are not drawn. */
+const LARGEUR_DETAILS = 26
+/** The sun, from the target: the same light as the decors, the shadows falling to the east. */
+const SOLEIL: [number, number, number] = [-14, 22, 9]
+/** The tallest thing in town (the office tower's roof), for what the shadows must cover. */
+const HAUTEUR_MAX = 9.5
+/** The layer of the characters' small parts. */
+const COUCHE_DETAILS = 1
 
 // Square loops on the sidewalks: centre x, centre z, half side, start (fraction), direction.
 const BOUCLES: [number, number, number, number, number][] = [
@@ -59,6 +76,12 @@ const BOUCLES: [number, number, number, number, number][] = [
   [-8.6, 8.6, 3.2, 0.6, -1],
   [0, -16.8, 3.9, 0.2, 1],
   [16.8, 0, 3.9, 0.7, -1],
+  // The outer district: around blocks of ordinary streets and houses.
+  [16.8, 25, 2.85, 0.15, 1],
+  [8.6, 25, 2.85, 0.45, -1],
+  [-8.6, -25, 2.85, 0.6, -1],
+  [-25, -25, 2.85, 0.3, 1],
+  [-33.2, -25, 2.85, 0.7, -1],
 ]
 
 function surLaBoucle([cx, cz, s, depart, sens]: Marcheur['boucle'], distance: number) {
@@ -74,6 +97,30 @@ function surLaBoucle([cx, cz, s, depart, sens]: Marcheur['boucle'], distance: nu
   else [x, z, dx, dz] = [-s, -u, 0, -1]
   if (sens < 0) [dx, dz] = [-dx, -dz]
   return { x: cx + x, z: cz + z, cap: Math.atan2(dx, dz) }
+}
+
+/**
+ * A character made light for the map. Its small parts (eyes, brows, mouth, nose, ears, hands,
+ * glasses) go on their own layer, which the camera leaves out when the whole town is on screen,
+ * where a face is a few pixels. Then the parts that never move on their own are merged, group by
+ * group: what blinks, talks, frowns and the arms (reached by index) stay as they are.
+ */
+function alleger(figure: THREE.Object3D): void {
+  figure.updateMatrixWorld(true)
+  figure.traverse((o) => {
+    const m = o as THREE.Mesh
+    if (!m.isMesh) return
+    if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere()
+    const rayon = m.geometry.boundingSphere!.radius * m.matrixWorld.getMaxScaleOnAxis()
+    if (rayon < 0.07) m.layers.set(COUCHE_DETAILS)
+  })
+  const membres = figure.userData as {
+    yeux: THREE.Object3D[]
+    sourcils: THREE.Object3D[]
+    bouche: THREE.Object3D
+    bras: THREE.Object3D[]
+  }
+  compacter(figure, [...membres.yeux, ...membres.sourcils, membres.bouche, ...membres.bras])
 }
 
 /** A soft round shadow under someone who walks: the city's shadows are drawn only once. */
@@ -106,6 +153,25 @@ export interface OptionsCarte {
   surArrivee: (cle: string) => void
 }
 
+/** The point of the ground the map's camera sees at (sx, sy) metres from the middle of the screen, at height h. */
+function pointVu(centre: THREE.Vector3, sx: number, sy: number, h: number): THREE.Vector3 {
+  const el = THREE.MathUtils.degToRad(ELEVATION)
+  const az = THREE.MathUtils.degToRad(45)
+  const q = new THREE.Vector3(
+    centre.x + sx * Math.cos(az) - sy * Math.sin(el) * Math.sin(az),
+    sy * Math.cos(el),
+    centre.z - sx * Math.sin(az) - sy * Math.sin(el) * Math.cos(az),
+  )
+  const t = (q.y - h) / Math.sin(el)
+  return q.add(
+    new THREE.Vector3(
+      -Math.cos(el) * Math.sin(az),
+      -Math.sin(el),
+      -Math.cos(el) * Math.cos(az),
+    ).multiplyScalar(t),
+  )
+}
+
 export class CarteVivante {
   readonly scene = new THREE.Scene()
   readonly camera: THREE.OrthographicCamera
@@ -133,6 +199,11 @@ export class CarteVivante {
   private horloge = 0
   /** Off while a decor plays over the kept city: no gesture, no marker. */
   private active = true
+  private readonly soleil: THREE.DirectionalLight
+  /** The sun's frame: x and y across its rays, z towards it. */
+  private readonly axes: { x: THREE.Vector3; y: THREE.Vector3; z: THREE.Vector3 }
+  /** The part of the town the shadow map covers, in the sun's frame: centre and half-sizes. */
+  private ombre = { x: 0, y: 0, dx: 0, dy: 0 }
 
   constructor(
     private readonly toile: HTMLCanvasElement,
@@ -142,14 +213,18 @@ export class CarteVivante {
       lieux: Record<string, Lieu>
     }
     this.lieux = lieux
-    lumieres(this.scene, {
+    this.soleil = lumieres(this.scene, {
       cible: new THREE.Vector3(0, 0, 0),
       etendue: 32,
-      soleil: [-14, 22, 9],
+      soleil: SOLEIL,
       intensite: 2.7,
-    })
+    }) as THREE.DirectionalLight
+    const z = new THREE.Vector3(...SOLEIL).normalize()
+    const x = new THREE.Vector3(0, 1, 0).cross(z).normalize()
+    this.axes = { x, y: new THREE.Vector3().crossVectors(z, x), z }
     this.scene.background = new THREE.Color('#cfe0f5')
-    fusionner(this.scene, [])
+    fusionner(this.scene, [], { couleurs: true })
+    this.scene.onBeforeRender = (rendu) => this.cadrerOmbres(rendu)
     appliquerMoment(this.scene, options.moment, true)
 
     this.rues = new Rues(ANNEAUX, [
@@ -170,6 +245,7 @@ export class CarteVivante {
       const apparence = apparences[hote.cle]
       if (!l || !apparence) continue
       const figure = personnage(apparence)
+      alleger(figure)
       figure.scale.setScalar(ECHELLE_PERSO)
       figure.position.set(l.porte.x + hote.decalage[0], 0.17, l.porte.z + hote.decalage[1])
       figure.rotation.y = hote.cap
@@ -180,6 +256,7 @@ export class CarteVivante {
     // People walking the sidewalks.
     BOUCLES.forEach((boucle, i) => {
       const figure = personnage(PASSANTS[i % PASSANTS.length] as Apparence)
+      alleger(figure)
       figure.scale.setScalar(ECHELLE_PERSO)
       ombreRonde(figure)
       this.scene.add(figure)
@@ -187,6 +264,7 @@ export class CarteVivante {
     })
     // The person's own character.
     this.joueur = personnage(options.joueur)
+    alleger(this.joueur)
     this.joueur.scale.setScalar(ECHELLE_PERSO)
     ombreRonde(this.joueur)
     this.scene.add(this.joueur)
@@ -202,6 +280,7 @@ export class CarteVivante {
       cz: this.centre.z,
       largeur: this.largeur,
     })
+    this.camera.layers.enable(COUCHE_DETAILS)
     this.reperes = new Reperes((cle) => options.surLieu(cle))
     for (const [cle, l] of Object.entries(lieux))
       this.reperes.ancrer(cle, new THREE.Vector3(l.x, l.y, l.z))
@@ -252,7 +331,7 @@ export class CarteVivante {
   vue(vue: 'quartier' | 'ville', lieu?: string): void {
     this.largeurVisee = vue === 'ville' ? LARGEUR_VILLE : LARGEUR_QUARTIER
     if (vue === 'ville') {
-      this.centre.set(-0.5, 0, -0.5)
+      this.centre.copy(this.viseeSur(this.milieuDesLieux(LARGEUR_VILLE), LARGEUR_VILLE))
       this.suivre = false
     } else if (lieu && this.lieux[lieu]) {
       this.centrerSur(this.lieux[lieu]!, false)
@@ -271,11 +350,14 @@ export class CarteVivante {
     // The person's character, on its way.
     if (this.chemin) {
       const total = longueur(this.chemin)
-      this.parcouru = Math.min(total, this.parcouru + VITESSE_JOUEUR * dt)
+      const vitesse = Math.max(VITESSE_JOUEUR, total / DUREE_MAX_MARCHE)
+      this.parcouru = Math.min(total, this.parcouru + vitesse * dt)
       const { p, cap } = surLeChemin(this.chemin, this.parcouru)
       this.joueur.position.set(p.x, 0.17, p.z)
       this.joueur.rotation.y = cap
-      this.acteurJoueur.membres.marcher(this.parcouru / FOULEE)
+      this.acteurJoueur.membres.marcher(
+        this.parcouru / (FOULEE * Math.sqrt(vitesse / VITESSE_JOUEUR)),
+      )
       if (this.parcouru >= total) {
         this.chemin = null
         this.acteurJoueur.membres.repos()
@@ -335,9 +417,93 @@ export class CarteVivante {
     }
   }
 
+  /**
+   * The ground point to put in the middle of the free band so every place and its marker shows:
+   * the middle of their spread on the screen, from the highest label to the lowest doorstep.
+   */
+  private milieuDesLieux(largeur: number): Point {
+    const el = THREE.MathUtils.degToRad(ELEVATION)
+    /** A marker's label above its anchor, 30 pixels at the city view's scale, in metres of screen. */
+    const etiquette = (30 * largeur) / window.innerWidth
+    let uMin = Infinity
+    let uMax = -Infinity
+    let sMin = Infinity
+    let sMax = -Infinity
+    for (const l of Object.values(this.lieux)) {
+      const u = (l.x - l.z) * Math.SQRT1_2
+      const sol = (l.x + l.z) * Math.SQRT1_2 * Math.sin(el)
+      uMin = Math.min(uMin, u)
+      uMax = Math.max(uMax, u)
+      sMin = Math.min(sMin, sol - l.y * Math.cos(el) - etiquette)
+      sMax = Math.max(sMax, sol)
+    }
+    const u = (uMin + uMax) / 2
+    const w = (sMin + sMax) / 2 / Math.sin(el)
+    return { x: (u + w) * Math.SQRT1_2, z: (w - u) * Math.SQRT1_2 }
+  }
+
+  /**
+   * The shadows are drawn once for a part of the town around the view, sharp enough for the
+   * neighbourhood and wide enough for the whole town, and drawn again only when the view leaves
+   * that part or zooms far into it. Runs before each image, before the renderer's shadow pass.
+   */
+  private cadrerOmbres(rendu: THREE.WebGLRenderer): void {
+    if (!this.camera) return
+    const { x: ax, y: ay, z: az } = this.axes
+    const largeur = Math.max(this.largeur, this.largeurVisee)
+    const hauteur = (largeur * window.innerHeight) / window.innerWidth
+    let minX = Infinity
+    let maxX = -Infinity
+    let minY = Infinity
+    let maxY = -Infinity
+    for (const sx of [-0.5, 0.5])
+      for (const sy of [-0.5, 0.5])
+        for (const h of [0, HAUTEUR_MAX]) {
+          const p = pointVu(this.centre, sx * largeur, sy * hauteur, h)
+          minX = Math.min(minX, p.dot(ax))
+          maxX = Math.max(maxX, p.dot(ax))
+          minY = Math.min(minY, p.dot(ay))
+          maxY = Math.max(maxY, p.dot(ay))
+        }
+    const o = this.ombre
+    const couvert =
+      minX >= o.x - o.dx && maxX <= o.x + o.dx && minY >= o.y - o.dy && maxY <= o.y + o.dy
+    const trop =
+      (maxX - minX) * (maxY - minY) < 0.3 * 4 * o.dx * o.dy &&
+      Math.abs(this.largeur - this.largeurVisee) < 0.3
+    if (couvert && !trop) return
+    const cx = (minX + maxX) / 2
+    const cy = (minY + maxY) / 2
+    const dx = ((maxX - minX) / 2) * 1.25 + 1.5
+    const dy = ((maxY - minY) / 2) * 1.25 + 1.5
+    this.ombre = { x: cx, y: cy, dx, dy }
+    // The ground point at the middle of that part, in the sun's frame (cx, cy).
+    const det = ax.x * ay.z - ax.z * ay.x
+    const cible = new THREE.Vector3((cx * ay.z - ax.z * cy) / det, 0, (ax.x * cy - cx * ay.x) / det)
+    // From the sun, the part's nearest and farthest points: its corners on the ground and up high.
+    const loin = (HAUTEUR_MAX + dy * ay.y) / az.y
+    const pres = (-dy * ay.y) / az.y
+    const distance = loin + 2
+    this.soleil.position.copy(cible).addScaledVector(az, distance)
+    this.soleil.target.position.copy(cible)
+    this.soleil.updateMatrix()
+    this.soleil.updateMatrixWorld(true)
+    this.soleil.target.updateMatrix()
+    this.soleil.target.updateMatrixWorld(true)
+    const cam = this.soleil.shadow.camera
+    cam.left = -dx
+    cam.right = dx
+    cam.top = dy
+    cam.bottom = -dy
+    cam.near = 0.5
+    cam.far = distance - pres + 2
+    cam.updateProjectionMatrix()
+    rendu.shadowMap.needsUpdate = true
+  }
+
   /** The point the camera aims at so `p` sits in the middle of the band the host leaves free. */
-  private viseeSur(p: Point): THREE.Vector3 {
-    const hauteurVue = (this.largeur * window.innerHeight) / window.innerWidth
+  private viseeSur(p: Point, largeur = this.largeur): THREE.Vector3 {
+    const hauteurVue = (largeur * window.innerHeight) / window.innerWidth
     const milieuLibre = (this.marges.haut + (1 - this.marges.bas)) / 2
     const k = (hauteurVue * (0.5 - milieuLibre)) / Math.sin(THREE.MathUtils.degToRad(ELEVATION))
     return new THREE.Vector3(p.x + k * Math.SQRT1_2, 0, p.z + k * Math.SQRT1_2)
@@ -362,6 +528,8 @@ export class CarteVivante {
     this.camera.bottom = -hauteur / 2
     this.camera.updateProjectionMatrix()
     orienterCamera(this.camera, this.centre.x, this.centre.z, ELEVATION)
+    if (this.largeur > LARGEUR_DETAILS) this.camera.layers.disable(COUCHE_DETAILS)
+    else this.camera.layers.enable(COUCHE_DETAILS)
   }
 
   private ecouterGestes(): void {

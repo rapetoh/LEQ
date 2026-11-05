@@ -19,6 +19,17 @@ export const CASTING = {
   greffiere: { peau: PEAUX[4], cheveux: { style: 'tresses', couleur: CHEVEUX.noir }, tenue: 'robe', lunettes: '#1b1c22' },
   fontaine: { peau: PEAUX[0], cheveux: { style: 'chignon', couleur: CHEVEUX.gris }, tenue: 'pull', haut: '#c96f8a', bas: '#3b3a44', lunettes: '#7a3b52' },
   voisin: { peau: PEAUX[0], cheveux: { style: 'chauve', couleur: CHEVEUX.gris }, tenue: 'pull', haut: '#86c3ec', bas: '#33415c', sourcils: 'severe' },
+  // The hosts of the places of 2026-11-05 (supabase/contenu/ville/personnages/quartiers.json).
+  chef_gare: { peau: PEAUX[1], cheveux: { style: 'chignon', couleur: CHEVEUX.chatain }, tenue: 'tailleur', haut: '#1f3f7a', bas: '#1f3f7a', cravate: '#FF5E01' },
+  patron_resto: { peau: PEAUX[1], cheveux: { style: 'plaque', couleur: CHEVEUX.noir }, tenue: 'tablier', haut: '#f4efe6', bas: '#26334f', tablier: '#7a1f2b', barbe: true },
+  bibliothecaire: { peau: PEAUX[2], cheveux: { style: 'court', couleur: CHEVEUX.gris }, tenue: 'pull', haut: '#2f6b55', bas: '#33415c', lunettes: '#3a2a22', barbe: true },
+  maitresse: { peau: PEAUX[2], cheveux: { style: 'queue', couleur: CHEVEUX.brun }, tenue: 'pull', haut: '#FFBD59', bas: '#33415c' },
+  medecin: { peau: PEAUX[3], cheveux: { style: 'chauve', couleur: CHEVEUX.noir }, tenue: 'chemise', haut: '#f4f1ea', bas: '#33415c', lunettes: '#2b2b33' },
+  banquiere: { peau: PEAUX[4], cheveux: { style: 'tresses', couleur: CHEVEUX.noir }, tenue: 'tailleur', haut: '#33415c', bas: '#33415c', lunettes: '#1b1c22' },
+  guide_musee: { peau: PEAUX[0], cheveux: { style: 'court', couleur: CHEVEUX.gris }, tenue: 'tailleur', haut: '#4a2f22', bas: '#4a2f22', cravate: '#c9a14a' },
+  coach: { peau: PEAUX[5], cheveux: { style: 'afro', couleur: CHEVEUX.noir }, tenue: 'pull', haut: '#114DA8', bas: '#1f2a44' },
+  presentatrice: { peau: PEAUX[0], cheveux: { style: 'long', couleur: CHEVEUX.blond }, tenue: 'tailleur', haut: '#c2410c', bas: '#26334f' },
+  organisatrice: { peau: PEAUX[0], cheveux: { style: 'court', couleur: CHEVEUX.roux }, tenue: 'tailleur', haut: '#2f6b55', bas: '#2f6b55', lunettes: '#2b2b33' },
 }
 
 /** Passers-by: drawn from these, varied by skin and colour, for crowds and the streets. */

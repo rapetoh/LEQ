@@ -1,6 +1,7 @@
-// The whole city: twelve places on two rings of blocks around the square, a third ring of
-// ordinary streets so the town goes on past the edge of the screen, the free lots where a place
-// Rebecca creates can stand, and where each place's door opens onto the street.
+// The whole city: twenty-two places on three rings of blocks around the square, a fourth ring of
+// low houses and gardens so the town goes on past the edge of the screen, the countryside beyond
+// the outer boulevard, the free lots where a place Rebecca creates can stand, and where each
+// place's door opens onto the street.
 import * as THREE from 'three'
 import { a, boite, maille } from './kit.js'
 import {
@@ -8,15 +9,21 @@ import {
   passagePieton, plan, radio, remettreHasard, terrasse, tiretsRoute, tribunal, trottoir, velo, voiture,
 } from './batiments.js'
 import { bureau, caisse, fac, kiosque, lieuKit, mairie, marche, salleDesFetes, theatre } from './batiments2.js'
+import {
+  auditorium, banque, bibliotheque, cabinet, ecole, gare, musee, quartierCalme, restaurant, stade, studioTv,
+} from './batiments3.js'
 
-// The grid: a square of 2·P0, roads of width RL, blocks of width B.
+// The grid: a square of 2·P0, roads of width RL, blocks of width B, RANGS rings of blocks.
 const P0 = 3.4
 const RL = 2.2
 const B = 6
 const B1 = P0 + RL
-/** The road lines' distances from the centre, on both axes, both signs. */
-export const ANNEAUX = [P0 + RL / 2, B1 + B + RL / 2, B1 + 2 * B + 1.5 * RL + RL / 2]
-const CB = [0, B1 + B / 2, B1 + B + RL + B / 2, B1 + 2 * (B + RL) + B / 2]
+const RANGS = 4
+/** The road lines' distances from the centre, on both axes, both signs: the square's, then one past each ring. */
+export const ANNEAUX = [P0 + RL / 2, ...Array.from({ length: RANGS }, (_, k) => B1 + (k + 1) * B + k * RL + RL / 2)]
+const CB = [0, ...Array.from({ length: RANGS }, (_, k) => B1 + k * (B + RL) + B / 2)]
+/** Half the town's width, the outer boulevard included: the countryside starts there. */
+export const BORD_VILLE = ANNEAUX[RANGS] + RL / 2
 export const ECHELLE_PERSO = 1.4
 
 export function centre(k) {
@@ -28,7 +35,8 @@ function taille(k) {
 
 /**
  * Where each place stands: its block, the side its door faces (`z` or `x`, towards +), how high
- * its marker floats, and its host waiting outside.
+ * its marker floats. The first rings hold what opens early; the later places stand further out,
+ * along the diagonal the phone shows top to bottom, so the whole list fits « Toute la ville ».
  */
 export const LIEUX = {
   tribunal: { bloc: [0, -1], face: 'z', y: 5.4 },
@@ -43,19 +51,31 @@ export const LIEUX = {
   salle_des_fetes: { bloc: [-2, 0], face: 'x', y: 4.6 },
   fac: { bloc: [2, 0], face: 'z', y: 5.8 },
   theatre: { bloc: [-2, -1], face: 'x', y: 5.6 },
+  gare: { bloc: [2, 1], face: 'z', y: 5.2 },
+  restaurant: { bloc: [1, 2], face: 'x', y: 5.5 },
+  bibliotheque: { bloc: [-2, -2], face: 'z', y: 5.6 },
+  ecole: { bloc: [2, 2], face: 'z', y: 6.0 },
+  cabinet: { bloc: [0, 2], face: 'z', y: 5.4 },
+  banque: { bloc: [-2, -3], face: 'z', y: 5.6 },
+  musee: { bloc: [-3, -1], face: 'x', y: 5.3 },
+  studio_tv: { bloc: [-3, -2], face: 'z', y: 6.2 },
+  stade: { bloc: [3, 3], face: 'z', y: 5.1 },
+  auditorium: { bloc: [3, 1], face: 'x', y: 5.5 },
 }
 
-/** The blocks no place uses: where a created place may stand. Rings 1 to 3, square excluded. */
+/** Every block of the grid but the square. */
+function blocs() {
+  const tous = []
+  for (let bx = -RANGS; bx <= RANGS; bx++) {
+    for (let bz = -RANGS; bz <= RANGS; bz++) if (bx !== 0 || bz !== 0) tous.push([bx, bz])
+  }
+  return tous
+}
+
+/** The blocks no place uses: where a created place may stand, nearest to the square first. */
 export function lotsLibres(ajoutes = []) {
   const pris = new Set([...Object.values(LIEUX), ...ajoutes].map((l) => l.bloc.join(',')))
-  const lots = []
-  for (let bx = -3; bx <= 3; bx++) {
-    for (let bz = -3; bz <= 3; bz++) {
-      if (bx === 0 && bz === 0) continue
-      if (!pris.has(`${bx},${bz}`)) lots.push([bx, bz])
-    }
-  }
-  // Nearest to the square first.
+  const lots = blocs().filter((b) => !pris.has(b.join(',')))
   return lots.sort((p, q) => Math.max(Math.abs(p[0]), Math.abs(p[1])) - Math.max(Math.abs(q[0]), Math.abs(q[1])))
 }
 
@@ -94,6 +114,16 @@ export const HOTES = {
   incubateur: { cle: 'diallo', decalage: [1.4, 0.0], cap: 0.4 },
   fac: { cle: 'okafor', decalage: [1.3, -0.1], cap: 0.5 },
   mairie: { cle: 'maire', decalage: [-1.3, 0.0], cap: 0.4 },
+  gare: { cle: 'chef_gare', decalage: [-0.9, -0.45], cap: 0.5 },
+  restaurant: { cle: 'patron_resto', decalage: [-0.55, 0.5], cap: 1.1 },
+  bibliotheque: { cle: 'bibliothecaire', decalage: [0.7, -0.5], cap: 0.5 },
+  ecole: { cle: 'maitresse', decalage: [0.1, -0.3], cap: 0.6 },
+  cabinet: { cle: 'medecin', decalage: [0.1, -0.15], cap: 0.5 },
+  banque: { cle: 'banquiere', decalage: [1.35, -0.4], cap: 0.4 },
+  musee: { cle: 'guide_musee', decalage: [-0.4, -0.9], cap: 1.2 },
+  studio_tv: { cle: 'presentatrice', decalage: [0.6, -0.7], cap: 0.5 },
+  stade: { cle: 'coach', decalage: [0, -0.03], cap: 0.6 },
+  auditorium: { cle: 'organisatrice', decalage: [-0.45, 1.35], cap: 1.1 },
 }
 
 function dallage() {
@@ -122,7 +152,9 @@ function dallage() {
  */
 export function construireVille(scene, { ajoutes = [] } = {}) {
   remettreHasard()
-  scene.add(plan(260, 260, C.route, 0))
+  // The meadow all around, the town's asphalt inside the outer boulevard.
+  scene.add(plan(320, 320, '#a6cf84', 0))
+  scene.add(plan(2 * BORD_VILLE, 2 * BORD_VILLE, C.route, 0.004))
   scene.add(a(boite(2 * P0, 0.16, 2 * P0, 0.08, C.bordure), 0, 0.08, 0))
   const dalles = maille(new THREE.PlaneGeometry(2 * P0 - 0.2, 2 * P0 - 0.2), new THREE.MeshStandardMaterial({ map: dallage(), roughness: 0.9 }), { ombre: false })
   dalles.rotation.x = -Math.PI / 2
@@ -131,22 +163,36 @@ export function construireVille(scene, { ajoutes = [] } = {}) {
 
   const pris = new Set([...Object.values(LIEUX), ...ajoutes].map((l) => l.bloc.join(',')))
   const libres = []
-  for (let bx = -3; bx <= 3; bx++) {
-    for (let bz = -3; bz <= 3; bz++) {
-      if (bx === 0 && bz === 0) continue
-      scene.add(trottoir(centre(bx), centre(bz), taille(bx), taille(bz)))
-      if (!pris.has(`${bx},${bz}`)) libres.push([bx, bz])
-    }
+  for (const [bx, bz] of blocs()) {
+    scene.add(trottoir(centre(bx), centre(bz), taille(bx), taille(bz)))
+    if (!pris.has(`${bx},${bz}`)) libres.push([bx, bz])
   }
   for (const k of ANNEAUX) {
     for (const s of [-1, 1]) {
-      scene.add(tiretsRoute(-60, s * k, 60, s * k))
-      scene.add(tiretsRoute(s * k, -60, s * k, 60))
+      scene.add(tiretsRoute(-BORD_VILLE, s * k, BORD_VILLE, s * k))
+      scene.add(tiretsRoute(s * k, -BORD_VILLE, s * k, BORD_VILLE))
     }
   }
   for (const k of [-1, 1]) {
     scene.add(passagePieton(0, k * ANNEAUX[0], 3.2, 'x'))
     scene.add(passagePieton(k * ANNEAUX[0], 0, 3.2, 'z'))
+  }
+
+  // Past the boulevard: a row of plane trees on the verge, then trees scattered in the fields.
+  const verge = BORD_VILLE + 1.6
+  const n = Math.round((2 * verge) / 4.6)
+  for (let i = 0; i <= n; i++) {
+    const t = -verge + (2 * verge * i) / n
+    const cotes = i === 0 || i === n ? [[t, -verge], [t, verge]] : [[t, -verge], [t, verge], [-verge, t], [verge, t]]
+    for (const [x, z] of cotes) scene.add(a(arbre(0, 0, 1.05 + hasard() * 0.2, Math.floor(hasard() * 3)), x, 0, z))
+  }
+  for (let i = 0; i < 70; i++) {
+    const angle = hasard() * Math.PI * 2
+    const r = BORD_VILLE + 4 + hasard() * 22
+    const x = Math.cos(angle) * r
+    const z = Math.sin(angle) * r
+    if (Math.max(Math.abs(x), Math.abs(z)) < BORD_VILLE + 4) continue
+    scene.add(a(arbre(0, 0, 0.9 + hasard() * 0.45, Math.floor(hasard() * 3)), x, 0, z))
   }
 
   // The square.
@@ -182,6 +228,16 @@ export function construireVille(scene, { ajoutes = [] } = {}) {
   poser('salle_des_fetes', salleDesFetes(), { dx: -0.4, rot: Math.PI / 2, echelle: 0.85 })
   poser('fac', fac(), { dz: -0.5, echelle: 0.85 })
   poser('theatre', theatre(), { dx: -0.3, rot: Math.PI / 2, echelle: 0.85 })
+  poser('gare', gare(), { echelle: 0.92 })
+  poser('restaurant', restaurant(), { rot: Math.PI / 2, echelle: 0.9 })
+  poser('bibliotheque', bibliotheque(), { echelle: 0.9 })
+  poser('ecole', ecole(), { echelle: 0.92 })
+  poser('cabinet', cabinet(), { echelle: 0.95 })
+  poser('banque', banque(), { echelle: 0.9 })
+  poser('musee', musee(), { rot: Math.PI / 2, echelle: 0.9 })
+  poser('studio_tv', studioTv(), { echelle: 0.92 })
+  poser('stade', stade())
+  poser('auditorium', auditorium(), { rot: Math.PI / 2, echelle: 0.9 })
 
   // The park: lawn, trees, the bandstand and the crate.
   const [px, pz] = position('parc')
@@ -216,13 +272,20 @@ export function construireVille(scene, { ajoutes = [] } = {}) {
   scene.add(voiture(-CB[1] + 1.2, ANNEAUX[0] - 0.55, 0, '#f2c14e'))
   scene.add(voiture(CB[2] - 1.0, -ANNEAUX[1] + 0.55, 0, '#86c06a'))
   scene.add(voiture(-ANNEAUX[1] + 0.55, CB[2] - 2.0, Math.PI / 2, '#e85d4a'))
+  scene.add(voiture(-8.0, ANNEAUX[2] - 0.55, 0, '#7fb3e8'))
+  scene.add(voiture(ANNEAUX[3] - 0.55, -6.0, -Math.PI / 2, '#f2c14e'))
+  scene.add(voiture(-20.0, -ANNEAUX[4] + 0.55, 0, '#e8705a'))
 
-  // Every free block is a street of ordinary buildings, muted so the places stand out, or now and
-  // then a garden.
+  // Every free block of the first three rings is a street of ordinary buildings, muted so the
+  // places stand out, or now and then a garden. The fourth ring is lower: houses and gardens.
   const couleurs = ['#efe8dc', '#ece6de', '#e4e8ee', '#eee4dc', '#e6ebe0']
   const portes = ['#8fa3c4', '#9aa8bf', '#b3a596']
   for (const [bx, bz] of libres) {
     const cx = centre(bx), cz = centre(bz), lx = taille(bx), lz = taille(bz)
+    if (Math.max(Math.abs(bx), Math.abs(bz)) === RANGS) {
+      scene.add(quartierCalme(cx, cz, lx, lz))
+      continue
+    }
     if (hasard() < 0.18) {
       scene.add(a(boite(lx - 0.4, 0.06, lz - 0.4, 0.3, C.herbe), cx, 0.2, cz))
       for (let i = 0; i < 4; i++) scene.add(a(arbre(0, 0, 0.9 + hasard() * 0.3, Math.floor(hasard() * 3)), cx - lx / 3 + hasard() * (lx * 2 / 3), 0.2, cz - lz / 3 + hasard() * (lz * 2 / 3)))

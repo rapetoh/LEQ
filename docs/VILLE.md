@@ -150,15 +150,24 @@ The simulator's recogniser does not run, so this is verified on a phone only.
 ## The 3D city
 
 `packages/ville` holds the whole world as code: the kit (rounded boxes, cylinders, materials), the
-characters (`personnage(o)`, with walk, talk, expressions, gestures), the twelve buildings and a
-settings-built shop (`lieuKit`), the interiors, and the runtime that draws them. three.js r0.180.
+characters (`personnage(o)`, with walk, talk, expressions, gestures), the twenty-two buildings,
+the low houses of the outer ring and a settings-built shop (`lieuKit`), the interiors, and the
+runtime that draws them. three.js r0.180.
 
 - **On the phone it runs in a web view** (react-native-webview, WKWebView), loaded from one HTML
   page bundled by esbuild. Measured on Roch's iPhone 15 on 2026-11-01: the city built for the phone
   draws 57 images per second (p95 21 ms); drawn through expo-gl it peaked at 30 with 1 GB of
   memory. Built for the phone means: one rounded segment per box corner and ten-sided circles,
-  building shadows drawn once (`shadowMap.autoUpdate = false`), a round shadow under each walker,
-  pixel ratio 2, static meshes merged by material.
+  building shadows drawn only when the view reaches a part of the town they do not cover
+  (`shadowMap.autoUpdate = false`), a round shadow under each walker, pixel ratio 2, static
+  meshes merged by block and by material family, their colours on the vertices.
+- **The map grew on 2026-11-05** from 7 × 7 to 9 × 9 blocks: ten more places on the second and
+  third rings, a fourth ring of low houses and gardens, fields past the outer boulevard, nineteen
+  hosts and fifteen walkers. Each character on the map is merged group by group (what blinks,
+  talks or frowns, and the arms, stay apart) and leaves out its small parts when the whole town is
+  on screen. In headless Chrome on a Mac, the same measure before and after: 572 draws instead of
+  902 in the neighbourhood view and 736 instead of 1485 for the whole town, 1.8 ms an image
+  instead of 1.9 to 2.2, 272 000 triangles instead of 254 000. The phone is still to be measured.
 - **In the admin the same code runs in the browser**, so what Rebecca previews is what phones draw.
 - The page and the app talk through messages (`packages/ville/src/protocole.ts`): the app sends
   the scene, the actors' moves and the labels (every label a person reads comes from `fr.ts` or

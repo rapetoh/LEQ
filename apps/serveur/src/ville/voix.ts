@@ -15,11 +15,13 @@ const CONSIGNE =
   "Voix française naturelle, à l'oral, débit de conversation, comme quelqu'un qui parle à une personne en face de lui. Pas de ton de présentateur, pas d'emphase finale."
 
 /**
- * « Le ton juste » plays one sentence in several deliveries that must not sound alike: the
- * conversational default would flatten them (measured 2026-11-05: a « shouted, fast » and a
- * « low, slow » version came out within 1 dB and 5 Hz of each other). A tone gets a direction of
- * its own, which asks for the difference to be heard.
+ * « Le ton juste » plays one sentence in several deliveries that must not sound alike. Measured on
+ * 2026-11-05 with the same French line: the current `gpt-4o-mini-tts` barely follows a direction
+ * (« shout, very fast » came out at 5.7 s and 110 Hz against 6.3 s and 115 Hz unprompted), its
+ * 2025-03-20 snapshot does (2.8 s and 213 Hz). A tone gets that snapshot and an actor's direction.
  */
+const MODELE_JEU = 'gpt-4o-mini-tts-2025-03-20'
+
 const JEU =
   'You are a voice actor. Say the French line exactly as written, with the delivery described below. Commit to it fully and exaggerate rather than soften: loudness, pitch, speed and pauses must clearly match the description, so a listener can tell this reading apart from any other reading of the same words. Delivery: '
 
@@ -34,7 +36,7 @@ export async function synthetiser(
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      model: 'gpt-4o-mini-tts',
+      model: ton ? MODELE_JEU : 'gpt-4o-mini-tts',
       voice: preset,
       input: texte,
       response_format: 'mp3',
@@ -46,8 +48,8 @@ export async function synthetiser(
 }
 
 export function cheminVoix(preset: string, texte: string, ton?: string): string {
-  // `jeu` names the direction above: the flat readings made before it are not reused.
-  const cle = ton ? `jeu|${preset}|${ton}|${texte}` : `${preset}|${texte}`
+  // `jeu2` names the direction and the model above: the flat readings made before are not reused.
+  const cle = ton ? `jeu2|${preset}|${ton}|${texte}` : `${preset}|${texte}`
   return `${createHash('sha256').update(cle).digest('hex').slice(0, 40)}.mp3`
 }
 

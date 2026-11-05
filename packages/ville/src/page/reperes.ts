@@ -78,7 +78,11 @@ export class Reperes {
   placer(camera: THREE.Camera, largeur: number, hauteur: number, echelle: number): void {
     for (const [cle, el] of this.elements) {
       const ancre = this.ancres.get(cle)
-      if (!ancre) continue
+      // A place this page does not build yet (published before the next app build): no marker.
+      if (!ancre) {
+        el.style.display = 'none'
+        continue
+      }
       this.projete.copy(ancre).project(camera)
       const x = ((this.projete.x + 1) / 2) * largeur
       const y = ((1 - this.projete.y) / 2) * hauteur

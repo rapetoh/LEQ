@@ -135,7 +135,9 @@ export function EtapeCouper({ etape, ctx, surFin }: PropsEtape<'couper'>) {
     <Feuille bas={ctx.bas} style={{ maxHeight: Math.round(height * 0.76) }}>
       <ScrollView contentContainerStyle={styles.defile} showsVerticalScrollIndicator={false}>
         {etape.passages.length > 1 ? (
-          <Surtitre>{t('ville.scene.etape', { i: passage + 1, n: etape.passages.length })}</Surtitre>
+          <Surtitre>
+            {t('ville.scene.etape', { i: passage + 1, n: etape.passages.length })}
+          </Surtitre>
         ) : null}
         <TitreFeuille>{etape.consigne}</TitreFeuille>
         <Texte faible>{t('ville.couper.consigne')}</Texte>
@@ -195,7 +197,10 @@ export function EtapeReflexe({ etape, ctx, surFin }: PropsEtape<'reflexe'>) {
   const c = etape.cartes[carte]
   // The right answer sits on the left or the right at random, card by card.
   const ordres = useMemo(
-    () => etape.cartes.map((_, i) => ((graine + i * 7) % 2 === 0 ? ['bonne', 'mauvaise'] : ['mauvaise', 'bonne'])),
+    () =>
+      etape.cartes.map((_, i) =>
+        (graine + i * 7) % 2 === 0 ? ['bonne', 'mauvaise'] : ['mauvaise', 'bonne'],
+      ),
     [etape.cartes, graine],
   )
 
@@ -211,7 +216,8 @@ export function EtapeReflexe({ etape, ctx, surFin }: PropsEtape<'reflexe'>) {
     ]
     if (v.ratees > 0)
       lignes.push({
-        texte: v.ratees === 1 ? t('ville.reflexe.uneRatee') : t('ville.reflexe.ratees', { n: v.ratees }),
+        texte:
+          v.ratees === 1 ? t('ville.reflexe.uneRatee') : t('ville.reflexe.ratees', { n: v.ratees }),
         ok: false,
       })
     surFin({
@@ -272,7 +278,9 @@ export function EtapeReflexe({ etape, ctx, surFin }: PropsEtape<'reflexe'>) {
       <Feuille bas={ctx.bas}>
         <TitreFeuille>{etape.consigne}</TitreFeuille>
         <Objectifs>
-          <Objectif genre="temps">{t('ville.reflexe.temps', { n: nombreEntier(Math.round(secondes)) })}</Objectif>
+          <Objectif genre="temps">
+            {t('ville.reflexe.temps', { n: nombreEntier(Math.round(secondes)) })}
+          </Objectif>
           <Objectif genre="cible">
             {tNombre(
               Math.min(etape.minimum, etape.cartes.length),
@@ -298,7 +306,10 @@ export function EtapeReflexe({ etape, ctx, surFin }: PropsEtape<'reflexe'>) {
           </Animated.Text>
         ) : null}
       </View>
-      <Jauge valeur={reste / secondes} couleur={reste < secondes * 0.3 ? couleurs.roseSurNuit : couleurs.or} />
+      <Jauge
+        valeur={reste / secondes}
+        couleur={reste < secondes * 0.3 ? couleurs.roseSurNuit : couleurs.or}
+      />
       <Animated.View key={carte} entering={FadeInDown.duration(160)} style={styles.carteReflexe}>
         <Text style={styles.situation}>{c.situation}</Text>
       </Animated.View>
@@ -307,7 +318,13 @@ export function EtapeReflexe({ etape, ctx, surFin }: PropsEtape<'reflexe'>) {
           const juste = genre === 'bonne'
           const texte = juste ? c.bonne : c.mauvaise
           const etat =
-            phase !== 'retour' ? 'libre' : juste ? 'juste' : dernier === false ? 'fausse' : 'eteinte'
+            phase !== 'retour'
+              ? 'libre'
+              : juste
+                ? 'juste'
+                : dernier === false
+                  ? 'fausse'
+                  : 'eteinte'
           return (
             <Pressable
               key={genre}
@@ -368,7 +385,8 @@ export function EtapePauses({ etape, ctx, surFin }: PropsEtape<'pauses'>) {
     ]
     if (v.enTrop > 0)
       lignes.push({
-        texte: v.enTrop === 1 ? t('ville.pauses.uneEnTrop') : t('ville.pauses.enTrop', { n: v.enTrop }),
+        texte:
+          v.enTrop === 1 ? t('ville.pauses.uneEnTrop') : t('ville.pauses.enTrop', { n: v.enTrop }),
         ok: false,
       })
     surFin({
@@ -429,7 +447,12 @@ export function EtapePauses({ etape, ctx, surFin }: PropsEtape<'pauses'>) {
       {revele ? (
         <Bouton libelle={t('ville.scene.continuer')} onPress={continuer} relief />
       ) : (
-        <Bouton libelle={t('ville.scene.valider')} onPress={valider} desactive={posees.length === 0} relief />
+        <Bouton
+          libelle={t('ville.scene.valider')}
+          onPress={valider}
+          desactive={posees.length === 0}
+          relief
+        />
       )}
     </Feuille>
   )
@@ -448,7 +471,8 @@ export function EtapeMemoire({ etape, ctx, surFin }: PropsEtape<'memoire'>) {
   const [refus, setRefus] = useState({ cle: -1, n: 0 })
   // The points by index, then the decoys after them.
   const cartes = useMemo(
-    () => melanger([...etape.points.map((_, i) => i), ...etape.leurres.map((_, i) => 100 + i)], graine),
+    () =>
+      melanger([...etape.points.map((_, i) => i), ...etape.leurres.map((_, i) => 100 + i)], graine),
     [etape.points, etape.leurres, graine],
   )
   const texteDe = (k: number) => (k >= 100 ? etape.leurres[k - 100]! : etape.points[k]!)
@@ -510,8 +534,12 @@ export function EtapeMemoire({ etape, ctx, surFin }: PropsEtape<'memoire'>) {
       <Feuille bas={ctx.bas}>
         <TitreFeuille>{etape.consigne}</TitreFeuille>
         <Objectifs>
-          <Objectif genre="temps">{`${t('ville.memoire.lis')} · ${nombreEntier(secondes)} s`}</Objectif>
-          <Objectif genre="cible">{t('ville.memoire.rappel')}</Objectif>
+          <Objectif genre="temps">
+            {t('ville.memoire.temps', { n: nombreEntier(secondes) })}
+          </Objectif>
+          <Objectif genre="cible">
+            {t('ville.memoire.points', { n: etape.points.length, intrus: etape.leurres.length })}
+          </Objectif>
         </Objectifs>
         <Bouton libelle={t('ville.scene.jeCommence')} onPress={() => setPhase('lecture')} relief />
       </Feuille>
@@ -547,7 +575,12 @@ export function EtapeMemoire({ etape, ctx, surFin }: PropsEtape<'memoire'>) {
         {places.length > 0 ? (
           <View style={styles.ordre}>
             {places.map((k, rang) => (
-              <Animated.View key={k} entering={FadeInDown.duration(200)} layout={LinearTransition} style={styles.placeOk}>
+              <Animated.View
+                key={k}
+                entering={FadeInDown.duration(200)}
+                layout={LinearTransition}
+                style={styles.placeOk}
+              >
                 <Text style={styles.placeNumero}>{rang + 1}</Text>
                 <Text style={styles.placeTexte}>{texteDe(k)}</Text>
               </Animated.View>
@@ -578,7 +611,14 @@ export function EtapeMemoire({ etape, ctx, surFin }: PropsEtape<'memoire'>) {
 
 export function EtapeTri({ etape, ctx, surFin }: PropsEtape<'tri'>) {
   const graine = useGraine()
-  const ordre = useMemo(() => melanger(etape.elements.map((_, i) => i), graine), [etape.elements, graine])
+  const ordre = useMemo(
+    () =>
+      melanger(
+        etape.elements.map((_, i) => i),
+        graine,
+      ),
+    [etape.elements, graine],
+  )
   const [n, setN] = useState(0)
   const [erreurs, setErreurs] = useState(0)
   const [retour, setRetour] = useState<{ juste: boolean; choisie: string } | null>(null)
@@ -679,13 +719,23 @@ export function EtapeTri({ etape, ctx, surFin }: PropsEtape<'tri'>) {
 const styles = StyleSheet.create({
   defile: { gap: espaces.s, paddingBottom: espaces.s },
   ligneHaut: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  etiquette: { fontFamily: polices.extraBold, fontSize: 11, letterSpacing: 1.2, color: couleurs.or },
+  etiquette: {
+    fontFamily: polices.extraBold,
+    fontSize: 11,
+    letterSpacing: 1.2,
+    color: couleurs.or,
+  },
   passage: {
     borderRadius: rayons.l,
     backgroundColor: 'rgba(255, 255, 255, 0.05)',
     padding: espaces.m,
   },
-  passageTexte: { fontFamily: polices.semiBold, fontSize: 18, lineHeight: 30, color: couleurs.blanc },
+  passageTexte: {
+    fontFamily: polices.semiBold,
+    fontSize: 18,
+    lineHeight: 30,
+    color: couleurs.blanc,
+  },
   segment: { color: couleurs.blanc },
   segmentRetire: { color: couleurs.encre2, textDecorationLine: 'line-through' },
   segmentBienRetire: { color: couleurs.vertSurNuit, textDecorationLine: 'line-through' },
@@ -714,7 +764,10 @@ const styles = StyleSheet.create({
   },
   reponsePressee: { backgroundColor: 'rgba(255, 189, 89, 0.18)', borderColor: couleurs.or },
   reponseJuste: { borderColor: couleurs.vertSurNuit, backgroundColor: couleurs.vertSurNuitFond },
-  reponseFausse: { borderColor: couleurs.orangeSurNuit, backgroundColor: couleurs.orangeSurNuitFond },
+  reponseFausse: {
+    borderColor: couleurs.orangeSurNuit,
+    backgroundColor: couleurs.orangeSurNuitFond,
+  },
   reponseEteinte: { opacity: 0.45 },
   reponseTexte: { ...typographie.corpsFort, fontSize: 15.5, lineHeight: 21, color: couleurs.blanc },
   motPause: { color: couleurs.blanc },
@@ -722,7 +775,12 @@ const styles = StyleSheet.create({
   barreJuste: { color: couleurs.vertSurNuit },
   barreFausse: { color: couleurs.roseSurNuit },
   barreManquee: { color: couleurs.orangeSurNuit },
-  chrono: { fontFamily: polices.extraBold, fontSize: 16, color: couleurs.blanc, fontVariant: ['tabular-nums'] },
+  chrono: {
+    fontFamily: polices.extraBold,
+    fontSize: 16,
+    color: couleurs.blanc,
+    fontVariant: ['tabular-nums'],
+  },
   options: { gap: espaces.xs },
   option: {
     borderRadius: rayons.l,
@@ -743,7 +801,13 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   pointNumero: { fontFamily: polices.extraBold, fontSize: 16, color: couleurs.or, width: 18 },
-  pointTexte: { ...typographie.corpsFort, fontSize: 15, lineHeight: 21, color: couleurs.blanc, flex: 1 },
+  pointTexte: {
+    ...typographie.corpsFort,
+    fontSize: 15,
+    lineHeight: 21,
+    color: couleurs.blanc,
+    flex: 1,
+  },
   ordre: { gap: 6 },
   placeOk: {
     flexDirection: 'row',
@@ -753,8 +817,19 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 9,
   },
-  placeNumero: { fontFamily: polices.extraBold, fontSize: 15, color: couleurs.vertSurNuit, width: 16 },
-  placeTexte: { ...typographie.petit, fontSize: 14, lineHeight: 19, color: couleurs.blanc, flex: 1 },
+  placeNumero: {
+    fontFamily: polices.extraBold,
+    fontSize: 15,
+    color: couleurs.vertSurNuit,
+    width: 16,
+  },
+  placeTexte: {
+    ...typographie.petit,
+    fontSize: 14,
+    lineHeight: 19,
+    color: couleurs.blanc,
+    flex: 1,
+  },
   carteTri: {
     borderRadius: rayons.xl,
     backgroundColor: couleurs.blanc,
@@ -774,5 +849,10 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     alignItems: 'center',
   },
-  categorieTexte: { fontFamily: polices.extraBold, fontSize: 15, color: couleurs.blanc, textAlign: 'center' },
+  categorieTexte: {
+    fontFamily: polices.extraBold,
+    fontSize: 15,
+    color: couleurs.blanc,
+    textAlign: 'center',
+  },
 })

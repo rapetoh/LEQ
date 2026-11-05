@@ -1445,9 +1445,9 @@ export const fr = {
       uneEnTrop: '1 pause en trop',
     },
     memoire: {
-      lis: 'Lis ton plan',
+      temps: '{{n}} s pour lire',
+      points: '{{n}} points, {{intrus}} intrus',
       rappel: "Touche les points dans l'ordre",
-      plan: 'Ton plan',
     },
     tri: {
       progression: '{{i}} sur {{n}}',
