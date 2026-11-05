@@ -39,6 +39,7 @@ import {
   Surtitre,
   Texte,
   TitreFeuille,
+  useCadrageDistribution,
   type LigneBilan,
   type PropsEtape,
 } from './commun'
@@ -68,6 +69,7 @@ function Secousse({ declencheur, children }: { declencheur: number; children: Re
 // ── Va à l'essentiel ──────────────────────────────────────────────────────────────────────
 
 export function EtapeCouper({ etape, ctx, surFin }: PropsEtape<'couper'>) {
+  useCadrageDistribution(ctx)
   const { height } = useWindowDimensions()
   const [passage, setPassage] = useState(0)
   const [retires, setRetires] = useState<number[][]>(() => etape.passages.map(() => []))
@@ -140,7 +142,6 @@ export function EtapeCouper({ etape, ctx, surFin }: PropsEtape<'couper'>) {
           </Surtitre>
         ) : null}
         <TitreFeuille>{etape.consigne}</TitreFeuille>
-        <Texte faible>{t('ville.couper.consigne')}</Texte>
         <Animated.View key={passage} entering={FadeInDown.duration(220)} style={styles.passage}>
           <Text style={styles.passageTexte}>
             {p.segments.map((seg, k) => {
@@ -176,7 +177,12 @@ export function EtapeCouper({ etape, ctx, surFin }: PropsEtape<'couper'>) {
       {revele ? (
         <Bouton libelle={t('ville.scene.continuer')} onPress={continuer} relief />
       ) : (
-        <Bouton libelle={t('ville.scene.valider')} onPress={valider} relief />
+        <Bouton
+          libelle={mesRetires.length === 0 ? t('ville.couper.aToucher') : t('ville.scene.valider')}
+          onPress={valider}
+          desactive={mesRetires.length === 0}
+          relief
+        />
       )}
     </Feuille>
   )
@@ -185,6 +191,7 @@ export function EtapeCouper({ etape, ctx, surFin }: PropsEtape<'couper'>) {
 // ── Du tac au tac ─────────────────────────────────────────────────────────────────────────
 
 export function EtapeReflexe({ etape, ctx, surFin }: PropsEtape<'reflexe'>) {
+  useCadrageDistribution(ctx)
   const graine = useGraine()
   const secondes = secondesReflexe(etape, ctx.rang)
   const [phase, setPhase] = useState<'brief' | 'jeu' | 'retour'>('brief')
@@ -355,6 +362,7 @@ export function EtapeReflexe({ etape, ctx, surFin }: PropsEtape<'reflexe'>) {
 // ── Place les pauses ──────────────────────────────────────────────────────────────────────
 
 export function EtapePauses({ etape, ctx, surFin }: PropsEtape<'pauses'>) {
+  useCadrageDistribution(ctx)
   const { height } = useWindowDimensions()
   const { mots, marques } = useMemo(() => decouperPauses(etape.texte), [etape.texte])
   const [posees, setPosees] = useState<number[]>([])
@@ -404,7 +412,6 @@ export function EtapePauses({ etape, ctx, surFin }: PropsEtape<'pauses'>) {
     <Feuille bas={ctx.bas} style={{ maxHeight: Math.round(height * 0.76) }}>
       <ScrollView contentContainerStyle={styles.defile} showsVerticalScrollIndicator={false}>
         <TitreFeuille>{etape.consigne}</TitreFeuille>
-        <Texte faible>{t('ville.pauses.consigne')}</Texte>
         <Text style={styles.passageTexte}>
           {mots.map((mot, i) => {
             const posee = posees.includes(i)
@@ -443,12 +450,19 @@ export function EtapePauses({ etape, ctx, surFin }: PropsEtape<'pauses'>) {
             )
           })}
         </Text>
+        {revele ? (
+          <Animated.View entering={FadeIn.duration(200)} style={styles.legende}>
+            <Legende couleur={couleurs.vertSurNuit} texte={t('ville.pauses.bienPlacee')} />
+            <Legende couleur={couleurs.orangeSurNuit} texte={t('ville.pauses.oubliee')} />
+            <Legende couleur={couleurs.roseSurNuit} texte={t('ville.pauses.enTropCourt')} />
+          </Animated.View>
+        ) : null}
       </ScrollView>
       {revele ? (
         <Bouton libelle={t('ville.scene.continuer')} onPress={continuer} relief />
       ) : (
         <Bouton
-          libelle={t('ville.scene.valider')}
+          libelle={posees.length === 0 ? t('ville.pauses.aToucher') : t('ville.scene.valider')}
           onPress={valider}
           desactive={posees.length === 0}
           relief
@@ -458,9 +472,19 @@ export function EtapePauses({ etape, ctx, surFin }: PropsEtape<'pauses'>) {
   )
 }
 
+function Legende({ couleur, texte }: { couleur: string; texte: string }) {
+  return (
+    <View style={styles.legendeElement}>
+      <View style={[styles.legendePastille, { backgroundColor: couleur }]} />
+      <Text style={styles.legendeTexte}>{texte}</Text>
+    </View>
+  )
+}
+
 // ── Sans notes ────────────────────────────────────────────────────────────────────────────
 
 export function EtapeMemoire({ etape, ctx, surFin }: PropsEtape<'memoire'>) {
+  useCadrageDistribution(ctx)
   const { height } = useWindowDimensions()
   const graine = useGraine()
   const secondes = secondesMemoire(etape, ctx.rang)
@@ -610,6 +634,7 @@ export function EtapeMemoire({ etape, ctx, surFin }: PropsEtape<'memoire'>) {
 // ── Trie les idées ────────────────────────────────────────────────────────────────────────
 
 export function EtapeTri({ etape, ctx, surFin }: PropsEtape<'tri'>) {
+  useCadrageDistribution(ctx)
   const graine = useGraine()
   const ordre = useMemo(
     () =>
@@ -775,6 +800,10 @@ const styles = StyleSheet.create({
   barreJuste: { color: couleurs.vertSurNuit },
   barreFausse: { color: couleurs.roseSurNuit },
   barreManquee: { color: couleurs.orangeSurNuit },
+  legende: { flexDirection: 'row', flexWrap: 'wrap', gap: espaces.m, paddingTop: espaces.xs },
+  legendeElement: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  legendePastille: { width: 10, height: 10, borderRadius: 5 },
+  legendeTexte: { fontFamily: polices.bold, fontSize: 13, color: couleurs.encre3 },
   chrono: {
     fontFamily: polices.extraBold,
     fontSize: 16,

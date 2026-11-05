@@ -1407,7 +1407,7 @@ export const fr = {
       regarde: 'Regarde bien',
     },
     couper: {
-      consigne: 'Touche ce qui ne sert à rien, puis valide',
+      aToucher: 'Touche les morceaux en trop',
       reste: 'Ce qui reste',
       retires: '{{n}} morceaux superflus retirés sur {{total}}',
       retire: '{{n}} morceau superflu retiré sur {{total}}',
@@ -1438,7 +1438,10 @@ export const fr = {
       lue: '{{n}} salle lue sur {{total}}',
     },
     pauses: {
-      consigne: 'Touche le mot après lequel tu respires',
+      aToucher: 'Touche le mot avant chaque pause',
+      bienPlacee: 'Bien placée',
+      oubliee: 'Oubliée',
+      enTropCourt: 'En trop',
       trouvees: '{{n}} pauses sur {{total}} bien placées',
       trouvee: '{{n}} pause sur {{total}} bien placée',
       enTrop: '{{n}} pauses en trop',

@@ -284,9 +284,15 @@ export class DecorVivant {
    * a panel and below a header, whatever the view.
    */
   private marges = { haut: 0.12, bas: 0.42 }
-  /** The vertical shift drawn now, and the one it glides to when a panel grows or shrinks. */
+  /**
+   * The vertical shift and the zoom drawn now, and the ones they glide to when a panel grows or
+   * shrinks. The views are framed for the default band (0.46 of the screen); a thinner band
+   * widens the view, so the subject still fits above a tall panel instead of being cropped.
+   */
   private decalage: number | null = null
   private decalageVise = 0
+  private zoom: number | null = null
+  private zoomVise = 1
 
   /** `immediat` for a decor that just appeared: no glide from the default band. */
   definirMarges(haut: number, bas: number, immediat = false): void {
@@ -294,29 +300,41 @@ export class DecorVivant {
       haut: THREE.MathUtils.clamp(haut, 0, 0.5),
       bas: THREE.MathUtils.clamp(bas, 0, 0.8),
     }
-    if (immediat) this.decalage = null
+    if (immediat) {
+      this.decalage = null
+      this.zoom = null
+    }
     this.projeter()
   }
 
   /** The projection, with the vertical shift of the free band. */
   private projeter(): void {
-    this.camera.updateProjectionMatrix()
     const milieu = (this.marges.haut + (1 - this.marges.bas)) / 2
+    const bande = 1 - this.marges.haut - this.marges.bas
     // A point on the view's axis lands at NDC y = -elements[9]: put it at the band's middle.
     this.decalageVise = -(1 - 2 * milieu)
+    this.zoomVise = THREE.MathUtils.clamp(bande / 0.46, 0.4, 1)
     if (this.decalage === null) this.decalage = this.decalageVise
+    if (this.zoom === null) this.zoom = this.zoomVise
     this.appliquerDecalage()
   }
 
   private appliquerDecalage(): void {
+    this.camera.zoom = this.zoom ?? this.zoomVise
+    this.camera.updateProjectionMatrix()
     this.camera.projectionMatrix.elements[9] = this.decalage ?? this.decalageVise
     this.camera.projectionMatrixInverse.copy(this.camera.projectionMatrix).invert()
   }
 
   avancer(t: number, dt: number): void {
     for (const a of this.acteurs.values()) a.avancer(t, dt)
-    if (this.decalage !== null && Math.abs(this.decalage - this.decalageVise) > 1e-4) {
-      this.decalage += (this.decalageVise - this.decalage) * (1 - Math.exp(-dt * 7))
+    const glisse = 1 - Math.exp(-dt * 7)
+    const ecartDecalage =
+      this.decalage !== null && Math.abs(this.decalage - this.decalageVise) > 1e-4
+    const ecartZoom = this.zoom !== null && Math.abs(this.zoom - this.zoomVise) > 1e-4
+    if (ecartDecalage || ecartZoom) {
+      if (this.decalage !== null) this.decalage += (this.decalageVise - this.decalage) * glisse
+      if (this.zoom !== null) this.zoom += (this.zoomVise - this.zoom) * glisse
       this.appliquerDecalage()
     }
     if (this.transition < 1 && this.depart) {

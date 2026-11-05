@@ -2047,7 +2047,12 @@ bouge, il a l'impression de ne pas parler ; la ville est trop petite.
   enregistrés, carrière avancée), « Du tac au tac » gagné et perdu. Corrigé en route : la feuille
   cachait le sujet de la caméra (chaque feuille donne maintenant sa hauteur au décor), la vue
   « adverse » visait au-dessus de Rétor, la vue large de « Chez toi » coupait le bureau, le public
-  de « Lis la salle » disparaissait sur le résultat, « Pas cette personne » restait affiché.
+  de « Lis la salle » disparaissait sur le résultat, « Pas cette personne » restait affiché. Puis
+  « Va à l'essentiel », « Le ton juste » (gagné), « Place les pauses » joués : l'action passe sur
+  le bouton tant que rien n'est touché au lieu d'une ligne qui répétait la consigne, une légende
+  dit les trois couleurs des pauses, une feuille haute élargit la vue, et les jeux à lire (couper,
+  pauses, mémoire, tri, tac au tac) cadrent les personnages de la scène au lieu d'une vue dessinée
+  pour un écran large.
 
 ## Next
 

@@ -100,6 +100,18 @@ export function cadrer(ctx: ContexteScene, ...preferences: string[]): void {
 }
 
 /**
+ * For a step read on a tall sheet (a text to cut, a plan, ideas to sort): the camera frames the
+ * scene's cast together, from above, whatever views the decor was drawn with.
+ */
+export function useCadrageDistribution(ctx: ContexteScene): void {
+  const { envoyer, decor } = ctx
+  useEffect(() => {
+    const places = decor.distribution.map((d) => d.place)
+    if (places.length > 0) envoyer({ type: 'cadrerSur', places })
+  }, [envoyer, decor])
+}
+
+/**
  * For a spoken step: the first of these views the decor has; when only the wide one would do,
  * the view the scene's author chose (a decor's own speaking view: the station's microphone, the
  * doctor's desk), then the wide one.
