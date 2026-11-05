@@ -71,8 +71,13 @@ export interface ContexteScene {
   vues: readonly string[]
   /** Asks the person whether to go on in a noisy room. */
   bruit: () => Promise<boolean>
+  /** Who hears a tap on someone in the decor (the decor then takes taps); null stops it. */
+  surToucher: (f: ((cle: string, place: string) => void) | null) => void
+  /** Puts the scene's own decor and cast back. */
+  remonter: () => void
   haut: number
   bas: number
+  hauteur: number
 }
 
 export interface PropsEtape<M extends Mecanique> {
@@ -87,6 +92,19 @@ export interface PropsEtape<M extends Mecanique> {
 export function cadrer(ctx: ContexteScene, ...preferences: string[]): void {
   const vue = preferences.find((v) => ctx.vues.includes(v))
   if (vue) ctx.plateau.camera(vue)
+}
+
+/** A stable shuffle that never leaves the list in its own order. */
+export function melanger<T>(liste: readonly T[], graine: number): T[] {
+  const copie = liste.map((x, i) => ({ x, i }))
+  let s = graine
+  for (let i = copie.length - 1; i > 0; i -= 1) {
+    s = (s * 9301 + 49297) % 233280
+    const j = Math.floor((s / 233280) * (i + 1))
+    ;[copie[i], copie[j]] = [copie[j]!, copie[i]!]
+  }
+  if (copie.length > 1 && copie.every((c, k) => c.i === k)) copie.push(copie.shift()!)
+  return copie.map((c) => c.x)
 }
 
 /** Minutes and seconds left: « 1:05 ». */
@@ -316,6 +334,55 @@ export function Jauge({ valeur, couleur = couleurs.or }: { valeur: number; coule
   )
 }
 
+/** The voice's loudness for a meter, 0 to 1, from the listening's dBFS. */
+export function niveauVoix(niveauDb: number): number {
+  return Math.max(0, Math.min(1, (niveauDb + 55) / 40))
+}
+
+/**
+ * What tells the person they are heard, the instant they speak: a microphone whose halo breathes
+ * with the voice, and their last words as the phone recognises them.
+ */
+export function RetourVoix({
+  niveau,
+  parle,
+  texte,
+  invite,
+}: {
+  niveau: number
+  parle: boolean
+  texte: string
+  /** Said while nothing is heard yet (« À toi »). */
+  invite?: string
+}) {
+  const halo = useSharedValue(0)
+  useEffect(() => {
+    halo.set(withTiming(parle ? niveau : 0, { duration: 90 }))
+  }, [halo, niveau, parle])
+  const styleHalo = useAnimatedStyle(() => ({
+    transform: [{ scale: 1 + halo.get() * 0.9 }],
+    opacity: 0.25 + halo.get() * 0.55,
+  }))
+  const vide = texte.trim() === ''
+  return (
+    <View style={styles.retour} pointerEvents="none">
+      <View style={styles.retourMicro}>
+        <Animated.View style={[styles.retourHalo, styleHalo]} />
+        <View style={[styles.retourRond, parle && styles.retourRondActif]}>
+          <Icone sf="mic.fill" material="mic" taille={16} couleur={parle ? couleurs.bleuNuit : couleurs.blanc} />
+        </View>
+      </View>
+      <Text
+        style={[styles.retourTexte, vide && styles.retourInvite]}
+        numberOfLines={2}
+        ellipsizeMode="head"
+      >
+        {vide ? (invite ?? '') : texte}
+      </Text>
+    </View>
+  )
+}
+
 /** A word to say or to avoid, lit once it is said. */
 export function Puce({ texte, etat }: { texte: string; etat: 'attente' | 'fait' | 'alerte' }) {
   return (
@@ -376,6 +443,32 @@ export function BoutonFini({
       <Bouton libelle={t('ville.scene.jaiFini')} onPress={onPress} variante="nuit" />
     </Animated.View>
   )
+}
+
+/**
+ * A character who listens like a person: when the person starts speaking they look at them, and
+ * every few seconds of speech they nod a little. What the person says that counts (a piece, an
+ * answer) gets the stronger reaction, from the step.
+ */
+export class Ecouteur {
+  private parlait = false
+  private depuisHochement = 0
+
+  constructor(
+    private readonly plateau: Plateau,
+    private readonly cle: string,
+  ) {}
+
+  suivre(parle: boolean, dt: number): void {
+    if (parle && !this.parlait) this.plateau.agir(this.cle, { nom: 'regarder', cible: 'toi' })
+    this.parlait = parle
+    if (!parle) return
+    this.depuisHochement += dt
+    if (this.depuisHochement >= 4.5) {
+      this.depuisHochement = 0
+      this.plateau.agir(this.cle, { nom: 'hocher' })
+    }
+  }
 }
 
 // ── The microphone of a spoken step ───────────────────────────────────────────────────────
@@ -612,6 +705,36 @@ const styles = StyleSheet.create({
   puceAlerte: { backgroundColor: 'rgba(255, 45, 85, 0.85)', borderColor: '#FF2D55' },
   puceTexte: { fontFamily: polices.bold, fontSize: 13, color: couleurs.blanc },
   puceTexteFaite: { color: couleurs.bleuNuit },
+  retour: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: espaces.s,
+    backgroundColor: 'rgba(2, 8, 23, 0.72)',
+    borderRadius: rayons.pilule,
+    paddingLeft: 6,
+    paddingRight: espaces.m,
+    paddingVertical: 6,
+    minHeight: 52,
+  },
+  retourMicro: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
+  retourHalo: {
+    position: 'absolute',
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: couleurs.or,
+  },
+  retourRond: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(255, 255, 255, 0.16)',
+  },
+  retourRondActif: { backgroundColor: couleurs.or },
+  retourTexte: { flex: 1, fontFamily: polices.semiBold, fontSize: 15, lineHeight: 20, color: couleurs.blanc },
+  retourInvite: { fontFamily: polices.extraBold, color: couleurs.encre3 },
   vitre: {
     backgroundColor: 'rgba(2, 8, 23, 0.62)',
     borderRadius: rayons.xl,

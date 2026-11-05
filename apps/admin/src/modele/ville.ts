@@ -13,6 +13,7 @@ import {
   type Activite,
   type ApparenceVille,
   type Depassement,
+  type EtapeScene,
   type Ouverture,
   type Scenario,
   type ScenarioRow,
@@ -144,11 +145,127 @@ export function verifierTexte(
 
 // ── Editing a scene ───────────────────────────────────────────────────────────────────────
 
+/** What a text inside a step is, for its label: the advice after a question, a card's situation… */
+export type GenreTexteEtape =
+  | 'conseilQuestion'
+  | 'explicationPassage'
+  | 'situationCarte'
+  | 'pourquoiCarte'
+  | 'questionManche'
+  | 'explicationVersion'
+  | 'explicationManche'
+  | 'explicationElement'
+
+/** A text inside a step she may reword, by its path from the step, with its item numbers. */
+export type TexteEtape = {
+  chemin: string
+  genre: GenreTexteEtape
+  /** The item (and sub-item) it belongs to, counted from 1, for the label. */
+  numeros: readonly number[]
+  valeur: string
+  /** What the phone shows of it; the counter turns red past it. */
+  max: number
+}
+
+/**
+ * The texts of a step worth rewording besides its consigne and conseil: the advice after each
+ * question, the explanations shown after a choice, a card's situation, a round's question. The
+ * answers, the keys and the order of a step are what makes it play, and stay as written.
+ */
+export function textesEtape(etape: EtapeScene): TexteEtape[] {
+  const L = LONGUEURS_SCENARIO
+  switch (etape.mecanique) {
+    case 'repondre':
+      return etape.questions.map((q, j) => ({
+        chemin: `questions.${j}.conseil`,
+        genre: 'conseilQuestion',
+        numeros: [j + 1],
+        valeur: q.conseil,
+        max: L.conseil,
+      }))
+    case 'couper':
+      return etape.passages.map((passage, j) => ({
+        chemin: `passages.${j}.explication`,
+        genre: 'explicationPassage',
+        numeros: [j + 1],
+        valeur: passage.explication,
+        max: L.explication,
+      }))
+    case 'reflexe':
+      return etape.cartes.flatMap((carte, j): TexteEtape[] => [
+        {
+          chemin: `cartes.${j}.situation`,
+          genre: 'situationCarte',
+          numeros: [j + 1],
+          valeur: carte.situation,
+          max: L.situation_carte,
+        },
+        {
+          chemin: `cartes.${j}.pourquoi`,
+          genre: 'pourquoiCarte',
+          numeros: [j + 1],
+          valeur: carte.pourquoi,
+          max: L.explication,
+        },
+      ])
+    case 'ecouter_ton':
+      return etape.manches.flatMap((m, j): TexteEtape[] => [
+        {
+          chemin: `manches.${j}.question`,
+          genre: 'questionManche',
+          numeros: [j + 1],
+          valeur: m.question,
+          max: L.question,
+        },
+        ...m.versions.map((v, k): TexteEtape => ({
+          chemin: `manches.${j}.versions.${k}.explication`,
+          genre: 'explicationVersion',
+          numeros: [j + 1, k + 1],
+          valeur: v.explication,
+          max: L.explication,
+        })),
+      ])
+    case 'lire_salle':
+      return etape.manches.flatMap((m, j): TexteEtape[] => [
+        {
+          chemin: `manches.${j}.question`,
+          genre: 'questionManche',
+          numeros: [j + 1],
+          valeur: m.question,
+          max: L.question,
+        },
+        {
+          chemin: `manches.${j}.explication`,
+          genre: 'explicationManche',
+          numeros: [j + 1],
+          valeur: m.explication,
+          max: L.explication,
+        },
+      ])
+    case 'tri':
+      return etape.elements.flatMap((el, j): TexteEtape[] =>
+        el.explication === undefined
+          ? []
+          : [
+              {
+                chemin: `elements.${j}.explication`,
+                genre: 'explicationElement',
+                numeros: [j + 1],
+                valeur: el.explication,
+                max: L.explication,
+              },
+            ],
+      )
+    default:
+      return []
+  }
+}
+
 export type SaisieScene = {
   titre: string
   accroche: string
   situation: string
-  etapes: Array<{ consigne: string; conseil: string | null; conseilsQuestions: string[] }>
+  etapes: Array<{ consigne: string; conseil: string | null; textes: TexteEtape[] }>
 }
 
 export function saisieDepuisScene(scene: Pick<ScenarioRow, 'titre' | 'contenu'>): SaisieScene {
@@ -159,12 +276,27 @@ export function saisieDepuisScene(scene: Pick<ScenarioRow, 'titre' | 'contenu'>)
     etapes: scene.contenu.etapes.map((e) => ({
       consigne: e.consigne,
       conseil: 'conseil' in e ? e.conseil : null,
-      conseilsQuestions: e.mecanique === 'repondre' ? e.questions.map((q) => q.conseil) : [],
+      textes: textesEtape(e),
     })),
   }
 }
 
-/** The fields of the form, by key: `titre`, `etapes.0.consigne`, `etapes.1.questions.2.conseil`. */
+/** A copy of a step with a new text at a dotted path (`cartes.2.situation`). */
+function avecTexte(etape: unknown, chemin: string, valeur: string): unknown {
+  const copie: unknown = structuredClone(etape)
+  const segments = chemin.split('.')
+  let courant: unknown = copie
+  for (const s of segments.slice(0, -1)) {
+    if (courant === null || typeof courant !== 'object') return copie
+    courant = (courant as Record<string, unknown>)[s]
+  }
+  const fin = segments[segments.length - 1]
+  if (fin !== undefined && courant !== null && typeof courant === 'object')
+    (courant as Record<string, unknown>)[fin] = valeur
+  return copie
+}
+
+/** The fields of the form, by key: `titre`, `etapes.0.consigne`, `etapes.1.cartes.2.situation`. */
 export type ErreursScene = Record<string, { code: ErreurTexte; max: number | null }>
 
 /**
@@ -191,14 +323,15 @@ export function validerSaisieScene(
     const s = saisie.etapes[i]
     if (!s) return etape
     const consigne = lire(`etapes.${i}.consigne`, s.consigne, null)
-    const suite: Record<string, unknown> = { ...etape, consigne }
+    let suite: unknown = { ...etape, consigne }
     if ('conseil' in etape && s.conseil !== null)
-      suite.conseil = lire(`etapes.${i}.conseil`, s.conseil, null)
-    if (etape.mecanique === 'repondre')
-      suite.questions = etape.questions.map((q, j) => ({
-        ...q,
-        conseil: lire(`etapes.${i}.questions.${j}.conseil`, s.conseilsQuestions[j] ?? '', null),
-      }))
+      suite = { ...(suite as object), conseil: lire(`etapes.${i}.conseil`, s.conseil, null) }
+    for (const texte of s.textes)
+      suite = avecTexte(
+        suite,
+        texte.chemin,
+        lire(`etapes.${i}.${texte.chemin}`, texte.valeur, null),
+      )
     return suite
   })
   if (Object.keys(erreurs).length > 0) return { ok: false, erreurs, invalide: false }

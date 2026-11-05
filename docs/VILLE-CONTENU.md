@@ -27,22 +27,22 @@ and `node supabase/contenu/ville/generer.mjs` validates them and writes the data
 
 ## Field lengths (characters)
 
-| Field                                      | Max  | Read where                               |
-| ------------------------------------------ | ---- | ---------------------------------------- |
-| `titre`                                    | 40   | the list of scenarios, the result        |
-| `accroche`                                 | 90   | the scenario's card                      |
-| `situation`                                | 280  | before playing, under the decor          |
-| `consigne`                                 | 110  | above the microphone while playing       |
-| piece `titre`                              | 28   | the dossier's cards                      |
-| piece `fait`                               | 90   | the dossier's cards                      |
-| piece `explication`, option `explication`  | 140  | the result                               |
-| objection `texte`, a character's line      | 160  | a speech bubble                          |
-| question `texte`                           | 120  | a speech bubble                          |
-| an expected element's `description`        | 100  | never shown: read by the judge of phrases |
-| `objectif` (dialoguer)                     | 80   | above the conversation                   |
-| `coulisses`, `reussite` (dialoguer)        | 600  | never shown: read by the character model |
-| `conseil`                                  | 120  | the result, « Une chose à changer »      |
-| `dire.texte`                               | 900  | the prompter, one line at a time; a written text stays near 700, a quoted one (a fable) may run to 900 |
+| Field                                     | Max | Read where                                                                                             |
+| ----------------------------------------- | --- | ------------------------------------------------------------------------------------------------------ |
+| `titre`                                   | 40  | the list of scenarios, the result                                                                      |
+| `accroche`                                | 90  | the scenario's card                                                                                    |
+| `situation`                               | 280 | before playing, under the decor                                                                        |
+| `consigne`                                | 110 | above the microphone while playing                                                                     |
+| piece `titre`                             | 28  | the dossier's cards                                                                                    |
+| piece `fait`                              | 90  | the dossier's cards                                                                                    |
+| piece `explication`, option `explication` | 140 | the result                                                                                             |
+| objection `texte`, a character's line     | 160 | a speech bubble                                                                                        |
+| question `texte`                          | 120 | a speech bubble                                                                                        |
+| an expected element's `description`       | 100 | never shown: read by the judge of phrases                                                              |
+| `objectif` (dialoguer)                    | 80  | above the conversation                                                                                 |
+| `coulisses`, `reussite` (dialoguer)       | 600 | never shown: read by the character model                                                               |
+| `conseil`                                 | 120 | the result, « Une chose à changer »                                                                    |
+| `dire.texte`                              | 900 | the prompter, one line at a time; a written text stays near 700, a quoted one (a fable) may run to 900 |
 
 ## The writing rules
 
@@ -64,22 +64,32 @@ prouve que Fernand était là avant. » Never « Dans cette scène, tu vas… »
 Characters are referred to by key (`supabase/contenu/ville/personnages.json`). A decor names its
 places; the person is always `toi` in the distribution.
 
-| Decor             | Places                                                                                         |
-| ----------------- | ---------------------------------------------------------------------------------------------- |
+| Decor             | Places                                                                                                                        |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | `tribunal`        | president, greffiere, adverse, partie_adverse, barre, barre_face, client, client_debout, public; jure1..6 with `options.jury` |
-| `cafe`            | table, serveuse, voisine, trottoir                                                              |
-| `chez_toi`        | miroir, bureau, canape                                                                          |
-| `parc`            | orateur (and a crowd)                                                                           |
-| `marche`          | vendeur, client (and a crowd)                                                                   |
-| `meeting`         | orateur (and a crowd)                                                                           |
-| `bureau`          | presentateur, manager, collegue1..3, candidat, recruteur                                        |
-| `incubateur`      | orateur, investisseur1..3, public1..6                                                           |
-| `radio`           | animateur, invite, realisateur                                                                  |
-| `theatre`         | scene, metteuse, spectateur1..14                                                                |
-| `mairie`          | orateur, maire, elu1, elu2, opposante, habitant1..8 (journaliste1..6 with `options.presse`)      |
-| `fac`             | orateur, jury1..3, etudiant1..12                                                                |
-| `salle_des_fetes` | orateur, honneur1, honneur2, invite1..10                                                        |
-| `telephone`       | appelant                                                                                        |
+| `cafe`            | table, serveuse, voisine, trottoir                                                                                            |
+| `chez_toi`        | miroir, bureau, canape                                                                                                        |
+| `parc`            | orateur (and a crowd)                                                                                                         |
+| `marche`          | vendeur, client (and a crowd)                                                                                                 |
+| `meeting`         | orateur (and a crowd)                                                                                                         |
+| `bureau`          | presentateur, manager, collegue1..3, candidat, recruteur                                                                      |
+| `incubateur`      | orateur, investisseur1..3, public1..6                                                                                         |
+| `radio`           | animateur, invite, realisateur                                                                                                |
+| `theatre`         | scene, metteuse, spectateur1..14                                                                                              |
+| `mairie`          | orateur, maire, elu1, elu2, opposante, habitant1..8 (journaliste1..6 with `options.presse`)                                   |
+| `fac`             | orateur, jury1..3, etudiant1..12                                                                                              |
+| `salle_des_fetes` | orateur, honneur1, honneur2, invite1..10                                                                                      |
+| `telephone`       | appelant                                                                                                                      |
+| `gare`            | micro, guichet, client, voyageur1..8                                                                                          |
+| `bibliotheque`    | lecteur, bibliothecaire, enfant1..8, adulte1..4                                                                               |
+| `studio_tv`       | invite, presentatrice, chroniqueur, public1..8                                                                                |
+| `banque`          | client, conseiller, directrice                                                                                                |
+| `ecole`           | tableau, maitresse, parent, eleve1..12                                                                                        |
+| `restaurant`      | convive, face, voisin_gauche, voisin_droite, serveur, patron, client1..6                                                      |
+| `vestiaire`       | coach, capitaine, joueur1..10 (and a crowd: the players gathering)                                                            |
+| `auditorium`      | orateur, moderatrice, public1..16                                                                                             |
+| `cabinet`         | medecin, patient, accompagnant                                                                                                |
+| `musee`           | guide, gardien, visiteur1..8                                                                                                  |
 
 ## Each mechanic, written well
 
@@ -111,6 +121,44 @@ places; the person is always `toi` in the distribution.
   states in one sentence; the wrong ones are tempting, never absurd.
 - **observer then repondre** (« Le témoin »): details that a person can see in fifteen seconds of
   a decor, then questions about them.
+
+### The silent half (2026-11-05)
+
+Half of the city is played without speaking (Roch, 2026-11-05). These train what a speaker does
+before and around speaking: cutting, choosing a tone, reading a room, structuring, remembering.
+Each is short (under two minutes), and its explanation teaches one thing in one sentence.
+
+- **couper** (« Va à l'essentiel »): one to three passages, each cut into 6 to 16 segments in
+  reading order, so the passage reads correctly whatever is removed. Superfluous segments are the
+  real habits: filler (« en fait », « du coup »), hedges (« un petit peu », « je pense que peut-être »),
+  repetitions of what was just said, throat-clearing openings (« Alors, euh, pour commencer, je
+  voulais juste vous dire que »), apologies that weaken. About a third of the segments are
+  superfluous. A useful segment is never cut by a careful reader; `explication` names the habit.
+- **reflexe** (« Du tac au tac »): six to ten cards. `situation` is what just happened or what was
+  said, in one line the person reads in two seconds; `bonne` and `mauvaise` are both plausible,
+  under 90 characters each, and the difference teaches something (keep the floor, answer the
+  real question, do not apologise, turn a trap around). `minimum` is about two thirds.
+- **ecouter_ton** (« Le ton juste »): one to three rounds. The same `phrase` (one or two
+  sentences, under 160 characters) is said by a character in two to four `ton`s that a listener
+  tells apart at once: an instruction to the voice model, in French, precise about pace, energy,
+  warmth and pauses (« Voix posée et chaleureuse, débit lent, une courte pause avant le chiffre »).
+  The `question` names a goal (« Laquelle rassure le quai ? »); exactly one version is `juste`.
+- **lire_salle** (« Lis la salle »): one to three rounds in a decor with an audience. `public`
+  gives each listener a place of the decor, an `expression` (neutre, joie, doute, ennui, colere)
+  and a `geste` (aucun, main_levee, detourne, tete_baissee, bras_croises). Most of the room is
+  attentive (neutre or joie); one to three listeners carry the signal the `question` asks about
+  (« Qui décroche ? »: ennui with tete_baissee or detourne; « Qui n'est pas convaincu ? »: doute
+  with bras_croises; « Qui veut intervenir ? »: main_levee). `cibles` are exactly those places.
+  `ensuite` asks what to do about it, with options like `choisir`.
+- **pauses** (« Place les pauses »): a text of 40 to 90 words written to be said, with « / » at each
+  breath a good speaker takes (after an opening, before a figure, before the punchline), four to
+  eight marks. The person sees the text without them and taps between words.
+- **memoire** (« Sans notes »): a plan of four to six points, each under 80 characters, in an order
+  that makes sense to remember (a story, a logic), plus two or three `leurres` that sound like
+  they could belong but were not in the plan.
+- **tri** (« Trie les idées »): two to four `categories` and six to ten `elements`; each element
+  belongs to one category for a reason a careful person agrees with, given in `explication` when
+  it is not obvious.
 
 ## Ranks
 

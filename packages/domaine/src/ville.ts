@@ -31,6 +31,13 @@ export const MECANIQUES = [
   'ordonner',
   'reperer',
   'observer',
+  'couper',
+  'reflexe',
+  'ecouter_ton',
+  'lire_salle',
+  'pauses',
+  'memoire',
+  'tri',
 ] as const
 export const MecaniqueSchema = z.enum(MECANIQUES)
 export type Mecanique = z.infer<typeof MecaniqueSchema>
@@ -42,6 +49,13 @@ export const MECANIQUES_SILENCIEUSES: readonly Mecanique[] = [
   'ordonner',
   'reperer',
   'observer',
+  'couper',
+  'reflexe',
+  'ecouter_ton',
+  'lire_salle',
+  'pauses',
+  'memoire',
+  'tri',
 ]
 
 export function estParlee(m: Mecanique): boolean {
@@ -292,6 +306,169 @@ export const EtapeObserverSchema = z.object({
   details: z.array(CibleSchema).min(2).max(6),
 })
 
+// ── The silent mechanics of 2026-11-05: half of the city is played without speaking ──────
+
+/** « Va à l'essentiel »: tap the words a speech can do without (brevity, after Elevate's kind). */
+export const EtapeCouperSchema = z.object({
+  ...EtapeBase,
+  mecanique: z.literal('couper'),
+  passages: z
+    .array(
+      z.object({
+        /** The passage in order, cut where a tap can remove a piece. */
+        segments: z
+          .array(z.object({ texte: Texte, superflu: z.boolean() }))
+          .min(3)
+          .max(24),
+        /** What made those pieces superfluous, shown after. */
+        explication: Texte,
+      }),
+    )
+    .min(1)
+    .max(4),
+  /** Needed pieces removed, or superfluous ones left, that still win. */
+  max_erreurs: z.int().min(0).max(5).default(1),
+})
+
+/** « Du tac au tac »: a situation, two answers, a few seconds to pick the right one. */
+export const EtapeReflexeSchema = z.object({
+  ...EtapeBase,
+  mecanique: z.literal('reflexe'),
+  cartes: z
+    .array(
+      z.object({
+        /** What happens or what is said to the person. */
+        situation: Texte,
+        bonne: Texte,
+        mauvaise: Texte,
+        pourquoi: Texte,
+      }),
+    )
+    .min(4)
+    .max(12),
+  /** Seconds per card at the first difficulty; the next ones are shorter. */
+  secondes: z.int().min(3).max(15).default(7),
+  /** Cards to get right to win. */
+  minimum: z.int().min(1),
+})
+
+/** « Le ton juste »: the same words said in several tones; the person picks the one that works. */
+export const EtapeEcouterTonSchema = z.object({
+  ...EtapeBase,
+  mecanique: z.literal('ecouter_ton'),
+  manches: z
+    .array(
+      z.object({
+        /** Who says it (a character's voice). */
+        par: Cle,
+        /** The words, the same in every version. */
+        phrase: Texte,
+        /** « Laquelle rassure le client ? » */
+        question: Texte,
+        versions: z
+          .array(
+            z.object({
+              /** Hidden: how the voice says it (an instruction to the speech model, in French). */
+              ton: Texte,
+              juste: z.boolean(),
+              explication: Texte,
+            }),
+          )
+          .min(2)
+          .max(4),
+      }),
+    )
+    .min(1)
+    .max(4),
+  minimum: z.int().min(1).default(1),
+})
+
+export const EXPRESSIONS_PUBLIC = ['neutre', 'joie', 'doute', 'ennui', 'colere'] as const
+/** What a body says in a room: arms, eyes, a phone. */
+export const GESTES_PUBLIC = [
+  'aucun',
+  'main_levee',
+  'detourne',
+  'tete_baissee',
+  'bras_croises',
+] as const
+
+/** « Lis la salle »: an audience in 3D; the person taps who has dropped out, or who wants to speak. */
+export const EtapeLireSalleSchema = z.object({
+  ...EtapeBase,
+  mecanique: z.literal('lire_salle'),
+  manches: z
+    .array(
+      z.object({
+        /** Each listener by their place in the decor, with a face and a gesture. */
+        public: z
+          .array(
+            z.object({
+              place: Texte,
+              personnage: Cle.optional(),
+              expression: z.enum(EXPRESSIONS_PUBLIC),
+              geste: z.enum(GESTES_PUBLIC).default('aucun'),
+            }),
+          )
+          .min(3)
+          .max(16),
+        /** « Qui décroche ? » */
+        question: Texte,
+        /** The places to tap. */
+        cibles: z.array(Texte).min(1),
+        /** What to do about it, picked after. */
+        ensuite: z
+          .object({ question: Texte, options: z.array(OptionSchema).min(2).max(4) })
+          .optional(),
+        explication: Texte,
+      }),
+    )
+    .min(1)
+    .max(3),
+  minimum: z.int().min(1).default(1),
+})
+
+/** « Place les pauses »: tap between the words where a speaker breathes. */
+export const EtapePausesSchema = z.object({
+  ...EtapeBase,
+  mecanique: z.literal('pauses'),
+  /** The text with « / » where a pause belongs; the person sees it without them. */
+  texte: Texte,
+  /** Words of slack around each pause. */
+  tolerance: z.int().min(0).max(2).default(1),
+  /** Pauses misplaced or missing that still win. */
+  max_erreurs: z.int().min(0).max(6).default(2),
+})
+
+/** « Sans notes »: a plan read for a few seconds, then put back in order from memory. */
+export const EtapeMemoireSchema = z.object({
+  ...EtapeBase,
+  mecanique: z.literal('memoire'),
+  /** What the plan is for: « Ton discours de témoin ». */
+  titre_plan: Texte,
+  /** In order. */
+  points: z.array(Texte).min(3).max(7),
+  /** Points that were not in the plan, mixed in when it is rebuilt. */
+  leurres: z.array(Texte).max(4).default([]),
+  /** Seconds to read the plan at the first difficulty. */
+  secondes: z.int().min(5).max(40).default(15),
+})
+
+/** « Trie les idées »: each idea goes in its box (introduction, example, figure, for, against). */
+export const EtapeTriSchema = z.object({
+  ...EtapeBase,
+  mecanique: z.literal('tri'),
+  categories: z
+    .array(z.object({ cle: Cle, nom: Texte }))
+    .min(2)
+    .max(4),
+  elements: z
+    .array(z.object({ texte: Texte, categorie: Cle, explication: Texte.optional() }))
+    .min(4)
+    .max(10),
+  max_erreurs: z.int().min(0).max(4).default(1),
+})
+
 export const EtapeSceneSchema = z.discriminatedUnion('mecanique', [
   EtapePlaiderSchema,
   EtapeRepondreSchema,
@@ -307,6 +484,13 @@ export const EtapeSceneSchema = z.discriminatedUnion('mecanique', [
   EtapeOrdonnerSchema,
   EtapeRepererSchema,
   EtapeObserverSchema,
+  EtapeCouperSchema,
+  EtapeReflexeSchema,
+  EtapeEcouterTonSchema,
+  EtapeLireSalleSchema,
+  EtapePausesSchema,
+  EtapeMemoireSchema,
+  EtapeTriSchema,
 ])
 export type EtapeScene = z.infer<typeof EtapeSceneSchema>
 export type EtapeDe<M extends Mecanique> = Extract<EtapeScene, { mecanique: M }>

@@ -1376,6 +1376,7 @@ export const fr = {
       choisisUne: 'Choisis la bonne réponse',
       choisisN: 'Choisis-en {{n}}',
       justes: '{{n}} bonnes réponses sur {{total}}',
+      juste: '{{n}} bonne réponse sur {{total}}',
     },
     juger: {
       reecouter: 'Réécouter',
@@ -1396,6 +1397,7 @@ export const fr = {
       ecouter: 'Écouter',
       toucher: 'Touche à chaque béquille',
       attrapees: '{{n}} attrapées sur {{total}}',
+      attrapee: '{{n}} attrapée sur {{total}}',
       enTrop: '{{n}} touches en trop',
       uneEnTrop: '1 touche en trop',
       chargement: "Chargement de l'enregistrement",
@@ -1403,6 +1405,52 @@ export const fr = {
     },
     observer: {
       regarde: 'Regarde bien',
+    },
+    couper: {
+      consigne: 'Touche ce qui ne sert à rien, puis valide',
+      reste: 'Ce qui reste',
+      retires: '{{n}} morceaux superflus retirés sur {{total}}',
+      retire: '{{n}} morceau superflu retiré sur {{total}}',
+      utilesRetires: '{{n}} morceaux utiles retirés',
+      unUtileRetire: '1 morceau utile retiré',
+    },
+    reflexe: {
+      temps: '{{n}} s par carte',
+      justes: '{{n}} bonnes réponses sur {{total}}',
+      juste: '{{n}} bonne réponse sur {{total}}',
+      ratees: '{{n}} cartes sans réponse à temps',
+      uneRatee: '1 carte sans réponse à temps',
+      serie: 'Série de {{n}}',
+      tropTard: 'Trop tard',
+    },
+    ton: {
+      version: 'Version {{n}}',
+      ecoute: 'Écoute chaque version, puis choisis.',
+      indisponible: "Le son n'a pas pu se charger. Vérifie ta connexion, puis réessaie.",
+      justes: '{{n}} bons choix sur {{total}}',
+      juste: '{{n}} bon choix sur {{total}}',
+    },
+    salle: {
+      touche: 'Touche les personnes dans la salle',
+      trouves: '{{n}} sur {{total}}',
+      pasCelleLa: 'Pas cette personne',
+      lues: '{{n}} salles lues sur {{total}}',
+      lue: '{{n}} salle lue sur {{total}}',
+    },
+    pauses: {
+      consigne: 'Touche le mot après lequel tu respires',
+      trouvees: '{{n}} pauses sur {{total}} bien placées',
+      trouvee: '{{n}} pause sur {{total}} bien placée',
+      enTrop: '{{n}} pauses en trop',
+      uneEnTrop: '1 pause en trop',
+    },
+    memoire: {
+      lis: 'Lis ton plan',
+      rappel: "Touche les points dans l'ordre",
+      plan: 'Ton plan',
+    },
+    tri: {
+      progression: '{{i}} sur {{n}}',
     },
     resultat: {
       gagne: 'Gagné',
@@ -1493,6 +1541,16 @@ function lireChemin(cle: string): string | undefined {
  * Returns the French string for a dotted key, with {{nom}} placeholders replaced by params.
  * A missing key returns the key itself so the screen still renders and the gap is visible.
  */
+/** A count said in French agreement: 0 and 1 take the singular (« 1 bonne réponse sur 4 »). */
+export function tNombre(
+  n: number,
+  singulier: CleTexte,
+  pluriel: CleTexte,
+  params?: ParametresTexte,
+): string {
+  return t(n <= 1 ? singulier : pluriel, { ...params, n })
+}
+
 export function t(cle: CleTexte, params?: ParametresTexte): string {
   const texte = lireChemin(cle)
   if (texte === undefined) return cle

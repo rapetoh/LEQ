@@ -23,35 +23,49 @@ The principles hold, and every mechanic below is checked against them:
 What changes: the three games become places in one city, the audience is drawn in 3D, and the
 judgement of what was said is made by a model reading each finished phrase, not by keywords.
 
-## The city at launch
+## The city
 
-Twelve places and the phone. Each place has a host, one or more activities, and maps to one of
-the four onboarding contexts (`reponses_accueil.contexte`), which decides what opens first.
+Twenty-two places and the phone. Each place has a host, activities, and maps to one of the four
+onboarding contexts (`reponses_accueil.contexte`), which decides what opens first. The first
+twelve and the phone opened on 2026-11-02; the station, the restaurant, the library, the school,
+the doctor's, the bank, the museum, the stadium, the TV studio and the auditorium joined on
+2026-11-05, when Roch found the city too small.
 
-| Place (`lieux.cle`) | Host                | Context   | Activities (mechanic)                                                                                                                     |
-| ------------------- | ------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `tribunal`          | Rétor, le président | public    | Le dossier (choisir) then Plaider (plaider); Juger (juger); Le témoin (observer then repondre)                                            |
-| `mairie`            | le maire, Mme Roux  | public    | Le conseil de quartier (plaider); Le meeting (tenir); La conférence de presse (repondre); Le débat (debattre); Le programme (choisir)     |
-| `radio`             | Sam                 | public    | Le flash (dire); La chronique (improviser); L'interview (dialoguer); L'invité de la matinale (repondre); Le montage (reperer)             |
-| `incubateur`        | Mme Diallo          | travail   | L'accroche (choisir); Le pitch d'ascenseur (improviser); Le pitch (plaider); Les questions qui fâchent (repondre); Le Demo Day (plaider)  |
-| `bureau`            | Karim               | travail   | L'entretien d'embauche (repondre); La réunion du lundi (plaider); Demander une augmentation (plaider); Le recadrage, Dire non (dialoguer) |
-| `fac`               | Pr. Okafor          | etudes    | L'exposé (improviser); Explique-le simplement (improviser); La soutenance (repondre); Le plan (ordonner); Le bon exemple (choisir)        |
-| `theatre`           | Léa                 | public    | Le sujet surprise (improviser); Les mots imposés (raconter); La fable (dire); Les béquilles (reperer)                                     |
-| `cafe`              | Inès                | quotidien | La conversation (dialoguer); Raconte (raconter)                                                                                           |
-| `marche`            | Mamadou             | quotidien | La criée (tenir); Marchander (dialoguer); Le bon argument (choisir)                                                                       |
-| `salle_des_fetes`   | Inès, Karim         | quotidien | Le toast, Le discours du témoin (raconter); Le plan du discours (ordonner)                                                                |
-| `parc`              | the passers-by      | public    | La caisse en bois (tenir)                                                                                                                 |
-| `chez_toi`          | the mirror          | quotidien | L'échauffement (echauffer); Parle-moi de toi (improviser)                                                                                 |
-| the phone           | whoever calls       | quotidien | L'appel (dialoguer); Le rappel du recruteur (repondre)                                                                                    |
+| Place (`lieux.cle`) | Host            | Context   | Opens   | Activities (mechanic)                                                                                                                                                                                     |
+| ------------------- | --------------- | --------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tribunal`          | Maître Rétor    | public    | open    | Plaider (plaider); Juger (juger); Le témoin (repondre); Du tac au tac (reflexe); Lis le jury (lire_salle)                                                                                                 |
+| `cafe`              | Inès            | quotidien | open    | La conversation (dialoguer); Raconte (raconter); Du tac au tac (reflexe); Le mot juste (choisir)                                                                                                          |
+| `chez_toi`          | the mirror      | quotidien | open    | L'échauffement (echauffer); Parle-moi de toi (improviser); Sans notes (memoire); Le mot juste (choisir)                                                                                                   |
+| `parc`              | the passers-by  | public    | open    | La caisse en bois (tenir); Du tac au tac (reflexe)                                                                                                                                                        |
+| `telephone`         | whoever calls   | quotidien | open    | L'appel (dialoguer); Le rappel du recruteur (repondre); Le ton juste (ecouter_ton); Va à l'essentiel (couper)                                                                                             |
+| `marche`            | Mamadou         | quotidien | 1 win   | La criée (tenir); Marchander (dialoguer); Le bon argument (choisir); Le ton juste (ecouter_ton); Va à l'essentiel (couper)                                                                                |
+| `salle_des_fetes`   | Inès            | quotidien | 2 wins  | Le toast (raconter); Le discours du témoin (raconter); Le plan du discours (ordonner); Sans notes (memoire); Place les pauses (pauses)                                                                    |
+| `theatre`           | Léa             | public    | 3 wins  | Le sujet surprise (improviser); Les mots imposés (raconter); La fable (dire); Les béquilles (reperer); Le ton juste (ecouter_ton); Lis la salle (lire_salle)                                              |
+| `radio`             | Sam             | public    | 3 wins  | Le flash (dire); La chronique (improviser); L'interview (dialoguer); L'invité de la matinale (repondre); Le montage (reperer); Place les pauses (pauses); Le ton juste (ecouter_ton)                      |
+| `bureau`            | Karim           | travail   | 4 wins  | L'entretien d'embauche (repondre); La réunion du lundi (plaider); Demander une augmentation (plaider); Le recadrage (dialoguer); Dire non (dialoguer); Va à l'essentiel (couper); Du tac au tac (reflexe) |
+| `fac`               | Pr. Okafor      | etudes    | 4 wins  | L'exposé (improviser); Explique-le simplement (improviser); La soutenance (repondre); Le plan (ordonner); Le bon exemple (choisir); Sans notes (memoire); Trie les idées (tri)                            |
+| `incubateur`        | Aïssatou Diallo | travail   | 6 wins  | L'accroche (choisir); Le pitch d'ascenseur (improviser); Le pitch (plaider); Les questions qui fâchent (repondre); Le Demo Day (plaider); Range ton pitch (tri); Lis les investisseurs (lire_salle)       |
+| `mairie`            | M. le maire     | public    | 8 wins  | Le conseil de quartier (plaider); Le meeting (tenir); La conférence de presse (repondre); Le débat (debattre); Le programme (choisir); Va à l'essentiel (couper); Le ton juste (ecouter_ton)              |
+| `gare`              | Mme Aubry       | quotidien | open    | L'annonce (dire); Le voyageur pressé (dialoguer); Va à l'essentiel (couper); Le ton juste (ecouter_ton)                                                                                                   |
+| `restaurant`        | M. Rossi        | quotidien | 2 wins  | La réclamation (dialoguer); Le dîner d'affaires (repondre); Du tac au tac (reflexe); Lis la table (lire_salle)                                                                                            |
+| `bibliotheque`      | M. Morin        | etudes    | 2 wins  | L'heure du conte (raconter); Le coup de cœur (improviser); Sans notes (memoire); Place les pauses (pauses); L'essentiel d'un livre (tri)                                                                  |
+| `ecole`             | Mme Roussel     | etudes    | 3 wins  | Explique aux enfants (improviser); La réunion parents-profs (dialoguer); Le mot juste (choisir); Le ton juste (ecouter_ton)                                                                               |
+| `cabinet`           | Dr Kaplan       | quotidien | 3 wins  | Explique simplement (improviser); Les symptômes (repondre); Va à l'essentiel (couper); Le mot juste (choisir)                                                                                             |
+| `banque`            | Mme Carvalho    | travail   | 5 wins  | Le prêt (plaider); Les frais (dialoguer); Trie ton dossier (tri); Le mot juste (choisir)                                                                                                                  |
+| `musee`             | M. Lenoir       | public    | 5 wins  | La visite guidée (raconter); L'œuvre en une minute (improviser); Sans notes (memoire); Trie les détails (tri)                                                                                             |
+| `stade`             | Fanta Diaby     | public    | 6 wins  | La mi-temps (tenir); Le mot du capitaine (raconter); Le ton juste (ecouter_ton); Trie les mots (tri)                                                                                                      |
+| `studio_tv`         | Clara Delmas    | public    | 7 wins  | Le plateau (repondre); Le débat télévisé (debattre); Du tac au tac (reflexe); Lis le plateau (lire_salle)                                                                                                 |
+| `auditorium`        | Mme Fournier    | travail   | 10 wins | La conférence (improviser); Les questions de la salle (repondre); Lis la salle (lire_salle); Sans notes (memoire); Place les pauses (pauses)                                                              |
 
-45 activities, 36 spoken and 9 silent. Five careers run five ranks each: lawyer (tribunal),
-elected official (mairie), founder (incubateur), radio voice (radio), office (bureau). The other
-places are life, not careers.
+112 activities, 56 spoken and 56 silent: half the city is played without a word (Roch,
+2026-11-05), so it is playable on a bus, at night, or by someone not ready to speak yet. Five
+careers run five ranks each: lawyer (tribunal), elected official (mairie), founder (incubateur),
+radio voice (radio), office (bureau). The other places are life, not careers.
 
 ## The model: mechanic, activity, scenario
 
 - A **mechanic** is code in the app: how a step is played, what is listened to, how it is won.
-  Thirteen at launch. A new mechanic needs a build (App Store rule 2.5.2 forbids downloading new
+  Twenty-one (fourteen at launch, seven silent ones on 2026-11-05). A new mechanic needs a build (App Store rule 2.5.2 forbids downloading new
   features), and nothing else does.
 - An **activity** is a mechanic in a place, with its host and its name: « Plaider » at the
   tribunal. Data (`activites`).
@@ -65,7 +79,7 @@ number of pieces or questions, objection strength, the audience's patience), nev
 so one written situation serves the whole career. Rank parameters live in the mechanic's code,
 with per-scenario overrides.
 
-## The thirteen mechanics
+## The twenty-one mechanics
 
 What each listens to, what the audience shows, and how it is won. Live signals are the ones
 measured on 2026-10-24 (JEUX.md): silence and its length, loudness, pitch movement, Apple's words
@@ -88,15 +102,22 @@ a model reading each finished phrase (`/ville/phrase`, below), measured at 30 ou
 | `debattre`   | debates a character turn by turn                    | each turn answers the last point (phrase judge), turn time        | the room's balance between the two  | the analysis gives the debate to the person                                    |
 | `echauffer`  | warms up the voice                                  | words recognised, held sound, loudness steps, pitch range         | the mirror                          | each drill reaches its mark                                                    |
 
-### Silent (about one step in five)
+### Silent (half the activities)
 
-| Mechanic   | The person                                       | Won when                    |
-| ---------- | ------------------------------------------------ | --------------------------- |
-| `choisir`  | picks the right options (pieces, an opening)     | the picks are right         |
-| `juger`    | reads two pleas, finds what does not hold        | the weak argument is found  |
-| `ordonner` | puts the parts of a speech in order              | under the error limit       |
-| `reperer`  | listens to a recording and taps each filler word | enough are caught in time   |
-| `observer` | looks at a scene before being asked about it     | (a preparation, not judged) |
+| Mechanic      | The person                                                         | Won when                                                           |
+| ------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| `choisir`     | picks the right options (pieces, an opening)                       | the picks are right                                                |
+| `juger`       | hears two pleas, finds what does not hold                          | the weak argument is found                                         |
+| `ordonner`    | puts the parts of a speech in order                                | under the error limit                                              |
+| `reperer`     | listens to a recording and taps each filler word                   | enough are caught in time                                          |
+| `observer`    | looks at a scene before being asked about it                       | (a preparation, not judged)                                        |
+| `couper`      | taps what a passage can do without (« Va à l'essentiel »)          | every superfluous piece cut, the useful kept                       |
+| `reflexe`     | answers a situation card in a few seconds (« Du tac au tac »)      | enough right answers in time                                       |
+| `ecouter_ton` | hears one sentence said in several tones, picks the one that fits  | enough rounds picked right                                         |
+| `lire_salle`  | reads an audience in 3D (faces, postures) and taps who is lost     | targets found with at most one wrong tap, and the right move after |
+| `pauses`      | places the breaths of a text, word by word                         | the marks found within a word, few extra                           |
+| `memoire`     | reads a plan for a few seconds, rebuilds it among decoys           | under the error limit                                              |
+| `tri`         | files ideas into two or three boxes (fact or opinion, say or keep) | under the error limit                                              |
 
 `observer` prepares a spoken step (« Le témoin ») and is never played alone. `juger` ends, in its
 full form, with the decision said aloud (a `repondre` step of one question).
@@ -104,12 +125,27 @@ full form, with the decision said aloud (a `repondre` step of one question).
 ### One judgement, two uses
 
 The reactions on screen and the verdict come from the same reading. Each finished phrase (the
-recogniser's final segment, or a 1.2 s silence) goes to `/ville/phrase` with the step's targets;
-the answer moves the audience about a second after the phrase, which reads as the audience
-reacting, and the verdict is computed on the phone from the same answers plus the live signals.
+recogniser's final segment, or 0.8 s of silence) goes to `/ville/phrase` with the step's targets,
+and so does the phrase still being said, every four new words (at most one reading in flight,
+one every 0.9 s): a piece cited moves the audience while the person is still talking. The
+answer comes back in 1.3 to 2.4 s (measured 2026-11-05), and the verdict is computed on the phone from the same answers plus the live signals.
 So the screen can never show one thing and the verdict say another (Roch's point 3 of 2026-11-01).
 Without network the step plays on the voice alone, says so, and the verdict waits for the phrases
 to be read when the network returns; nothing is guessed from keywords.
+
+### Being heard (Roch, 2026-11-05)
+
+« When I talk, it feels like I'm not talking. » Nothing on screen moved until a phrase was over and
+read, three to seven seconds later. What answers the voice now, from fastest to slowest:
+
+- the microphone ring under the sheet breathes with the voice level, from the first syllable;
+- the words recognised so far run under it as a two-line caption (Apple's volatile results);
+- the listener on stage turns to the person when they start and nods every 4.5 s of speech;
+- a piece cited is lit while the phrase is still being said (the partial readings above);
+- in a conversation, the character's reply shows as text the moment it is written, its voice
+  follows (`/ville/dire`), and the person's turn ends after 1.2 s of silence.
+
+The simulator's recogniser does not run, so this is verified on a phone only.
 
 ## The 3D city
 
@@ -197,6 +233,6 @@ necessary for the final goal to be fulfilled exactly »). Internal TestFlight bu
 1. `packages/ville`: the world, built for the phone, the page and its protocol.
 2. Data: migration, schemas, provisional content.
 3. Server: `/ville/phrase`, `/ville/replique`, `/ville/rendez-vous`, the voices of the lines.
-4. App: the tab, the map, the places, the thirteen mechanics, results, failure states.
+4. App: the tab, the map, the places, the mechanics, results, failure states.
 5. Admin: Créer, Scènes, Lieux, Personnages.
 6. Content: every activity's scenarios, reviewed on the rendered screen.

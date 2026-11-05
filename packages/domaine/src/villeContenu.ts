@@ -81,6 +81,52 @@ export const PLACES_DECORS = {
     vues: ['large', 'orateur', 'salle'],
   },
   telephone: { places: ['appelant'], vues: ['appel', 'large'] },
+  // The ten places of 2026-11-05.
+  gare: {
+    places: ['micro', 'guichet', 'client', ...serie('voyageur', 8)],
+    vues: ['large', 'micro', 'guichet'],
+  },
+  bibliotheque: {
+    places: ['lecteur', 'bibliothecaire', ...serie('enfant', 8), ...serie('adulte', 4)],
+    vues: ['large', 'lecteur', 'enfants'],
+  },
+  studio_tv: {
+    places: ['invite', 'presentatrice', 'chroniqueur', ...serie('public', 8)],
+    vues: ['large', 'invite', 'presentatrice', 'public'],
+  },
+  banque: { places: ['client', 'conseiller', 'directrice'], vues: ['large', 'bureau'] },
+  ecole: {
+    places: ['tableau', 'maitresse', 'parent', ...serie('eleve', 12)],
+    vues: ['large', 'tableau', 'classe'],
+  },
+  restaurant: {
+    places: [
+      'convive',
+      'face',
+      'voisin_gauche',
+      'voisin_droite',
+      'serveur',
+      'patron',
+      ...serie('client', 6),
+    ],
+    vues: ['large', 'table', 'serveur'],
+  },
+  vestiaire: {
+    places: ['coach', 'capitaine', ...serie('joueur', 10)],
+    vues: ['large', 'coach', 'equipe'],
+  },
+  auditorium: {
+    places: ['orateur', 'moderatrice', ...serie('public', 16)],
+    vues: ['large', 'orateur', 'public'],
+  },
+  cabinet: {
+    places: ['medecin', 'patient', 'accompagnant'],
+    vues: ['large', 'medecin', 'patient'],
+  },
+  musee: {
+    places: ['guide', 'gardien', ...serie('visiteur', 8)],
+    vues: ['large', 'guide', 'groupe'],
+  },
   portrait: { places: ['modele'], vues: ['face', 'tete'] },
 } as const satisfies Record<string, { places: readonly string[]; vues: readonly string[] }>
 export type CleDecor = keyof typeof PLACES_DECORS
@@ -164,6 +210,11 @@ export const LONGUEURS_SCENARIO = {
   reussite: 600,
   conseil: 120,
   texte: 900,
+  segment: 90,
+  situation_carte: 120,
+  reponse_carte: 90,
+  point: 80,
+  element: 90,
 } as const
 export type ChampLongueur = keyof typeof LONGUEURS_SCENARIO
 
@@ -247,6 +298,47 @@ export function longueursDepassees(titre: string, scenario: Scenario): Depasseme
         e.details.forEach((d, k) =>
           voir(`${p}.details.${k}.description`, 'attendu', d.description, i),
         )
+        break
+      case 'couper':
+        e.passages.forEach((passage, j) => {
+          passage.segments.forEach((seg, k) =>
+            voir(`${p}.passages.${j}.segments.${k}.texte`, 'segment', seg.texte, i),
+          )
+          voir(`${p}.passages.${j}.explication`, 'explication', passage.explication, i)
+        })
+        break
+      case 'reflexe':
+        e.cartes.forEach((c, j) => {
+          voir(`${p}.cartes.${j}.situation`, 'situation_carte', c.situation, i)
+          voir(`${p}.cartes.${j}.bonne`, 'reponse_carte', c.bonne, i)
+          voir(`${p}.cartes.${j}.mauvaise`, 'reponse_carte', c.mauvaise, i)
+          voir(`${p}.cartes.${j}.pourquoi`, 'explication', c.pourquoi, i)
+        })
+        break
+      case 'ecouter_ton':
+        e.manches.forEach((m, j) => {
+          voir(`${p}.manches.${j}.phrase`, 'replique', m.phrase, i)
+          voir(`${p}.manches.${j}.question`, 'question', m.question, i)
+          m.versions.forEach((v, k) =>
+            voir(`${p}.manches.${j}.versions.${k}.explication`, 'explication', v.explication, i),
+          )
+        })
+        break
+      case 'lire_salle':
+        e.manches.forEach((m, j) => {
+          voir(`${p}.manches.${j}.question`, 'question', m.question, i)
+          voir(`${p}.manches.${j}.explication`, 'explication', m.explication, i)
+        })
+        break
+      case 'pauses':
+        voir(`${p}.texte`, 'texte', e.texte, i)
+        break
+      case 'memoire':
+        e.points.forEach((pt, j) => voir(`${p}.points.${j}`, 'point', pt, i))
+        e.leurres.forEach((pt, j) => voir(`${p}.leurres.${j}`, 'point', pt, i))
+        break
+      case 'tri':
+        e.elements.forEach((el, j) => voir(`${p}.elements.${j}.texte`, 'element', el.texte, i))
         break
       default:
         break

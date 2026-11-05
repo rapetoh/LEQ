@@ -132,7 +132,7 @@ describe('editing a scene', () => {
   it('puts her texts back in the scene, with the French typography', () => {
     const saisie = saisieDepuisScene({ titre: 'Le vélo', contenu: CONTENU })
     saisie.accroche = 'Mamadou te vend son vélo : à toi de jouer ?'
-    saisie.etapes[0]!.conseilsQuestions[0] = 'Parle de ton trajet.'
+    saisie.etapes[0]!.textes[0]!.valeur = 'Parle de ton trajet.'
     const r = validerSaisieScene(CONTENU, saisie)
     if (!r.ok) throw new Error('valide attendu')
     expect(r.valeur.contenu.accroche).toBe('Mamadou te vend son vélo : à toi de jouer ?')
@@ -154,6 +154,42 @@ describe('editing a scene', () => {
       titre: { code: 'long', max: 40 },
       situation: { code: 'tiret', max: 280 },
       'etapes.0.consigne': { code: 'requis', max: null },
+    })
+  })
+
+  it('lets her reword a card of « Du tac au tac », and keeps its answers', () => {
+    const carte = (n: number) => ({
+      situation: `On te coupe la parole ${n}.`,
+      bonne: 'Je termine ma phrase.',
+      mauvaise: 'Pardon, vas-y.',
+      pourquoi: 'Garder la parole, sans hausser le ton.',
+    })
+    const contenu = ScenarioSchema.parse({
+      ...CONTENU,
+      etapes: [
+        ...CONTENU.etapes,
+        {
+          mecanique: 'reflexe',
+          consigne: 'Réponds vite.',
+          cartes: [1, 2, 3, 4].map(carte),
+          minimum: 3,
+        },
+      ],
+    })
+    const saisie = saisieDepuisScene({ titre: 'Le vélo', contenu })
+    const textes = saisie.etapes[1]!.textes
+    expect(textes.map((x) => x.chemin).slice(0, 2)).toEqual([
+      'cartes.0.situation',
+      'cartes.0.pourquoi',
+    ])
+    textes[0]!.valeur = 'Un client te coupe : que fais-tu ?'
+    const r = validerSaisieScene(contenu, saisie)
+    if (!r.ok) throw new Error('valide attendu')
+    const etape = r.valeur.contenu.etapes[1]
+    if (etape?.mecanique !== 'reflexe') throw new Error('reflexe attendu')
+    expect(etape.cartes[0]).toEqual({
+      ...carte(1),
+      situation: 'Un client te coupe\u00a0: que fais-tu\u202f?',
     })
   })
 

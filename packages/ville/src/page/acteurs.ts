@@ -3,7 +3,7 @@
 // `personnage()` from the world; this only moves the parts it exposes.
 import * as THREE from 'three'
 
-import type { Action, Expression } from '../protocole'
+import type { Action, Expression, GestePublic } from '../protocole'
 
 /** What `personnage()` hangs on `userData`, as far as this file uses it. */
 interface Membres {
@@ -36,6 +36,8 @@ export class Acteur {
   private capTete = 0
   private readonly phase = Math.random() * Math.PI * 2
   private assis: boolean
+  /** A held posture: the head turned away or bowed, added to whatever else it does. */
+  private posture = { cap: 0, inclinaison: 0 }
 
   constructor(
     readonly figure: THREE.Object3D,
@@ -96,6 +98,38 @@ export class Acteur {
       case 'regarder':
         this.regard = regardables(action.cible)
         break
+      case 'posture':
+        this.poser(action.geste)
+        break
+    }
+  }
+
+  /** A listener's held posture: a hand up, looking away, head down on a phone, arms crossed. */
+  poser(geste: GestePublic): void {
+    const m = this.membres
+    this.posture = { cap: 0, inclinaison: 0 }
+    for (const b of m.bras) b.rotation.set(0, 0, 0)
+    m.bras[0]!.rotation.z = -0.16
+    m.bras[1]!.rotation.z = 0.16
+    switch (geste) {
+      case 'main_levee':
+        m.lever('droit', 2.7, 0.3)
+        break
+      case 'detourne':
+        this.posture.cap = 0.95
+        this.regard = null
+        break
+      case 'tete_baissee':
+        this.posture.inclinaison = 0.6
+        m.bras[0]!.rotation.x = -0.75
+        m.bras[1]!.rotation.x = -0.75
+        break
+      case 'bras_croises':
+        m.bras[0]!.rotation.set(-1.15, 0, 0.75)
+        m.bras[1]!.rotation.set(-1.15, 0, -0.75)
+        break
+      default:
+        break
     }
   }
 
@@ -148,8 +182,8 @@ export class Acteur {
       const capCorps = new THREE.Euler().setFromQuaternion(corps, 'YXZ').y
       capVise = THREE.MathUtils.clamp(angle(monde - capCorps), -0.9, 0.9)
     }
-    this.capTete += (capVise - this.capTete) * Math.min(1, dt * 6)
-    m.tete.rotation.set(inclinaison, this.capTete, m.tete.rotation.z)
+    this.capTete += (capVise + this.posture.cap - this.capTete) * Math.min(1, dt * 6)
+    m.tete.rotation.set(inclinaison + this.posture.inclinaison, this.capTete, m.tete.rotation.z)
   }
 }
 

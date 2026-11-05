@@ -344,3 +344,123 @@ export function ciblesDe(etape: EtapeDe<'plaider'> | EtapeDe<'improviser'>): Cib
     return etape.pieces.map((p) => ({ cle: p.cle, description: p.fait }))
   return etape.attendu
 }
+
+// ── The silent mechanics of 2026-11-05 ───────────────────────────────────────────────────
+
+/** « Va à l'essentiel »: `retires[p]` are the segments removed in passage p. */
+export function verdictCouper(etape: EtapeDe<'couper'>, retires: readonly (readonly number[])[]) {
+  let superflusTotal = 0
+  let superflusRetires = 0
+  let utilesRetires = 0
+  etape.passages.forEach((passage, i) => {
+    const r = new Set(retires[i] ?? [])
+    passage.segments.forEach((s, k) => {
+      if (s.superflu) {
+        superflusTotal += 1
+        if (r.has(k)) superflusRetires += 1
+      } else if (r.has(k)) utilesRetires += 1
+    })
+  })
+  const oublies = superflusTotal - superflusRetires
+  const erreurs = oublies + utilesRetires
+  return {
+    gagnee: erreurs <= etape.max_erreurs,
+    superflusTotal,
+    superflusRetires,
+    utilesRetires,
+    oublies,
+    erreurs,
+  }
+}
+
+/** Seconds per card of « Du tac au tac » at a difficulty. */
+export function secondesReflexe(etape: EtapeDe<'reflexe'>, rang: Rang): number {
+  return Math.max(2, Math.round(etape.secondes * REGLAGES_RANG[rang].duree * 10) / 10)
+}
+
+/** `reponses[i]`: true for the right answer, false for the wrong one, null when time ran out. */
+export function verdictReflexe(etape: EtapeDe<'reflexe'>, reponses: readonly (boolean | null)[]) {
+  const justes = reponses.filter((r) => r === true).length
+  return {
+    gagnee: justes >= Math.min(etape.minimum, etape.cartes.length),
+    justes,
+    fausses: reponses.filter((r) => r === false).length,
+    ratees: reponses.filter((r) => r === null).length,
+  }
+}
+
+/** « Le ton juste »: `choix[m]` is the version picked in round m. */
+export function verdictEcouterTon(etape: EtapeDe<'ecouter_ton'>, choix: readonly number[]) {
+  const justes = etape.manches.filter((m, i) => m.versions[choix[i] ?? -1]?.juste === true).length
+  return { gagnee: justes >= Math.min(etape.minimum, etape.manches.length), justes }
+}
+
+/** « Lis la salle »: one flag per round, read the room right (targets found, the right move). */
+export function verdictLireSalle(etape: EtapeDe<'lire_salle'>, reussies: readonly boolean[]) {
+  const n = reussies.filter(Boolean).length
+  return { gagnee: n >= Math.min(etape.minimum, etape.manches.length), reussies: n }
+}
+
+/** A text with « / » marks: its words, and after which word each pause comes. */
+export function decouperPauses(texte: string): { mots: string[]; marques: number[] } {
+  const mots: string[] = []
+  const marques: number[] = []
+  // French spaces its punctuation: « : », « ? » and a closing guillemet belong to the word
+  // before them, an opening guillemet to the word after it. None is a word of its own to tap.
+  let ouvrant = ''
+  for (const jeton of texte.split(/\s+/).filter(Boolean)) {
+    const pause = jeton.includes('/')
+    const propre = jeton.replace(/\//g, '')
+    if (propre === '«') ouvrant = '«\u00a0'
+    else if (propre && /^[:;!?»…]+$/u.test(propre) && mots.length > 0)
+      mots[mots.length - 1] = `${mots[mots.length - 1]}\u00a0${propre}`
+    else if (propre) {
+      mots.push(ouvrant + propre)
+      ouvrant = ''
+    }
+    if (pause && mots.length > 0 && marques[marques.length - 1] !== mots.length - 1)
+      marques.push(mots.length - 1)
+  }
+  // A mark after the last word is the end of the text, not a pause to place.
+  return { mots, marques: marques.filter((m) => m < mots.length - 1) }
+}
+
+/** « Place les pauses »: `posees` are the word indexes after which the person put a pause. */
+export function verdictPauses(etape: EtapeDe<'pauses'>, posees: readonly number[]) {
+  const { marques } = decouperPauses(etape.texte)
+  const restantes = [...new Set(posees)].sort((a, b) => a - b)
+  let trouvees = 0
+  for (const m of marques) {
+    const i = restantes.findIndex((p) => Math.abs(p - m) <= etape.tolerance)
+    if (i >= 0) {
+      trouvees += 1
+      restantes.splice(i, 1)
+    }
+  }
+  const manquees = marques.length - trouvees
+  const enTrop = restantes.length
+  const erreurs = manquees + enTrop
+  return {
+    gagnee: erreurs <= etape.max_erreurs && trouvees >= Math.ceil(marques.length * 0.6),
+    attendues: marques.length,
+    trouvees,
+    manquees,
+    enTrop,
+    erreurs,
+  }
+}
+
+/** Seconds to read the plan of « Sans notes » at a difficulty. */
+export function secondesMemoire(etape: EtapeDe<'memoire'>, rang: Rang): number {
+  return Math.max(4, Math.round(etape.secondes * REGLAGES_RANG[rang].duree))
+}
+
+/** « Sans notes »: a wrong tap (out of order, or a point that was not there) is an error. */
+export function verdictMemoire(rang: Rang, erreurs: number) {
+  return { gagnee: erreurs <= (rang <= 2 ? 1 : 0), erreurs }
+}
+
+/** « Trie les idées »: a wrong box is an error. */
+export function verdictTri(etape: EtapeDe<'tri'>, erreurs: number) {
+  return { gagnee: erreurs <= etape.max_erreurs, erreurs }
+}

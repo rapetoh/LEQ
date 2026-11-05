@@ -18,6 +18,7 @@ import {
   type EtatScene,
   type FiltreScenes,
   type SaisieScene,
+  type TexteEtape,
 } from '../../modele/ville'
 import {
   chargerActivites,
@@ -365,23 +366,26 @@ function FormulaireScene({
                 }
               />
             ) : null}
-            {s.conseilsQuestions.map((conseil, j) => (
-              <ChampTexte
-                key={j}
-                id={`${id}-${i}-q${j}`}
-                libelle={t.conseilQuestion(j + 1)}
-                valeur={conseil}
-                max={LONGUEURS_SCENARIO.conseil}
-                lignes={2}
-                erreur={messageErreur(erreurs[`etapes.${i}.questions.${j}.conseil`])}
-                onChange={(v) =>
-                  changerEtape(i, `etapes.${i}.questions.${j}.conseil`, (e) => ({
-                    ...e,
-                    conseilsQuestions: e.conseilsQuestions.map((x, k) => (k === j ? v : x)),
-                  }))
-                }
-              />
-            ))}
+            {s.textes.map((texte, j) => {
+              const cle = `etapes.${i}.${texte.chemin}`
+              return (
+                <ChampTexte
+                  key={texte.chemin}
+                  id={`${id}-${i}-t${j}`}
+                  libelle={libelleTexte(texte)}
+                  valeur={texte.valeur}
+                  max={texte.max}
+                  lignes={2}
+                  erreur={messageErreur(erreurs[cle])}
+                  onChange={(v) =>
+                    changerEtape(i, cle, (e) => ({
+                      ...e,
+                      textes: e.textes.map((x, k) => (k === j ? { ...x, valeur: v } : x)),
+                    }))
+                  }
+                />
+              )
+            })}
           </div>
         )
       })}
@@ -402,4 +406,27 @@ function FormulaireScene({
       </div>
     </form>
   )
+}
+
+/** The label of a text inside a step, with the item it belongs to. */
+function libelleTexte(texte: TexteEtape): string {
+  const [n = 1, k = 1] = texte.numeros
+  switch (texte.genre) {
+    case 'conseilQuestion':
+      return t.conseilQuestion(n)
+    case 'explicationPassage':
+      return t.explicationPassage(n)
+    case 'situationCarte':
+      return t.situationCarte(n)
+    case 'pourquoiCarte':
+      return t.pourquoiCarte(n)
+    case 'questionManche':
+      return t.questionManche(n)
+    case 'explicationVersion':
+      return t.explicationVersion(n, k)
+    case 'explicationManche':
+      return t.explicationManche(n)
+    case 'explicationElement':
+      return t.explicationElement(n)
+  }
 }

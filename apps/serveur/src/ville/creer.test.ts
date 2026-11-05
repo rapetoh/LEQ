@@ -1,4 +1,4 @@
-import { ReponseDicteeSceneSchema, type Scenario } from '@leq/domaine'
+import { ReponseDicteeSceneSchema, ScenarioSchema, type Scenario } from '@leq/domaine'
 import { describe, expect, it, vi } from 'vitest'
 
 import type { Executeur } from '../db.js'
@@ -320,6 +320,106 @@ describe('the contract a draft is held to', () => {
     expect(contrat(plaidoirie, 'plaider')).toEqual([
       "etapes.0.objection.repond_avec : la pièce « facture » n'existe pas",
     ])
+  })
+})
+
+describe('the silent mechanics of 2026-11-05', () => {
+  const avec = (etape: Record<string, unknown>) =>
+    ({ ...SCENE, etapes: [...SCENE.etapes, etape] }) as unknown as Scenario
+  const contrat = (etape: Record<string, unknown>) =>
+    problemesContrat('marchander', ScenarioSchema.parse(avec(etape)), CONTEXTE)
+
+  it('puts every idea in a box that exists', () => {
+    expect(
+      contrat({
+        mecanique: 'tri',
+        consigne: 'Range chaque idée.',
+        categories: [
+          { cle: 'pour', nom: 'Pour' },
+          { cle: 'contre', nom: 'Contre' },
+        ],
+        elements: [
+          { texte: 'Le prix baisse.', categorie: 'pour' },
+          { texte: 'Le pneu est lisse.', categorie: 'contre' },
+          { texte: 'Il est léger.', categorie: 'pour' },
+          { texte: 'Il grince.', categorie: 'peut_etre' },
+        ],
+      }),
+    ).toEqual(["etapes.1.elements.3.categorie : « peut_etre » n'est pas une catégorie"])
+  })
+
+  it('reads a room from the places of the decor, and taps only who is in it', () => {
+    const personne = (place: string, expression = 'neutre') => ({ place, expression })
+    expect(
+      contrat({
+        mecanique: 'lire_salle',
+        consigne: 'Trouve qui décroche.',
+        manches: [
+          {
+            public: [personne('vendeur'), personne('client', 'ennui'), personne('estrade')],
+            question: 'Qui décroche ?',
+            cibles: ['client', 'balcon'],
+            explication: "L'ennui se voit avant le bâillement.",
+          },
+        ],
+      }),
+    ).toEqual([
+      "etapes.1.manches.0.public.2.place : « estrade » n'est pas une place du décor marche",
+      "etapes.1.manches.0.cibles : « balcon » n'est pas dans le public",
+    ])
+  })
+
+  it('asks for exactly one right tone', () => {
+    const version = (juste: boolean) => ({ ton: 'Voix posée.', juste, explication: 'Rassure.' })
+    expect(
+      contrat({
+        mecanique: 'ecouter_ton',
+        consigne: 'Choisis le ton qui rassure.',
+        manches: [
+          {
+            par: 'mamadou',
+            phrase: 'Le train aura du retard.',
+            question: 'Laquelle rassure le quai ?',
+            versions: [version(true), version(true)],
+          },
+        ],
+      }),
+    ).toEqual(['etapes.1.manches.0.versions : exactement une version juste'])
+  })
+
+  it('never lets the reading change a face, a gesture or a box', async () => {
+    const salle = {
+      mecanique: 'tri',
+      consigne: 'Range chaque idée.',
+      categories: [
+        { cle: 'pour', nom: 'Pour' },
+        { cle: 'contre', nom: 'Contre' },
+      ],
+      elements: [
+        { texte: 'Le prix baisse.', categorie: 'pour' },
+        { texte: 'Le pneu est lisse.', categorie: 'contre' },
+        { texte: 'Il est léger.', categorie: 'pour' },
+        { texte: 'Il grince.', categorie: 'contre' },
+      ],
+    }
+    const l = relecteur({
+      corrections: [
+        { chemin: 'etapes.1.elements.0.categorie', texte: 'contre', raison: 'mauvaise boîte' },
+        { chemin: 'etapes.1.categories.0.nom', texte: 'Ce qui plaide pour', raison: 'plus clair' },
+      ],
+      alertes: [],
+    })
+    const resultat = await creerScene(
+      entree(),
+      CONTEXTE,
+      redacteur(reponse({}, avec(salle))).fake,
+      l.fake,
+    )
+    expect(resultat.corrections).toEqual([
+      { chemin: 'etapes.1.categories.0.nom', raison: 'plus clair' },
+    ])
+    const etape = resultat.brouillon.scenario.etapes[1]
+    expect(etape?.mecanique === 'tri' && etape.elements[0]?.categorie).toBe('pour')
   })
 })
 

@@ -25,7 +25,9 @@ import {
   momentsBlancs,
   Objectif,
   Objectifs,
+  niveauVoix,
   Puce,
+  RetourVoix,
   Surtitre,
   TitreFeuille,
   useSeanceEtape,
@@ -49,6 +51,7 @@ export function EtapeTenir({ etape, ctx, surFin, surEchec }: PropsEtape<'tenir'>
   const [part, setPart] = useState(DEPART)
   const [silence, setSilence] = useState(0)
   const [volume, setVolume] = useState<number | null>(null)
+  const [voix, setVoix] = useState({ niveau: 0, parle: false, texte: '' })
   const [places, setPlaces] = useState<string[]>([])
   const [bequille, setBequille] = useState<string | null>(null)
 
@@ -138,6 +141,7 @@ export function EtapeTenir({ etape, ctx, surFin, surEchec }: PropsEtape<'tenir'>
     const sil = s.silenceS()
     setSilence(sil)
     setVolume(v.volumeParoleDb)
+    setVoix({ niveau: niveauVoix(v.niveauDb), parle: v.parle, texte: s.texteRecent() })
     appliquer(
       avancerFoule(
         partRef.current,
@@ -259,6 +263,7 @@ export function EtapeTenir({ etape, ctx, surFin, surEchec }: PropsEtape<'tenir'>
       <CompteARebours n={compte} />
       {phase === 'direct' && compte === 0 ? (
         <View style={[styles.bas, { paddingBottom: ctx.bas + espaces.m }]} pointerEvents="none">
+          <RetourVoix niveau={voix.niveau} parle={voix.parle} texte={voix.texte} invite={t('ville.scene.aToi')} />
           <Vumetre volumeDb={volume} />
         </View>
       ) : null}
@@ -308,5 +313,5 @@ const styles = StyleSheet.create({
     backgroundColor: couleurs.blanc,
   },
   bequille: { alignSelf: 'center' },
-  bas: { position: 'absolute', left: espaces.m, right: espaces.m, bottom: 0 },
+  bas: { position: 'absolute', left: espaces.m, right: espaces.m, bottom: 0, gap: espaces.s },
 })

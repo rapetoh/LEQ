@@ -3,10 +3,12 @@ import type { EtapeScene } from '@leq/domaine'
 
 import type { ContexteScene, EchecEtape, ResultatEtape } from './commun'
 import { EtapeDebattre, EtapeDialoguer } from './Conversation'
+import { EtapeCouper, EtapeMemoire, EtapePauses, EtapeReflexe, EtapeTri } from './Jeux'
 import { EtapeDire, EtapeEchauffer, EtapeImproviser, EtapeRaconter } from './Parler'
 import { EtapePlaider } from './Plaider'
 import { EtapeObserver, EtapeReperer } from './Regarder'
 import { EtapeRepondre } from './Repondre'
+import { EtapeEcouterTon, EtapeLireSalle } from './Salle'
 import { EtapeChoisir, EtapeJuger, EtapeOrdonner } from './Silencieuses'
 import { EtapeTenir } from './Tenir'
 
@@ -50,5 +52,19 @@ export function Etape({ etape, ...p }: Props) {
       return <EtapeReperer etape={etape} {...p} />
     case 'observer':
       return <EtapeObserver etape={etape} {...p} />
+    case 'couper':
+      return <EtapeCouper etape={etape} {...p} />
+    case 'reflexe':
+      return <EtapeReflexe etape={etape} {...p} />
+    case 'ecouter_ton':
+      return <EtapeEcouterTon etape={etape} {...p} />
+    case 'lire_salle':
+      return <EtapeLireSalle etape={etape} {...p} />
+    case 'pauses':
+      return <EtapePauses etape={etape} {...p} />
+    case 'memoire':
+      return <EtapeMemoire etape={etape} {...p} />
+    case 'tri':
+      return <EtapeTri etape={etape} {...p} />
   }
 }

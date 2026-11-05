@@ -8,7 +8,15 @@ import {
   type Rang,
   type Scenario,
 } from '@leq/domaine'
-import type { Acteur, Action, Apparence, Commande, Moment as Lumiere } from '@leq/ville/protocole'
+import type {
+  Acteur,
+  Action,
+  Apparence,
+  Commande,
+  Expression,
+  GestePublic,
+  Moment as Lumiere,
+} from '@leq/ville/protocole'
 
 import { t } from '@/i18n/fr'
 
@@ -65,6 +73,56 @@ export function commandeDecor(
     ...(mise.vue ? { vue: mise.vue } : {}),
     options: mise.options,
   }
+}
+
+const PEAUX = ['#f1c7a5', '#a0643f', '#d9a27a', '#6b4128', '#e3b58f', '#8d5a3b']
+const CHEVEUX: Apparence['cheveux']['style'][] = ['court', 'long', 'afro', 'chignon', 'plaque', 'tresses', 'queue', 'chauve']
+const TEINTES = ['#231c1a', '#5b3a24', '#b07a45', '#3b2a20', '#d8c7a8', '#7a4a2a']
+const TENUES: Apparence['tenue'][] = ['pull', 'chemise', 'robe', 'tailleur', 'pull', 'chemise']
+const HAUTS = ['#3D6FB6', '#C2462E', '#2F8F6B', '#E0A030', '#6C4FA3', '#D9D4C7', '#B5476E', '#2E4B5F']
+
+/** A listener with no character of their own: varied, the same for the same seat. */
+export function apparenceFigurant(k: number): Apparence {
+  return {
+    peau: PEAUX[k % PEAUX.length]!,
+    cheveux: { style: CHEVEUX[(k * 5 + 1) % CHEVEUX.length]!, couleur: TEINTES[(k * 7 + 2) % TEINTES.length]! },
+    tenue: TENUES[(k * 3 + 1) % TENUES.length]!,
+    haut: HAUTS[(k * 5 + 3) % HAUTS.length]!,
+    bas: '#26334f',
+    chaussures: '#2a2522',
+  }
+}
+
+/**
+ * The decor of « Lis la salle »: the scene's cast, with the round's listeners in their seats,
+ * each with the face and posture the round gives them.
+ */
+export function commandeSalle(
+  mise: MiseEnScene,
+  personnages: ReadonlyMap<string, PersonnageVu>,
+  moi: ApparenceVille | null,
+  public_: readonly {
+    place: string
+    personnage?: string | undefined
+    expression: Expression
+    geste: GestePublic
+  }[],
+): Commande {
+  const base = commandeDecor(mise, personnages, moi)
+  if (base.type !== 'decor') return base
+  const places = new Set(public_.map((p) => p.place))
+  const acteurs = base.acteurs.filter((a) => !places.has(a.place))
+  public_.forEach((p, k) => {
+    const perso = p.personnage ? personnages.get(p.personnage)?.apparence : undefined
+    acteurs.push({
+      cle: p.personnage && perso ? p.personnage : `salle_${k}`,
+      place: p.place,
+      apparence: perso ? versApparence(perso) : apparenceFigurant(k),
+      expression: p.expression,
+      geste: p.geste,
+    })
+  })
+  return { ...base, acteurs }
 }
 
 export function nomNiveau(rang: Rang): string {
@@ -180,8 +238,11 @@ export class Plateau {
       audio,
       assourdir,
       surDebut,
+      ton,
     }: {
       audio?: string | null
+      /** How to say a written line (« Le ton juste »). */
+      ton?: string
       assourdir?: (ms: number) => void
       /** Called when the voice starts, with its length; 0 when there is no voice. */
       surDebut?: (ms: number) => void
@@ -203,7 +264,7 @@ export class Plateau {
       const jouer =
         audio !== undefined
           ? this.voix.direAudio(audio, surFin)
-          : this.voix.dire(personnage, texte, surFin)
+          : this.voix.dire(personnage, texte, surFin, ton)
       void jouer.then((ms) => {
         surDebut?.(ms)
         if (ms > 0) {

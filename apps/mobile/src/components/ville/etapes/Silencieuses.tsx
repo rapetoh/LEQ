@@ -16,25 +16,20 @@ import Animated, {
 
 import { Bouton } from '@/components/ui/Bouton'
 import { Icone } from '@/components/ui/Icone'
-import { t } from '@/i18n/fr'
+import { t, tNombre } from '@/i18n/fr'
 import { prechargerLigne } from '@/services/ville/voix'
 import { vibrerErreur, vibrerLeger, vibrerSucces } from '@/services/vibrations'
 import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
 
-import { Feuille, Surtitre, Texte, TitreFeuille, type LigneBilan, type PropsEtape } from './commun'
-
-/** A stable shuffle that never leaves the list in its own order. */
-function melanger<T>(liste: readonly T[], graine: number): T[] {
-  const copie = liste.map((x, i) => ({ x, i }))
-  let s = graine
-  for (let i = copie.length - 1; i > 0; i -= 1) {
-    s = (s * 9301 + 49297) % 233280
-    const j = Math.floor((s / 233280) * (i + 1))
-    ;[copie[i], copie[j]] = [copie[j]!, copie[i]!]
-  }
-  if (copie.length > 1 && copie.every((c, k) => c.i === k)) copie.push(copie.shift()!)
-  return copie.map((c) => c.x)
-}
+import {
+  Feuille,
+  melanger,
+  Surtitre,
+  Texte,
+  TitreFeuille,
+  type LigneBilan,
+  type PropsEtape,
+} from './commun'
 
 function hauteurFeuille(h: number): number {
   return Math.round(h * 0.74)
@@ -84,7 +79,7 @@ export function EtapeChoisir({ etape, ctx, surFin }: PropsEtape<'choisir'>) {
       parlee: false,
       moments: [],
       lignes: [
-        { texte: t('ville.choisir.justes', { n: v.justes, total: attendues }), ok: v.gagnee },
+        { texte: tNombre(v.justes, 'ville.choisir.juste', 'ville.choisir.justes', { total: attendues }), ok: v.gagnee },
       ],
       conseil: null,
       resultat: { justes: v.justes, choix: choix.current },

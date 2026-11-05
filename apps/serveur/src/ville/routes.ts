@@ -21,7 +21,9 @@ export interface DependancesVille {
 }
 
 /** Requests a person may make per minute on each route, and « Ton vrai rendez-vous » per day. */
-const PLAFONDS = { phrase: 90, replique: 30, voix: 90, rendezVousJour: 5 }
+// A phrase is read while it is spoken (every few words) and again when it ends: about two
+// readings a second at most for someone who talks fast.
+const PLAFONDS = { phrase: 180, replique: 30, voix: 120, dire: 40, rendezVousJour: 5 }
 
 class Plafond {
   private readonly compte = new Map<string, { debut: number; n: number }>()
@@ -82,8 +84,16 @@ const CorpsReplique = z.object({
   historique: z.array(Tour).max(24),
   phrase: z.string().min(1).max(1200),
   dernier: z.boolean().default(false),
+  /** False: the reply comes back as text at once; the phone asks for its voice with /ville/dire. */
+  audio: z.boolean().default(true),
 })
-const CorpsVoix = z.object({ personnage: z.string().max(60), texte: z.string().min(1).max(400) })
+const CorpsVoix = z.object({
+  personnage: z.string().max(60),
+  texte: z.string().min(1).max(400),
+  /** How to say it, for « Le ton juste »: an instruction to the voice. */
+  ton: z.string().max(300).optional(),
+})
+const CorpsDire = z.object({ personnage: z.string().max(60), texte: z.string().min(1).max(1200) })
 const CorpsRendezVous = z.object({ description: z.string().min(20).max(800) })
 
 /** What a phrase of a step can carry, read from the scenario. */
@@ -114,6 +124,7 @@ export function routesVille(app: Hono, d: DependancesVille): void {
     phrase: new Plafond(PLAFONDS.phrase),
     replique: new Plafond(PLAFONDS.replique),
     voix: new Plafond(PLAFONDS.voix),
+    dire: new Plafond(PLAFONDS.dire),
   }
   const qui = async (jeton: string | undefined) => {
     const t = (jeton ?? '').replace(/^Bearer\s+/i, '')
@@ -163,7 +174,9 @@ export function routesVille(app: Hono, d: DependancesVille): void {
         phrase: corps.data.phrase,
         dernierTour: corps.data.dernier,
       })
-      const audio = await synthetiser(d.openai, p.voix, r.texte).catch(() => null)
+      const audio = corps.data.audio
+        ? await synthetiser(d.openai, p.voix, r.texte).catch(() => null)
+        : null
       return c.json({ ok: true, ...r, audio: audio ? Buffer.from(audio).toString('base64') : null })
     }
     if (etape.mecanique === 'debattre') {
@@ -183,7 +196,9 @@ export function routesVille(app: Hono, d: DependancesVille): void {
         historique: corps.data.historique,
         phrase: corps.data.phrase,
       })
-      const audio = await synthetiser(d.openai, p.voix, r.texte).catch(() => null)
+      const audio = corps.data.audio
+        ? await synthetiser(d.openai, p.voix, r.texte).catch(() => null)
+        : null
       return c.json({ ok: true, ...r, audio: audio ? Buffer.from(audio).toString('base64') : null })
     }
     return c.json({ ok: false, erreur: 'requete' }, 400)
@@ -197,8 +212,21 @@ export function routesVille(app: Hono, d: DependancesVille): void {
     if (!corps.success) return c.json({ ok: false, erreur: 'requete' }, 400)
     const p = await lirePersonnage(d.db, corps.data.personnage)
     if (!p) return c.json({ ok: false, erreur: 'introuvable' }, 404)
-    const url = await voixDe(d.openai, d.supabase, p.voix, corps.data.texte)
+    const url = await voixDe(d.openai, d.supabase, p.voix, corps.data.texte, corps.data.ton)
     return c.json({ ok: true, url })
+  })
+
+  // A character's reply spoken now, for a conversation: the phone already shows the text.
+  app.post('/ville/dire', async (c) => {
+    const uid = await qui(c.req.header('authorization'))
+    if (!uid) return c.json({ ok: false, erreur: 'interdit' }, 401)
+    if (!plafonds.dire.passe(uid)) return c.json({ ok: false, erreur: 'trop_vite' }, 429)
+    const corps = CorpsDire.safeParse(await c.req.json().catch(() => null))
+    if (!corps.success) return c.json({ ok: false, erreur: 'requete' }, 400)
+    const p = await lirePersonnage(d.db, corps.data.personnage)
+    if (!p) return c.json({ ok: false, erreur: 'introuvable' }, 404)
+    const audio = await synthetiser(d.openai, p.voix, corps.data.texte)
+    return c.json({ ok: true, audio: Buffer.from(audio).toString('base64') })
   })
 
   app.post('/ville/rendez-vous', async (c) => {

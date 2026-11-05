@@ -63,6 +63,13 @@ const ICONES: Partial<
   juger: { sf: 'eye.fill', material: 'visibility' },
   ordonner: { sf: 'list.number', material: 'format-list-numbered' },
   reperer: { sf: 'ear.fill', material: 'hearing' },
+  couper: { sf: 'scissors', material: 'content-cut' },
+  reflexe: { sf: 'bolt.fill', material: 'bolt' },
+  ecouter_ton: { sf: 'speaker.wave.2.fill', material: 'volume-up' },
+  lire_salle: { sf: 'theatermasks.fill', material: 'theater-comedy' },
+  pauses: { sf: 'pause.fill', material: 'pause' },
+  memoire: { sf: 'brain.head.profile', material: 'psychology' },
+  tri: { sf: 'square.grid.2x2.fill', material: 'category' },
 }
 
 export function FicheLieu({

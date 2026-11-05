@@ -9,10 +9,11 @@ import { voixDeLigne } from './donnees'
 /** Lines fetched in advance, by « character|text ». */
 const adresses = new Map<string, Promise<string>>()
 
-export function prechargerLigne(personnage: string, texte: string): void {
-  const cle = `${personnage}|${texte}`
+/** Fetches a line ahead, said in a given tone when there is one (« Le ton juste »). */
+export function prechargerLigne(personnage: string, texte: string, ton?: string): void {
+  const cle = `${personnage}|${ton ?? ''}|${texte}`
   if (!adresses.has(cle)) {
-    const p = voixDeLigne(personnage, texte)
+    const p = voixDeLigne(personnage, texte, ton)
     p.catch(() => adresses.delete(cle))
     adresses.set(cle, p)
   }
@@ -34,9 +35,9 @@ export class VoixScene {
    * Plays a written line of a character; answers its length in milliseconds once it started
    * (0 when it could not play: the scene goes on with the bubble alone).
    */
-  async dire(personnage: string, texte: string, surFin?: () => void): Promise<number> {
-    const cle = `${personnage}|${texte}`
-    prechargerLigne(personnage, texte)
+  async dire(personnage: string, texte: string, surFin?: () => void, ton?: string): Promise<number> {
+    const cle = `${personnage}|${ton ?? ''}|${texte}`
+    prechargerLigne(personnage, texte, ton)
     try {
       const url = await adresses.get(cle)!
       return await this.jouer(url, surFin)

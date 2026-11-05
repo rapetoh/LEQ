@@ -25,7 +25,10 @@ import {
   mesuresDe,
   Objectif,
   Objectifs,
+  Ecouteur,
+  niveauVoix,
   Replique,
+  RetourVoix,
   sansLesRepliques,
   TitreFeuille,
   useSeanceEtape,
@@ -62,6 +65,7 @@ export function EtapeRepondre({ etape, index, ctx, surFin, surEchec }: PropsEtap
   const [ecoule, setEcoule] = useState(0)
   const [aParle, setAParle] = useState(false)
   const [enCours, setEnCours] = useState('')
+  const [voix, setVoix] = useState({ niveau: 0, parle: false })
 
   const courante = useRef(0)
   const etatTour = useRef<Tour>('pose')
@@ -72,6 +76,7 @@ export function EtapeRepondre({ etape, index, ctx, surFin, surEchec }: PropsEtap
   const plages = useRef<[number, number][]>([])
   const fini = useRef(false)
   const lente = useRef(false)
+  const ecouteur = useRef(new Ecouteur(ctx.plateau, etape.par))
 
   useEffect(() => {
     for (const q of etape.questions) prechargerLigne(etape.par, q.texte)
@@ -213,6 +218,8 @@ export function EtapeRepondre({ etape, index, ctx, surFin, surEchec }: PropsEtap
     const ecouleS = s.temps() - debutQuestion.current
     setEcoule(ecouleS)
     const v = s.voix()
+    setVoix({ niveau: niveauVoix(v.niveauDb), parle: v.parle })
+    ecouteur.current.suivre(v.parle, 0.1)
     if (v.parle) {
       parole.current += 0.1
       if (demarrage.current === null) demarrage.current = ecouleS
@@ -308,7 +315,7 @@ export function EtapeRepondre({ etape, index, ctx, surFin, surEchec }: PropsEtap
               </Text>
               <Jauge
                 valeur={tour === 'ecoute' ? 1 - ecoule / max : tour === 'pose' ? 1 : 0}
-                couleur={ecoule > max * 0.8 ? '#FF8A9E' : couleurs.or}
+                couleur={ecoule > max * 0.8 ? couleurs.roseSurNuit : couleurs.or}
               />
             </Vitre>
             <Replique nom={ctx.nom(etape.par)} texte={q.texte} />
@@ -318,11 +325,7 @@ export function EtapeRepondre({ etape, index, ctx, surFin, surEchec }: PropsEtap
       <CompteARebours n={compte} />
       {phase === 'direct' && tour === 'ecoute' ? (
         <View style={[styles.bas, { paddingBottom: ctx.bas + espaces.s }]}>
-          {enCours ? (
-            <Replique nom={t('ville.scene.toi')} texte={enCours} personne lignes={3} />
-          ) : (
-            <Text style={styles.aToi}>{t('ville.scene.aToi')}</Text>
-          )}
+          <RetourVoix niveau={voix.niveau} parle={voix.parle} texte={enCours} invite={t('ville.scene.aToi')} />
           {aParle ? (
             <BoutonFini onPress={() => seance.current && suivante(seance.current)} />
           ) : null}

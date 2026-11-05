@@ -169,10 +169,21 @@ function Scene({
     }
   }, [monterDecor, plateau])
 
+  const toucher = useRef<((cle: string, place: string) => void) | null>(null)
+  const [touchable, setTouchable] = useState(false)
+  const surToucher = useCallback(
+    (f: ((cle: string, place: string) => void) | null) => {
+      toucher.current = f
+      setTouchable(f !== null)
+      envoyer({ type: 'touchable', actif: f !== null })
+    },
+    [envoyer],
+  )
   const surEvenement = useCallback(
     (e: Evenement) => {
       if (e.type === 'decorPret' && e.decor === contenu.decor.cle)
         setDecor({ foule: e.foule, vues: e.vues })
+      if (e.type === 'acteurTouche') toucher.current?.(e.cle, e.place)
     },
     [contenu.decor.cle],
   )
@@ -196,6 +207,9 @@ function Scene({
     haut: insets.top + 56,
     bas: insets.bottom,
     bruit: () => new Promise<boolean>((resoudre) => setBruitDemande(() => resoudre)),
+    surToucher,
+    remonter: monterDecor,
+    hauteur: height,
   }
 
   const repondreBruit = (continuer: boolean) => {
@@ -304,7 +318,7 @@ function Scene({
         <PageVille
           ref={page}
           onEvenement={surEvenement}
-          interactif={false}
+          interactif={touchable}
           fond={couleurs.bleuNuit}
           style={StyleSheet.absoluteFill}
         />

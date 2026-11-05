@@ -232,6 +232,27 @@
   line-height: 1.6;
 }
 
+.passage {
+  line-height: 1.7;
+}
+
+.superflu {
+  color: var(--texte-3);
+  text-decoration-color: var(--erreur);
+  text-decoration-thickness: 2px;
+}
+
+/* A breath in a text to say: a thin bar between two words. */
+.pause {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin: 0 6px;
+  vertical-align: -0.2em;
+  border-radius: 1px;
+  background: var(--orange);
+}
+
 .meta {
   color: var(--texte-3);
   font-size: 12.5px;

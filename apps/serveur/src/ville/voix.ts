@@ -18,6 +18,8 @@ export async function synthetiser(
   config: ConfigOpenAI,
   preset: string,
   texte: string,
+  /** How to say it (« Le ton juste »); the conversational default otherwise. */
+  ton?: string,
 ): Promise<Uint8Array> {
   const reponse = await appeler(config, '/v1/audio/speech', {
     method: 'POST',
@@ -27,15 +29,16 @@ export async function synthetiser(
       voice: preset,
       input: texte,
       response_format: 'mp3',
-      instructions: CONSIGNE,
+      instructions: ton ? `${CONSIGNE} ${ton}` : CONSIGNE,
     }),
     delaiMs: 30_000,
   })
   return new Uint8Array(await reponse.arrayBuffer())
 }
 
-export function cheminVoix(preset: string, texte: string): string {
-  return `${createHash('sha256').update(`${preset}|${texte}`).digest('hex').slice(0, 40)}.mp3`
+export function cheminVoix(preset: string, texte: string, ton?: string): string {
+  const cle = ton ? `${preset}|${ton}|${texte}` : `${preset}|${texte}`
+  return `${createHash('sha256').update(cle).digest('hex').slice(0, 40)}.mp3`
 }
 
 /** The public address of a spoken line, synthesising and storing it the first time. */
@@ -44,12 +47,13 @@ export async function voixDe(
   supabase: SupabaseClient,
   preset: string,
   texte: string,
+  ton?: string,
 ): Promise<string> {
-  const chemin = cheminVoix(preset, texte)
+  const chemin = cheminVoix(preset, texte, ton)
   const { data } = supabase.storage.from(BUCKET).getPublicUrl(chemin)
   const deja = await fetch(data.publicUrl, { method: 'HEAD' }).catch(() => null)
   if (deja?.ok) return data.publicUrl
-  const audio = await synthetiser(config, preset, texte)
+  const audio = await synthetiser(config, preset, texte, ton)
   const { error } = await supabase.storage
     .from(BUCKET)
     .upload(chemin, audio, { contentType: 'audio/mpeg', upsert: true })

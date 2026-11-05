@@ -1,12 +1,4 @@
-import {
-  CompteurExpressions,
-  normaliser,
-  suivreLecture,
-  SuiviMots,
-  syllabes,
-  trouverExpressions,
-  type Mot,
-} from '@/services/mots'
+import { CompteurExpressions, motsALire, nombreEnMots, normaliser, SuiviMots, suivreLecture, syllabes, trouverExpressions, type Mot } from '@/services/mots'
 
 // The words of the voice games: what the recogniser sends, read back as the games need it.
 
@@ -104,5 +96,28 @@ describe('syllabes', () => {
     expect(syllabes('télétravail')).toBe(4)
     expect(syllabes('collègues')).toBe(2)
     expect(syllabes('à')).toBe(1)
+  })
+})
+
+describe('numbers, written or heard', () => {
+  it('spells numbers the French way', () => {
+    expect(nombreEnMots(2015)).toEqual(['deux', 'mille', 'quinze'])
+    expect(nombreEnMots(71)).toEqual(['soixante', 'et', 'onze'])
+    expect(nombreEnMots(80)).toEqual(['quatre-vingts'])
+    expect(nombreEnMots(97)).toEqual(['quatre-vingt-dix-sept'])
+    expect(nombreEnMots(21)).toEqual(['vingt', 'et', 'un'])
+    expect(nombreEnMots(300)).toEqual(['trois', 'cents'])
+    expect(motsALire('Rendez-vous à 6h30, quai 2.')).toEqual(['rendez-vous', 'à', 'six', 'heures', 'trente', 'quai', 'deux'])
+  })
+
+  it('follows a reading when the recogniser writes digits for words in the text', () => {
+    const texte = 'Fernand chante depuis deux mille quinze, chaque matin.'
+    const entendus = ['Fernand', 'chante', 'depuis', '2015', 'chaque', 'matin'].map((m, i) => ({
+      brut: m,
+      norme: m.toLowerCase(),
+      debut: i * 0.4,
+      fin: i * 0.4 + 0.3,
+    }))
+    expect(suivreLecture(texte, entendus).position).toBe(8)
   })
 })

@@ -30,7 +30,10 @@ import {
 import { EXCEPTIONS, REGLES } from '../../../scripts/regles-strings.mjs'
 
 const ICI = dirname(fileURLToPath(import.meta.url))
-const MIGRATION = join(ICI, '../../migrations/20261102010000_la_ville_contenu.sql')
+// The migration this run writes. A content migration already pushed is never rewritten: once
+// this one is applied, the next change of content takes a new stamp here. Every row is inserted
+// only when absent, so each file carries the whole bank and replaying it changes nothing.
+const MIGRATION = join(ICI, '../../migrations/20261105010000_la_ville_contenu_2.sql')
 
 /**
  * The places and views of each decor, and the typography, are shared with the server that drafts

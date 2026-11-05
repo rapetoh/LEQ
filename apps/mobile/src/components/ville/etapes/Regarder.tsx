@@ -13,7 +13,7 @@ import Animated, {
 } from 'react-native-reanimated'
 
 import { Bouton } from '@/components/ui/Bouton'
-import { t } from '@/i18n/fr'
+import { t, tNombre } from '@/i18n/fr'
 import { normaliser, syllabes } from '@/services/mots'
 import { nombreEntier } from '@/services/nombres'
 import { commandeDecor } from '@/services/ville/scene'
@@ -159,7 +159,7 @@ export function EtapeReperer({ etape, ctx, surFin }: PropsEtape<'reperer'>) {
       parlee: false,
       moments: [],
       lignes: [
-        { texte: t('ville.reperer.attrapees', { n: v.attrapees, total }), ok: v.gagnee },
+        { texte: tNombre(v.attrapees, 'ville.reperer.attrapee', 'ville.reperer.attrapees', { total }), ok: v.gagnee },
         ...(v.fausses > 0
           ? [
               {

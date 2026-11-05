@@ -42,6 +42,20 @@ let courante: Scene | null = null
 /** The city is costly to build: it is kept while a decor plays, and found again after. */
 let carte: CarteVivante | null = null
 let enPause = false
+/** Taps on the people of a decor go to the host while this is on (« Lis la salle »). */
+let touchable = false
+let appui: { x: number; y: number; t: number } | null = null
+toile.addEventListener('pointerdown', (e) => {
+  appui = { x: e.clientX, y: e.clientY, t: performance.now() }
+})
+toile.addEventListener('pointerup', (e) => {
+  const a = appui
+  appui = null
+  if (!touchable || !a || courante?.genre !== 'decor') return
+  if (Math.hypot(e.clientX - a.x, e.clientY - a.y) > 14 || performance.now() - a.t > 900) return
+  const qui = courante.vivante.toucher(e.clientX, e.clientY, window.innerWidth, window.innerHeight)
+  if (qui) envoyer({ type: 'acteurTouche', cle: qui.cle, place: qui.place })
+})
 
 function liberer(scene: THREE.Scene): void {
   scene.traverse((o) => {
@@ -129,6 +143,15 @@ function executer(c: Commande): void {
       ombresStatiques(rendu, false)
       break
     }
+    case 'cadrerSur':
+      if (courante?.genre === 'decor') courante.vivante.cadrerSur(c.places)
+      break
+    case 'touchable':
+      touchable = c.actif
+      break
+    case 'marquer':
+      if (courante?.genre === 'decor') courante.vivante.marquer(c.place, c.etat)
+      break
     case 'pause':
       enPause = true
       break

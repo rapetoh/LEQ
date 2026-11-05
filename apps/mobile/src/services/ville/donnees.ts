@@ -350,6 +350,7 @@ export interface RepliquePersonnage {
   audio: string | null
 }
 
+/** A character's reply, text only: the screen shows it at once, its voice follows (`voixDirecte`). */
 export function repliquer(entree: {
   scenarioId: string
   etape: number
@@ -365,6 +366,7 @@ export function repliquer(entree: {
       historique: entree.historique,
       phrase: entree.phrase,
       dernier: entree.dernier,
+      audio: false,
     },
     30_000,
   )
@@ -391,6 +393,7 @@ export function tourDebat(entree: {
       historique: entree.historique,
       phrase: entree.phrase,
       dernier: false,
+      audio: false,
     },
     30_000,
   )
@@ -418,9 +421,23 @@ export async function verdictDebat(entree: {
   return r.verdict
 }
 
+/** A reply spoken now, mp3 in base64, or null when the voice failed (the text stays on screen). */
+export async function voixDirecte(personnage: string, texte: string): Promise<string | null> {
+  try {
+    const r = await poster<{ audio: string }>('/ville/dire', { personnage, texte }, 20_000)
+    return r.audio
+  } catch {
+    return null
+  }
+}
+
 /** The address of a character's written line, spoken (made the first time anyone needs it). */
-export async function voixDeLigne(personnage: string, texte: string): Promise<string> {
-  const r = await poster<{ url: string }>('/ville/voix', { personnage, texte }, 30_000)
+export async function voixDeLigne(personnage: string, texte: string, ton?: string): Promise<string> {
+  const r = await poster<{ url: string }>(
+    '/ville/voix',
+    { personnage, texte, ...(ton ? { ton } : {}) },
+    30_000,
+  )
   return r.url
 }
 

@@ -17,7 +17,7 @@ import Animated, { FadeInDown, ZoomIn } from 'react-native-reanimated'
 import { AlerteBlanc } from '@/components/enDirect/Hud'
 import { Bouton } from '@/components/ui/Bouton'
 import { t } from '@/i18n/fr'
-import { normaliser, suivreLecture, type Lecture } from '@/services/mots'
+import { motsALire, suivreLecture, type Lecture } from '@/services/mots'
 import { nombreEntier } from '@/services/nombres'
 import { jugerPhrase } from '@/services/ville/donnees'
 import type { BilanSeance, Seance } from '@/services/ville/seance'
@@ -36,7 +36,9 @@ import {
   momentsBlancs,
   Objectif,
   Objectifs,
+  niveauVoix,
   Puce,
+  RetourVoix,
   Surtitre,
   TitreFeuille,
   useSeanceEtape,
@@ -73,7 +75,7 @@ export function decouperTexte(texte: string) {
   for (const jeton of texte.split(/\s+/).filter(Boolean)) {
     const marque = jeton.includes('/')
     const propre = jeton.replace(/\//g, '')
-    const parts = normaliser(propre).split(' ').filter(Boolean).length
+    const parts = motsALire(propre).length
     if (parts === 0) {
       const precedent = mots[mots.length - 1]
       if (precedent) {
@@ -150,6 +152,7 @@ export function EtapeDire({ etape, ctx, surFin, surEchec }: PropsEtape<'dire'>) 
   const [phase, setPhase] = useState<'brief' | 'direct' | 'fin'>('brief')
   const [lecture, setLecture] = useState<Lecture | null>(null)
   const [temps, setTemps] = useState(0)
+  const [voix, setVoix] = useState({ niveau: 0, parle: false, texte: '' })
 
   const pauses = useRef(new Set<number>())
   const finLecture = useRef<number | null>(null)
@@ -222,6 +225,7 @@ export function EtapeDire({ etape, ctx, surFin, surEchec }: PropsEtape<'dire'>) 
   const tic = (s: Seance) => {
     const maintenant = s.temps()
     setTemps(maintenant)
+    setVoix({ niveau: niveauVoix(s.voix().niveauDb), parle: s.voix().parle, texte: s.texteRecent() })
     const l = suivreLecture(decoupe.propre, s.mots())
     lectureRef.current = l
     setLecture(l)
@@ -302,6 +306,7 @@ export function EtapeDire({ etape, ctx, surFin, surEchec }: PropsEtape<'dire'>) 
       <CompteARebours n={compte} />
       {phase === 'direct' && compte === 0 && temps > 5 ? (
         <View style={[styles.bas, { paddingBottom: ctx.bas + espaces.s }]}>
+          <RetourVoix niveau={voix.niveau} parle={voix.parle} texte={voix.texte} invite={t('ville.scene.aToi')} />
           <BoutonFini onPress={() => void finir()} />
         </View>
       ) : null}
@@ -324,6 +329,7 @@ export function EtapeImproviser({ etape, index, ctx, surFin, surEchec }: PropsEt
   const { compte, lancer, arreter, liberer, jouer, seance } = useSeanceEtape()
   const [phase, setPhase] = useState<'brief' | 'prepa' | 'direct' | 'fin' | 'reseau'>('brief')
   const [prepa, setPrepa] = useState(etape.preparation_s)
+  const [voix, setVoix] = useState({ niveau: 0, parle: false, texte: '' })
   const [temps, setTemps] = useState(0)
   const [silence, setSilence] = useState(0)
   const [connecteurs, setConnecteurs] = useState<string[]>([])
@@ -434,6 +440,7 @@ export function EtapeImproviser({ etape, index, ctx, surFin, surEchec }: PropsEt
     const maintenant = s.temps()
     setTemps(maintenant)
     setSilence(s.silenceS())
+    setVoix({ niveau: niveauVoix(s.voix().niveauDb), parle: s.voix().parle, texte: s.texteRecent() })
     if (maintenant >= duree) void finir()
   }
   const ticRef = useRef(tic)
@@ -586,6 +593,9 @@ export function EtapeImproviser({ etape, index, ctx, surFin, surEchec }: PropsEt
       </View>
       <CompteARebours n={compte} />
       <View style={[styles.bas, { paddingBottom: ctx.bas + espaces.m }]} pointerEvents="none">
+        {phase === 'direct' && compte === 0 ? (
+          <RetourVoix niveau={voix.niveau} parle={voix.parle} texte={voix.texte} invite={t('ville.scene.aToi')} />
+        ) : null}
         <Encart titre={t('ville.improviser.sujet')}>{sujet}</Encart>
       </View>
     </>
@@ -621,6 +631,7 @@ export function EtapeRaconter({ etape, index, ctx, surFin, surEchec }: PropsEtap
   const [temps, setTemps] = useState(0)
   const [silence, setSilence] = useState(0)
   const [placees, setPlacees] = useState<string[]>([])
+  const [voix, setVoix] = useState({ niveau: 0, parle: false, texte: '' })
   const fini = useRef(false)
 
   useEffect(() => {
@@ -702,6 +713,7 @@ export function EtapeRaconter({ etape, index, ctx, surFin, surEchec }: PropsEtap
     const maintenant = s.temps()
     setTemps(maintenant)
     setSilence(s.silenceS())
+    setVoix({ niveau: niveauVoix(s.voix().niveauDb), parle: s.voix().parle, texte: s.texteRecent() })
     if (maintenant >= duree + 20) void finir()
   }
   const ticRef = useRef(tic)
@@ -809,6 +821,9 @@ export function EtapeRaconter({ etape, index, ctx, surFin, surEchec }: PropsEtap
       </View>
       <CompteARebours n={compte} />
       <View style={[styles.bas, { paddingBottom: ctx.bas + espaces.s }]}>
+        {phase === 'direct' && compte === 0 ? (
+          <RetourVoix niveau={voix.niveau} parle={voix.parle} texte={voix.texte} invite={t('ville.scene.aToi')} />
+        ) : null}
         {grilleCartes}
         {phase === 'direct' && temps >= duree * 0.8 ? (
           <BoutonFini onPress={() => void finir()} />
@@ -845,6 +860,7 @@ export function EtapeEchauffer({ etape, ctx, surFin, surEchec }: PropsEtape<'ech
   const [issue, setIssue] = useState<'reussi' | 'manque' | null>(null)
   const [lecture, setLecture] = useState<Lecture | null>(null)
   const [nbPaliers, setNbPaliers] = useState(0)
+  const [voix, setVoix] = useState({ niveau: 0, parle: false, texte: '' })
 
   const courant = useRef(0)
   const debut = useRef(0)
@@ -924,6 +940,7 @@ export function EtapeEchauffer({ etape, ctx, surFin, surEchec }: PropsEtape<'ech
     if (entre.current) return
     const e = etape.exercices[courant.current]!
     const v = s.voix()
+    setVoix({ niveau: niveauVoix(s.voix().niveauDb), parle: s.voix().parle, texte: s.texteRecent() })
     const ecoule = s.temps() - debut.current
     switch (e.genre) {
       case 'virelangue': {
@@ -1064,6 +1081,11 @@ export function EtapeEchauffer({ etape, ctx, surFin, surEchec }: PropsEtape<'ech
         ) : null}
       </View>
       <CompteARebours n={compte} />
+      {phase === 'direct' && compte === 0 ? (
+        <View style={[styles.bas, { paddingBottom: ctx.bas + espaces.m }]} pointerEvents="none">
+          <RetourVoix niveau={voix.niveau} parle={voix.parle} texte={voix.texte} invite={t('ville.scene.aToi')} />
+        </View>
+      ) : null}
     </>
   )
 }

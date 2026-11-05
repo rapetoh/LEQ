@@ -133,6 +133,19 @@ const MECANIQUES_SCENE: Record<Mecanique, string> = {
     'sans parler, la personne écoute un enregistrement et touche chaque mot béquille. `texte` est ce qui est dit, béquilles comprises ; `cibles` les béquilles à attraper.',
   observer:
     "sans parler, la personne regarde une scène avant d'être interrogée dessus (toujours suivie d'une étape « repondre »). Des détails visibles en quinze secondes, puis des questions sur eux.",
+  couper:
+    "sans parler, la personne touche les morceaux d'un texte qui ne servent à rien (« Va à l'essentiel »). Un à trois passages découpés en 6 à 16 segments dans l'ordre de lecture, lisibles quoi qu'on retire ; un tiers environ sont superflus : béquilles, précautions, répétitions, ouvertures qui tournent en rond, excuses qui affaiblissent. `explication` nomme l'habitude.",
+  reflexe:
+    "sans parler, la personne choisit en quelques secondes la bonne réplique à une situation (« Du tac au tac »). Six à dix cartes ; la situation se lit en deux secondes ; la bonne et la mauvaise réponse sont plausibles toutes les deux et l'écart apprend quelque chose. `minimum` : environ deux tiers.",
+  ecouter_ton:
+    "sans parler, la personne écoute une même phrase dite sur deux à quatre tons et choisit celui qui atteint le but (« Le ton juste »). `ton` : une consigne précise à la voix (débit, énergie, chaleur, pauses) ; des tons qu'une oreille distingue tout de suite ; une seule version juste.",
+  lire_salle:
+    'sans parler, la personne repère dans un public en 3D qui décroche, doute ou veut intervenir, puis choisit quoi faire (« Lis la salle »). Uniquement des places de public du décor ; la plupart des gens attentifs, un à trois porteurs du signal demandé ; `cibles` exactement ces places.',
+  pauses:
+    "sans parler, la personne place les respirations d'un texte de 40 à 90 mots (« Place les pauses »), écrit avec « / » aux quatre à huit pauses qu'un bon orateur prend.",
+  memoire:
+    "sans parler, la personne lit un plan quelques secondes puis le remet dans l'ordre de mémoire (« Sans notes »). Quatre à six points courts dans un ordre logique, et deux ou trois leurres qui auraient pu en faire partie.",
+  tri: "sans parler, la personne range chaque idée dans sa catégorie (« Trie les idées »). Deux à quatre catégories, six à dix éléments, chacun dans une seule catégorie pour une raison qu'une personne attentive admet.",
 }
 
 /** What each decor may vary, for the model. */
@@ -158,6 +171,11 @@ const LONGUEURS_LUES: Array<[string, number]> = [
   ['coulisses, reussite (dialoguer)', LONGUEURS_SCENARIO.coulisses],
   ['conseil', LONGUEURS_SCENARIO.conseil],
   ['texte à dire', LONGUEURS_SCENARIO.texte],
+  ['segment à couper', LONGUEURS_SCENARIO.segment],
+  ["situation d'une carte (reflexe)", LONGUEURS_SCENARIO.situation_carte],
+  ["réponse d'une carte (reflexe)", LONGUEURS_SCENARIO.reponse_carte],
+  ["point d'un plan, leurre (memoire)", LONGUEURS_SCENARIO.point],
+  ['idée à trier (tri)', LONGUEURS_SCENARIO.element],
 ]
 
 const REGLES_SCENE = `Ce qui fait une bonne scène :
@@ -268,16 +286,25 @@ const CLES_TECHNIQUES = new Set([
   'camp',
   'poids',
   'repond_avec',
+  'categorie',
+  'expression',
+  'geste',
 ])
 
+/** A step's keys that are places, not words, in that mechanic only (« reperer » taps words). */
+function estTechnique(cle: string, mecanique: string | undefined): boolean {
+  return CLES_TECHNIQUES.has(cle) || (cle === 'cibles' && mecanique === 'lire_salle')
+}
+
 /** Read by a model, never shown: the writing rules of the screen do not bind them. */
-const CACHES = new Set(['coulisses', 'reussite'])
+const CACHES = new Set(['coulisses', 'reussite', 'ton'])
 
 /** A character's own line, or a quoted text: fiction, where « ! » belongs (docs/STRINGS.md). */
 function estReplique(chemin: readonly string[], cle: string, mecanique: string | undefined) {
   if (cle === 'ouverture') return true
+  if (cle === 'phrase' && mecanique === 'ecouter_ton') return true
   if (cle !== 'texte') return false
-  if (mecanique === 'dire' || mecanique === 'reperer') return true
+  if (mecanique === 'dire' || mecanique === 'reperer' || mecanique === 'pauses') return true
   return ['objection', 'plaidoiries', 'questions'].some((c) => chemin.includes(c))
 }
 
@@ -291,7 +318,7 @@ export function problemesEcriture(titre: string, scenario: Scenario): string[] {
   const parcourir = (valeur: unknown, chemin: string[], mecanique: string | undefined) => {
     if (typeof valeur === 'string') {
       const cle = [...chemin].reverse().find((c) => !/^\d+$/.test(c)) ?? ''
-      if (CLES_TECHNIQUES.has(cle)) return
+      if (estTechnique(cle, mecanique)) return
       const ou = chemin.join('.')
       if (TIRETS.test(valeur)) problemes.push(`${ou} : tiret cadratin ou demi-cadratin interdit`)
       // Read by a model, never shown: the hidden briefs and the judge's targets.
@@ -447,6 +474,63 @@ export function problemesContrat(
           e.attendu.map((a) => a.cle),
         )
         break
+      case 'couper':
+        e.passages.forEach((passage, j) => {
+          const superflus = passage.segments.filter((x) => x.superflu).length
+          if (superflus === 0 || superflus === passage.segments.length)
+            problemes.push(`${p}.passages.${j} : des segments superflus et des segments utiles`)
+        })
+        break
+      case 'reflexe':
+        if (e.minimum > e.cartes.length)
+          problemes.push(`${p}.minimum : plus grand que le nombre de cartes`)
+        break
+      case 'ecouter_ton':
+        if (e.minimum > e.manches.length)
+          problemes.push(`${p}.minimum : plus grand que le nombre de manches`)
+        e.manches.forEach((m, j) => {
+          personnage(`${p}.manches.${j}.par`, m.par, false)
+          if (m.versions.filter((x) => x.juste).length !== 1)
+            problemes.push(`${p}.manches.${j}.versions : exactement une version juste`)
+        })
+        break
+      case 'lire_salle': {
+        if (e.minimum > e.manches.length)
+          problemes.push(`${p}.minimum : plus grand que le nombre de manches`)
+        const decor = estCleDecor(scenario.decor.cle) ? PLACES_DECORS[scenario.decor.cle] : null
+        e.manches.forEach((m, j) => {
+          const places = m.public.map((x) => x.place)
+          unique(`${p}.manches.${j}.public`, places)
+          m.public.forEach((x, k) => {
+            if (decor && !(decor.places as readonly string[]).includes(x.place))
+              problemes.push(
+                `${p}.manches.${j}.public.${k}.place : « ${x.place} » n'est pas une place du décor ${scenario.decor.cle}`,
+              )
+            if (x.personnage)
+              personnage(`${p}.manches.${j}.public.${k}.personnage`, x.personnage, false)
+          })
+          for (const cible of m.cibles)
+            if (!places.includes(cible))
+              problemes.push(`${p}.manches.${j}.cibles : « ${cible} » n'est pas dans le public`)
+          if (m.ensuite && !m.ensuite.options.some((o) => o.juste))
+            problemes.push(`${p}.manches.${j}.ensuite.options : aucune option juste`)
+        })
+        break
+      }
+      case 'pauses':
+        if (!e.texte.includes('/')) problemes.push(`${p}.texte : aucune pause marquée par « / »`)
+        break
+      case 'tri': {
+        const cles = e.categories.map((x) => x.cle)
+        unique(`${p}.categories`, cles)
+        e.elements.forEach((el, j) => {
+          if (!cles.includes(el.categorie))
+            problemes.push(
+              `${p}.elements.${j}.categorie : « ${el.categorie} » n'est pas une catégorie`,
+            )
+        })
+        break
+      }
       default:
         break
     }
@@ -677,7 +761,10 @@ export async function relireScene(
     if (typeof chemin !== 'string' || typeof texte !== 'string') continue
     const segments = chemin.split('.')
     const cle = [...segments].reverse().find((s) => !/^\d+$/.test(s)) ?? ''
-    if (CLES_TECHNIQUES.has(cle) || segments.includes('decor')) continue
+    const etapes = courant.etapes as Array<{ mecanique?: string }> | undefined
+    const mecanique =
+      segments[0] === 'etapes' ? etapes?.[Number(segments[1])]?.mecanique : undefined
+    if (estTechnique(cle, mecanique) || segments.includes('decor')) continue
     const nouveau = typographieVille(texte.trim())
     if (nouveau === '' || TIRETS.test(nouveau)) continue
     const essai = remplacer(courant, chemin, nouveau)

@@ -582,7 +582,7 @@ that only render when there is data.
   `supabase/contenu/ville/*.json` (one scene file per place, characters split by group under
   `personnages/`). `node supabase/contenu/ville/generer.mjs --verifier` checks everything (schemas,
   the places each decor offers, the writing rules of STRINGS.md, French typography) and is part of
-  `npm run strings`; without `--verifier` it writes `supabase/migrations/20261102010000_la_ville_contenu.sql`,
+  `npm run strings`; without `--verifier` it writes the content migration named in `generer.mjs` (`MIGRATION`; a pushed one is never rewritten, the next change takes a new stamp),
   which inserts only the rows that do not exist. A change to a row already pushed ships as a new
   data migration guarded by `provisoire = true`, never by regenerating that file.
 - **Migrations without Docker.** `node supabase/tests/rejouer-pglite.mjs [checks.sql]` replays

@@ -70,9 +70,15 @@ export interface Acteur {
   /** The decor's slot (`president`, `adverse`, `barre`, `public`). Unknown slots are ignored. */
   place: string
   apparence: Apparence
+  /** The face they start with, and their posture. */
+  expression?: Expression
+  geste?: GestePublic
 }
 
 export type Expression = 'neutre' | 'joie' | 'doute' | 'ennui' | 'colere'
+
+/** What a listener's body says, held until told otherwise (« Lis la salle »). */
+export type GestePublic = 'aucun' | 'main_levee' | 'detourne' | 'tete_baissee' | 'bras_croises'
 
 export type Action =
   | { nom: 'parler'; actif: boolean }
@@ -83,6 +89,7 @@ export type Action =
   | { nom: 'geste'; cote: 'gauche' | 'droit' }
   | { nom: 'lever'; cote: 'gauche' | 'droit' | 'deux' }
   | { nom: 'regarder'; cible: string }
+  | { nom: 'posture'; geste: GestePublic }
 
 /** From the host to the page. */
 export type Commande =
@@ -120,6 +127,12 @@ export type Commande =
   /** For a crowd: how many of the decor's passers-by stand listening (0 to its maximum). */
   | { type: 'foule'; presents: number }
   | { type: 'apercu'; reglages: ReglagesLieu; acteur: Apparence | null }
+  /** The camera frames these places together, keeping the direction it looks from. */
+  | { type: 'cadrerSur'; places: string[] }
+  /** Taps on the people of a decor are told to the host (`acteurTouche`). */
+  | { type: 'touchable'; actif: boolean }
+  /** A ring on the floor under someone: picked, right, wrong, or none. */
+  | { type: 'marquer'; place: string; etat: 'choisi' | 'juste' | 'faux' | null }
   | { type: 'pause' }
   | { type: 'reprise' }
 
@@ -129,6 +142,7 @@ export type Evenement =
   | { type: 'lieu'; cle: string }
   | { type: 'arrive'; cle: string }
   | { type: 'decorPret'; decor: string; places: string[]; foule: number; vues: string[] }
+  | { type: 'acteurTouche'; cle: string; place: string }
   | { type: 'erreur'; message: string }
 
 /** The script a web view runs to deliver a command (react-native-webview `injectJavaScript`). */
@@ -136,7 +150,7 @@ export function scriptCommande(commande: Commande): string {
   return `window.__ville && window.__ville(${JSON.stringify(commande)}); true;`
 }
 
-const TYPES_EVENEMENT = new Set(['pret', 'lieu', 'arrive', 'decorPret', 'erreur'])
+const TYPES_EVENEMENT = new Set(['pret', 'lieu', 'arrive', 'decorPret', 'acteurTouche', 'erreur'])
 
 /** Reads an event sent by the page; anything else (another page's message) is null. */
 export function lireEvenement(donnees: unknown): Evenement | null {

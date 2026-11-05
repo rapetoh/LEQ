@@ -426,5 +426,195 @@ function Contenu({
           </Bloc>
         </>
       )
+    case 'couper':
+      return (
+        <>
+          <Lignes lignes={[[c.pourGagner, c.erreurs(e.max_erreurs)]]} />
+          {e.passages.map((passage, j) => (
+            <Bloc key={j} libelle={c.passage(j + 1)} marque={marque(`${p}.passages.${j}`)}>
+              <p className={styles.passage}>
+                {passage.segments.map((seg, k) => (
+                  <span key={k}>
+                    {k > 0 ? ' ' : null}
+                    {seg.superflu ? <del className={styles.superflu}>{seg.texte}</del> : seg.texte}
+                  </span>
+                ))}
+              </p>
+              <p className={styles.explication}>{passage.explication}</p>
+            </Bloc>
+          ))}
+        </>
+      )
+    case 'reflexe':
+      return (
+        <>
+          <Lignes
+            lignes={[
+              [c.duree, c.parCarte(e.secondes)],
+              [c.pourGagner, c.bonnesReponses(e.minimum, e.cartes.length)],
+            ]}
+          />
+          <ol className={styles.liste}>
+            {e.cartes.map((carte, j) => (
+              <li key={j} className={styles.element}>
+                <span className={styles.meta}>{c.carte(j + 1)}</span>
+                <strong>{carte.situation}</strong>
+                <div className={styles.elementEntete}>
+                  <span>{carte.bonne}</span>
+                  <span className={`${styles.badge} ${styles.juste}`}>{c.bonne}</span>
+                </div>
+                <div className={styles.elementEntete}>
+                  <span>{carte.mauvaise}</span>
+                  <span className={`${styles.badge} ${styles.neTientPas}`}>{c.mauvaise}</span>
+                </div>
+                <p className={styles.explication}>{carte.pourquoi}</p>
+              </li>
+            ))}
+          </ol>
+          {marque(`${p}.cartes`)}
+        </>
+      )
+    case 'ecouter_ton':
+      return (
+        <>
+          <Lignes lignes={[[c.pourGagner, c.bonnesReponses(e.minimum, e.manches.length)]]} />
+          {e.manches.map((m, j) => (
+            <Bloc key={j} libelle={c.manche(j + 1)} marque={marque(`${p}.manches.${j}`)}>
+              <p className={styles.meta}>{c.ditePar(nom(m.par))}</p>
+              <p className={styles.replique}>{v.cite(m.phrase)}</p>
+              <p className={styles.consigne}>{m.question}</p>
+              <ul className={styles.liste}>
+                {m.versions.map((version, k) => (
+                  <li key={k} className={styles.element}>
+                    <div className={styles.elementEntete}>
+                      <span className={styles.replique}>{version.ton}</span>
+                      {version.juste ? (
+                        <span className={`${styles.badge} ${styles.juste}`}>{c.juste}</span>
+                      ) : null}
+                    </div>
+                    <p className={styles.explication}>{version.explication}</p>
+                  </li>
+                ))}
+              </ul>
+            </Bloc>
+          ))}
+        </>
+      )
+    case 'lire_salle':
+      return (
+        <>
+          <Lignes lignes={[[c.pourGagner, c.bonnesReponses(e.minimum, e.manches.length)]]} />
+          {e.manches.map((m, j) => (
+            <Bloc key={j} libelle={c.manche(j + 1)} marque={marque(`${p}.manches.${j}`)}>
+              <p className={styles.consigne}>{m.question}</p>
+              <ul className={styles.liste}>
+                {m.public.map((x, k) => (
+                  <li key={x.place} className={styles.elementEntete}>
+                    <span>
+                      {c.auditeur(
+                        x.personnage ? nom(x.personnage) : c.personneN(k + 1),
+                        c.attitude(c.visages[x.expression], c.gestes[x.geste]),
+                      )}
+                    </span>
+                    {m.cibles.includes(x.place) ? (
+                      <span className={`${styles.badge} ${styles.faible}`}>{c.aReperer}</span>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+              {m.ensuite ? (
+                <div className={styles.element}>
+                  <span className={styles.meta}>{c.ensuite}</span>
+                  <strong>{m.ensuite.question}</strong>
+                  {m.ensuite.options.map((o, k) => (
+                    <div key={k}>
+                      <div className={styles.elementEntete}>
+                        <span>{o.texte}</span>
+                        {o.juste ? (
+                          <span className={`${styles.badge} ${styles.juste}`}>{c.juste}</span>
+                        ) : null}
+                      </div>
+                      <p className={styles.explication}>{o.explication}</p>
+                    </div>
+                  ))}
+                </div>
+              ) : null}
+              <p className={styles.explication}>{m.explication}</p>
+            </Bloc>
+          ))}
+        </>
+      )
+    case 'pauses':
+      return (
+        <>
+          <Bloc libelle={c.texte} marque={marque(`${p}.texte`)}>
+            <p className={styles.texteLong}>
+              {e.texte.split('/').map((morceau, k) => (
+                <span key={k}>
+                  {k > 0 ? <span className={styles.pause} role="img" aria-label={c.pause} /> : null}
+                  {morceau.trim()}
+                </span>
+              ))}
+            </p>
+          </Bloc>
+          <Lignes lignes={[[c.pourGagner, c.erreurs(e.max_erreurs)]]} />
+          <p className={styles.meta}>{c.tolerance(e.tolerance)}</p>
+        </>
+      )
+    case 'memoire':
+      return (
+        <>
+          <Bloc
+            libelle={c.plan}
+            marque={
+              <>
+                {marque(`${p}.titre_plan`)}
+                {marque(`${p}.points`)}
+              </>
+            }
+          >
+            <strong>{e.titre_plan}</strong>
+            <ol className={styles.puces}>
+              {e.points.map((point, j) => (
+                <li key={j}>{point}</li>
+              ))}
+            </ol>
+          </Bloc>
+          {e.leurres.length > 0 ? (
+            <Bloc libelle={c.leurres} marque={marque(`${p}.leurres`)}>
+              <ul className={styles.puces}>
+                {e.leurres.map((leurre, j) => (
+                  <li key={j}>{leurre}</li>
+                ))}
+              </ul>
+            </Bloc>
+          ) : null}
+          <Lignes lignes={[[c.duree, c.lirePlan(e.secondes)]]} />
+        </>
+      )
+    case 'tri':
+      return (
+        <>
+          <Lignes lignes={[[c.pourGagner, c.erreurs(e.max_erreurs)]]} />
+          {e.categories.map((categorie) => (
+            <Bloc key={categorie.cle} libelle={categorie.nom}>
+              <ul className={styles.liste}>
+                {e.elements
+                  .filter((el) => el.categorie === categorie.cle)
+                  .map((el, k) => (
+                    <li key={k} className={styles.element}>
+                      <span>{el.texte}</span>
+                      {el.explication ? (
+                        <p className={styles.explication}>{el.explication}</p>
+                      ) : null}
+                    </li>
+                  ))}
+              </ul>
+            </Bloc>
+          ))}
+          {marque(`${p}.elements`)}
+          {marque(`${p}.categories`)}
+        </>
+      )
   }
 }

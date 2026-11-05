@@ -6,7 +6,7 @@ import * as THREE from 'three'
 import { CASTING, PASSANTS } from '../monde/casting.js'
 import { DECORS } from '../monde/decors/index.js'
 import { personnage } from '../monde/perso.js'
-import type { Acteur as ActeurHote, Apparence } from '../protocole'
+import type { Acteur as ActeurHote, Apparence, GestePublic } from '../protocole'
 import { Acteur } from './acteurs'
 
 interface Vue {
@@ -53,6 +53,10 @@ export class DecorVivant {
   readonly places: string[] = []
   private readonly acteurs = new Map<string, Acteur>()
   private readonly marques = new Map<string, THREE.Object3D>()
+  /** Each actor's place, and the rings drawn under some of them. */
+  private readonly placeDe = new Map<string, string>()
+  private readonly anneaux = new Map<string, THREE.Mesh>()
+  private lumiereSalle: THREE.HemisphereLight | null = null
   private readonly vues: Record<string, Vue>
   private depart: Vue | null = null
   private arrivee: Vue
@@ -90,7 +94,11 @@ export class DecorVivant {
       const marque = marques.get(a.place)
       if (!marque) continue
       this.marques.set(a.cle, marque)
+      this.placeDe.set(a.cle, a.place)
       this.placer(a.cle, marque, a.apparence)
+      const acteur = this.acteurs.get(a.cle)
+      if (acteur && a.expression) acteur.membres.expression(a.expression)
+      if (acteur && a.geste && a.geste !== 'aucun') acteur.poser(a.geste as GestePublic)
     }
 
     // The crowd: everyone starts away; the host brings them in.
@@ -108,6 +116,105 @@ export class DecorVivant {
         this.passants.push({ figure, acteur: new Acteur(figure), spot, entree, avance: 0, vise: 0 })
       })
     }
+  }
+
+  /** Who is under a point of the screen (pixels): the actor's key and place, or null. */
+  toucher(
+    x: number,
+    y: number,
+    largeur: number,
+    hauteur: number,
+  ): { cle: string; place: string } | null {
+    const ndc = new THREE.Vector2((x / largeur) * 2 - 1, -(y / hauteur) * 2 + 1)
+    const rayon = new THREE.Raycaster()
+    rayon.setFromCamera(ndc, this.camera)
+    let meilleur: { cle: string; d: number } | null = null
+    for (const [cle, acteur] of this.acteurs) {
+      const boite = new THREE.Box3().setFromObject(acteur.figure)
+      // A little wider than the body, so a quick tap on a small figure still lands.
+      boite.expandByScalar(0.08)
+      const point = new THREE.Vector3()
+      if (rayon.ray.intersectBox(boite, point)) {
+        const d = point.distanceTo(rayon.ray.origin)
+        if (!meilleur || d < meilleur.d) meilleur = { cle, d }
+      }
+    }
+    if (!meilleur) return null
+    return { cle: meilleur.cle, place: this.placeDe.get(meilleur.cle) ?? '' }
+  }
+
+  /**
+   * Frames the people at these places together: the camera keeps the direction it looks from and
+   * moves so they all fit in the band above the panels, heads included.
+   */
+  cadrerSur(places: string[]): void {
+    const points: THREE.Vector3[] = []
+    for (const [cle, p] of this.placeDe) {
+      if (!places.includes(p)) continue
+      const tete = this.acteurs.get(cle)?.membres.tete
+      if (tete) points.push(tete.getWorldPosition(new THREE.Vector3()))
+    }
+    if (points.length === 0) return
+    // House lights up: a room is read in the light, even a theatre.
+    if (!this.lumiereSalle) {
+      this.lumiereSalle = new THREE.HemisphereLight('#fff4e6', '#5a463a', 1.6)
+      this.scene.add(this.lumiereSalle)
+    }
+    const sphere = new THREE.Sphere().setFromPoints(points)
+    const rayon = Math.max(0.8, sphere.radius + 0.3)
+    // From the side the current view looks from, but from above (about 40°): rows behind are not
+    // hidden by rows in front, and a stage or a wall between the camera and the room is cleared.
+    const direction = new THREE.Vector3()
+    this.camera.getWorldDirection(direction)
+    direction.y = 0
+    if (direction.lengthSq() < 1e-6) direction.set(0, 0, -1)
+    direction.normalize().multiplyScalar(Math.cos(0.7))
+    direction.y = -Math.sin(0.7)
+    const vertical = THREE.MathUtils.degToRad(this.camera.fov)
+    const horizontal = 2 * Math.atan(Math.tan(vertical / 2) * this.camera.aspect)
+    // The band left free above the panels is about half the screen's height.
+    const champ = Math.min(horizontal * 0.94, vertical * 0.5)
+    const distance = rayon / Math.sin(champ / 2)
+    const position = sphere.center.clone().addScaledVector(direction, -distance)
+    this.depart = {
+      position: this.camera.position.toArray() as [number, number, number],
+      cible: this.cibleActuelle(),
+      fov: this.camera.fov,
+    }
+    this.arrivee = {
+      position: position.toArray() as [number, number, number],
+      cible: sphere.center.toArray() as [number, number, number],
+      fov: this.camera.fov,
+    }
+    this.transition = 0
+  }
+
+  /** A ring on the floor under the person at a place: picked (gold), right (green), wrong (red). */
+  marquer(place: string, etat: 'choisi' | 'juste' | 'faux' | null): void {
+    const ancien = this.anneaux.get(place)
+    if (ancien) {
+      ancien.parent?.remove(ancien)
+      ancien.geometry.dispose()
+      this.anneaux.delete(place)
+    }
+    if (!etat) return
+    const cle = [...this.placeDe].find(([, p]) => p === place)?.[0]
+    const marque = cle ? this.marques.get(cle) : undefined
+    if (!marque) return
+    const couleur = etat === 'juste' ? '#22b066' : etat === 'faux' ? '#ff2d55' : '#ffbd59'
+    const anneau = new THREE.Mesh(
+      new THREE.RingGeometry(0.32, 0.42, 32),
+      new THREE.MeshBasicMaterial({
+        color: couleur,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.95,
+      }),
+    )
+    anneau.rotation.x = -Math.PI / 2
+    anneau.position.y = 0.03
+    marque.add(anneau)
+    this.anneaux.set(place, anneau)
   }
 
   /** The decor's named viewpoints. */

@@ -36,7 +36,10 @@ import {
   mesuresDe,
   Objectif,
   Objectifs,
+  Ecouteur,
+  niveauVoix,
   Replique,
+  RetourVoix,
   sansLesRepliques,
   TitreFeuille,
   useSeanceEtape,
@@ -66,6 +69,7 @@ export function EtapePlaider({ etape, index, ctx, surFin, surEchec }: PropsEtape
   })
   const [objectionVisible, setObjectionVisible] = useState<'non' | 'dite' | 'attend'>('non')
   const [enCours, setEnCours] = useState('')
+  const [voix, setVoix] = useState({ niveau: 0, parle: false })
   const [decision, setDecision] = useState<string | null>(null)
   const [leveeA, setLeveeA] = useState<number | null>(null)
 
@@ -75,6 +79,7 @@ export function EtapePlaider({ etape, index, ctx, surFin, surEchec }: PropsEtape
   const objectionLancee = useRef(false)
   const vues = useRef({ citees: 0, objection: etat.objection, ennui: false })
   const finS = useRef(dureeBase)
+  const ecouteur = useRef(new Ecouteur(ctx.plateau, etape.juge))
   const fini = useRef(false)
   const bilan = useRef<BilanSeance | null>(null)
 
@@ -211,7 +216,10 @@ export function EtapePlaider({ etape, index, ctx, surFin, surEchec }: PropsEtape
     (s: Seance) => {
       const maintenant = s.temps()
       setTemps(maintenant)
-      setEnCours(s.enCours())
+      setEnCours(s.texteRecent())
+      const v = s.voix()
+      setVoix({ niveau: niveauVoix(v.niveauDb), parle: v.parle })
+      if (objectionVisible !== 'dite') ecouteur.current.suivre(v.parle, 0.1)
       if (objectionA !== null && !objectionLancee.current && maintenant >= objectionA) lever(s)
       const e = entree({ blancs: s.blancsVus(), t: maintenant, phrases: jugees.current })
       const nouvel = (() => {
@@ -340,11 +348,7 @@ export function EtapePlaider({ etape, index, ctx, surFin, surEchec }: PropsEtape
 
       {phase === 'direct' || phase === 'fin' ? (
         <View style={[styles.bas, { paddingBottom: ctx.bas + espaces.s }]}>
-          {enCours ? (
-            <Text style={styles.enCours} numberOfLines={1} ellipsizeMode="head">
-              {enCours}
-            </Text>
-          ) : null}
+          <RetourVoix niveau={voix.niveau} parle={voix.parle} texte={enCours} invite={t('ville.scene.aToi')} />
           <View style={styles.dossierLive}>
             <Dossier pieces={etape.pieces} citees={etat.citees} hauteur={hauteurDossier} compact />
           </View>
@@ -549,5 +553,5 @@ const styles = StyleSheet.create({
     paddingVertical: 2,
   },
   marqueTexte: { fontFamily: polices.extraBold, fontSize: 11, color: couleurs.bleuNuit },
-  adverse: { fontFamily: polices.bold, fontSize: 11, color: '#FF8A9E' },
+  adverse: { fontFamily: polices.bold, fontSize: 11, color: couleurs.roseSurNuit },
 })

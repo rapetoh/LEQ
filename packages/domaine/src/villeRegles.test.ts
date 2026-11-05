@@ -1,7 +1,17 @@
 import { describe, expect, it } from 'vitest'
 
 import { EtapePlaiderSchema, ScenarioSchema, type EtapeDe } from './ville.js'
-import { avancerFoule, verdictPlaider, verdictReponse, verdictReperer } from './villeRegles.js'
+import {
+  avancerFoule,
+  decouperPauses,
+  secondesReflexe,
+  verdictCouper,
+  verdictPauses,
+  verdictPlaider,
+  verdictReflexe,
+  verdictReponse,
+  verdictReperer,
+} from './villeRegles.js'
 
 const coq: EtapeDe<'plaider'> = EtapePlaiderSchema.parse({
   mecanique: 'plaider',
@@ -182,5 +192,70 @@ describe('ScenarioSchema', () => {
       ],
     })
     expect(s.etapes).toHaveLength(2)
+  })
+})
+
+describe('the silent mechanics of 2026-11-05', () => {
+  it('cuts what a speech can do without', () => {
+    const etape = {
+      mecanique: 'couper' as const,
+      consigne: 'Coupe.',
+      max_erreurs: 0,
+      passages: [
+        {
+          explication: 'Le reste répète.',
+          segments: [
+            { texte: 'Bonjour à tous,', superflu: false },
+            { texte: 'en fait,', superflu: true },
+            { texte: 'je suis là', superflu: false },
+            { texte: 'pour vous dire que', superflu: true },
+          ],
+        },
+      ],
+    }
+    expect(verdictCouper(etape, [[1, 3]]).gagnee).toBe(true)
+    const v = verdictCouper(etape, [[0, 1]])
+    expect(v).toMatchObject({ gagnee: false, utilesRetires: 1, oublies: 1, erreurs: 2 })
+  })
+
+  it('places pauses with a word of slack', () => {
+    expect(decouperPauses('Bonjour à tous, / ce soir / nous fêtons Léa. /')).toEqual({
+      mots: ['Bonjour', 'à', 'tous,', 'ce', 'soir', 'nous', 'fêtons', 'Léa.'],
+      marques: [2, 4],
+    })
+    expect(decouperPauses('Il dit\u00a0: / « Bonjour\u00a0! » / Puis rien.')).toEqual({
+      mots: ['Il', 'dit\u00a0:', '«\u00a0Bonjour\u00a0!\u00a0»', 'Puis', 'rien.'],
+      marques: [1, 2],
+    })
+    const etape = {
+      mecanique: 'pauses' as const,
+      consigne: 'Place.',
+      texte: 'Bonjour à tous, / ce soir / nous fêtons Léa.',
+      tolerance: 1,
+      max_erreurs: 0,
+    }
+    expect(verdictPauses(etape, [3, 4]).gagnee).toBe(true)
+    expect(verdictPauses(etape, [2, 4, 6])).toMatchObject({ gagnee: false, enTrop: 1 })
+  })
+
+  it('counts quick answers and runs out of time', () => {
+    const carte = {
+      situation: 'On te coupe.',
+      bonne: 'Je finis ma phrase.',
+      mauvaise: 'Pardon.',
+      pourquoi: 'Garde la parole.',
+    }
+    const etape = {
+      mecanique: 'reflexe' as const,
+      consigne: 'Vite.',
+      secondes: 7,
+      minimum: 3,
+      cartes: [carte, carte, carte, carte],
+    }
+    expect(verdictReflexe(etape, [true, true, null, true])).toMatchObject({
+      gagnee: true,
+      ratees: 1,
+    })
+    expect(secondesReflexe(etape, 4)).toBe(4.9)
   })
 })

@@ -154,17 +154,74 @@ export interface Lecture {
   lus: boolean[]
 }
 
+const UNITES = [
+  'zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze',
+  'douze', 'treize', 'quatorze', 'quinze', 'seize',
+]
+const DIZAINES = ['', '', 'vingt', 'trente', 'quarante', 'cinquante', 'soixante', 'soixante', 'quatre-vingt', 'quatre-vingt']
+
+function moinsDeCent(n: number): string[] {
+  if (n <= 16) return [UNITES[n]!]
+  if (n < 20) return [`dix-${UNITES[n - 10]}`]
+  const d = Math.floor(n / 10)
+  const u = n % 10
+  // 70 to 79 and 90 to 99 count from soixante and quatre-vingt with ten to nineteen.
+  const reste = d === 7 || d === 9 ? u + 10 : u
+  const base = DIZAINES[d]!
+  if (reste === 0) return [d === 8 ? 'quatre-vingts' : base]
+  if (reste === 1 && d < 8) return [base, 'et', 'un']
+  if (reste === 11 && d === 7) return [base, 'et', 'onze']
+  return [`${base}-${moinsDeCent(reste)[0]}`]
+}
+
+/** A whole number as French words, one per spoken word (« 2015 » → deux mille quinze). */
+export function nombreEnMots(n: number): string[] {
+  if (!Number.isFinite(n) || n < 0 || n > 999_999) return [String(n)]
+  if (n < 100) return moinsDeCent(n)
+  if (n < 1000) {
+    const c = Math.floor(n / 100)
+    const r = n % 100
+    const cents = c === 1 ? ['cent'] : [UNITES[c]!, r === 0 ? 'cents' : 'cent']
+    return r === 0 ? cents : [...cents, ...moinsDeCent(r)]
+  }
+  const m = Math.floor(n / 1000)
+  const r = n % 1000
+  const milliers = m === 1 ? ['mille'] : [...nombreEnMots(m), 'mille']
+  return r === 0 ? milliers : [...milliers, ...nombreEnMots(r)]
+}
+
+/**
+ * A normalised word as it is spoken: digits become French words, « 6h30 » six heures trente,
+ * « h » heures. So a text and what the recogniser writes compare the same way, whatever wrote
+ * digits and whatever wrote words.
+ */
+export function motsDits(norme: string): string[] {
+  const heure = /^(\d{1,2})h(\d{2})?$/.exec(norme)
+  if (heure) {
+    return [...nombreEnMots(Number(heure[1])), 'heures', ...(heure[2] ? nombreEnMots(Number(heure[2])) : [])]
+  }
+  if (/^\d+$/.test(norme)) return nombreEnMots(Number(norme))
+  if (norme === 'h') return ['heures']
+  return [norme]
+}
+
+/** A text's words for following a reading: normalised, numbers spelt out. */
+export function motsALire(texte: string): string[] {
+  return normaliser(texte).split(' ').filter(Boolean).flatMap(motsDits)
+}
+
 /**
  * How far into a text the person has read, karaoke style: each word heard moves the position to
- * the matching word of the text, up to three words ahead (a skipped word stays unread).
+ * the matching word of the text, up to five words ahead (a skipped word stays unread). Numbers
+ * match whether they were written or heard in digits or in words.
  */
 export function suivreLecture(texte: string, mots: readonly Mot[]): Lecture {
-  const cible = normaliser(texte).split(' ').filter(Boolean)
+  const cible = motsALire(texte)
   const lus = cible.map(() => false)
   let position = 0
-  for (const mot of mots) {
-    for (let k = 0; k < 4 && position + k < cible.length; k += 1) {
-      if (memeMot(cible[position + k]!, mot.norme)) {
+  for (const dit of mots.flatMap((m) => motsDits(m.norme))) {
+    for (let k = 0; k < 6 && position + k < cible.length; k += 1) {
+      if (memeMot(cible[position + k]!, dit)) {
         lus[position + k] = true
         position += k + 1
         break

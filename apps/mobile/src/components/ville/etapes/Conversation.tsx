@@ -14,6 +14,7 @@ import {
   repliquer,
   tourDebat,
   verdictDebat,
+  voixDirecte,
   type RepliquePersonnage,
   type TourConversation,
 } from '@/services/ville/donnees'
@@ -32,7 +33,10 @@ import {
   mesuresDe,
   Objectif,
   Objectifs,
+  Ecouteur,
+  niveauVoix,
   Replique,
+  RetourVoix,
   sansLesRepliques,
   Surtitre,
   Texte,
@@ -45,7 +49,7 @@ import {
 const VUES_FACE = ['face', 'entretien', 'invite', 'appel', 'client', 'adverse', 'large']
 
 /** A turn ends on a pause this long after some speech. */
-const FIN_DE_TOUR_S = 1.7
+const FIN_DE_TOUR_S = 1.2
 
 type Qui = 'personnage' | 'personne' | 'attente' | 'erreur' | 'fin'
 
@@ -73,6 +77,8 @@ export function EtapeDialoguer({ etape, index, ctx, surFin, surEchec }: PropsEta
   const [dit, setDit] = useState('')
   const [tour, setTour] = useState(1)
   const [avancee, setAvancee] = useState(0)
+  const [voix, setVoix] = useState({ niveau: 0, parle: false })
+  const ecouteur = useRef(new Ecouteur(ctx.plateau, etape.avec))
 
   const historique = useRef<TourConversation[]>([])
   const etatQui = useRef<Qui>('personnage')
@@ -137,13 +143,15 @@ export function EtapeDialoguer({ etape, index, ctx, surFin, surEchec }: PropsEta
     [arreter, etape.conseil, jouer, liberer, reglage.blancMaxS, surFin],
   )
 
+  /** The line shows at once; the voice plays as soon as it arrives. */
   const parlerPersonnage = useCallback(
-    async (s: Seance, texte: string, audio?: string | null) => {
+    async (s: Seance, texte: string, audio?: Promise<string | null>) => {
       passer('personnage')
       setLigne(texte)
+      const son = audio ? await audio : undefined
       const debut = s.temps()
       await ctx.plateau.dire(etape.avec, texte, {
-        ...(audio !== undefined ? { audio } : {}),
+        ...(son !== undefined ? { audio: son } : {}),
         assourdir: (ms) => s.micro.assourdir(ms),
       })
       plages.current.push([debut, s.temps()])
@@ -179,7 +187,7 @@ export function EtapeDialoguer({ etape, index, ctx, surFin, surEchec }: PropsEta
         derniere.current = r
         setAvancee(r.avancee / 100)
         ctx.plateau.agir(etape.avec, { nom: 'expression', valeur: r.expression })
-        await parlerPersonnage(s, r.texte, r.audio)
+        await parlerPersonnage(s, r.texte, voixDirecte(etape.avec, r.texte))
         if (r.atteint) {
           void finir(true)
           return
@@ -214,18 +222,21 @@ export function EtapeDialoguer({ etape, index, ctx, surFin, surEchec }: PropsEta
       const phrase = texteDuTour(s, debutTour.current)
       if (phrase === '') return
       vibrerLeger()
+      ctx.plateau.agir(etape.avec, { nom: 'hocher' })
       void envoyer(s, phrase)
     },
-    [envoyer],
+    [ctx.plateau, envoyer, etape.avec],
   )
 
   const tic = (s: Seance) => {
     if (etatQui.current !== 'personne') return
     const v = s.voix()
+    setVoix({ niveau: niveauVoix(v.niveauDb), parle: v.parle })
+    ecouteur.current.suivre(v.parle, 0.1)
     if (v.parle) parole.current += 0.1
     setDit(texteDuTour(s, debutTour.current))
     const ecoule = s.temps() - debutTour.current
-    if ((parole.current >= 1.2 && !v.parle && v.silenceS >= FIN_DE_TOUR_S) || ecoule >= 60)
+    if ((parole.current >= 1.0 && !v.parle && v.silenceS >= FIN_DE_TOUR_S) || ecoule >= 60)
       finTour(s)
   }
   const ticRef = useRef(tic)
@@ -286,11 +297,12 @@ export function EtapeDialoguer({ etape, index, ctx, surFin, surEchec }: PropsEta
       </View>
       <View style={[styles.bas, { paddingBottom: ctx.bas + espaces.s }]}>
         {qui === 'personne' || qui === 'attente' ? (
-          dit ? (
-            <Replique nom={t('ville.scene.toi')} texte={dit} personne lignes={4} />
-          ) : (
-            <Text style={styles.aToi}>{t('ville.scene.aToi')}</Text>
-          )
+          <RetourVoix
+            niveau={qui === 'personne' ? voix.niveau : 0}
+            parle={qui === 'personne' && voix.parle}
+            texte={dit}
+            invite={t('ville.scene.aToi')}
+          />
         ) : null}
         {qui === 'personne' && dit ? (
           <BoutonFini onPress={() => seance.current && finTour(seance.current)} />
@@ -328,6 +340,8 @@ export function EtapeDebattre({ etape, index, ctx, surFin, surEchec }: PropsEtap
   const [repondu, setRepondu] = useState<boolean | null>(null)
   const [score, setScore] = useState(0)
   const [aParle, setAParle] = useState(false)
+  const [voix, setVoix] = useState({ niveau: 0, parle: false })
+  const ecouteur = useRef(new Ecouteur(ctx.plateau, etape.adversaire))
 
   const historique = useRef<TourConversation[]>([])
   const etatQui = useRef<Qui>('personne')
@@ -445,9 +459,10 @@ export function EtapeDebattre({ etape, index, ctx, surFin, surEchec }: PropsEtap
         setLigne(r.texte)
         setPoint(r.point)
         cadrer(ctx, 'adverse', 'salle', 'large')
+        const son = await voixDirecte(etape.adversaire, r.texte)
         const debut = s.temps()
         await ctx.plateau.dire(etape.adversaire, r.texte, {
-          audio: r.audio,
+          audio: son,
           assourdir: (ms) => s.micro.assourdir(ms),
         })
         plages.current.push([debut, s.temps()])
@@ -469,15 +484,18 @@ export function EtapeDebattre({ etape, index, ctx, surFin, surEchec }: PropsEtap
       const phrase = texteDuTour(s, debutTour.current)
       vibrerLeger()
       const texte = phrase === '' ? '…' : phrase
+      ctx.plateau.agir(etape.adversaire, { nom: 'hocher' })
       if (tourRef.current >= etape.tours) void conclure(s, texte)
       else void repliqueAdverse(s, texte)
     },
-    [conclure, etape.tours, repliqueAdverse],
+    [conclure, ctx.plateau, etape.adversaire, etape.tours, repliqueAdverse],
   )
 
   const tic = (s: Seance) => {
     if (etatQui.current !== 'personne') return
     const v = s.voix()
+    setVoix({ niveau: niveauVoix(v.niveauDb), parle: v.parle })
+    ecouteur.current.suivre(v.parle, 0.1)
     if (v.parle) parole.current += 0.1
     if (parole.current >= 3) setAParle(true)
     setDit(texteDuTour(s, debutTour.current))
@@ -562,11 +580,7 @@ export function EtapeDebattre({ etape, index, ctx, surFin, surEchec }: PropsEtap
       <CompteARebours n={compte} />
       <View style={[styles.bas, { paddingBottom: ctx.bas + espaces.s }]}>
         {qui === 'personne' && compte === 0 ? (
-          dit ? (
-            <Replique nom={t('ville.scene.toi')} texte={dit} personne lignes={4} />
-          ) : (
-            <Text style={styles.aToi}>{t('ville.scene.aToi')}</Text>
-          )
+          <RetourVoix niveau={voix.niveau} parle={voix.parle} texte={dit} invite={t('ville.scene.aToi')} />
         ) : null}
         {qui === 'personne' && aParle ? (
           <BoutonFini onPress={() => seance.current && finTour(seance.current)} />

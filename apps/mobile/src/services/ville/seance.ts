@@ -28,7 +28,11 @@ export const BEQUILLES = [
   'ben',
 ]
 
-const FIN_DE_PHRASE_S = 1.2
+/** A pause this long ends a phrase the recogniser has not finalised. */
+const FIN_DE_PHRASE_S = 0.8
+/** While a phrase goes on, what is said so far is read again every few new words. */
+const MOTS_PAR_LECTURE = 4
+const MS_ENTRE_LECTURES = 900
 
 export interface PhraseEntendue {
   t: number
@@ -79,7 +83,12 @@ export class Seance {
   private readonly guet: CompteurExpressions | null
   private debutMicroMs = 0
   private debutMs = 0
-  private consommes = 0
+  /** Recognised time (s) of the end of the last word already given to a phrase. */
+  private coupeA = -1
+  /** Partial readings of the phrase going on: words read last time, when, one at a time. */
+  private motsLus = 0
+  private derniereLectureMs = 0
+  private lectureEnCours = false
   private paroleS = 0
   private dernierSon = 0
   private premierMot: number | null = null
@@ -147,9 +156,21 @@ export class Seance {
 
   /** What is being said right now, not yet a finished phrase. */
   enCours(): string {
+    return this.motsEnCours()
+      .map((m) => m.brut)
+      .join(' ')
+  }
+
+  /** The words of the phrase going on: after the last cut, by their time. */
+  private motsEnCours(): Mot[] {
+    return this.suivi.mots().filter((m) => m.debut > this.coupeA + 0.01)
+  }
+
+  /** The last words heard, provisional ones included: what the screen shows as a caption. */
+  texteRecent(n = 14): string {
     return this.suivi
       .mots()
-      .slice(this.consommes)
+      .slice(-n)
       .map((m) => m.brut)
       .join(' ')
   }
@@ -201,6 +222,41 @@ export class Seance {
       }
     }
     if (texte.definitif) this.couperPhrase()
+    else this.lirePartiel()
+  }
+
+  /**
+   * While a phrase goes on, what is said so far is read every few words: a piece or an element
+   * said in the middle of a long sentence moves the audience a second later, not after the pause.
+   * A reading of a beginning is true of the whole phrase, so it counts like the final one.
+   */
+  private lirePartiel(): void {
+    const juger = this.options.juger
+    if (!juger || this.debutMs === 0 || this.finie || this.lectureEnCours) return
+    const mots = this.motsEnCours()
+    if (mots.length < this.motsLus + MOTS_PAR_LECTURE) return
+    if (Date.now() - this.derniereLectureMs < MS_ENTRE_LECTURES) return
+    this.motsLus = mots.length
+    this.derniereLectureMs = Date.now()
+    this.lectureEnCours = true
+    const etiquette = this.options.etiqueter?.()
+    const phrase: PhraseEntendue = {
+      t: this.versTemps(mots[mots.length - 1]!.fin),
+      texte: mots.map((m) => m.brut).join(' '),
+      ...(etiquette !== undefined ? { etiquette } : {}),
+    }
+    const contexte = this.phrases.slice(-6).map((p) => p.texte)
+    void juger(contexte, phrase)
+      .then((cites) => {
+        if (cites.length === 0) return
+        const j = { t: phrase.t, cites }
+        this.jugees.push(j)
+        this.options.surJugee?.(j, phrase)
+      })
+      .catch(() => undefined)
+      .finally(() => {
+        this.lectureEnCours = false
+      })
   }
 
   /** Recognised time (seconds from the microphone's start) to the step's clock. */
@@ -209,10 +265,10 @@ export class Seance {
   }
 
   private couperPhrase(): void {
-    const mots: Mot[] = this.suivi.mots()
-    if (mots.length <= this.consommes) return
-    const nouveaux = mots.slice(this.consommes)
-    this.consommes = mots.length
+    const nouveaux = this.motsEnCours()
+    if (nouveaux.length === 0) return
+    this.coupeA = nouveaux[nouveaux.length - 1]!.fin
+    this.motsLus = 0
     const texte = nouveaux
       .map((m) => m.brut)
       .join(' ')
