@@ -39,6 +39,8 @@ type Scene =
   | { genre: 'apercu'; vivante: Apercu }
 
 let courante: Scene | null = null
+/** The panel the host covers a scene with, measured once and kept from one decor to the next. */
+let margesDecor: { haut: number; bas: number } | null = null
 /** The city is costly to build: it is kept while a decor plays, and found again after. */
 let carte: CarteVivante | null = null
 let enPause = false
@@ -72,6 +74,7 @@ function executer(c: Commande): void {
   switch (c.type) {
     case 'carte': {
       if (courante?.genre === 'decor') liberer(courante.vivante.scene)
+      margesDecor = null
       if (!carte) {
         carte = new CarteVivante(toile, {
           reperes: c.reperes,
@@ -101,13 +104,17 @@ function executer(c: Commande): void {
       carte?.vue(c.vue, c.lieu)
       break
     case 'marges':
-      if (courante?.genre === 'decor') courante.vivante.definirMarges(c.haut, c.bas)
-      else carte?.definirMarges(c.haut, c.bas)
+      if (courante?.genre === 'decor') {
+        margesDecor = { haut: c.haut, bas: c.bas }
+        courante.vivante.definirMarges(c.haut, c.bas)
+      } else carte?.definirMarges(c.haut, c.bas)
       break
     case 'decor': {
       if (courante?.genre === 'decor') liberer(courante.vivante.scene)
       carte?.activer(false)
       const vivante = new DecorVivant(c.decor, c.acteurs, c.options ?? {}, aspect(), c.vue)
+      // A decor put back mid-scene keeps the panel the host already measured.
+      if (margesDecor) vivante.definirMarges(margesDecor.haut, margesDecor.bas, true)
       appliquerMoment(vivante.scene, c.moment, vivante.scene.background instanceof THREE.Color)
       courante = { genre: 'decor', vivante, cle: c.decor }
       ombresStatiques(rendu, false)

@@ -284,12 +284,17 @@ export class DecorVivant {
    * a panel and below a header, whatever the view.
    */
   private marges = { haut: 0.12, bas: 0.42 }
+  /** The vertical shift drawn now, and the one it glides to when a panel grows or shrinks. */
+  private decalage: number | null = null
+  private decalageVise = 0
 
-  definirMarges(haut: number, bas: number): void {
+  /** `immediat` for a decor that just appeared: no glide from the default band. */
+  definirMarges(haut: number, bas: number, immediat = false): void {
     this.marges = {
       haut: THREE.MathUtils.clamp(haut, 0, 0.5),
       bas: THREE.MathUtils.clamp(bas, 0, 0.8),
     }
+    if (immediat) this.decalage = null
     this.projeter()
   }
 
@@ -298,12 +303,22 @@ export class DecorVivant {
     this.camera.updateProjectionMatrix()
     const milieu = (this.marges.haut + (1 - this.marges.bas)) / 2
     // A point on the view's axis lands at NDC y = -elements[9]: put it at the band's middle.
-    this.camera.projectionMatrix.elements[9] = -(1 - 2 * milieu)
+    this.decalageVise = -(1 - 2 * milieu)
+    if (this.decalage === null) this.decalage = this.decalageVise
+    this.appliquerDecalage()
+  }
+
+  private appliquerDecalage(): void {
+    this.camera.projectionMatrix.elements[9] = this.decalage ?? this.decalageVise
     this.camera.projectionMatrixInverse.copy(this.camera.projectionMatrix).invert()
   }
 
   avancer(t: number, dt: number): void {
     for (const a of this.acteurs.values()) a.avancer(t, dt)
+    if (this.decalage !== null && Math.abs(this.decalage - this.decalageVise) > 1e-4) {
+      this.decalage += (this.decalageVise - this.decalage) * (1 - Math.exp(-dt * 7))
+      this.appliquerDecalage()
+    }
     if (this.transition < 1 && this.depart) {
       this.transition = Math.min(1, this.transition + dt / 0.9)
       const k = 1 - Math.pow(1 - this.transition, 3)

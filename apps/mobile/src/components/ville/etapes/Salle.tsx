@@ -3,7 +3,7 @@
 import { verdictEcouterTon, verdictLireSalle } from '@leq/domaine'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native'
-import Animated, { FadeIn, FadeOut } from 'react-native-reanimated'
+import Animated, { FadeIn } from 'react-native-reanimated'
 
 import { Bouton } from '@/components/ui/Bouton'
 import { Icone } from '@/components/ui/Icone'
@@ -232,23 +232,25 @@ export function EtapeLireSalle({ etape, ctx, surFin }: PropsEtape<'lire_salle'>)
   const [rate, setRate] = useState(false)
   const [phase, setPhase] = useState<'cherche' | 'ensuite' | 'revele'>('cherche')
   const [pris, setPris] = useState<number | null>(null)
+  /** A wrong tap is said for a moment, then the instruction comes back. */
   const [refus, setRefus] = useState(0)
-  const [hauteurFeuille, setHauteurFeuille] = useState(0)
+  const [refusVisible, setRefusVisible] = useState(false)
+  const minuterieRefus = useRef<ReturnType<typeof setTimeout> | null>(null)
+  useEffect(
+    () => () => {
+      if (minuterieRefus.current) clearTimeout(minuterieRefus.current)
+    },
+    [],
+  )
   const reussies = useRef<boolean[]>([])
   const m = etape.manches[manche]!
-  const { envoyer, decor, personnages, moi, surToucher, remonter, haut, hauteur } = ctx
+  const { envoyer, decor, personnages, moi, surToucher } = ctx
 
   // The round's room: its listeners in their seats, framed together, the house lights up.
   useEffect(() => {
     envoyer(commandeSalle(decor, personnages, moi, m.public))
     envoyer({ type: 'cadrerSur', places: m.public.map((p) => p.place) })
   }, [envoyer, decor, personnages, moi, m.public])
-
-  // The free band above the sheet, so the room is framed where it can be seen.
-  useEffect(() => {
-    if (hauteurFeuille <= 0) return
-    envoyer({ type: 'marges', haut: haut / hauteur, bas: hauteurFeuille / hauteur })
-  }, [envoyer, haut, hauteur, hauteurFeuille, manche])
 
   const finRecherche = useCallback(() => {
     setPhase(m.ensuite ? 'ensuite' : 'revele')
@@ -273,6 +275,9 @@ export function EtapeLireSalle({ etape, ctx, surFin }: PropsEtape<'lire_salle'>)
       envoyer({ type: 'marquer', place, etat: 'faux' })
       setTimeout(() => envoyer({ type: 'marquer', place, etat: null }), 1100)
       setRefus((r) => r + 1)
+      setRefusVisible(true)
+      if (minuterieRefus.current) clearTimeout(minuterieRefus.current)
+      minuterieRefus.current = setTimeout(() => setRefusVisible(false), 1200)
       const n = erreurs + 1
       setErreurs(n)
       if (n >= ESSAIS) {
@@ -287,11 +292,8 @@ export function EtapeLireSalle({ etape, ctx, surFin }: PropsEtape<'lire_salle'>)
 
   useEffect(() => {
     surToucher((cle, place) => surTouche.current(cle, place))
-    return () => {
-      surToucher(null)
-      remonter()
-    }
-  }, [surToucher, remonter])
+    return () => surToucher(null)
+  }, [surToucher])
 
   const choisir = (i: number) => {
     if (phase !== 'ensuite') return
@@ -310,6 +312,7 @@ export function EtapeLireSalle({ etape, ctx, surFin }: PropsEtape<'lire_salle'>)
       setErreurs(0)
       setRate(false)
       setPris(null)
+      setRefusVisible(false)
       setPhase('cherche')
       return
     }
@@ -335,75 +338,64 @@ export function EtapeLireSalle({ etape, ctx, surFin }: PropsEtape<'lire_salle'>)
   const option = pris !== null ? m.ensuite?.options[pris] : undefined
 
   return (
-    <View
-      style={styles.ancre}
-      pointerEvents="box-none"
-      onLayout={(e) => setHauteurFeuille(e.nativeEvent.layout.height)}
-    >
-      <Feuille bas={ctx.bas}>
-        <View style={styles.ligneHaut}>
-          <Surtitre>
-            {etape.manches.length > 1
-              ? t('ville.scene.etape', { i: manche + 1, n: etape.manches.length })
-              : etape.consigne}
-          </Surtitre>
-          {phase === 'cherche' ? (
-            <Text style={styles.compte}>
-              {t('ville.salle.trouves', { n: trouves.length, total: m.cibles.length })}
-            </Text>
-          ) : null}
-        </View>
-
+    <Feuille bas={ctx.bas}>
+      <View style={styles.ligneHaut}>
+        <Surtitre>
+          {etape.manches.length > 1
+            ? t('ville.scene.etape', { i: manche + 1, n: etape.manches.length })
+            : etape.consigne}
+        </Surtitre>
         {phase === 'cherche' ? (
-          <>
-            <TitreFeuille>{m.question}</TitreFeuille>
-            {refus > 0 ? (
-              <Animated.Text
-                key={refus}
-                entering={FadeIn.duration(120)}
-                exiting={FadeOut.duration(200)}
-                style={styles.refus}
-              >
-                {t('ville.salle.pasCelleLa')}
-              </Animated.Text>
-            ) : (
-              <Texte faible>{t('ville.salle.touche')}</Texte>
-            )}
-          </>
+          <Text style={styles.compte}>
+            {t('ville.salle.trouves', { n: trouves.length, total: m.cibles.length })}
+          </Text>
         ) : null}
+      </View>
 
-        {phase === 'ensuite' && m.ensuite ? (
-          <Animated.View entering={FadeIn.duration(220)} style={styles.suite}>
-            <TitreFeuille>{m.ensuite.question}</TitreFeuille>
-            {m.ensuite.options.map((o, i) => (
-              <Pressable
-                key={i}
-                onPress={() => choisir(i)}
-                accessibilityRole="button"
-                style={({ pressed }) => [styles.option, pressed && styles.optionPressee]}
-              >
-                <Text style={styles.optionTexte}>{o.texte}</Text>
-              </Pressable>
-            ))}
-          </Animated.View>
-        ) : null}
+      {phase === 'cherche' ? (
+        <>
+          <TitreFeuille>{m.question}</TitreFeuille>
+          {refusVisible ? (
+            <Animated.Text key={refus} entering={FadeIn.duration(120)} style={styles.refus}>
+              {t('ville.salle.pasCelleLa')}
+            </Animated.Text>
+          ) : (
+            <Texte faible>{t('ville.salle.touche')}</Texte>
+          )}
+        </>
+      ) : null}
 
-        {phase === 'revele' ? (
-          <Animated.View entering={FadeIn.duration(220)} style={styles.suite}>
-            {option ? (
-              <View
-                style={[styles.option, option.juste ? styles.versionJuste : styles.versionFausse]}
-              >
-                <Text style={styles.optionTexte}>{option.texte}</Text>
-                <Text style={styles.explication}>{option.explication}</Text>
-              </View>
-            ) : null}
-            <Text style={styles.lecture}>{m.explication}</Text>
-            <Bouton libelle={t('ville.scene.continuer')} onPress={continuer} relief />
-          </Animated.View>
-        ) : null}
-      </Feuille>
-    </View>
+      {phase === 'ensuite' && m.ensuite ? (
+        <Animated.View entering={FadeIn.duration(220)} style={styles.suite}>
+          <TitreFeuille>{m.ensuite.question}</TitreFeuille>
+          {m.ensuite.options.map((o, i) => (
+            <Pressable
+              key={i}
+              onPress={() => choisir(i)}
+              accessibilityRole="button"
+              style={({ pressed }) => [styles.option, pressed && styles.optionPressee]}
+            >
+              <Text style={styles.optionTexte}>{o.texte}</Text>
+            </Pressable>
+          ))}
+        </Animated.View>
+      ) : null}
+
+      {phase === 'revele' ? (
+        <Animated.View entering={FadeIn.duration(220)} style={styles.suite}>
+          {option ? (
+            <View
+              style={[styles.option, option.juste ? styles.versionJuste : styles.versionFausse]}
+            >
+              <Text style={styles.optionTexte}>{option.texte}</Text>
+              <Text style={styles.explication}>{option.explication}</Text>
+            </View>
+          ) : null}
+          <Text style={styles.lecture}>{m.explication}</Text>
+          <Bouton libelle={t('ville.scene.continuer')} onPress={continuer} relief />
+        </Animated.View>
+      ) : null}
+    </Feuille>
   )
 }
 
@@ -443,7 +435,6 @@ const styles = StyleSheet.create({
   explication: { ...typographie.petit, fontSize: 14, lineHeight: 20, color: couleurs.encre3 },
   muet: { gap: espaces.xs },
   muetTexte: { ...typographie.petit, fontSize: 14, lineHeight: 20, color: couleurs.orangeSurNuit },
-  ancre: { position: 'absolute', left: 0, right: 0, bottom: 0 },
   ligneHaut: {
     flexDirection: 'row',
     alignItems: 'center',

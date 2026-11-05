@@ -4,7 +4,15 @@
 // countdown on the open microphone, ten steps a second, the end).
 import type { ApparenceVille, Blanc, EtapeDe, Mecanique, Moment, Rang } from '@leq/domaine'
 import type { Commande } from '@leq/ville/protocole'
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react'
 import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native'
 import Animated, {
   FadeIn,
@@ -73,11 +81,8 @@ export interface ContexteScene {
   bruit: () => Promise<boolean>
   /** Who hears a tap on someone in the decor (the decor then takes taps); null stops it. */
   surToucher: (f: ((cle: string, place: string) => void) | null) => void
-  /** Puts the scene's own decor and cast back. */
-  remonter: () => void
   haut: number
   bas: number
-  hauteur: number
 }
 
 export interface PropsEtape<M extends Mecanique> {
@@ -92,6 +97,17 @@ export interface PropsEtape<M extends Mecanique> {
 export function cadrer(ctx: ContexteScene, ...preferences: string[]): void {
   const vue = preferences.find((v) => ctx.vues.includes(v))
   if (vue) ctx.plateau.camera(vue)
+}
+
+/**
+ * For a spoken step: the first of these views the decor has; when only the wide one would do,
+ * the view the scene's author chose (a decor's own speaking view: the station's microphone, the
+ * doctor's desk), then the wide one.
+ */
+export function cadrerParole(ctx: ContexteScene, ...preferences: string[]): void {
+  const propre = preferences.find((v) => v !== 'large' && ctx.vues.includes(v))
+  const auteur = ctx.decor.vue && ctx.vues.includes(ctx.decor.vue) ? ctx.decor.vue : undefined
+  cadrer(ctx, ...(propre ? [propre] : []), ...(auteur ? [auteur] : []), 'large')
 }
 
 /** A stable shuffle that never leaves the list in its own order. */
@@ -155,6 +171,12 @@ export function momentsBlancs(b: BilanSeance, blancMaxS: number): Moment[] {
 export const FOND_FEUILLE = '#071A3D'
 
 /** The sheet at the bottom of the stage, where a step explains itself and where it ends. */
+/**
+ * Told the height of the sheet on screen, so the stage keeps its subject in the band above it
+ * (the scene's page shifts its camera there).
+ */
+export const HauteurFeuille = createContext<((hauteur: number) => void) | null>(null)
+
 export function Feuille({
   children,
   bas,
@@ -164,10 +186,12 @@ export function Feuille({
   bas: number
   style?: StyleProp<ViewStyle>
 }) {
+  const surHauteur = useContext(HauteurFeuille)
   return (
     <Animated.View
       entering={FadeInUp.duration(300)}
       exiting={FadeOut.duration(160)}
+      onLayout={(e) => surHauteur?.(e.nativeEvent.layout.height)}
       style={[styles.feuille, { paddingBottom: bas + espaces.m }, style]}
     >
       {children}
@@ -369,7 +393,12 @@ export function RetourVoix({
       <View style={styles.retourMicro}>
         <Animated.View style={[styles.retourHalo, styleHalo]} />
         <View style={[styles.retourRond, parle && styles.retourRondActif]}>
-          <Icone sf="mic.fill" material="mic" taille={16} couleur={parle ? couleurs.bleuNuit : couleurs.blanc} />
+          <Icone
+            sf="mic.fill"
+            material="mic"
+            taille={16}
+            couleur={parle ? couleurs.bleuNuit : couleurs.blanc}
+          />
         </View>
       </View>
       <Text
@@ -733,7 +762,13 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255, 255, 255, 0.16)',
   },
   retourRondActif: { backgroundColor: couleurs.or },
-  retourTexte: { flex: 1, fontFamily: polices.semiBold, fontSize: 15, lineHeight: 20, color: couleurs.blanc },
+  retourTexte: {
+    flex: 1,
+    fontFamily: polices.semiBold,
+    fontSize: 15,
+    lineHeight: 20,
+    color: couleurs.blanc,
+  },
   retourInvite: { fontFamily: polices.extraBold, color: couleurs.encre3 },
   vitre: {
     backgroundColor: 'rgba(2, 8, 23, 0.62)',

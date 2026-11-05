@@ -28,23 +28,24 @@ import {
   AttenteReseau,
   BoutonFini,
   cadrer,
+  cadrerParole,
   CompteARebours,
   Feuille,
   horloge,
   Jauge,
+  type LigneBilan,
   mesuresDe,
   momentsBlancs,
+  niveauVoix,
   Objectif,
   Objectifs,
-  niveauVoix,
+  type PropsEtape,
   Puce,
   RetourVoix,
   Surtitre,
   TitreFeuille,
   useSeanceEtape,
   Vitre,
-  type LigneBilan,
-  type PropsEtape,
 } from './commun'
 
 const VUES_SCENE = ['micro', 'scene', 'orateur', 'miroir', 'large']
@@ -160,7 +161,7 @@ export function EtapeDire({ etape, ctx, surFin, surEchec }: PropsEtape<'dire'>) 
   const fini = useRef(false)
 
   useEffect(() => {
-    cadrer(ctx, ...VUES_SCENE)
+    cadrerParole(ctx, ...VUES_SCENE)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -225,7 +226,11 @@ export function EtapeDire({ etape, ctx, surFin, surEchec }: PropsEtape<'dire'>) 
   const tic = (s: Seance) => {
     const maintenant = s.temps()
     setTemps(maintenant)
-    setVoix({ niveau: niveauVoix(s.voix().niveauDb), parle: s.voix().parle, texte: s.texteRecent() })
+    setVoix({
+      niveau: niveauVoix(s.voix().niveauDb),
+      parle: s.voix().parle,
+      texte: s.texteRecent(),
+    })
     const l = suivreLecture(decoupe.propre, s.mots())
     lectureRef.current = l
     setLecture(l)
@@ -306,7 +311,12 @@ export function EtapeDire({ etape, ctx, surFin, surEchec }: PropsEtape<'dire'>) 
       <CompteARebours n={compte} />
       {phase === 'direct' && compte === 0 && temps > 5 ? (
         <View style={[styles.bas, { paddingBottom: ctx.bas + espaces.s }]}>
-          <RetourVoix niveau={voix.niveau} parle={voix.parle} texte={voix.texte} invite={t('ville.scene.aToi')} />
+          <RetourVoix
+            niveau={voix.niveau}
+            parle={voix.parle}
+            texte={voix.texte}
+            invite={t('ville.scene.aToi')}
+          />
           <BoutonFini onPress={() => void finir()} />
         </View>
       ) : null}
@@ -340,7 +350,7 @@ export function EtapeImproviser({ etape, index, ctx, surFin, surEchec }: PropsEt
   const fini = useRef(false)
 
   useEffect(() => {
-    cadrer(ctx, ...VUES_SCENE)
+    cadrerParole(ctx, ...VUES_SCENE)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -440,7 +450,11 @@ export function EtapeImproviser({ etape, index, ctx, surFin, surEchec }: PropsEt
     const maintenant = s.temps()
     setTemps(maintenant)
     setSilence(s.silenceS())
-    setVoix({ niveau: niveauVoix(s.voix().niveauDb), parle: s.voix().parle, texte: s.texteRecent() })
+    setVoix({
+      niveau: niveauVoix(s.voix().niveauDb),
+      parle: s.voix().parle,
+      texte: s.texteRecent(),
+    })
     if (maintenant >= duree) void finir()
   }
   const ticRef = useRef(tic)
@@ -594,7 +608,12 @@ export function EtapeImproviser({ etape, index, ctx, surFin, surEchec }: PropsEt
       <CompteARebours n={compte} />
       <View style={[styles.bas, { paddingBottom: ctx.bas + espaces.m }]} pointerEvents="none">
         {phase === 'direct' && compte === 0 ? (
-          <RetourVoix niveau={voix.niveau} parle={voix.parle} texte={voix.texte} invite={t('ville.scene.aToi')} />
+          <RetourVoix
+            niveau={voix.niveau}
+            parle={voix.parle}
+            texte={voix.texte}
+            invite={t('ville.scene.aToi')}
+          />
         ) : null}
         <Encart titre={t('ville.improviser.sujet')}>{sujet}</Encart>
       </View>
@@ -635,7 +654,7 @@ export function EtapeRaconter({ etape, index, ctx, surFin, surEchec }: PropsEtap
   const fini = useRef(false)
 
   useEffect(() => {
-    cadrer(ctx, ...VUES_SCENE)
+    cadrerParole(ctx, ...VUES_SCENE)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -713,7 +732,11 @@ export function EtapeRaconter({ etape, index, ctx, surFin, surEchec }: PropsEtap
     const maintenant = s.temps()
     setTemps(maintenant)
     setSilence(s.silenceS())
-    setVoix({ niveau: niveauVoix(s.voix().niveauDb), parle: s.voix().parle, texte: s.texteRecent() })
+    setVoix({
+      niveau: niveauVoix(s.voix().niveauDb),
+      parle: s.voix().parle,
+      texte: s.texteRecent(),
+    })
     if (maintenant >= duree + 20) void finir()
   }
   const ticRef = useRef(tic)
@@ -822,7 +845,12 @@ export function EtapeRaconter({ etape, index, ctx, surFin, surEchec }: PropsEtap
       <CompteARebours n={compte} />
       <View style={[styles.bas, { paddingBottom: ctx.bas + espaces.s }]}>
         {phase === 'direct' && compte === 0 ? (
-          <RetourVoix niveau={voix.niveau} parle={voix.parle} texte={voix.texte} invite={t('ville.scene.aToi')} />
+          <RetourVoix
+            niveau={voix.niveau}
+            parle={voix.parle}
+            texte={voix.texte}
+            invite={t('ville.scene.aToi')}
+          />
         ) : null}
         {grilleCartes}
         {phase === 'direct' && temps >= duree * 0.8 ? (
@@ -940,7 +968,11 @@ export function EtapeEchauffer({ etape, ctx, surFin, surEchec }: PropsEtape<'ech
     if (entre.current) return
     const e = etape.exercices[courant.current]!
     const v = s.voix()
-    setVoix({ niveau: niveauVoix(s.voix().niveauDb), parle: s.voix().parle, texte: s.texteRecent() })
+    setVoix({
+      niveau: niveauVoix(s.voix().niveauDb),
+      parle: s.voix().parle,
+      texte: s.texteRecent(),
+    })
     const ecoule = s.temps() - debut.current
     switch (e.genre) {
       case 'virelangue': {
@@ -1083,7 +1115,12 @@ export function EtapeEchauffer({ etape, ctx, surFin, surEchec }: PropsEtape<'ech
       <CompteARebours n={compte} />
       {phase === 'direct' && compte === 0 ? (
         <View style={[styles.bas, { paddingBottom: ctx.bas + espaces.m }]} pointerEvents="none">
-          <RetourVoix niveau={voix.niveau} parle={voix.parle} texte={voix.texte} invite={t('ville.scene.aToi')} />
+          <RetourVoix
+            niveau={voix.niveau}
+            parle={voix.parle}
+            texte={voix.texte}
+            invite={t('ville.scene.aToi')}
+          />
         </View>
       ) : null}
     </>

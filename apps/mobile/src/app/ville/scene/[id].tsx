@@ -24,6 +24,7 @@ import { Bouton } from '@/components/ui/Bouton'
 import { Icone } from '@/components/ui/Icone'
 import {
   Feuille,
+  HauteurFeuille,
   horloge,
   LigneResultat,
   Replique,
@@ -171,6 +172,17 @@ function Scene({
 
   const toucher = useRef<((cle: string, place: string) => void) | null>(null)
   const [touchable, setTouchable] = useState(false)
+  // The sheet's height, so the camera keeps the stage's subject above it. Small changes (a
+  // caption's second line) are not worth moving the camera for.
+  const hauteurEnvoyee = useRef(0)
+  const surHauteurFeuille = useCallback(
+    (h: number) => {
+      if (Math.abs(h - hauteurEnvoyee.current) < 24) return
+      hauteurEnvoyee.current = h
+      envoyer({ type: 'marges', haut: (insets.top + 56) / height, bas: h / height })
+    },
+    [envoyer, height, insets.top],
+  )
   const surToucher = useCallback(
     (f: ((cle: string, place: string) => void) | null) => {
       toucher.current = f
@@ -208,8 +220,6 @@ function Scene({
     bas: insets.bottom,
     bruit: () => new Promise<boolean>((resoudre) => setBruitDemande(() => resoudre)),
     surToucher,
-    remonter: monterDecor,
-    hauteur: height,
   }
 
   const repondreBruit = (continuer: boolean) => {
@@ -272,6 +282,8 @@ function Scene({
       resultatsRef.current = liste
       setResultats(liste)
       if (index + 1 < contenu.etapes.length) {
+        // « Lis la salle » seats its own audience: the next step gets the scene's cast back.
+        if (contenu.etapes[index]?.mecanique === 'lire_salle') monterDecor()
         setTimeout(() => setIndex(index + 1), r.gagnee === null ? 0 : 450)
         return
       }
@@ -279,7 +291,7 @@ function Scene({
       setPhase('resultat')
       void enregistrer(liste)
     },
-    [contenu.etapes.length, enregistrer, index, serie.data?.validee_aujourdhui],
+    [contenu.etapes, enregistrer, index, monterDecor, serie.data?.validee_aujourdhui],
   )
 
   const surEchec = useCallback((e: EchecEtape) => {
@@ -313,135 +325,140 @@ function Scene({
   const etape = contenu.etapes[index]
 
   return (
-    <FondSombre>
-      <View style={styles.ecran}>
-        <PageVille
-          ref={page}
-          onEvenement={surEvenement}
-          interactif={touchable}
-          fond={couleurs.bleuNuit}
-          style={StyleSheet.absoluteFill}
-        />
+    <HauteurFeuille.Provider value={surHauteurFeuille}>
+      <FondSombre>
+        <View style={styles.ecran}>
+          <PageVille
+            ref={page}
+            onEvenement={surEvenement}
+            interactif={touchable}
+            fond={couleurs.bleuNuit}
+            style={StyleSheet.absoluteFill}
+          />
 
-        <View style={[styles.barre, { top: insets.top + espaces.xs }]}>
-          <Pressable
-            onPress={quitter}
-            hitSlop={12}
-            style={styles.fermer}
-            accessibilityRole="button"
-            accessibilityLabel={t('commun.fermer')}
-          >
-            <Icone sf="xmark" material="close" taille={18} couleur={couleurs.blanc} />
-          </Pressable>
-          {phase === 'etape' && contenu.etapes.length > 1 ? (
-            <View style={styles.pastille}>
-              <Text style={styles.pastilleTexte}>
-                {t('ville.scene.etape', { i: index + 1, n: contenu.etapes.length })}
-              </Text>
-            </View>
+          <View style={[styles.barre, { top: insets.top + espaces.xs }]}>
+            <Pressable
+              onPress={quitter}
+              hitSlop={12}
+              style={styles.fermer}
+              accessibilityRole="button"
+              accessibilityLabel={t('commun.fermer')}
+            >
+              <Icone sf="xmark" material="close" taille={18} couleur={couleurs.blanc} />
+            </Pressable>
+            {phase === 'etape' && contenu.etapes.length > 1 ? (
+              <View style={styles.pastille}>
+                <Text style={styles.pastilleTexte}>
+                  {t('ville.scene.etape', { i: index + 1, n: contenu.etapes.length })}
+                </Text>
+              </View>
+            ) : null}
+          </View>
+
+          {phase === 'intro' ? (
+            <Feuille bas={insets.bottom} style={{ maxHeight: Math.round(height * 0.8) }}>
+              <ScrollView
+                contentContainerStyle={styles.defile}
+                showsVerticalScrollIndicator={false}
+              >
+                {activite && lieu ? <Surtitre>{`${lieu.nom} · ${activite.titre}`}</Surtitre> : null}
+                <TitreFeuille>{scenario.titre}</TitreFeuille>
+                <Texte>{contenu.situation}</Texte>
+                <View style={styles.niveaux}>
+                  <Text style={styles.etiquette}>{t('ville.scene.difficulte').toUpperCase()}</Text>
+                  <View style={styles.puces}>
+                    {RANGS.map((r) => {
+                      const ouvert = r <= plafond
+                      const choisi = r === rang
+                      return (
+                        <Pressable
+                          key={r}
+                          disabled={!ouvert}
+                          onPress={() => setRang(r)}
+                          accessibilityRole="button"
+                          accessibilityState={{ selected: choisi, disabled: !ouvert }}
+                          style={[
+                            styles.niveau,
+                            choisi && styles.niveauChoisi,
+                            !ouvert && styles.niveauFerme,
+                          ]}
+                        >
+                          {!ouvert ? (
+                            <Icone
+                              sf="lock.fill"
+                              material="lock"
+                              taille={11}
+                              couleur={couleurs.encre2}
+                            />
+                          ) : null}
+                          <Text style={[styles.niveauTexte, choisi && styles.niveauTexteChoisi]}>
+                            {nomNiveau(r)}
+                          </Text>
+                        </Pressable>
+                      )
+                    })}
+                  </View>
+                  {plafond < 4 ? (
+                    <Texte faible>
+                      {t('ville.scene.niveauFerme', { niveau: nomNiveau(plafond) })}
+                    </Texte>
+                  ) : null}
+                </View>
+                <Meta parle={scenarioParle(contenu)} secondes={dureeEstimeeS(contenu, rang)} />
+              </ScrollView>
+              <Bouton libelle={t('ville.scene.jeMeLance')} onPress={() => jouer(rang)} relief />
+            </Feuille>
+          ) : null}
+
+          {phase === 'etape' && etape ? (
+            <Etape
+              key={`${manche}-${index}`}
+              etape={etape}
+              index={index}
+              ctx={ctx}
+              surFin={surFin}
+              surEchec={surEchec}
+            />
+          ) : null}
+
+          {bruitDemande ? (
+            <Feuille bas={insets.bottom}>
+              <Texte>{t('ville.scene.bruit')}</Texte>
+              <Bouton
+                libelle={t('ville.scene.continuerQuandMeme')}
+                onPress={() => repondreBruit(true)}
+                relief
+              />
+              <Bouton
+                libelle={t('ville.scene.retourVille')}
+                onPress={() => repondreBruit(false)}
+                variante="texte"
+              />
+            </Feuille>
+          ) : null}
+
+          {phase === 'echec' && echec ? (
+            <Echec echec={echec} bas={insets.bottom} onReprendre={reprendre} onQuitter={quitter} />
+          ) : null}
+
+          {phase === 'resultat' ? (
+            <Resultat
+              resultats={resultats}
+              rang={rang}
+              enregistrement={enregistrement}
+              serieValidee={serieValidee}
+              nom={nom}
+              hauteur={Math.round(height * 0.84)}
+              bas={insets.bottom}
+              onRejouer={() => jouer(rang)}
+              onSuivant={rang < 4 ? () => jouer((rang + 1) as Rang) : null}
+              onQuitter={quitter}
+              onReessayer={() => void enregistrer(resultats)}
+            />
           ) : null}
         </View>
-
-        {phase === 'intro' ? (
-          <Feuille bas={insets.bottom} style={{ maxHeight: Math.round(height * 0.8) }}>
-            <ScrollView contentContainerStyle={styles.defile} showsVerticalScrollIndicator={false}>
-              {activite && lieu ? <Surtitre>{`${lieu.nom} · ${activite.titre}`}</Surtitre> : null}
-              <TitreFeuille>{scenario.titre}</TitreFeuille>
-              <Texte>{contenu.situation}</Texte>
-              <View style={styles.niveaux}>
-                <Text style={styles.etiquette}>{t('ville.scene.difficulte').toUpperCase()}</Text>
-                <View style={styles.puces}>
-                  {RANGS.map((r) => {
-                    const ouvert = r <= plafond
-                    const choisi = r === rang
-                    return (
-                      <Pressable
-                        key={r}
-                        disabled={!ouvert}
-                        onPress={() => setRang(r)}
-                        accessibilityRole="button"
-                        accessibilityState={{ selected: choisi, disabled: !ouvert }}
-                        style={[
-                          styles.niveau,
-                          choisi && styles.niveauChoisi,
-                          !ouvert && styles.niveauFerme,
-                        ]}
-                      >
-                        {!ouvert ? (
-                          <Icone
-                            sf="lock.fill"
-                            material="lock"
-                            taille={11}
-                            couleur={couleurs.encre2}
-                          />
-                        ) : null}
-                        <Text style={[styles.niveauTexte, choisi && styles.niveauTexteChoisi]}>
-                          {nomNiveau(r)}
-                        </Text>
-                      </Pressable>
-                    )
-                  })}
-                </View>
-                {plafond < 4 ? (
-                  <Texte faible>
-                    {t('ville.scene.niveauFerme', { niveau: nomNiveau(plafond) })}
-                  </Texte>
-                ) : null}
-              </View>
-              <Meta parle={scenarioParle(contenu)} secondes={dureeEstimeeS(contenu, rang)} />
-            </ScrollView>
-            <Bouton libelle={t('ville.scene.jeMeLance')} onPress={() => jouer(rang)} relief />
-          </Feuille>
-        ) : null}
-
-        {phase === 'etape' && etape ? (
-          <Etape
-            key={`${manche}-${index}`}
-            etape={etape}
-            index={index}
-            ctx={ctx}
-            surFin={surFin}
-            surEchec={surEchec}
-          />
-        ) : null}
-
-        {bruitDemande ? (
-          <Feuille bas={insets.bottom}>
-            <Texte>{t('ville.scene.bruit')}</Texte>
-            <Bouton
-              libelle={t('ville.scene.continuerQuandMeme')}
-              onPress={() => repondreBruit(true)}
-              relief
-            />
-            <Bouton
-              libelle={t('ville.scene.retourVille')}
-              onPress={() => repondreBruit(false)}
-              variante="texte"
-            />
-          </Feuille>
-        ) : null}
-
-        {phase === 'echec' && echec ? (
-          <Echec echec={echec} bas={insets.bottom} onReprendre={reprendre} onQuitter={quitter} />
-        ) : null}
-
-        {phase === 'resultat' ? (
-          <Resultat
-            resultats={resultats}
-            rang={rang}
-            enregistrement={enregistrement}
-            serieValidee={serieValidee}
-            nom={nom}
-            hauteur={Math.round(height * 0.84)}
-            bas={insets.bottom}
-            onRejouer={() => jouer(rang)}
-            onSuivant={rang < 4 ? () => jouer((rang + 1) as Rang) : null}
-            onQuitter={quitter}
-            onReessayer={() => void enregistrer(resultats)}
-          />
-        ) : null}
-      </View>
-    </FondSombre>
+      </FondSombre>
+    </HauteurFeuille.Provider>
   )
 }
 

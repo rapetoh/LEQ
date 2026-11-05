@@ -18,23 +18,23 @@ import { couleurs, espaces, polices } from '@/theme/tokens'
 import {
   AttenteReseau,
   BoutonFini,
-  cadrer,
+  cadrerParole,
   CompteARebours,
+  Ecouteur,
   Feuille,
   Jauge,
+  type LigneBilan,
   mesuresDe,
+  niveauVoix,
   Objectif,
   Objectifs,
-  Ecouteur,
-  niveauVoix,
+  type PropsEtape,
   Replique,
   RetourVoix,
   sansLesRepliques,
   TitreFeuille,
   useSeanceEtape,
   Vitre,
-  type LigneBilan,
-  type PropsEtape,
 } from './commun'
 
 type Phase = 'brief' | 'direct' | 'fin' | 'reseau'
@@ -80,7 +80,7 @@ export function EtapeRepondre({ etape, index, ctx, surFin, surEchec }: PropsEtap
 
   useEffect(() => {
     for (const q of etape.questions) prechargerLigne(etape.par, q.texte)
-    cadrer(ctx, ...VUES_INTERLOCUTEUR)
+    cadrerParole(ctx, ...VUES_INTERLOCUTEUR)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -325,7 +325,12 @@ export function EtapeRepondre({ etape, index, ctx, surFin, surEchec }: PropsEtap
       <CompteARebours n={compte} />
       {phase === 'direct' && tour === 'ecoute' ? (
         <View style={[styles.bas, { paddingBottom: ctx.bas + espaces.s }]}>
-          <RetourVoix niveau={voix.niveau} parle={voix.parle} texte={enCours} invite={t('ville.scene.aToi')} />
+          <RetourVoix
+            niveau={voix.niveau}
+            parle={voix.parle}
+            texte={enCours}
+            invite={t('ville.scene.aToi')}
+          />
           {aParle ? (
             <BoutonFini onPress={() => seance.current && suivante(seance.current)} />
           ) : null}
