@@ -2053,6 +2053,11 @@ bouge, il a l'impression de ne pas parler ; la ville est trop petite.
   dit les trois couleurs des pauses, une feuille haute élargit la vue, et les jeux à lire (couper,
   pauses, mémoire, tri, tac au tac) cadrent les personnages de la scène au lieu d'une vue dessinée
   pour un écran large.
+- **Build 57 envoyé** (2026-11-05, 18 h 07, archivé à `3461d4f` depuis une copie de travail
+  propre, Organizer piloté par l'interface d'accessibilité) : l'archive dit « Uploaded to Apple »,
+  sans erreur, `uploadedBuildNumber = 57`. La ligne de commande refusait encore le compte (« Failed
+  to Use Accounts »). Prochain numéro : 58. Reste : la voix en direct essayée sur le téléphone de
+  Roch, que le simulateur ne peut pas reconnaître.
 
 ## Next
 
