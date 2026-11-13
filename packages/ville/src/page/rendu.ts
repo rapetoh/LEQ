@@ -3,9 +3,9 @@
 // redraws them every image.
 import * as THREE from 'three'
 
-import type { Moment } from '../protocole'
+import { CIEL, type Moment } from '../protocole'
 
-export function creerRendu(toile: HTMLCanvasElement): THREE.WebGLRenderer {
+export function creerRendu(toile: HTMLCanvasElement, fond = '#F6F3EF'): THREE.WebGLRenderer {
   const rendu = new THREE.WebGLRenderer({
     canvas: toile,
     antialias: true,
@@ -19,7 +19,7 @@ export function creerRendu(toile: HTMLCanvasElement): THREE.WebGLRenderer {
   rendu.toneMapping = THREE.NeutralToneMapping
   rendu.toneMappingExposure = 1
   rendu.outputColorSpace = THREE.SRGBColorSpace
-  rendu.setClearColor('#F6F3EF', 1)
+  rendu.setClearColor(fond, 1)
   return rendu
 }
 
@@ -33,10 +33,10 @@ const LUMIERE: Record<
   Moment,
   { ciel: number; soleil: number; teinte: string; fond: string; lanternes: number }
 > = {
-  matin: { ciel: 1.0, soleil: 0.9, teinte: '#ffe1c4', fond: '#dfe9f6', lanternes: 0.25 },
-  jour: { ciel: 1.0, soleil: 1.0, teinte: '#ffe8c8', fond: '#cfe0f5', lanternes: 0.25 },
-  soir: { ciel: 0.8, soleil: 0.75, teinte: '#ffc89a', fond: '#f2d2b8', lanternes: 0.9 },
-  nuit: { ciel: 0.5, soleil: 0.35, teinte: '#9fb4ff', fond: '#1b2747', lanternes: 1.6 },
+  matin: { ciel: 1.0, soleil: 0.9, teinte: '#ffe1c4', fond: CIEL.matin, lanternes: 0.25 },
+  jour: { ciel: 1.0, soleil: 1.0, teinte: '#ffe8c8', fond: CIEL.jour, lanternes: 0.25 },
+  soir: { ciel: 0.8, soleil: 0.75, teinte: '#ffc89a', fond: CIEL.soir, lanternes: 0.9 },
+  nuit: { ciel: 0.5, soleil: 0.35, teinte: '#9fb4ff', fond: CIEL.nuit, lanternes: 1.6 },
 }
 
 /**

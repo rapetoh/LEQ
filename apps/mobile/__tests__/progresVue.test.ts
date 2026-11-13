@@ -1,6 +1,10 @@
 import {
+  aDesPrisesRecentes,
   arrondir,
+  debitAffiche,
+  estPremierJour,
   evolutionAppuis,
+  lireGrille,
   initialeJour,
   moinsDAppuis,
   positionDebit,
@@ -51,7 +55,6 @@ describe('the pace bar', () => {
   })
 
   it('formats through Intl with a French comma', () => {
-    expect(arrondir(null)).toBe('·')
     expect(arrondir(148.4)).toBe('148')
     expect(arrondir(2.25, 1)).toBe('2,3')
   })
@@ -89,5 +92,74 @@ describe('planifier', () => {
     expect(planifier({ ...base, notif_rappel: false }, midi).quotidien).toBeNull()
     expect(lireHeure('bidon')).toEqual({ heure: 21, minute: 30 })
     expect(lireHeure('07:05')).toEqual({ heure: 7, minute: 5 })
+  })
+})
+
+describe('the page after La Ville', () => {
+  const resume = {
+    serie: {} as never,
+    points: { solde: 0, cumul: 0, cette_semaine: 0, formule: 'gratuit' as const },
+    mois: { prises: 0, duree_parole_s: 61, defis_releves: 0, parties: 1, scenes_gagnees: 1 },
+    ensemble: { prises: 0, parties: 1, debats: 0 },
+    debit_recent: { valeur: 128, quand: '2026-11-12T10:00:00+00:00' },
+    premiere: null,
+    derniere: null,
+    bequilles_semaines: [],
+  }
+
+  it('leaves the first-day screen to someone who has done nothing at all', () => {
+    expect(estPremierJour(resume)).toBe(false)
+    expect(estPremierJour({ ...resume, ensemble: { prises: 0, parties: 0, debats: 0 } })).toBe(true)
+    // A server from before the city was counted: the first take decides, as it did.
+    expect(estPremierJour({ ...resume, ensemble: null })).toBe(true)
+  })
+
+  it('states the most recent pace, from a scene or a take', () => {
+    expect(debitAffiche(resume)).toEqual({ valeur: 128, quand: '2026-11-12T10:00:00+00:00' })
+    const derniere = {
+      enregistre_le: '2026-11-01T10:00:00+00:00',
+      debit: 140,
+      bequilles_par_minute: 2,
+      silences_tenus: 1,
+    }
+    expect(debitAffiche({ ...resume, debit_recent: null, derniere })).toEqual({
+      valeur: 140,
+      quand: '2026-11-01T10:00:00+00:00',
+    })
+    expect(debitAffiche({ ...resume, debit_recent: null })).toBeNull()
+  })
+
+  it('draws the crutch words only with a take in the six weeks', () => {
+    expect(aDesPrisesRecentes([])).toBe(false)
+    expect(aDesPrisesRecentes([{ semaine: '2026-11-09', prises: 1, par_type: {} }])).toBe(true)
+  })
+})
+
+describe("Rebecca's grid", () => {
+  it('never shows an axis without a take this month as stable at last month', () => {
+    const lecture = lireGrille([
+      { cle: 'debit', nom: 'Débit', mois: 70, precedent: 60 },
+      { cle: 'structure', nom: 'Structure', mois: null, precedent: 50 },
+    ])
+    expect(lecture?.periode).toBe('mois')
+    expect(lecture?.lignes).toEqual([
+      { cle: 'debit', nom: 'Débit', valeur: 70, sens: 'hausse', delta: 10 },
+    ])
+  })
+
+  it('shows last month for what it is when this month has no scored take yet', () => {
+    const lecture = lireGrille([{ cle: 'debit', nom: 'Débit', mois: null, precedent: 60 }])
+    expect(lecture?.periode).toBe('moisDernier')
+    expect(lecture?.lignes[0]?.sens).toBeNull()
+  })
+
+  it('says once that every axis is new', () => {
+    expect(
+      lireGrille([
+        { cle: 'a', nom: 'A', mois: 40, precedent: null },
+        { cle: 'b', nom: 'B', mois: 50, precedent: null },
+      ])?.toutNouveau,
+    ).toBe(true)
+    expect(lireGrille([])).toBeNull()
   })
 })

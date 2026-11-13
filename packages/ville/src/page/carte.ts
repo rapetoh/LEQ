@@ -178,8 +178,10 @@ export class CarteVivante {
   private readonly lieux: Record<string, Lieu>
   private readonly rues: Rues
   private readonly reperes: Reperes
-  private readonly joueur: THREE.Object3D
-  private readonly acteurJoueur: Acteur
+  private joueur: THREE.Object3D
+  private acteurJoueur: Acteur
+  /** The look the person's character wears now, to redress it only when it changed. */
+  private apparenceJoueur: string
   private readonly hotes = new Map<string, Acteur>()
   private readonly marcheurs: Marcheur[] = []
   private position: string | null
@@ -263,6 +265,7 @@ export class CarteVivante {
       this.marcheurs.push({ figure, boucle })
     })
     // The person's own character.
+    this.apparenceJoueur = JSON.stringify(options.joueur)
     this.joueur = personnage(options.joueur)
     alleger(this.joueur)
     this.joueur.scale.setScalar(ECHELLE_PERSO)
@@ -296,6 +299,28 @@ export class CarteVivante {
 
   mettreAJourReperes(reperes: Repere[]): void {
     this.reperes.mettreAJour(reperes)
+  }
+
+  /** The person's character in a new look (made or changed in the editor), where it stands. */
+  habillerJoueur(apparence: Apparence): void {
+    const cle = JSON.stringify(apparence)
+    if (cle === this.apparenceJoueur) return
+    this.apparenceJoueur = cle
+    const ancien = this.joueur
+    const figure = personnage(apparence)
+    alleger(figure)
+    figure.scale.setScalar(ECHELLE_PERSO)
+    ombreRonde(figure)
+    figure.position.copy(ancien.position)
+    figure.rotation.copy(ancien.rotation)
+    this.scene.remove(ancien)
+    ancien.traverse((o) => {
+      const m = o as THREE.Mesh
+      if (m.geometry) m.geometry.dispose()
+    })
+    this.scene.add(figure)
+    this.joueur = figure
+    this.acteurJoueur = new Acteur(figure)
   }
 
   /** Walks the character to a place, along the streets; the host hears `arrive` at the door. */

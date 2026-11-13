@@ -7,10 +7,12 @@ import { Avatar } from '@/components/Avatar'
 import { Bulle } from '@/components/Bulle'
 import { Carte } from '@/components/ui/Carte'
 import { Icone, type NomMaterial, type NomSF } from '@/components/ui/Icone'
+import { Os } from '@/components/ui/Squelette'
 import { t } from '@/i18n/fr'
 import { useActualisation } from '@/services/actualisation'
-import { urlAvatar } from '@/services/photo'
+import { useAvatarUrl } from '@/services/photo'
 import { nomFormule, useFormules } from '@/services/formules'
+import { nombreEntier } from '@/services/nombres'
 import { moisEtAnnee, useDerniereMesure, useProfil } from '@/services/profil'
 import { usePoints, useSerie } from '@/services/progres'
 import { ilYA } from '@/services/rythme'
@@ -21,6 +23,12 @@ import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
 // G1 · Moi, as the mockup lays it out: the person first (who they are, how they speak), the
 // three numbers replayed from the ledgers (ADR-009), then the doors. The card at the top opens
 // the account; administration lives behind it and in Réglages, never on this screen.
+//
+// Nothing on it moves when the data lands. Every slot holds its place from the first frame: a
+// line of the name's height until the name is there, the subtitle once all of its parts are, the
+// measures card at its own height, a block where a tile's number goes. The data is fetched with
+// the tabs (Prechargement), the name and picture from the phone first, so most often the page
+// opens filled. What was loaded stays when a refresh fails.
 
 export default function Moi() {
   const theme = useTheme()
@@ -33,10 +41,26 @@ export default function Moi() {
   const points = usePoints()
   const profil = useProfil()
   const derniere = useDerniereMesure()
+  const avatar = useAvatarUrl()
   const { session } = useSession()
   const anonyme = session?.user.is_anonymous === true
-  const prenom = profil.data?.prenom?.trim() ?? null
-  const formule = points.data ? nomFormule(formules.data, points.data.formule) : null
+  const prenom = profil.data?.prenom?.trim() || null
+  const formulesPretes = formules.data !== undefined || formules.isError
+  const formule =
+    points.data && formulesPretes ? nomFormule(formules.data, points.data.formule) : null
+  // The subtitle is written once all of its parts are there, never in two steps.
+  const sousNom = anonyme
+    ? t('moi.compte.sansCompte')
+    : formule && profil.data
+      ? `${formule} · ${t('moi.depuis', { mois: moisEtAnnee(profil.data.cree_le) })}`
+      : null
+  const nomEnAttente = profil.data === undefined && !profil.isError
+  const sousNomEnAttente =
+    !anonyme && sousNom === null && !(points.isError || profil.isError || profil.data === null)
+  const echecs = [profil, serie, points, derniere].filter((q) => q.isError && q.data === undefined)
+  const reessayer = () => {
+    for (const requete of echecs) void requete.refetch()
+  }
 
   return (
     <ScrollView
@@ -63,64 +87,104 @@ export default function Moi() {
         <Carte style={styles.identite}>
           <Avatar
             prenom={prenom}
-            uri={urlAvatar(profil.data?.avatar_chemin)}
+            uri={avatar}
             taille={64}
             flamme={(serie.data?.courante ?? 0) > 0}
           />
-          <View style={{ flex: 1, gap: 3 }}>
-            <Text style={[styles.nom, { color: theme.texte }]} numberOfLines={1}>
-              {prenom ?? t('compte.surtitre')}
-            </Text>
-            <Text style={[styles.sousNom, { color: theme.lien }]} numberOfLines={1}>
-              {anonyme
-                ? t('moi.compte.sansCompte')
-                : [
-                    formule,
-                    profil.data
-                      ? t('moi.depuis', { mois: moisEtAnnee(profil.data.cree_le) })
-                      : null,
-                  ]
-                    .filter(Boolean)
-                    .join(' · ')}
-            </Text>
+          <View style={styles.identiteTextes}>
+            {nomEnAttente ? (
+              <View style={styles.ligneNom}>
+                <Os largeur="62%" hauteur={22} />
+              </View>
+            ) : (
+              <Text style={[styles.nom, { color: theme.texte }]} numberOfLines={1}>
+                {prenom ?? t('compte.surtitre')}
+              </Text>
+            )}
+            {sousNom ? (
+              <Text style={[styles.sousNom, { color: theme.lien }]} numberOfLines={1}>
+                {sousNom}
+              </Text>
+            ) : sousNomEnAttente ? (
+              <View style={styles.ligneSousNom}>
+                <Os largeur="48%" hauteur={12} />
+              </View>
+            ) : null}
           </View>
           <Chevron />
         </Carte>
       </Pressable>
 
-      {/* How they speak: the last take's measures, or the invitation to make the first one. */}
+      {echecs.length > 0 ? (
+        <Carte teinte="douce" style={styles.echec}>
+          <Text style={[typographie.petit, { color: theme.texteSecondaire, flex: 1 }]}>
+            {t('moi.erreur')}
+          </Text>
+          <Pressable accessibilityRole="button" onPress={reessayer} hitSlop={8}>
+            <Text style={[styles.lien, { color: theme.lien }]}>{t('commun.reessayer')}</Text>
+          </Pressable>
+        </Carte>
+      ) : null}
+
+      {/* How they speak: the last take's measures, opening its retour, or the invitation to make
+          the first one. Its space is held while it loads. */}
       {derniere.data ? (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityHint={t('moi.identite.ouvrir')}
+          onPress={() => router.push(`/retour/${derniere.data?.tentative_id}`)}
+          style={({ pressed }) => [pressed && styles.presse]}
+        >
+          <Carte style={styles.voix}>
+            <View style={styles.voixEntete}>
+              <Text style={[styles.etiquette, { color: theme.texteSecondaire }]}>
+                {t('moi.identite.titre')}
+              </Text>
+              <View style={styles.voixQuand}>
+                <Text style={[typographie.petit, { color: theme.texteTertiaire }]}>
+                  {t('moi.identite.derniere', { quand: ilYA(derniere.data.enregistre_le) })}
+                </Text>
+                <Chevron />
+              </View>
+            </View>
+            <View style={styles.mesures}>
+              {derniere.data.mesures.debit.mots_par_minute !== null ? (
+                <>
+                  <Mesure
+                    valeur={nombreEntier(derniere.data.mesures.debit.mots_par_minute)}
+                    libelle={t('moi.identite.debit')}
+                  />
+                  <Separateur />
+                </>
+              ) : null}
+              <Mesure
+                valeur={nombreEntier(derniere.data.mesures.mots_bequilles.total)}
+                libelle={t('moi.identite.bequilles')}
+              />
+              <Separateur />
+              <Mesure
+                valeur={nombreEntier(derniere.data.mesures.silences.tenus)}
+                libelle={t('moi.identite.silences')}
+              />
+            </View>
+          </Carte>
+        </Pressable>
+      ) : derniere.isPending ? (
         <Carte style={styles.voix}>
           <View style={styles.voixEntete}>
-            <Text style={[styles.etiquette, { color: theme.texteSecondaire }]}>
-              {t('moi.identite.titre')}
-            </Text>
-            <Text style={[typographie.petit, { color: theme.texteTertiaire }]}>
-              {t('moi.identite.derniere', { quand: ilYA(derniere.data.enregistre_le) })}
-            </Text>
+            <Os largeur={96} hauteur={12} />
+            <Os largeur={120} hauteur={12} />
           </View>
           <View style={styles.mesures}>
-            <Mesure
-              valeur={
-                derniere.data.mesures.debit.mots_par_minute === null
-                  ? '·'
-                  : String(Math.round(derniere.data.mesures.debit.mots_par_minute))
-              }
-              libelle={t('moi.identite.debit')}
-            />
-            <Separateur />
-            <Mesure
-              valeur={String(derniere.data.mesures.mots_bequilles.total)}
-              libelle={t('moi.identite.bequilles')}
-            />
-            <Separateur />
-            <Mesure
-              valeur={String(derniere.data.mesures.silences.tenus)}
-              libelle={t('moi.identite.silences')}
-            />
+            {[0, 1, 2].map((i) => (
+              <View key={i} style={styles.mesure}>
+                <Os largeur={44} hauteur={26} />
+                <Os largeur={58} hauteur={10} />
+              </View>
+            ))}
           </View>
         </Carte>
-      ) : derniere.isPending ? null : (
+      ) : derniere.isError ? null : (
         <Carte teinte="douce" style={styles.premiere}>
           <Bulle taille="petite" calme visage="sourit" />
           <View style={{ flex: 1, gap: espaces.xs }}>
@@ -138,20 +202,20 @@ export default function Moi() {
         </Carte>
       )}
 
-      {/* The three numbers. */}
+      {/* The three numbers; a block holds a number's place until it is there. */}
       <View style={styles.tuiles}>
         <Tuile
-          valeur={serie.data ? String(serie.data.courante) : '·'}
+          valeur={serie.data ? nombreEntier(serie.data.courante) : null}
           libelle={serie.data?.courante === 1 ? t('moi.jourDeSuite') : t('moi.joursDeSuite')}
           couleur={couleurs.rouge}
         />
         <Tuile
-          valeur={points.data ? formaterEntier(points.data.solde) : '·'}
+          valeur={points.data ? nombreEntier(points.data.solde) : null}
           libelle={t('moi.points')}
           couleur={theme.lien}
         />
         <Tuile
-          valeur={serie.data ? String(serie.data.semaines_gagnees) : '·'}
+          valeur={serie.data ? nombreEntier(serie.data.semaines_gagnees) : null}
           libelle={
             serie.data?.semaines_gagnees === 1 ? t('moi.semaineGagnee') : t('moi.semainesGagnees')
           }
@@ -210,11 +274,6 @@ export default function Moi() {
   )
 }
 
-/** "1 240": French thousands separator through Intl. */
-export function formaterEntier(valeur: number): string {
-  return new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 }).format(valeur)
-}
-
 function Chevron({ couleur }: { couleur?: string }) {
   const theme = useTheme()
   return (
@@ -242,11 +301,25 @@ function Separateur() {
   return <View style={[styles.separateur, { backgroundColor: theme.bordure }]} />
 }
 
-function Tuile({ valeur, libelle, couleur }: { valeur: string; libelle: string; couleur: string }) {
+function Tuile({
+  valeur,
+  libelle,
+  couleur,
+}: {
+  valeur: string | null
+  libelle: string
+  couleur: string
+}) {
   const theme = useTheme()
   return (
     <Carte style={styles.tuile}>
-      <Text style={[styles.tuileValeur, { color: couleur }]}>{valeur}</Text>
+      {valeur === null ? (
+        <View style={styles.tuileAttente}>
+          <Os largeur={34} hauteur={20} />
+        </View>
+      ) : (
+        <Text style={[styles.tuileValeur, { color: couleur }]}>{valeur}</Text>
+      )}
       <Text style={[styles.tuileLibelle, { color: theme.texteSecondaire }]}>{libelle}</Text>
     </Carte>
   )
@@ -299,10 +372,22 @@ const styles = StyleSheet.create({
   contenu: { paddingHorizontal: espaces.xl, gap: 14 },
   presse: { opacity: 0.8 },
   identite: { flexDirection: 'row', alignItems: 'center', gap: espaces.m, padding: espaces.m },
+  identiteTextes: { flex: 1, gap: 3 },
   nom: { fontFamily: polices.extraBold, fontSize: 24, lineHeight: 28, letterSpacing: -0.6 },
+  // The skeleton lines take exactly the height of the text they stand for.
+  ligneNom: { height: 28, justifyContent: 'center' },
+  ligneSousNom: { height: 18, justifyContent: 'center' },
   sousNom: { fontFamily: polices.bold, fontSize: 13, lineHeight: 18 },
+  echec: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: espaces.s,
+    paddingVertical: espaces.s,
+    paddingHorizontal: espaces.m,
+  },
   voix: { gap: espaces.m, padding: espaces.l },
   voixEntete: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  voixQuand: { flexDirection: 'row', alignItems: 'center', gap: espaces.xxs },
   etiquette: {
     textTransform: 'uppercase',
     fontFamily: polices.bold,
@@ -331,6 +416,7 @@ const styles = StyleSheet.create({
     borderRadius: rayons.xxl,
   },
   tuileValeur: { fontFamily: polices.extraBold, fontSize: 22, lineHeight: 26, letterSpacing: -0.4 },
+  tuileAttente: { height: 26, justifyContent: 'center' },
   tuileLibelle: {
     textTransform: 'uppercase',
     fontFamily: polices.bold,

@@ -133,6 +133,45 @@ So the screen can never show one thing and the verdict say another (Roch's point
 Without network the step plays on the voice alone, says so, and the verdict waits for the phrases
 to be read when the network returns; nothing is guessed from keywords.
 
+The written retour is a third use of the same reading, and it never changes the verdict
+(2026-11-12). When a spoken scene ends, the phone shows the verdict, the points and the lines at
+once, writes the play to the ledger, and sends `/ville/retour` what was said: per spoken step,
+the phrases as recognised with their times, the targets reached, the silences past the limit and
+the filler words with their times, the words per minute, the turns of a conversation or a debate
+with the character model's reason, and the lines the result shows. The server reads the scene's
+content itself (situation, consignes, pieces, questions and their expected elements, cards, the
+advice written for it), tells gpt-4.1 the verdict as shown, and the model writes one sentence on
+the scene, up to two moments that worked and up to two to take again, each on the person's own
+words with the moment they said them, and the one thing to work on next time. The checks are the
+face-à-face debrief's: a quote that is not in the phrases word for word (after normalising) is
+dropped with its moment, and its time and step are read from the phrase that holds it, never from
+the model; every sentence the model wrote goes through the shapes STRINGS.md bans, is rewritten
+once, and what still carries one is dropped. The first answer has 14 s, a rewrite runs only inside
+a 22 s budget, the phone waits 25 s; sixty retours a day per person (`PLAFONDS.retourJour`).
+
+### The result, kept (2026-11-12)
+
+Roch wanted the feedback after every spoken performance to be real, qualitative and kept. The
+sheet at the end of a scene reads, top to bottom: the verdict, the points and the streak; a
+character's decision in their words (the judge's sentence); the lines (each step's, the two
+longest silences past the limit with their time, and the filler words heard in one line,
+« Mots béquilles : 3 « du coup », 1 « en fait » »); then « Ton retour » once it is written: its
+sentence, « Ce qui a marché » and « À reprendre » with each quote under its time (« 0:42 »), and
+« Pour la prochaine fois » with the levier, which takes the place of the advice written for the
+scene (one thing to change on a screen, never two). While the retour is written a quiet
+placeholder holds its place (« Préparation de ton retour »); when it fails or there is no
+network, the written advice shows as before, and no section is drawn empty. A scene played
+without a word, or a warm-up alone, asks for no retour.
+
+Everything the sheet showed is kept on the play's row (`parties.resultat`, DATA-MODEL.md): the
+lines, the advice, the decision, the character model's reason, and the phrases said per step as
+text with their times. The retour is added to the same row when it arrives (`completer_partie`,
+once, by its owner), even after the person has left the sheet. A past play reopens at
+`/ville/partie/[id]`, where the journal of the Progrès tab links: the place and the activity, the
+date and the difficulty, the same blocks as the sheet, and « Rejouer la scène » while the scene
+is still open to the person. A row written before 2026-11-12 shows its verdict, difficulty and
+measures (speaking time, words per minute, long silences, filler words).
+
 ### Being heard (Roch, 2026-11-05)
 
 « When I talk, it feels like I'm not talking. » Nothing on screen moved until a phrase was over and
@@ -168,6 +207,16 @@ runtime that draws them. three.js r0.180.
   on screen. In headless Chrome on a Mac, the same measure before and after: 572 draws instead of
   902 in the neighbourhood view and 736 instead of 1485 for the whole town, 1.8 ms an image
   instead of 1.9 to 2.2, 272 000 triangles instead of 254 000. The phone is still to be measured.
+- **Opening the tab never shows a blank (2026-11-12).** Roch saw « Chargement », then white,
+  then the city in one cut. Now the tab mounts with the others and its page is created 2.5 s after
+  launch, so the city is built before the tab is first opened; a scene built while the tab is
+  hidden is drawn once, then sleeps. Until the page says `visible` (its first images drawn, the
+  shaders compiled), the screen shows the sky of the hour (`CIEL` in the protocol, the same colour
+  the city stands on) with three breathing dots after 0.7 s, never a word; the page itself paints
+  the host's ground from its first instant (`window.__fond`, set before the page loads), so a dark
+  scene never flashes light. A page that reloads (the system reclaimed it) keeps the veil until it
+  is drawn again. Measured on the simulator: city drawn 0.7 s after the tap with the warm-up,
+  5 s without.
 - **In the admin the same code runs in the browser**, so what Rebecca previews is what phones draw.
 - The page and the app talk through messages (`packages/ville/src/protocole.ts`): the app sends
   the scene, the actors' moves and the labels (every label a person reads comes from `fr.ts` or
@@ -226,7 +275,7 @@ Every one is a screen, written from the person's side:
 | State                     | What happens                                                                                               |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | First minute              | The character editor; the microphone, already granted at onboarding, is asked again only if it was refused |
-| Lost                      | The moments that cost, with time and cause; one thing to change; « Rejouer »                               |
+| Lost                      | The moments that cost, with time and cause; the written retour; one thing to change; « Rejouer »           |
 | Microphone refused        | Spoken steps show the way to Settings; silent ones stay open                                               |
 | No network                | The step plays on the voice; the verdict waits and says so; it arrives when the network does               |
 | Noisy room                | Measured in the second before the start; offered a silent activity or to go on                             |

@@ -2,8 +2,19 @@
 // place walks there and opens its sheet: its career, its activities, or what opens it. The day's
 // case sits at the bottom, the phone beside it. When the 3D page cannot draw, the same places are
 // listed, with the same actions.
-import type { Commande, Evenement, LieuAjoute, ReglagesLieu, Repere } from '@leq/ville/protocole'
-import { useFocusEffect, useRouter } from 'expo-router'
+//
+// Opening the tab never shows a blank: the page is mounted a moment after launch, before the tab
+// is first opened, and builds the city while it waits; until its first images are drawn
+// (`visible`), the screen shows the sky of the hour, the same colour the city stands on.
+import {
+  CIEL,
+  type Commande,
+  type Evenement,
+  type LieuAjoute,
+  type ReglagesLieu,
+  type Repere,
+} from '@leq/ville/protocole'
+import { useFocusEffect, useIsFocused, useRouter } from 'expo-router'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native'
 import Animated, {
@@ -12,6 +23,12 @@ import Animated, {
   FadeOut,
   SlideInDown,
   SlideOutDown,
+  useAnimatedStyle,
+  useSharedValue,
+  withDelay,
+  withRepeat,
+  withSequence,
+  withTiming,
 } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
@@ -23,6 +40,7 @@ import { FicheLieu, titreDe } from '@/components/ville/FicheLieu'
 import { PageVille, type PageVilleRef } from '@/components/ville/PageVille'
 import { t } from '@/i18n/fr'
 import { nombreEntier } from '@/services/nombres'
+import { useAvatarUrl } from '@/services/photo'
 import { useProfil } from '@/services/profil'
 import { usePoints, useSerie } from '@/services/progres'
 import { useMaVille, useMonPersonnage, type MaVille } from '@/services/ville/donnees'
@@ -32,8 +50,10 @@ import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
 
 /** The phone is a place without a building: it opens from its button. */
 const TELEPHONE = 'telephone'
-/** How long the page may take to say it is ready before the list replaces it. */
+/** How long the page may take to draw the city, once the tab is shown, before the list replaces it. */
 const DELAI_CARTE_MS = 12_000
+/** The page is mounted this long after launch when the tab has not been opened yet. */
+const PRECHAUFFE_MS = 2500
 
 function reperesDe(v: MaVille): Repere[] {
   return v.lieux
@@ -67,9 +87,21 @@ export default function Ville() {
   const profil = useProfil()
   const serie = useSerie()
   const points = usePoints()
+  const photo = useAvatarUrl()
 
   const page = useRef<PageVilleRef>(null)
+  const focalise = useIsFocused()
+  const focaliseRef = useRef(focalise)
+  useEffect(() => {
+    focaliseRef.current = focalise
+  })
+  const [moment] = useState(() => lumiereDe())
+  const ciel = CIEL[moment]
+  /** The page is mounted: the tab was shown once, or the app has settled since launch. */
+  const [monte, setMonte] = useState(false)
   const [pret, setPret] = useState(false)
+  /** The city's first images are drawn: the veil lifts. */
+  const [visible, setVisible] = useState(false)
   const [carteKo, setCarteKo] = useState(false)
   const [ouvert, setOuvert] = useState<string | null>(null)
   const [vue, setVue] = useState<'quartier' | 'ville'>('quartier')
@@ -80,16 +112,24 @@ export default function Ville() {
 
   const envoyer = useCallback((c: Commande) => page.current?.envoyer(c), [])
 
-  // The first visit: the person makes their character before walking the city.
+  // The first visit: the person makes their character before walking the city. Only when the tab
+  // is shown: the page is mounted before, while another tab has the screen.
   useEffect(() => {
-    if (premiereVisite.current || !moi.data) return
+    if (premiereVisite.current || !moi.data || !focalise) return
     premiereVisite.current = true
     if (moi.data.personnage === null) router.push('/ville/personnage')
-  }, [moi.data, router])
+  }, [moi.data, router, focalise])
+
+  // Warm-up: a little after launch, the page is mounted even if the tab has not been opened.
+  useEffect(() => {
+    if (monte) return
+    const id = setTimeout(() => setMonte(true), PRECHAUFFE_MS)
+    return () => clearTimeout(id)
+  }, [monte])
 
   const joueur = moi.data?.personnage ?? APPARENCE_PAR_DEFAUT
   const donnees = ville.data
-  useEffect(() => {
+  const envoyerCarte = useCallback(() => {
     if (!donnees) return
     envoyer({
       type: 'carte',
@@ -99,7 +139,12 @@ export default function Ville() {
       moment: lumiereDe(),
       ajoutes: ajoutesDe(donnees),
     })
+    // Built while another tab has the screen: drawn once, then asleep until the tab is shown.
+    if (!focaliseRef.current) envoyer({ type: 'pause' })
   }, [donnees, joueur, envoyer])
+  useEffect(() => {
+    envoyerCarte()
+  }, [envoyerCarte])
 
   // The walking character stays in the band the header and the bottom leave free.
   useEffect(() => {
@@ -110,31 +155,38 @@ export default function Ville() {
   // The map sleeps while a scene or another tab has the screen.
   useFocusEffect(
     useCallback(() => {
+      setMonte(true)
       envoyer({ type: 'reprise' })
       return () => envoyer({ type: 'pause' })
     }, [envoyer]),
   )
 
+  // Shown and still not drawn after a while: the list of places takes over.
   useEffect(() => {
-    if (pret) return
+    if (visible || !focalise || !monte || carteKo) return
     const id = setTimeout(() => setCarteKo(true), DELAI_CARTE_MS)
     return () => clearTimeout(id)
-  }, [pret])
+  }, [visible, focalise, monte, carteKo])
 
   const surEvenement = useCallback(
     (e: Evenement) => {
+      // A page that says it is ready holds nothing yet (first load, or a reload after the system
+      // reclaimed it): the city goes to it, and the veil stays until it is drawn.
       if (e.type === 'pret') {
         setPret(true)
+        setVisible(false)
         setCarteKo(false)
+        envoyerCarte()
       }
-      if (e.type === 'erreur' && !pret) setCarteKo(true)
+      if (e.type === 'visible') setVisible(true)
+      if (e.type === 'erreur' && !visible) setCarteKo(true)
       if (e.type === 'lieu') {
         position.current = e.cle
         envoyer({ type: 'aller', lieu: e.cle })
         setOuvert(e.cle)
       }
     },
-    [envoyer, pret],
+    [envoyer, envoyerCarte, visible],
   )
 
   const basculerVue = () => {
@@ -157,7 +209,8 @@ export default function Ville() {
   const telephone = donnees?.lieux.find((l) => l.cle === TELEPHONE)
   const prenom = profil.data?.prenom ?? null
 
-  if (ville.isError) {
+  // A failed refresh keeps the city that is already there.
+  if (ville.isError && !donnees) {
     return (
       <View
         style={[
@@ -199,6 +252,7 @@ export default function Ville() {
           libelle={t('ville.carte.afficherCarte')}
           onPress={() => {
             setPret(false)
+            setVisible(false)
             setCarteKo(false)
           }}
           variante="texte"
@@ -208,18 +262,23 @@ export default function Ville() {
   }
 
   return (
-    <View style={[styles.ecran, { backgroundColor: couleurs.fondChaud }]}>
-      {!carteKo ? (
-        <PageVille ref={page} onEvenement={surEvenement} style={StyleSheet.absoluteFill} />
+    <View style={[styles.ecran, { backgroundColor: ciel }]}>
+      {monte && !carteKo ? (
+        <PageVille
+          ref={page}
+          onEvenement={surEvenement}
+          fond={ciel}
+          style={StyleSheet.absoluteFill}
+        />
       ) : null}
 
-      {!pret || !donnees ? (
+      {!visible || !donnees ? (
         <Animated.View
-          exiting={FadeOut.duration(400)}
-          style={[StyleSheet.absoluteFill, styles.centre, styles.voile]}
+          exiting={FadeOut.duration(450)}
+          style={[StyleSheet.absoluteFill, styles.centre, { backgroundColor: ciel }]}
           pointerEvents="none"
         >
-          <Text style={styles.chargement}>{t('ville.carte.chargement')}</Text>
+          <Patience nuit={moment === 'nuit'} />
         </Animated.View>
       ) : null}
 
@@ -230,7 +289,7 @@ export default function Ville() {
           accessibilityRole="button"
           style={styles.pastilleMoi}
         >
-          <Avatar prenom={prenom} taille={32} />
+          <Avatar prenom={prenom} uri={photo} taille={32} />
           <View>
             <Text style={styles.prenom} numberOfLines={1}>
               {prenom ?? t('ville.scene.toi')}
@@ -274,7 +333,7 @@ export default function Ville() {
       </View>
 
       {/* The phone, the view, the day's case. */}
-      {!lieu && pret && donnees ? (
+      {!lieu && donnees ? (
         <Animated.View
           entering={FadeInDown.duration(300)}
           style={[styles.bas, { paddingBottom: espaceBarre }]}
@@ -385,6 +444,37 @@ export default function Ville() {
   )
 }
 
+/**
+ * Three dots breathing on the sky, only when the city takes longer than a glance (a cold start):
+ * the wait is shown without a word.
+ */
+function Patience({ nuit }: { nuit: boolean }) {
+  return (
+    <Animated.View entering={FadeIn.delay(700).duration(300)} style={styles.patience}>
+      {[0, 1, 2].map((i) => (
+        <Point key={i} delai={i * 180} couleur={nuit ? couleurs.blanc : couleurs.bleuNuit} />
+      ))}
+    </Animated.View>
+  )
+}
+
+function Point({ delai, couleur }: { delai: number; couleur: string }) {
+  const o = useSharedValue(0.25)
+  useEffect(() => {
+    o.set(
+      withDelay(
+        delai,
+        withRepeat(
+          withSequence(withTiming(0.8, { duration: 450 }), withTiming(0.25, { duration: 450 })),
+          -1,
+        ),
+      ),
+    )
+  }, [delai, o])
+  const style = useAnimatedStyle(() => ({ opacity: o.get() }))
+  return <Animated.View style={[styles.point, { backgroundColor: couleur }, style]} />
+}
+
 const OMBRE = {
   shadowColor: '#001636',
   shadowOpacity: 0.18,
@@ -397,8 +487,8 @@ const styles = StyleSheet.create({
   ecran: { flex: 1 },
   centre: { alignItems: 'center', justifyContent: 'center', gap: espaces.m },
   message: { ...typographie.corps, textAlign: 'center' },
-  voile: { backgroundColor: couleurs.fondChaud },
-  chargement: { fontFamily: polices.bold, fontSize: 15, color: couleurs.encre },
+  patience: { flexDirection: 'row', gap: 8 },
+  point: { width: 8, height: 8, borderRadius: 4 },
   liste: { paddingHorizontal: espaces.m, gap: espaces.m },
   ficheListe: { borderRadius: rayons.hero, borderWidth: 1, padding: espaces.m },
   hud: {

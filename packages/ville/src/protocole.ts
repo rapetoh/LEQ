@@ -31,6 +31,14 @@ export interface Apparence {
 /** The light of the moment, from the person's local hour: nothing ever closes at night. */
 export type Moment = 'matin' | 'jour' | 'soir' | 'nuit'
 
+/** The sky behind the city at each moment: the host shows the same ground while the city builds. */
+export const CIEL: Record<Moment, string> = {
+  matin: '#dfe9f6',
+  jour: '#cfe0f5',
+  soir: '#f2d2b8',
+  nuit: '#1b2747',
+}
+
 /** A place's marker on the map. `libelle` is the place's name as the database writes it. */
 export interface Repere {
   cle: string
@@ -143,6 +151,8 @@ export type Evenement =
   | { type: 'arrive'; cle: string }
   | { type: 'decorPret'; decor: string; places: string[]; foule: number; vues: string[] }
   | { type: 'acteurTouche'; cle: string; place: string }
+  /** The scene just asked for is on screen (its first images drawn): a host's veil can lift. */
+  | { type: 'visible' }
   | { type: 'erreur'; message: string }
 
 /** The script a web view runs to deliver a command (react-native-webview `injectJavaScript`). */
@@ -150,7 +160,15 @@ export function scriptCommande(commande: Commande): string {
   return `window.__ville && window.__ville(${JSON.stringify(commande)}); true;`
 }
 
-const TYPES_EVENEMENT = new Set(['pret', 'lieu', 'arrive', 'decorPret', 'acteurTouche', 'erreur'])
+const TYPES_EVENEMENT = new Set([
+  'pret',
+  'lieu',
+  'arrive',
+  'decorPret',
+  'acteurTouche',
+  'visible',
+  'erreur',
+])
 
 /** Reads an event sent by the page; anything else (another page's message) is null. */
 export function lireEvenement(donnees: unknown): Evenement | null {

@@ -1,6 +1,7 @@
 // The 3D city in a web view (docs/VILLE.md, « The 3D city »): the page from @leq/ville, commands
 // in, events out. Commands sent before the page says it is ready wait in line. If the page's
-// process dies (the system reclaims memory), the view reloads and the last scene is sent again.
+// process dies (the system reclaims memory), the view reloads and the last scene is sent again;
+// the host hears `pret` again and keeps its veil until the page says `visible`.
 import PAGE from '@leq/ville/page'
 import { lireEvenement, scriptCommande, type Commande, type Evenement } from '@leq/ville/protocole'
 import { forwardRef, useCallback, useImperativeHandle, useRef, useState } from 'react'
@@ -34,6 +35,8 @@ export const PageVille = forwardRef<PageVilleRef, Props>(function PageVille(
   /** The last scene asked for, to rebuild after a reload. */
   const derniereScene = useRef<Commande | null>(null)
   const [cle, setCle] = useState(0)
+  // The page paints the host's ground from its first instant, so nothing lighter shows through.
+  const avantChargement = `window.__fond=${JSON.stringify(fond)};document.documentElement.style.setProperty('--fond',${JSON.stringify(fond)});true;`
 
   const injecter = useCallback((c: Commande) => {
     vue.current?.injectJavaScript(scriptCommande(c))
@@ -84,6 +87,7 @@ export const PageVille = forwardRef<PageVilleRef, Props>(function PageVille(
         key={cle}
         ref={vue}
         source={SOURCE}
+        injectedJavaScriptBeforeContentLoaded={avantChargement}
         originWhitelist={['*']}
         onMessage={surMessage}
         onContentProcessDidTerminate={relancer}

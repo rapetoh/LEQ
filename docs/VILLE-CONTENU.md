@@ -27,22 +27,22 @@ and `node supabase/contenu/ville/generer.mjs` validates them and writes the data
 
 ## Field lengths (characters)
 
-| Field                                     | Max | Read where                                                                                             |
-| ----------------------------------------- | --- | ------------------------------------------------------------------------------------------------------ |
-| `titre`                                   | 40  | the list of scenarios, the result                                                                      |
-| `accroche`                                | 90  | the scenario's card                                                                                    |
-| `situation`                               | 280 | before playing, under the decor                                                                        |
-| `consigne`                                | 110 | above the microphone while playing                                                                     |
-| piece `titre`                             | 28  | the dossier's cards                                                                                    |
-| piece `fait`                              | 90  | the dossier's cards                                                                                    |
-| piece `explication`, option `explication` | 140 | the result                                                                                             |
-| objection `texte`, a character's line     | 160 | a speech bubble                                                                                        |
-| question `texte`                          | 120 | a speech bubble                                                                                        |
-| an expected element's `description`       | 100 | never shown: read by the judge of phrases                                                              |
-| `objectif` (dialoguer)                    | 80  | above the conversation                                                                                 |
-| `coulisses`, `reussite` (dialoguer)       | 600 | never shown: read by the character model                                                               |
-| `conseil`                                 | 120 | the result, « Une chose à changer »                                                                    |
-| `dire.texte`                              | 900 | the prompter, one line at a time; a written text stays near 700, a quoted one (a fable) may run to 900 |
+| Field                                     | Max | Read where                                                                                                 |
+| ----------------------------------------- | --- | ---------------------------------------------------------------------------------------------------------- |
+| `titre`                                   | 40  | the list of scenarios, the result                                                                          |
+| `accroche`                                | 90  | the scenario's card                                                                                        |
+| `situation`                               | 280 | before playing, under the decor                                                                            |
+| `consigne`                                | 110 | above the microphone while playing                                                                         |
+| piece `titre`                             | 28  | the dossier's cards                                                                                        |
+| piece `fait`                              | 90  | the dossier's cards                                                                                        |
+| piece `explication`, option `explication` | 140 | the result                                                                                                 |
+| objection `texte`, a character's line     | 160 | a speech bubble                                                                                            |
+| question `texte`                          | 120 | a speech bubble                                                                                            |
+| an expected element's `description`       | 100 | never shown: read by the judge of phrases                                                                  |
+| `objectif` (dialoguer)                    | 80  | above the conversation                                                                                     |
+| `coulisses`, `reussite` (dialoguer)       | 600 | never shown: read by the character model                                                                   |
+| `conseil`                                 | 120 | the result, when the written retour has no levier (2026-11-12: the levier now says it, from what was said) |
+| `dire.texte`                              | 900 | the prompter, one line at a time; a written text stays near 700, a quoted one (a fable) may run to 900     |
 
 ## The writing rules
 

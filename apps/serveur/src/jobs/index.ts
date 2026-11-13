@@ -15,6 +15,7 @@ import {
 } from '../stockage.js'
 import { JugeOpenAI } from '../openai/juge.js'
 import { ModerateurOpenAI } from '../openai/moderation.js'
+import { RedacteurOpenAI } from '../openai/redacteur.js'
 import { choisirTranscripteur } from '../transcription/index.js'
 import { choisirAdversaire } from '../debat/index.js'
 import { envoyerViaExpo, notifierRetourPret } from '../notifications/expoPush.js'
@@ -54,6 +55,7 @@ export function creerDepotAnalyse(pool: Pool): DepotAnalyse {
     lirePoidsNote: () => db.lirePoidsNote(pool),
     lireMotsBequilles: () => db.lireListeMotsBequilles(pool, LISTE_BEQUILLES_PAR_DEFAUT),
     lireJeu: (id) => db.lireJeuDeTentative(pool, id),
+    lireSujet: (id) => db.lireSujetDeTentative(pool, id),
     enregistrerAnalyseEtEvaluation: (analyse, evaluation, resultatJeu) =>
       db.enregistrerAnalyseEtEvaluation(pool, analyse, evaluation, resultatJeu ?? null),
     marquerAudioSupprime: (id) => db.marquerAudioSupprime(pool, id),
@@ -103,6 +105,10 @@ export function creerHandlers(deps: DependancesHandlers): Record<TypeJob, Handle
       // The screening of a public take's transcript. Same key; off without one.
       ...(config.moderateur === 'openai' && config.openai
         ? { moderateur: new ModerateurOpenAI(config.openai) }
+        : {}),
+      // The written feedback a person reads after the measures. Same key; off without one.
+      ...(config.redacteur === 'openai' && config.openai
+        ? { redacteur: new RedacteurOpenAI(config.openai) }
         : {}),
     }),
     supprimer_compte: creerHandlerSupprimerCompte(suppression),

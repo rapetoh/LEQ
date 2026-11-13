@@ -2,7 +2,7 @@ import { useRouter } from 'expo-router'
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
-import { formaterEntier } from '@/app/(onglets)/moi'
+import { nombreEntier as formaterEntier } from '@/services/nombres'
 import { AnneauProgression } from '@/components/AnneauProgression'
 import { useEspaceBarreOnglets } from '@/components/BarreOnglets'
 import { Bouton } from '@/components/ui/Bouton'

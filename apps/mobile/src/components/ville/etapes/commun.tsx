@@ -31,7 +31,7 @@ import { Icone } from '@/components/ui/Icone'
 import { t } from '@/i18n/fr'
 import { Sons } from '@/services/enDirect/sons'
 import { demanderMicro } from '@/services/micro'
-import type { PersonnageVu } from '@/services/ville/donnees'
+import type { PersonnageVu, TourConversation } from '@/services/ville/donnees'
 import type { MiseEnScene, Plateau } from '@/services/ville/scene'
 import { Seance, type BilanSeance, type OptionsSeance } from '@/services/ville/seance'
 import { vibrerLeger } from '@/services/vibrations'
@@ -58,7 +58,30 @@ export interface ResultatEtape {
   /** What a character decided, in their own words. */
   decision?: { par: string; texte: string }
   mesures?: { paroleS: number; blancs: number; motsParMinute: number | null; bequilles: number }
+  /** What a spoken step heard: kept with the play (text and times) and read by the retour. */
+  parole?: ParoleEtape
   resultat: Record<string, unknown>
+}
+
+/**
+ * The words of a spoken step as the phone recognised them, with their times, and what the step
+ * measured around them. Text only: nothing of the voice is kept.
+ */
+export interface ParoleEtape {
+  phrases: { t: number; texte: string; question?: number }[]
+  /** Silences longer than the difficulty allows, a character's lines left out. */
+  silences: { t: number; duree: number }[]
+  bequilles: { t: number; mot: string }[]
+  paroleS: number
+  motsParMinute: number | null
+  /** A conversation or a debate, both sides, in order. */
+  tours?: TourConversation[]
+  /** The targets reached: pieces, elements (« Répondre »: `question:cle`), cards. */
+  cites?: string[]
+  /** What was drawn: the subject, the cards. */
+  tirage?: string[]
+  /** The reason the character gave at the end of a conversation or a debate. */
+  raison?: string
 }
 
 export type EchecEtape = 'micro' | 'mots' | 'interrompu' | 'rien'
@@ -169,6 +192,36 @@ export function mesuresDe(
     motsParMinute: b.motsParMinute,
     bequilles: b.bequilles.length,
   }
+}
+
+/** What a spoken step heard, for the ledger and the retour. */
+export function paroleDe(
+  b: BilanSeance,
+  blancMaxS: number,
+  extra: Pick<ParoleEtape, 'tours' | 'cites' | 'tirage' | 'raison'> = {},
+): ParoleEtape {
+  return {
+    phrases: b.phrases.map((p) => ({
+      t: Math.round(p.t * 10) / 10,
+      texte: p.texte,
+      ...(p.etiquette !== undefined ? { question: p.etiquette } : {}),
+    })),
+    silences: b.blancs
+      .filter((x) => x.duree > blancMaxS)
+      .map((x) => ({ t: Math.round(x.t * 10) / 10, duree: Math.round(x.duree * 10) / 10 })),
+    bequilles: b.bequilles.map((x) => ({ t: Math.round(x.t * 10) / 10, mot: x.mot })),
+    paroleS: Math.round(b.paroleS * 10) / 10,
+    motsParMinute: b.motsParMinute,
+    ...(extra.tours ? { tours: extra.tours } : {}),
+    ...(extra.cites ? { cites: extra.cites } : {}),
+    ...(extra.tirage ? { tirage: extra.tirage } : {}),
+    ...(extra.raison ? { raison: extra.raison } : {}),
+  }
+}
+
+/** Filler words heard, as moments: the result says them in one line. */
+export function momentsBequilles(b: BilanSeance): Moment[] {
+  return b.bequilles.map((x) => ({ t: x.t, genre: 'bequille' as const, detail: x.mot, effet: -1 }))
 }
 
 /** Silences longer than the rank allows, as moments. */

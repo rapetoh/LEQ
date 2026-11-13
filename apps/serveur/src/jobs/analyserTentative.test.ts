@@ -1,3 +1,4 @@
+import type { RetourEcrit } from '@leq/domaine'
 import { pino } from 'pino'
 import { describe, expect, it } from 'vitest'
 import type { Mesures, Transcription } from '../contrat.js'
@@ -14,6 +15,8 @@ import {
   type DependancesAnalyse,
   type DepotAnalyse,
 } from './analyserTentative.js'
+import { MESURES_PRISE, TRANSCRIPTION_PRISE } from '../retour/fixtures/prise.js'
+import type { ContexteRetour, Redacteur } from '../retour/redaction.js'
 
 const ID = '1a1a1a1a-1a1a-4a1a-8a1a-1a1a1a1a1a1a'
 const UTILISATEUR = '0f0f0f0f-0f0f-4f0f-8f0f-0f0f0f0f0f0f'
@@ -429,5 +432,115 @@ describe('la note à deux mains', () => {
       { sujet: 'mots_bequilles', remarque: 'Tu dis « euh » très souvent.' },
     ])
     expect(evaluation.note_totale).toBe(0.65 * 0.5 * 30 + 0.35 * 1 * 30)
+  })
+})
+
+// The written feedback (2026-11-12): what worked, what to take again and one thing to try,
+// quoted from the take. It rides with the evaluation and never holds a take back.
+describe('le retour écrit', () => {
+  const RETOUR: RetourEcrit = {
+    version: 1,
+    bilan: "Tu t'es présentée en trois phrases claires.",
+    forces: [
+      {
+        titre: 'Tu as tout posé dès la première phrase',
+        citation: "Bonjour, je m'appelle Camille",
+        t: 1.8,
+        explication: 'On sait tout de suite qui parle.',
+      },
+    ],
+    a_reprendre: [],
+    levier: { titre: 'Finir ta phrase avant de reprendre', conseil: 'Tais-toi une seconde.' },
+    modele: 'gpt-4.1',
+    genere_le: '2026-11-12T10:00:00.000Z',
+  }
+
+  function avecPrise(faux: Faux, redacteur: Redacteur, delaiRetourEcritMs?: number) {
+    const contextes: ContexteRetour[] = []
+    const deps: DependancesAnalyse = {
+      ...faux.deps,
+      depot: {
+        ...faux.deps.depot,
+        lireSujet: async () => ({
+          titre: 'Se présenter sans se presser',
+          consigne: 'Présente-toi en une minute.',
+          focus: 'ton débit',
+          format: 'standard',
+          texte_a_lire: null,
+          jeu: null,
+          reponses: null,
+          sujet_duel: null,
+          sujet_arene: null,
+          consigne_arene: null,
+        }),
+      },
+      transcripteur: { nom: 'faux', transcrire: async () => TRANSCRIPTION_PRISE },
+      mesurer: () => MESURES_PRISE,
+      redacteur: {
+        nom: redacteur.nom,
+        rediger: async (contexte) => {
+          contextes.push(contexte)
+          return redacteur.rediger(contexte)
+        },
+      },
+      ...(delaiRetourEcritMs ? { delaiRetourEcritMs } : {}),
+    }
+    return { deps, contextes }
+  }
+
+  it("l'écrit avec l'évaluation, avant que le retour soit disponible", async () => {
+    const faux = construireFaux({ tentative: { ...tentative(), type: 'etape' } })
+    const { deps, contextes } = avecPrise(faux, { nom: 'faux', rediger: async () => RETOUR })
+    expect(await analyserTentative(deps, ID, { log, dernierEssai: false })).toBe('analysee')
+    expect(faux.ecrits.evaluation?.redaction).toEqual(RETOUR)
+    expect(faux.journal.indexOf('ecriture')).toBeLessThan(
+      faux.journal.indexOf('statut:retour_disponible'),
+    )
+    expect(contextes[0]?.sujet?.focus).toBe('ton débit')
+    expect(contextes[0]?.type).toBe('etape')
+  })
+
+  it('termine la prise sans retour écrit quand le modèle tombe en panne', async () => {
+    const faux = construireFaux()
+    const { deps } = avecPrise(faux, {
+      nom: 'faux',
+      rediger: async () => {
+        throw new Error('HTTP 500')
+      },
+    })
+    expect(await analyserTentative(deps, ID, { log, dernierEssai: false })).toBe('analysee')
+    expect(faux.ecrits.evaluation?.redaction).toBeNull()
+    expect(faux.journal).toContain('statut:retour_disponible')
+    expect(faux.journal).toContain('notification')
+  })
+
+  it("n'attend pas un modèle qui ne répond pas", async () => {
+    const faux = construireFaux()
+    const { deps } = avecPrise(
+      faux,
+      { nom: 'faux', rediger: () => new Promise<RetourEcrit | null>(() => undefined) },
+      20,
+    )
+    expect(await analyserTentative(deps, ID, { log, dernierEssai: false })).toBe('analysee')
+    expect(faux.ecrits.evaluation?.redaction).toBeNull()
+    expect(faux.journal).toContain('statut:retour_disponible')
+  })
+
+  it("n'appelle personne pour une prise de quelques mots", async () => {
+    const faux = construireFaux()
+    const { deps, contextes } = avecPrise(faux, { nom: 'faux', rediger: async () => RETOUR })
+    await analyserTentative(
+      { ...deps, transcripteur: { nom: 'faux', transcrire: async () => TRANSCRIPTION } },
+      ID,
+      { log, dernierEssai: false },
+    )
+    expect(contextes).toHaveLength(0)
+    expect(faux.ecrits.evaluation?.redaction).toBeNull()
+  })
+
+  it("n'écrit rien sans rédacteur, comme avant", async () => {
+    const faux = construireFaux()
+    await analyserTentative(faux.deps, ID, { log, dernierEssai: false })
+    expect(faux.ecrits.evaluation?.redaction).toBeNull()
   })
 })

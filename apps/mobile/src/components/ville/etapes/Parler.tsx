@@ -35,10 +35,12 @@ import {
   Jauge,
   type LigneBilan,
   mesuresDe,
+  momentsBequilles,
   momentsBlancs,
   niveauVoix,
   Objectif,
   Objectifs,
+  paroleDe,
   type PropsEtape,
   Puce,
   RetourVoix,
@@ -214,11 +216,13 @@ export function EtapeDire({ etape, ctx, surFin, surEchec }: PropsEtape<'dire'>) 
       parlee: true,
       moments: [
         ...momentsBlancs(b, 2.5),
+        ...momentsBequilles(b),
         { t: dureeS, genre: 'texte', detail: String(Math.round(lu * 100)), effet: 0 },
       ],
       lignes,
       conseil: v.gagnee ? null : etape.conseil,
       mesures: mesuresDe(b, 2.5),
+      parole: paroleDe(b, 2.5),
       resultat: { lu, dureeS, pauses: pauses.current.size },
     })
   }, [arreter, ctx.rang, decoupe, etape, jouer, liberer, surEchec, surFin])
@@ -399,18 +403,11 @@ export function EtapeImproviser({ etape, index, ctx, surFin, surEchec }: PropsEt
         mecanique: 'improviser',
         gagnee: v.gagnee,
         parlee: true,
-        moments: [
-          ...momentsBlancs(b, reglage.blancMaxS),
-          ...b.bequilles.map((x) => ({
-            t: x.t,
-            genre: 'bequille' as const,
-            detail: x.mot,
-            effet: -1,
-          })),
-        ],
+        moments: [...momentsBlancs(b, reglage.blancMaxS), ...momentsBequilles(b)],
         lignes,
         conseil: v.gagnee ? null : etape.conseil,
         mesures: mesuresDe(b, reglage.blancMaxS),
+        parole: paroleDe(b, reglage.blancMaxS, { cites: elements, tirage: [sujet] }),
         resultat: {
           sujet,
           ...v,
@@ -692,6 +689,7 @@ export function EtapeRaconter({ etape, index, ctx, surFin, surEchec }: PropsEtap
         parlee: true,
         moments: [
           ...momentsBlancs(b, reglage.blancMaxS),
+          ...momentsBequilles(b),
           ...cartes
             .filter((c) => !utilisees.includes(c.cle))
             .map((c) => ({ t: b.dureeS, genre: 'carte' as const, detail: c.option, effet: -1 })),
@@ -699,6 +697,10 @@ export function EtapeRaconter({ etape, index, ctx, surFin, surEchec }: PropsEtap
         lignes,
         conseil: v.gagnee ? null : etape.conseil,
         mesures: mesuresDe(b, reglage.blancMaxS),
+        parole: paroleDe(b, reglage.blancMaxS, {
+          cites: utilisees,
+          tirage: cartes.map((c) => c.option),
+        }),
         resultat: { cartes: cartes.map((c) => c.option), utilisees, pauseFinale },
       })
     },
@@ -928,6 +930,7 @@ export function EtapeEchauffer({ etape, ctx, surFin, surEchec }: PropsEtape<'ech
       })),
       conseil: null,
       mesures: mesuresDe(b, 3),
+      parole: paroleDe(b, 3),
       resultat: { reussis: reussis.current },
     })
   }, [arreter, etape.exercices, jouer, liberer, surFin])

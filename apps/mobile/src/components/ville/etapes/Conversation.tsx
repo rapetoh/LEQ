@@ -33,9 +33,11 @@ import {
   horloge,
   Jauge,
   mesuresDe,
+  momentsBequilles,
   niveauVoix,
   Objectif,
   Objectifs,
+  paroleDe,
   type PropsEtape,
   Replique,
   RetourVoix,
@@ -120,7 +122,7 @@ export function EtapeDialoguer({ etape, index, ctx, surFin, surEchec }: PropsEta
         mecanique: 'dialoguer',
         gagnee,
         parlee: true,
-        moments,
+        moments: [...moments, ...momentsBequilles(b)],
         lignes: [
           {
             texte: gagnee
@@ -134,6 +136,10 @@ export function EtapeDialoguer({ etape, index, ctx, surFin, surEchec }: PropsEta
         ],
         conseil: gagnee ? null : etape.conseil,
         mesures: mesuresDe(propre, reglage.blancMaxS),
+        parole: paroleDe(propre, reglage.blancMaxS, {
+          tours: historique.current,
+          ...(derniere.current?.raison ? { raison: derniere.current.raison } : {}),
+        }),
         resultat: {
           tours,
           avancee: derniere.current?.avancee ?? 0,
@@ -400,11 +406,14 @@ export function EtapeDebattre({ etape, index, ctx, surFin, surEchec }: PropsEtap
           mecanique: 'debattre',
           gagnee,
           parlee: true,
-          moments: reponses.current.map((r, i) => ({
-            t: i,
-            genre: 'tour' as const,
-            effet: r ? 1 : -1,
-          })),
+          moments: [
+            ...reponses.current.map((r, i) => ({
+              t: i,
+              genre: 'tour' as const,
+              effet: r ? 1 : -1,
+            })),
+            ...momentsBequilles(b),
+          ],
           lignes: [
             {
               texte:
@@ -425,6 +434,10 @@ export function EtapeDebattre({ etape, index, ctx, surFin, surEchec }: PropsEtap
           ],
           conseil: gagnee ? null : etape.conseil,
           mesures: mesuresDe(propre, reglage.blancMaxS),
+          parole: paroleDe(propre, reglage.blancMaxS, {
+            tours: historique.current,
+            ...(v.raison ? { raison: v.raison } : {}),
+          }),
           resultat: { vainqueur: v.vainqueur, historique: historique.current },
         })
         void s

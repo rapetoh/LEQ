@@ -191,9 +191,24 @@ export const ResumeProgresSchema = z.object({
   points: PointsSchema,
   mois: z.object({
     prises: PgBigIntSchema,
+    /** Takes, spoken scenes and debates of the month (since migration 20261112020000). */
     duree_parole_s: PgNumericSchema,
     defis_releves: PgBigIntSchema,
+    /** Scenes of La Ville played this month, cut ones excepted. */
+    parties: PgBigIntSchema.default(0),
+    /** Distinct scenes won this month. */
+    scenes_gagnees: PgBigIntSchema.default(0),
   }),
+  /** Everything ever done: analysed takes, scenes played, debates spoken in. */
+  ensemble: z
+    .object({ prises: PgBigIntSchema, parties: PgBigIntSchema, debats: PgBigIntSchema })
+    .nullable()
+    .default(null),
+  /** The most recent pace, from an analysed take or a spoken scene. */
+  debit_recent: z
+    .object({ valeur: PgNumericSchema, quand: IsoTimestampSchema })
+    .nullable()
+    .default(null),
   premiere: MesurePriseSchema,
   derniere: MesurePriseSchema,
   bequilles_semaines: z.array(

@@ -1,10 +1,24 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useLocalSearchParams, useRouter } from 'expo-router'
-import { useEffect, useState } from 'react'
-import { Platform, ScrollView, StyleSheet, Switch, Text, View, type ViewStyle } from 'react-native'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
+import {
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Switch,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
-import { PART_MIN_PAROLE } from '@leq/domaine'
+import {
+  annoterTranscription,
+  PART_MIN_PAROLE,
+  type ElementTranscription,
+  type MomentRetour,
+} from '@leq/domaine'
 import { Bulle } from '@/components/Bulle'
 import { ResultatJeu } from '@/components/jeux/ResultatJeu'
 import { EcranChargement, EcranErreur } from '@/components/EcransEtat'
@@ -27,11 +41,17 @@ import { useTheme } from '@/theme/ThemeProvider'
 import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
 
 // B5 · Le retour (B5b with the flags off): Bulle answers "d'après l'analyse", never as
-// Rebecca. Counts, never a note on the voice. Drawn as the mockup draws it: Bulle and her
-// speech card at the top (the outcome, then what the model noticed outside the grid), the
-// three tiles, the axis to work on in a bleu nuit card, what worked on a green strip, the
-// grid's lines. When the take validated a step, H2 follows on the same screen (the gold
-// medal); when it closed an act, the next button opens H3.
+// Rebecca. Counts, never a note on the voice. Bulle and her speech card at the top (the outcome,
+// then one sentence on the whole take), then the written feedback (2026-11-12): what worked and
+// what to take again, each a moment quoted from the take with the second it was said, the
+// answer to what the défi's brief promised to look at, and the one thing to try next in a bleu
+// nuit card. Then the three tiles, the grid's lines once a grid is published, and what the
+// person said, folded, with the filler words marked and the held pauses placed. A quoted moment
+// opens it at that second. When the take validated a step, H2 follows on the same screen (the
+// gold medal); when it closed an act, the next button opens H3.
+//
+// A take analysed before the written feedback existed has none of it, and shows no title for
+// it: the outcome, the tiles and what was said, as before.
 
 export default function Retour() {
   const params = useLocalSearchParams<{ tentativeId?: string }>()
@@ -114,6 +134,56 @@ function ContenuRetour({ retour }: { retour: DonneesRetour }) {
         })
       : null
 
+  const redaction = evaluation?.redaction ?? null
+  const focusDefi = etape?.defi.focus?.trim() ? etape.defi.focus.trim() : null
+
+  // What was said, as paragraphs, with the fillers and the held pauses the analysis placed.
+  const paragraphes = useMemo(
+    () =>
+      retour.transcription && retour.transcription.mots.length > 0
+        ? annoterTranscription(retour.transcription, {
+            bequilles: mesures.mots_bequilles.occurrences,
+            silences: mesures.silences.positions,
+          })
+        : [],
+    [retour.transcription, mesures],
+  )
+  const [dit, setDit] = useState(false)
+  const [cible, setCible] = useState<{ t: number; mots: number } | null>(null)
+  const defilement = useRef<ScrollView>(null)
+  const hautDit = useRef(0)
+  const hautParagraphes = useRef(new Map<number, number>())
+  const attente = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const surlignage = useMemo(() => motsSurlignes(paragraphes, cible), [paragraphes, cible])
+  useEffect(
+    () => () => {
+      if (attente.current) clearTimeout(attente.current)
+    },
+    [],
+  )
+
+  /** Opens what was said and brings the quoted words into view, once they are laid out. */
+  const allerAuMoment = (moment: MomentRetour) => {
+    const nouvelle = { t: moment.t, mots: motsDeLaCitation(moment.citation) }
+    setDit(true)
+    setCible(nouvelle)
+    const paragraphe = motsSurlignes(paragraphes, nouvelle).paragraphe
+    if (paragraphe === null) return
+    if (attente.current) clearTimeout(attente.current)
+    const essayer = (restants: number) => {
+      const y = hautParagraphes.current.get(paragraphe)
+      if (y !== undefined) {
+        defilement.current?.scrollTo({
+          y: Math.max(0, hautDit.current + y - espaces.xxl),
+          animated: true,
+        })
+      } else if (restants > 0) {
+        attente.current = setTimeout(() => essayer(restants - 1), 60)
+      }
+    }
+    essayer(20)
+  }
+
   // A game played out loud: the game's own result heads the feedback, and the bubble says what
   // it did to the step.
   const jeu = etape?.defi.format === 'jeu' ? etape.defi.jeu : null
@@ -136,9 +206,13 @@ function ContenuRetour({ retour }: { retour: DonneesRetour }) {
   } else if (resultat === 'etape_echouee') {
     titre = t('defi.resultat.echoue')
     corps = t('defi.resultat.echoueCorps')
+  } else if (!etape) {
+    // The first take answers no défi: nothing waits for a grid.
+    titre = t('prise.surtitre')
   } else {
-    titre = etape?.defi.titre ?? t('prise.surtitre')
-    corps = t('defi.resultat.grilleAttend')
+    titre = etape.defi.titre
+    // « voici tes mesures » announced the tiles when they were all there was.
+    corps = t(redaction ? 'retour.grilleAttend' : 'defi.resultat.grilleAttend')
   }
 
   const actions: { libelle: string; cible: string; variante?: 'secondaire' | 'texte' }[] = []
@@ -191,12 +265,17 @@ function ContenuRetour({ retour }: { retour: DonneesRetour }) {
   }
 
   const remarques = evaluation?.hors_grille ?? []
-  const axes = evaluation?.axes_travail ?? []
+  // The grid's own lists, once a grid is published. The written feedback says the same things
+  // with the person's words, so a list shows only where the feedback has nothing of its kind.
+  const axes = redaction?.levier ? [] : (evaluation?.axes_travail ?? [])
+  const pointsForts =
+    redaction && redaction.forces.length > 0 ? [] : (evaluation?.points_forts ?? [])
   const nomDe = (cle: string) => retour.criteres[cle] ?? cle
   const ombre = theme.sombre ? null : styles.ombre
 
   return (
     <ScrollView
+      ref={defilement}
       style={{ backgroundColor: theme.fond }}
       contentContainerStyle={[
         styles.contenu,
@@ -239,6 +318,9 @@ function ContenuRetour({ retour }: { retour: DonneesRetour }) {
             {corps ? (
               <Text style={[styles.corps, { color: theme.texteSecondaire }]}>{corps}</Text>
             ) : null}
+            {redaction && redaction.bilan !== '' ? (
+              <Text style={[styles.bilan, { color: theme.texte }]}>{redaction.bilan}</Text>
+            ) : null}
             {remarques.map((remarque) => (
               <Text
                 key={remarque.sujet + remarque.remarque}
@@ -250,6 +332,69 @@ function ContenuRetour({ retour }: { retour: DonneesRetour }) {
           </View>
         </View>
       </View>
+
+      {redaction && redaction.forces.length > 0 ? (
+        <View style={styles.section}>
+          <Text accessibilityRole="header" style={[styles.etiquette, { color: theme.succes }]}>
+            {t('retour.pointsForts')}
+          </Text>
+          {redaction.forces.map((moment) => (
+            <Moment
+              key={`${moment.t}-${moment.titre}`}
+              moment={moment}
+              couleur={theme.succes}
+              onPress={paragraphes.length > 0 ? () => allerAuMoment(moment) : null}
+            />
+          ))}
+        </View>
+      ) : null}
+
+      {redaction && redaction.a_reprendre.length > 0 ? (
+        <View style={styles.section}>
+          <Text accessibilityRole="header" style={[styles.etiquette, { color: theme.accent }]}>
+            {t('retour.aReprendre')}
+          </Text>
+          {redaction.a_reprendre.map((moment) => (
+            <Moment
+              key={`${moment.t}-${moment.titre}`}
+              moment={moment}
+              couleur={theme.accent}
+              onPress={paragraphes.length > 0 ? () => allerAuMoment(moment) : null}
+            />
+          ))}
+        </View>
+      ) : null}
+
+      {/* The brief promised « Le retour regardera : ton débit ». Same mark, same words. */}
+      {redaction?.focus && focusDefi ? (
+        <View style={[styles.focus, { backgroundColor: theme.carteDouce }]}>
+          <View style={[styles.focusIcone, { backgroundColor: theme.lien }]}>
+            <Icone sf="scope" material="gps-fixed" taille={20} couleur={couleurs.blanc} />
+          </View>
+          <View style={styles.focusTexte}>
+            <Text accessibilityRole="header" style={[styles.focusTitre, { color: theme.lien }]}>
+              {majuscule(focusDefi)}
+            </Text>
+            <Text style={[styles.focusCorps, { color: theme.texte }]}>{redaction.focus}</Text>
+          </View>
+        </View>
+      ) : null}
+
+      {redaction?.levier ? (
+        <View
+          style={[styles.levier, { backgroundColor: theme.sombre ? theme.heroCarte : theme.hero }]}
+        >
+          <Text accessibilityRole="header" style={[styles.levierEtiquette, { color: theme.voix }]}>
+            {t('retour.prochainePrise')}
+          </Text>
+          <Text style={[styles.levierTitre, { color: theme.heroTexte }]}>
+            {redaction.levier.titre}
+          </Text>
+          <Text style={[styles.levierCorps, { color: theme.heroTexteSecondaire }]}>
+            {redaction.levier.conseil}
+          </Text>
+        </View>
+      ) : null}
 
       <TuilesMesures mesures={mesures} />
 
@@ -270,12 +415,12 @@ function ContenuRetour({ retour }: { retour: DonneesRetour }) {
         </View>
       ) : null}
 
-      {evaluation && evaluation.points_forts.length > 0 ? (
+      {pointsForts.length > 0 ? (
         <View style={[styles.reussites, { backgroundColor: couleurs.vertDoux }]}>
           <Text style={[styles.reussitesEtiquette, { color: couleurs.vert }]}>
             {t('retour.pointsForts')}
           </Text>
-          {evaluation.points_forts.map((point, index) => (
+          {pointsForts.map((point, index) => (
             <View key={`${point.critere}-${index}`} style={styles.reussite}>
               <View style={[styles.puce, { backgroundColor: couleurs.vert }]} />
               <Text style={[styles.reussiteTexte, { color: couleurs.vert }]}>
@@ -334,6 +479,54 @@ function ContenuRetour({ retour }: { retour: DonneesRetour }) {
         </View>
       ) : null}
 
+      {paragraphes.length > 0 ? (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityState={{ expanded: dit }}
+          onPress={() => setDit((ouvert) => !ouvert)}
+          style={({ pressed }) => [styles.dit, pressed && { opacity: 0.85 }]}
+        >
+          <Text style={[typographie.corpsFort, { color: theme.lien }]}>
+            {dit ? t('retour.ditMasquer') : t('retour.dit')}
+          </Text>
+          <Icone
+            sf={dit ? 'chevron.up' : 'chevron.down'}
+            material={dit ? 'expand-less' : 'expand-more'}
+            taille={16}
+            couleur={theme.lien}
+          />
+        </Pressable>
+      ) : null}
+
+      {dit && paragraphes.length > 0 ? (
+        <View
+          style={[styles.transcription, { backgroundColor: theme.carte }, ombre]}
+          onLayout={(evenement) => {
+            hautDit.current = evenement.nativeEvent.layout.y
+          }}
+        >
+          {paragraphes.map((paragraphe, p) => (
+            <Text
+              key={p}
+              onLayout={(evenement) =>
+                hautParagraphes.current.set(p, evenement.nativeEvent.layout.y)
+              }
+              style={[styles.paragraphe, { color: theme.texte }]}
+            >
+              {paragraphe.map((element, i) => (
+                <Fragment key={i}>
+                  {i > 0 ? ' ' : null}
+                  <Element element={element} surligne={surlignage.cles.has(`${p}:${i}`)} />
+                </Fragment>
+              ))}
+            </Text>
+          ))}
+          <Text style={[typographie.petit, { color: theme.texteTertiaire }]}>
+            {t('retour.malEntendus')}
+          </Text>
+        </View>
+      ) : null}
+
       <View style={styles.actions}>
         {publique ? (
           <>
@@ -367,6 +560,117 @@ function ContenuRetour({ retour }: { retour: DonneesRetour }) {
       </View>
     </ScrollView>
   )
+}
+
+/**
+ * One moment of the take: what happened, the person's words with the second they were said,
+ * and why it counts. A tap opens what was said at that second.
+ */
+function Moment({
+  moment,
+  couleur,
+  onPress,
+}: {
+  moment: MomentRetour
+  couleur: string
+  onPress: (() => void) | null
+}) {
+  const theme = useTheme()
+  const contenu = (
+    <View style={[styles.moment, { backgroundColor: theme.carte }, !theme.sombre && styles.ombre]}>
+      <Text style={[styles.momentTitre, { color: theme.texte }]}>{moment.titre}</Text>
+      <View style={[styles.citation, { borderLeftColor: couleur }]}>
+        <Text style={[styles.instant, { color: theme.texteTertiaire }]}>{instantDe(moment.t)}</Text>
+        <Text style={[styles.citationTexte, { color: theme.texte }]}>
+          {t('retour.citation', { texte: moment.citation })}
+        </Text>
+      </View>
+      <Text style={[styles.corps, { color: theme.texteSecondaire }]}>{moment.explication}</Text>
+    </View>
+  )
+  if (!onPress) return contenu
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityHint={t('retour.voirMoment')}
+      onPress={onPress}
+      style={({ pressed }) => [pressed && { opacity: 0.85 }]}
+    >
+      {contenu}
+    </Pressable>
+  )
+}
+
+/** A word of what was said, or a held pause between two words. */
+function Element({ element, surligne }: { element: ElementTranscription; surligne: boolean }) {
+  const theme = useTheme()
+  if (element.genre === 'silence') {
+    return (
+      <Text style={[styles.silence, { color: theme.texteTertiaire }]}>
+        {t('retour.silence', { duree: formaterNombre(element.duree_s) })}
+      </Text>
+    )
+  }
+  // A plain word stays a string inside the paragraph: one native text per marked word only.
+  if (!element.bequille && !surligne) return <>{element.texte}</>
+  return (
+    <Text
+      style={[
+        surligne && { backgroundColor: theme.voixDoux },
+        element.bequille && [styles.bequille, { color: theme.accent }],
+        element.bequille && !surligne && { backgroundColor: theme.accentDoux },
+      ]}
+    >
+      {element.texte}
+    </Text>
+  )
+}
+
+/** « 0:42 », the second a quote starts at. */
+export function instantDe(secondes: number): string {
+  const entieres = Math.max(0, Math.floor(secondes))
+  return t('retour.instant', {
+    minutes: Math.floor(entieres / 60),
+    secondes: String(entieres % 60).padStart(2, '0'),
+  })
+}
+
+/** How many written words the first piece of a quote holds: that many are lit in what was said. */
+export function motsDeLaCitation(citation: string): number {
+  const premier = citation.split('…')[0] ?? citation
+  return premier.split(/\s+/u).filter((mot) => mot !== '').length
+}
+
+/**
+ * The words of what was said that a tapped moment lights: from the word said at `t`, that many
+ * words, pauses skipped. Answers their keys (`paragraphe:element`) and the paragraph they start
+ * in, null when no word was said at that second.
+ */
+export function motsSurlignes(
+  paragraphes: readonly (readonly ElementTranscription[])[],
+  cible: { t: number; mots: number } | null,
+): { cles: Set<string>; paragraphe: number | null } {
+  const cles = new Set<string>()
+  if (!cible) return { cles, paragraphe: null }
+  let depart: number | null = null
+  let restants = cible.mots
+  paragraphes.forEach((paragraphe, p) => {
+    paragraphe.forEach((element, i) => {
+      if (element.genre !== 'mot' || restants <= 0) return
+      if (depart === null) {
+        if (element.debut_s === null || Math.abs(element.debut_s - cible.t) > 0.011) return
+        depart = p
+      }
+      cles.add(`${p}:${i}`)
+      restants -= 1
+    })
+  })
+  return { cles, paragraphe: depart }
+}
+
+/** « ton débit » under the brief, « Ton débit » as a title here. */
+function majuscule(texte: string): string {
+  return texte.charAt(0).toLocaleUpperCase('fr-FR') + texte.slice(1)
 }
 
 /**
@@ -503,6 +807,64 @@ const styles = StyleSheet.create({
   },
   titre: { fontFamily: polices.bold, fontSize: 16.5, lineHeight: 24 },
   corps: { fontFamily: polices.medium, fontSize: 14, lineHeight: 21 },
+  bilan: { fontFamily: polices.semiBold, fontSize: 15, lineHeight: 22 },
+  section: { gap: 10 },
+  etiquette: {
+    fontFamily: polices.bold,
+    fontSize: 11,
+    lineHeight: 15,
+    letterSpacing: 1.1,
+    textTransform: 'uppercase',
+  },
+  moment: {
+    paddingVertical: espaces.m,
+    paddingHorizontal: espaces.l,
+    borderRadius: rayons.xxl,
+    gap: 10,
+  },
+  momentTitre: { fontFamily: polices.bold, fontSize: 16, lineHeight: 22 },
+  citation: { borderLeftWidth: 3, paddingLeft: espaces.s, paddingVertical: 2, gap: 2 },
+  instant: {
+    fontFamily: polices.bold,
+    fontSize: 11.5,
+    lineHeight: 15,
+    fontVariant: ['tabular-nums'],
+  },
+  citationTexte: { fontFamily: polices.semiBold, fontSize: 15, lineHeight: 22 },
+  focus: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 14,
+    paddingVertical: 18,
+    paddingHorizontal: espaces.l,
+    borderRadius: rayons.xxl,
+  },
+  focusIcone: {
+    width: 40,
+    height: 40,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  focusTexte: { flex: 1, gap: 4 },
+  focusTitre: { fontFamily: polices.extraBold, fontSize: 13.5, lineHeight: 18 },
+  focusCorps: { fontFamily: polices.medium, fontSize: 14, lineHeight: 21 },
+  dit: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    paddingVertical: espaces.xs,
+  },
+  transcription: {
+    paddingVertical: espaces.m,
+    paddingHorizontal: espaces.l,
+    borderRadius: rayons.xxl,
+    gap: espaces.s,
+  },
+  paragraphe: { fontFamily: polices.medium, fontSize: 15, lineHeight: 24 },
+  bequille: { fontFamily: polices.bold },
+  silence: { fontFamily: polices.semiBold, fontSize: 13 },
   levier: { padding: espaces.l, borderRadius: rayons.xxxl, gap: espaces.s },
   levierEtiquette: {
     fontFamily: polices.bold,

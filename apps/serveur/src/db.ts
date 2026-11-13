@@ -4,6 +4,7 @@
 import {
   TYPES_JOB,
   type ModerationTranscription,
+  type RetourEcrit,
   type TypeJob as TypeJobDomaine,
 } from '@leq/domaine'
 import pg from 'pg'
@@ -153,6 +154,11 @@ export interface NouvelleEvaluation {
   /** What the model noticed and no criterion covers. Never in the note, always in the feedback. */
   hors_grille: { sujet: string; remarque: string }[]
   seuil_reussite: number | null
+  /**
+   * The written feedback (`evaluations.redaction`). Absent or null when none was written: a
+   * retry that failed to write one never erases the one an earlier run wrote.
+   */
+  redaction?: RetourEcrit | null
 }
 
 // ---------------------------------------------------------------------------
@@ -876,6 +882,50 @@ export async function lireJeuDeTentative(
 }
 
 /**
+ * What a take answered, as the written feedback needs it: the défi of its step (title, consigne,
+ * the focus its brief promised, the text read aloud, the game and the subject drawn), the subject
+ * of its duel, or the Arena subject that was running when it was recorded. Every column is null
+ * for a take that answers nothing (the first take).
+ */
+export async function lireSujetDeTentative(
+  ex: Executeur,
+  tentativeId: string,
+): Promise<LigneSujetPrise | null> {
+  const { rows } = await ex.query(
+    `select d.titre, d.consigne, d.focus, d.format, d.texte_a_lire, d.jeu as jeu,
+            t.jeu -> 'reponses' as reponses, du.sujet as sujet_duel,
+            sa.texte as sujet_arene, sa.consigne as consigne_arene
+       from public.tentatives t
+       left join public.etapes e on e.id = t.etape_id
+       left join public.defis d on d.id = e.defi_id
+       left join public.duels du on du.id = t.duel_id
+       left join lateral (
+         select s.texte, s.consigne
+           from public.sujets_arene s
+          where t.type = 'arene' and s.actif_le is not null and s.actif_le <= t.enregistre_le
+          order by s.actif_le desc
+          limit 1
+       ) sa on true
+      where t.id = $1`,
+    [tentativeId],
+  )
+  return (rows[0] as LigneSujetPrise | undefined) ?? null
+}
+
+export interface LigneSujetPrise {
+  titre: string | null
+  consigne: string | null
+  focus: string | null
+  format: string | null
+  texte_a_lire: string | null
+  jeu: unknown
+  reponses: unknown
+  sujet_duel: string | null
+  sujet_arene: string | null
+  consigne_arene: string | null
+}
+
+/**
  * Writes the score of a game played by tapping and applies it to the step, in one transaction:
  * the attempt never reads as finished without its step having moved.
  */
@@ -944,8 +994,8 @@ export async function enregistrerAnalyseEtEvaluation(
     await client.query(
       `insert into public.evaluations (tentative_id, grille_id, version_grille, sous_notes,
                                        note_totale, note_mesure, note_jugement, hors_grille,
-                                       seuil_reussite)
-       values ($1, $2, $3, $4::jsonb, $5, $7, $8, $9::jsonb, $6)
+                                       seuil_reussite, redaction)
+       values ($1, $2, $3, $4::jsonb, $5, $7, $8, $9::jsonb, $6, $10::jsonb)
        on conflict (tentative_id) do update
          set grille_id = excluded.grille_id,
              version_grille = excluded.version_grille,
@@ -954,7 +1004,8 @@ export async function enregistrerAnalyseEtEvaluation(
              note_mesure = excluded.note_mesure,
              note_jugement = excluded.note_jugement,
              hors_grille = excluded.hors_grille,
-             seuil_reussite = excluded.seuil_reussite`,
+             seuil_reussite = excluded.seuil_reussite,
+             redaction = coalesce(excluded.redaction, public.evaluations.redaction)`,
       [
         evaluation.tentative_id,
         evaluation.grille_id,
@@ -965,6 +1016,7 @@ export async function enregistrerAnalyseEtEvaluation(
         evaluation.note_mesure,
         evaluation.note_jugement,
         JSON.stringify(evaluation.hors_grille),
+        evaluation.redaction ? JSON.stringify(evaluation.redaction) : null,
       ],
     )
     const resultat = await client.query('select public.appliquer_resultat($1) as resultat', [

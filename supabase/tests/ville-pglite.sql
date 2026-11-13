@@ -39,3 +39,37 @@ select set_config('request.jwt.claims', '{"sub":"22222222-2222-2222-2222-2222222
 select 'scenarios visibles par B (un de plus que A)' as verif, count(*) as n from public.scenarios;
 select 'parties de A visibles par B (0 attendu)' as verif, count(*) as n from public.parties;
 reset role;
+
+-- The written retour of a play: added once, by its owner only (completer_partie). A person may
+-- never update a play otherwise.
+set role authenticated;
+select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated","app_metadata":{"role":"utilisateur"}}', false);
+insert into public.parties (id, utilisateur_id, scenario_id, activite_id, rang, issue, duree_s, resultat, joue_le, fuseau_horaire)
+  select '33333333-3333-3333-3333-333333333333', '11111111-1111-1111-1111-111111111111', s.id, s.activite_id, 3, 'perdue', 64,
+         '{"etapes":[{"mecanique":"plaider","gagnee":false,"lignes":[{"texte":"Manquée : Fernand depuis 2015","ok":false}],"phrases":[{"t":4.2,"texte":"je défends Mme Fontaine"}]}],"conseil":"Commence par la date.","decision":null}'::jsonb,
+         now(), 'Europe/Paris'
+    from public.scenarios s where s.cle = 'coq';
+reset role;
+
+set role authenticated;
+select set_config('request.jwt.claims', '{"sub":"22222222-2222-2222-2222-222222222222","role":"authenticated","app_metadata":{"role":"utilisateur"}}', false);
+select 'retour pose par B sur la partie de A (false attendu)' as verif,
+  public.completer_partie('33333333-3333-3333-3333-333333333333', '{"version":1,"bilan":"Intrus.","forces":[],"a_reprendre":[],"levier":null}'::jsonb) as ok;
+reset role;
+
+set role authenticated;
+select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated","app_metadata":{"role":"utilisateur"}}', false);
+select 'retour pose par A (true attendu)' as verif,
+  public.completer_partie('33333333-3333-3333-3333-333333333333', '{"version":1,"bilan":"Premier.","forces":[],"a_reprendre":[],"levier":null}'::jsonb) as ok;
+select 'retour pose une seconde fois (false attendu)' as verif,
+  public.completer_partie('33333333-3333-3333-3333-333333333333', '{"version":1,"bilan":"Second.","forces":[],"a_reprendre":[],"levier":null}'::jsonb) as ok;
+update public.parties set resultat = '{}'::jsonb, issue = 'gagnee' where id = '33333333-3333-3333-3333-333333333333';
+select 'partie de A apres tout (Premier., perdue, conseil garde attendus)' as verif,
+  resultat -> 'retour' ->> 'bilan' as bilan, issue, resultat ->> 'conseil' as conseil,
+  resultat -> 'etapes' -> 0 -> 'phrases' -> 0 ->> 'texte' as phrase
+  from public.parties where id = '33333333-3333-3333-3333-333333333333';
+select 'mouvements ville de A apres le retour (toujours 2)' as verif, count(*) as n from public.mouvements_points where motif = 'ville';
+reset role;
+select 'execution de completer_partie par anon (false attendu)' as verif,
+  has_function_privilege('anon', 'public.completer_partie(uuid, jsonb)', 'execute') as anon,
+  has_function_privilege('authenticated', 'public.completer_partie(uuid, jsonb)', 'execute') as authentifie;

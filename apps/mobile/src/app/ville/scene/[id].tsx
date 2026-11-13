@@ -1,8 +1,9 @@
 // A scene of La Ville, from its situation to its result (docs/VILLE.md). The 3D decor plays behind;
 // the steps play over it one after the other, each with its own brief; the last judged step
-// decides, as the judge or the crowd showed it. The play is written to the ledger, which pays the
-// first win at a difficulty and counts a spoken play for the streak.
-import { REGLAGES_RANG, RANGS, type Moment, type Rang } from '@leq/domaine'
+// decides, as the judge or the crowd showed it. The play is written to the ledger at once, which
+// pays the first win at a difficulty and counts a spoken play for the streak; the written retour
+// of a spoken scene follows a few seconds later and is kept on the same row.
+import { RANGS, type Moment, type Rang } from '@leq/domaine'
 import type { Commande, Evenement } from '@leq/ville/protocole'
 import { useQueryClient } from '@tanstack/react-query'
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router'
@@ -22,11 +23,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useBarreEtatClaire } from '@/components/BarreEtat'
 import { Bouton } from '@/components/ui/Bouton'
 import { Icone } from '@/components/ui/Icone'
+import { BlocRetour, LignesPartie } from '@/components/ville/BilanPartie'
 import {
   Feuille,
   HauteurFeuille,
-  horloge,
-  LigneResultat,
   Replique,
   Surtitre,
   Texte,
@@ -41,10 +41,12 @@ import {
 import { PageVille, type PageVilleRef } from '@/components/ville/PageVille'
 import { t } from '@/i18n/fr'
 import { fuseauDuTelephone } from '@/services/fuseau'
-import { nombreDecimal, nombreEntier } from '@/services/nombres'
+import { nombreEntier } from '@/services/nombres'
 import { useSerie } from '@/services/progres'
 import { useSession } from '@/services/supabase'
 import {
+  completerPartie,
+  demanderRetour,
   enregistrerPartie,
   useMaVille,
   useMonPersonnage,
@@ -53,6 +55,15 @@ import {
   useScenariosActivite,
   type ScenarioCharge,
 } from '@/services/ville/donnees'
+import {
+  demandeRetour,
+  lienRetour,
+  lignesAffichees,
+  MOMENTS_GARDES,
+  resultatAStocker,
+  resumer,
+  type EtatRetour,
+} from '@/services/ville/partie'
 import {
   commandeDecor,
   dureeEstimeeS,
@@ -146,6 +157,10 @@ function Scene({
   >({ etat: 'en_cours' })
   const [serieValidee, setSerieValidee] = useState(false)
   const [bruitDemande, setBruitDemande] = useState<((continuer: boolean) => void) | null>(null)
+  const [retour, setRetour] = useState<EtatRetour>({ etat: 'aucun' })
+  /** Each play joins its row and its retour; a replay starts a new one. */
+  const lien = useRef<ReturnType<typeof lienRetour> | null>(null)
+  const partie = useRef(0)
   const debut = useRef(0)
 
   // The best difficulty is known once the list arrives: start the person where they left off.
@@ -229,16 +244,16 @@ function Scene({
   }
 
   const enregistrer = useCallback(
-    async (liste: ResultatEtape[]) => {
+    async (liste: ResultatEtape[], lienPartie: ReturnType<typeof lienRetour> | null) => {
       const uid = session?.user.id
       if (!uid) return
       setEnregistrement({ etat: 'en_cours' })
-      const jugees = liste.filter((r) => r.gagnee !== null)
-      const gagnee = jugees[jugees.length - 1]?.gagnee === true
+      const resume = resumer(liste, nom)
+      const gagnee = resume.gagnee
       const parlees = liste.filter((r) => r.mesures)
-      const moments: Moment[] = liste.flatMap((r) => r.moments).slice(0, 60)
+      const moments: Moment[] = liste.flatMap((r) => r.moments).slice(0, MOMENTS_GARDES)
       try {
-        const { points } = await enregistrerPartie(
+        const { id, points } = await enregistrerPartie(
           uid,
           {
             scenarioId: scenario.id,
@@ -256,24 +271,59 @@ function Scene({
               bequilles: parlees.reduce((s, r) => s + (r.mesures?.bequilles ?? 0), 0),
             },
             moments,
-            resultat: {
-              etapes: liste.map((r) => ({
-                mecanique: r.mecanique,
-                gagnee: r.gagnee,
-                ...r.resultat,
-              })),
-            },
+            resultat: resultatAStocker(liste, resume),
             parlee: liste.some((r) => r.parlee),
             fuseau: fuseauDuTelephone() ?? 'Europe/Paris',
           },
           client,
         )
+        lienPartie?.ligne(id)
         setEnregistrement({ etat: 'fait', points })
       } catch {
         setEnregistrement({ etat: 'echec' })
       }
     },
-    [client, rang, scenario.activiteId, scenario.id, session?.user.id],
+    [client, nom, rang, scenario.activiteId, scenario.id, session?.user.id],
+  )
+
+  /**
+   * The written retour of a spoken scene, asked the moment it ends, beside the ledger's row. It
+   * is saved on the row whatever the screen does meanwhile; the sheet shows it only if this play
+   * is still the one on screen.
+   */
+  const ecrireRetour = useCallback(
+    (liste: ResultatEtape[]) => {
+      const jeton = partie.current
+      const lienPartie = lienRetour((id, r) => completerPartie(id, r, client))
+      lien.current = lienPartie
+      const resume = resumer(liste, nom)
+      const corps = demandeRetour(
+        scenario.id,
+        rang,
+        liste,
+        resume.gagnee,
+        lignesAffichees(
+          resume.lignes,
+          liste.flatMap((r) => r.moments),
+          rang,
+        ),
+      )
+      if (!corps) {
+        setRetour({ etat: 'aucun' })
+        return lienPartie
+      }
+      setRetour({ etat: 'attente' })
+      void demanderRetour(corps)
+        .then((r) => {
+          lienPartie.retour(r)
+          if (jeton === partie.current) setRetour({ etat: 'pret', retour: r })
+        })
+        .catch(() => {
+          if (jeton === partie.current) setRetour({ etat: 'echec' })
+        })
+      return lienPartie
+    },
+    [client, nom, rang, scenario.id],
   )
 
   const surFin = useCallback(
@@ -289,9 +339,9 @@ function Scene({
       }
       setSerieValidee(liste.some((x) => x.parlee) && serie.data?.validee_aujourdhui === false)
       setPhase('resultat')
-      void enregistrer(liste)
+      void enregistrer(liste, ecrireRetour(liste))
     },
-    [contenu.etapes, enregistrer, index, monterDecor, serie.data?.validee_aujourdhui],
+    [contenu.etapes, ecrireRetour, enregistrer, index, monterDecor, serie.data?.validee_aujourdhui],
   )
 
   const surEchec = useCallback((e: EchecEtape) => {
@@ -301,6 +351,9 @@ function Scene({
 
   const jouer = (r: Rang) => {
     setRang(r)
+    partie.current += 1
+    lien.current = null
+    setRetour({ etat: 'aucun' })
     resultatsRef.current = []
     setResultats([])
     setIndex(0)
@@ -447,13 +500,14 @@ function Scene({
               rang={rang}
               enregistrement={enregistrement}
               serieValidee={serieValidee}
+              retour={retour}
               nom={nom}
               hauteur={Math.round(height * 0.84)}
               bas={insets.bottom}
               onRejouer={() => jouer(rang)}
               onSuivant={rang < 4 ? () => jouer((rang + 1) as Rang) : null}
               onQuitter={quitter}
-              onReessayer={() => void enregistrer(resultats)}
+              onReessayer={() => void enregistrer(resultats, lien.current)}
             />
           ) : null}
         </View>
@@ -526,6 +580,7 @@ function Resultat({
   rang,
   enregistrement,
   serieValidee,
+  retour,
   nom,
   hauteur,
   bas,
@@ -538,6 +593,7 @@ function Resultat({
   rang: Rang
   enregistrement: { etat: 'en_cours' } | { etat: 'fait'; points: number } | { etat: 'echec' }
   serieValidee: boolean
+  retour: EtatRetour
   nom: (cle: string) => string
   hauteur: number
   bas: number
@@ -546,20 +602,12 @@ function Resultat({
   onQuitter: () => void
   onReessayer: () => void
 }) {
-  const jugees = resultats.filter((r) => r.gagnee !== null)
-  const gagnee = jugees[jugees.length - 1]?.gagnee === true
-  const decision = [...resultats].reverse().find((r) => r.decision)?.decision
-  const conseil =
-    [...resultats].reverse().find((r) => r.gagnee === false && r.conseil)?.conseil ?? null
-  const lignes = jugees.flatMap((r) => r.lignes)
-  const blancMax = REGLAGES_RANG[rang].blancMaxS
-  const silences = resultats
-    .flatMap((r) => r.moments.filter((m) => m.genre === 'blanc'))
-    .map((m) => ({ t: m.t, duree: Number(m.detail ?? 0) }))
-    .filter((b) => b.duree > blancMax)
-    .sort((a, b) => b.duree - a.duree)
-    .slice(0, 2)
-  const parle = resultats.some((r) => r.parlee && r.gagnee !== null)
+  const { gagnee, decision, conseil, lignes, parle } = resumer(resultats, nom)
+  const affichees = lignesAffichees(
+    lignes,
+    resultats.flatMap((r) => r.moments),
+    rang,
+  )
 
   return (
     <Feuille bas={bas} style={{ maxHeight: hauteur }}>
@@ -607,31 +655,9 @@ function Resultat({
             <Bouton libelle={t('ville.scene.reessayer')} onPress={onReessayer} variante="nuit" />
           </Animated.View>
         ) : null}
-        {decision ? <Replique nom={nom(decision.par)} texte={decision.texte} /> : null}
-        {lignes.length > 0 ? (
-          <View style={styles.lignes}>
-            {lignes.map((l, i) => (
-              <LigneResultat key={i} ligne={l} />
-            ))}
-            {silences.map((b, i) => (
-              <LigneResultat
-                key={`s${i}`}
-                ligne={{
-                  texte: t('ville.resultat.silence', {
-                    temps: horloge(b.t),
-                    duree: nombreDecimal(b.duree),
-                  }),
-                  ok: false,
-                }}
-              />
-            ))}
-          </View>
-        ) : null}
-        {conseil ? (
-          <View style={styles.conseil}>
-            <Text style={styles.conseilTexte}>{conseil}</Text>
-          </View>
-        ) : null}
+        {decision ? <Replique nom={decision.nom} texte={decision.texte} /> : null}
+        <LignesPartie lignes={affichees} />
+        <BlocRetour etat={retour} conseil={conseil} />
         {parle ? <Text style={styles.automatique}>{t('ville.resultat.automatique')}</Text> : null}
       </ScrollView>
       {gagnee && onSuivant ? (
@@ -714,7 +740,7 @@ const styles = StyleSheet.create({
     color: couleurs.or,
     letterSpacing: -0.8,
   },
-  verdictPerdu: { color: '#FF8A9E' },
+  verdictPerdu: { color: couleurs.roseSurNuit },
   recompenses: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8 },
   pilule: {
     flexDirection: 'row',
@@ -729,14 +755,5 @@ const styles = StyleSheet.create({
   piluleTexte: { fontFamily: polices.bold, fontSize: 13, color: couleurs.blanc },
   piluleTexteSombre: { fontFamily: polices.extraBold, fontSize: 13, color: couleurs.bleuNuit },
   erreur: { gap: espaces.s },
-  lignes: { gap: 10, paddingVertical: espaces.xs },
-  conseil: {
-    borderRadius: rayons.l,
-    backgroundColor: 'rgba(255, 189, 89, 0.1)',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 189, 89, 0.35)',
-    padding: 14,
-  },
-  conseilTexte: { ...typographie.corpsFort, color: couleurs.blanc },
   automatique: { ...typographie.petit, color: couleurs.encre2, textAlign: 'center' },
 })

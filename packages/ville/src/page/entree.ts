@@ -13,6 +13,8 @@ import { appliquerMoment, creerRendu, ombresStatiques } from './rendu'
 declare global {
   interface Window {
     __ville?: (commande: Commande) => void
+    /** The ground the host shows while the page loads, set before the page runs. */
+    __fond?: string
     ReactNativeWebView?: { postMessage(message: string): void }
   }
 }
@@ -31,7 +33,7 @@ window.addEventListener('unhandledrejection', (e) =>
 regler('telephone')
 const toile = document.createElement('canvas')
 document.body.appendChild(toile)
-const rendu = creerRendu(toile)
+const rendu = creerRendu(toile, window.__fond)
 
 type Scene =
   | { genre: 'carte'; vivante: CarteVivante }
@@ -87,11 +89,13 @@ function executer(c: Commande): void {
         })
       } else {
         carte.mettreAJourReperes(c.reperes)
+        carte.habillerJoueur(c.joueur)
         appliquerMoment(carte.scene, c.moment, true)
       }
       carte.activer(true)
       courante = { genre: 'carte', vivante: carte }
       ombresStatiques(rendu, true)
+      annoncer()
       break
     }
     case 'reperes':
@@ -118,6 +122,7 @@ function executer(c: Commande): void {
       appliquerMoment(vivante.scene, c.moment, vivante.scene.background instanceof THREE.Color)
       courante = { genre: 'decor', vivante, cle: c.decor }
       ombresStatiques(rendu, false)
+      annoncer()
       envoyer({
         type: 'decorPret',
         decor: c.decor,
@@ -201,16 +206,30 @@ document.addEventListener('visibilitychange', () => {
   enPause = document.hidden
 })
 
+/**
+ * Images still to draw before the new scene counts as on screen. The first one compiles the
+ * shaders and draws the shadows, which takes a moment on a phone: the host keeps its veil until
+ * `visible`, and a scene built while the page sleeps (a tab not shown yet) is still drawn once.
+ */
+let avantVisible = 0
+function annoncer(): void {
+  avantVisible = 2
+}
+
 let precedent = performance.now()
 function image(maintenant: number): void {
   requestAnimationFrame(image)
   const dt = Math.min(0.1, (maintenant - precedent) / 1000)
   precedent = maintenant
-  if (enPause || !courante) return
+  if (!courante || (enPause && avantVisible === 0)) return
   const t = maintenant / 1000
   courante.vivante.avancer(t, dt)
   rendu.render(courante.vivante.scene, courante.vivante.camera)
   if (courante.genre === 'carte') courante.vivante.dessinerReperes()
+  if (avantVisible > 0) {
+    avantVisible -= 1
+    if (avantVisible === 0) envoyer({ type: 'visible' })
+  }
 }
 requestAnimationFrame(image)
 

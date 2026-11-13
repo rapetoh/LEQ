@@ -1,13 +1,20 @@
-import { Image, StyleSheet, Text, View } from 'react-native'
+import { useEffect, useRef, useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 
 import { Icone } from '@/components/ui/Icone'
+import { useAnimationsReduites } from '@/hooks/useAnimationsReduites'
 import { useTheme } from '@/theme/ThemeProvider'
 import { couleurs, polices } from '@/theme/tokens'
 
 // The person: their picture when they put one on their account, else the first letter of their
 // name on warm gold, else a neutral mark (a pseudonym in the ranking, an account with no name).
 // The flame of a running streak sits at the corner as the mockup places it (G1).
+//
+// The letter is always drawn, and the picture lies on top of it: while the picture arrives the
+// person sees their initial, never an empty disc, and the picture fades in over it once it has
+// loaded (instantly when it comes from the cache). A picture that fails to load leaves the letter.
 
 export function Avatar({
   prenom,
@@ -23,6 +30,10 @@ export function Avatar({
 }) {
   const theme = useTheme()
   const badge = Math.round(taille * 0.4)
+  // The address that failed to load, so that address alone falls back to the letter.
+  const [enEchec, setEnEchec] = useState<string | null>(null)
+  const photo = uri && uri !== enEchec ? uri : null
+  const lettre = prenom?.trim().charAt(0).toUpperCase() ?? ''
   return (
     <View style={{ width: taille, height: taille }}>
       <View style={[styles.rond, { width: taille, height: taille, borderRadius: taille / 2 }]}>
@@ -35,16 +46,9 @@ export function Avatar({
           </Defs>
           <Rect width="100%" height="100%" fill="url(#or)" />
         </Svg>
-        {uri ? (
-          <Image
-            source={{ uri }}
-            style={{ width: taille, height: taille }}
-            resizeMode="cover"
-            accessible={false}
-          />
-        ) : prenom ? (
+        {lettre ? (
           <Text style={[styles.lettre, { fontSize: taille * 0.42, lineHeight: taille * 0.5 }]}>
-            {prenom.charAt(0).toUpperCase()}
+            {lettre}
           </Text>
         ) : (
           <Icone
@@ -54,6 +58,9 @@ export function Avatar({
             couleur={couleurs.blanc}
           />
         )}
+        {photo ? (
+          <Photo key={photo} uri={photo} taille={taille} surEchec={() => setEnEchec(photo)} />
+        ) : null}
       </View>
       {flamme ? (
         <View
@@ -77,6 +84,33 @@ export function Avatar({
         </View>
       ) : null}
     </View>
+  )
+}
+
+/**
+ * The picture over the letter. Transparent until it has loaded, then shown: at once when it
+ * answered within a frame or two (the cache), else over a fifth of a second.
+ */
+function Photo({ uri, taille, surEchec }: { uri: string; taille: number; surEchec: () => void }) {
+  const reduites = useAnimationsReduites()
+  const opacite = useSharedValue(0)
+  const monteLe = useRef(0)
+  useEffect(() => {
+    monteLe.current = Date.now()
+  }, [])
+  const style = useAnimatedStyle(() => ({ opacity: opacite.get() }))
+  return (
+    <Animated.Image
+      source={{ uri }}
+      style={[styles.photo, { width: taille, height: taille }, style]}
+      resizeMode="cover"
+      accessible={false}
+      onLoad={() => {
+        const depuisCache = Date.now() - monteLe.current < 80
+        opacite.set(reduites || depuisCache ? 1 : withTiming(1, { duration: 200 }))
+      }}
+      onError={surEchec}
+    />
   )
 }
 
@@ -139,6 +173,7 @@ export function AvatarsDuel({
 
 const styles = StyleSheet.create({
   rond: { overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
+  photo: { position: 'absolute', top: 0, left: 0 },
   face: { position: 'absolute' },
   liseré: { borderWidth: 2.5, overflow: 'hidden' },
   libre: {

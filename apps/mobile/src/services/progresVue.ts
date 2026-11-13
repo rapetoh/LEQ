@@ -2,6 +2,75 @@
 // on screen. Tested without React.
 import type { ResumeProgres } from '@leq/domaine'
 
+/**
+ * The first-day screen (X1) is for someone who has done nothing yet: no analysed take, no scene
+ * played, no debate. A person who only plays La Ville reads their month like anyone else.
+ */
+export function estPremierJour(resume: ResumeProgres): boolean {
+  if (resume.premiere || resume.derniere) return false
+  const e = resume.ensemble
+  return e === null || e.prises + e.parties + e.debats === 0
+}
+
+/** The pace shown once on the page: the most recent one, from a take or a spoken scene. */
+export function debitAffiche(resume: ResumeProgres): { valeur: number; quand: string } | null {
+  if (resume.debit_recent) return resume.debit_recent
+  const derniere = resume.derniere
+  return derniere && derniere.debit !== null
+    ? { valeur: derniere.debit, quand: derniere.enregistre_le }
+    : null
+}
+
+/** The crutch-word card needs a take in the six weeks: a scene does not name its words. */
+export function aDesPrisesRecentes(semaines: ResumeProgres['bequilles_semaines']): boolean {
+  return semaines.some((s) => s.prises > 0)
+}
+
+/** One axis of Rebecca's grid: its mean share of the maximum this month and last month. */
+export type AxeGrille = { cle: string; nom: string; mois: number | null; precedent: number | null }
+
+export type SensAxe = 'hausse' | 'baisse' | 'stable' | 'nouveau'
+
+export type LectureGrille = {
+  /** `mois`: this month's takes; `moisDernier`: none this month yet, last month is shown. */
+  periode: 'mois' | 'moisDernier'
+  /** Every axis is new this month: the card says it once, no line says it again. */
+  toutNouveau: boolean
+  lignes: { cle: string; nom: string; valeur: number; sens: SensAxe | null; delta: number }[]
+}
+
+/**
+ * What the grid card draws. An axis with no take this month is never shown as « stable » at last
+ * month's value: either the month has scores and only its axes are drawn, or it has none yet and
+ * the card shows last month for what it is.
+ */
+export function lireGrille(axes: readonly AxeGrille[]): LectureGrille | null {
+  const duMois = axes.filter((a) => a.mois !== null)
+  if (duMois.length > 0) {
+    const lignes = duMois.map((a) => {
+      const valeur = a.mois ?? 0
+      const delta = a.precedent === null ? 0 : valeur - a.precedent
+      const sens: SensAxe =
+        a.precedent === null ? 'nouveau' : delta >= 2 ? 'hausse' : delta <= -2 ? 'baisse' : 'stable'
+      return { cle: a.cle, nom: a.nom, valeur, sens, delta }
+    })
+    return { periode: 'mois', toutNouveau: lignes.every((l) => l.sens === 'nouveau'), lignes }
+  }
+  const passes = axes.filter((a) => a.precedent !== null)
+  if (passes.length === 0) return null
+  return {
+    periode: 'moisDernier',
+    toutNouveau: false,
+    lignes: passes.map((a) => ({
+      cle: a.cle,
+      nom: a.nom,
+      valeur: a.precedent ?? 0,
+      sens: null,
+      delta: 0,
+    })),
+  }
+}
+
 /** `avant` is null while every take sits in one week: there is no before to compare with yet. */
 export type EvolutionAppui = { mot: string; avant: number | null; apres: number }
 
@@ -75,7 +144,6 @@ export function dateCourte(iso: string): string {
   return new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long' }).format(date)
 }
 
-export function arrondir(valeur: number | null, decimales = 0): string {
-  if (valeur === null) return '·'
+export function arrondir(valeur: number, decimales = 0): string {
   return new Intl.NumberFormat('fr-FR', { maximumFractionDigits: decimales }).format(valeur)
 }

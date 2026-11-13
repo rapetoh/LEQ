@@ -27,6 +27,9 @@ export const VOIX = ['stub', 'openai'] as const
 export const JUGES = ['aucun', 'openai'] as const
 /** The screening of chapter 11 on public takes. On by default: it needs the same key as the rest. */
 export const MODERATEURS = ['aucun', 'openai'] as const
+/** The written feedback of a recorded take. On by default, like the screening: same key. */
+export const REDACTEURS = ['aucun', 'openai'] as const
+export type NomRedacteur = (typeof REDACTEURS)[number]
 export type NomJuge = (typeof JUGES)[number]
 export type NomModerateur = (typeof MODERATEURS)[number]
 export type NomVoix = (typeof VOIX)[number]
@@ -62,6 +65,7 @@ const SchemaEnv = z.object({
   /** The judged axes of the note. `aucun` while no key is wired: the measured half then carries it. */
   JUGE: z.enum(JUGES).default('aucun'),
   MODERATEUR: z.enum(MODERATEURS).default('openai'),
+  REDACTEUR: z.enum(REDACTEURS).default('openai'),
   OPENAI_API_KEY: z.string().min(1).optional(),
   OPENAI_BASE_URL: z.url().optional(),
   FFMPEG_PATH: z.string().min(1).default('ffmpeg'),
@@ -100,6 +104,7 @@ export interface Config {
   voix: NomVoix
   juge: NomJuge
   moderateur: NomModerateur
+  redacteur: NomRedacteur
   openai: { cle: string; base?: string } | null
   ffmpegPath: string
   dossierWeb: string | undefined
@@ -154,6 +159,7 @@ export function chargerConfig(env: NodeJS.ProcessEnv = process.env): Config {
     voix: e.VOIX,
     juge: e.JUGE,
     moderateur: e.MODERATEUR,
+    redacteur: e.REDACTEUR,
     openai: e.OPENAI_API_KEY
       ? { cle: e.OPENAI_API_KEY, ...(e.OPENAI_BASE_URL ? { base: e.OPENAI_BASE_URL } : {}) }
       : null,

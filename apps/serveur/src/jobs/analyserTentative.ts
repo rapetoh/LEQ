@@ -12,6 +12,7 @@ import {
   type ObservationHorsGrille,
   type ReponsesJeu,
   type ResultatJeu,
+  type RetourEcrit,
   type SousNote,
   type ModerationTranscription,
 } from '@leq/domaine'
@@ -27,14 +28,17 @@ import type { Decodeur } from '../audio/decoder.js'
 import type {
   CritereGrille,
   GrillePubliee,
+  LigneSujetPrise,
   NouvelleAnalyse,
   NouvelleEvaluation,
   ResultatTentative,
   StatutTentative,
   Tentative,
 } from '../db.js'
-import { messageErreur } from '../log.js'
+import type { ConsommationTexte } from '../debat/consommation.js'
+import { messageErreur, type Logger } from '../log.js'
 import type { Moderateur } from '../openai/moderation.js'
+import { assezDeMotsPourRetour, sujetDepuisLigne, type Redacteur } from '../retour/redaction.js'
 import type { Transcripteur } from '../transcription/index.js'
 import { typeMimeDepuisChemin } from '../transcription/index.js'
 import type { ContexteJob, HandlerJob } from './types.js'
@@ -95,6 +99,8 @@ export interface DepotAnalyse {
    * drawn). Null, or absent in a fake, for every other take.
    */
   lireJeu?(id: string): Promise<{ jeu: unknown; reponses: unknown } | null>
+  /** What the take answered (the défi, the duel, the week's subject), for the written feedback. */
+  lireSujet?(id: string): Promise<LigneSujetPrise | null>
   /** Must write both rows, and the game's score when there is one, in one transaction. */
   enregistrerAnalyseEtEvaluation(
     analyse: NouvelleAnalyse,
@@ -138,7 +144,20 @@ export interface DependancesAnalyse {
    * the Arena.
    */
   moderateur?: Moderateur
+  /**
+   * Writes the feedback a person reads (`evaluations.redaction`). Absent, failing or too slow:
+   * the take reaches its feedback with the measures alone, as it did before.
+   */
+  redacteur?: Redacteur
+  /** How long a take may wait for its written feedback, all calls included. */
+  delaiRetourEcritMs?: number
 }
+
+/**
+ * The whole budget of the written feedback, both calls included. Each call has its own deadline
+ * (35 s); this one is the guarantee that a take never waits longer, whatever the provider does.
+ */
+export const DELAI_RETOUR_ECRIT_MS = 80_000
 
 export type ResultatAnalyse =
   'analysee' | 'introuvable' | 'deja_traitee' | 'reprise_apres_suppression'
@@ -341,7 +360,15 @@ export async function analyserTentative(
     // shows; the grid's note is still written, for the feedback.
     const resultatJeu = await noterJeuVocal(depot, tentativeId, mesures, transcription)
     if (resultatJeu) log.info({ reussi: resultatJeu.reussi }, 'jeu note')
-    const resultat = await depot.enregistrerAnalyseEtEvaluation(analyse, evaluation, resultatJeu)
+    // The written feedback: what worked and what to take again, quoted from the take, and one
+    // thing to try next. Never in the note and never a verdict. Written before the transaction
+    // so the person is told their feedback is ready once it is all there.
+    const redaction = await redigerRetour(deps, tentative, transcription, mesures, log)
+    const resultat = await depot.enregistrerAnalyseEtEvaluation(
+      analyse,
+      { ...evaluation, redaction },
+      resultatJeu,
+    )
     log.info(
       { grille_version: evaluation.version_grille, resultat },
       'analyse et evaluation enregistrees',
@@ -394,6 +421,77 @@ export async function analyserTentative(
     }
     throw erreur
   }
+}
+
+/**
+ * The written feedback of a take, or null. Never throws and never waits past its budget: a take
+ * too short to quote from, a missing key, a provider down or slow, an answer that fails every
+ * check, all give null, and the take carries on to its feedback with the measures.
+ */
+export async function redigerRetour(
+  deps: DependancesAnalyse,
+  tentative: Tentative,
+  transcription: Transcription,
+  mesures: Mesures,
+  log: Logger,
+): Promise<RetourEcrit | null> {
+  const redacteur = deps.redacteur
+  if (!redacteur) return null
+  if (!assezDeMotsPourRetour(transcription)) {
+    log.info({ mots: transcription.mots.length }, 'prise trop courte, pas de retour ecrit')
+    return null
+  }
+  const consommation: ConsommationTexte = {
+    jetons_entree: 0,
+    jetons_caches: 0,
+    jetons_sortie: 0,
+    appels: 0,
+  }
+  try {
+    const ligne = deps.depot.lireSujet ? await deps.depot.lireSujet(tentative.id) : null
+    const retour = await avecDelai(
+      redacteur.rediger({
+        type: tentative.type,
+        transcription,
+        mesures,
+        sujet: sujetDepuisLigne(tentative.type, ligne),
+        surConsommation: (partie) => {
+          consommation.jetons_entree += partie.jetons_entree
+          consommation.jetons_caches += partie.jetons_caches
+          consommation.jetons_sortie += partie.jetons_sortie
+          consommation.appels += partie.appels
+        },
+      }),
+      deps.delaiRetourEcritMs ?? DELAI_RETOUR_ECRIT_MS,
+    )
+    log.info(
+      {
+        modele: redacteur.nom,
+        forces: retour?.forces.length ?? 0,
+        a_reprendre: retour?.a_reprendre.length ?? 0,
+        ...consommation,
+      },
+      retour ? 'retour ecrit' : 'retour ecrit vide apres verification',
+    )
+    return retour
+  } catch (erreur) {
+    log.warn(
+      { err: erreur, modele: redacteur.nom, ...consommation },
+      'retour ecrit indisponible, la prise garde ses mesures',
+    )
+    return null
+  }
+}
+
+function avecDelai<T>(promesse: Promise<T>, delaiMs: number): Promise<T> {
+  let minuteur: ReturnType<typeof setTimeout> | undefined
+  const delai = new Promise<never>((_, rejeter) => {
+    minuteur = setTimeout(
+      () => rejeter(new Error(`retour ecrit: pas de reponse en ${delaiMs} ms`)),
+      delaiMs,
+    )
+  })
+  return Promise.race([promesse, delai]).finally(() => clearTimeout(minuteur))
 }
 
 /** The score of a game played out loud, or null when the take is not one. */

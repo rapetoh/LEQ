@@ -14,6 +14,10 @@ import {
 import { useQuery, type QueryClient, type UseQueryResult } from '@tanstack/react-query'
 import { z } from 'zod'
 
+import type { AxeGrille } from './progresVue'
+
+import { CLE_JOURNAL } from './journal'
+import { CLE_DERNIERE_MESURE } from './profil'
 import { supabase, useSession } from './supabase'
 
 export const CLE_SERIE = ['serie'] as const
@@ -47,9 +51,20 @@ export const usePoints = () => useRequete(CLE_POINTS, chargerPoints)
 export const useBoutique = () => useRequete(CLE_BOUTIQUE, chargerBoutique)
 export const useResumeProgres = () => useRequete(CLE_PROGRES, chargerResumeProgres)
 
-/** After a take, an exchange or a recovery: every derived number is read again. */
+/**
+ * After a take, a scene, an exchange or a recovery: every derived number is read again, the
+ * grid's axes, the last measures of Moi and the journal included.
+ */
 export function invaliderProgres(client: QueryClient): void {
-  for (const cle of [CLE_SERIE, CLE_POINTS, CLE_BOUTIQUE, CLE_PROGRES]) {
+  for (const cle of [
+    CLE_SERIE,
+    CLE_POINTS,
+    CLE_BOUTIQUE,
+    CLE_PROGRES,
+    CLE_VOIX,
+    CLE_DERNIERE_MESURE,
+    CLE_JOURNAL,
+  ]) {
     void client.invalidateQueries({ queryKey: cle })
   }
 }
@@ -92,14 +107,11 @@ export async function activerRecuperation(): Promise<string> {
 
 export const CLE_VOIX = ['voix'] as const
 
-export interface Voix {
-  cle: string
-  nom: string
-  /** Mean score of the month's takes on this axis, as a share of the maximum, 0 to 100. */
-  mois: number
-  /** The same for the previous month, when it had takes. */
-  precedent: number | null
-}
+/**
+ * One axis: the mean score of the month's takes as a share of the maximum, 0 to 100, null when
+ * the month has no scored take on it; the same for the previous month.
+ */
+export type Voix = AxeGrille
 
 function debutDuMois(decalage: number): Date {
   const d = new Date()
@@ -169,10 +181,10 @@ export function useVoix(): UseQueryResult<Voix[] | null> {
         .map((cle) => ({
           cle,
           nom: noms.find((n) => n.cle === cle)?.nom ?? cle,
-          mois: pct(mois.get(cle)) ?? pct(precedent.get(cle)) ?? 0,
+          mois: pct(mois.get(cle)),
           precedent: pct(precedent.get(cle)),
         }))
-        .filter((v) => mois.has(v.cle) || precedent.has(v.cle))
+        .filter((v) => v.mois !== null || v.precedent !== null)
     },
   })
 }

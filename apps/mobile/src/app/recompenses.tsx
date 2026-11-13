@@ -6,7 +6,7 @@ import { useState } from 'react'
 import { Alert, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
-import { formaterEntier } from '@/app/(onglets)/moi'
+import { nombreEntier as formaterEntier } from '@/services/nombres'
 import { EcranChargement, EcranErreur } from '@/components/EcransEtat'
 import { ImageMedia } from '@/components/ImageMedia'
 import { PorteCompte } from '@/components/PorteCompte'

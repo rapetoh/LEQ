@@ -2,9 +2,10 @@
 // analysed take, which is what the Moi tab shows as the speaker's identity until Rebecca's
 // archetypes exist.
 import { MesuresSchema, type Mesures } from '@leq/domaine'
-import { useQuery, type UseQueryResult } from '@tanstack/react-query'
+import { useQuery, type QueryClient, type UseQueryResult } from '@tanstack/react-query'
 import type { Session } from '@supabase/supabase-js'
 
+import { CLES, ecrireJson, lireJson } from './stockage'
 import { supabase, useSession } from './supabase'
 
 export const CLE_PROFIL_LECTURE = ['profil_lecture'] as const
@@ -24,18 +25,34 @@ export function useProfil(): UseQueryResult<ProfilLecture | null> {
     enabled: pret && session !== null,
     staleTime: 5 * 60_000,
     queryFn: async (): Promise<ProfilLecture | null> => {
+      const uid = session?.user.id
       const { data, error } = await supabase
         .from('profils')
         .select('prenom, avatar_chemin, cree_le, publier_sous_prenom')
-        .eq('id', session?.user.id)
+        .eq('id', uid)
         .maybeSingle()
       if (error) throw new Error(error.message)
-      return (data as ProfilLecture | null) ?? null
+      const profil = (data as ProfilLecture | null) ?? null
+      if (uid && profil) void ecrireJson(CLES.cacheProfil, { uid, profil })
+      return profil
     },
   })
 }
 
-/** "juin 2026" for "Depuis juin 2026". */
+/**
+ * Puts the profile kept on the phone into the cache before the network answers, marked stale so
+ * the real one still comes and replaces it. Moi then opens on the person's name and picture, not
+ * on a placeholder that changes a second later. The kept profile is the signed-in account's
+ * only: signing out clears the phone's storage.
+ */
+export async function amorcerProfil(client: QueryClient, uid: string): Promise<void> {
+  if (client.getQueryData(CLE_PROFIL_LECTURE) !== undefined) return
+  const garde = await lireJson<{ uid: string; profil: ProfilLecture }>(CLES.cacheProfil)
+  if (!garde || garde.uid !== uid || !garde.profil) return
+  if (client.getQueryData(CLE_PROFIL_LECTURE) !== undefined) return
+  client.setQueryData(CLE_PROFIL_LECTURE, garde.profil, { updatedAt: 0 })
+}
+
 /** Writes the choice of publishing under one's first name and picture (Réglages, and C2). */
 export async function definirPublierSousPrenom(valeur: boolean): Promise<void> {
   const { data: session } = await supabase.auth.getSession()
@@ -48,6 +65,7 @@ export async function definirPublierSousPrenom(valeur: boolean): Promise<void> {
   if (error) throw new Error(error.message)
 }
 
+/** "juin 2026" for "Depuis juin 2026". */
 export function moisEtAnnee(iso: string): string {
   return new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' }).format(new Date(iso))
 }

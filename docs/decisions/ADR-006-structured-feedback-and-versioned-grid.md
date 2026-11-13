@@ -25,3 +25,16 @@ Chapter 5 of the cahier calls this the heaviest consequence of the whole documen
 - The cahier's "second opinion" by the model stays internal: it can be logged for divergence detection but never shown.
 - The translation from sound to criteria (presence, structure, assurance) is written down in `regle` rows Rebecca can read in the admin, which is what chapter 5 demands.
 - Rejected: a free-text feedback paragraph (nothing downstream can use it); rescoring history when the grid changes (destroys the meaning of past validations); rules in code (Rebecca could not change them; they would need a release).
+
+## Amendment (2026-11-12): the wording is written from the transcript, before the grid
+
+`redaction` was to be worded "from those fields alone". Without Rebecca's grid there are no
+fields: `points_forts`, `axes_travail` and `exercice_court` stay empty on every take, so wording
+generated from them alone said nothing, and the feedback screen showed three tiles and an
+outcome. What the take keeps is enough to say true and specific things: the timed transcript and
+the measures with their times. So `redaction` is now written by gpt-4.1 (ADR-011 settled the
+provider) from the transcript, the measures and what the take answered, under a strict JSON
+schema, with every quote checked word for word against the transcript and its time taken from
+the word times. The rest of this decision holds: the wording is derivative, carries no score and
+no verdict, is never read by logic, and can be regenerated at any time without audio. Once the
+grid exists, its fields can be given to the model as well (not done yet); the shape stays.

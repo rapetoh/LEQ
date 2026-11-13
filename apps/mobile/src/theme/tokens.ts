@@ -11,6 +11,8 @@ export const couleurs = {
   encre3: '#c7d3e8',
   // oklch(0.965 0.006 80) converted to sRGB.
   fondChaud: '#F6F3EF',
+  // The light blue the character editor's portrait stands on.
+  fondPortrait: '#e8eef9',
   fondCarte: '#FFFFFF',
   orangeDoux: '#FFF3E2',
   // The far end of the hero card's gradient, and the two light inks the mockup sets on it.

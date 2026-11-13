@@ -7,6 +7,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useRouter } from 'expo-router'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native'
+import Animated, { FadeOut } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { Bouton } from '@/components/ui/Bouton'
@@ -75,33 +76,41 @@ function Editeur({
   const [apparence, setApparence] = useState<ApparenceVille>(initiale ?? APPARENCE_PAR_DEFAUT)
   const [accord, setAccord] = useState<'il' | 'elle' | null>(accordInitial)
   const [pret, setPret] = useState(false)
+  /** The portrait's first images are drawn: the veil lifts and the figure fades in. */
+  const [visible, setVisible] = useState(false)
   const [envoi, setEnvoi] = useState<'repos' | 'en_cours' | 'echec'>('repos')
 
   const envoyer = useCallback((c: Commande) => page.current?.envoyer(c), [])
 
+  // The portrait is built in the person's saved look, framed for the window it has, before its
+  // first image: nothing changes under their eyes.
   useEffect(() => {
     envoyer({
       type: 'decor',
       decor: 'portrait',
-      acteurs: [{ cle: 'toi', place: 'modele', apparence: versApparence(APPARENCE_PAR_DEFAUT) }],
+      acteurs: [
+        {
+          cle: 'toi',
+          place: 'modele',
+          apparence: versApparence(initiale ?? APPARENCE_PAR_DEFAUT),
+        },
+      ],
       moment: lumiereDe(12),
       vue: 'face',
     })
-  }, [envoyer])
+    // The portrait's window has only the back button above it and nothing over its bottom.
+    envoyer({ type: 'marges', haut: 0.14, bas: 0.06 })
+  }, [envoyer, initiale])
 
   useEffect(() => {
     if (pret) envoyer({ type: 'apparence', cle: 'toi', apparence: versApparence(apparence) })
   }, [apparence, pret, envoyer])
 
-  const surEvenement = useCallback(
-    (e: Evenement) => {
-      if (e.type !== 'decorPret') return
-      setPret(true)
-      // The portrait's window has only the back button above it and nothing over its bottom.
-      envoyer({ type: 'marges', haut: 0.14, bas: 0.06 })
-    },
-    [envoyer],
-  )
+  const surEvenement = useCallback((e: Evenement) => {
+    if (e.type === 'decorPret') setPret(true)
+    if (e.type === 'visible') setVisible(true)
+    if (e.type === 'pret') setVisible(false)
+  }, [])
 
   const changer = (f: (a: ApparenceVille) => ApparenceVille) => setApparence((a) => f(a))
 
@@ -127,9 +136,16 @@ function Editeur({
         ref={page}
         onEvenement={surEvenement}
         interactif={false}
-        fond="#e8eef9"
+        fond={couleurs.fondPortrait}
         style={{ height: hauteurScene + insets.top }}
       />
+      {!visible ? (
+        <Animated.View
+          exiting={FadeOut.duration(350)}
+          pointerEvents="none"
+          style={[styles.voile, { height: hauteurScene + insets.top }]}
+        />
+      ) : null}
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={t('commun.retour')}
@@ -372,6 +388,13 @@ function Puce({
 }
 
 const styles = StyleSheet.create({
+  voile: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    backgroundColor: couleurs.fondPortrait,
+  },
   ecran: { flex: 1 },
   retour: {
     position: 'absolute',

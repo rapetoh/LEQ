@@ -30,7 +30,7 @@ const html = `<!doctype html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>${face(800, 'Manrope_800ExtraBold.ttf')}${face(700, 'Manrope_700Bold.ttf')}
-html,body{margin:0;height:100%;overflow:hidden;background:#F6F3EF;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--fond,#F6F3EF);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh}</style>
 </head><body>
 <script>${js}</script>

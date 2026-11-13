@@ -8,7 +8,9 @@ import {
   ExerciceSchema,
   MesuresSchema,
   ResultatJeuSchema,
+  RetourEcritSchema,
   SousNotesSchema,
+  TranscriptionSchema,
   type Acte,
   type Defi,
   type Etape,
@@ -18,8 +20,10 @@ import {
   type PointRemarquable,
   type ResultatJeu,
   type ResultatTentative,
+  type RetourEcrit,
   type SousNotes,
   type StatutTentative,
+  type Transcription,
 } from '@leq/domaine'
 import { useQuery, type UseQueryResult } from '@tanstack/react-query'
 import { z } from 'zod'
@@ -313,6 +317,8 @@ export interface Retour {
   resultat: ResultatTentative | null
   enregistre_le: string
   mesures: Mesures | null
+  /** What was said, with the word times: the only thing kept of the voice besides the measures. */
+  transcription: Transcription | null
   evaluation: {
     note_totale: number | null
     note_max: number | null
@@ -322,6 +328,8 @@ export interface Retour {
     axes_travail: PointRemarquable[]
     /** What the model noticed and no criterion covers: Bulle says it, it never enters the note. */
     hors_grille: { sujet: string; remarque: string }[]
+    /** The written feedback, quoted from the take. Null on takes analysed before 2026-11-12. */
+    redaction: RetourEcrit | null
   } | null
   /** Names of the criteria of the grid used, by key, for the H2 list. */
   criteres: Record<string, string>
@@ -340,28 +348,21 @@ type LigneRetour = {
   statut: StatutTentative
   resultat: ResultatTentative | null
   enregistre_le: string
-  analyses: { mesures: unknown } | { mesures: unknown }[] | null
-  evaluations:
-    | {
-        grille_id: string | null
-        note_totale: number | string | null
-        seuil_reussite: number | string | null
-        sous_notes: unknown
-        points_forts: unknown
-        axes_travail: unknown
-        hors_grille: unknown
-      }
-    | {
-        grille_id: string | null
-        note_totale: number | string | null
-        seuil_reussite: number | string | null
-        sous_notes: unknown
-        points_forts: unknown
-        axes_travail: unknown
-        hors_grille: unknown
-      }[]
-    | null
+  analyses: LigneAnalyse | LigneAnalyse[] | null
+  evaluations: LigneEvaluation | LigneEvaluation[] | null
   etapes: unknown
+}
+
+type LigneAnalyse = { mesures: unknown; transcription?: unknown }
+type LigneEvaluation = {
+  grille_id: string | null
+  note_totale: number | string | null
+  seuil_reussite: number | string | null
+  sous_notes: unknown
+  points_forts: unknown
+  axes_travail: unknown
+  hors_grille: unknown
+  redaction?: unknown
 }
 
 function nombreOuNull(valeur: number | string | null | undefined): number | null {
@@ -379,7 +380,7 @@ export async function chargerRetour(tentativeId: string): Promise<Retour | null>
   const { data, error } = await supabase
     .from('tentatives')
     .select(
-      'id, type, duel_id, statut, resultat, enregistre_le, jeu, analyses(mesures), evaluations(grille_id, note_totale, seuil_reussite, sous_notes, points_forts, axes_travail, hors_grille), etapes!tentatives_etape_id_fkey(*, defis(*), actes(*))',
+      'id, type, duel_id, statut, resultat, enregistre_le, jeu, analyses(mesures, transcription), evaluations(grille_id, note_totale, seuil_reussite, sous_notes, points_forts, axes_travail, hors_grille, redaction), etapes!tentatives_etape_id_fkey(*, defis(*), actes(*))',
     )
     .eq('id', tentativeId)
     .maybeSingle()
@@ -387,8 +388,12 @@ export async function chargerRetour(tentativeId: string): Promise<Retour | null>
   if (!data) return null
   const ligne = data as unknown as LigneRetour
 
-  const mesuresLues = MesuresSchema.safeParse(un(ligne.analyses)?.mesures)
+  const analyse = un(ligne.analyses)
+  const mesuresLues = MesuresSchema.safeParse(analyse?.mesures)
+  const transcriptionLue = TranscriptionSchema.safeParse(analyse?.transcription)
   const evaluation = un(ligne.evaluations)
+  // A feedback this build cannot read is left out rather than half shown.
+  const redaction = RetourEcritSchema.safeParse(evaluation?.redaction)
   const sousNotes = SousNotesSchema.safeParse(evaluation?.sous_notes)
   const etapeLue = LigneBriefSchema.safeParse(un(ligne.etapes as never))
 
@@ -422,6 +427,7 @@ export async function chargerRetour(tentativeId: string): Promise<Retour | null>
     resultat: ligne.resultat,
     enregistre_le: ligne.enregistre_le,
     mesures: mesuresLues.success ? mesuresLues.data : null,
+    transcription: transcriptionLue.success ? transcriptionLue.data : null,
     evaluation: evaluation
       ? {
           note_totale: nombreOuNull(evaluation.note_totale),
@@ -431,6 +437,7 @@ export async function chargerRetour(tentativeId: string): Promise<Retour | null>
           points_forts: PointsSchema.catch([]).parse(evaluation.points_forts),
           axes_travail: PointsSchema.catch([]).parse(evaluation.axes_travail),
           hors_grille: HorsGrilleSchema.catch([]).parse(evaluation.hors_grille),
+          redaction: redaction.success ? redaction.data : null,
         }
       : null,
     criteres,

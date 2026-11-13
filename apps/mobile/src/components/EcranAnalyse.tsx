@@ -29,6 +29,8 @@ import { espaces, typographie } from '@/theme/tokens'
 // `suite` decides where a ready take goes: the diagnostic profile (A6) or the feedback (B5).
 
 const ETAPES = ['etapeRythme', 'etapeBequilles', 'etapeProfil'] as const
+// After a défi, the last step writes the feedback (quoted from the take), not a profile.
+const ETAPES_RETOUR = ['etapeRythme', 'etapeBequilles', 'etapeRetour'] as const
 
 function etapeCourante(statut: string): number {
   if (statut === 'envoyee' || statut === 'en_transcription') return 0
@@ -146,7 +148,7 @@ export function EcranAnalyse({ id, suite }: { id: string | null; suite: 'profil'
       {echec === null ? (
         <View style={styles.etapes}>
           {(suivi.phase === 'serveur'
-            ? ETAPES.map((cle, index) => ({
+            ? (suite === 'retour' ? ETAPES_RETOUR : ETAPES).map((cle, index) => ({
                 libelle: t(`analyse.${cle}`),
                 etat: index < etape ? 'fait' : index === etape ? 'courant' : 'a_venir',
               }))

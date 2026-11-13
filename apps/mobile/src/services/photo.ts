@@ -6,6 +6,7 @@ import { BUCKET_AVATARS } from '@leq/domaine'
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator'
 import * as ImagePicker from 'expo-image-picker'
 
+import { useProfil } from './profil'
 import { supabase } from './supabase'
 
 const COTE = 512
@@ -17,6 +18,15 @@ export type ResultatPhoto = 'enregistree' | 'annulee' | 'refusee'
 export function urlAvatar(chemin: string | null | undefined): string | null {
   if (!chemin) return null
   return supabase.storage.from(BUCKET_AVATARS).getPublicUrl(chemin).data.publicUrl
+}
+
+/**
+ * The signed-in person's picture, or null without one (or while the profile is on its way). The
+ * same URL on every screen, so a picture fetched once is drawn from the cache everywhere.
+ */
+export function useAvatarUrl(): string | null {
+  const profil = useProfil()
+  return urlAvatar(profil.data?.avatar_chemin)
 }
 
 /**

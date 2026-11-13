@@ -12,6 +12,8 @@ export const CLES = {
   reponsesAccueil: 'reponses_accueil',
   priseDiagnostic: 'prise_diagnostic',
   progresEnDirect: 'progres_en_direct',
+  // The first name and the picture of the account signed in, so Moi draws them at once.
+  cacheProfil: 'cache_profil',
 } as const
 
 export type CleStockage = (typeof CLES)[keyof typeof CLES]

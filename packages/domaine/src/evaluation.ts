@@ -38,20 +38,52 @@ export const ExerciceCourtSchema = z.object({
 export type ExerciceCourt = z.infer<typeof ExerciceCourtSchema>
 
 /**
- * `redaction`: French wording generated from the fields. Regenerable without
- * audio, never read by logic.
+ * One moment of a take in the written feedback: a short title, the person's own words quoted
+ * from the transcript, the second those words start at, and why the moment counts. The quote is
+ * checked against the timed transcript before it is written, and `t` comes from the word times,
+ * never from the model.
+ */
+export const MomentRetourSchema = z.object({
+  titre: z.string().min(1),
+  citation: z.string().min(1),
+  /** Start of the quote in the take, in seconds. */
+  t: z.number().min(0),
+  explication: z.string().min(1),
+})
+export type MomentRetour = z.output<typeof MomentRetourSchema>
+
+/** The one thing to try on the next take: a title that starts with a verb, then how. */
+export const LevierRetourSchema = z.object({
+  titre: z.string().min(1),
+  conseil: z.string().min(1),
+})
+export type LevierRetour = z.output<typeof LevierRetourSchema>
+
+/**
+ * `redaction`: the written feedback of a take (2026-11-12), written by a model from the timed
+ * transcript and the measures, after them, and never from the audio. Derivative text: it carries
+ * no score and no verdict, it is never read by logic, and it can be written again at any time
+ * from what `analyses` keeps. Null when the take was too short to say anything about, when no
+ * model is wired, or when the call failed: the take reaches its feedback without it.
+ *
+ * The shape named in the contract until then (`accroche`, `note_mesures`) was never written.
  */
 export const RedactionSchema = z.object({
-  accroche: z.string(),
-  levier: z.object({
-    titre: z.string(),
-    explication: z.string(),
-  }),
-  note_mesures: z.string(),
+  version: z.literal(1),
+  /** One sentence on the whole take. Empty when it did not survive the checks. */
+  bilan: z.string(),
+  forces: z.array(MomentRetourSchema).max(2),
+  a_reprendre: z.array(MomentRetourSchema).max(2),
+  levier: LevierRetourSchema.nullable(),
+  /** One sentence answering the défi's `focus`, only when the défi has one. */
+  focus: z.string().min(1).optional(),
   modele: z.string(),
   genere_le: IsoTimestampSchema,
 })
 export type Redaction = z.output<typeof RedactionSchema>
+/** The written feedback, by the name the screens use for it. */
+export const RetourEcritSchema = RedactionSchema
+export type RetourEcrit = Redaction
 
 /**
  * What the model noticed and no criterion covers. It never enters the note: nothing was measured

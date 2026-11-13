@@ -7,7 +7,7 @@ The LEQ server: one Node 22 image, two Fly.io process groups.
 
 ## The analysis pipeline (`src/jobs/analyserTentative.ts`)
 
-In the exact order of the state diagram: `en_transcription` (download, transcribe) then `en_mesure` (ffmpeg decode to 16 kHz mono PCM, Praat prosody, `@leq/moteur`) then `en_evaluation` (score every criterion of the published grid, none today) then one transaction writing `analyses` and `evaluations`, then the audio object is deleted, `audio_supprime`, `retour_disponible`. Any failure records `echec_technique` and lets `echouer_job` retry with backoff; on the last try the audio is deleted anyway and `abandon_technique` is recorded. Every dependency is injected, so the order of writes is covered by unit tests without a database.
+In the exact order of the state diagram: `en_transcription` (download, transcribe) then `en_mesure` (ffmpeg decode to 16 kHz mono PCM, Praat prosody, `@leq/moteur`) then `en_evaluation` (score every criterion of the published grid, none today; then the written feedback, `evaluations.redaction`, by gpt-4.1 from the timed transcript and the measures, skipped under fifteen words and never allowed to fail or hold the take: `src/openai/redacteur.ts`, checks in `src/retour/redaction.ts`, `REDACTEUR=aucun` turns it off) then one transaction writing `analyses` and `evaluations`, then the audio object is deleted, `audio_supprime`, `retour_disponible`. Any failure records `echec_technique` and lets `echouer_job` retry with backoff; on the last try the audio is deleted anyway and `abandon_technique` is recorded. Every dependency is injected, so the order of writes is covered by unit tests without a database.
 
 ## Stubs
 

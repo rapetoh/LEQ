@@ -53,6 +53,8 @@ export default function OngletsLayout() {
             options={{
               title: onglet.titre,
               ...(cache(onglet.nom) ? { href: null } : {}),
+              // La Ville mounts with the others: its page builds the city before the tab is opened.
+              ...(onglet.nom === 'ville' && villeActive ? { lazy: false } : {}),
             }}
           />
         ))}

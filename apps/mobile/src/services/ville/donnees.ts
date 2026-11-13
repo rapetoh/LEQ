@@ -1,6 +1,7 @@
 // La Ville seen from the phone: the city in one call (`ma_ville()`), an activity's scenarios, a
-// scenario's content, the plays written to the ledger, the person's character, and the server's
-// help (the judge of phrases, a character's reply, a written line spoken, a real moment prepared).
+// scenario's content, the plays written to the ledger and read back, the person's character, and
+// the server's help (the judge of phrases, a character's reply, a written line spoken, a real
+// moment prepared, the written retour of a spoken scene).
 // Every progress figure is read back from the database, never counted here (ADR-009).
 import {
   ApparenceSchema,
@@ -9,6 +10,7 @@ import {
   type ApparenceVille,
   type Cible,
   type Moment,
+  type RetourPartie,
   type Scenario,
 } from '@leq/domaine'
 import { useQuery, type QueryClient, type UseQueryResult } from '@tanstack/react-query'
@@ -16,6 +18,8 @@ import { z } from 'zod'
 
 import { invaliderProgres } from '../progres'
 import { supabase, useSession } from '../supabase'
+
+import { lirePartie, lireRetour, type CorpsRetour, type PartieVue } from './partie'
 
 export const BASE_SERVEUR = process.env.EXPO_PUBLIC_SERVEUR_URL ?? 'https://leq-serveur.fly.dev'
 
@@ -242,12 +246,15 @@ export interface NouvellePartie {
   fuseau: string
 }
 
-/** Writes the play; answers the points it earned (0 when the scenario was already won at that rank). */
+/**
+ * Writes the play; answers its id and the points it earned (0 when the scenario was already won
+ * at that rank).
+ */
 export async function enregistrerPartie(
   uid: string,
   p: NouvellePartie,
   client: QueryClient,
-): Promise<{ points: number }> {
+): Promise<{ id: string; points: number }> {
   const { data, error } = await supabase
     .from('parties')
     .insert({
@@ -279,7 +286,50 @@ export async function enregistrerPartie(
   }
   void client.invalidateQueries({ queryKey: CLE_VILLE })
   invaliderProgres(client)
-  return { points }
+  return { id: data.id as string, points }
+}
+
+/**
+ * Adds the written retour to a play of the person's, once (`completer_partie`); answers false
+ * when the play already has one.
+ */
+export async function completerPartie(
+  id: string,
+  retour: RetourPartie,
+  client: QueryClient,
+): Promise<boolean> {
+  const { data, error } = await supabase.rpc('completer_partie', {
+    p_partie: id,
+    p_retour: retour,
+  })
+  if (error) throw new Error(error.message)
+  void client.invalidateQueries({ queryKey: clePartie(id) })
+  return data === true
+}
+
+export function clePartie(id: string) {
+  return ['ville', 'partie', id] as const
+}
+
+/** A past play of the person's, with its scene, activity and place, read under RLS. */
+export function usePartie(id: string | null): UseQueryResult<PartieVue | null> {
+  const { pret, session } = useSession()
+  return useQuery({
+    queryKey: clePartie(id ?? ''),
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('parties')
+        .select(
+          'id, scenario_id, rang, issue, duree_s, mesures, moments, resultat, parlee, joue_le, scenario:scenarios(titre), activite:activites(titre, lieu:lieux(nom))',
+        )
+        .eq('id', id!)
+        .maybeSingle()
+      if (error) throw new Error(error.message)
+      return data ? lirePartie(data) : null
+    },
+    enabled: pret && session !== null && id !== null,
+    staleTime: 30_000,
+  })
 }
 
 // ── The server ────────────────────────────────────────────────────────────────────────────
@@ -439,6 +489,17 @@ export async function voixDeLigne(personnage: string, texte: string, ton?: strin
     30_000,
   )
   return r.url
+}
+
+/**
+ * The written retour of a spoken scene, a few seconds after its end; throws when the server or
+ * the model fails, or when nothing came back worth showing.
+ */
+export async function demanderRetour(corps: CorpsRetour): Promise<RetourPartie> {
+  const r = await poster<{ retour: unknown }>('/ville/retour', corps, 25_000)
+  const retour = lireRetour(r.retour)
+  if (!retour) throw new ErreurServeurVille(502, 'vide')
+  return retour
 }
 
 export async function preparerRendezVous(

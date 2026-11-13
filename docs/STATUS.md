@@ -2059,6 +2059,46 @@ bouge, il a l'impression de ne pas parler ; la ville est trop petite.
   to Use Accounts »). Prochain numéro : 58. Reste : la voix en direct essayée sur le téléphone de
   Roch, que le simulateur ne peut pas reconnaître.
 
+## Le retour d'une prise cite ce qu'on a dit (2026-11-12)
+
+Roch : le retour après une prise est trop mince. Il l'était : sans grille publiée, l'écran montrait
+« Défi réussi » et trois tuiles, `points_forts`, `axes_travail` et `redaction` n'étaient jamais
+écrits, le brief promettait « Le retour regardera : {{focus}} » sans que rien ne le regarde, et la
+transcription gardée n'était montrée nulle part.
+
+- **Le serveur écrit le retour** (`apps/serveur/src/openai/redacteur.ts`, gpt-4.1, le modèle du
+  débrief) après les mesures et l'étape de la grille, pour toute prise d'au moins quinze mots :
+  une phrase sur l'ensemble, une ou deux forces et un ou deux moments à reprendre, chacun titré,
+  cité et expliqué, la réponse au `focus` du défi quand il en a un, et le levier. Il lit la
+  transcription horodatée, les mesures avec leurs instants (béquilles, silences tenus, débit par
+  tranche, répétitions, fins de phrase) et ce que la prise devait faire (défi, consigne, texte lu,
+  jeu et sujet tiré, sujet du duel ou de la semaine).
+- **Les mêmes contrôles que le débrief** (`apps/serveur/src/retour/redaction.ts`) : une citation
+  doit être dans la prise mot pour mot, sinon le moment tombe ; elle est réécrite telle que la
+  transcription l'écrit, et sa seconde vient des temps des mots, jamais du modèle. La typographie
+  est remise d'aplomb (tirets, points d'exclamation, espaces insécables), une construction
+  interdite vaut une réécriture, et ce qui en porte encore une tombe.
+- **Jamais de quoi bloquer une prise** : 35 s par appel, deux appels au plus (une reprise après un
+  échec, ou une réécriture), 80 s pour le tout ; en cas d'échec la prise arrive à
+  `retour_disponible` sans retour écrit, et une reprise du job n'efface jamais un retour déjà
+  écrit. Coût attendu : un appel d'environ 2 000 jetons entrants et 500 sortants, de l'ordre du
+  centime ; le journal du worker donne les jetons de chaque prise (`retour ecrit`).
+- **Stockage** : `evaluations.redaction`, qui existait et n'avait jamais été écrit ; sa forme est
+  redéfinie dans docs/DATA-MODEL.md, aucune migration. ADR-006 amendé : la rédaction part de la
+  transcription et des mesures, puisque sans grille il n'y a aucun champ à rédiger.
+- **L'écran B5** : le bilan dans la carte de Bulle, « Ce qui a marché », « À reprendre » (la citation
+  entre guillemets avec sa seconde ; toucher un moment ouvre ce qui a été dit à cet endroit, les
+  mots éclairés), la réponse au focus sous la marque du brief, « Pour ta prochaine prise », puis les
+  tuiles, et « Relire ce que tu as dit », replié, béquilles surlignées et silences d'une seconde ou plus
+  placés. Une prise d'avant s'affiche comme avant, plus la transcription. La prise de départ ne
+  parle plus de défi. L'attente d'un défi dit « Rédaction de ton retour » à la dernière étape.
+- `REDACTEUR=openai` par défaut (comme le filtre), `aucun` pour l'éteindre.
+
+Vérifié : serveur 294 tests (typecheck, prettier), domaine 102, mobile 219 (dont
+`__tests__/retour.test.tsx`), `npm run strings`. Non vérifié : un appel réel à gpt-4.1 (l'exemple
+des tests est écrit à la main), le serveur déployé, l'écran sur le simulateur avec une prise
+réelle. Reste : `fly deploy` du serveur, puis un build TestFlight.
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites sont levées sur le projet hébergé pour

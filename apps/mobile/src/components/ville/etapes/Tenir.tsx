@@ -22,10 +22,12 @@ import {
   horloge,
   Jauge,
   mesuresDe,
+  momentsBequilles,
   momentsBlancs,
   Objectif,
   Objectifs,
   niveauVoix,
+  paroleDe,
   Puce,
   RetourVoix,
   Surtitre,
@@ -118,18 +120,11 @@ export function EtapeTenir({ etape, ctx, surFin, surEchec }: PropsEtape<'tenir'>
       mecanique: 'tenir',
       gagnee,
       parlee: true,
-      moments: [
-        ...momentsBlancs(b, reglage.blancMaxS),
-        ...b.bequilles.map((x) => ({
-          t: x.t,
-          genre: 'bequille' as const,
-          detail: x.mot,
-          effet: -1,
-        })),
-      ],
+      moments: [...momentsBlancs(b, reglage.blancMaxS), ...momentsBequilles(b)],
       lignes,
       conseil: gagnee ? null : etape.conseil,
       mesures: mesuresDe(b, reglage.blancMaxS),
+      parole: paroleDe(b, reglage.blancMaxS),
       resultat: { presents: final, taille, objectif: objectifN, places: placesRef.current },
     })
   }, [arreter, etape, jouer, liberer, objectifN, reglage.blancMaxS, surEchec, surFin, taille])
