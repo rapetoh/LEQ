@@ -2129,10 +2129,11 @@ photo tombe du ciel.
 - **Moteur** : les mots datés de Whisper n'ont pas de ponctuation ; les mesures qui ont besoin des
   phrases lisent maintenant le texte ponctué, et une hésitation au milieu d'une phrase compte.
 - **En ligne** : migrations `20261112010000_retour_des_parties` et `20261112020000_mon_journal`.
-  **Pas encore en ligne** : le serveur. Fly refuse tout déploiement (« trial has ended, please add
-  a credit card ») : les deux retours écrits et le correctif du moteur attendent la carte de Roch
-  sur fly.io/trial. Le serveur actuel tourne encore ; l'application retombe sur le conseil écrit
-  tant que `/ville/retour` manque.
+  **Pas encore en ligne** : le serveur. Le refus de Fly (« trial has ended ») venait du mauvais
+  compte : la connexion du 2026-11-12 est tombée sur le compte Fly de la Gmail, vide, alors que
+  `leq-serveur` appartient à `rochapetoh@hotmail.com` (toutes les versions déployées le disent).
+  Aucune carte à ajouter : il faut se reconnecter avec la hotmail, puis déployer. Le serveur actuel
+  tourne ; l'application retombe sur le conseil écrit tant que `/ville/retour` manque.
 - **Marché sur le simulateur** : La Ville (préchauffe, éditeur, carte), une scène silencieuse
   jusqu'au résultat, Progrès, le journal, la partie rouverte avec « À revoir », Moi. Le retour
   écrit n'a pas encore été produit par le vrai modèle.
