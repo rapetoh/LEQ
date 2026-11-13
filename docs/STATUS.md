@@ -2136,6 +2136,8 @@ photo tombe du ciel.
 - **Marché sur le simulateur** : La Ville (préchauffe, éditeur, carte), une scène silencieuse
   jusqu'au résultat, Progrès, le journal, la partie rouverte avec « À revoir », Moi. Le retour
   écrit n'a pas encore été produit par le vrai modèle.
+- **Build 58 envoyé** (2026-11-12, 20 h 58, archivé à `b90f0f0` depuis une copie de travail
+  propre, Organizer) : « Uploaded », sans erreur, `uploadedBuildNumber = 58`. Prochain : 59.
 
 ## Next
 
