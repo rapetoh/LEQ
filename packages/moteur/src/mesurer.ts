@@ -3,11 +3,17 @@
  * Deterministic and synchronous; the result is validated against the domain schema so a
  * drift between this engine and the contract fails loudly here, not in the database.
  */
-import { MesuresV1Schema, type MesuresV1, type Transcription } from './domaine.js'
+import {
+  lireTranscription,
+  MesuresV1Schema,
+  type MesuresV1,
+  type MotTranscrit,
+  type Transcription,
+} from './domaine.js'
 import { mesurerDebit } from './mesures/debit.js'
 import { mesurerHauteur } from './mesures/hauteur.js'
 import { mesurerMotsBequilles } from './mesures/motsBequilles.js'
-import { mesurerPhrases } from './mesures/phrases.js'
+import { mesurerPhrases, transcriptionPonctuee } from './mesures/phrases.js'
 import { mesurerRepetitions } from './mesures/repetitions.js'
 import { dureeParole, mesurerSilences, tempsAvantDemarrage } from './mesures/silences.js'
 import { mesurerSouffle } from './mesures/souffle.js'
@@ -25,12 +31,29 @@ export interface EntreeMesure {
 
 export const VERSION_MESURES = 1
 
+/**
+ * The timed words carrying the punctuation of the transcript's text, for what needs sentences
+ * (where a pause falls, how a sentence ends, how long sentences are). Whisper times its words
+ * without punctuation while its text has it: without this, every pause over a second read as the
+ * end of a sentence, and a pause in the middle of one was never counted as a hesitation
+ * (found on 2026-11-12). Fillers, rate and repetitions keep reading the words as timed.
+ */
+export function motsPonctues(transcription: Transcription): MotTranscrit[] {
+  if (transcriptionPonctuee(transcription.mots)) return [...transcription.mots]
+  const ecrits = new Map<number, string>()
+  for (const lu of lireTranscription(transcription))
+    if (lu.index !== null && !ecrits.has(lu.index)) ecrits.set(lu.index, lu.texte)
+  return transcription.mots.map((m, i) => ({ ...m, mot: ecrits.get(i) ?? m.mot }))
+}
+
 export function mesurer(entree: EntreeMesure): MesuresV1 {
   const { pcm, transcription, prosodie, listeBequilles } = entree
-  const mots = [...transcription.mots].sort((a, b) => a.debut_s - b.debut_s)
+  const parDebut = (a: MotTranscrit, b: MotTranscrit) => a.debut_s - b.debut_s
+  const mots = [...transcription.mots].sort(parDebut)
+  const enPhrases = motsPonctues(transcription).sort(parDebut)
   const duree_totale_s = arrondirNombre(pcm.echantillons.length / pcm.frequence_hz, 3)
 
-  const silences = mesurerSilences(mots)
+  const silences = mesurerSilences(enPhrases)
   const duree_parole_s = dureeParole(mots, silences)
   const premier = mots[0]
   const dernier = mots[mots.length - 1]
@@ -58,10 +81,10 @@ export function mesurer(entree: EntreeMesure): MesuresV1 {
       hesitations_par_minute: parMinute(silences.hesitations),
     },
     souffle: mesurerSouffle(mots),
-    volume: mesurerVolume(pcm, mots),
+    volume: mesurerVolume(pcm, enPhrases),
     hauteur: mesurerHauteur(prosodie, etendue),
     repetitions: { ...repetitions, par_minute: parMinute(repetitions.total) },
-    phrases: mesurerPhrases(mots),
+    phrases: mesurerPhrases(enPhrases),
   }
 
   return MesuresV1Schema.parse(mesures)

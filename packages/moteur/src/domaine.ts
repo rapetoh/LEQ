@@ -8,7 +8,7 @@
  * - type `MesuresV1`: the `analyses.mesures` shape, version 1
  * - `MesuresV1Schema`: the Zod schema for `MesuresV1`
  */
-export { MesuresV1Schema } from '@leq/domaine'
+export { lireTranscription, MesuresV1Schema } from '@leq/domaine'
 export type { MesuresV1, Transcription } from '@leq/domaine'
 
 import type { Transcription } from '@leq/domaine'
