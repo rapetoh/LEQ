@@ -2099,6 +2099,44 @@ Vérifié : serveur 294 tests (typecheck, prettier), domaine 102, mobile 219 (do
 des tests est écrit à la main), le serveur déployé, l'écran sur le simulateur avec une prise
 réelle. Reste : `fly deploy` du serveur, puis un build TestFlight.
 
+## Le retour écrit, le journal, Progrès et Moi, La Ville sans écran blanc (2026-11-12)
+
+Roch, le 2026-11-12 : comment l'IA juge ce qui est dit, ce que vaut le retour, s'il se retrouve ;
+un endroit dans Progrès pour tout ce qui a été fait ; l'onglet La Ville qui charge mal ; Moi où la
+photo tombe du ciel.
+
+- **Constat.** Une prise enregistrée (défi, Arène, duel) n'était jugée que sur des mesures : sans
+  la grille de Rebecca, ni note ni axe jugé, et le retour tenait en trois chiffres et une phrase
+  générique ; une scène de La Ville recevait des lignes types et un conseil écrit une fois pour
+  toutes, et rien n'en était gardé ; seul le débat avec Rétor citait la personne.
+- **Le retour écrit, pour chaque prise** (`apps/serveur/src/openai/redacteur.ts`,
+  `evaluations.redaction`) : gpt-4.1 lit la transcription datée et les mesures, écrit un bilan,
+  ce qui a marché et ce qui est à reprendre avec les mots exacts de la personne et l'instant,
+  une seule chose à essayer ensuite, et répond au focus du défi. Chaque citation est vérifiée mot
+  pour mot ; une tournure interdite est réécrite une fois ou retirée ; un échec du modèle laisse
+  la prise analysée sans retour écrit. La transcription se relit, mots béquilles et silences
+  marqués. Aucune note n'est inventée : la note reste celle de la grille de Rebecca.
+- **Le même retour pour chaque scène parlée de La Ville** (`/ville/retour`), gardé sur la partie
+  par `completer_partie` (une fois, par la personne seule) avec les lignes, le conseil, la
+  décision du personnage et les phrases dites ; une partie se rouvre (`/ville/partie/[id]`), et
+  une étape sans parole y montre « À revoir » : ce qui a été manqué, la bonne réponse et pourquoi.
+- **Le journal** (`mon_journal`, `/journal`) : prises, scènes, débats et duels, par jour, chacun
+  ouvre son retour ; les trois derniers sur Progrès. **Progrès** compte La Ville et ne dit qu'une
+  fois chaque fait ; **Moi** s'affiche sans saut (initiale sous la photo, photo en fondu).
+- **La Ville** se monte avant d'être ouverte et garde le ciel de l'heure jusqu'à sa première
+  image (0,7 s au lieu de 5 s sur le simulateur) ; le personnage modifié arrive sur la carte ; la
+  carte ne reste plus vide après « Afficher la carte ».
+- **Moteur** : les mots datés de Whisper n'ont pas de ponctuation ; les mesures qui ont besoin des
+  phrases lisent maintenant le texte ponctué, et une hésitation au milieu d'une phrase compte.
+- **En ligne** : migrations `20261112010000_retour_des_parties` et `20261112020000_mon_journal`.
+  **Pas encore en ligne** : le serveur. Fly refuse tout déploiement (« trial has ended, please add
+  a credit card ») : les deux retours écrits et le correctif du moteur attendent la carte de Roch
+  sur fly.io/trial. Le serveur actuel tourne encore ; l'application retombe sur le conseil écrit
+  tant que `/ville/retour` manque.
+- **Marché sur le simulateur** : La Ville (préchauffe, éditeur, carte), une scène silencieuse
+  jusqu'au résultat, Progrès, le journal, la partie rouverte avec « À revoir », Moi. Le retour
+  écrit n'a pas encore été produit par le vrai modèle.
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites sont levées sur le projet hébergé pour
