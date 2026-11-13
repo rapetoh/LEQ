@@ -1541,6 +1541,7 @@ export const fr = {
     },
     partie: {
       meta: '{{date}} · {{niveau}}',
+      aRevoir: 'À revoir',
       interrompue: 'Interrompue',
       sceneRetiree: 'Une scène de La Ville',
       rejouer: 'Rejouer la scène',

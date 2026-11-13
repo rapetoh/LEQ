@@ -11,6 +11,7 @@ import {
   lirePartie,
   resultatAStocker,
   resumer,
+  revueDe,
 } from '@/services/ville/partie'
 
 // A play of La Ville: what its result shows, what its row keeps, what is sent for the written
@@ -255,5 +256,63 @@ describe('a play read back', () => {
 
   it('says nothing of measures for a silent play', () => {
     expect(lignesMesures(lirePartie(ligne({ parlee: false })))).toEqual([])
+  })
+})
+
+describe('revueDe', () => {
+  const scene = {
+    version: 1,
+    accroche: 'Une scène.',
+    situation: 'Tu es au tribunal.',
+    decor: { cle: 'tribunal', distribution: [] },
+    etapes: [
+      {
+        mecanique: 'reflexe',
+        consigne: 'Réponds vite.',
+        cartes: [
+          {
+            situation: 'Rétor : « Prouvez-le. »',
+            bonne: 'La facture.',
+            mauvaise: 'Euh.',
+            pourquoi: 'Une preuve.',
+          },
+          { situation: 'Carte trois.', bonne: 'Oui.', mauvaise: 'Non.', pourquoi: 'Trois.' },
+          { situation: 'Carte quatre.', bonne: 'Oui.', mauvaise: 'Non.', pourquoi: 'Quatre.' },
+          {
+            situation: 'Le juge : « Et ensuite ? »',
+            bonne: 'Il a payé.',
+            mauvaise: 'Je sais pas.',
+            pourquoi: 'Un fait.',
+          },
+        ],
+        secondes: 7,
+        minimum: 1,
+      },
+    ],
+  }
+
+  it('lists the cards missed, with the right reply and why', () => {
+    const r = revueDe(scene, [
+      { mecanique: 'reflexe', gagnee: true, reponses: [true, true, true, null] },
+    ])
+    expect(r).toEqual([
+      {
+        consigne: 'Réponds vite.',
+        elements: [
+          {
+            question: 'Le juge : « Et ensuite ? »',
+            reponse: 'Il a payé.',
+            explication: 'Un fait.',
+          },
+        ],
+      },
+    ])
+  })
+
+  it('adds nothing for a step done right, and nothing without the scene', () => {
+    expect(revueDe(scene, [{ mecanique: 'reflexe', reponses: [true, true, true, true] }])).toEqual(
+      [],
+    )
+    expect(revueDe(null, [{ mecanique: 'reflexe', reponses: [false, false] }])).toEqual([])
   })
 })

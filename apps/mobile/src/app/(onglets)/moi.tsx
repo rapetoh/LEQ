@@ -206,7 +206,7 @@ export default function Moi() {
       <View style={styles.tuiles}>
         <Tuile
           valeur={serie.data ? nombreEntier(serie.data.courante) : null}
-          libelle={serie.data?.courante === 1 ? t('moi.jourDeSuite') : t('moi.joursDeSuite')}
+          libelle={(serie.data?.courante ?? 0) <= 1 ? t('moi.jourDeSuite') : t('moi.joursDeSuite')}
           couleur={couleurs.rouge}
         />
         <Tuile
@@ -217,7 +217,9 @@ export default function Moi() {
         <Tuile
           valeur={serie.data ? nombreEntier(serie.data.semaines_gagnees) : null}
           libelle={
-            serie.data?.semaines_gagnees === 1 ? t('moi.semaineGagnee') : t('moi.semainesGagnees')
+            (serie.data?.semaines_gagnees ?? 0) <= 1
+              ? t('moi.semaineGagnee')
+              : t('moi.semainesGagnees')
           }
           couleur={theme.texte}
         />

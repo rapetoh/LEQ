@@ -3,12 +3,16 @@
 // kept of it on its row (the same, plus the phrases said, as text), what is sent for the written
 // retour, and how a row is read back by `/ville/partie/[id]`, old rows included.
 import {
+  decouperPauses,
+  estParlee,
   MomentSchema,
   REGLAGES_RANG,
+  ScenarioSchema,
   RetourPartieSchema,
   ResultatPartieLuSchema,
   retourAffichable,
   type Moment,
+  type EtapeScene,
   type Rang,
   type RetourPartie,
 } from '@leq/domaine'
@@ -259,7 +263,7 @@ export const LignePartieSchema = z.object({
   resultat: z.unknown(),
   parlee: z.boolean(),
   joue_le: z.string(),
-  scenario: z.object({ titre: z.string() }).nullable(),
+  scenario: z.object({ titre: z.string(), contenu: z.unknown().optional() }).nullable(),
   activite: z
     .object({ titre: z.string(), lieu: z.object({ nom: z.string() }).nullable() })
     .nullable(),
@@ -289,6 +293,8 @@ export interface PartieVue {
   conseil: string | null
   decision: { par: string; nom: string; texte: string } | null
   retour: RetourPartie | null
+  /** What a silent step got wrong, with the right answer and why, from the scene's content. */
+  revue: BlocRevue[]
   mesures: {
     paroleS: number | null
     blancs: number | null
@@ -340,6 +346,7 @@ export function lirePartie(brut: unknown): PartieVue {
     conseil: r.conseil ?? null,
     decision: r.decision ?? null,
     retour: lireRetour(r.retour),
+    revue: revueDe(ligne.scenario?.contenu, r.etapes),
     mesures: {
       paroleS: fini(m.duree_parole_s),
       blancs: fini(m.blancs),
@@ -386,4 +393,134 @@ export function lignesMesures(p: PartieVue): LigneBilan[] {
       ok: null,
     })
   return lignes
+}
+
+// ── What to look at again ─────────────────────────────────────────────────────────────────
+
+/** One thing a silent step got wrong: where it was, the right answer, and why. */
+export interface ElementRevue {
+  question?: string | undefined
+  reponse?: string | undefined
+  explication?: string | undefined
+}
+
+export interface BlocRevue {
+  /** The step's instruction, shown when the scene had more than one such step. */
+  consigne: string
+  elements: ElementRevue[]
+}
+
+type EtapeLue = Record<string, unknown> & { mecanique: string; gagnee?: boolean | null | undefined }
+
+const nombres = (v: unknown): number[] =>
+  Array.isArray(v) ? v.map((x) => (typeof x === 'number' ? x : -1)) : []
+
+/**
+ * The review of a play's silent steps: for each, what the person missed and the right answer,
+ * read from the scene's own content and the figures the step kept (which cards, which choices).
+ * A step done without a mistake adds nothing; a spoken step has its written retour instead.
+ */
+export function revueDe(contenu: unknown, etapes: readonly EtapeLue[]): BlocRevue[] {
+  const lu = ScenarioSchema.safeParse(contenu)
+  if (!lu.success) return []
+  const blocs: BlocRevue[] = []
+  lu.data.etapes.forEach((etape: EtapeScene, i) => {
+    const jouee = etapes[i]
+    if (!jouee || jouee.mecanique !== etape.mecanique || estParlee(etape.mecanique)) return
+    const elements = elementsDe(etape, jouee)
+    if (elements.length > 0) blocs.push({ consigne: etape.consigne, elements })
+  })
+  return blocs
+}
+
+function elementsDe(etape: EtapeScene, jouee: EtapeLue): ElementRevue[] {
+  const erreurs = typeof jouee.erreurs === 'number' ? jouee.erreurs : null
+  switch (etape.mecanique) {
+    case 'couper':
+      if (erreurs === 0) return []
+      return etape.passages.map((p) => ({
+        reponse: p.segments
+          .filter((s) => !s.superflu)
+          .map((s) => s.texte)
+          .join(' '),
+        explication: p.explication,
+      }))
+    case 'reflexe': {
+      const reponses = Array.isArray(jouee.reponses) ? jouee.reponses : []
+      return etape.cartes.flatMap((c, i) =>
+        reponses[i] === true
+          ? []
+          : [{ question: c.situation, reponse: c.bonne, explication: c.pourquoi }],
+      )
+    }
+    case 'ecouter_ton': {
+      const choix = nombres(jouee.choix)
+      return etape.manches.flatMap((m, i) => {
+        if (m.versions[choix[i] ?? -1]?.juste === true) return []
+        const juste = m.versions.find((v) => v.juste)
+        return [{ question: m.question, reponse: m.phrase, explication: juste?.explication }]
+      })
+    }
+    case 'lire_salle': {
+      const reussies = Array.isArray(jouee.reussies) ? jouee.reussies : []
+      return etape.manches.flatMap((m, i) =>
+        reussies[i] === true
+          ? []
+          : [
+              {
+                question: m.question,
+                reponse: m.ensuite?.options.find((o) => o.juste)?.texte,
+                explication: m.explication,
+              },
+            ],
+      )
+    }
+    case 'pauses': {
+      if (jouee.gagnee === true) return []
+      const { mots, marques } = decouperPauses(etape.texte)
+      return [{ reponse: mots.map((m, i) => (marques.includes(i) ? `${m} |` : m)).join(' ') }]
+    }
+    case 'memoire':
+      if (erreurs === 0) return []
+      return [{ reponse: etape.points.map((p, i) => `${i + 1}. ${p}`).join('\n') }]
+    case 'tri':
+      if (erreurs === 0) return []
+      return etape.categories.map((c) => ({
+        question: c.nom,
+        reponse: etape.elements
+          .filter((e) => e.categorie === c.cle)
+          .map((e) => e.texte)
+          .join(' · '),
+      }))
+    case 'ordonner':
+      if (erreurs === 0) return []
+      return [{ reponse: etape.morceaux.map((m, i) => `${i + 1}. ${m.texte}`).join('\n') }]
+    case 'choisir': {
+      const choix = Array.isArray(jouee.choix) ? jouee.choix : []
+      return etape.manches.flatMap((m, i) => {
+        const pris = nombres(choix[i])
+        const justes = m.options.flatMap((o, k) => (o.juste ? [k] : []))
+        const bon = justes.length === pris.length && justes.every((k) => pris.includes(k))
+        if (bon) return []
+        const options = m.options.filter((o) => o.juste)
+        return [
+          {
+            question: m.question,
+            reponse: options.map((o) => o.texte).join(' · '),
+            explication: options.map((o) => o.explication).join(' '),
+          },
+        ]
+      })
+    }
+    case 'juger': {
+      const pris = typeof jouee.choix === 'number' ? jouee.choix : -1
+      if (etape.options[pris]?.faible === true) return []
+      const faible = etape.options.find((o) => o.faible)
+      return faible
+        ? [{ question: etape.question, reponse: faible.texte, explication: faible.explication }]
+        : []
+    }
+    default:
+      return []
+  }
 }

@@ -12,7 +12,13 @@ import { SuiviMots } from '@/services/mots'
 import { enregistrement } from '@/services/enregistrement'
 import { demanderMicro, lireEtatMicro } from '@/services/micro'
 import { supabase } from '@/services/supabase'
-import { jugerPhrase, repliquer, tourDebat, voixDeLigne } from '@/services/ville/donnees'
+import {
+  demanderRetour,
+  jugerPhrase,
+  repliquer,
+  tourDebat,
+  voixDeLigne,
+} from '@/services/ville/donnees'
 import { useTheme } from '@/theme/ThemeProvider'
 import { espaces, typographie } from '@/theme/tokens'
 
@@ -75,6 +81,47 @@ export default function Diagnostic() {
             }),
           )
           await mesurer('voix', () => voixDeLigne('retor', 'Objection ! Monsieur le président.'))
+          // The written retour of a scene (2026-11-12): a plea that cites one piece, hesitates and
+          // wanders, against the deployed server. The answer is printed whole.
+          const t0 = Date.now()
+          try {
+            const r = await demanderRetour({
+              scenario_id: coq,
+              rang: 1,
+              issue: 'perdue',
+              lignes: [
+                { texte: 'Citée : Fernand chante depuis 2015', ok: true },
+                { texte: 'Manquée : Le règlement du lotissement', ok: false },
+              ],
+              etapes: [
+                {
+                  index: 1,
+                  mecanique: 'plaider',
+                  gagnee: false,
+                  phrases: [
+                    { t: 2, texte: 'monsieur le président mon client fernand est un coq' },
+                    { t: 7, texte: 'du coup il chante tous les matins depuis deux mille quinze' },
+                    { t: 14, texte: 'les voisins sont arrivés en deux mille vingt et un' },
+                    { t: 23, texte: 'et puis franchement ce coq est très gentil' },
+                    { t: 29, texte: 'je vous demande de le laisser chanter' },
+                  ],
+                  cites: ['depuis_2015'],
+                  tirage: [],
+                  parole_s: 25,
+                  mots_par_minute: 120,
+                  silences: [{ t: 18.5, duree: 4.2 }],
+                  bequilles: [{ t: 7, mot: 'du coup' }],
+                },
+              ],
+            })
+            dire(`ville : retour en ${Date.now() - t0} ms`)
+            dire(`bilan : ${r.bilan}`)
+            for (const m of [...r.forces, ...r.a_reprendre])
+              dire(`moment ${m.t} s : ${m.titre} « ${m.citation} » ${m.explication}`)
+            if (r.levier) dire(`levier : ${r.levier.titre}. ${r.levier.conseil}`)
+          } catch (e) {
+            dire(`ÉCHEC ville : retour : ${e instanceof Error ? e.message : String(e)}`)
+          }
           // « Le ton juste » (2026-11-05): the same words in two tones must not sound alike. The
           // addresses go to the log, where their length and loudness are compared.
           for (const ton of [

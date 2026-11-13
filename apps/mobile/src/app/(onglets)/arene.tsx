@@ -459,7 +459,7 @@ function LigneClassementVue({
         <View style={styles.compteur}>
           <Text style={[styles.compteurNombre, { color: theme.lien }]}>{ligne.votes}</Text>
           <Text style={[styles.compteurLibelle, { color: theme.texteTertiaire }]}>
-            {ligne.votes === 1 ? t('arene.voteLibelle') : t('arene.votesLibelle')}
+            {ligne.votes <= 1 ? t('arene.voteLibelle') : t('arene.votesLibelle')}
           </Text>
         </View>
       ) : null}

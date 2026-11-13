@@ -320,7 +320,7 @@ export function usePartie(id: string | null): UseQueryResult<PartieVue | null> {
       const { data, error } = await supabase
         .from('parties')
         .select(
-          'id, scenario_id, rang, issue, duree_s, mesures, moments, resultat, parlee, joue_le, scenario:scenarios(titre), activite:activites(titre, lieu:lieux(nom))',
+          'id, scenario_id, rang, issue, duree_s, mesures, moments, resultat, parlee, joue_le, scenario:scenarios(titre, contenu), activite:activites(titre, lieu:lieux(nom))',
         )
         .eq('id', id!)
         .maybeSingle()

@@ -12,6 +12,7 @@ import { useBarreEtatClaire } from '@/components/BarreEtat'
 import { Bouton } from '@/components/ui/Bouton'
 import { Icone } from '@/components/ui/Icone'
 import { BlocRetour, LignesPartie } from '@/components/ville/BilanPartie'
+import { RevuePartie } from '@/components/ville/RevuePartie'
 import { Replique, Surtitre, Texte, TitreFeuille } from '@/components/ville/etapes/commun'
 import { t } from '@/i18n/fr'
 import { dateCourte } from '@/services/progresVue'
@@ -120,6 +121,7 @@ function Partie({ partie, onRejouer }: { partie: PartieVue; onRejouer: () => voi
         etat={partie.retour ? { etat: 'pret', retour: partie.retour } : { etat: 'aucun' }}
         conseil={partie.conseil}
       />
+      <RevuePartie blocs={partie.revue} />
       {partie.parlee ? (
         <Text style={styles.automatique}>{t('ville.resultat.automatique')}</Text>
       ) : null}

@@ -149,13 +149,13 @@ function Progression({ resume }: { resume: ResumeProgres }) {
               <>
                 <Chiffre
                   valeur={nombreEntier(mois.parties)}
-                  libelle={t(mois.parties === 1 ? 'progres.mois.scene' : 'progres.mois.scenes')}
+                  libelle={t(mois.parties <= 1 ? 'progres.mois.scene' : 'progres.mois.scenes')}
                 />
                 <View style={[styles.filetVertical, { backgroundColor: theme.bordure }]} />
                 <Chiffre
                   valeur={nombreEntier(mois.scenes_gagnees)}
                   libelle={t(
-                    mois.scenes_gagnees === 1 ? 'progres.mois.gagnee' : 'progres.mois.gagnees',
+                    mois.scenes_gagnees <= 1 ? 'progres.mois.gagnee' : 'progres.mois.gagnees',
                   )}
                 />
               </>
@@ -163,12 +163,12 @@ function Progression({ resume }: { resume: ResumeProgres }) {
               <>
                 <Chiffre
                   valeur={nombreEntier(mois.prises)}
-                  libelle={t(mois.prises === 1 ? 'progres.mois.prise' : 'progres.mois.prises')}
+                  libelle={t(mois.prises <= 1 ? 'progres.mois.prise' : 'progres.mois.prises')}
                 />
                 <View style={[styles.filetVertical, { backgroundColor: theme.bordure }]} />
                 <Chiffre
                   valeur={nombreEntier(mois.defis_releves)}
-                  libelle={t(mois.defis_releves === 1 ? 'progres.mois.defi' : 'progres.mois.defis')}
+                  libelle={t(mois.defis_releves <= 1 ? 'progres.mois.defi' : 'progres.mois.defis')}
                 />
               </>
             )}
