@@ -2129,11 +2129,13 @@ photo tombe du ciel.
 - **Moteur** : les mots datés de Whisper n'ont pas de ponctuation ; les mesures qui ont besoin des
   phrases lisent maintenant le texte ponctué, et une hésitation au milieu d'une phrase compte.
 - **En ligne** : migrations `20261112010000_retour_des_parties` et `20261112020000_mon_journal`.
-  **Pas encore en ligne** : le serveur. Le refus de Fly (« trial has ended ») venait du mauvais
-  compte : la connexion du 2026-11-12 est tombée sur le compte Fly de la Gmail, vide, alors que
-  `leq-serveur` appartient à `rochapetoh@hotmail.com` (toutes les versions déployées le disent).
-  Aucune carte à ajouter : il faut se reconnecter avec la hotmail, puis déployer. Le serveur actuel
-  tourne ; l'application retombe sur le conseil écrit tant que `/ville/retour` manque.
+  **Serveur déployé le 2026-11-14** (v81, depuis une copie propre à `d69405e`). Le refus de Fly
+  (« trial has ended ») venait du mauvais compte : la connexion du 2026-11-12 était tombée sur le
+  compte Fly de la Gmail, vide ; `leq-serveur` appartient à `rochapetoh@hotmail.com`. Vérifié :
+  les six pages répondent 200, `POST /ville/retour` répond 401 sans jeton, et une prise réelle
+  (43 s, voix du Mac, hésitations) passe tout le chemin avec `verif-bout-en-bout.mjs` : retour
+  disponible en 13 s, retour écrit par gpt-4.1 avec deux forces, deux points à reprendre cités mot
+  pour mot, et un levier.
 - **Marché sur le simulateur** : La Ville (préchauffe, éditeur, carte), une scène silencieuse
   jusqu'au résultat, Progrès, le journal, la partie rouverte avec « À revoir », Moi. Le retour
   écrit n'a pas encore été produit par le vrai modèle.
