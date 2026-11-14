@@ -15,6 +15,11 @@ export const TableauSchema = z.object({
     prises: z.number().int().min(0),
     personnes: z.number().int().min(0),
     defis_valides: z.number().int().min(0),
+    /**
+     * The scenes of La Ville played since Monday (migration 20261114120000). Absent from a
+     * database that has not had it yet: the home then leaves the tile out rather than show 0.
+     */
+    parties: z.number().int().min(0).optional(),
     comptes: z.number().int().min(0),
   }),
   etat: z.object({

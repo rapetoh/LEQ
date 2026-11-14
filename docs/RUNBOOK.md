@@ -295,7 +295,12 @@ on.** The schema survives either way; that data does not.
 ## Answering a request for a copy of someone's data
 
 G3 says out loud « Tu recevras une copie de tes données par e-mail », and the request lands in
-`demandes_export`, which the admin space lists. This produces the copy:
+`demandes_export`, which the admin space lists. Since 2026-11-14 the copy comes out of the admin:
+« Télécharger la copie » on the request downloads the JSON file (`copie_donnees()`, admin only),
+Rebecca sends it to the address of the request, then marks it handled. A second tap on the phone
+makes a second request: the page shows one row per person, and marking it handled closes them all.
+
+The script below produces the same file from a terminal, section for section:
 
 ```
 SUPABASE_PROJECT_REF=<ref> SUPABASE_DB_PASSWORD=<mdp> \
@@ -303,8 +308,9 @@ SUPABASE_PROJECT_REF=<ref> SUPABASE_DB_PASSWORD=<mdp> \
 ```
 
 It writes one JSON file and prints where, and it changes nothing: in particular it does not mark
-the request handled, because that happens once the copy has actually been sent. Sixteen sections,
-from the profile to the debates, each one every row of that table belonging to that person.
+the request handled, because that happens once the copy has actually been sent. Eighteen sections,
+from the profile to the payments, each one every row of that table belonging to that person (the
+scenes of La Ville and the payments were added on 2026-11-14; the copy had been missing them).
 
 What it deliberately leaves out: no audio, because there is none to give back; the other person's
 identifier and the invitation token of a duel, because the first is theirs and the second would

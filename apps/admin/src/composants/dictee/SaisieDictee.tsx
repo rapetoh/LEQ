@@ -20,6 +20,8 @@ export function SaisieDictee<R>({
   envoyer,
   onResultat,
   attente = t.attente,
+  erreur = t.erreur,
+  sansMots = false,
 }: {
   intro: string
   exemple: string
@@ -28,6 +30,10 @@ export function SaisieDictee<R>({
   onResultat: (resultat: R) => void
   /** How long the answer may take, when the page knows it takes longer than usual. */
   attente?: string
+  /** What a failure says, when the page asks for one thing rather than for proposals. */
+  erreur?: string
+  /** True when the request stands without her words (a choice she made beside them). */
+  sansMots?: boolean
 }) {
   const id = useId()
   const micro = useEnregistreur()
@@ -36,7 +42,7 @@ export function SaisieDictee<R>({
     mutationFn: () => envoyer({ audio: micro.audio, texte }),
     onSuccess: onResultat,
   })
-  const pret = micro.audio !== null || texte.trim() !== ''
+  const pret = sansMots || micro.audio !== null || texte.trim() !== ''
 
   return (
     <div className={styles.saisie}>
@@ -94,7 +100,7 @@ export function SaisieDictee<R>({
 
       {dictee.isError ? (
         <p className="erreur-champ" role="alert">
-          {t.erreur}
+          {erreur}
         </p>
       ) : null}
 
@@ -115,6 +121,7 @@ export function SaisieDictee<R>({
 
 /** What she said, as heard, folded: she opens it when a draft surprises her. */
 export function Transcription({ texte }: { texte: string }) {
+  if (texte.trim() === '') return null
   return (
     <details className={styles.transcription}>
       <summary>{t.ceQueTuAsDit}</summary>

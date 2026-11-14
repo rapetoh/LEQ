@@ -1,0 +1,84 @@
+/* Room between the title and its line, as on the other pages. */
+.intro {
+  margin-top: 6px;
+}
+
+/* The tiers side by side, each with what it gives, so they read as a comparison. */
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.formule {
+  padding: 16px 20px 4px;
+}
+
+.formuleInactive {
+  opacity: 0.65;
+}
+
+.tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--ligne);
+}
+
+.nomLigne {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.nom {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--bleu-nuit);
+}
+
+.badgeInactive {
+  padding: 1px 8px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  background: var(--surface-2);
+  color: var(--texte-3);
+  border: 1px solid var(--ligne);
+}
+
+.droits {
+  margin: 0;
+}
+
+.droit {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ligne);
+  font-size: 14px;
+}
+
+.droit:last-child {
+  border-bottom: 0;
+}
+
+.droit dt {
+  color: var(--texte-2);
+}
+
+.droit dd {
+  margin: 0;
+  font-weight: 700;
+  color: var(--texte);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

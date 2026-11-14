@@ -1,0 +1,236 @@
+/* A list of rows that each stand for one thing (a reward, an exchange, a person, a request):
+   what it is on the left, its state and what to do with it on the right. The left can carry a
+   picture, an initial or a date, so each row is told apart before its text is read. On a phone
+   the state and the buttons go under the text, aligned with it. */
+
+.liste {
+  overflow: hidden;
+}
+
+/* One line about the whole list, above it. */
+.note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: var(--texte-2);
+  font-size: 13px;
+}
+
+.note::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--or);
+}
+
+.ligne {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--ligne);
+}
+
+.ligne:last-child {
+  border-bottom: 0;
+}
+
+/* A row that is off (hidden from the app, suspended, done): its text steps back, its buttons
+   stay readable. */
+.eteinte .corps,
+.eteinte .vignette,
+.eteinte .date {
+  opacity: 0.55;
+}
+
+.vignette {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bleu-clair);
+  color: var(--bleu);
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.vignette img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ronde {
+  border-radius: 50%;
+}
+
+.calme {
+  background: var(--surface-2);
+  color: var(--texte-3);
+  border: 1px solid var(--ligne);
+}
+
+/* A date, read like a calendar leaf: the day, the month under it. */
+.date {
+  flex: none;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  border: 1px solid var(--ligne);
+  background: var(--surface-2);
+}
+
+.dateJour {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--bleu-nuit);
+}
+
+.dateMois {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--texte-3);
+}
+
+.corps {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.titre {
+  display: block;
+  font-weight: 700;
+  color: var(--bleu-nuit);
+  overflow-wrap: anywhere;
+}
+
+.texte {
+  margin-top: 2px;
+  color: var(--texte-2);
+  font-size: 13px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.meta {
+  margin-top: 3px;
+  color: var(--texte-3);
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+
+.lien {
+  color: var(--bleu);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lien:hover {
+  text-decoration: underline;
+}
+
+.cote {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pastilles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pastille,
+.pastilleSucces,
+.pastilleCalme {
+  padding: 2px 9px;
+  border-radius: 100px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pastille {
+  background: var(--or-clair);
+  color: #7c3a06;
+}
+
+.pastilleSucces {
+  background: var(--succes-fond);
+  color: var(--succes);
+}
+
+.pastilleCalme {
+  background: var(--surface-2);
+  color: var(--texte-3);
+  border: 1px solid var(--ligne);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (max-width: 640px) {
+  .ligne {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 10px 12px;
+    padding: 14px 16px;
+  }
+
+  .corps {
+    flex: 1 1 0;
+  }
+
+  /* One button alone stays beside the text. */
+  .cote {
+    align-self: center;
+  }
+
+  /* A state and a button, or two buttons: under the text, across the row. */
+  .cote:has(.pastilles):has(.actions),
+  .cote:has(.actions > :nth-child(2)) {
+    flex-basis: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .ligne:has(> .vignette) > .cote:has(.pastilles):has(.actions) {
+    padding-left: 56px;
+  }
+
+  .ligne:has(> .date) > .cote:has(.pastilles):has(.actions) {
+    padding-left: 60px;
+  }
+
+  .cote:has(.actions > :nth-child(2)) {
+    padding-left: 0 !important;
+  }
+
+  .cote:has(.actions > :nth-child(2)) .actions {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+  }
+
+  .cote:has(.actions > :nth-child(2)) .actions > * {
+    flex: 1 1 auto;
+  }
+}

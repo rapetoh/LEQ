@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
@@ -110,9 +110,9 @@ const reponse = (accroche: string): ReponseDicteeScene => ({
   corrections: [{ chemin: 'etapes.0.consigne', raison: 'plus court' }],
 })
 
-function rendre() {
+function rendre(activites: Activite[] = [ACTIVITE]) {
   vi.mocked(services.chargerLieux).mockResolvedValue([LIEU])
-  vi.mocked(services.chargerActivites).mockResolvedValue([ACTIVITE])
+  vi.mocked(services.chargerActivites).mockResolvedValue(activites)
   vi.mocked(services.chargerPersonnages).mockResolvedValue([MAMADOU])
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
   const session = { user: { id: '00000000-0000-4000-8000-0000000000aa' } } as Session
@@ -146,7 +146,8 @@ describe('Creer', () => {
     expect(screen.getByRole('img', { name: 'Aperçu du décor' })).toBeInTheDocument()
     expect(screen.getAllByText('Mamadou', { selector: 'dd' })).toHaveLength(2)
     expect(screen.getByText('Obtiens le vélo pour 150 €.')).toBeInTheDocument()
-    expect(screen.getByText(/Corrigé à la relecture/)).toBeInTheDocument()
+    // The second reading corrects silently: Rebecca reads the result, not its history.
+    expect(screen.queryByText(/relecture/)).toBeNull()
     expect(screen.getByText('Mamadou cède-t-il à 150 € ?')).toBeInTheDocument()
   })
 
@@ -154,7 +155,7 @@ describe('Creer', () => {
     vi.mocked(services.dicterScene)
       .mockResolvedValueOnce(reponse('Mamadou vend un vélo trop cher.'))
       .mockResolvedValueOnce(reponse('Mamadou ne veut pas baisser son prix.'))
-    vi.mocked(services.publierScene).mockResolvedValue({} as never)
+    vi.mocked(services.publierScene).mockResolvedValue({ id: 's9' } as never)
     rendre()
     await userEvent.type(await screen.findByRole('textbox'), 'Un vélo.')
     await userEvent.click(screen.getByRole('button', { name: 'Préparer la scène' }))
@@ -175,7 +176,39 @@ describe('Creer', () => {
         creePar: '00000000-0000-4000-8000-0000000000aa',
       }),
     )
-    expect(await screen.findByText(/est publiée/)).toBeInTheDocument()
+    expect(await screen.findByText(/Le vélo de Mamadou.*est en ligne/)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Voir la scène' })).toHaveAttribute(
+      'href',
+      '/ville/scenes?scene=s9',
+    )
+  })
+
+  it('rewrites the draft for another activity with no words, and asks before starting over', async () => {
+    const PLAIDER: Activite = {
+      ...ACTIVITE,
+      id: '00000000-0000-4000-8000-000000000002',
+      cle: 'plaider',
+      titre: 'Plaider',
+    }
+    vi.mocked(services.chargerActivites).mockResolvedValue([ACTIVITE, PLAIDER])
+    vi.mocked(services.dicterScene).mockResolvedValue(reponse('Mamadou vend un vélo trop cher.'))
+    rendre([ACTIVITE, PLAIDER])
+    await userEvent.type(await screen.findByRole('textbox'), 'Un vélo.')
+    await userEvent.click(screen.getByRole('button', { name: 'Préparer la scène' }))
+    await screen.findByRole('heading', { name: 'Le vélo de Mamadou' })
+
+    const miseAJour = screen.getByRole('button', { name: 'Mettre à jour la scène' })
+    expect(miseAJour).toBeDisabled()
+    await userEvent.selectOptions(screen.getByLabelText('Activité'), 'plaider')
+    expect(miseAJour).toBeEnabled()
+    await userEvent.click(miseAJour)
+    await waitFor(() => expect(services.dicterScene).toHaveBeenCalledTimes(2))
+    expect(vi.mocked(services.dicterScene).mock.calls[1]![1].activite).toBe('plaider')
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Recommencer' }))
+    const dialogue = screen.getByRole('dialog')
+    await userEvent.click(within(dialogue).getByRole('button', { name: 'Garder la scène' }))
+    expect(screen.getByRole('heading', { name: 'Le vélo de Mamadou' })).toBeInTheDocument()
   })
 
   it('keeps « Publier » off while the opening is longer than the phone shows', async () => {

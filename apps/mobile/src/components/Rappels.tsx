@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useEffect } from 'react'
 import { AppState } from 'react-native'
 
-import { useConfiguration } from '@/services/configuration'
+import { useConfiguration, useDrapeaux } from '@/services/configuration'
 import { useSerie } from '@/services/progres'
 import { appliquerRappels } from '@/services/rappels'
 import { supabase, useSession } from '@/services/supabase'
@@ -17,6 +17,7 @@ export const CLE_REGLAGES_RAPPELS = ['profil_rappels'] as const
 export function Rappels() {
   const { session } = useSession()
   const configuration = useConfiguration()
+  const drapeaux = useDrapeaux()
   const serie = useSerie()
   const reglages = useQuery({
     queryKey: CLE_REGLAGES_RAPPELS,
@@ -35,9 +36,13 @@ export function Rappels() {
   const profil = reglages.data
   const heureAlerte = configuration.data?.heure_alerte_serie
   const valideeAujourdhui = serie.data?.validee_aujourdhui
+  // The flags decide the wording; while they are still unknown nothing is scheduled, so the
+  // défi's text is never put on a phone where La Ville is on. Failed, they count as off.
+  const ville = drapeaux.data ? drapeaux.data.ville : drapeaux.isError ? false : undefined
 
   useEffect(() => {
     if (!profil || heureAlerte === undefined || valideeAujourdhui === undefined) return
+    if (ville === undefined) return
     const appliquer = () =>
       void appliquerRappels({
         notif_rappel: profil.notif_rappel,
@@ -45,6 +50,7 @@ export function Rappels() {
         notif_serie: profil.notif_serie,
         heure_alerte_serie: heureAlerte,
         validee_aujourdhui: valideeAujourdhui,
+        ville,
       })
     appliquer()
     const abonnement = AppState.addEventListener('change', (etat) => {
@@ -56,7 +62,7 @@ export function Rappels() {
     return () => abonnement.remove()
     // serie.refetch is stable enough for this purpose; the deps that matter are the values.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [profil, heureAlerte, valideeAujourdhui])
+  }, [profil, heureAlerte, valideeAujourdhui, ville])
 
   return null
 }

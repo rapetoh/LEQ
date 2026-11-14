@@ -14,7 +14,7 @@ import { Titre } from '@/components/ui/Titre'
 import { Icone } from '@/components/ui/Icone'
 import { useSuiviPrise } from '@/hooks/useSuiviPrise'
 import { t } from '@/i18n/fr'
-import { useDemarrage } from '@/services/configuration'
+import { useDemarrage, useDrapeaux } from '@/services/configuration'
 import { activerNotifications } from '@/services/notifications'
 import { CLE_CARTE, CLE_ETAPE_DU_JOUR } from '@/services/parcours'
 import { invaliderProgres, useSerie } from '@/services/progres'
@@ -49,6 +49,7 @@ export function EcranAnalyse({ id, suite }: { id: string | null; suite: 'profil'
   const { marquerAccueilTermine } = useDemarrage()
   const suivi = useSuiviPrise(id)
   const serie = useSerie()
+  const drapeaux = useDrapeaux()
   const [erreurLecture, setErreurLecture] = useState(false)
 
   useEffect(() => {
@@ -100,7 +101,8 @@ export function EcranAnalyse({ id, suite }: { id: string | null; suite: 'profil'
     if (suivi.aEchoue) {
       echec = 'telephone'
       titre = t('analyse.echecTitre')
-      corps = t('analyse.echecCorps')
+      // With La Ville there is no défi of the day; the streak is said once, on the card below.
+      corps = t(drapeaux.data?.ville === true ? 'analyse.echecCorpsVille' : 'analyse.echecCorps')
     } else if (suivi.horsLigne || suivi.entree.etat === 'en_attente_reseau') {
       titre = t('analyse.attenteReseau')
       corps = t('analyse.attenteReseauDetail')

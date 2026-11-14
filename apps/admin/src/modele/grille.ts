@@ -207,6 +207,25 @@ export function validerCritere(
   }
 }
 
+/**
+ * The key of a new criterion, written from its name and free in its version. It names the
+ * sub-score in every feedback; nobody writing a criterion needs to see it, as for the défis.
+ */
+export function cleCritereLibre(nom: string, prises: readonly string[]): string {
+  const base = nom
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_+|_+$/g, '')
+    .slice(0, 50)
+  const propre = /^[a-z]/.test(base) ? base : `critere${base === '' ? '' : `_${base}`}`
+  if (!prises.includes(propre)) return propre
+  let n = 2
+  while (prises.includes(`${propre}_${n}`)) n += 1
+  return `${propre}_${n}`
+}
+
 /** The measure paths offered by the select; a per-word crutch count is typed by hand. */
 export const PREFIXE_PAR_TYPE = 'mots_bequilles.par_type.'
 export function estCheminConnu(chemin: string): boolean {

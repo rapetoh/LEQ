@@ -30,6 +30,7 @@ export type SaisieRecompense = {
   actif: boolean
 }
 
+/** A reward Rebecca writes herself: hers from the start, so never marked provisional. */
 export function saisieRecompenseVierge(ordre: number): SaisieRecompense {
   return {
     cle: '',
@@ -42,7 +43,7 @@ export function saisieRecompenseVierge(ordre: number): SaisieRecompense {
     plafond_par_mois: '',
     echangeable: true,
     image_chemin: null,
-    provisoire: true,
+    provisoire: false,
     actif: true,
   }
 }

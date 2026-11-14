@@ -8,6 +8,13 @@ import {
   type AtelierEditable,
   type NouvelleAnnonce,
 } from '@leq/domaine'
+import {
+  ReponseDicteeAnnonceSchema,
+  ReponseDicteeAtelierSchema,
+  type ReponseDicteeAnnonce,
+  type ReponseDicteeAtelier,
+} from '@leq/domaine'
+import { demanderAssistant, type EntreeAssistant } from './assistant'
 import { supabase } from './supabase'
 
 export const cleRequeteAteliers = ['ateliers'] as const
@@ -82,4 +89,14 @@ export async function publierAnnonce(annonce: NouvelleAnnonce): Promise<string> 
   })
   if (error) throw new ErreurAnnonce(lireRefusAnnonce(error.message), error.message)
   return z.uuid().parse(data)
+}
+
+/** What she wants to announce, as a title and a message to correct before sending. */
+export function dicterAnnonce(entree: EntreeAssistant): Promise<ReponseDicteeAnnonce> {
+  return demanderAssistant('annonce', entree, ReponseDicteeAnnonceSchema)
+}
+
+/** A workshop as she describes it, as the sheet to correct before saving. */
+export function dicterAtelier(entree: EntreeAssistant): Promise<ReponseDicteeAtelier> {
+  return demanderAssistant('atelier', entree, ReponseDicteeAtelierSchema)
 }

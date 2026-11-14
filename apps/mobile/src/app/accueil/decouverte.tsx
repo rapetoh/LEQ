@@ -9,6 +9,7 @@ import { Bouton } from '@/components/ui/Bouton'
 import { Titre } from '@/components/ui/Titre'
 import { t, type CleTexte } from '@/i18n/fr'
 import { useBarreEtatClaire } from '@/components/BarreEtat'
+import { useDrapeaux } from '@/services/configuration'
 import { useTheme } from '@/theme/ThemeProvider'
 import { espaces, rayons, typographie } from '@/theme/tokens'
 
@@ -18,21 +19,58 @@ import { espaces, rayons, typographie } from '@/theme/tokens'
 //
 // One idea per screen, in the order someone meets them: the challenge of the day, the feedback,
 // the Arena. Skippable, because the person who already knows should not be made to read it.
+// With the flag « ville » the défis are gone (Rebecca, 2026-10-24) and the first screen shows the
+// city in their place. The flags are known here: the startup gate opens the anonymous session
+// before any screen, and the flags are fetched with the configuration while A1 is shown. Not
+// there yet, or failed, they count as off, as on every other screen, so this screen and the tabs
+// the person then finds always agree.
 
-const ECRANS: { titre: CleTexte; corps: CleTexte; visage: VisageBulle }[] = [
-  { titre: 'decouverte.defi', corps: 'decouverte.defiCorps', visage: 'parle' },
-  { titre: 'decouverte.retour', corps: 'decouverte.retourCorps', visage: 'attend' },
-  { titre: 'decouverte.arene', corps: 'decouverte.areneCorps', visage: 'sourit' },
-]
+type Ecran = { titre: CleTexte; corps: CleTexte; visage: VisageBulle }
+
+const PREMIER: Ecran = { titre: 'decouverte.defi', corps: 'decouverte.defiCorps', visage: 'parle' }
+const PREMIER_VILLE: Ecran = {
+  titre: 'decouverte.ville',
+  corps: 'decouverte.villeCorps',
+  visage: 'parle',
+}
+const RETOUR: Ecran = {
+  titre: 'decouverte.retour',
+  corps: 'decouverte.retourCorps',
+  visage: 'attend',
+}
+
+/**
+ * The Arena's screen promises only what is on: the week's subject with « arene », the duel and
+ * the debate with theirs. With none of the three the tab is not there, and neither is the screen.
+ */
+function ecranArene(d: { arene?: boolean; duels?: boolean; face_a_face?: boolean }): Ecran | null {
+  const corps: CleTexte | null = d.arene
+    ? 'decouverte.areneCorps'
+    : d.duels && d.face_a_face
+      ? 'decouverte.areneCorpsDuelDebat'
+      : d.duels
+        ? 'decouverte.areneCorpsDuel'
+        : d.face_a_face
+          ? 'decouverte.areneCorpsDebat'
+          : null
+  return corps ? { titre: 'decouverte.arene', corps, visage: 'sourit' } : null
+}
 
 export default function Decouverte() {
   const theme = useTheme()
   useBarreEtatClaire()
   const router = useRouter()
   const insets = useSafeAreaInsets()
+  const drapeaux = useDrapeaux()
+  const arene = ecranArene(drapeaux.data ?? {})
+  const ecrans = [
+    drapeaux.data?.ville === true ? PREMIER_VILLE : PREMIER,
+    RETOUR,
+    ...(arene ? [arene] : []),
+  ]
   const [index, setIndex] = useState(0)
-  const ecran = ECRANS[index]!
-  const dernier = index === ECRANS.length - 1
+  const ecran = ecrans[index]!
+  const dernier = index === ecrans.length - 1
 
   const suite = () => {
     if (dernier) router.replace('/accueil/micro')
@@ -80,10 +118,10 @@ export default function Decouverte() {
           accessibilityRole="progressbar"
           accessibilityLabel={t('decouverte.etape', {
             numero: String(index + 1),
-            total: String(ECRANS.length),
+            total: String(ecrans.length),
           })}
         >
-          {ECRANS.map((_, i) => (
+          {ecrans.map((_, i) => (
             <View
               key={i}
               style={[

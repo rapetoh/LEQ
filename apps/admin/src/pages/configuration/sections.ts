@@ -20,6 +20,7 @@ export type Section = (typeof SECTIONS)[number]
 const CLES_PAR_SECTION: Record<Exclude<Section, 'autres'>, readonly string[]> = {
   points: [
     'points_par_defi',
+    'points_par_partie_ville',
     'points_par_vote',
     'points_podium_arene_1',
     'points_podium_arene_2',
@@ -77,6 +78,20 @@ export const AFFICHAGE: Readonly<
   // A document, not a value: written over several paragraphs, read across the whole row.
   reglement_concours: { long: true },
 }
+
+/**
+ * Settings that only drive the défis: the path, its steps and their takes. Rebecca took the défis
+ * out of the app when La Ville came (2026-10-24), so with the switch « ville » on they change
+ * nothing a person can see, and the page does not offer them. The rows stay in the table and come
+ * back the day the switch goes off.
+ */
+export const CLES_DEFIS: readonly string[] = [
+  'points_par_defi',
+  'essais_max_etape_par_jour',
+  'duree_etape_min_s',
+  'seuil_reussite_defaut',
+  'validation_sans_grille',
+]
 
 /** Settings edited on another page of the space, never listed here. */
 export const CLES_AILLEURS: readonly string[] = [

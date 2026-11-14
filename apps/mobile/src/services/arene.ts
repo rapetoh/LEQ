@@ -24,7 +24,9 @@ import { z } from 'zod'
 
 import { t, type CleTexte } from '@/i18n/fr'
 
+import { useDrapeaux } from './configuration'
 import { supabase, useSession } from './supabase'
+import { useMaVille } from './ville/donnees'
 
 export type { PaireAVoter, RefusArene, SujetArene, Duel, DuelVue, ClassementArene, PrisePublique }
 
@@ -226,6 +228,19 @@ export const useClassement = () => useRequete(CLE_CLASSEMENT, () => chargerClass
 export const useDernierSujetClos = () => useRequete(CLE_DERNIER_CLOS, chargerDernierSujetClos)
 
 /** C8: a closed week, its wording and its ranking read together. */
+/**
+ * The line under « Pas de sujet cette semaine. », on the tab and at the end of the votes. It
+ * points to what can be done today instead: the défi of the day, or with La Ville the scene of
+ * the day. Without one (every scene won), there is nothing to add and the title stands alone.
+ */
+export function useCorpsSansSujet(): string | null {
+  const drapeaux = useDrapeaux()
+  const ville = drapeaux.data?.ville === true
+  const maVille = useMaVille(ville)
+  if (!ville) return t('arene.aucunSujetCorps')
+  return maVille.data?.affaire_du_jour ? t('arene.aucunSujetCorpsVille') : null
+}
+
 export function usePodium(sujetId: string) {
   return useRequete([...CLE_PODIUM, sujetId], async () => {
     const [sujet, classement] = await Promise.all([

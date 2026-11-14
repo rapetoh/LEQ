@@ -110,12 +110,13 @@ export async function chargerMaVille(): Promise<MaVille> {
   return MaVilleSchema.parse(data)
 }
 
-export function useMaVille(): UseQueryResult<MaVille> {
+/** `actif` false: nothing is asked of the server (a screen that needs the city only with its flag). */
+export function useMaVille(actif = true): UseQueryResult<MaVille> {
   const { pret, session } = useSession()
   return useQuery({
     queryKey: CLE_VILLE,
     queryFn: chargerMaVille,
-    enabled: pret && session !== null,
+    enabled: actif && pret && session !== null,
     staleTime: 15_000,
   })
 }
@@ -482,7 +483,11 @@ export async function voixDirecte(personnage: string, texte: string): Promise<st
 }
 
 /** The address of a character's written line, spoken (made the first time anyone needs it). */
-export async function voixDeLigne(personnage: string, texte: string, ton?: string): Promise<string> {
+export async function voixDeLigne(
+  personnage: string,
+  texte: string,
+  ton?: string,
+): Promise<string> {
   const r = await poster<{ url: string }>(
     '/ville/voix',
     { personnage, texte, ...(ton ? { ton } : {}) },

@@ -64,6 +64,10 @@ describe('validerRecompense', () => {
       })
   })
 
+  it('starts a new reward as her own, never provisional', () => {
+    expect(saisieRecompenseVierge(1).provisoire).toBe(false)
+  })
+
   it('gives the next order in the shop', () => {
     expect(prochainOrdreRecompense([])).toBe(1)
     expect(prochainOrdreRecompense([{ ordre: 4 } as Recompense, { ordre: 2 } as Recompense])).toBe(

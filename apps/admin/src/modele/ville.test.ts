@@ -4,7 +4,9 @@ import {
   commandeDecor,
   commandePortrait,
   etatScene,
+  etatsPresents,
   filtrerScenes,
+  grouperScenes,
   partagerDepassements,
   saisieDepuisScene,
   validerLieu,
@@ -125,6 +127,53 @@ describe('the list of scenes', () => {
     expect(ids({ lieu: 'marche', activite: '', recherche: '' })).toEqual(['s1', 's3'])
     expect(ids({ lieu: '', activite: 'plaider', recherche: '' })).toEqual(['s2'])
     expect(ids({ lieu: '', activite: '', recherche: 'VELO mamadou' })).toEqual(['s1'])
+  })
+
+  it('filters by state, and lists the states present once each', () => {
+    const activites = [activite('a1', 'marchander', 'marche')]
+    const scenes = [
+      scene('s1', 'Le vélo', 'a1'),
+      { ...scene('s2', 'Les tomates', 'a1'), origine: 'rebecca' as const, provisoire: false },
+    ]
+    expect(etatsPresents(scenes)).toEqual(['provisoire', 'rebecca'])
+    expect(etatsPresents([scenes[0]!])).toEqual(['provisoire'])
+    const lus = filtrerScenes(scenes, activites, {
+      lieu: '',
+      activite: '',
+      recherche: '',
+      etat: 'rebecca',
+    })
+    expect(lus.map((s) => s.id)).toEqual(['s2'])
+  })
+
+  it('groups sorted scenes by place, then by activity', () => {
+    const activites = [
+      activite('a1', 'marchander', 'marche'),
+      activite('a2', 'criee', 'marche'),
+      activite('a3', 'plaider', 'tribunal'),
+    ]
+    const lieux = [
+      { cle: 'marche', nom: 'Marché' },
+      { cle: 'tribunal', nom: 'Tribunal' },
+    ] as unknown as Parameters<typeof grouperScenes>[2]
+    const groupes = grouperScenes(
+      [
+        scene('s1', 'Le vélo', 'a1'),
+        scene('s2', 'Les tomates', 'a1'),
+        scene('s3', 'La criée', 'a2'),
+        scene('s4', "L'affaire du coq", 'a3'),
+      ],
+      activites,
+      lieux,
+    )
+    expect(groupes.map((g) => [g.lieu?.nom, g.total])).toEqual([
+      ['Marché', 3],
+      ['Tribunal', 1],
+    ])
+    expect(groupes[0]!.activites.map((a) => [a.cle, a.scenes.length])).toEqual([
+      ['marchander', 2],
+      ['criee', 1],
+    ])
   })
 })
 

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import {
+  consignesGrille,
   calibrer,
   problemesBandes,
   problemesCalibrage,
@@ -194,6 +195,22 @@ describe('proposerGrille', () => {
     expect(problemes).toEqual([])
     expect(proposition?.criteres).toHaveLength(6)
     expect(envoyes[1]).toMatch(/première bande doit avoir min null/)
+  })
+
+  it('writes for the Arena and the duels once La Ville has taken the défis out', () => {
+    const consigne = consignesGrille({
+      consignes: '',
+      actuelle: null,
+      defis: [],
+      ville: true,
+      sujets: ['Faut-il interdire les téléphones à table ?'],
+      motsBequilles: ['euh'],
+      reperes: {},
+    })
+    expect(consigne).toContain("c'est sa note qui départage un duel")
+    expect(consigne).toContain('« Faut-il interdire les téléphones à table ? »')
+    expect(consigne).toContain("en réponse à un même sujet de l'Arène")
+    expect(consigne).not.toMatch(/(^|\P{L})défis?(\P{L}|$)|étape|parcours/u)
   })
 
   it('returns nothing rather than a grid the editor would refuse', async () => {

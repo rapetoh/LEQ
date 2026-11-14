@@ -69,7 +69,10 @@ export function validerAtelier(
 ): { ok: true; valeur: AtelierEditable } | { ok: false; erreurs: Record<string, string> } {
   const erreurs: Record<string, string> = {}
   if (s.titre.trim() === '') erreurs.titre = fr.banques.erreurs.requis
-  if (s.lieu.trim() === '') erreurs.lieu = fr.banques.erreurs.requis
+  // Online, the app writes « En ligne » where a city would be and never reads the place: the
+  // field is not asked, and the row keeps the words the app shows.
+  const lieu = s.en_ligne ? s.lieu.trim() || fr.ateliers.enLigne : s.lieu.trim()
+  if (lieu === '') erreurs.lieu = fr.banques.erreurs.requis
   const date = s.date_debut ? new Date(s.date_debut) : null
   if (!date || !Number.isFinite(date.getTime())) erreurs.date_debut = fr.banques.erreurs.requis
   const places = s.places.trim() === '' ? null : Number(s.places)
@@ -80,7 +83,7 @@ export function validerAtelier(
     titre: s.titre.trim(),
     sous_titre: s.sous_titre.trim() || null,
     description: s.description.trim() || null,
-    lieu: s.lieu.trim(),
+    lieu,
     en_ligne: s.en_ligne,
     region: s.en_ligne || s.region === '' ? null : s.region,
     date_debut: date.toISOString(),

@@ -268,6 +268,25 @@ game. « Scènes », « Lieux » and « Personnages » edit the texts, the openi
 a character's dialog shows its portrait. Not built yet: playing the draft with the microphone, the
 phone screens beside it, and a new place drawn from `lieuKit`.
 
+Reviewed on 2026-11-14, so that nothing in the group is manual-only and nothing is said twice:
+
+- « Scènes » lists the scenes under their place, then their activity, each said once; a scene
+  opens (`?scene=`) the way the creator shows a draft, beside its decor, and is corrected by voice
+  (the same `scene` operation, its activity kept) or by hand (« Modifier les textes », applied to
+  the draft), and written only by « Enregistrer ». Saving a provisional scene validates it, so one
+  that needs nothing reads « Valider la scène ». « À relire » is said once, in the count
+  (« 529 scènes à relire »); a badge only tells scenes apart when their states differ.
+- The creator no longer shows the second reading's corrections: Rebecca never saw the text before
+  them, and « Corrigé à la relecture » under seven blocks of one draft was the machine narrating its
+  work. Its alerts and questions stay. Changing the activity alone now rewrites the draft (the
+  operation accepts no words when the activity changed); « Recommencer » asks first.
+- « Lieux » and « Personnages » take her words too: the operations `lieu` and `personnage`
+  (`apps/serveur/src/ville/fiches.ts`, gpt-4.1) return the record with her change made and the
+  rest as it was, into the dialog's fields, and quote what they could not use; nothing is written
+  before « Enregistrer ». A voice is heard before it is chosen (« Écouter », operation `ecoute`, a
+  line in that voice). The voice itself is never set by words, since a description of a timbre is
+  not one of the provider's voices.
+
 ## Failure states
 
 Every one is a screen, written from the person's side:
@@ -282,6 +301,19 @@ Every one is a screen, written from the person's side:
 | A call, the app sent away | The step stops, nothing is counted, « Reprendre » starts it again                                          |
 | Nothing heard             | Not counted, with the microphone check                                                                     |
 | The 3D page fails to load | The place list without the map, same actions                                                               |
+
+## Outside the city (2026-11-14)
+
+With the flag on, no screen a person can reach speaks of défis any more; with it off, every screen
+reads as before. The first discovery screen presents the city (« Une ville où tu prends la
+parole ») in place of « Un défi par jour »; the evening reminder points to the scene of the day and
+both notifications say what keeps the streak, a scene played aloud; a take that failed to send
+says it is kept on the phone and leaves the streak to the card under it; the Arène without a
+subject points to the scene of the day when there is one, and says nothing more otherwise; the
+points page shows `points_par_partie_ville` (now in the configuration contract) instead of the
+défi's rate, and the vote's rate only while the week's subject is open; the tier in « Mon
+compte » no longer lists défis per day; the retour of a first take has no button to the map of
+défis; Moi's invitation is the take of departure instead of « ma prise du jour ».
 
 ## Order of work
 

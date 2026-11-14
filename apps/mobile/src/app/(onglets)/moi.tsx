@@ -10,6 +10,7 @@ import { Icone, type NomMaterial, type NomSF } from '@/components/ui/Icone'
 import { Os } from '@/components/ui/Squelette'
 import { t } from '@/i18n/fr'
 import { useActualisation } from '@/services/actualisation'
+import { useDrapeaux } from '@/services/configuration'
 import { useAvatarUrl } from '@/services/photo'
 import { nomFormule, useFormules } from '@/services/formules'
 import { nombreEntier } from '@/services/nombres'
@@ -41,6 +42,8 @@ export default function Moi() {
   const points = usePoints()
   const profil = useProfil()
   const derniere = useDerniereMesure()
+  // With La Ville there is no take of the day: the card's measures come from the first take.
+  const ville = useDrapeaux().data?.ville === true
   const avatar = useAvatarUrl()
   const { session } = useSession()
   const anonyme = session?.user.is_anonymous === true
@@ -193,10 +196,14 @@ export default function Moi() {
             </Text>
             <Pressable
               accessibilityRole="button"
-              onPress={() => router.replace('/(onglets)/aujourdhui')}
+              onPress={() =>
+                ville ? router.push('/accueil/micro') : router.replace('/(onglets)/aujourdhui')
+              }
               hitSlop={8}
             >
-              <Text style={[styles.lien, { color: theme.lien }]}>{t('moi.identite.premiere')}</Text>
+              <Text style={[styles.lien, { color: theme.lien }]}>
+                {t(ville ? 'moi.identite.premiereVille' : 'moi.identite.premiere')}
+              </Text>
             </Pressable>
           </View>
         </Carte>

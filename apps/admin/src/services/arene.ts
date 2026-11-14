@@ -36,6 +36,24 @@ export async function creerSujet(valeur: SujetAreneEditable): Promise<SujetArene
   return SujetAreneSchema.parse(data)
 }
 
+export const cleRequeteBanqueArene = ['etat_banque_arene'] as const
+
+/**
+ * How long the bank lasts: the new subjects still waiting, and the day the Arena starts reopening
+ * old ones if nothing is added (`etat_banque_arene()`).
+ */
+const EtatBanqueSchema = z.object({
+  a_venir: z.number().int().min(0),
+  premiere_reprise_le: z.string().nullable(),
+})
+export type EtatBanque = z.output<typeof EtatBanqueSchema>
+
+export async function chargerEtatBanque(): Promise<EtatBanque> {
+  const { data, error } = await supabase.rpc('etat_banque_arene')
+  if (error) throw new Error(error.message)
+  return EtatBanqueSchema.parse(data)
+}
+
 export type ModificationSujet = { id: string; valeur: Partial<SujetAreneEditable> }
 
 export async function modifierSujet(modification: ModificationSujet): Promise<void> {

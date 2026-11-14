@@ -23,12 +23,6 @@ import Animated, {
   FadeOut,
   SlideInDown,
   SlideOutDown,
-  useAnimatedStyle,
-  useSharedValue,
-  withDelay,
-  withRepeat,
-  withSequence,
-  withTiming,
 } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
@@ -38,6 +32,7 @@ import { Bouton } from '@/components/ui/Bouton'
 import { Icone } from '@/components/ui/Icone'
 import { FicheLieu, titreDe } from '@/components/ville/FicheLieu'
 import { PageVille, type PageVilleRef } from '@/components/ville/PageVille'
+import { Patience } from '@/components/ville/Patience'
 import { t } from '@/i18n/fr'
 import { nombreEntier } from '@/services/nombres'
 import { useAvatarUrl } from '@/services/photo'
@@ -278,7 +273,7 @@ export default function Ville() {
           style={[StyleSheet.absoluteFill, styles.centre, { backgroundColor: ciel }]}
           pointerEvents="none"
         >
-          <Patience nuit={moment === 'nuit'} />
+          <Patience clair={moment === 'nuit'} />
         </Animated.View>
       ) : null}
 
@@ -444,37 +439,6 @@ export default function Ville() {
   )
 }
 
-/**
- * Three dots breathing on the sky, only when the city takes longer than a glance (a cold start):
- * the wait is shown without a word.
- */
-function Patience({ nuit }: { nuit: boolean }) {
-  return (
-    <Animated.View entering={FadeIn.delay(700).duration(300)} style={styles.patience}>
-      {[0, 1, 2].map((i) => (
-        <Point key={i} delai={i * 180} couleur={nuit ? couleurs.blanc : couleurs.bleuNuit} />
-      ))}
-    </Animated.View>
-  )
-}
-
-function Point({ delai, couleur }: { delai: number; couleur: string }) {
-  const o = useSharedValue(0.25)
-  useEffect(() => {
-    o.set(
-      withDelay(
-        delai,
-        withRepeat(
-          withSequence(withTiming(0.8, { duration: 450 }), withTiming(0.25, { duration: 450 })),
-          -1,
-        ),
-      ),
-    )
-  }, [delai, o])
-  const style = useAnimatedStyle(() => ({ opacity: o.get() }))
-  return <Animated.View style={[styles.point, { backgroundColor: couleur }, style]} />
-}
-
 const OMBRE = {
   shadowColor: '#001636',
   shadowOpacity: 0.18,
@@ -487,8 +451,6 @@ const styles = StyleSheet.create({
   ecran: { flex: 1 },
   centre: { alignItems: 'center', justifyContent: 'center', gap: espaces.m },
   message: { ...typographie.corps, textAlign: 'center' },
-  patience: { flexDirection: 'row', gap: 8 },
-  point: { width: 8, height: 8, borderRadius: 4 },
   liste: { paddingHorizontal: espaces.m, gap: espaces.m },
   ficheListe: { borderRadius: rayons.hero, borderWidth: 1, padding: espaces.m },
   hud: {

@@ -2156,6 +2156,66 @@ photo tombe du ciel.
 - **Build 58 envoyé** (2026-11-12, 20 h 58, archivé à `b90f0f0` depuis une copie de travail
   propre, Organizer) : « Uploaded », sans erreur, `uploadedBuildNumber = 58`. Prochain : 59.
 
+## Les défis quittent l'application, l'admin relu en entier (2026-11-14)
+
+Roch : la carte « défi du jour » de l'accueil doit-elle rester, les pages défis et parcours de
+l'admin ont-elles encore leur place, et l'admin est-il prêt sans qu'il le relise page par page.
+Rebecca avait sorti les défis de l'application le 2026-10-24 ; seuls les onglets avaient suivi.
+Les décisions sont dans `docs/OPEN-INPUTS.md` (2026-11-14).
+
+- **L'accueil, La Ville en ligne** : « La scène du jour » (lieu, genre de scène, « Je me lance »
+  ouvre la scène), « Ta série est validée pour aujourd'hui » quand elle l'est, « Tes points
+  commencent à ta première scène gagnée ». Vu sur le simulateur, le bouton ouvre la bonne scène.
+- **Le reste de l'application, La Ville en ligne** : premier écran de découverte, rappel du soir
+  et alerte de série, échec d'envoi, points, lignes de formule, Arène sans sujet, retour d'une
+  première prise ; l'écran de l'Arène dans la découverte ne promet que ce qui est en ligne.
+- **Une scène s'ouvre en fondu** : un voile bleu nuit et trois points dans la bande au-dessus de
+  la feuille, puis le décor, au lieu d'une bande vide puis d'un décor qui apparaît d'un coup.
+- **L'admin** : Défis, Exercices et Parcours quittent le menu avec La Ville, la Grille rejoint
+  l'Arène. Quatre passes en parallèle, page par page à 1440, 1100, 768 et 390 px : accueil
+  (La Ville comptée, migration `20261114120000`), grille (dictée branchée, défilement horizontal
+  sur téléphone corrigé), sujets, thèses, modération, les quatre pages de La Ville (scènes
+  repliées par lieu, une scène se lit et se corrige à la voix sur sa page, lieux et personnages
+  dictés, voix écoutée avant d'être choisie), configuration, fonctions, formules, et les pages
+  de la section suivante.
+- **Le brouillon de grille**, La Ville en ligne, est écrit pour l'Arène, les duels et la première
+  prise.
+- **Reste à Roch** : le prix (avec La Ville, Gratuit et Complet ne diffèrent que par le
+  face-à-face) ; l'annonce de test « Roch est hyper belle!!! », visible de tous dans « Ses
+  annonces ».
+
+## L'espace de Rebecca : récompenses, échanges, annonces, ateliers, personnes (2026-11-14)
+
+Passe écran par écran de sept pages de l'admin, à 1440, 1100, 768 et 390 px, avec des lignes
+simulées là où la production n'en a pas (aucune écriture pendant les captures).
+
+- **Les annonces ne partaient plus depuis le 2026-10-10.** Le formulaire envoyait `regions: null`,
+  que le contrat refuse : la validation échouait sur un champ absent de l'écran, et le bouton ne
+  faisait rien, sans un mot. `regions: []` (« tout le monde » pour `publier_annonce`), un test
+  (`modele/annonces.test.ts`), et un refus hors champ s'affiche désormais. L'envoi demande une
+  confirmation : une annonce partie ne se retire pas. Le champ « Atelier lié » est retiré :
+  l'application ouvre « Avec Rebecca » sur toute annonce et n'a jamais lu l'atelier. L'image n'est
+  plus dessinée dans la notification, que le push ne porte pas.
+- **Les échanges et les utilisateurs montrent l'adresse** (`comptes_admin()`, migration
+  `20261114113000`) : l'application promet « Rebecca te contacte pour la suite, à l'adresse de ton
+  compte » et l'écran ne la donnait pas. Plus d'identifiant technique à l'écran. « Annuler » et
+  « Annuler » sur la même confirmation : « Garder l'échange » / « Annuler l'échange ».
+- **La copie des données se télécharge depuis l'admin** (`copie_donnees()`, migration
+  `20261114114000`), avec les parties de La Ville et les paiements, qui manquaient aussi au
+  script. Une personne qui a tapé trois fois tient sur une ligne.
+- **Rebecca dicte** l'annonce, l'atelier et la récompense (opérations `annonce`, `atelier`,
+  `recompense` de l'assistant, `apps/serveur/src/communaute/dicter.ts`) : le formulaire se
+  remplit, elle corrige et enregistre.
+- Récompenses : la clé technique ne se tape plus (écrite depuis le titre), une récompense créée
+  par Rebecca n'est plus « provisoire », « Provisoire » est dit une fois au-dessus de la liste
+  quand toutes le sont, et La Ville en ligne, le prix se lit contre « Une scène de La Ville
+  gagnée rapporte 25 points » (`points_par_partie_ville`). Ateliers : la région (qui ne filtrait
+  plus rien) et le sous-titre (que l'application n'affiche pas) quittent le formulaire, le jour et
+  l'heure sont deux champs. Listes : une feuille de calendrier, une photo ou une initiale en tête
+  de ligne, l'état et les boutons sous le texte sur téléphone.
+- **À pousser avant le prochain `fly deploy`** : les deux migrations (`supabase db push`).
+  Sans elles l'admin marche, sans adresse ni copie.
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites sont levées sur le projet hébergé pour

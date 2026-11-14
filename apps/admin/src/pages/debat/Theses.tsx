@@ -2,13 +2,14 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useId, useState } from 'react'
 import { TONS_ADVERSAIRE, type These, type TheseEditable } from '@leq/domaine'
 
+import { Avis } from '../../composants/Avis'
 import { Interrupteur } from '../../composants/Interrupteur'
 import { BarreOutils, Echec, Squelette, Vide } from '../../composants/Etats'
 import { DialogueEdition } from '../../composants/DialogueEdition'
 import { useRecherche } from '../../composants/useRecherche'
 import { useNotifier } from '../../composants/toastContext'
 import { fr } from '../../fr'
-import type { Erreurs } from '../../modele/defis'
+import { cleLibre, type Erreurs } from '../../modele/defis'
 import {
   prochainOrdreThese,
   proposeesMaintenant,
@@ -18,8 +19,16 @@ import {
   type SaisieThese,
 } from '../../modele/theses'
 import { chargerTheses, cleRequeteTheses, creerThese, modifierThese } from '../../services/arene'
+import { chargerDrapeaux, cleRequeteDrapeaux } from '../../services/drapeaux'
 import { Champ, Nombre } from '../banques/FormulaireDefi'
 import styles from '../banques/Banques.module.css'
+
+/**
+ * How many active theses the phone loads and lets the person page through, first one first
+ * (`THESES_CHARGEES` in apps/mobile/src/app/face-a-face/index.tsx). It was three, and this page
+ * still marked only the first three as offered after the phone had moved to twelve.
+ */
+const THESES_PROPOSEES = 12
 
 /**
  * The bank of debate theses. Chapter 10: this is what the application offers first, because
@@ -30,8 +39,10 @@ export function Theses() {
   const notifier = useNotifier()
   const clientRequetes = useQueryClient()
   const theses = useQuery({ queryKey: cleRequeteTheses, queryFn: chargerTheses })
+  const drapeaux = useQuery({ queryKey: cleRequeteDrapeaux, queryFn: chargerDrapeaux })
+  const horsLigne = drapeaux.data?.find((d) => d.cle === 'face_a_face')?.actif === false
   const [edition, setEdition] = useState<string | null>(null)
-  const filtre = useRecherche(theses.data, (t) => [t.texte, t.cle, t.ton_suggere])
+  const filtre = useRecherche(theses.data, (t) => [t.texte, fr.theses.tons[t.ton_suggere]])
 
   const invalider = () => clientRequetes.invalidateQueries({ queryKey: cleRequeteTheses })
   const messageErreur = (erreur: Error) =>
@@ -58,7 +69,9 @@ export function Theses() {
       notifier({ type: 'erreur', message: messageErreur(erreur), details: erreur.message }),
   })
   const enregistrement = creation.isPending || modification.isPending
-  const proposees = new Set(proposeesMaintenant(theses.data ?? []).map((these) => these.id))
+  const proposees = new Set(
+    proposeesMaintenant(theses.data ?? [], THESES_PROPOSEES).map((these) => these.id),
+  )
   const enEdition = (theses.data ?? []).find((these) => these.id === edition) ?? null
 
   return (
@@ -78,11 +91,22 @@ export function Theses() {
         </button>
       </header>
 
+      {horsLigne ? (
+        <Avis
+          texte={fr.theses.horsLigne}
+          lien={{ vers: '/drapeaux', libelle: fr.sujets.voirFonctions }}
+        />
+      ) : null}
+
       <BarreOutils
         recherche={filtre.recherche}
         onRecherche={filtre.setRecherche}
         placeholder={fr.etats.rechercher}
-        compte={filtre.actif ? fr.etats.resultats(filtre.resultats.length) : undefined}
+        compte={
+          filtre.actif && filtre.resultats.length > 0
+            ? fr.etats.resultats(filtre.resultats.length)
+            : undefined
+        }
       />
 
       {theses.isPending ? (
@@ -92,17 +116,19 @@ export function Theses() {
       ) : theses.data.length === 0 ? (
         <Vide marque="✎" titre={fr.theses.vide} />
       ) : filtre.resultats.length === 0 ? (
-        <Vide marque="⌕" titre={fr.etats.aucunResultat} texte={fr.etats.aucunResultatTexte} />
+        <Vide marque="⌕" titre={fr.etats.aucunResultat} texte={fr.theses.aucunResultat} />
       ) : (
         <div className={`carte ${styles.liste}`}>
-          {filtre.resultats.map((these) => (
-            <Ligne
-              key={these.id}
-              these={these}
-              proposee={proposees.has(these.id)}
-              onModifier={() => setEdition(these.id)}
-            />
-          ))}
+          {[...filtre.resultats]
+            .sort((a, b) => a.ordre - b.ordre)
+            .map((these) => (
+              <Ligne
+                key={these.id}
+                these={these}
+                horsListe={these.actif && !proposees.has(these.id)}
+                onModifier={() => setEdition(these.id)}
+              />
+            ))}
         </div>
       )}
 
@@ -111,12 +137,12 @@ export function Theses() {
       <DialogueEdition
         ouvert={edition !== null}
         titre={edition === 'nouveau' ? fr.theses.creer : fr.theses.modifierTitre}
-        description={edition === 'nouveau' ? fr.theses.creerAide : undefined}
         onFermer={() => setEdition(null)}
       >
         {edition === 'nouveau' ? (
           <FormulaireThese
             initiale={saisieTheseVierge(prochainOrdreThese(theses.data ?? []))}
+            clesPrises={(theses.data ?? []).map((t) => t.cle)}
             creation
             enregistrement={enregistrement}
             onEnregistrer={(valeur) => creation.mutate(valeur)}
@@ -125,6 +151,7 @@ export function Theses() {
         ) : enEdition ? (
           <FormulaireThese
             initiale={saisieDepuisThese(enEdition)}
+            clesPrises={[]}
             creation={false}
             enregistrement={enregistrement}
             onEnregistrer={(valeur) => modification.mutate({ id: enEdition.id, valeur })}
@@ -138,11 +165,12 @@ export function Theses() {
 
 function Ligne({
   these,
-  proposee,
+  horsListe,
   onModifier,
 }: {
   these: These
-  proposee: boolean
+  /** Active, but past the theses the phone loads: nobody reaches it. */
+  horsListe: boolean
   onModifier: () => void
 }) {
   return (
@@ -150,12 +178,11 @@ function Ligne({
       <span className={styles.ordre}>{these.ordre}</span>
       <div>
         <span className={styles.titre}>{these.texte}</span>
-        <p className={styles.detail}>
-          <span className="mono">{these.cle}</span> · {fr.theses.tons[these.ton_suggere]}
-        </p>
+        <p className={styles.detail}>{fr.theses.tonLigne(fr.theses.tons[these.ton_suggere])}</p>
       </div>
       <div className={styles.badges}>
-        {proposee ? <span className={styles.badgeValide}>{fr.theses.proposees}</span> : null}
+        {!these.actif ? <span className={styles.badgeInactif}>{fr.theses.inactive}</span> : null}
+        {horsListe ? <span className={styles.badgeInactif}>{fr.theses.nonProposee}</span> : null}
         {these.provisoire ? (
           <span className={styles.badge}>{fr.banques.badges.provisoire}</span>
         ) : null}
@@ -169,14 +196,20 @@ function Ligne({
   )
 }
 
+/**
+ * A thesis: the sentence first, then how Rétor defends it and where it sits. Its key is written
+ * from the sentence on creation and never shown, as for the défis.
+ */
 function FormulaireThese({
   initiale,
+  clesPrises,
   creation,
   enregistrement,
   onEnregistrer,
   onAnnuler,
 }: {
   initiale: SaisieThese
+  clesPrises: readonly string[]
   creation: boolean
   enregistrement: boolean
   onEnregistrer: (valeur: TheseEditable) => void
@@ -206,7 +239,9 @@ function FormulaireThese({
       noValidate
       onSubmit={(e) => {
         e.preventDefault()
-        const resultat = validerThese(saisie)
+        const resultat = validerThese(
+          creation ? { ...saisie, cle: cleLibre(saisie.texte, clesPrises, 'these') } : saisie,
+        )
         if (!resultat.ok) {
           setErreurs(resultat.erreurs)
           return
@@ -214,25 +249,17 @@ function FormulaireThese({
         onEnregistrer(resultat.valeur)
       }}
     >
+      <Champ id={`${id}-texte`} libelle={s.texte} aide={s.texteAide} erreur={erreur('texte')}>
+        <textarea
+          id={`${id}-texte`}
+          className="champ"
+          rows={2}
+          value={saisie.texte}
+          onChange={(e) => changer('texte', e.target.value)}
+          aria-invalid={erreurs.texte ? 'true' : undefined}
+        />
+      </Champ>
       <div className={styles.grilleChamps}>
-        <Champ id={`${id}-cle`} libelle={c.cle} aide={c.cleAide} erreur={erreur('cle')}>
-          <input
-            id={`${id}-cle`}
-            className="champ champ-mono"
-            value={saisie.cle}
-            disabled={!creation}
-            onChange={(e) => changer('cle', e.target.value)}
-            aria-invalid={erreurs.cle ? 'true' : undefined}
-          />
-        </Champ>
-        <Champ id={`${id}-ordre`} libelle={s.ordre} aide={s.ordreAide} erreur={erreur('ordre')}>
-          <Nombre
-            id={`${id}-ordre`}
-            valeur={saisie.ordre}
-            invalide={Boolean(erreurs.ordre)}
-            onChange={(v) => changer('ordre', v)}
-          />
-        </Champ>
         <Champ id={`${id}-ton`} libelle={s.ton} aide={s.tonAide} erreur={erreur('ton_suggere')}>
           <select
             id={`${id}-ton`}
@@ -247,17 +274,15 @@ function FormulaireThese({
             ))}
           </select>
         </Champ>
+        <Champ id={`${id}-ordre`} libelle={s.ordre} aide={s.ordreAide} erreur={erreur('ordre')}>
+          <Nombre
+            id={`${id}-ordre`}
+            valeur={saisie.ordre}
+            invalide={Boolean(erreurs.ordre)}
+            onChange={(v) => changer('ordre', v)}
+          />
+        </Champ>
       </div>
-      <Champ id={`${id}-texte`} libelle={s.texte} aide={s.texteAide} erreur={erreur('texte')}>
-        <textarea
-          id={`${id}-texte`}
-          className="champ"
-          rows={2}
-          value={saisie.texte}
-          onChange={(e) => changer('texte', e.target.value)}
-          aria-invalid={erreurs.texte ? 'true' : undefined}
-        />
-      </Champ>
       <div className={styles.interrupteurLigne}>
         <Interrupteur
           id={`${id}-provisoire`}
@@ -276,12 +301,12 @@ function FormulaireThese({
         <Interrupteur
           id={`${id}-actif`}
           actif={saisie.actif}
-          libelle={c.actif}
+          libelle={s.active}
           onChange={(v) => changer('actif', v)}
         />
         <div>
           <label htmlFor={`${id}-actif`} className="etiquette" style={{ marginBottom: 0 }}>
-            {c.actif}
+            {s.active}
           </label>
           <p className={styles.aide}>{s.actifAide}</p>
         </div>

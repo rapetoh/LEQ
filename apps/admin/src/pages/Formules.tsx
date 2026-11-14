@@ -22,14 +22,22 @@ import {
   creerFormule,
   modifierFormule,
 } from '../services/formules'
+import { useDrapeauxMenu } from '../services/drapeaux'
 import { Champ, Nombre } from './banques/FormulaireDefi'
 import styles from './banques/Banques.module.css'
+import stylesFormules from './Formules.module.css'
 
-/** The tiers: what each one gives. A third one is a row here, never a release. */
+/**
+ * The tiers: what each one gives. A third one is a row here, never a release.
+ *
+ * With La Ville on, the défis are out of the app (Rebecca, 2026-10-24), so the number of défis a
+ * day is neither shown nor asked; the column keeps its value for the day the switch goes off.
+ */
 export function Formules() {
   const notifier = useNotifier()
   const clientRequetes = useQueryClient()
   const formules = useQuery({ queryKey: cleRequeteFormules, queryFn: chargerFormules })
+  const avecDefis = useDrapeauxMenu()['ville'] !== true
   const [edition, setEdition] = useState<string | null>(null)
   const enEdition = (formules.data ?? []).find((f) => f.cle === edition) ?? null
 
@@ -64,7 +72,7 @@ export function Formules() {
       <header className={styles.entete}>
         <div>
           <h1>{fr.formules.titre}</h1>
-          <p>{fr.formules.intro}</p>
+          <p className={stylesFormules.intro}>{fr.formules.intro}</p>
         </div>
         <button
           type="button"
@@ -79,26 +87,48 @@ export function Formules() {
       {formules.isPending ? (
         <Squelette lignes={2} />
       ) : formules.isError ? (
-        <Echec titre={fr.formules.erreurChargement} detail={formules.error.message} />
+        <Echec
+          titre={fr.formules.erreurChargement}
+          detail={formules.error.message}
+          action={
+            <button
+              type="button"
+              className="bouton bouton-secondaire"
+              onClick={() => void formules.refetch()}
+            >
+              {fr.commun.reessayer}
+            </button>
+          }
+        />
       ) : formules.data.length === 0 ? (
         <Vide marque="◆" titre={fr.formules.vide} />
       ) : (
-        <div className={`carte ${styles.liste}`}>
+        <div className={stylesFormules.grille}>
           {formules.data.map((formule) => (
-            <Ligne key={formule.cle} formule={formule} onModifier={() => setEdition(formule.cle)} />
+            <Carte
+              key={formule.cle}
+              formule={formule}
+              avecDefis={avecDefis}
+              onModifier={() => setEdition(formule.cle)}
+            />
           ))}
         </div>
       )}
 
       <DialogueEdition
         ouvert={edition !== null}
-        titre={edition === 'nouvelle' ? fr.formules.nouvelle : fr.formules.modifierTitre}
+        titre={
+          edition === 'nouvelle'
+            ? fr.formules.nouvelle
+            : fr.formules.modifierTitre(enEdition?.nom ?? '')
+        }
         onFermer={() => setEdition(null)}
       >
         {edition === 'nouvelle' ? (
           <FormulaireFormule
             initiale={saisieFormuleVierge(prochainOrdreFormule(formules.data ?? []))}
             creation
+            avecDefis={avecDefis}
             enregistrement={enregistrement}
             onEnregistrer={(valeur) => creation.mutate(valeur)}
             onAnnuler={() => setEdition(null)}
@@ -107,6 +137,7 @@ export function Formules() {
           <FormulaireFormule
             initiale={saisieDepuisFormule(enEdition)}
             creation={false}
+            avecDefis={avecDefis}
             enregistrement={enregistrement}
             onEnregistrer={({ cle, ...valeur }) => modification.mutate({ cle, valeur })}
             onAnnuler={() => setEdition(null)}
@@ -117,43 +148,74 @@ export function Formules() {
   )
 }
 
-function Ligne({ formule, onModifier }: { formule: FormuleDetail; onModifier: () => void }) {
+function Carte({
+  formule,
+  avecDefis,
+  onModifier,
+}: {
+  formule: FormuleDetail
+  avecDefis: boolean
+  onModifier: () => void
+}) {
   const f = fr.formules
-  const details = [
-    formule.etapes_par_jour === 0 ? f.etapesSansLimite : f.etapes(formule.etapes_par_jour),
-    formule.debats_par_mois === 0 ? f.debatsAucun : f.debats(formule.debats_par_mois),
-    f.duree(formule.duree_debat_s),
+  // A speaking time means nothing on a tier that gives no face-à-face.
+  const droits: Array<[string, string]> = [
+    ...(avecDefis
+      ? [[f.droits.etapes, f.etapes(formule.etapes_par_jour)] as [string, string]]
+      : []),
+    [f.droits.debats, f.debats(formule.debats_par_mois)],
+    ...(formule.debats_par_mois > 0
+      ? [
+          [f.droits.duree, f.duree(formule.duree_debat_s, formule.debats_par_mois)] as [
+            string,
+            string,
+          ],
+        ]
+      : []),
   ]
   return (
-    <div className={`${styles.ligne} ${formule.actif ? '' : styles.ligneInactive}`}>
-      <span className={styles.ordre}>{formule.ordre}</span>
-      <div>
-        <span className={styles.titre}>{formule.nom}</span>
-        <p className={styles.detail}>{details.join(' · ')}</p>
-      </div>
-      <div className={styles.badges}>
-        {formule.actif ? null : (
-          <span className={styles.badgeInactif}>{fr.banques.badges.inactif}</span>
-        )}
-      </div>
-      <div className={styles.actions}>
-        <button type="button" className="bouton bouton-secondaire" onClick={onModifier}>
+    <article
+      className={`carte ${stylesFormules.formule} ${formule.actif ? '' : stylesFormules.formuleInactive}`}
+    >
+      <div className={stylesFormules.tete}>
+        <div className={stylesFormules.nomLigne}>
+          <h2 className={stylesFormules.nom}>{formule.nom}</h2>
+          {formule.actif ? null : (
+            <span className={stylesFormules.badgeInactive}>{f.inactive}</span>
+          )}
+        </div>
+        <button
+          type="button"
+          className="bouton bouton-secondaire"
+          aria-label={f.modifierTitre(formule.nom)}
+          onClick={onModifier}
+        >
           {f.modifier}
         </button>
       </div>
-    </div>
+      <dl className={stylesFormules.droits}>
+        {droits.map(([libelle, valeur]) => (
+          <div key={libelle} className={stylesFormules.droit}>
+            <dt>{libelle}</dt>
+            <dd>{valeur}</dd>
+          </div>
+        ))}
+      </dl>
+    </article>
   )
 }
 
 function FormulaireFormule({
   initiale,
   creation,
+  avecDefis,
   enregistrement,
   onEnregistrer,
   onAnnuler,
 }: {
   initiale: SaisieFormule
   creation: boolean
+  avecDefis: boolean
   enregistrement: boolean
   onEnregistrer: (valeur: FormuleDetail) => void
   onAnnuler: () => void
@@ -189,7 +251,13 @@ function FormulaireFormule({
       noValidate
       onSubmit={(e) => {
         e.preventDefault()
-        const resultat = validerFormule(saisie)
+        // With no face-à-face the speaking time is not shown, so it cannot block the save.
+        const sansDebat =
+          saisie.debats_par_mois.trim() === '0' &&
+          !(Number(saisie.duree_debat_min.trim().replace(',', '.')) > 0)
+        const resultat = validerFormule(
+          sansDebat ? { ...saisie, duree_debat_min: initiale.duree_debat_min } : saisie,
+        )
         if (!resultat.ok) {
           setErreurs(resultat.erreurs)
           return
@@ -217,19 +285,21 @@ function FormulaireFormule({
         </Champ>
       </div>
       <div className={styles.grilleChamps}>
-        <Champ
-          id={`${id}-etapes`}
-          libelle={f.etapes}
-          aide={f.etapesAide}
-          erreur={erreur('etapes_par_jour')}
-        >
-          <Nombre
+        {avecDefis ? (
+          <Champ
             id={`${id}-etapes`}
-            valeur={saisie.etapes_par_jour}
-            invalide={Boolean(erreurs.etapes_par_jour)}
-            onChange={(v) => changer('etapes_par_jour', v)}
-          />
-        </Champ>
+            libelle={f.etapes}
+            aide={f.etapesAide}
+            erreur={erreur('etapes_par_jour')}
+          >
+            <Nombre
+              id={`${id}-etapes`}
+              valeur={saisie.etapes_par_jour}
+              invalide={Boolean(erreurs.etapes_par_jour)}
+              onChange={(v) => changer('etapes_par_jour', v)}
+            />
+          </Champ>
+        ) : null}
         <Champ
           id={`${id}-debats`}
           libelle={f.debats}
@@ -243,20 +313,23 @@ function FormulaireFormule({
             onChange={(v) => changer('debats_par_mois', v)}
           />
         </Champ>
-        <Champ
-          id={`${id}-duree`}
-          libelle={f.duree}
-          aide={f.dureeAide}
-          erreur={erreur('duree_debat_min')}
-        >
-          <Nombre
+        {/* A speaking time means nothing on a tier that gives no face-à-face. */}
+        {saisie.debats_par_mois.trim() === '0' ? null : (
+          <Champ
             id={`${id}-duree`}
-            valeur={saisie.duree_debat_min}
-            unite={f.minutes}
-            invalide={Boolean(erreurs.duree_debat_min)}
-            onChange={(v) => changer('duree_debat_min', v)}
-          />
-        </Champ>
+            libelle={f.duree}
+            aide={f.dureeAide}
+            erreur={erreur('duree_debat_min')}
+          >
+            <Nombre
+              id={`${id}-duree`}
+              valeur={saisie.duree_debat_min}
+              unite={f.minutes}
+              invalide={Boolean(erreurs.duree_debat_min)}
+              onChange={(v) => changer('duree_debat_min', v)}
+            />
+          </Champ>
+        )}
       </div>
       <div className={styles.interrupteurLigne}>
         <Interrupteur

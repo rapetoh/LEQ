@@ -1,30 +1,40 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useId, useState } from 'react'
-import { NouvelleAnnonceSchema } from '@leq/domaine'
+import type { NouvelleAnnonce } from '@leq/domaine'
 import { ChampImage } from '../../composants/ChampImage'
+import { DialogueConfirmation } from '../../composants/Dialogue'
+import { DicteeFormulaire } from '../../composants/dictee/DicteeFormulaire'
 import { Echec, Squelette, Vide } from '../../composants/Etats'
+import { FeuilleDate } from '../../composants/Lignes'
+import lignes from '../../composants/Lignes.module.css'
 import { useNotifier } from '../../composants/toastContext'
 import { fr } from '../../fr'
+import { lireAnnonce } from '../../modele/annonces'
 import {
   chargerAnnonces,
   chargerAnnoncesDuMois,
-  chargerAteliers,
   cleRequeteAnnonces,
   cleRequeteAnnoncesDuMois,
-  cleRequeteAteliers,
+  dicterAnnonce,
   ErreurAnnonce,
   publierAnnonce,
 } from '../../services/annonces'
 import { chargerConfiguration, cleRequeteConfiguration } from '../../services/configuration'
 import { Champ } from '../banques/FormulaireDefi'
 import { ApercuNotification } from './ApercuNotification'
+import local from './Annonces.module.css'
 import styles from '../banques/Banques.module.css'
 
-function formaterDate(iso: string): string {
-  return new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium', timeStyle: 'short' }).format(
+const a = fr.annonces
+const MAX_TITRE = 80
+const MAX_CORPS = 240
+
+const formaterDate = (iso: string) =>
+  new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium', timeStyle: 'short' }).format(
     new Date(iso),
   )
-}
+const formaterHeure = (iso: string) =>
+  new Intl.DateTimeFormat('fr-FR', { timeStyle: 'short' }).format(new Date(iso))
 
 /** Compose and send an announcement; the cap and the filter are the database's. */
 export function Annonces() {
@@ -33,7 +43,6 @@ export function Annonces() {
   const clientRequetes = useQueryClient()
   const annonces = useQuery({ queryKey: cleRequeteAnnonces, queryFn: chargerAnnonces })
   const duMois = useQuery({ queryKey: cleRequeteAnnoncesDuMois, queryFn: chargerAnnoncesDuMois })
-  const ateliers = useQuery({ queryKey: cleRequeteAteliers, queryFn: chargerAteliers })
   const configuration = useQuery({
     queryKey: cleRequeteConfiguration,
     queryFn: chargerConfiguration,
@@ -44,18 +53,20 @@ export function Annonces() {
 
   const [titre, setTitre] = useState('')
   const [corps, setCorps] = useState('')
-  const [atelierId, setAtelierId] = useState('')
   const [image, setImage] = useState<string | null>(null)
+  // A sent announcement starts a new form: the dictation opens again on it.
+  const [envoyees, setEnvoyees] = useState(0)
   const [erreurs, setErreurs] = useState<Record<string, string>>({})
+  const [aConfirmer, setAConfirmer] = useState<NouvelleAnnonce | null>(null)
 
   const envoi = useMutation({
     mutationFn: publierAnnonce,
     onSuccess: () => {
-      notifier({ type: 'succes', message: fr.annonces.envoyee })
+      notifier({ type: 'succes', message: a.envoyee })
       setTitre('')
       setCorps('')
-      setAtelierId('')
       setImage(null)
+      setEnvoyees((n) => n + 1)
       void clientRequetes.invalidateQueries({ queryKey: cleRequeteAnnonces })
       return clientRequetes.invalidateQueries({ queryKey: cleRequeteAnnoncesDuMois })
     },
@@ -63,7 +74,7 @@ export function Annonces() {
       const refus = erreur instanceof ErreurAnnonce ? erreur.refus : null
       notifier({
         type: 'erreur',
-        message: refus ? fr.annonces.plafondAtteint : fr.annonces.erreur,
+        message: refus ? a.plafondAtteint : a.erreur,
         details: erreur.message,
       })
       void clientRequetes.invalidateQueries({ queryKey: cleRequeteAnnoncesDuMois })
@@ -74,101 +85,96 @@ export function Annonces() {
 
   function soumettre(e: React.FormEvent) {
     e.preventDefault()
-    const lu = NouvelleAnnonceSchema.safeParse({
-      titre,
-      corps,
-      atelier_id: atelierId || null,
-      // Every announcement goes to everyone (Roch, 2026-10-10): a person may travel, have
-      // family there, or plan to go.
-      regions: null,
-      image_chemin: image,
-    })
+    const lu = lireAnnonce({ titre, corps, image })
     if (!lu.success) {
       const prochaines: Record<string, string> = {}
-      for (const probleme of lu.error.issues)
-        prochaines[String(probleme.path[0])] = fr.annonces.erreurChamp
+      for (const probleme of lu.error.issues) prochaines[String(probleme.path[0])] = a.erreurChamp
       setErreurs(prochaines)
+      // A refusal on something that is not a field on screen is said, never swallowed.
+      if (Object.keys(prochaines).some((champ) => champ !== 'titre' && champ !== 'corps'))
+        notifier({ type: 'erreur', message: a.erreur, details: lu.error.message })
       return
     }
     setErreurs({})
-    envoi.mutate(lu.data)
+    // It cannot be taken back once it has left: asked once, with what it does.
+    setAConfirmer(lu.data)
   }
 
   return (
     <div className="page">
       <header className={styles.entete}>
         <div>
-          <h1>{fr.annonces.titre}</h1>
-          <p>{fr.annonces.intro}</p>
+          <h1>{a.titre}</h1>
+          {restantes !== null ? <p>{a.restantes(restantes)}</p> : null}
         </div>
-        {restantes !== null ? (
-          <span className={restantes === 0 ? styles.badgeInactif : styles.badgeValide}>
-            {fr.annonces.compteur(duMois.data ?? 0, plafond)}
-          </span>
-        ) : null}
       </header>
 
       <div className="deux-colonnes">
-        <form className={`carte ${styles.formulaire}`} noValidate onSubmit={soumettre}>
-          <Champ
-            id={`${id}-titre`}
-            libelle={fr.annonces.champs.titre}
-            aide={fr.annonces.champs.titreAide}
-            erreur={erreurs.titre ?? null}
-          >
+        <form
+          className={`carte ${styles.formulaire} ${local.formulaire}`}
+          noValidate
+          onSubmit={soumettre}
+        >
+          <DicteeFormulaire
+            key={envoyees}
+            ouverte={titre === '' && corps === ''}
+            libelleOuvrir={titre === '' && corps === '' ? a.dictee.ouvrir : a.dictee.modifier}
+            libelleFermer={a.dictee.fermer}
+            intro={titre === '' && corps === '' ? a.dictee.intro : a.dictee.introModifier}
+            exemple={a.dictee.exemple}
+            libelleProposer={a.dictee.proposer}
+            erreur={a.dictee.erreur}
+            envoyer={(entree) =>
+              dicterAnnonce(
+                titre === '' && corps === ''
+                  ? entree
+                  : { ...entree, parametres: { brouillon: { titre, corps } } },
+              )
+            }
+            onResultat={({ brouillon }) => {
+              setTitre(brouillon.titre)
+              setCorps(brouillon.corps)
+              setErreurs({})
+            }}
+          />
+          <Champ id={`${id}-titre`} libelle={a.champs.titre} erreur={erreurs.titre ?? null}>
             <input
               id={`${id}-titre`}
               className="champ"
               value={titre}
-              maxLength={80}
+              maxLength={MAX_TITRE}
               onChange={(e) => setTitre(e.target.value)}
               aria-invalid={erreurs.titre ? 'true' : undefined}
+              aria-describedby={`${id}-titre-aide`}
             />
+            <p id={`${id}-titre-aide`} className={local.aideLigne}>
+              <span>{a.champs.titreAide}</span>
+              <Compteur n={titre.length} max={MAX_TITRE} />
+            </p>
           </Champ>
-          <Champ
-            id={`${id}-corps`}
-            libelle={fr.annonces.champs.corps}
-            aide={fr.annonces.champs.corpsAide}
-            erreur={erreurs.corps ?? null}
-          >
+          <Champ id={`${id}-corps`} libelle={a.champs.corps} erreur={erreurs.corps ?? null}>
             <textarea
               id={`${id}-corps`}
               className="champ"
               rows={3}
               value={corps}
-              maxLength={240}
+              maxLength={MAX_CORPS}
               onChange={(e) => setCorps(e.target.value)}
               aria-invalid={erreurs.corps ? 'true' : undefined}
+              aria-describedby={`${id}-corps-aide`}
             />
+            <p id={`${id}-corps-aide`} className={local.aideLigne}>
+              <span>{a.champs.corpsAide}</span>
+              <Compteur n={corps.length} max={MAX_CORPS} />
+            </p>
           </Champ>
           <ChampImage
             usage="annonces"
             valeur={image}
             onChange={setImage}
-            libelle={fr.annonces.champs.image}
-            aide={fr.annonces.champs.imageAide}
+            libelle={a.champs.image}
+            aide={a.champs.imageAide}
           />
-          <div className={styles.grilleChamps}>
-            <Champ
-              id={`${id}-atelier`}
-              libelle={fr.annonces.champs.atelier}
-              aide={fr.annonces.champs.atelierAide}
-            >
-              <select
-                id={`${id}-atelier`}
-                className="champ"
-                value={atelierId}
-                onChange={(e) => setAtelierId(e.target.value)}
-              >
-                <option value="">{fr.annonces.champs.sansAtelier}</option>
-                {(ateliers.data ?? []).map((a) => (
-                  <option key={a.id} value={a.id}>
-                    {a.titre} · {formaterDate(a.date_debut)}
-                  </option>
-                ))}
-              </select>
-            </Champ>
-          </div>
           <div className={styles.piedFormulaire}>
             <div>
               <button
@@ -176,47 +182,83 @@ export function Annonces() {
                 className="bouton bouton-principal"
                 disabled={envoi.isPending || restantes === 0}
               >
-                {fr.annonces.envoyer}
+                {a.envoyer}
               </button>
             </div>
-            <p className={styles.aide}>{fr.annonces.toutLeMonde}</p>
           </div>
         </form>
-        <ApercuNotification titre={titre} corps={corps} image={image} />
+        <ApercuNotification titre={titre} corps={corps} />
       </div>
 
-      <section aria-labelledby="historique-annonces" style={{ marginTop: 24 }}>
-        <h2 id="historique-annonces" style={{ marginBottom: 10 }}>
-          {fr.annonces.historique}
-        </h2>
+      <section aria-labelledby={`${id}-historique`} className={local.section}>
+        <h2 id={`${id}-historique`}>{a.historique}</h2>
         {annonces.isPending ? (
           <Squelette lignes={2} />
         ) : annonces.isError ? (
-          <Echec titre={fr.annonces.erreurChargement} detail={annonces.error.message} />
+          <Echec
+            titre={a.erreurChargement}
+            detail={annonces.error.message}
+            action={
+              <button
+                type="button"
+                className="bouton bouton-secondaire"
+                onClick={() => void annonces.refetch()}
+              >
+                {fr.commun.reessayer}
+              </button>
+            }
+          />
         ) : annonces.data.length === 0 ? (
-          <Vide marque="✉" titre={fr.annonces.vide} texte={fr.annonces.videTexte} />
+          <Vide marque="✉" titre={a.vide} />
         ) : (
-          <div className={`carte ${styles.liste}`}>
-            {annonces.data.map((a) => (
-              <div key={a.id} className={styles.ligne}>
-                <span className={styles.ordre}>{formaterDate(a.envoyee_le)}</span>
-                <div>
-                  <span className={styles.titre}>{a.titre}</span>
-                  <p className={styles.detail}>{a.corps}</p>
+          <div className={`carte ${lignes.liste}`}>
+            {annonces.data.map((annonce) => (
+              <div key={annonce.id} className={lignes.ligne}>
+                <FeuilleDate iso={annonce.envoyee_le} libelle={formaterDate(annonce.envoyee_le)} />
+                <div className={lignes.corps}>
+                  <span className={lignes.titre}>{annonce.titre}</span>
+                  <p className={lignes.texte}>{annonce.corps}</p>
+                  <p className={lignes.meta}>
+                    {annonce.destinataires === null
+                      ? formaterHeure(annonce.envoyee_le)
+                      : `${formaterHeure(annonce.envoyee_le)} · ${a.bilan(annonce.envoyes, annonce.destinataires, annonce.echecs)}`}
+                  </p>
                 </div>
-                <div className={styles.badges}>
-                  <span className={a.destinataires === null ? styles.badge : styles.badgeValide}>
-                    {a.destinataires === null
-                      ? fr.annonces.enCours
-                      : fr.annonces.bilan(a.envoyes, a.destinataires, a.echecs)}
-                  </span>
-                </div>
-                <div />
+                {annonce.destinataires === null ? (
+                  <div className={lignes.cote}>
+                    <div className={lignes.pastilles}>
+                      <span className={lignes.pastille}>{a.enCours}</span>
+                    </div>
+                  </div>
+                ) : null}
               </div>
             ))}
           </div>
         )}
       </section>
+
+      <DialogueConfirmation
+        ouvert={aConfirmer !== null}
+        titre={a.confirmerTitre}
+        message={a.confirmerMessage}
+        libelleConfirmer={a.confirmer}
+        libelleAnnuler={a.revenir}
+        onConfirmer={() => {
+          if (aConfirmer) envoi.mutate(aConfirmer)
+          setAConfirmer(null)
+        }}
+        onAnnuler={() => setAConfirmer(null)}
+      />
     </div>
+  )
+}
+
+/** How much room is left, shown once the field is nearly full. */
+function Compteur({ n, max }: { n: number; max: number }) {
+  if (n < max * 0.6) return null
+  return (
+    <span className={`${local.compteur} ${n >= max * 0.9 ? local.compteurProche : ''}`}>
+      {fr.annonces.compteur(n, max)}
+    </span>
   )
 }

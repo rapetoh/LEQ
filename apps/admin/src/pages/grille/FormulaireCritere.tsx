@@ -4,6 +4,7 @@ import type { Erreurs } from '../../modele/defis'
 import {
   bandeVierge,
   CHEMINS_MESURES_V1,
+  cleCritereLibre,
   elementVierge,
   estCheminConnu,
   PREFIXE_PAR_TYPE,
@@ -13,10 +14,21 @@ import {
 } from '../../modele/grille'
 import { Champ, Nombre } from '../banques/FormulaireDefi'
 import styles from '../banques/Banques.module.css'
+import { libelleMesure } from './mesures'
+
+/** The measures by their French name, so the one she looks for is where she expects it. */
+const MESURES_PAR_NOM = [...CHEMINS_MESURES_V1].sort((a, b) =>
+  libelleMesure(a).localeCompare(libelleMesure(b), 'fr'),
+)
 
 type Props = {
   initiale: SaisieCritere
   ordre: number
+  /**
+   * The keys of the other criteria of the version, when this one is new: its key is written
+   * from its name and never shown. Null when an existing criterion is edited, which keeps its own.
+   */
+  clesPrises: readonly string[] | null
   enregistrement: boolean
   onEnregistrer: (valeur: CritereEditable) => void
   onAnnuler: () => void
@@ -26,6 +38,7 @@ type Props = {
 export function FormulaireCritere({
   initiale,
   ordre,
+  clesPrises,
   enregistrement,
   onEnregistrer,
   onAnnuler,
@@ -53,7 +66,10 @@ export function FormulaireCritere({
       noValidate
       onSubmit={(e) => {
         e.preventDefault()
-        const resultat = validerCritere(saisie, ordre)
+        const resultat = validerCritere(
+          clesPrises ? { ...saisie, cle: cleCritereLibre(saisie.nom, clesPrises) } : saisie,
+          ordre,
+        )
         if (!resultat.ok) {
           setErreurs(resultat.erreurs)
           return
@@ -62,15 +78,6 @@ export function FormulaireCritere({
       }}
     >
       <div className={styles.grilleChamps}>
-        <Champ id={`${id}-cle`} libelle={g.cle} aide={g.cleAide} erreur={erreur('cle')}>
-          <input
-            id={`${id}-cle`}
-            className="champ champ-mono"
-            value={saisie.cle}
-            onChange={(e) => changer((s) => ({ ...s, cle: e.target.value }))}
-            aria-invalid={erreurs.cle ? 'true' : undefined}
-          />
-        </Champ>
         <Champ id={`${id}-nom`} libelle={g.nom} erreur={erreur('nom')}>
           <input
             id={`${id}-nom`}
@@ -97,7 +104,7 @@ export function FormulaireCritere({
       {/* Four axes are computed from the audio, two are judged by the model against Rebecca's
           reference. A judged axis has no bands to set: what holds it in place from one take to
           the next is the pair of worked examples. */}
-      <Champ id={`${id}-source`} libelle={g.source} aide={g.sourceAide} erreur={erreur('source')}>
+      <Champ id={`${id}-source`} libelle={g.source} erreur={erreur('source')}>
         <select
           id={`${id}-source`}
           className="champ"
@@ -166,12 +173,11 @@ export function FormulaireCritere({
                   <Champ
                     id={`${id}-mesure-${i}`}
                     libelle={g.mesure}
-                    aide={g.mesureAide}
                     erreur={erreur(`elements.${i}.mesure`)}
                   >
                     <select
                       id={`${id}-mesure-${i}`}
-                      className="champ champ-mono"
+                      className="champ"
                       value={
                         estCheminConnu(element.mesure) &&
                         !element.mesure.startsWith(PREFIXE_PAR_TYPE)
@@ -188,9 +194,9 @@ export function FormulaireCritere({
                         }))
                       }
                     >
-                      {CHEMINS_MESURES_V1.map((chemin) => (
+                      {MESURES_PAR_NOM.map((chemin) => (
                         <option key={chemin} value={chemin}>
-                          {chemin}
+                          {libelleMesure(chemin)}
                         </option>
                       ))}
                       <option value={PREFIXE_PAR_TYPE}>{g.parType}</option>
@@ -200,7 +206,7 @@ export function FormulaireCritere({
                     <Champ id={`${id}-mot-${i}`} libelle={g.mot}>
                       <input
                         id={`${id}-mot-${i}`}
-                        className="champ champ-mono"
+                        className="champ"
                         value={element.mesure.slice(PREFIXE_PAR_TYPE.length)}
                         onChange={(e) =>
                           changerElement(i, (el) => ({

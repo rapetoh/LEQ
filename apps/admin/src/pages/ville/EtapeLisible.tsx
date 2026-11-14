@@ -7,9 +7,6 @@ import styles from './Ville.module.css'
 const v = fr.ville
 const c = fr.ville.champs
 
-/** The corrections of the second reading under a path, as notes under the block they changed. */
-export type Marque = (prefixe: string) => ReactNode
-
 /**
  * One step of a scene, read the way Rebecca thinks about it: what the person is told, what is in
  * play (the pieces, the questions, the character's brief), and what wins. Nothing is raw data:
@@ -20,15 +17,12 @@ export function EtapeLisible({
   index,
   total,
   noms,
-  marque,
 }: {
   etape: EtapeScene
   index: number
   total: number
   noms: ReadonlyMap<string, string>
-  marque: Marque
 }) {
-  const p = `etapes.${index}`
   const nomMecanique = v.mecaniques[etape.mecanique]
   return (
     <section className={styles.etape}>
@@ -38,12 +32,12 @@ export function EtapeLisible({
           <span className={styles.pastille}>{v.sansParler}</span>
         )}
       </header>
-      <Bloc libelle={c.consigne} marque={marque(`${p}.consigne`)}>
+      <Bloc libelle={c.consigne}>
         <p className={styles.consigne}>{etape.consigne}</p>
       </Bloc>
-      <Contenu etape={etape} p={p} nom={(cle) => noms.get(cle) ?? cle} marque={marque} />
+      <Contenu etape={etape} nom={(cle) => noms.get(cle) ?? cle} />
       {'conseil' in etape ? (
-        <Bloc libelle={c.conseil} marque={marque(`${p}.conseil`)}>
+        <Bloc libelle={c.conseil}>
           <p>{etape.conseil}</p>
         </Bloc>
       ) : null}
@@ -51,20 +45,11 @@ export function EtapeLisible({
   )
 }
 
-function Bloc({
-  libelle,
-  marque,
-  children,
-}: {
-  libelle: string
-  marque?: ReactNode
-  children: ReactNode
-}) {
+function Bloc({ libelle, children }: { libelle: string; children: ReactNode }) {
   return (
     <div className={styles.bloc}>
       <p className={styles.etiquette}>{libelle}</p>
       {children}
-      {marque}
     </div>
   )
 }
@@ -82,29 +67,22 @@ function Lignes({ lignes }: { lignes: Array<[string, ReactNode]> }) {
   )
 }
 
-function Cache({ libelle, texte, marque }: { libelle: string; texte: string; marque: ReactNode }) {
+/** What the character knows and the person never reads, said once above both texts. */
+function Coulisses({ coulisses, reussite }: { coulisses: string; reussite: string }) {
   return (
-    <Bloc libelle={libelle} marque={marque}>
-      <p className={styles.cache}>
-        <span className={styles.meta}>{c.cache}</span>
-        <br />
-        {texte}
-      </p>
-    </Bloc>
+    <div className={styles.cache}>
+      <p className={styles.meta}>{c.cache}</p>
+      <Bloc libelle={c.coulisses}>
+        <p>{coulisses}</p>
+      </Bloc>
+      <Bloc libelle={c.reussite}>
+        <p>{reussite}</p>
+      </Bloc>
+    </div>
   )
 }
 
-function Contenu({
-  etape: e,
-  p,
-  nom,
-  marque,
-}: {
-  etape: EtapeScene
-  p: string
-  nom: (cle: string) => string
-  marque: Marque
-}) {
+function Contenu({ etape: e, nom }: { etape: EtapeScene; nom: (cle: string) => string }) {
   switch (e.mecanique) {
     case 'plaider': {
       const titres = (cles: readonly string[]) =>
@@ -117,7 +95,7 @@ function Contenu({
               [c.duree, v.duree(e.duree_s)],
             ]}
           />
-          <Bloc libelle={c.pieces} marque={marque(`${p}.pieces`)}>
+          <Bloc libelle={c.pieces}>
             <ul className={styles.liste}>
               {e.pieces.map((piece) => (
                 <li key={piece.cle} className={styles.element}>
@@ -134,7 +112,7 @@ function Contenu({
             </ul>
           </Bloc>
           {e.objection ? (
-            <Bloc libelle={c.objection} marque={marque(`${p}.objection`)}>
+            <Bloc libelle={c.objection}>
               <p className={styles.meta}>
                 {c.objectionPar(nom(e.objection.par), e.objection.apres_s)}
               </p>
@@ -142,10 +120,10 @@ function Contenu({
               <p className={styles.meta}>{c.reponduAvec(titres(e.objection.repond_avec))}</p>
             </Bloc>
           ) : null}
-          <Bloc libelle={c.siGagnee} marque={marque(`${p}.decision.gagnee`)}>
+          <Bloc libelle={c.siGagnee}>
             <p className={styles.replique}>{v.cite(e.decision.gagnee)}</p>
           </Bloc>
-          <Bloc libelle={c.siPerdue} marque={marque(`${p}.decision.perdue`)}>
+          <Bloc libelle={c.siPerdue}>
             <p className={styles.replique}>{v.cite(e.decision.perdue)}</p>
           </Bloc>
         </>
@@ -160,7 +138,7 @@ function Contenu({
               [c.pourGagner, c.bonnesReponses(e.minimum, e.questions.length)],
             ]}
           />
-          <Bloc libelle={c.questions} marque={marque(`${p}.questions`)}>
+          <Bloc libelle={c.questions}>
             <ol className={styles.liste}>
               {e.questions.map((q, j) => (
                 <li key={j} className={styles.element}>
@@ -185,7 +163,7 @@ function Contenu({
     case 'tenir':
       return (
         <>
-          <Bloc libelle={c.sujet} marque={marque(`${p}.sujet`)}>
+          <Bloc libelle={c.sujet}>
             <p>{e.sujet}</p>
           </Bloc>
           <Lignes
@@ -197,7 +175,6 @@ function Contenu({
                 : []),
             ]}
           />
-          {marque(`${p}.mots_imposes`)}
         </>
       )
     case 'dialoguer':
@@ -209,20 +186,19 @@ function Contenu({
               [c.duree, c.tours(e.tours_max)],
             ]}
           />
-          <Bloc libelle={c.objectif} marque={marque(`${p}.objectif`)}>
+          <Bloc libelle={c.objectif}>
             <p className={styles.consigne}>{e.objectif}</p>
           </Bloc>
-          <Bloc libelle={c.ouverture} marque={marque(`${p}.ouverture`)}>
+          <Bloc libelle={c.ouverture}>
             <p className={styles.replique}>{v.cite(e.ouverture)}</p>
           </Bloc>
-          <Cache libelle={c.coulisses} texte={e.coulisses} marque={marque(`${p}.coulisses`)} />
-          <Cache libelle={c.reussite} texte={e.reussite} marque={marque(`${p}.reussite`)} />
+          <Coulisses coulisses={e.coulisses} reussite={e.reussite} />
         </>
       )
     case 'dire':
       return (
         <>
-          <Bloc libelle={c.texte} marque={marque(`${p}.texte`)}>
+          <Bloc libelle={c.texte}>
             <p className={styles.texteLong}>{e.texte}</p>
           </Bloc>
           <Lignes lignes={[[c.duree, c.dureeCible(e.duree_cible_s)]]} />
@@ -231,7 +207,7 @@ function Contenu({
     case 'improviser':
       return (
         <>
-          <Bloc libelle={c.sujets} marque={marque(`${p}.sujets`)}>
+          <Bloc libelle={c.sujets}>
             <ul className={styles.puces}>
               {e.sujets.map((s) => (
                 <li key={s}>{s}</li>
@@ -249,9 +225,8 @@ function Contenu({
                 : []),
             ]}
           />
-          {marque(`${p}.interdits`)}
           {e.attendu.length > 0 ? (
-            <Bloc libelle={c.attendu} marque={marque(`${p}.attendu`)}>
+            <Bloc libelle={c.attendu}>
               <ul className={styles.puces}>
                 {e.attendu.map((a) => (
                   <li key={a.cle}>{a.description}</li>
@@ -264,7 +239,7 @@ function Contenu({
     case 'raconter':
       return (
         <>
-          <Bloc libelle={c.cartes} marque={marque(`${p}.cartes`)}>
+          <Bloc libelle={c.cartes}>
             <ul className={styles.liste}>
               {e.cartes.map((carte, j) => (
                 <li key={j} className={styles.element}>
@@ -287,7 +262,7 @@ function Contenu({
     case 'debattre':
       return (
         <>
-          <Bloc libelle={c.these} marque={marque(`${p}.these`)}>
+          <Bloc libelle={c.these}>
             <p className={styles.consigne}>{v.cite(e.these)}</p>
             <p className={styles.meta}>{c.camp[e.camp]}</p>
           </Bloc>
@@ -301,7 +276,7 @@ function Contenu({
       )
     case 'echauffer':
       return (
-        <Bloc libelle={fr.ville.mecaniques.echauffer} marque={marque(`${p}.exercices`)}>
+        <Bloc libelle={fr.ville.mecaniques.echauffer}>
           <ul className={styles.puces}>
             {e.exercices.map((x, j) => (
               <li key={j}>
@@ -344,13 +319,12 @@ function Contenu({
               </li>
             ))}
           </ul>
-          {marque(`${p}.manches`)}
         </>
       )
     case 'juger':
       return (
         <>
-          <Bloc libelle={c.plaidoiries} marque={marque(`${p}.plaidoiries`)}>
+          <Bloc libelle={c.plaidoiries}>
             <ul className={styles.liste}>
               {e.plaidoiries.map((x, j) => (
                 <li key={j} className={styles.element}>
@@ -360,7 +334,7 @@ function Contenu({
               ))}
             </ul>
           </Bloc>
-          <Bloc libelle={e.question} marque={marque(`${p}.options`)}>
+          <Bloc libelle={e.question}>
             <ul className={styles.liste}>
               {e.options.map((o, k) => (
                 <li key={k} className={styles.element}>
@@ -375,12 +349,11 @@ function Contenu({
               ))}
             </ul>
           </Bloc>
-          {marque(`${p}.question`)}
         </>
       )
     case 'ordonner':
       return (
-        <Bloc libelle={c.morceaux} marque={marque(`${p}.morceaux`)}>
+        <Bloc libelle={c.morceaux}>
           <ol className={styles.liste}>
             {e.morceaux.map((m, j) => (
               <li key={j} className={styles.element}>
@@ -402,10 +375,9 @@ function Contenu({
               [c.pourGagner, c.attrapes(e.minimum)],
             ]}
           />
-          <Bloc libelle={c.texte} marque={marque(`${p}.texte`)}>
+          <Bloc libelle={c.texte}>
             <p className={styles.texteLong}>{e.texte}</p>
           </Bloc>
-          {marque(`${p}.cibles`)}
         </>
       )
     case 'observer':
@@ -417,7 +389,7 @@ function Contenu({
               ...(e.decor ? ([[c.autreDecor, fr.commun.oui]] as Array<[string, ReactNode]>) : []),
             ]}
           />
-          <Bloc libelle={c.details} marque={marque(`${p}.details`)}>
+          <Bloc libelle={c.details}>
             <ul className={styles.puces}>
               {e.details.map((d) => (
                 <li key={d.cle}>{d.description}</li>
@@ -431,7 +403,7 @@ function Contenu({
         <>
           <Lignes lignes={[[c.pourGagner, c.erreurs(e.max_erreurs)]]} />
           {e.passages.map((passage, j) => (
-            <Bloc key={j} libelle={c.passage(j + 1)} marque={marque(`${p}.passages.${j}`)}>
+            <Bloc key={j} libelle={c.passage(j + 1)}>
               <p className={styles.passage}>
                 {passage.segments.map((seg, k) => (
                   <span key={k}>
@@ -471,7 +443,6 @@ function Contenu({
               </li>
             ))}
           </ol>
-          {marque(`${p}.cartes`)}
         </>
       )
     case 'ecouter_ton':
@@ -479,7 +450,7 @@ function Contenu({
         <>
           <Lignes lignes={[[c.pourGagner, c.bonnesReponses(e.minimum, e.manches.length)]]} />
           {e.manches.map((m, j) => (
-            <Bloc key={j} libelle={c.manche(j + 1)} marque={marque(`${p}.manches.${j}`)}>
+            <Bloc key={j} libelle={c.manche(j + 1)}>
               <p className={styles.meta}>{c.ditePar(nom(m.par))}</p>
               <p className={styles.replique}>{v.cite(m.phrase)}</p>
               <p className={styles.consigne}>{m.question}</p>
@@ -505,7 +476,7 @@ function Contenu({
         <>
           <Lignes lignes={[[c.pourGagner, c.bonnesReponses(e.minimum, e.manches.length)]]} />
           {e.manches.map((m, j) => (
-            <Bloc key={j} libelle={c.manche(j + 1)} marque={marque(`${p}.manches.${j}`)}>
+            <Bloc key={j} libelle={c.manche(j + 1)}>
               <p className={styles.consigne}>{m.question}</p>
               <ul className={styles.liste}>
                 {m.public.map((x, k) => (
@@ -547,7 +518,7 @@ function Contenu({
     case 'pauses':
       return (
         <>
-          <Bloc libelle={c.texte} marque={marque(`${p}.texte`)}>
+          <Bloc libelle={c.texte}>
             <p className={styles.texteLong}>
               {e.texte.split('/').map((morceau, k) => (
                 <span key={k}>
@@ -564,15 +535,7 @@ function Contenu({
     case 'memoire':
       return (
         <>
-          <Bloc
-            libelle={c.plan}
-            marque={
-              <>
-                {marque(`${p}.titre_plan`)}
-                {marque(`${p}.points`)}
-              </>
-            }
-          >
+          <Bloc libelle={c.plan}>
             <strong>{e.titre_plan}</strong>
             <ol className={styles.puces}>
               {e.points.map((point, j) => (
@@ -581,7 +544,7 @@ function Contenu({
             </ol>
           </Bloc>
           {e.leurres.length > 0 ? (
-            <Bloc libelle={c.leurres} marque={marque(`${p}.leurres`)}>
+            <Bloc libelle={c.leurres}>
               <ul className={styles.puces}>
                 {e.leurres.map((leurre, j) => (
                   <li key={j}>{leurre}</li>
@@ -612,8 +575,6 @@ function Contenu({
               </ul>
             </Bloc>
           ))}
-          {marque(`${p}.elements`)}
-          {marque(`${p}.categories`)}
         </>
       )
   }

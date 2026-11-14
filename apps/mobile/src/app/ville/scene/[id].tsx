@@ -17,7 +17,7 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native'
-import Animated, { FadeIn, ZoomIn } from 'react-native-reanimated'
+import Animated, { FadeIn, FadeOut, ZoomIn } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { useBarreEtatClaire } from '@/components/BarreEtat'
@@ -39,6 +39,7 @@ import {
   type ResultatEtape,
 } from '@/components/ville/etapes'
 import { PageVille, type PageVilleRef } from '@/components/ville/PageVille'
+import { Patience } from '@/components/ville/Patience'
 import { t } from '@/i18n/fr'
 import { fuseauDuTelephone } from '@/services/fuseau'
 import { nombreEntier } from '@/services/nombres'
@@ -190,10 +191,12 @@ function Scene({
   // The sheet's height, so the camera keeps the stage's subject above it. Small changes (a
   // caption's second line) are not worth moving the camera for.
   const hauteurEnvoyee = useRef(0)
+  const [hauteurFeuille, setHauteurFeuille] = useState(0)
   const surHauteurFeuille = useCallback(
     (h: number) => {
       if (Math.abs(h - hauteurEnvoyee.current) < 24) return
       hauteurEnvoyee.current = h
+      setHauteurFeuille(h)
       envoyer({ type: 'marges', haut: (insets.top + 56) / height, bas: h / height })
     },
     [envoyer, height, insets.top],
@@ -206,8 +209,11 @@ function Scene({
     },
     [envoyer],
   )
+  // The décor fades in once it is drawn, instead of appearing over an empty band.
+  const [decorVu, setDecorVu] = useState(false)
   const surEvenement = useCallback(
     (e: Evenement) => {
+      if (e.type === 'visible') setDecorVu(true)
       if (e.type === 'decorPret' && e.decor === contenu.decor.cle)
         setDecor({ foule: e.foule, vues: e.vues })
       if (e.type === 'acteurTouche') toucher.current?.(e.cle, e.place)
@@ -388,6 +394,15 @@ function Scene({
             fond={couleurs.bleuNuit}
             style={StyleSheet.absoluteFill}
           />
+          {!decorVu ? (
+            <Animated.View
+              exiting={FadeOut.duration(450)}
+              style={[StyleSheet.absoluteFill, styles.voile, { paddingBottom: hauteurFeuille }]}
+              pointerEvents="none"
+            >
+              <Patience clair />
+            </Animated.View>
+          ) : null}
 
           <View style={[styles.barre, { top: insets.top + espaces.xs }]}>
             <Pressable
@@ -728,6 +743,11 @@ const styles = StyleSheet.create({
   },
   niveauChoisi: { backgroundColor: couleurs.or, borderColor: couleurs.or },
   niveauFerme: { opacity: 0.45 },
+  voile: {
+    backgroundColor: couleurs.bleuNuit,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   niveauTexte: { fontFamily: polices.bold, fontSize: 14, color: couleurs.blanc },
   niveauTexteChoisi: { color: couleurs.bleuNuit },
   meta: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingTop: 4 },

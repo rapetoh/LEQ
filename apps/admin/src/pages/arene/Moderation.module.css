@@ -2,11 +2,43 @@
    the right. Rebecca reads and listens in one glance, then decides on the row above. */
 
 .bloc {
-  border-bottom: 1px solid var(--bordure, #e6e1da);
+  border-bottom: 1px solid var(--ligne);
 }
 
 .bloc:last-child {
   border-bottom: none;
+}
+
+/* A take's row: what it answered and when, its status when the list mixes them, the decisions. */
+.ligne {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 16px;
+}
+
+.texte {
+  min-width: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+@media (max-width: 760px) {
+  .ligne {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .actions {
+    justify-content: flex-start;
+  }
 }
 
 .relecture {
@@ -46,7 +78,7 @@
   margin: 0;
   padding: 12px 14px;
   border-radius: 12px;
-  background: var(--fond-doux, #f6f3ef);
+  background: var(--fond);
   font-size: 14px;
   line-height: 1.55;
   white-space: pre-wrap;

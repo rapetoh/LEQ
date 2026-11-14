@@ -102,9 +102,14 @@
   color: #fff;
 }
 
-.ouverture h2 {
+.ouvertureTitre {
   color: #fff;
   font-size: 20px;
+  line-height: 1.25;
+}
+
+h1.ouvertureTitre {
+  font-size: 24px;
 }
 
 .accroche {
@@ -115,10 +120,6 @@
 .situation {
   color: rgba(255, 255, 255, 0.88);
   line-height: 1.55;
-}
-
-.ouverture .corrige {
-  color: var(--or);
 }
 
 .etape {
@@ -259,12 +260,14 @@
   font-weight: 600;
 }
 
+/* What the character knows and the person never reads. */
 .cache {
-  padding: 10px 12px;
+  display: grid;
+  gap: 12px;
+  padding: 12px 14px;
   border-radius: 12px;
   border: 1px dashed var(--ligne-forte);
   color: var(--texte-2);
-  font-size: 13px;
 }
 
 .badge {
@@ -297,12 +300,6 @@
   color: var(--erreur);
 }
 
-.corrige {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: #a43a00;
-}
-
 .encadre {
   display: grid;
   gap: 8px;
@@ -320,11 +317,90 @@
   color: #7c3a06;
 }
 
+/* Where she says what to change: a card of its own, so it reads as her turn to speak. */
+.correction {
+  display: grid;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--ligne);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--ombre);
+}
+
+.correctionTitre {
+  font-size: 15px;
+}
+
+/* Her words about a place or a character, above its fields, with what they could not use. */
+.dicteeFiche {
+  display: grid;
+  gap: 10px;
+}
+
+/* The voice select and the button that plays it. */
+.voix {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.voix select {
+  flex: 1 1 200px;
+  width: auto;
+}
+
+.ecouter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ecouteErreur {
+  flex-basis: 100%;
+}
+
+/* Back to the list from an opened scene. */
+.retour {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 14px -4px;
+  padding: 4px 8px 4px 4px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--texte-2);
+  cursor: pointer;
+}
+
+.retour:hover {
+  color: var(--bleu-nuit);
+  background: var(--surface-2);
+}
+
 .pied {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
   padding-top: 10px;
+  border-top: 1px solid var(--ligne);
+}
+
+/* The scene's own buttons stay in reach while she reads a long scene. */
+.piedScene {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 12px 0 16px;
+  background: var(--fond);
   border-top: 1px solid var(--ligne);
 }
 
@@ -357,7 +433,15 @@
 
   .colonneApercu {
     position: static;
-    max-width: 520px;
+  }
+}
+
+/* One column, but wide enough: the decor and what it shows side by side. */
+@media (min-width: 700px) and (max-width: 1080px) {
+  .colonneApercu {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 14px;
   }
 }
 
@@ -378,6 +462,100 @@
   overflow: hidden;
 }
 
+/* Scenes by place, then by activity: each said once, above its scenes. */
+.groupes {
+  display: grid;
+  gap: 24px;
+}
+
+.groupeLieu {
+  display: grid;
+  gap: 10px;
+}
+
+.groupeTitre {
+  margin: 0;
+  font-size: inherit;
+}
+
+.groupeEntete {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  width: 100%;
+  padding: 14px 16px;
+  font: inherit;
+  color: var(--texte);
+  text-align: left;
+  cursor: pointer;
+}
+
+.groupeEntete:hover:not(:disabled) {
+  border-color: var(--ligne-forte);
+}
+
+.groupeEntete:focus-visible {
+  outline: 2px solid var(--bleu);
+  outline-offset: 2px;
+}
+
+.groupeEntete:disabled {
+  cursor: default;
+}
+
+.groupeNom {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.chevron {
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--texte-2);
+  border-bottom: 2px solid var(--texte-2);
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+  flex: none;
+}
+
+.chevron[data-ouvert='true'] {
+  transform: rotate(45deg);
+}
+
+.groupeEntete:disabled .chevron {
+  display: none;
+}
+
+.groupeCompte {
+  margin-left: auto;
+  color: var(--texte-3);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sousEntete {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 16px 8px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--ligne);
+}
+
+.listeCarte > div + div .sousEntete {
+  border-top: 1px solid var(--ligne);
+}
+
+.sousEntete h3 {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--texte-2);
+}
+
 .ligne {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto auto;
@@ -389,6 +567,10 @@
 
 .ligne:last-child {
   border-bottom: 0;
+}
+
+.ligneTexte {
+  min-width: 0;
 }
 
 .ligneInactive {
@@ -540,6 +722,10 @@
   font-size: 13px;
 }
 
+.personnage .badges {
+  justify-content: flex-start;
+}
+
 .personnageVoix {
   justify-self: start;
   background: var(--surface-2);
@@ -555,13 +741,63 @@
 }
 
 @media (max-width: 760px) {
-  .ligne,
+  /* The texts on top, the controls on one row under them. */
+  .ligne {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 10px 12px;
+  }
+
+  .ligne > :first-child {
+    grid-column: 1 / -1;
+  }
+
   .ligneLieu {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+  }
+
+  .ligneLieu > :first-child {
+    grid-column: auto;
+  }
+
+  .ligneLieu > .badges {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .ligneLieu > .badges:empty {
+    display: none;
+  }
+
+  .ligneLieu > :last-child {
+    grid-column: 3;
+    grid-row: 1;
   }
 
   .badges {
     justify-content: flex-start;
+  }
+
+  .ligne :global(.bouton) {
+    min-height: 34px;
+    padding-inline: 14px;
+  }
+
+  .filtres {
+    width: 100%;
+  }
+
+  .filtres select {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .personnages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .personnage {
+    padding: 12px;
   }
 
   .fiche {
@@ -569,6 +805,8 @@
   }
 
   .fiche > :first-child {
+    width: 100%;
     max-width: 220px;
+    justify-self: center;
   }
 }

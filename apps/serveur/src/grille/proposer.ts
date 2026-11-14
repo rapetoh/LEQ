@@ -141,8 +141,16 @@ export interface ContexteGrille {
   consignes: string
   /** The version she is correcting, or null for a first grid. */
   actuelle: readonly CritereExistant[] | null
-  /** The path, so the axes match what the défis teach. */
+  /** The path, so the axes match what the défis teach. Empty with La Ville on. */
   defis: ReadonlyArray<{ acte: string; titre: string; competence: string }>
+  /**
+   * La Ville on: the défis are out of the app (Rebecca, 2026-10-24) and the grid scores the
+   * Arena's takes, the duels and the first take, so the draft is written for those and its judged
+   * examples answer one of the Arena's subjects.
+   */
+  ville?: boolean
+  /** The Arena's subjects, with La Ville on. */
+  sujets?: readonly string[]
   motsBequilles: readonly string[]
   reperes: Partial<Record<MesureGrille, RepereMesure>>
 }
@@ -349,9 +357,23 @@ export function consignesGrille(contexte: ContexteGrille): string {
     return `- ${chemin} : ${m.nom}, en ${m.unite}.\n  repères : ${m.reperes}${observe}`
   }).join('\n')
 
+  const ville = contexte.ville === true
   const parcours = contexte.defis
     .map((d) => `- ${d.acte} · « ${d.titre} » : ${d.competence}`)
     .join('\n')
+  const sujets = (contexte.sujets ?? []).map((texte) => `- « ${texte} »`).join('\n')
+  const ceQuiEstNote = ville
+    ? "Ce que la grille note : une prise de parole enregistrée sur un téléphone, de trente secondes à trois minutes, sur le sujet de la semaine de l'Arène, en réponse à un duel, ou la première prise d'un nouveau compte. La même grille sert partout, et c'est sa note qui départage un duel."
+    : "Ce que la grille note : une prise de parole enregistrée sur un téléphone, de trente secondes à trois minutes, en réponse à un défi du parcours, à un sujet de l'Arène ou à un duel. La même grille sert partout, et chaque étape du parcours est validée quand la note atteint son seuil."
+  const calibrage = ville
+    ? "- la grille sépare trois profils : un débutant typique obtient 17 sur 30 au plus, une prise correcte sans plus de 18 à 24, un orateur entraîné au moins 26. La grille sera vérifiée sur ces trois profils avant d'être montrée à Rebecca."
+    : "- le seuil provisoire de réussite d'une étape est 18 sur 30, choisi pour laisser passer quelqu'un de correct sans être exigeant : un débutant typique reste en dessous (17 au plus), une prise correcte sans plus le passe sans approcher du maximum (18 à 24), un orateur entraîné obtient au moins 26. La grille sera vérifiée sur ces trois profils avant d'être montrée à Rebecca."
+  const aQuoiRepondent = ville
+    ? `Les sujets de l'Arène, auxquels les prises répondent :\n${sujets}`
+    : `Le parcours, acte par acte (ce que les défis travaillent) :\n${parcours}`
+  const exemplesSur = ville
+    ? "tutoiement ou vouvoiement selon le sujet), en réponse à un même sujet de l'Arène que tu nommes dans la définition"
+    : 'tutoiement ou vouvoiement selon le défi), en réponse à un même défi du parcours que tu nommes dans la définition'
 
   const actuelle =
     contexte.actuelle && contexte.actuelle.length > 0
@@ -360,7 +382,7 @@ export function consignesGrille(contexte: ContexteGrille): string {
 
   return `Tu prépares la grille d'évaluation de LEQ, une application qui entraîne à la prise de parole en public, en français. Rebecca, coach en éloquence, en est l'autorité : la grille que tu proposes est un brouillon qu'elle va relire, corriger et publier elle-même. Elle doit être assez juste et complète pour qu'elle n'ait qu'à ajuster.
 
-Ce que la grille note : une prise de parole enregistrée sur un téléphone, de trente secondes à trois minutes, en réponse à un défi du parcours, à un sujet de l'Arène ou à un duel. La même grille sert partout, et chaque étape du parcours est validée quand la note atteint son seuil.
+${ceQuiEstNote}
 
 Comment la note est calculée :
 - La note totale est la somme des axes.
@@ -372,15 +394,14 @@ Ce qui est déjà décidé avec Rebecca, en septembre 2026 :
 - quatre axes mesurés : le débit, les mots béquilles, les silences et la respiration, l'énergie de la voix ;
 - deux axes jugés : la structure du propos (une entrée, un développement, une sortie, un fil qu'on suit, une réponse à la consigne) et la conviction (on a envie d'écouter jusqu'au bout, les arguments portent, la personne s'engage) ;
 - environ deux tiers de mesure et un tiers de jugement ;
-- le seuil provisoire de réussite d'une étape est 18 sur 30, choisi pour laisser passer quelqu'un de correct sans être exigeant : un débutant typique reste en dessous (17 au plus), une prise correcte sans plus le passe sans approcher du maximum (18 à 24), un orateur entraîné obtient au moins 26. La grille sera vérifiée sur ces trois profils avant d'être montrée à Rebecca.
+${calibrage}
 
 Les mesures que l'application calcule sur chaque prise :
 ${mesures}
 
 Les mots béquilles comptés : ${contexte.motsBequilles.join(', ')}.
 
-Le parcours, acte par acte (ce que les défis travaillent) :
-${parcours}
+${aQuoiRepondent}
 
 ${actuelle}
 
@@ -396,7 +417,7 @@ Règles de construction :
 3. Un axe jugé :
    - elements est une liste vide et score_max vaut 5 ;
    - definition dit précisément ce qui est regardé dans le texte de la prise ;
-   - exemple_cinq et exemple_deux sont deux transcriptions de prise, de 110 à 160 mots chacune, écrites comme une vraie personne parle à l'oral (phrases parlées, un « euh » de temps en temps, tutoiement ou vouvoiement selon le défi), en réponse à un même défi du parcours que tu nommes dans la définition : la première vaut 5 sur l'axe, la seconde 2, et elles diffèrent surtout par ce que l'axe regarde. Pour la structure, celle à 5 annonce où elle va, avance en deux ou trois temps et conclut ; celle à 2 part d'une idée, en change, et s'arrête sans conclure. Pour la conviction, celle à 5 s'engage, donne un exemple vécu et s'adresse à celui qui écoute ; celle à 2 reste vague et prudente. Elles sont crédibles : une prise à 2 n'est pas une caricature, c'est une prise moyenne.
+   - exemple_cinq et exemple_deux sont deux transcriptions de prise, de 110 à 160 mots chacune, écrites comme une vraie personne parle à l'oral (phrases parlées, un « euh » de temps en temps, ${exemplesSur} : la première vaut 5 sur l'axe, la seconde 2, et elles diffèrent surtout par ce que l'axe regarde. Pour la structure, celle à 5 annonce où elle va, avance en deux ou trois temps et conclut ; celle à 2 part d'une idée, en change, et s'arrête sans conclure. Pour la conviction, celle à 5 s'engage, donne un exemple vécu et s'adresse à celui qui écoute ; celle à 2 reste vague et prudente. Elles sont crédibles : une prise à 2 n'est pas une caricature, c'est une prise moyenne.
 4. nom : deux à quatre mots, le nom que la personne lit sur son retour (« Débit », « Mots béquilles », « Structure du propos »).
 5. definition : une ou deux phrases pour Rebecca et pour le modèle qui note, qui disent ce que l'axe regarde.
 6. cle : en minuscules, lettres sans accent, chiffres et tirets bas (« debit », « silences_respiration »), toutes différentes.

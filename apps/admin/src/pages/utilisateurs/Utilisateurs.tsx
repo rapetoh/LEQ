@@ -1,12 +1,18 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useId, useState } from 'react'
 import { NOMS_REGION, type Profil } from '@leq/domaine'
-import { DialogueConfirmation } from '../../composants/Dialogue'
+import { DialogueEdition } from '../../composants/DialogueEdition'
+import { BarreOutils, Echec, Filtres, Squelette, Vide } from '../../composants/Etats'
+import { Icone } from '../../composants/Icone'
+import { Vignette } from '../../composants/Lignes'
+import lignes from '../../composants/Lignes.module.css'
 import { useNotifier } from '../../composants/toastContext'
 import { fr } from '../../fr'
 import {
+  chargerComptes,
   chargerProfils,
   chargerSuspensions,
+  cleRequeteComptes,
   cleRequeteProfils,
   cleRequeteSuspensions,
   reactiverCompte,
@@ -14,21 +20,36 @@ import {
 } from '../../services/utilisateurs'
 import styles from '../banques/Banques.module.css'
 
+const u = fr.utilisateurs
+
 function formaterDate(iso: string): string {
   return new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium' }).format(new Date(iso))
 }
 
-/** Profiles as the admin sees them: no e-mail (it lives in auth), a first name when given, the region, the role, the state. */
+const SUPABASE = (import.meta.env.VITE_SUPABASE_URL ?? '').replace(/\/$/, '')
+const urlAvatar = (chemin: string | null) =>
+  chemin ? `${SUPABASE}/storage/v1/object/public/avatars/${chemin}` : null
+
+type Filtre = 'tous' | 'suspendus' | 'admins'
+
+/**
+ * The people with an account: a first name when they gave one, their address, their region, the
+ * role and the state. Suspending is the one thing done here, and it says what it does when asked.
+ */
 export function Utilisateurs() {
-  const id = useId()
   const notifier = useNotifier()
   const clientRequetes = useQueryClient()
   const profils = useQuery({ queryKey: cleRequeteProfils, queryFn: chargerProfils })
   const suspensions = useQuery({ queryKey: cleRequeteSuspensions, queryFn: chargerSuspensions })
+  const ids = (profils.data ?? []).map((p) => p.id)
+  const comptes = useQuery({
+    queryKey: [...cleRequeteComptes, ...ids],
+    queryFn: () => chargerComptes(ids),
+    enabled: ids.length > 0,
+  })
   const [recherche, setRecherche] = useState('')
-  const [filtre, setFiltre] = useState<'tous' | 'suspendus' | 'admins'>('tous')
+  const [filtre, setFiltre] = useState<Filtre>('tous')
   const [aSuspendre, setASuspendre] = useState<Profil | null>(null)
-  const [motif, setMotif] = useState('')
 
   const invalider = () => {
     void clientRequetes.invalidateQueries({ queryKey: cleRequeteSuspensions })
@@ -37,21 +58,18 @@ export function Utilisateurs() {
   const suspension = useMutation({
     mutationFn: ({ uid, motif }: { uid: string; motif: string }) => suspendreCompte(uid, motif),
     onSuccess: () => {
-      notifier({ type: 'succes', message: fr.utilisateurs.suspendu })
-      setMotif('')
+      notifier({ type: 'succes', message: u.suspenduFait })
       return invalider()
     },
-    onError: (e: Error) =>
-      notifier({ type: 'erreur', message: fr.utilisateurs.erreur, details: e.message }),
+    onError: (e: Error) => notifier({ type: 'erreur', message: u.erreur, details: e.message }),
   })
   const reactivation = useMutation({
     mutationFn: reactiverCompte,
     onSuccess: () => {
-      notifier({ type: 'succes', message: fr.utilisateurs.reactive })
+      notifier({ type: 'succes', message: u.reactive })
       return invalider()
     },
-    onError: (e: Error) =>
-      notifier({ type: 'erreur', message: fr.utilisateurs.erreur, details: e.message }),
+    onError: (e: Error) => notifier({ type: 'erreur', message: u.erreur, details: e.message }),
   })
 
   const motifsOuverts = new Map(
@@ -60,168 +78,212 @@ export function Utilisateurs() {
       .map((s) => [s.utilisateur_id, s.motif]),
   )
   const terme = recherche.trim().toLowerCase()
-  const lignes = (profils.data ?? []).filter((p) => {
+  const tous = profils.data ?? []
+  const visibles = tous.filter((p) => {
     if (filtre === 'suspendus' && p.suspendu_le === null) return false
     if (filtre === 'admins' && p.role !== 'admin') return false
     if (terme === '') return true
-    return (p.prenom ?? '').toLowerCase().includes(terme) || p.id.startsWith(terme)
+    const email = comptes.data?.get(p.id)?.email ?? ''
+    return (p.prenom ?? '').toLowerCase().includes(terme) || email.toLowerCase().includes(terme)
   })
+  const nombreSuspendus = tous.filter((p) => p.suspendu_le !== null).length
 
   return (
     <div className="page">
       <header className={styles.entete}>
         <div>
-          <h1>{fr.utilisateurs.titre}</h1>
-          <p>{fr.utilisateurs.intro}</p>
+          <h1>{u.titre}</h1>
         </div>
-        <span className={styles.compte}>{fr.utilisateurs.nombre(profils.data?.length ?? 0)}</span>
       </header>
 
-      <div className={styles.formulaireInline} style={{ marginBottom: 14 }}>
-        <input
-          className="champ"
-          aria-label={fr.utilisateurs.rechercher}
-          placeholder={fr.utilisateurs.rechercher}
-          value={recherche}
-          onChange={(e) => setRecherche(e.target.value)}
+      <BarreOutils recherche={recherche} onRecherche={setRecherche} placeholder={u.rechercher}>
+        <Filtres
+          valeur={filtre}
+          libelle={u.filtrer}
+          onChange={setFiltre}
+          options={[
+            { cle: 'tous', libelle: u.filtres.tous },
+            {
+              cle: 'suspendus',
+              libelle: fr.etats.avecNombre(u.filtres.suspendus, nombreSuspendus),
+            },
+            { cle: 'admins', libelle: u.filtres.admins },
+          ]}
         />
-        {(['tous', 'suspendus', 'admins'] as const).map((f) => (
-          <button
-            key={f}
-            type="button"
-            className={`bouton ${filtre === f ? 'bouton-principal' : 'bouton-secondaire'}`}
-            aria-pressed={filtre === f}
-            onClick={() => setFiltre(f)}
-          >
-            {fr.utilisateurs.filtres[f]}
-          </button>
-        ))}
-      </div>
+        {profils.isSuccess ? (
+          <span className="compte pousse">{u.nombre(visibles.length)}</span>
+        ) : null}
+      </BarreOutils>
 
       {profils.isPending ? (
-        <p className="etat" role="status">
-          {fr.commun.chargement}
-        </p>
+        <Squelette lignes={6} />
       ) : profils.isError ? (
-        <div className="etat etat-erreur" role="alert">
-          <p>{fr.utilisateurs.erreurChargement}</p>
-          <p className="mono">{profils.error.message}</p>
-        </div>
-      ) : lignes.length === 0 ? (
-        <p className="etat">{fr.utilisateurs.vide}</p>
-      ) : (
-        <div className={`carte ${styles.liste}`}>
-          {lignes.map((p) => (
-            <div
-              key={p.id}
-              className={`${styles.ligne} ${p.suspendu_le ? styles.ligneInactive : ''}`}
+        <Echec
+          titre={u.erreurChargement}
+          detail={profils.error.message}
+          action={
+            <button
+              type="button"
+              className="bouton bouton-secondaire"
+              onClick={() => void profils.refetch()}
             >
-              <span className={styles.ordre}>{p.role === 'admin' ? 'A' : '·'}</span>
-              <div>
-                <span className={styles.titre}>{p.prenom ?? fr.utilisateurs.sansPrenom}</span>
-                <p className={styles.detail}>
-                  <span className="mono">{p.id}</span> ·{' '}
-                  {fr.utilisateurs.depuis(formaterDate(p.cree_le))}
-                  {p.region ? ` · ${NOMS_REGION[p.region]}` : ''}
-                  {p.suspendu_le
-                    ? ` · ${fr.utilisateurs.suspenduDepuis(formaterDate(p.suspendu_le))}`
-                    : ''}
-                  {motifsOuverts.get(p.id) ? ` · ${motifsOuverts.get(p.id)}` : ''}
-                </p>
+              {fr.commun.reessayer}
+            </button>
+          }
+        />
+      ) : visibles.length === 0 ? (
+        terme !== '' ? (
+          <Vide marque="⌕" titre={fr.etats.aucunResultat} texte={fr.etats.aucunResultatTexte} />
+        ) : (
+          <Vide marque="·" titre={u.vides[filtre]} />
+        )
+      ) : (
+        <div className={`carte ${lignes.liste}`}>
+          {visibles.map((p) => {
+            const compte = comptes.data?.get(p.id)
+            const meta = [u.depuis(formaterDate(p.cree_le))]
+            if (p.region) meta.push(NOMS_REGION[p.region])
+            if (p.suspendu_le) meta.push(u.suspenduLe(formaterDate(p.suspendu_le)))
+            const motif = motifsOuverts.get(p.id)
+            if (motif) meta.push(motif)
+            return (
+              <div key={p.id} className={`${lignes.ligne} ${p.suspendu_le ? lignes.eteinte : ''}`}>
+                <Vignette
+                  ronde
+                  calme={p.prenom === null}
+                  url={urlAvatar(p.avatar_chemin)}
+                  initiale={p.prenom?.charAt(0).toLocaleUpperCase('fr-FR') ?? ''}
+                >
+                  {p.prenom === null && !p.avatar_chemin ? (
+                    <Icone nom="utilisateurs" taille={18} />
+                  ) : undefined}
+                </Vignette>
+                <div className={lignes.corps}>
+                  <span className={lignes.titre}>{p.prenom ?? u.sansPrenom}</span>
+                  {compte?.email ? (
+                    <p className={lignes.texte}>{compte.email}</p>
+                  ) : compte?.anonyme ? (
+                    <p className={lignes.texte}>{u.pasInscrit}</p>
+                  ) : null}
+                  <p className={lignes.meta}>{meta.join(' · ')}</p>
+                </div>
+                <div className={lignes.cote}>
+                  {p.role === 'admin' || p.suspendu_le ? (
+                    <div className={lignes.pastilles}>
+                      {p.role === 'admin' ? (
+                        <span className={lignes.pastilleSucces}>{u.admin}</span>
+                      ) : null}
+                      {p.suspendu_le ? (
+                        <span className={lignes.pastilleCalme}>{u.suspendu}</span>
+                      ) : null}
+                    </div>
+                  ) : null}
+                  {p.role === 'admin' ? null : (
+                    <div className={lignes.actions}>
+                      {p.suspendu_le ? (
+                        <button
+                          type="button"
+                          className="bouton bouton-secondaire"
+                          disabled={reactivation.isPending}
+                          onClick={() => reactivation.mutate(p.id)}
+                        >
+                          {u.reactiver}
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          className="bouton bouton-discret"
+                          onClick={() => setASuspendre(p)}
+                        >
+                          {u.suspendre}
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
               </div>
-              <div className={styles.badges}>
-                {p.role === 'admin' ? (
-                  <span className={styles.badgeValide}>{fr.utilisateurs.admin}</span>
-                ) : null}
-                {p.suspendu_le ? (
-                  <span className={styles.badgeInactif}>{fr.utilisateurs.filtres.suspendus}</span>
-                ) : null}
-              </div>
-              <div className={styles.actions}>
-                {p.role === 'admin' ? null : p.suspendu_le ? (
-                  <button
-                    type="button"
-                    className="bouton bouton-secondaire"
-                    disabled={reactivation.isPending}
-                    onClick={() => reactivation.mutate(p.id)}
-                  >
-                    {fr.utilisateurs.reactiver}
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    className="bouton bouton-discret"
-                    onClick={() => setASuspendre(p)}
-                  >
-                    {fr.utilisateurs.suspendre}
-                  </button>
-                )}
-              </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       )}
 
-      {aSuspendre ? (
-        <div
-          className={`carte ${styles.formulaire}`}
-          style={{ marginTop: 16 }}
-          role="dialog"
-          aria-labelledby={`${id}-titre`}
-        >
-          <h2 id={`${id}-titre`}>
-            {fr.utilisateurs.suspendreTitre(aSuspendre.prenom ?? fr.utilisateurs.sansPrenom)}
-          </h2>
-          <p className={styles.aide}>{fr.utilisateurs.suspendreMessage}</p>
-          <label htmlFor={`${id}-motif`} className="etiquette">
-            {fr.utilisateurs.motif}
-          </label>
-          <textarea
-            id={`${id}-motif`}
-            className="champ"
-            rows={2}
-            value={motif}
-            onChange={(e) => setMotif(e.target.value)}
+      <DialogueEdition
+        ouvert={aSuspendre !== null}
+        titre={u.suspendreTitre(aSuspendre?.prenom ?? null)}
+        onFermer={() => setASuspendre(null)}
+      >
+        {aSuspendre ? (
+          <FormulaireSuspension
+            // A fresh form per person: a reason typed for someone else never pre-fills it.
+            key={aSuspendre.id}
+            profil={aSuspendre}
+            enCours={suspension.isPending}
+            onSuspendre={(motif) =>
+              // The dialog stays open until the write lands, so a failed suspension keeps the
+              // reason under the eyes of the person who typed it.
+              suspension.mutate(
+                { uid: aSuspendre.id, motif },
+                { onSuccess: () => setASuspendre(null) },
+              )
+            }
+            onAnnuler={() => setASuspendre(null)}
           />
-          <div className={styles.piedFormulaire}>
-            <div>
-              <button
-                type="button"
-                className="bouton bouton-principal"
-                disabled={motif.trim() === '' || suspension.isPending}
-                // The panel stays open until the write lands: closing it first left the typed
-                // reason in state, so a failed suspension pre-filled the next person's panel
-                // with somebody else's words and armed the confirm button.
-                onClick={() => {
-                  suspension.mutate(
-                    { uid: aSuspendre.id, motif: motif.trim() },
-                    { onSuccess: () => setASuspendre(null) },
-                  )
-                }}
-              >
-                {fr.utilisateurs.suspendre}
-              </button>
-              <button
-                type="button"
-                className="bouton bouton-discret"
-                onClick={() => setASuspendre(null)}
-              >
-                {fr.commun.annuler}
-              </button>
-            </div>
-          </div>
-        </div>
-      ) : null}
-
-      <DialogueConfirmation
-        ouvert={false}
-        titre=""
-        message=""
-        libelleConfirmer=""
-        libelleAnnuler=""
-        onConfirmer={() => undefined}
-        onAnnuler={() => undefined}
-      />
+        ) : null}
+      </DialogueEdition>
     </div>
+  )
+}
+
+function FormulaireSuspension({
+  profil,
+  enCours,
+  onSuspendre,
+  onAnnuler,
+}: {
+  profil: Profil
+  enCours: boolean
+  onSuspendre: (motif: string) => void
+  onAnnuler: () => void
+}) {
+  const id = useId()
+  const [motif, setMotif] = useState('')
+  return (
+    <form
+      className={styles.formulaire}
+      style={{ padding: 0 }}
+      noValidate
+      onSubmit={(e) => {
+        e.preventDefault()
+        if (motif.trim() !== '') onSuspendre(motif.trim())
+      }}
+    >
+      <p>{u.suspendreMessage(profil.prenom ?? u.laPersonne)}</p>
+      <div>
+        <label htmlFor={`${id}-motif`} className="etiquette">
+          {u.motif}
+        </label>
+        <textarea
+          id={`${id}-motif`}
+          className="champ"
+          rows={3}
+          value={motif}
+          onChange={(e) => setMotif(e.target.value)}
+        />
+      </div>
+      <div className={styles.piedFormulaire}>
+        <div>
+          <button
+            type="submit"
+            className="bouton bouton-danger"
+            disabled={motif.trim() === '' || enCours}
+          >
+            {u.suspendre}
+          </button>
+          <button type="button" className="bouton bouton-discret" onClick={onAnnuler}>
+            {fr.commun.annuler}
+          </button>
+        </div>
+      </div>
+    </form>
   )
 }

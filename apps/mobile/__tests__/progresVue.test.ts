@@ -10,7 +10,7 @@ import {
   positionDebit,
   zoneDebit,
 } from '@/services/progresVue'
-import { lireHeure, planifier } from '@/services/rappels'
+import { lireHeure, planifier, textesRappels } from '@/services/rappels'
 
 describe('evolutionAppuis', () => {
   const semaines = [
@@ -92,6 +92,14 @@ describe('planifier', () => {
     expect(planifier({ ...base, notif_rappel: false }, midi).quotidien).toBeNull()
     expect(lireHeure('bidon')).toEqual({ heure: 21, minute: 30 })
     expect(lireHeure('07:05')).toEqual({ heure: 7, minute: 5 })
+  })
+
+  it('speaks of the scene of the day once La Ville replaced the défis', () => {
+    const ville = textesRappels(true)
+    expect(ville.quotidien.title).toBe("La scène du jour t'attend.")
+    expect(JSON.stringify(ville)).not.toMatch(/défi|prise/i)
+    expect(textesRappels(false).quotidien.title).toBe("Ton défi du jour t'attend.")
+    expect(textesRappels(false).serie.body).toBe('Une prise avant minuit pour la conserver.')
   })
 })
 

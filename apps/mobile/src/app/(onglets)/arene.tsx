@@ -25,6 +25,7 @@ import {
   messageRefus,
   retirerMaPrise,
   useClassement,
+  useCorpsSansSujet,
   useDernierSujetClos,
   useMaPrise,
   useMesDuels,
@@ -161,6 +162,7 @@ function Sujet() {
   const clientRequetes = useQueryClient()
   const configuration = useConfiguration()
   const sujet = useSujet()
+  const corpsSansSujet = useCorpsSansSujet()
   const maPrise = useMaPrise(sujet.data?.id ?? null)
   const anonyme = useEstAnonyme()
   const classement = useClassement()
@@ -228,9 +230,11 @@ function Sujet() {
           <Text style={[typographie.titreCarte, { color: theme.texte }]}>
             {t('arene.aucunSujetTitre')}
           </Text>
-          <Text style={[typographie.corps, { color: theme.texteSecondaire }]}>
-            {t('arene.aucunSujetCorps')}
-          </Text>
+          {corpsSansSujet ? (
+            <Text style={[typographie.corps, { color: theme.texteSecondaire }]}>
+              {corpsSansSujet}
+            </Text>
+          ) : null}
         </Carte>
         <PodiumPasse />
       </View>

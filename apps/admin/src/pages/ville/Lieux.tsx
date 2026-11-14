@@ -3,12 +3,20 @@ import { useId, useState } from 'react'
 import { LIBELLES_CONTEXTE, type Carriere, type Lieu, type Ouverture } from '@leq/domaine'
 
 import { DialogueEdition } from '../../composants/DialogueEdition'
+import { DicteeFormulaire } from '../../composants/dictee/DicteeFormulaire'
+import { Incompris } from '../../composants/dictee/SaisieDictee'
 import { Echec, Squelette, Vide } from '../../composants/Etats'
 import { Interrupteur } from '../../composants/Interrupteur'
 import { useNotifier } from '../../composants/toastContext'
 import { fr } from '../../fr'
 import { saisieDepuisLieu, validerLieu, type ErreurLieu, type SaisieLieu } from '../../modele/ville'
-import { chargerCarrieres, chargerLieux, clesVille, modifierLieu } from '../../services/ville'
+import {
+  chargerCarrieres,
+  chargerLieux,
+  clesVille,
+  dicterLieu,
+  modifierLieu,
+} from '../../services/ville'
 import { Champ, Nombre } from '../banques/FormulaireDefi'
 import { ChampTexte } from './ChampTexte'
 import { messageErreur } from './erreurs'
@@ -62,7 +70,6 @@ export function Lieux() {
       <header className={styles.entete}>
         <div>
           <h1>{t.titre}</h1>
-          <p>{t.intro}</p>
         </div>
       </header>
 
@@ -154,7 +161,22 @@ function FormulaireLieu({
   const c = t.champs
   const [saisie, setSaisie] = useState<SaisieLieu>(() => saisieDepuisLieu(lieu))
   const [erreurs, setErreurs] = useState<Partial<Record<keyof SaisieLieu, ErreurLieu>>>({})
+  const [incompris, setIncompris] = useState<readonly string[]>([])
   const carriere = carrieres.find((x) => x.cle === saisie.carriere) ?? null
+
+  /** The place as the form holds it now, what her words change. */
+  function fiche() {
+    const lu = validerLieu(saisie)
+    if (lu.ok) {
+      const { nom, description, ouverture } = lu.valeur
+      return { nom, description, ouverture }
+    }
+    return {
+      nom: saisie.nom.trim() || lieu.nom,
+      description: saisie.description.trim() || lieu.description,
+      ouverture: lieu.ouverture,
+    }
+  }
 
   function changer<K extends keyof SaisieLieu>(champ: K, valeur: SaisieLieu[K]) {
     setSaisie((s) => ({ ...s, [champ]: valeur }))
@@ -184,6 +206,28 @@ function FormulaireLieu({
         onEnregistrer(resultat.valeur)
       }}
     >
+      <div className={styles.dicteeFiche}>
+        <DicteeFormulaire
+          ouverte={false}
+          libelleOuvrir={fr.ville.fiche.ouvrir}
+          libelleFermer={fr.ville.fiche.fermer}
+          intro={fr.ville.fiche.intro}
+          exemple={t.dictee.exemple}
+          libelleProposer={t.dictee.proposer}
+          erreur={t.dictee.erreur}
+          envoyer={(entree) => dicterLieu(entree, fiche())}
+          onResultat={(r) => {
+            setSaisie((s) => ({
+              ...saisieDepuisLieu({ ...r.lieu, ordre: 0, actif: s.actif }),
+              ordre: s.ordre,
+            }))
+            setErreurs({})
+            setIncompris(r.incompris)
+          }}
+        />
+        <Incompris titre={t.dictee.incompris} phrases={incompris} />
+      </div>
+
       <ChampTexte
         id={`${id}-nom`}
         libelle={c.nom}
@@ -204,7 +248,9 @@ function FormulaireLieu({
         <Champ
           id={`${id}-ouverture`}
           libelle={c.ouverture}
-          aide={c.ouvertureAccueil(LIBELLES_CONTEXTE[lieu.contexte])}
+          {...(saisie.genre === 'toujours'
+            ? {}
+            : { aide: c.ouvertureAccueil(LIBELLES_CONTEXTE[lieu.contexte]) })}
         >
           <select
             id={`${id}-ouverture`}

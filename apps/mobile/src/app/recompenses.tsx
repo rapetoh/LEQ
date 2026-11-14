@@ -18,7 +18,7 @@ import { Icone, type NomMaterial, type NomSF } from '@/components/ui/Icone'
 import { t } from '@/i18n/fr'
 import { useActualisation } from '@/services/actualisation'
 import { useEstAnonyme, versCompte } from '@/services/compte'
-import { useConfiguration } from '@/services/configuration'
+import { useConfiguration, useDrapeaux } from '@/services/configuration'
 import {
   ErreurEchange,
   echangerRecompense,
@@ -62,6 +62,7 @@ export default function Recompenses() {
   const clientRequetes = useQueryClient()
   const boutique = useBoutique()
   const configuration = useConfiguration()
+  const drapeaux = useDrapeaux()
   const anonyme = useEstAnonyme()
   const [message, setMessage] = useState<{ texte: string; succes: boolean } | null>(null)
   // Past the blue hero, the status bar needs its frosted strip; over the hero it would be a
@@ -96,8 +97,14 @@ export default function Recompenses() {
     [...aEchanger]
       .filter((r) => (r.cout_points ?? 0) > points.solde)
       .sort((a, b) => (a.cout_points ?? 0) - (b.cout_points ?? 0))[0] ?? null
-  const parDefi = configuration.data?.points_par_defi ?? null
-  const parVote = configuration.data?.points_par_vote ?? null
+  // What earns points today. With La Ville the défis are gone: a scene won for the first time at
+  // a difficulty pays (the scene of the day too), and a vote pays only where the week's subject
+  // is open.
+  const ville = drapeaux.data?.ville === true
+  const parDefi = ville ? null : (configuration.data?.points_par_defi ?? null)
+  const parScene = ville ? (configuration.data?.points_par_partie_ville ?? null) : null
+  const parVote =
+    ville && drapeaux.data?.arene !== true ? null : (configuration.data?.points_par_vote ?? null)
 
   const confirmer = (recompense: RecompenseBoutique) => {
     if (recompense.cout_points === null) return
@@ -176,12 +183,18 @@ export default function Recompenses() {
             </View>
           ) : null}
 
-          {parDefi !== null || parVote !== null ? (
+          {parDefi !== null || parScene !== null || parVote !== null ? (
             <View style={styles.gains}>
               {parDefi !== null ? (
                 <Gain
                   icone={{ sf: 'flag.fill', material: 'flag' }}
                   texte={t('recompenses.parDefi', { points: parDefi })}
+                />
+              ) : null}
+              {parScene !== null ? (
+                <Gain
+                  icone={{ sf: 'building.2.fill', material: 'location-city' }}
+                  texte={t('recompenses.parScene', { points: parScene })}
                 />
               ) : null}
               {parVote !== null ? (

@@ -131,6 +131,11 @@ La maquette est le plancher : chaque écran construit doit l'égaler ou faire un
       Construit : la photo arrivait après un disque orange vide, « Ton profil » devenait le prénom, la ligne sous le nom se remplissait en deux fois, la carte « Tes mesures » apparaissait et poussait tout vers le bas, les tuiles montraient « · ».  
       Correction : l'initiale est toujours dessinée et la photo s'y pose en fondu (aussitôt quand elle vient du cache, l'initiale reste si elle ne charge pas) ; le profil gardé sur le téléphone, la photo, les mesures et les tuiles sont préchargés avec les onglets ; chaque emplacement garde sa hauteur (lignes de squelette à la taille du texte) ; la carte « Tes mesures » ouvre le retour de la prise ; une erreur garde ce qui est chargé.
 
+- [x] **B1** (2026-11-14) `apps/mobile/src/app/(onglets)/aujourdhui.tsx`  
+      Maquette : la carte orange « Ton défi du jour », ses points de progression dans l'acte, « Je me lance ».  
+      Construit : la même carte, alors que Rebecca a sorti les défis de l'application (2026-10-24) et que les onglets Défis et Jeux avaient laissé la place à La Ville.  
+      Correction : La Ville en ligne, la carte est « La scène du jour » de la ville : le lieu en pastille, le titre, l'accroche, le genre de scène (« La conversation · À voix haute »), « Je me lance » ouvre la scène, et « Ta série est validée pour aujourd'hui » quand elle l'est. Sans La Ville, la carte du parcours reste. La maquette n'est pas suivie parce qu'elle montre une fonction qui n'existe plus dans l'application.
+
 ## Reste à vérifier
 
 Chaque ligne est cochée sur le code et sur le simulateur. La vérification finale est celle de Roch sur son iPhone, écran par écran, contre la maquette : ce qui lui paraît en dessous revient ici en nouvelle ligne.

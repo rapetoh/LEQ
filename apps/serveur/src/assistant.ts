@@ -4,6 +4,21 @@
 import { BrouillonDefiSchema, MOTS_BEQUILLES_V1 } from '@leq/domaine'
 import type pg from 'pg'
 import {
+  aujourdhui,
+  consignesAnnonce,
+  consignesAtelier,
+  consignesRecompense,
+  lireAnnonce,
+  lireAtelier,
+  lireRecompense,
+  RedacteurCommunauteOpenAI,
+  SCHEMA_ANNONCE,
+  SCHEMA_ATELIER,
+  SCHEMA_RECOMPENSE,
+  type AtelierConnu,
+  type RecompenseConnue,
+} from './communaute/dicter.js'
+import {
   lireBrouillon,
   RedacteurDefiOpenAI,
   RelecteurJeuOpenAI,
@@ -21,6 +36,13 @@ import { RedacteurOpenAI } from './grille/proposer.js'
 import type { ConfigOpenAI } from './openai/client.js'
 import { lirePropositions, ProposeurOpenAI, type DefiDictee } from './regles/dicter.js'
 import { operationScene, RedacteurSceneOpenAI, RelecteurSceneOpenAI } from './ville/creer.js'
+import {
+  operationEcoute,
+  operationLieu,
+  operationPersonnage,
+  RedacteurFicheOpenAI,
+} from './ville/fiches.js'
+import { synthetiser } from './ville/voix.js'
 
 export function creerOperationsAssistant(
   pool: pg.Pool,
@@ -31,6 +53,13 @@ export function creerOperationsAssistant(
   const grille = creerProposeurGrille(pool, new RedacteurOpenAI(openai))
   const defi = new RedacteurDefiOpenAI(openai)
   const relecteur = new RelecteurJeuOpenAI(openai)
+  const communaute = new RedacteurCommunauteOpenAI(openai)
+  // The form she is correcting, when she dictates a change to it rather than a new one.
+  const brouillonDe = (parametres: Record<string, unknown>) =>
+    typeof parametres.brouillon === 'object' && parametres.brouillon !== null
+      ? parametres.brouillon
+      : null
+  const fiche = new RedacteurFicheOpenAI(openai)
 
   return {
     // /grille: a whole grid to correct, from what she says, or from nothing but what the app
@@ -95,9 +124,68 @@ export function creerOperationsAssistant(
       },
     },
 
+    // /annonces: one announcement, from what she wants to say; the workshops to come are given
+    // so that a date or a place comes from them, never from the model.
+    annonce: {
+      async executer({ texte, parametres }) {
+        const { rows } = await pool.query<AtelierConnu>(
+          `select titre, date_debut, lieu, en_ligne, places from public.ateliers
+            where publie and date_debut > now() order by date_debut limit 12`,
+        )
+        const ateliers = rows.map((r) => ({
+          ...r,
+          date_debut: new Date(r.date_debut).toISOString(),
+        }))
+        const brut = await communaute.rediger(
+          consignesAnnonce(ateliers, brouillonDe(parametres)),
+          texte,
+          'annonce',
+          SCHEMA_ANNONCE,
+        )
+        return { brouillon: lireAnnonce(brut) }
+      },
+    },
+
+    // /ateliers: one workshop's sheet, from how she describes it.
+    atelier: {
+      async executer({ texte, parametres }) {
+        const brut = await communaute.rediger(
+          consignesAtelier(aujourdhui(new Date()), brouillonDe(parametres)),
+          texte,
+          'atelier',
+          SCHEMA_ATELIER,
+        )
+        return { brouillon: lireAtelier(brut) }
+      },
+    },
+
+    // /recompenses: one reward of the shop, from how she describes it. The shop as it stands is
+    // given so that a new reward is not a copy of one already there.
+    recompense: {
+      async executer({ texte, parametres }) {
+        const { rows } = await pool.query<RecompenseConnue>(
+          `select titre, type, cout_points from public.recompenses where actif order by ordre`,
+        )
+        const brut = await communaute.rediger(
+          consignesRecompense(rows, brouillonDe(parametres)),
+          texte,
+          'recompense',
+          SCHEMA_RECOMPENSE,
+        )
+        return { brouillon: lireRecompense(brut) }
+      },
+    },
+
     // /ville/creer: one scene of La Ville, from how she describes it; `parametres.brouillon` is
     // the draft she is correcting, `parametres.activite` the activity she chose.
     scene: operationScene(pool, new RedacteurSceneOpenAI(openai), new RelecteurSceneOpenAI(openai)),
+
+    // /ville/lieux and /ville/personnages: what she wants changed in one place or one character,
+    // `parametres.lieu` or `parametres.personnage` being the record as the dialog holds it.
+    lieu: operationLieu(pool, fiche),
+    personnage: operationPersonnage(fiche),
+    // A character's voice, heard in the dialog before she picks it.
+    ecoute: operationEcoute((voix, texte) => synthetiser(openai, voix, texte)),
   }
 }
 

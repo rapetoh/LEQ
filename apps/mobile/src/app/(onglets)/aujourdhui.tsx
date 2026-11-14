@@ -1,3 +1,4 @@
+import { estParlee, type Mecanique } from '@leq/domaine'
 import { useRouter } from 'expo-router'
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -13,6 +14,7 @@ import { Os, Squelette } from '@/components/ui/Squelette'
 import { Degrade } from '@/components/ui/Degrade'
 import { Icone } from '@/components/ui/Icone'
 import { PorteCompte } from '@/components/PorteCompte'
+import { ICONES } from '@/components/ville/FicheLieu'
 import { t } from '@/i18n/fr'
 import { useActualisation } from '@/services/actualisation'
 import { useEstAnonyme } from '@/services/compte'
@@ -25,6 +27,7 @@ import { useDerniereMesure, useProfil } from '@/services/profil'
 import { etatSemaine } from '@/services/pointsVue'
 import { usePoints, useSerie } from '@/services/progres'
 import { useAnnonces, useAteliers } from '@/services/rebecca'
+import { useMaVille } from '@/services/ville/donnees'
 import {
   etatAujourdhui,
   minutesDe,
@@ -35,12 +38,13 @@ import {
 import { useTheme } from '@/theme/ThemeProvider'
 import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
 
-// B1 · Aujourd'hui, laid out as the mockup draws it: the greeting and the streak, the step of
-// the day on the orange card (it IS the next step of the path, the dots say so) or, once it is
-// done, the day's win on bleu nuit; what to work on next beside the points; the week's subject
-// with where the person stands in it; the duel that waits for them; and what Rebecca offers
-// this month. Nothing on this screen is a placeholder: a card that has nothing to show is not
-// shown.
+// B1 · Aujourd'hui, laid out as the mockup draws it: the greeting and the streak, the card of the
+// day in orange; what to work on next beside the points; the week's subject with where the person
+// stands in it; the duel that waits for them; and what Rebecca offers this month. With La Ville on,
+// the card of the day is the city's scene of the day: Rebecca took the défis out of the app
+// (2026-10-24), and a home that opened on a challenge contradicted the tabs below it. Without it,
+// the card is the next step of the path. Nothing on this screen is a placeholder: a card that has
+// nothing to show is not shown.
 
 function dateDuJour(): string {
   const brut = new Date().toLocaleDateString('fr-FR', {
@@ -57,6 +61,7 @@ export default function Aujourdhui() {
   const router = useRouter()
   const insets = useSafeAreaInsets()
   const drapeaux = useDrapeaux()
+  const villeActive = drapeaux.data?.ville === true
   const areneActive = drapeaux.data?.arene === true
   const duelsActifs = drapeaux.data?.duels === true
   const sujet = useSujet(areneActive)
@@ -181,7 +186,15 @@ export default function Aujourdhui() {
         </View>
       </View>
 
-      <CarteDuJour />
+      {drapeaux.isPending ? (
+        <Squelette>
+          <Os hauteur={260} rayon={rayons.hero} />
+        </Squelette>
+      ) : villeActive ? (
+        <CarteSceneDuJour />
+      ) : (
+        <CarteDuJour />
+      )}
 
       {/* What to work on next, from the last feedback, beside the points. */}
       <View style={styles.rangee}>
@@ -222,7 +235,13 @@ export default function Aujourdhui() {
               <Text
                 style={[typographie.petit, styles.pointsVide, { color: theme.texteSecondaire }]}
               >
-                {t(semaine === 'vide' ? 'aujourdhui.pointsSemaineVide' : 'aujourdhui.pointsAucun')}
+                {t(
+                  semaine === 'vide'
+                    ? 'aujourdhui.pointsSemaineVide'
+                    : villeActive
+                      ? 'aujourdhui.pointsAucunVille'
+                      : 'aujourdhui.pointsAucun',
+                )}
               </Text>
             )}
           </Carte>
@@ -321,6 +340,128 @@ export default function Aujourdhui() {
         />
       ) : null}
     </ScrollView>
+  )
+}
+
+/**
+ * The orange card with La Ville: the city's scene of the day, the one its map shows, with its
+ * place, what kind of scene it is, and one tap into it. The streak is said once it holds for the
+ * day. When every open scene is won, the card says so and opens the city.
+ */
+export function CarteSceneDuJour() {
+  const theme = useTheme()
+  const router = useRouter()
+  const ville = useMaVille()
+  const serie = useSerie()
+
+  if (ville.isPending) {
+    return (
+      <Squelette>
+        <Os hauteur={260} rayon={rayons.hero} />
+      </Squelette>
+    )
+  }
+
+  if (!ville.data) {
+    return (
+      <Carte teinte="orange" style={styles.defiAttente}>
+        <Text style={[typographie.corps, { color: theme.texteSecondaire }]}>
+          {t('ville.carte.erreur')}
+        </Text>
+        <Bouton
+          libelle={t('commun.reessayer')}
+          variante="secondaire"
+          onPress={() => void ville.refetch()}
+        />
+      </Carte>
+    )
+  }
+
+  const scene = ville.data.affaire_du_jour
+  if (!scene) {
+    return (
+      <Carte teinte="douce" style={styles.defiAttente}>
+        <Text style={[typographie.titreCarte, { color: theme.texte }]}>
+          {t('aujourdhui.toutGagne')}
+        </Text>
+        <Bouton
+          libelle={t('aujourdhui.ouvrirVille')}
+          variante="secondaire"
+          onPress={() => router.push('/(onglets)/ville')}
+        />
+      </Carte>
+    )
+  }
+
+  const lieu = ville.data.lieux.find((l) => l.cle === scene.lieu) ?? null
+  const activite = ville.data.activites.find((a) => a.id === scene.activite_id) ?? null
+  const mecanique = (activite?.mecanique ?? null) as Mecanique | null
+  const icone = mecanique ? (ICONES[mecanique] ?? null) : null
+  const parlee = mecanique ? estParlee(mecanique) : null
+  const validee = serie.data?.validee_aujourdhui === true
+
+  return (
+    <View style={styles.heroOmbre}>
+      <View style={styles.hero}>
+        <Degrade de={couleurs.orange} a={couleurs.orangeSombre} rayon={rayons.hero} id="feu" />
+        <View style={styles.pilules}>
+          <View style={styles.pilule}>
+            <Text style={[styles.piluleTexte, { color: couleurs.blanc }]}>
+              {t('ville.carte.affaireDuJour')}
+            </Text>
+          </View>
+          {lieu ? (
+            <View style={[styles.pilule, styles.piluleLieu]}>
+              <Text style={[styles.piluleTexte, { color: couleurs.or }]} numberOfLines={1}>
+                {lieu.nom}
+              </Text>
+            </View>
+          ) : null}
+        </View>
+        <Text style={styles.heroTitre}>{scene.titre}</Text>
+        {scene.accroche ? (
+          <Text style={[styles.accroche, { color: couleurs.orangeClair }]} numberOfLines={3}>
+            {scene.accroche}
+          </Text>
+        ) : null}
+        {activite ? (
+          <View style={styles.genre}>
+            {icone ? (
+              <Icone sf={icone.sf} material={icone.material} taille={14} couleur={couleurs.blanc} />
+            ) : null}
+            <Text style={[styles.positionTexte, { color: couleurs.blanc }]} numberOfLines={1}>
+              {[
+                activite.titre,
+                parlee === null
+                  ? null
+                  : t(parlee ? 'ville.scene.aVoixHaute' : 'ville.scene.sansParler'),
+              ]
+                .filter(Boolean)
+                .join(' · ')}
+            </Text>
+          </View>
+        ) : null}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityHint={scene.titre}
+          onPress={() =>
+            router.push({ pathname: '/ville/scene/[id]', params: { id: scene.scenario_id } })
+          }
+          style={({ pressed }) => [styles.lancer, pressed && styles.presse]}
+        >
+          <Text style={styles.lancerTexte}>{t('aujourdhui.jeMeLance')}</Text>
+          <Icone sf="arrow.right" material="arrow-forward" taille={18} couleur={couleurs.rouge} />
+        </Pressable>
+        {validee ? (
+          <View style={styles.bandeau}>
+            <Icone sf="checkmark" material="check" taille={14} couleur={couleurs.or} />
+            <Text style={[styles.bandeauTexte, { color: couleurs.encreClair, flex: 1 }]}>
+              {t('aujourdhui.serieValidee')}
+            </Text>
+          </View>
+        ) : null}
+      </View>
+    </View>
   )
 }
 
@@ -590,6 +731,9 @@ const styles = StyleSheet.create({
     borderRadius: rayons.pilule,
     backgroundColor: couleurs.bleuNuit,
   },
+  piluleLieu: { flexShrink: 1 },
+  accroche: { fontFamily: polices.semiBold, fontSize: 14, lineHeight: 20 },
+  genre: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   piluleTexte: {
     textTransform: 'uppercase',
     fontFamily: polices.extraBold,

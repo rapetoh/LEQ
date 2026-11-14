@@ -4,6 +4,7 @@ import { fireEvent, render } from '@testing-library/react-native'
 
 import Retour, { instantDe, motsDeLaCitation, motsSurlignes } from '@/app/retour/[tentativeId]'
 import { t } from '@/i18n/fr'
+import { useDrapeaux } from '@/services/configuration'
 import { useRetour, type Retour as DonneesRetour } from '@/services/parcours'
 import { FournisseurTheme } from '@/theme/ThemeProvider'
 
@@ -31,6 +32,7 @@ jest.mock('@/services/arene', () => ({
   messageRefus: () => 'refus',
   publierPrise: jest.fn(),
 }))
+jest.mock('@/services/configuration', () => ({ useDrapeaux: jest.fn(() => ({ data: undefined })) }))
 jest.mock('@/services/parcours', () => ({
   CLE_CARTE: ['carte'],
   CLE_ETAPE_DU_JOUR: ['etape'],
@@ -39,6 +41,7 @@ jest.mock('@/services/parcours', () => ({
 }))
 
 const useRetourMock = useRetour as unknown as jest.Mock
+const useDrapeauxMock = useDrapeaux as unknown as jest.Mock
 
 const TRANSCRIPTION: Transcription = {
   texte: "Bonjour, je m'appelle Camille. Euh, du coup, je suis là pour parler.",
@@ -231,6 +234,18 @@ describe('le retour écrit', () => {
     expect(ecran.getByText(t('prise.surtitre'))).toBeTruthy()
     expect(ecran.queryByText(t('retour.grilleAttend'))).toBeNull()
     expect(ecran.queryByText('Ton débit')).toBeNull()
+    expect(ecran.getByText(t('defi.resultat.carte'))).toBeTruthy()
+  })
+
+  it('ne mène pas à la carte des défis quand La Ville les a remplacés', async () => {
+    useDrapeauxMock.mockReturnValue({ data: { ville: true } })
+    try {
+      const ecran = await rendre({ ...donnees(), type: 'diagnostic', etape: null })
+      expect(ecran.getByText(t('defi.versAujourdhui'))).toBeTruthy()
+      expect(ecran.queryByText(t('defi.resultat.carte'))).toBeNull()
+    } finally {
+      useDrapeauxMock.mockReturnValue({ data: undefined })
+    }
   })
 })
 

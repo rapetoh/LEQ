@@ -7,6 +7,8 @@ import {
   type RecompenseEditable,
   type StatutEchange,
 } from '@leq/domaine'
+import { ReponseDicteeRecompenseSchema, type ReponseDicteeRecompense } from '@leq/domaine'
+import { demanderAssistant, type EntreeAssistant } from './assistant'
 import { supabase } from './supabase'
 
 export const cleRequeteRecompenses = ['recompenses'] as const
@@ -44,10 +46,12 @@ export async function modifierRecompense(modification: ModificationRecompense): 
   exigerLigne(data, 'cette récompense')
 }
 
-/** An exchange with the reward's title and the person's e-mail, for Rebecca to honour it. */
+/**
+ * An exchange with the reward's title and the person's first name. Their address comes from
+ * `chargerComptes` (services/utilisateurs.ts), read for the admin only.
+ */
 export type EchangeAdmin = EchangeRecompense & {
   titre: string
-  email: string | null
   prenom: string | null
 }
 
@@ -63,12 +67,10 @@ export async function chargerEchanges(): Promise<EchangeAdmin[]> {
     .order('cree_le', { ascending: false })
   if (error) throw new Error(error.message)
   const lignes = z.array(LigneEchangeSchema).parse(data)
-  // The e-mail lives in auth.users: the admin reads it through the RPC below, per exchange.
   return lignes.map(({ recompenses, profils, ...echange }) => ({
     ...echange,
     titre: recompenses?.titre ?? '',
     prenom: profils?.prenom ?? null,
-    email: null,
   }))
 }
 
@@ -81,4 +83,9 @@ export async function traiterEchange(traitement: TraitementEchange): Promise<voi
     p_note: traitement.note ?? null,
   })
   if (error) throw new Error(error.message)
+}
+
+/** A reward as she describes it, as the sheet to correct before saving. */
+export function dicterRecompense(entree: EntreeAssistant): Promise<ReponseDicteeRecompense> {
+  return demanderAssistant('recompense', entree, ReponseDicteeRecompenseSchema)
 }

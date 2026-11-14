@@ -98,6 +98,7 @@ export const fr = {
     semaine: {
       titre: 'Cette semaine',
       intro: 'Depuis lundi',
+      parties: (n: number) => (n === 1 ? 'Scène jouée' : 'Scènes jouées'),
       prises: (n: number) => (n === 1 ? 'Prise enregistrée' : 'Prises enregistrées'),
       personnes: (n: number) => (n === 1 ? 'Personne qui a parlé' : 'Personnes qui ont parlé'),
       defisValides: (n: number) => (n === 1 ? 'Défi validé' : 'Défis validés'),
@@ -138,7 +139,7 @@ export const fr = {
 
   configuration: {
     titre: 'Configuration',
-    intro: "Une modification s'applique dès qu'elle est enregistrée.",
+    intro: "Tes changements s'appliquent dès que tu les enregistres.",
     caracteres: (n: number, max: number) =>
       `${new Intl.NumberFormat('fr-FR').format(n)} sur ${new Intl.NumberFormat('fr-FR').format(max)} caractères`,
     colonnes: {
@@ -152,7 +153,7 @@ export const fr = {
       parcours: 'Défis',
       diagnostic: "Prise de départ, à l'inscription",
       analyse: 'Analyse et note',
-      serie: 'Série (les jours de suite)',
+      serie: 'Série',
       arene: 'Arène et duels',
       faceAFace: 'Face-à-face',
       annonces: 'Annonces',
@@ -164,13 +165,21 @@ export const fr = {
     // to the description stored with it.
     reglages: {
       points_par_defi: { libelle: 'Défi relevé', unite: 'points' },
+      points_par_partie_ville: {
+        libelle: 'Scène de La Ville gagnée',
+        aide: 'Une fois par scène et par difficulté.',
+        unite: 'points',
+      },
       points_par_vote: { libelle: "Vote dans l'Arène", unite: 'points' },
-      points_podium_arene_1: { libelle: '1re place de la semaine', unite: 'points' },
+      points_podium_arene_1: {
+        libelle: "1re place de la semaine dans l'Arène",
+        unite: 'points',
+      },
       points_podium_arene_2: { libelle: '2e place de la semaine', unite: 'points' },
       points_podium_arene_3: { libelle: '3e place de la semaine', unite: 'points' },
       essais_max_etape_par_jour: {
-        libelle: 'Essais permis sur un même défi, par jour',
-        unite: 'essais',
+        libelle: 'Essais sur un même défi',
+        unite: 'par jour',
       },
       duree_etape_min_s: {
         libelle: "Durée minimale d'une prise",
@@ -200,18 +209,17 @@ export const fr = {
         aide: 'Sépare-les par une virgule.',
       },
       heure_alerte_serie: {
-        libelle: 'Heure du rappel du soir',
-        aide: "Envoyé si le défi du jour n'est pas fait, pour ne pas perdre ses jours de suite.",
+        libelle: "Heure de l'alerte « série en danger »",
+        aide: "Seulement si la personne n'a pas encore parlé de la journée.",
         unite: 'h',
       },
       recuperations_serie_par_mois: {
-        libelle: 'Jours manqués rattrapables',
-        aide: 'Un jour manqué rattrapé garde les jours de suite intacts.',
+        libelle: 'Jours manqués rattrapables sans perdre sa série',
         unite: 'par mois',
       },
       duree_sujet_arene_jours: { libelle: "Durée d'un sujet", unite: 'jours' },
       prises_ecoutees_par_jour: {
-        libelle: 'Passages à écouter par jour',
+        libelle: 'Passages à écouter',
         aide: '0\u00a0: sans limite.',
         unite: 'par jour',
       },
@@ -230,7 +238,7 @@ export const fr = {
       },
       reprise_debat_minutes: {
         libelle: 'Délai pour reprendre un face-à-face coupé',
-        aide: "Si l'application se ferme ou que le réseau tombe. Passé ce délai, la session compte.",
+        aide: "Si l'application se ferme ou que le réseau tombe. Passé ce délai, il compte dans les face-à-face du mois.",
         unite: 'minutes',
       },
       silence_fin_tour_debat_ms: {
@@ -248,18 +256,15 @@ export const fr = {
         aide: "Vide, la carte \u00ab\u202fUne heure en tête-à-tête\u202f\u00bb disparaît de l'application.",
       },
       purge_anonymes_heures: {
-        libelle: 'Effacer un profil sans compte, inactif depuis',
-        aide: "Quelqu'un qui a essayé l'application sans créer de compte et n'y revient pas.",
-        unite: 'jours',
+        libelle: 'Effacer un profil sans compte, après',
+        unite: 'jours sans venir',
       },
       expiration_file_locale_jours: {
         libelle: 'Effacer du téléphone une prise restée sans réseau, après',
-        aide: 'Une prise enregistrée hors connexion attend le réseau sur le téléphone.',
         unite: 'jours',
       },
       balayage_audio_heures: {
-        libelle: 'Effacer au plus tard un enregistrement privé, après',
-        aide: "Il est d'habitude effacé dès l'analyse. Ce délai couvre une analyse qui échoue.",
+        libelle: "Effacer un enregistrement que l'analyse n'a pas pu traiter, après",
         unite: 'heures',
       },
     } as Record<string, { libelle: string; aide?: string; unite?: string }>,
@@ -287,6 +292,7 @@ export const fr = {
           ecrites > 1 ? `${ecrites} valeurs enregistrées` : `${ecrites} valeur enregistrée`
         return `${sauvees}, ${echouees} en échec. Les valeurs en échec sont restées à l'écran.`
       },
+      detailEchec: (libelle: string, raison: string) => `${libelle} : ${raison}`,
     },
     champ: {
       annulerPour: (libelle: string) => `Revenir à la valeur enregistrée\u00a0: ${libelle}`,
@@ -296,8 +302,7 @@ export const fr = {
 
   drapeaux: {
     titre: 'Les fonctions',
-    intro:
-      "Une fonction mise en ligne ou hors ligne change dans l'application en quelques secondes.",
+    intro: 'Chaque changement arrive sur les téléphones en quelques secondes.',
     vide: "Aucune fonction n'est encore réglable ici.",
     erreurChargement: 'Impossible de charger les fonctions.',
     etats: {
@@ -306,43 +311,49 @@ export const fr = {
       absent: 'Non configuré',
     },
     basculer: (objet: string) => `Mettre ${objet} en ligne ou hors ligne`,
-    confirmationTitre: (objet: string) => `Mettre ${objet} en ligne`,
+    confirmationTitre: (objet: string, actif: boolean) =>
+      actif ? `Mettre ${objet} en ligne\u202f?` : `Mettre ${objet} hors ligne\u202f?`,
+    mettreEnLigne: 'Mettre en ligne',
+    mettreHorsLigne: 'Mettre hors ligne',
     items: {
       arene: {
         nom: "L'Arène",
         objet: "l'Arène",
         description: 'Le sujet de la semaine, les prises publiques et les votes.',
-        confirmation: "L'Arène deviendra visible par tous les utilisateurs. Continuer ?",
+        confirmation: "L'Arène deviendra visible par tous les utilisateurs.",
       },
       duels: {
         nom: 'Les duels',
         objet: 'les duels',
-        description: "Les défis entre deux personnes, avec un verdict rendu par l'analyse.",
-        confirmation: 'Les duels deviendront visibles par tous les utilisateurs. Continuer ?',
+        description: "Deux personnes répondent au même sujet, l'analyse rend le verdict.",
+        confirmation: 'Les duels deviendront visibles par tous les utilisateurs.',
       },
       face_a_face: {
         nom: 'Le face-à-face',
         objet: 'le face-à-face',
         description: 'Le débat en direct avec Rétor.',
-        confirmation: 'Le face-à-face deviendra visible par tous les utilisateurs. Continuer ?',
+        confirmation: 'Le face-à-face deviendra visible par tous les utilisateurs.',
       },
       jeux: {
         nom: 'Les jeux',
         objet: 'les jeux',
         description: "Les défis joués comme des jeux, sur le parcours et dans l'onglet Défis.",
         confirmation:
-          "Les jeux entreront dans le parcours de chacun. Un jeu placé avant l'étape où en est la personne compte comme fait, et reste jouable. Continuer\u202f?",
+          "Les jeux entreront dans le parcours de chacun. Un jeu placé avant l'étape où en est la personne compte comme fait, et reste jouable.",
       },
       ville: {
         nom: 'La Ville',
         objet: 'La Ville',
-        description: 'Les scènes de la ville, jouées à voix haute.',
+        description: 'Les scènes jouées à voix haute, à la place des défis et des jeux.',
         confirmation:
-          'La Ville prendra la place des onglets Défis et Jeux, pour tous les utilisateurs. Continuer\u202f?',
+          'La Ville prendra la place des onglets Défis et Jeux, pour tous les utilisateurs.',
+        confirmationRetrait:
+          'Les onglets Défis et Jeux reviendront à la place de La Ville, pour tous les utilisateurs.',
       },
     },
     toasts: {
-      succes: 'Enregistré.',
+      succes: (nom: string, actif: boolean) =>
+        actif ? `${nom}\u00a0: en ligne.` : `${nom}\u00a0: hors ligne.`,
       erreur: "Enregistrement impossible. L'état précédent est rétabli.",
     },
   },
@@ -790,7 +801,6 @@ export const fr = {
 
   abonnements: {
     titre: 'Les abonnements',
-    intro: "Les paiements passent par l'App Store et Google Play.",
     rien: 'Aucun abonnement payant pour le moment.',
     achatsFermes: "Les achats ne sont pas encore ouverts dans l'application.",
     erreurChargement: 'Impossible de charger les abonnements.',
@@ -817,9 +827,10 @@ export const fr = {
       personne: 'Personne',
       formule: 'Formule',
       type: 'Type',
-      magasin: 'Store',
+      magasin: 'Plateforme',
       montant: 'Montant',
-      sansPrenom: 'Compte supprimé',
+      sansPrenom: 'Sans prénom',
+      compteSupprime: 'Compte supprimé',
     },
     types: {
       achat: 'Achat',
@@ -831,18 +842,25 @@ export const fr = {
   },
   formules: {
     titre: 'Les formules',
-    intro: "Ce que chaque formule permet. Le prix se fixe sur l'App Store et Google Play.",
+    intro: "Les prix se fixent sur l'App Store et Google Play.",
     creer: 'Créer une formule',
     nouvelle: 'Nouvelle formule',
-    modifierTitre: 'Modifier la formule',
+    modifierTitre: (nom: string) => `Modifier la formule ${nom}`,
     vide: 'Aucune formule pour le moment. Crée la première.',
     erreurChargement: 'Impossible de charger les formules.',
     modifier: 'Modifier',
-    etapes: (n: number) => (n === 1 ? '1 défi par jour' : `${n} défis par jour`),
-    etapesSansLimite: 'défis sans limite',
-    debats: (n: number) => (n === 1 ? '1 face-à-face par mois' : `${n} face-à-face par mois`),
-    debatsAucun: 'sans face-à-face',
-    duree: (s: number) => `${Math.round(s / 60)}\u00a0min de parole par face-à-face`,
+    inactive: 'Inactive',
+    droits: {
+      etapes: 'Défis',
+      debats: 'Face-à-face',
+      duree: 'Temps de parole',
+    },
+    etapes: (n: number) => (n === 0 ? 'Sans limite' : `${n} par jour`),
+    debats: (n: number) => (n === 0 ? 'Aucun' : `${n} par mois`),
+    duree: (s: number, debats: number) => {
+      const min = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 }).format(s / 60)
+      return debats === 1 ? `${min}\u00a0min` : `${min}\u00a0min chacun`
+    },
     creee: 'Formule créée.',
     enregistree: 'Formule enregistrée.',
     erreur: 'Enregistrement impossible.',
@@ -859,63 +877,96 @@ export const fr = {
       dureeAide: 'Seul le temps où la personne parle compte.',
       minutes: 'minutes',
       actif: 'Active',
-      actifAide:
-        'Désactivée, elle ne donne plus rien et ses abonnés passent à la formule gratuite.',
-      actifParDefaut: 'La formule gratuite reste active\u00a0: tout le monde commence par elle.',
+      actifAide: 'Désactivée, ses abonnés passent à la formule gratuite.',
+      actifParDefaut: 'La formule gratuite reste toujours active.',
     },
   },
   recompenses: {
     titre: 'Les récompenses',
-    intro:
-      "Un coût en points par récompense. Mets un plafond mensuel sur celles qui te coûtent de l'argent réel.",
+    intro: "Mets un plafond par mois sur celles qui te coûtent de l'argent réel.",
+    // La Ville on: what a person earns, so that a price reads against it. The number is the
+    // setting `points_par_partie_ville`, never written here.
+    gainVille: (points: number) =>
+      `Une scène de La Ville gagnée rapporte ${new Intl.NumberFormat('fr-FR').format(points)} points.`,
     creer: 'Créer une récompense',
     nouvelle: 'Nouvelle récompense',
     modifierTitre: 'Modifier la récompense',
     vide: 'Aucune récompense pour le moment. Crée la première.',
     erreurChargement: 'Impossible de charger les récompenses.',
     modifier: 'Modifier',
-    cout: (points: number) => `${new Intl.NumberFormat('fr-FR').format(points)} pts`,
-    sansCout: 'sans coût',
+    cout: (points: number) => `${new Intl.NumberFormat('fr-FR').format(points)} pts`,
     plafond: (n: number) => (n === 1 ? '1 par mois' : `${n} par mois`),
     sansPlafond: 'sans plafond',
+    horsBoutique: 'Retirée de la boutique',
+    toutesProvisoires:
+      'Les textes de ces récompenses sont provisoires. Remplace-les par les tiens.',
+    dictee: {
+      ouvrir: 'Dicter la récompense',
+      modifier: 'Dicter une modification',
+      fermer: 'Remplir moi-même',
+      intro:
+        "Décris la récompense : ce qu'elle offre, son prix en points, combien par mois. Tu relis la fiche avant de l'enregistrer.",
+      introModifier: 'Dis ce qui change. Le reste est gardé.',
+      exemple: 'Ma vidéo de quarante minutes sur la voix, à mille points.',
+      proposer: 'Préparer la récompense',
+      erreur: "La récompense n'a pas pu être préparée. Réessaie dans un instant.",
+    },
     cree: 'Récompense créée.',
     enregistre: 'Récompense enregistrée.',
     erreur: 'Enregistrement impossible.',
-    erreurDoublon: 'Une récompense porte déjà cette clé.',
+    erreurDoublon: 'Une récompense porte déjà ce titre.',
     champs: {
       type: 'Type',
-      typeAide:
-        "Contenu, réduction et atelier s'échangent contre des points. Une distinction s'attribue, sans coût.",
-      ordre: 'Ordre dans la boutique',
+      ordre: 'Position dans la boutique',
       sousTitre: 'Sous-titre',
       image: 'Image',
       imageAide: 'Optionnel. Montrée dans la boutique, sur la carte de la récompense.',
       description: 'Description',
       cout: 'Coût en points',
       plafond: 'Plafond par mois',
-      plafondAide:
-        "Laisse vide pour ne pas limiter. À remplir dès que la récompense te coûte de l'argent réel.",
-      distinctionAide: "Ni coût ni plafond : elle s'attribue, par exemple au n°1 du mois.",
-      provisoireAide: "Coché, l'application signale que la récompense attend ta version.",
-      actifAide: "Une récompense inactive n'apparaît plus dans la boutique.",
+      plafondAide: 'Laisse vide pour ne pas limiter.',
+      distinctionAide: "C'est toi qui la remets : elle n'a ni coût ni plafond.",
+      provisoire: 'Texte provisoire',
+      provisoireAide: 'Désactive-le quand ce texte est le tien.',
+      actif: 'Dans la boutique',
     },
   },
 
   echanges: {
     titre: 'Les échanges',
     intro: "Contacte la personne, puis marque l'échange honoré. L'annuler lui rend ses points.",
-    tous: 'Tous',
-    vide: 'Aucun échange dans cette liste.',
+    filtrer: 'Filtrer les échanges',
+    filtres: {
+      a_traiter: 'À traiter',
+      honore: 'Honorés',
+      annule: 'Annulés',
+      tous: 'Tous',
+    },
+    vides: {
+      a_traiter: 'Rien à traiter.',
+      honore: 'Aucun échange honoré.',
+      annule: 'Aucun échange annulé.',
+      tous: 'Aucun échange pour le moment.',
+    },
     erreurChargement: 'Impossible de charger les échanges.',
-    par: (prenom: string) => `par ${prenom}`,
-    sansPrenom: 'une personne sans prénom',
+    sansPrenom: 'Sans prénom',
+    compteSupprime: 'Compte supprimé',
+    ecrire: 'Écrire',
+    objetCourriel: (titre: string) => `Ta récompense LEQ : ${titre}`,
     honorer: 'Honorer',
     annuler: 'Annuler',
-    annulerTitre: 'Annuler cet échange',
-    annulerMessage: (titre: string, points: number) =>
-      `${titre} : les ${new Intl.NumberFormat('fr-FR').format(points)} points reviennent à la personne. Continuer ?`,
-    traite: 'Échange mis à jour.',
+    rouvrir: 'Remettre à traiter',
+    annulerTitre: 'Annuler cet échange ?',
+    annulerMessage: (titre: string, points: number, prenom: string) =>
+      `Les ${new Intl.NumberFormat('fr-FR').format(points)} points de « ${titre} » reviennent à ${prenom}.`,
+    laPersonne: 'la personne',
+    confirmerAnnulation: "Annuler l'échange",
+    garder: "Garder l'échange",
+    honore: 'Échange honoré.',
+    annule: 'Échange annulé. Les points sont rendus.',
+    rouvert: "L'échange est de nouveau à traiter.",
     erreur: "L'échange n'a pas pu être mis à jour.",
+    pointsInsuffisants: "La personne n'a plus assez de points pour cet échange.",
     statuts: {
       a_traiter: 'À traiter',
       honore: 'Honoré',
@@ -927,62 +978,212 @@ export const fr = {
     nouveauCritere: 'Nouveau critère',
     modifierTitre: 'Modifier le critère',
     titre: 'La grille',
-    intro:
-      'Un brouillon se modifie critère par critère. Une fois publiée, une version ne bouge plus et note toutes les nouvelles prises.',
+    // What the grid scores, said once at the top. With La Ville on there are no défis left to
+    // validate: it scores the Arena takes, the duel answers and the first take of a new account
+    // (`analyserTentative` scores every take; with the défis gone, those are the takes left).
+    intro: (ville: boolean) =>
+      ville
+        ? "Ta grille note les prises de l'Arène, les réponses aux duels et la première prise de chaque nouveau compte."
+        : "Ta grille note chaque prise : les défis, l'Arène, les duels et la première prise de chaque nouveau compte.",
+    sansVersionPubliee:
+      "Aucune version n'est publiée : les prises n'ont pas de note et les duels se terminent sans vainqueur.",
     vide: 'Aucune version pour le moment. Crée la première pour écrire tes critères.',
     erreurChargement: 'Impossible de charger la grille.',
     erreur: 'Enregistrement impossible.',
     premiereVersion: 'Créer la première version',
     nouvelleVersionDepuis: (v: number) => `Nouvelle version à partir de la ${v}`,
+    versions: 'Versions de la grille',
     version: (v: number) => `Version ${v}`,
     versionCreee: (v: number) => `Version ${v} créée, en brouillon.`,
     publieeLe: (date: string) => `publiée le ${date}`,
     publieeCourte: 'Publiée',
     brouillon: 'Brouillon',
-    enService: 'En service pour les nouvelles prises',
-    nbCriteres: (n: number) => (n === 1 ? '1 critère' : `${n} critères`),
-    nbElements: (n: number) => (n === 1 ? '1 mesure' : `${n} mesures`),
+    enService: 'Note les nouvelles prises',
+    nbCriteres: (n: number) =>
+      n === 0 ? 'Aucun critère' : n === 1 ? '1 critère' : `${n} critères`,
+    noteSur: (total: number) => `note sur ${total}`,
     surMax: (max: number) => `sur ${max}`,
+    sources: {
+      mesure: 'Mesuré',
+      jugement: 'Jugé',
+    },
     lectureSeule:
       'Une version publiée ne se modifie plus. Crée une nouvelle version pour changer un critère.',
     ajouterCritere: 'Ajouter un critère',
-    aucunCritere: 'Aucun critère dans cette version.',
+    brouillonVide: 'Ce brouillon est vide.',
+    brouillonVideTexte:
+      'Dis ce qui compte pour toi dans une prise. Tu reçois une grille complète, à corriger avant de la publier.',
+    ajouterALaMain: 'Ajouter un critère à la main',
     modifier: 'Modifier',
     supprimer: 'Supprimer',
     supprimerTitre: (nom: string) => `Supprimer le critère « ${nom} »`,
     supprimerMessage:
       'Il disparaît de ce brouillon. Les versions publiées ne changent pas. Continuer ?',
+    supprimerBrouillon: 'Supprimer ce brouillon',
+    supprimerBrouillonTitre: (v: number) => `Supprimer la version ${v}`,
+    supprimerBrouillonMessage: 'Le brouillon et ses critères disparaissent. Continuer ?',
+    brouillonSupprime: 'Brouillon supprimé.',
     publier: 'Publier cette version',
     publierTitre: (v: number) => `Publier la version ${v}`,
-    publierMessage:
-      'Chaque nouvelle prise sera notée avec cette version, et le défi du jour se validera sur ses notes. Une version publiée ne se dépublie pas. Continuer ?',
+    publierMessage: (ville: boolean) =>
+      ville
+        ? 'Chaque nouvelle prise sera notée avec cette version, et les duels départagés sur sa note. Une version publiée ne se dépublie pas. Continuer ?'
+        : 'Chaque nouvelle prise sera notée avec cette version : le défi du jour se validera sur sa note et les duels seront départagés dessus. Une version publiée ne se dépublie pas. Continuer ?',
     publiee: 'Version publiée. Elle note les prochaines prises.',
     critereEnregistre: 'Critère enregistré.',
     critereSupprime: 'Critère supprimé.',
+    // The grid drafted by the assistant (`grille` of /admin-api/assistant, 2026-10-11): she
+    // speaks or writes, a whole grid comes back, she keeps it in the draft and corrects it there.
+    dictee: {
+      ouvrir: 'Dicter la grille',
+      titre: 'Dicter la grille',
+      intro:
+        "Dis ce qui compte pour toi dans une prise, comme tu l'expliquerais à une collègue. Sans consigne, la grille part de ce que tu as décidé en septembre : six axes notés sur 5.",
+      introCorriger: 'Dis ce qui doit changer dans cette version. Le reste est gardé.',
+      exemple:
+        "Au-dessus de 170 mots par minute, c'est trop rapide. Les silences au milieu des phrases me gênent plus que les euh.",
+      proposer: 'Proposer une grille',
+      attente: "Jusqu'à deux minutes d'attente.",
+      erreur: "La grille n'a pas pu être préparée. Réessaie dans un instant.",
+      echec:
+        "Aucune grille cohérente n'a pu être préparée. Réessaie en précisant ce qui compte pour toi.",
+      calibrage: 'Avec cette grille',
+      profils: {
+        debutant: 'Un débutant',
+        correct: 'Une prise correcte',
+        entraine: 'Un orateur entraîné',
+      },
+      note: (note: string, max: string) => `${note} sur ${max}`,
+      exemples: 'Les deux exemples',
+      exempleCinq: 'Vaut cinq',
+      exempleDeux: 'Vaut deux',
+      questions: 'À trancher',
+      garder: 'Garder cette grille',
+      remplacer: 'Remplacer le brouillon par cette grille',
+      garde: (v: number) => `Grille enregistrée dans la version ${v}. Relis-la, puis publie-la.`,
+      erreurGarder: "La grille n'a pas pu être enregistrée. Réessaie.",
+    },
+    // A measure by the name Rebecca reads, never by its path in the analysis.
+    mesures: {
+      duree_totale_s: { nom: 'Durée de la prise', libelle: 'Durée de la prise, en secondes' },
+      duree_parole_s: { nom: 'Temps de parole', libelle: 'Temps de parole, en secondes' },
+      temps_avant_demarrage_s: {
+        nom: 'Temps avant de commencer',
+        libelle: 'Temps avant le premier mot, en secondes',
+      },
+      'debit.mots_par_minute': { nom: 'Débit', libelle: 'Débit, en mots par minute' },
+      'debit.stabilite': {
+        nom: 'Irrégularité du débit',
+        libelle: 'Irrégularité du débit, 0 pour un débit parfaitement régulier',
+      },
+      'mots_bequilles.total': {
+        nom: 'Mots béquilles, en tout',
+        libelle: 'Mots béquilles, sur toute la prise',
+      },
+      'mots_bequilles.par_minute': {
+        nom: 'Mots béquilles',
+        libelle: 'Mots béquilles, par minute de parole',
+      },
+      'silences.total': { nom: 'Pauses, en tout', libelle: 'Pauses, sur toute la prise' },
+      'silences.tenus': {
+        nom: "Silences d'une seconde ou plus, en tout",
+        libelle: "Silences d'une seconde ou plus, sur toute la prise",
+      },
+      'silences.tenus_par_minute': {
+        nom: "Silences d'une seconde ou plus",
+        libelle: "Silences d'une seconde ou plus, par minute de parole",
+      },
+      'silences.hesitations': {
+        nom: 'Hésitations, en tout',
+        libelle: "Hésitations au milieu d'une phrase, sur toute la prise",
+      },
+      'silences.hesitations_par_minute': {
+        nom: 'Hésitations',
+        libelle: "Hésitations au milieu d'une phrase, par minute de parole",
+      },
+      'silences.duree_moyenne_s': {
+        nom: 'Durée moyenne des silences',
+        libelle: "Durée moyenne d'un silence, en secondes",
+      },
+      'silences.duree_max_s': {
+        nom: 'Plus long silence',
+        libelle: 'Plus long silence, en secondes',
+      },
+      'souffle.longueur_max_s': {
+        nom: 'Plus long passage sans pause',
+        libelle: 'Plus long passage sans pause, en secondes',
+      },
+      'volume.moyen_db': { nom: 'Volume moyen', libelle: 'Volume moyen, en décibels' },
+      'volume.ecart_type_db': {
+        nom: 'Variations de volume',
+        libelle: 'Variations de volume, en décibels',
+      },
+      'volume.chutes_fin_phrase': {
+        nom: 'Fins de phrase où la voix retombe, en tout',
+        libelle: 'Fins de phrase où la voix retombe, sur toute la prise',
+      },
+      'volume.ratio_chutes': {
+        nom: 'Fins de phrase où la voix retombe',
+        libelle: 'Fins de phrase où la voix retombe, part de 0 à 1',
+      },
+      'hauteur.f0_median_hz': {
+        nom: 'Hauteur de la voix',
+        libelle: 'Hauteur de la voix, en hertz',
+      },
+      'hauteur.f0_ecart_type_demi_tons': {
+        nom: 'Mélodie de la voix',
+        libelle: 'Mélodie de la voix, en demi-tons',
+      },
+      'hauteur.plage_demi_tons': {
+        nom: 'Étendue de la voix',
+        libelle: 'Étendue de la voix, en demi-tons',
+      },
+      'hauteur.ratio_voise': {
+        nom: 'Part de voix',
+        libelle: 'Part du temps où la voix sonne, de 0 à 1',
+      },
+      'repetitions.total': {
+        nom: 'Répétitions, en tout',
+        libelle: 'Répétitions, sur toute la prise',
+      },
+      'repetitions.reprises': {
+        nom: 'Phrases reprises',
+        libelle: 'Phrases reprises, sur toute la prise',
+      },
+      'repetitions.par_minute': {
+        nom: 'Répétitions',
+        libelle: 'Répétitions et reprises, par minute de parole',
+      },
+      'phrases.nombre': { nom: 'Nombre de phrases', libelle: 'Nombre de phrases' },
+      'phrases.longueur_moyenne_mots': {
+        nom: 'Longueur des phrases',
+        libelle: 'Longueur moyenne des phrases, en mots',
+      },
+      'phrases.longueur_max_mots': {
+        nom: 'Plus longue phrase',
+        libelle: 'Plus longue phrase, en mots',
+      },
+    },
+    mesureMot: (mot: string) => `« ${mot} », sur toute la prise`,
     champs: {
-      cle: 'Clé technique',
-      cleAide: 'En minuscules, sans espace. Elle nomme la sous-note dans chaque retour.',
       nom: 'Nom montré',
       scoreMax: 'Note maximale',
       scoreMaxAide: 'La somme des notes maximales des critères fait la note totale de la grille.',
-      source: 'Comment cet axe est noté',
-      sourceAide:
-        "Mesuré\u00a0: calculé sur l'enregistrement. Jugé\u00a0: l'analyse le note contre tes deux exemples.",
+      source: 'Comment ce critère est noté',
       sourceMesure: "Mesuré sur l'enregistrement",
       sourceJugement: 'Jugé contre tes exemples',
       exemples: 'Tes deux exemples',
       exemplesAide:
-        "Ils tiennent la note en place d'une prise à l'autre. Sans eux, l'analyse note contre sa propre idée d'un bon orateur.",
-      exempleCinq: 'Une prestation qui vaut cinq sur cet axe',
-      exempleDeux: 'Une prestation qui vaut deux sur cet axe',
+        'Deux prises sur le même sujet, écrites comme on parle : la première vaut cinq sur ce critère, la seconde deux.',
+      exempleCinq: 'Une prestation qui vaut cinq',
+      exempleDeux: 'Une prestation qui vaut deux',
       definition: 'Définition',
       definitionAide: 'En une phrase, montrée à côté du nom.',
       elements: 'Les mesures écoutées',
       elementsAide:
         'La note du critère est la moyenne pondérée des bandes, ramenée à la note maximale.',
       mesure: 'Mesure',
-      mesureAide: "Le chiffre de l'analyse que ce critère écoute.",
-      parType: 'un mot béquille précis…',
+      parType: 'Un mot béquille précis…',
       mot: 'Le mot',
       poids: 'Poids',
       poidsAide: "Une mesure de poids 2 compte deux fois plus qu'une mesure de poids 1.",
@@ -1001,14 +1202,32 @@ export const fr = {
 
   annonces: {
     titre: 'Les annonces',
-    intro:
-      'Deux annonces par mois au plus. Choisis des régions pour un atelier en salle, aucune pour un atelier en ligne.',
-    compteur: (n: number, plafond: number) => `${n} sur ${plafond} ce mois-ci`,
-    envoyer: 'Envoyer maintenant',
+    // The cap is the setting `plafond_annonces_par_mois`: what is left of it, said as a sentence.
+    restantes: (n: number) =>
+      n === 0
+        ? 'Tu as envoyé toutes tes annonces du mois. La prochaine pourra partir le mois prochain.'
+        : n === 1
+          ? 'Encore 1 annonce possible ce mois-ci.'
+          : `Encore ${n} annonces possibles ce mois-ci.`,
+    envoyer: "Envoyer l'annonce",
+    confirmerTitre: 'Envoyer cette annonce ?',
+    confirmerMessage:
+      'Elle part tout de suite vers les téléphones qui reçoivent tes annonces. Une fois partie, elle ne peut plus être retirée.',
+    confirmer: 'Envoyer',
+    revenir: 'Revenir',
     apercu: 'Aperçu',
-    apercuTitre: 'Le titre de ton annonce',
-    apercuCorps: 'Tel que les gens le liront sur leur écran verrouillé.',
-    apercuAide: "Une annonce ne se rattrape pas. Relis-la avant d'envoyer.",
+    compteur: (n: number, max: number) => `${n}/${max}`,
+    dictee: {
+      ouvrir: "Dicter l'annonce",
+      modifier: 'Dicter une modification',
+      fermer: 'Écrire moi-même',
+      intro:
+        "Dis ce que tu veux annoncer, comme à quelqu'un en face de toi : l'atelier, la date, les places. Tu relis l'annonce avant de l'envoyer.",
+      introModifier: 'Dis ce qui change. Le reste est gardé.',
+      exemple: "Annonce l'atelier de Lyon du 4 décembre, il reste quatre places.",
+      proposer: "Préparer l'annonce",
+      erreur: "L'annonce n'a pas pu être préparée. Réessaie dans un instant.",
+    },
     envoyee: 'Annonce envoyée. Elle arrivera sur les téléphones dans les prochaines minutes.',
     plafondAtteint:
       'Le plafond du mois est atteint. La prochaine annonce attendra le mois prochain.',
@@ -1017,60 +1236,72 @@ export const fr = {
     erreurChargement: 'Impossible de charger les annonces.',
     historique: 'Envoyées',
     vide: 'Aucune annonce envoyée pour le moment.',
-    videTexte: 'Tes annonces apparaîtront ici, avec le nombre de personnes touchées.',
-    toutLeMonde: 'Elle part à toutes les personnes qui reçoivent tes annonces.',
     enCours: 'Envoi en cours',
+    // `destinataires` counts the phones the push went to, not people: one person may have two.
     bilan: (envoyes: number, destinataires: number, echecs: number) =>
-      echecs === 0
-        ? `${envoyes} sur ${destinataires} reçues`
-        : `${envoyes} sur ${destinataires} reçues, ${echecs} en échec`,
+      destinataires === 0
+        ? 'Aucun téléphone à joindre'
+        : echecs === 0
+          ? envoyes === 1
+            ? 'Envoyée à 1 téléphone'
+            : `Envoyée à ${envoyes} téléphones`
+          : `Envoyée à ${envoyes} téléphones sur ${destinataires}`,
     champs: {
       titre: 'Titre',
       titreAide:
         'Assez court pour tenir sur un écran verrouillé. Par exemple : « Rebecca ouvre un atelier ».',
       corps: 'Message',
       corpsAide: "L'atelier, la date et les places, sur le ton d'une invitation.",
-      atelier: 'Atelier lié',
-      atelierAide:
-        "Optionnel. L'application ouvrira sa fiche quand la personne touchera la notification.",
-      sansAtelier: 'Aucun',
       image: 'Image',
-      imageAide: "Optionnel. Elle apparaît dans la notification et sur la fiche de l'atelier.",
+      imageAide: "Optionnel. Elle accompagne l'annonce dans l'application.",
     },
   },
 
   ateliers: {
     titre: 'Les ateliers',
-    intro: "Un atelier publié apparaît dans l'application. Un brouillon reste ici.",
     creer: 'Créer un atelier',
     modifierTitre: "Modifier l'atelier",
-    vide: 'Aucun atelier. Crée le premier.',
+    vide: 'Aucun atelier pour le moment.',
+    videTexte:
+      "Publié, un atelier apparaît dans l'application avec le lien pour réserver chez toi.",
     erreurChargement: 'Impossible de charger les ateliers.',
     erreur: 'Enregistrement impossible.',
     cree: 'Atelier créé.',
     enregistre: 'Atelier enregistré.',
+    publieFait: "Atelier publié. Il apparaît dans l'application.",
+    depublieFait: "Atelier retiré de l'application.",
     modifier: 'Modifier',
     publier: 'Publier',
     depublier: 'Dépublier',
     publie: 'Publié',
     brouillon: 'Brouillon',
+    passe: 'Passé',
     enLigne: 'En ligne',
+    places: (n: number) => (n === 1 ? '1 place' : `${n} places`),
+    dictee: {
+      ouvrir: "Dicter l'atelier",
+      modifier: 'Dicter une modification',
+      fermer: 'Remplir moi-même',
+      intro:
+        "Décris l'atelier comme tu le présenterais : quand, où, combien de places, ce qu'on y fait. Tu relis la fiche avant de l'enregistrer.",
+      introModifier: 'Dis ce qui change. Le reste est gardé.',
+      exemple: 'Un atelier pitch à Lyon, le jeudi 4 décembre à 19 h, douze places.',
+      proposer: "Préparer l'atelier",
+      erreur: "L'atelier n'a pas pu être préparé. Réessaie dans un instant.",
+    },
     champs: {
       titre: 'Titre',
-      sousTitre: 'Sous-titre',
       date: 'Date et heure',
+      heure: 'Heure',
       description: 'Description',
+      descriptionAide: 'Deux phrases : le format, et ce que la personne en retire.',
       image: 'Image',
       imageAide: "Optionnel. Montrée dans l'application, sur la carte de l'atelier.",
-      descriptionAide: 'Deux phrases : le format, et ce que la personne en retire.',
       enLigne: 'En ligne',
-      enLigneAide: 'Un atelier en ligne concerne tout le monde, sans filtre de région.',
       lieu: 'Lieu',
-      lieuAide: 'La ville, ou « En ligne ».',
-      region: 'Région',
-      regionAide: 'Sert à filtrer les annonces par région.',
-      sansRegion: 'Non précisée',
+      lieuAide: 'La ville, par exemple : Lyon.',
       places: 'Places',
+      placesAide: 'Laisse vide pour ne pas afficher de nombre.',
       lien: 'Lien de réservation',
       lienAide: "La réservation se fait chez toi, hors de l'application.",
       recompense: 'Récompense qui donne une place',
@@ -1083,43 +1314,66 @@ export const fr = {
 
   utilisateurs: {
     titre: 'Les utilisateurs',
-    intro:
-      "Suspendre un compte coupe l'enregistrement et la boutique. La personne garde ses données et peut les supprimer.",
-    nombre: (n: number) => (n === 1 ? '1 profil' : `${n} profils`),
-    rechercher: 'Chercher un prénom ou un identifiant',
+    nombre: (n: number) => (n === 1 ? '1 compte' : `${n} comptes`),
+    rechercher: 'Chercher une personne',
+    filtrer: 'Filtrer les comptes',
     filtres: { tous: 'Tous', suspendus: 'Suspendus', admins: 'Admins' },
-    vide: 'Aucun profil dans cette liste.',
-    erreurChargement: 'Impossible de charger les profils.',
-    erreur: "L'opération n'a pas abouti.",
+    vides: {
+      tous: 'Aucun compte pour le moment.',
+      suspendus: 'Aucun compte suspendu.',
+      admins: 'Aucun admin.',
+    },
+    erreurChargement: 'Impossible de charger les comptes.',
+    erreur: "Le compte n'a pas pu être mis à jour.",
     sansPrenom: 'Sans prénom',
+    pasInscrit: 'Pas encore inscrit·e',
     admin: 'Admin',
-    depuis: (date: string) => `depuis le ${date}`,
-    suspenduDepuis: (date: string) => `suspendu le ${date}`,
+    suspendu: 'Suspendu',
+    depuis: (date: string) => `Depuis le ${date}`,
+    suspenduLe: (date: string) => `suspendu le ${date}`,
     suspendre: 'Suspendre',
     reactiver: 'Réactiver',
-    suspendreTitre: (nom: string) => `Suspendre ${nom}`,
-    suspendreMessage:
-      'Le motif reste interne. La personne verra seulement que son compte est suspendu.',
+    suspendreTitre: (prenom: string | null) =>
+      prenom === null ? 'Suspendre ce compte' : `Suspendre le compte de ${prenom}`,
+    suspendreMessage: (prenom: string) =>
+      `${prenom} ne pourra plus enregistrer ni utiliser ses points. Le motif ne s'affiche que dans ton espace.`,
+    laPersonne: 'La personne',
     motif: 'Motif',
-    suspendu: 'Compte suspendu.',
+    suspenduFait: 'Compte suspendu.',
     reactive: 'Compte réactivé.',
   },
 
   sujets: {
     titre: "Les sujets de l'Arène",
-    intro:
-      "Un sujet par semaine, dans cet ordre. Le suivant s'active quand la semaine du précédent est finie.",
+    intro: "Un sujet par semaine, dans l'ordre de la liste.",
+    banqueVide:
+      "Aucun sujet neuf en attente : l'Arène reprend un ancien sujet chaque semaine jusqu'à ce que tu en ajoutes un.",
+    banqueEnAttente: (n: number, jour: string) =>
+      n === 1
+        ? `Un sujet neuf en attente, de quoi tenir jusqu'au ${jour}.`
+        : `${n} sujets neufs en attente, de quoi tenir jusqu'au ${jour}.`,
+    horsLigne: "L'Arène est hors ligne. Personne ne voit ces sujets en ce moment.",
+    voirFonctions: 'Voir les fonctions',
     creer: 'Créer un sujet',
     modifierTitre: 'Modifier le sujet',
     vide: 'Aucun sujet pour le moment. Crée le premier.',
+    videFiltre: {
+      en_cours: 'Aucun sujet en cours.',
+      a_venir: 'Aucun sujet à venir.',
+      passe: 'Aucun sujet passé.',
+      inactif: 'Aucun sujet inactif.',
+    },
+    aucunResultat: 'Aucun sujet ne correspond à cette recherche.',
     erreurChargement: 'Impossible de charger les sujets.',
     erreur: 'Enregistrement impossible.',
-    erreurDoublon: 'Un sujet porte déjà cette clé, ou cet ordre.',
+    erreurDoublon: 'Un autre sujet a déjà cet ordre de passage.',
     cree: 'Sujet créé.',
     enregistre: 'Sujet enregistré.',
     modifier: 'Modifier',
-    duree: (secondes: number) => `${secondes} s de parole`,
-    actifDepuis: (date: string) => `actif depuis le ${date}`,
+    duree: (secondes: number) => `${secondes} s de parole`,
+    reprise: 'Reprise',
+    actifDepuis: (date: string) => `depuis le ${date}`,
+    semaineDu: (date: string) => `semaine du ${date}`,
     prevu: 'Jour de passage',
     prevuAide: "Le sujet passe en premier à partir de ce jour. Vide\u00a0: il suit l'ordre.",
     prevuLe: (jour: string) => `prévu le ${jour}`,
@@ -1131,7 +1385,7 @@ export const fr = {
     semainesAPrix: {
       titre: 'Semaines avec un prix',
       sansReglement:
-        "Aucun prix ne s'affiche dans l'application tant que le règlement n'est pas écrit. Il vaut pour toutes les semaines qui ont un prix.",
+        "Aucun prix ne s'affiche dans l'application tant que le règlement n'est pas écrit.",
       avecReglement: (n: number) =>
         n === 0
           ? "Le règlement est écrit. Donne un prix à une semaine dans sa fiche pour qu'il s'affiche."
@@ -1178,8 +1432,14 @@ export const fr = {
     gagnant: (prenom: string, email: string) => `Gagné par ${prenom} · ${email}`,
     gagnantSansPrenom: (email: string) => `Gagné par ${email}`,
     sansGagnant: "Personne n'a reçu de vote cette semaine.",
-    filtreEtat: 'Filtrer par état',
-    filtreTous: 'Tous',
+    filtres: {
+      libelle: 'Afficher les sujets',
+      tous: 'Tous',
+      en_cours: 'En cours',
+      a_venir: 'À venir',
+      passe: 'Passés',
+      inactif: 'Inactifs',
+    },
     etats: {
       passe: 'Passé',
       en_cours: 'En cours',
@@ -1196,8 +1456,8 @@ export const fr = {
       ordre: 'Ordre de passage',
       ordreAide: 'Le prochain sujet activé sera le plus petit ordre pas encore passé.',
       duree: 'Durée maximale',
-      provisoireAide: 'Coché, le sujet attend ta version.',
-      actifAide: 'Un sujet inactif ne sera jamais activé.',
+      provisoireAide: "Laisse-le activé tant que le texte n'est pas le tien.",
+      actifAide: "Désactivé, le sujet ne passe jamais dans l'Arène.",
       prix: 'À gagner cette semaine',
       prixAide:
         "Optionnel. Ce que gagne la première place, par exemple «\u202f2 heures avec Rebecca\u202f». Il s'affiche si le règlement est écrit.",
@@ -1217,27 +1477,30 @@ export const fr = {
 
   etats: {
     rechercher: 'Rechercher',
-    resultats: (n: number) => (n === 1 ? '1 résultat' : `${n} résultats`),
+    resultats: (n: number) => (n <= 1 ? `${n} résultat` : `${n} résultats`),
     aucunResultat: 'Aucun résultat',
     aucunResultatTexte: 'Aucune ligne ne correspond à cette recherche.',
+    /** A filter with what is waiting under it: « À traiter · 3 ». */
+    avecNombre: (libelle: string, n: number) => (n === 0 ? libelle : `${libelle} · ${n}`),
   },
 
   theses: {
     titre: 'Les thèses du face-à-face',
-    intro:
-      "Rétor défend la thèse, la personne la contredit. Les premières de la liste sont proposées dans l'application.",
+    intro: "L'application propose les thèses actives dans l'ordre de la liste, douze au plus.",
+    horsLigne: 'Le face-à-face est hors ligne. Personne ne voit ces thèses en ce moment.',
     creer: 'Créer une thèse',
-    creerAide: 'Rétor défendra cette thèse ; la personne la contredira.',
     modifierTitre: 'Modifier la thèse',
     vide: 'Aucune thèse pour le moment. Crée la première.',
+    aucunResultat: 'Aucune thèse ne correspond à cette recherche.',
     erreurChargement: 'Impossible de charger les thèses.',
     erreur: 'Enregistrement impossible.',
-    erreurDoublon: 'Une thèse porte déjà cette clé, ou cet ordre.',
+    erreurDoublon: 'Une autre thèse a déjà cet ordre.',
     cree: 'Thèse créée.',
     enregistre: 'Thèse enregistrée.',
     modifier: 'Modifier',
-    proposees: "Proposées dans l'application",
-    proposeesAide: 'Les trois premières thèses actives, dans leur ordre.',
+    tonLigne: (ton: string) => `Ton ${ton.toLowerCase()}`,
+    inactive: 'Inactive',
+    nonProposee: 'Pas proposée',
     tons: {
       ferme: 'Ferme',
       provocateur: 'Provocateur',
@@ -1246,13 +1509,14 @@ export const fr = {
     },
     champs: {
       texte: 'La thèse',
-      texteAide: 'Une phrase affirmative, que Rétor va défendre et que la personne va contredire.',
+      texteAide: 'Une phrase affirmative, que Rétor défendra et que la personne contredira.',
       ton: 'Ton de Rétor',
       tonAide: 'Le ton proposé par défaut. La personne peut en choisir un autre.',
       ordre: 'Ordre',
-      ordreAide: "L'application propose les premières thèses actives, dans cet ordre.",
-      provisoireAide: 'Coché, la thèse attend ta version.',
-      actifAide: "Une thèse inactive n'est jamais proposée.",
+      ordreAide: "La place de la thèse dans ce que l'application propose.",
+      provisoireAide: "Laisse-le activé tant que la thèse n'est pas la tienne.",
+      active: 'Active',
+      actifAide: "Désactivée, la thèse n'est plus proposée.",
     },
   },
 
@@ -1380,19 +1644,34 @@ export const fr = {
     titre: 'La modération',
     intro:
       "Le contrôle automatique retient une prise, tu décides. La politique, la religion et l'éthique ne sont pas des motifs de retrait.",
-    tous: 'Toutes',
-    vide: 'Rien dans cette liste.',
+    filtres: {
+      libelle: 'Afficher les prises',
+      signalee: 'À relire',
+      publiee: 'Publiées',
+      retiree: 'Retirées',
+      tous: 'Toutes',
+    },
+    vides: {
+      signalee: 'Aucune prise à relire.',
+      publiee: 'Aucune prise publiée.',
+      retiree: 'Aucune prise retirée.',
+      tous: "Aucune prise de l'Arène ou d'un duel pour le moment.",
+    },
     erreurChargement: 'Impossible de charger les prises.',
     erreur: "La décision n'a pas pu être enregistrée.",
     traite: 'Décision enregistrée.',
     sansSujet: 'Sujet inconnu',
     audioSupprime: 'audio supprimé',
+    audioErreur: "L'audio n'a pas pu être chargé.",
+    motifLigne: (motif: string) => `motif : ${motif}`,
     publier: 'Publier',
     retirer: 'Retirer',
     relire: 'Relire',
     ecouter: 'Écouter',
     transcription: 'La transcription',
+    transcriptionDe: (prenom: string) => `La transcription · ${prenom}`,
     transcriptionVide: 'Aucun mot transcrit.',
+    transcriptionErreur: "La transcription n'a pas pu être chargée.",
     filtre: 'Le contrôle automatique',
     filtreRas: 'Aucun signalement',
     nonFiltree: 'Non contrôlée',
@@ -1405,7 +1684,9 @@ export const fr = {
       illicite: 'Contenu illicite',
     },
     retirerTitre: 'Retirer cette prise',
-    retirerAide: "Le motif reste interne. La prise disparaît de l'Arène et son audio est supprimé.",
+    retirerAide:
+      'La prise est retirée et son audio supprimé. La personne en est prévenue, sans le motif.',
+    retirerAideSansAudio: 'La prise est retirée. La personne en est prévenue, sans le motif.',
     motif: 'Motif',
     statuts: {
       signalee: 'Signalée',
@@ -1420,19 +1701,35 @@ export const fr = {
 
   exports: {
     titre: 'Les demandes de données',
-    intro: 'Prépare la copie, envoie-la par e-mail, puis marque la demande traitée.',
-    voirTraitees: 'Voir les traitées',
-    masquerTraitees: 'Masquer les traitées',
-    vide: 'Aucune demande à traiter.',
+    intro:
+      "Télécharge la copie, envoie-la à l'adresse de la demande, puis marque la demande traitée.",
+    filtrer: 'Filtrer les demandes',
+    filtres: { a_traiter: 'À traiter', traitees: 'Traitées' },
+    vides: {
+      a_traiter: 'Aucune demande à traiter.',
+      traitees: 'Aucune demande traitée pour le moment.',
+    },
     erreurChargement: 'Impossible de charger les demandes.',
     erreur: "La demande n'a pas pu être mise à jour.",
     sansEmail: 'Sans adresse',
-    traiteeLe: (date: string) => `traitée le ${date}`,
-    traitee: 'Traitée',
-    aTraiter: 'À traiter',
+    demandeeLe: (date: string) => `Demandée le ${date}`,
+    plusieurs: (n: number, date: string) => `${n} demandes, la dernière le ${date}`,
+    traiteeLe: (date: string) => `Traitée le ${date}`,
+    telecharger: 'Télécharger la copie',
+    telechargee: (email: string) => `Copie téléchargée. Envoie-la à ${email}.`,
+    telechargeeSansEmail: 'Copie téléchargée.',
+    erreurCopie: "La copie n'a pas pu être préparée.",
     marquerTraitee: 'Marquer traitée',
     rouvrir: 'Rouvrir',
-    misAJour: 'Demande mise à jour.',
+    traiteeFait: 'Demande traitée.',
+    rouverte: 'Demande rouverte.',
+    // Read by the person in the file they receive, at the top.
+    copie: {
+      audio:
+        "Aucun enregistrement n'est joint. Chaque prise est effacée dès qu'elle est mesurée, seuls les résultats sont conservés.",
+      autresPersonnes:
+        "Rien qui appartienne à quelqu'un d'autre n'est joint. Un duel donne les deux passages sans le compte de l'autre, et les votes émis sont donnés sans dire pour quelle voix.",
+    },
   },
 
   // La Ville (2026-11-01): Rebecca writes the city's scenes by voice, and keeps its places and
@@ -1473,12 +1770,6 @@ export const fr = {
       tri: 'Trie les idées',
     },
     etape: (n: number, nom: string) => `Étape ${n} · ${nom}`,
-    origines: {
-      provisoire: 'Provisoire',
-      validee: 'Validée',
-      rebecca: 'Écrite par toi',
-      generateur: 'Affaire du jour',
-    },
     horsLigne: 'Hors ligne',
     erreurs: {
       requis: 'Ce champ est obligatoire.',
@@ -1489,6 +1780,12 @@ export const fr = {
       carriere: 'Choisis une carrière.',
     },
     enLigneLe: (date: string) => `En ligne le ${date}`,
+    // Dictation in the dialog of a place or a character, worded as on the other pages.
+    fiche: {
+      ouvrir: 'Dicter une modification',
+      fermer: 'Modifier moi-même',
+      intro: 'Dis ce qui change. Le reste est gardé.',
+    },
     lieuActivite: (lieu: string, activite: string) => `${lieu} · ${activite}`,
 
     // What each step holds, as Rebecca reads it in a draft.
@@ -1500,7 +1797,7 @@ export const fr = {
       lieu: 'Lieu',
       activite: 'Activité',
       consigne: 'Consigne',
-      conseil: 'Une chose à changer',
+      conseil: 'Pour la prochaine fois',
       cache: 'Jamais montré à la personne',
       juge: 'Juge',
       duree: 'Durée',
@@ -1519,7 +1816,7 @@ export const fr = {
       questionsDe: 'Questions de',
       questions: 'Les questions',
       question: (n: number) => `Question ${n}`,
-      conseilDe: (conseil: string) => `Une chose à changer : ${conseil}`,
+      conseilDe: (conseil: string) => `Si elle la rate : ${conseil}`,
       attendu: 'Une bonne réponse contient',
       pourGagner: 'Pour gagner',
       bonnesReponses: (min: number, total: number) =>
@@ -1622,7 +1919,7 @@ export const fr = {
       objectif: 'Objectif',
       coulisses: 'Coulisses',
       reussite: 'Objectif atteint quand',
-      conseil: 'Une chose à changer',
+      conseil: 'Pour la prochaine fois',
       texte: 'Texte à dire',
       segment: 'Morceau de passage',
       situation_carte: 'Situation de carte',
@@ -1644,52 +1941,86 @@ export const fr = {
     creer: {
       titre: 'Créer une scène',
       intro:
-        "Décris la scène comme tu la raconterais à une collègue : où elle se passe, qui la personne a en face d'elle, ce qu'elle doit obtenir. Tu la vois ensuite dans son décor, avant de la publier.",
+        "Décris la scène comme tu la raconterais à une collègue : où elle se passe, qui la personne a en face d'elle, ce qu'elle doit obtenir.",
       exemple:
-        "Au marché, un client veut faire baisser le prix d'un vélo d'occasion. Mamadou cède si on lui parle de l'entretien.",
+        "Au marché, la personne marchande un vélo d'occasion avec Mamadou. Il cède si elle lui parle de l'entretien.",
       activite: 'Activité',
       activiteLibre: "D'après ce que tu dis",
       proposer: 'Préparer la scène',
       attente: "Jusqu'à deux minutes d'attente.",
+      erreurPreparation: "La scène n'a pas pu être préparée. Réessaie dans un instant.",
+      erreurMiseAJour: "La scène n'a pas pu être mise à jour. Réessaie dans un instant.",
       erreurChargement: 'Impossible de charger la ville.',
-      decor: 'Le décor',
-      aPreciser: 'À préciser',
+      aRaccourcir: 'À raccourcir',
       aVerifier: 'À vérifier',
-      avantDePublier: 'Avant de publier',
-      corrige: (raison: string) =>
-        raison === '' ? 'Corrigé à la relecture.' : `Corrigé à la relecture : ${raison}.`,
-      reponseIntro: 'Réponds à voix haute ou par écrit. La scène se met à jour.',
-      changementIntro: 'Une chose à changer ? Dis-la ou écris-la, la scène se met à jour.',
+      aPreciser: 'À préciser',
+      repondre: "Réponds aux questions, ou dis ce qu'il faut changer",
+      changer: 'Quelque chose à changer ?',
       reponseExemple: "Rends l'adversaire plus coriace, et raccourcis la situation.",
       mettreAJour: 'Mettre à jour la scène',
+      incompris: 'Pas utilisé pour cette scène',
       publier: 'Publier la scène',
       erreurPublication: "La scène n'a pas pu être publiée.",
-      incompris: 'Pas utilisé pour cette scène',
-      publiee: (titre: string) => `« ${titre} » est publiée.`,
+      publiee: (titre: string) => `« ${titre} » est en ligne.`,
       autre: 'Créer une autre scène',
-      voirScenes: 'Voir les scènes',
+      voirScene: 'Voir la scène',
+      abandon: {
+        titre: 'Recommencer ?',
+        message: 'La scène en cours sera effacée.',
+        garder: 'Garder la scène',
+      },
     },
 
     scenes: {
       titre: 'Les scènes',
-      intro:
-        "Tes changements arrivent tout de suite sur les téléphones. Une scène hors ligne n'y apparaît plus.",
+      intro: 'Tes changements arrivent tout de suite sur les téléphones.',
       creer: 'Créer une scène',
       lieu: 'Lieu',
       tousLieux: 'Tous les lieux',
       activite: 'Activité',
       toutesActivites: 'Toutes les activités',
+      etat: 'État',
+      tousEtats: 'Tous les états',
       rechercher: 'Chercher un titre',
-      nombre: (n: number) => (n === 1 ? '1 scène' : `${n} scènes`),
+      nombre: (n: number, aRelire: number) => {
+        const scenes = n <= 1 ? `${n} scène` : `${n} scènes`
+        if (aRelire === 0) return scenes
+        return aRelire === n ? `${scenes} à relire` : `${scenes}, dont ${aRelire} à relire`
+      },
+      nombreLieu: (n: number) => (n <= 1 ? `${n} scène` : `${n} scènes`),
+      etats: {
+        provisoire: 'À relire',
+        validee: 'Validée',
+        rebecca: 'Écrite par toi',
+        generateur: 'Affaire du jour',
+      },
+      filtreEtats: {
+        provisoire: 'À relire',
+        validee: 'Validées',
+        rebecca: 'Écrites par toi',
+        generateur: 'Affaires du jour',
+      },
+      sansLieu: 'Sans lieu',
+      sansActivite: 'Sans activité',
       vide: 'Aucune scène pour le moment.',
-      videTexte: 'Décris la première, elle sera prête à jouer.',
       erreurChargement: 'Impossible de charger les scènes.',
+      introuvable: "Cette scène n'existe plus.",
+      retour: 'Retour aux scènes',
       basculer: (titre: string) => `Mettre « ${titre} » en ligne ou hors ligne`,
       enLigne: 'Scène en ligne.',
       horsLigneFait: 'Scène hors ligne.',
       modifier: 'Modifier',
-      modifierTitre: 'Modifier la scène',
-      conseilQuestion: (n: number) => `Une chose à changer, question ${n}`,
+      modifierTextes: 'Modifier les textes',
+      appliquer: 'Appliquer',
+      valider: 'Valider la scène',
+      validee: 'Scène validée.',
+      quitter: {
+        titre: 'Quitter sans enregistrer ?',
+        message: 'Tes changements sur cette scène seront perdus.',
+        confirmer: 'Quitter',
+        rester: 'Rester',
+      },
+      conseilQuestion: (n: number) => `Si elle rate la question ${n}`,
       explicationPassage: (n: number) => `Pourquoi couper, passage ${n}`,
       situationCarte: (n: number) => `Situation, carte ${n}`,
       pourquoiCarte: (n: number) => `Pourquoi, carte ${n}`,
@@ -1698,14 +2029,12 @@ export const fr = {
       explicationManche: (n: number) => `Explication, manche ${n}`,
       explicationElement: (n: number) => `Pourquoi, idée ${n}`,
       enregistre: 'Scène enregistrée.',
-      erreur: 'Enregistrement impossible.',
+      erreur: "La scène n'a pas pu être enregistrée. Réessaie dans un instant.",
       invalide: "La scène ne passe pas les vérifications. Rien n'a été changé.",
     },
 
     lieux: {
       titre: 'Les lieux',
-      intro:
-        "Chaque lieu s'ouvre selon sa règle. Le lieu qui correspond à la réponse de la personne à l'accueil est ouvert dès le départ.",
       vide: 'Aucun lieu pour le moment.',
       erreurChargement: 'Impossible de charger les lieux.',
       modifier: 'Modifier',
@@ -1713,7 +2042,7 @@ export const fr = {
       ouvertures: {
         toujours: 'Ouvert dès le départ',
         victoires: (n: number) => (n === 1 ? 'Après une victoire' : `Après ${n} victoires`),
-        rang: (rang: number, carriere: string) => `Au rang ${rang}, carrière ${carriere}`,
+        rang: (rang: number, carriere: string) => `Au rang ${rang} de la carrière ${carriere}`,
       },
       champs: {
         nom: 'Nom',
@@ -1736,15 +2065,20 @@ export const fr = {
         actif: 'En ligne',
         actifAide: 'Hors ligne, le lieu disparaît de la carte.',
       },
+      dictee: {
+        exemple: "Ouvre-le après trois victoires, et dis plutôt qu'on y marchande.",
+        proposer: 'Mettre à jour le lieu',
+        erreur: "Le lieu n'a pas pu être mis à jour. Réessaie dans un instant.",
+        incompris: 'Pas utilisé pour ce lieu',
+      },
       enregistre: 'Lieu enregistré.',
-      erreur: 'Enregistrement impossible.',
+      erreur: "Le lieu n'a pas pu être enregistré. Réessaie dans un instant.",
     },
 
     personnages: {
       titre: 'Les personnages',
-      intro:
-        "Le caractère d'un personnage décide de sa façon de parler dans les conversations et les débats.",
       rechercher: 'Chercher un personnage',
+      nombre: (n: number) => (n <= 1 ? `${n} personnage` : `${n} personnages`),
       vide: 'Aucun personnage pour le moment.',
       erreurChargement: 'Impossible de charger les personnages.',
       modifier: 'Modifier',
@@ -1754,12 +2088,25 @@ export const fr = {
         role: 'Rôle',
         roleAide: 'Qui il est dans la ville, en une ligne.',
         caractere: 'Caractère',
-        caractereAide: 'Sa façon de parler et de se comporter.',
+        caractereAide: 'Ses répliques suivent ce portrait dans les conversations et les débats.',
         voix: 'Voix',
-        voixAide: 'La voix de ses répliques.',
+      },
+      dictee: {
+        exemple: 'Rends-le plus bourru. Il ne cède que si on parle de ses fruits.',
+        proposer: 'Mettre à jour le personnage',
+        erreur: "Le personnage n'a pas pu être mis à jour. Réessaie dans un instant.",
+        incompris: 'Pas utilisé pour ce personnage',
+      },
+      ecoute: {
+        ecouter: 'Écouter',
+        arreter: 'Arrêter',
+        erreur: "La voix n'a pas pu être jouée. Réessaie dans un instant.",
+        // What the character says when she listens to a voice: a line in their mouth.
+        echantillon: (nom: string, role: string) =>
+          `Bonjour. Je suis ${nom}, ${role.charAt(0).toLocaleLowerCase('fr-FR')}${role.slice(1)}.`,
       },
       enregistre: 'Personnage enregistré.',
-      erreur: 'Enregistrement impossible.',
+      erreur: "Le personnage n'a pas pu être enregistré. Réessaie dans un instant.",
     },
   },
 } as const

@@ -118,24 +118,69 @@
   display: grid;
 }
 
+/* Each line opens the page that changes it. */
 .etatLigne {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
   padding: 13px 18px;
   border-bottom: 1px solid var(--ligne);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 130ms ease;
+}
+
+.etatLigne:first-child {
+  border-top-left-radius: var(--rayon-grand);
+  border-top-right-radius: var(--rayon-grand);
 }
 
 .etatLigne:last-child {
   border-bottom: 0;
+  border-bottom-left-radius: var(--rayon-grand);
+  border-bottom-right-radius: var(--rayon-grand);
+}
+
+.etatLigne:hover {
+  background: var(--surface-2);
 }
 
 .etatLibelle {
-  min-width: 180px;
+  flex: 0 0 180px;
   color: var(--texte-2);
   font-size: 13px;
   font-weight: 600;
+}
+
+.etatContenu {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.chevron {
+  flex: none;
+  color: var(--texte-3);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.etatLigne:hover .chevron {
+  color: var(--bleu-nuit);
+}
+
+@media (max-width: 600px) {
+  .etatLigne {
+    flex-wrap: wrap;
+  }
+
+  .etatLibelle {
+    flex: 1 1 auto;
+  }
+
+  .etatContenu {
+    order: 3;
+    flex-basis: 100%;
+  }
 }
 
 .etatValeur {
@@ -151,11 +196,19 @@
 }
 
 .pastilleLigne,
-.pastilleHors {
+.pastilleHors,
+.pastilleAttention {
+  display: inline-block;
   padding: 3px 10px;
   border-radius: 100px;
   font-size: 12.5px;
   font-weight: 700;
+}
+
+/* Something missing that changes what people get: the grid nobody has published yet. */
+.pastilleAttention {
+  background: var(--or-clair);
+  color: #7c3a06;
 }
 
 .pastilleLigne {

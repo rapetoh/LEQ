@@ -44,7 +44,8 @@ export function raisonFermeture(
   return null
 }
 
-const ICONES: Partial<
+/** Each mechanic's icon, on a place's sheet and on the scene of the day. */
+export const ICONES: Partial<
   Record<
     Mecanique,
     { sf: Parameters<typeof Icone>[0]['sf']; material: Parameters<typeof Icone>[0]['material'] }

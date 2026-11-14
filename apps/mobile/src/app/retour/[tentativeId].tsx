@@ -27,6 +27,7 @@ import { Bouton } from '@/components/ui/Bouton'
 import { Icone } from '@/components/ui/Icone'
 import { t } from '@/i18n/fr'
 import { invaliderArene, messageRefus, publierPrise } from '@/services/arene'
+import { useDrapeaux } from '@/services/configuration'
 import {
   CLE_CARTE,
   CLE_ETAPE_DU_JOUR,
@@ -114,6 +115,8 @@ function ContenuRetour({ retour }: { retour: DonneesRetour }) {
     }
   }
   const carte = useCarte()
+  // With La Ville the map of défis is gone: no button leads back to it from a first take.
+  const ville = useDrapeaux().data?.ville === true
   const suivante = etape
     ? (carte.data
         ?.flatMap((a) => a.etapes)
@@ -257,11 +260,13 @@ function ContenuRetour({ retour }: { retour: DonneesRetour }) {
     })
   } else {
     actions.push({ libelle: t('defi.versAujourdhui'), cible: '/(onglets)/aujourdhui' })
-    actions.push({
-      libelle: t('defi.resultat.carte'),
-      cible: '/(onglets)/defis',
-      variante: 'texte',
-    })
+    if (!ville) {
+      actions.push({
+        libelle: t('defi.resultat.carte'),
+        cible: '/(onglets)/defis',
+        variante: 'texte',
+      })
+    }
   }
 
   const remarques = evaluation?.hors_grille ?? []

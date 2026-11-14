@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  cleCritereLibre,
   saisieCritereVierge,
   saisieDepuisCritere,
   validerCritere,
@@ -153,5 +154,20 @@ describe('un axe jugé', () => {
     const resultat = validerCritere({ ...jugé, exemple_deux: '  ' }, 2)
     expect(resultat.ok).toBe(false)
     if (!resultat.ok) expect(resultat.erreurs.exemple_deux).toBe('requis')
+  })
+})
+
+describe('cleCritereLibre', () => {
+  it('écrit la clé à partir du nom, sans accent ni espace', () => {
+    expect(cleCritereLibre('Énergie de la voix', [])).toBe('energie_de_la_voix')
+  })
+
+  it('commence toujours par une lettre, comme le contrat le demande', () => {
+    expect(cleCritereLibre('3 temps', [])).toBe('critere_3_temps')
+    expect(cleCritereLibre('…', [])).toBe('critere')
+  })
+
+  it('prend la suivante quand la clé est déjà dans la version', () => {
+    expect(cleCritereLibre('Débit', ['debit', 'debit_2'])).toBe('debit_3')
   })
 })

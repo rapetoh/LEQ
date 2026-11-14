@@ -1,13 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useId, useState } from 'react'
 import type { SujetArene, SujetAreneEditable } from '@leq/domaine'
+import { Avis } from '../../composants/Avis'
 import { Interrupteur } from '../../composants/Interrupteur'
-import { BarreOutils, Echec, Squelette, Vide } from '../../composants/Etats'
+import { BarreOutils, Echec, Filtres, Squelette, Vide } from '../../composants/Etats'
 import { DialogueEdition } from '../../composants/DialogueEdition'
 import { useRecherche } from '../../composants/useRecherche'
 import { useNotifier } from '../../composants/toastContext'
 import { fr } from '../../fr'
-import type { Erreurs } from '../../modele/defis'
+import { cleLibre, type Erreurs } from '../../modele/defis'
 import {
   etatSujet,
   prochainOrdreSujet,
@@ -18,30 +19,47 @@ import {
   type SaisieSujet,
 } from '../../modele/sujets'
 import {
+  chargerEtatBanque,
   chargerGagnant,
   chargerSujets,
+  cleRequeteBanqueArene,
   cleRequeteSujets,
   creerSujet,
   modifierSujet,
 } from '../../services/arene'
+import { chargerDrapeaux, cleRequeteDrapeaux } from '../../services/drapeaux'
 import { Champ, Nombre } from '../banques/FormulaireDefi'
 import styles from '../banques/Banques.module.css'
 import { ApercuPrix } from './ApercuPrix'
 import { SemainesAPrix } from './SemainesAPrix'
 
-function formaterDate(iso: string | null): string {
-  return iso ? new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium' }).format(new Date(iso)) : ''
+const formatDate = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium' })
+const formatJour = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long' })
+
+function formaterDate(iso: string): string {
+  return formatDate.format(new Date(iso))
 }
+
+/** A `YYYY-MM-DD` day, read as that day where Rebecca is. */
+function formaterJourPrevu(jour: string): string {
+  return formatDate.format(new Date(`${jour}T00:00:00`))
+}
+
+type Filtre = EtatSujet | 'tous'
+const FILTRES: readonly Filtre[] = ['tous', 'en_cours', 'a_venir', 'passe', 'inactif']
 
 /** The bank of Arena subjects, in the order they will run. One a week, by the rotation job. */
 export function Sujets() {
   const notifier = useNotifier()
   const clientRequetes = useQueryClient()
   const sujets = useQuery({ queryKey: cleRequeteSujets, queryFn: chargerSujets })
+  const banque = useQuery({ queryKey: cleRequeteBanqueArene, queryFn: chargerEtatBanque })
+  const drapeaux = useQuery({ queryKey: cleRequeteDrapeaux, queryFn: chargerDrapeaux })
+  const areneHorsLigne = drapeaux.data?.find((d) => d.cle === 'arene')?.actif === false
   const [edition, setEdition] = useState<string | null>(null)
   const enEdition = (sujets.data ?? []).find((sujet) => sujet.id === edition) ?? null
-  const filtre = useRecherche(sujets.data, (s) => [s.texte, s.cle, s.consigne])
-  const [etatFiltre, setEtatFiltre] = useState<EtatSujet | 'tous'>('tous')
+  const filtre = useRecherche(sujets.data, (s) => [s.texte, s.consigne])
+  const [etatFiltre, setEtatFiltre] = useState<Filtre>('tous')
   // A closed week sinks: Rebecca opens this page to see what is running and what comes next, not
   // to scroll past everything that is over.
   const rangDe = (sujet: SujetArene): number => {
@@ -58,15 +76,19 @@ export function Sujets() {
       }
       return a.ordre - b.ordre
     })
+  const filtreActif = filtre.actif || etatFiltre !== 'tous'
 
-  const invalider = () => clientRequetes.invalidateQueries({ queryKey: cleRequeteSujets })
+  const invalider = () => {
+    void clientRequetes.invalidateQueries({ queryKey: cleRequeteSujets })
+    void clientRequetes.invalidateQueries({ queryKey: cleRequeteBanqueArene })
+  }
   const messageErreur = (erreur: Error) =>
     /duplicate|unique|23505/i.test(erreur.message) ? fr.sujets.erreurDoublon : fr.sujets.erreur
 
   const creation = useMutation({
     mutationFn: creerSujet,
     onSuccess: () => {
-      void invalider()
+      invalider()
       notifier({ type: 'succes', message: fr.sujets.cree })
       setEdition(null)
     },
@@ -76,7 +98,7 @@ export function Sujets() {
   const modification = useMutation({
     mutationFn: modifierSujet,
     onSuccess: () => {
-      void invalider()
+      invalider()
       notifier({ type: 'succes', message: fr.sujets.enregistre })
       setEdition(null)
     },
@@ -90,7 +112,17 @@ export function Sujets() {
       <header className={styles.entete}>
         <div>
           <h1>{fr.sujets.titre}</h1>
-          <p>{fr.sujets.intro}</p>
+          <p>
+            {fr.sujets.intro}{' '}
+            {banque.data
+              ? banque.data.a_venir === 0 || !banque.data.premiere_reprise_le
+                ? fr.sujets.banqueVide
+                : fr.sujets.banqueEnAttente(
+                    banque.data.a_venir,
+                    formatJour.format(new Date(banque.data.premiere_reprise_le)),
+                  )
+              : null}
+          </p>
         </div>
         <button
           type="button"
@@ -102,29 +134,27 @@ export function Sujets() {
         </button>
       </header>
 
+      {areneHorsLigne ? (
+        <Avis
+          texte={fr.sujets.horsLigne}
+          lien={{ vers: '/drapeaux', libelle: fr.sujets.voirFonctions }}
+        />
+      ) : null}
+
       <SemainesAPrix sujets={sujets.data ?? []} />
 
       <BarreOutils
         recherche={filtre.recherche}
         onRecherche={filtre.setRecherche}
         placeholder={fr.etats.rechercher}
-        compte={fr.etats.resultats(liste.length)}
+        compte={filtreActif && liste.length > 0 ? fr.etats.resultats(liste.length) : undefined}
       >
-        {/* Twenty subjects written in one sitting need a way to see only what is coming. */}
-        <label className={styles.filtreEtat}>
-          <span className="etiquette">{fr.sujets.filtreEtat}</span>
-          <select
-            className="champ"
-            value={etatFiltre}
-            onChange={(e) => setEtatFiltre(e.target.value as EtatSujet | 'tous')}
-          >
-            <option value="tous">{fr.sujets.filtreTous}</option>
-            <option value="en_cours">{fr.sujets.etats.en_cours}</option>
-            <option value="a_venir">{fr.sujets.etats.a_venir}</option>
-            <option value="passe">{fr.sujets.etats.passe}</option>
-            <option value="inactif">{fr.sujets.etats.inactif}</option>
-          </select>
-        </label>
+        <Filtres
+          libelle={fr.sujets.filtres.libelle}
+          valeur={etatFiltre}
+          onChange={setEtatFiltre}
+          options={FILTRES.map((cle) => ({ cle, libelle: fr.sujets.filtres[cle] }))}
+        />
       </BarreOutils>
 
       {sujets.isPending ? (
@@ -133,8 +163,24 @@ export function Sujets() {
         <Echec titre={fr.sujets.erreurChargement} detail={sujets.error.message} />
       ) : sujets.data.length === 0 ? (
         <Vide marque="◎" titre={fr.sujets.vide} />
-      ) : liste.length === 0 ? (
-        <Vide marque="⌕" titre={fr.etats.aucunResultat} texte={fr.etats.aucunResultatTexte} />
+      ) : liste.length === 0 && filtre.actif ? (
+        <Vide marque="⌕" titre={fr.etats.aucunResultat} texte={fr.sujets.aucunResultat} />
+      ) : liste.length === 0 && etatFiltre !== 'tous' ? (
+        <Vide
+          marque="◎"
+          titre={fr.sujets.videFiltre[etatFiltre]}
+          action={
+            etatFiltre === 'a_venir' ? (
+              <button
+                type="button"
+                className="bouton bouton-principal"
+                onClick={() => setEdition('nouveau')}
+              >
+                {fr.sujets.creer}
+              </button>
+            ) : undefined
+          }
+        />
       ) : (
         <div className={`carte ${styles.liste}`}>
           {liste.map((sujet) => (
@@ -152,6 +198,7 @@ export function Sujets() {
         {edition === 'nouveau' ? (
           <FormulaireSujet
             initiale={saisieSujetVierge(prochainOrdreSujet(sujets.data ?? []))}
+            clesPrises={(sujets.data ?? []).map((s) => s.cle)}
             creation
             enregistrement={enregistrement}
             onEnregistrer={(valeur) => creation.mutate(valeur)}
@@ -160,6 +207,7 @@ export function Sujets() {
         ) : enEdition ? (
           <FormulaireSujet
             initiale={saisieDepuisSujet(enEdition)}
+            clesPrises={[]}
             creation={false}
             enregistrement={enregistrement}
             onEnregistrer={(valeur) => modification.mutate({ id: enEdition.id, valeur })}
@@ -179,17 +227,26 @@ function Ligne({ sujet, onModifier }: { sujet: SujetArene; onModifier: () => voi
       : etat === 'passe' || etat === 'inactif'
         ? styles.badgeInactif
         : styles.badge
+  const quand =
+    sujet.actif_le && etat === 'passe'
+      ? fr.sujets.semaineDu(formaterDate(sujet.actif_le))
+      : sujet.actif_le
+        ? fr.sujets.actifDepuis(formaterDate(sujet.actif_le))
+        : sujet.prevu_le
+          ? fr.sujets.prevuLe(formaterJourPrevu(sujet.prevu_le))
+          : null
+  const detail = [
+    sujet.reprise_de ? fr.sujets.reprise : null,
+    fr.sujets.duree(sujet.duree_max_s),
+    quand,
+    sujet.consigne,
+  ].filter((morceau): morceau is string => Boolean(morceau))
   return (
     <div className={`${styles.ligne} ${sujet.actif ? '' : styles.ligneInactive}`}>
       <span className={styles.ordre}>{sujet.ordre}</span>
       <div>
         <span className={styles.titre}>{sujet.texte}</span>
-        <p className={styles.detail}>
-          <span className="mono">{sujet.cle}</span> · {fr.sujets.duree(sujet.duree_max_s)}
-          {sujet.actif_le ? ` · ${fr.sujets.actifDepuis(formaterDate(sujet.actif_le))}` : ''}
-          {!sujet.actif_le && sujet.prevu_le ? ` · ${fr.sujets.prevuLe(sujet.prevu_le)}` : ''}
-          {sujet.consigne ? ` · ${sujet.consigne}` : ''}
-        </p>
+        <p className={styles.detail}>{detail.join(' · ')}</p>
         {sujet.prix ? <p className={styles.detail}>{fr.sujets.prixLigne(sujet.prix)}</p> : null}
         {sujet.prix && etat === 'passe' ? <Gagnant sujetId={sujet.id} /> : null}
       </div>
@@ -229,14 +286,21 @@ function Gagnant({ sujetId }: { sujetId: string }) {
   )
 }
 
+/**
+ * A subject, in the order Rebecca writes one: the question, what she expects, then when it runs.
+ * Its key is written from the question on creation and never shown, as for the défis: it names
+ * the row for ever and nobody writing a subject needs to know it exists.
+ */
 function FormulaireSujet({
   initiale,
+  clesPrises,
   creation,
   enregistrement,
   onEnregistrer,
   onAnnuler,
 }: {
   initiale: SaisieSujet
+  clesPrises: readonly string[]
   creation: boolean
   enregistrement: boolean
   onEnregistrer: (valeur: SujetAreneEditable) => void
@@ -266,7 +330,9 @@ function FormulaireSujet({
       noValidate
       onSubmit={(e) => {
         e.preventDefault()
-        const resultat = validerSujet(saisie)
+        const resultat = validerSujet(
+          creation ? { ...saisie, cle: cleLibre(saisie.texte, clesPrises, 'sujet') } : saisie,
+        )
         if (!resultat.ok) {
           setErreurs(resultat.erreurs)
           return
@@ -274,17 +340,25 @@ function FormulaireSujet({
         onEnregistrer(resultat.valeur)
       }}
     >
+      <Champ id={`${id}-texte`} libelle={s.texte} aide={s.texteAide} erreur={erreur('texte')}>
+        <textarea
+          id={`${id}-texte`}
+          className="champ"
+          rows={2}
+          value={saisie.texte}
+          onChange={(e) => changer('texte', e.target.value)}
+          aria-invalid={erreurs.texte ? 'true' : undefined}
+        />
+      </Champ>
+      <Champ id={`${id}-consigne`} libelle={s.consigne} aide={s.consigneAide}>
+        <input
+          id={`${id}-consigne`}
+          className="champ"
+          value={saisie.consigne}
+          onChange={(e) => changer('consigne', e.target.value)}
+        />
+      </Champ>
       <div className={styles.grilleChamps}>
-        <Champ id={`${id}-cle`} libelle={c.cle} aide={c.cleAide} erreur={erreur('cle')}>
-          <input
-            id={`${id}-cle`}
-            className="champ champ-mono"
-            value={saisie.cle}
-            disabled={!creation}
-            onChange={(e) => changer('cle', e.target.value)}
-            aria-invalid={erreurs.cle ? 'true' : undefined}
-          />
-        </Champ>
         <Champ id={`${id}-ordre`} libelle={s.ordre} aide={s.ordreAide} erreur={erreur('ordre')}>
           <Nombre
             id={`${id}-ordre`}
@@ -315,24 +389,6 @@ function FormulaireSujet({
           />
         </Champ>
       </div>
-      <Champ id={`${id}-texte`} libelle={s.texte} aide={s.texteAide} erreur={erreur('texte')}>
-        <textarea
-          id={`${id}-texte`}
-          className="champ"
-          rows={2}
-          value={saisie.texte}
-          onChange={(e) => changer('texte', e.target.value)}
-          aria-invalid={erreurs.texte ? 'true' : undefined}
-        />
-      </Champ>
-      <Champ id={`${id}-consigne`} libelle={s.consigne} aide={s.consigneAide}>
-        <input
-          id={`${id}-consigne`}
-          className="champ"
-          value={saisie.consigne}
-          onChange={(e) => changer('consigne', e.target.value)}
-        />
-      </Champ>
       <Champ id={`${id}-prix`} libelle={s.prix} aide={s.prixAide} erreur={erreur('prix')}>
         <input
           id={`${id}-prix`}

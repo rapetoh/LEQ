@@ -6,7 +6,7 @@
  */
 import { z } from 'zod'
 
-import { ScenarioSchema, type ApparenceVille, type Scenario } from './ville.js'
+import { OuvertureSchema, ScenarioSchema, type ApparenceVille, type Scenario } from './ville.js'
 
 // ── Decors ────────────────────────────────────────────────────────────────────────────────
 
@@ -372,3 +372,36 @@ export const ReponseDicteeSceneSchema = z.object({
   corrections: z.array(z.object({ chemin: z.string(), raison: z.string() })).default([]),
 })
 export type ReponseDicteeScene = z.output<typeof ReponseDicteeSceneSchema>
+
+/** A place as Rebecca corrects it by voice: what the dialog of « Lieux » edits in words. */
+export const FicheLieuSchema = z.object({
+  nom: z.string().trim().min(1),
+  description: z.string().trim().min(1),
+  ouverture: OuvertureSchema,
+})
+export type FicheLieu = z.output<typeof FicheLieuSchema>
+
+export const ReponseDicteeLieuSchema = z.object({
+  /** What she said, as transcribed. */
+  texte: z.string(),
+  /** The place with her change made, everything else as it was. */
+  lieu: FicheLieuSchema,
+  /** What she said that the place could not use, quoted. */
+  incompris: z.array(z.string()),
+})
+export type ReponseDicteeLieu = z.output<typeof ReponseDicteeLieuSchema>
+
+/** A character as Rebecca corrects it by voice; the voice itself is chosen by ear. */
+export const FichePersonnageSchema = z.object({
+  nom: z.string().trim().min(1),
+  role: z.string().trim().min(1),
+  caractere: z.string().trim().min(1),
+})
+export type FichePersonnage = z.output<typeof FichePersonnageSchema>
+
+export const ReponseDicteePersonnageSchema = z.object({
+  texte: z.string(),
+  personnage: FichePersonnageSchema,
+  incompris: z.array(z.string()),
+})
+export type ReponseDicteePersonnage = z.output<typeof ReponseDicteePersonnageSchema>

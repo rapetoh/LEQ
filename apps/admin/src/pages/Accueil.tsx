@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
+import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 
 import { Echec, Squelette } from '../composants/Etats'
@@ -14,6 +15,10 @@ import styles from './Accueil.module.css'
  * told Rebecca nothing she could not read from the menu itself. It answers three questions now,
  * in the order she would ask them on opening it: what is waiting for me, what is the product
  * doing, and what is still missing before this can be published.
+ *
+ * With La Ville on (2026-10-24, Rebecca took the défis out of the app), the défis, the
+ * exercises and the steps no longer exist for anyone: their count, their week and their
+ * to-do leave this page, and the scenes played take their place. With it off, nothing changes.
  */
 export function Accueil() {
   const tableau = useQuery({ queryKey: cleRequeteTableau, queryFn: chargerTableau })
@@ -35,12 +40,15 @@ export function Accueil() {
   )
 }
 
+const FONCTIONS = ['arene', 'duels', 'face_a_face', 'ville'] as const
+
 function Contenu({ tableau }: { tableau: Tableau }) {
   const { a_traiter, semaine, etat, a_ecrire } = tableau
+  const ville = etat.drapeaux.ville === true
+  const areneEnLigne = etat.drapeaux.arene === true
   const enAttente = a_traiter.moderation + a_traiter.echanges + a_traiter.demandes_donnees
   const aEcrire =
-    a_ecrire.defis +
-    a_ecrire.exercices +
+    (ville ? 0 : a_ecrire.defis + a_ecrire.exercices) +
     a_ecrire.recompenses +
     a_ecrire.sujets_arene +
     a_ecrire.theses
@@ -76,15 +84,23 @@ function Contenu({ tableau }: { tableau: Tableau }) {
         <h2 id="titre-semaine">{fr.accueil.semaine.titre}</h2>
         <p className={styles.sousTitre}>{fr.accueil.semaine.intro}</p>
         <div className={styles.chiffres}>
+          {ville && semaine.parties !== undefined ? (
+            <Chiffre
+              valeur={semaine.parties}
+              libelle={fr.accueil.semaine.parties(semaine.parties)}
+            />
+          ) : null}
           <Chiffre valeur={semaine.prises} libelle={fr.accueil.semaine.prises(semaine.prises)} />
           <Chiffre
             valeur={semaine.personnes}
             libelle={fr.accueil.semaine.personnes(semaine.personnes)}
           />
-          <Chiffre
-            valeur={semaine.defis_valides}
-            libelle={fr.accueil.semaine.defisValides(semaine.defis_valides)}
-          />
+          {ville ? null : (
+            <Chiffre
+              valeur={semaine.defis_valides}
+              libelle={fr.accueil.semaine.defisValides(semaine.defis_valides)}
+            />
+          )}
           <Chiffre valeur={semaine.comptes} libelle={fr.accueil.semaine.comptes(semaine.comptes)} />
         </div>
       </section>
@@ -92,10 +108,9 @@ function Contenu({ tableau }: { tableau: Tableau }) {
       <section aria-labelledby="titre-etat" className={styles.section}>
         <h2 id="titre-etat">{fr.accueil.etat.titre}</h2>
         <div className={`carte ${styles.etat}`}>
-          <div className={styles.etatLigne}>
-            <span className={styles.etatLibelle}>{fr.accueil.etat.fonctions}</span>
+          <LigneEtat vers="/drapeaux" libelle={fr.accueil.etat.fonctions}>
             <div className={styles.pastilles}>
-              {(['arene', 'duels', 'face_a_face'] as const).map((cle) => (
+              {FONCTIONS.map((cle) => (
                 <span
                   key={cle}
                   className={etat.drapeaux[cle] ? styles.pastilleLigne : styles.pastilleHors}
@@ -104,30 +119,31 @@ function Contenu({ tableau }: { tableau: Tableau }) {
                 </span>
               ))}
             </div>
-          </div>
+          </LigneEtat>
 
-          <div className={styles.etatLigne}>
-            <span className={styles.etatLibelle}>{fr.accueil.etat.sujet}</span>
-            <span className={styles.etatValeur}>
-              {etat.sujet_arene
-                ? fr.accueil.etat.sujetJour(etat.sujet_arene.texte, etat.sujet_arene.jour)
-                : fr.accueil.etat.sujetAucun}
-            </span>
-          </div>
+          {/* Nobody sees the subject of an Arena that is offline: the line would describe a
+              week no one is answering. */}
+          {areneEnLigne ? (
+            <LigneEtat vers="/sujets" libelle={fr.accueil.etat.sujet}>
+              <span className={styles.etatValeur}>
+                {etat.sujet_arene
+                  ? fr.accueil.etat.sujetJour(etat.sujet_arene.texte, etat.sujet_arene.jour)
+                  : fr.accueil.etat.sujetAucun}
+              </span>
+            </LigneEtat>
+          ) : null}
 
-          <div className={styles.etatLigne}>
-            <span className={styles.etatLibelle}>{fr.accueil.etat.annonces}</span>
+          <LigneEtat vers="/annonces" libelle={fr.accueil.etat.annonces}>
             <span className={styles.etatValeur}>
               {fr.accueil.etat.annoncesValeur(etat.annonces_ce_mois, etat.plafond_annonces)}
             </span>
-          </div>
+          </LigneEtat>
 
-          <div className={styles.etatLigne}>
-            <span className={styles.etatLibelle}>{fr.accueil.etat.grille}</span>
-            <span className={etat.grille_publiee ? styles.pastilleLigne : styles.pastilleHors}>
+          <LigneEtat vers="/grille" libelle={fr.accueil.etat.grille}>
+            <span className={etat.grille_publiee ? styles.pastilleLigne : styles.pastilleAttention}>
               {etat.grille_publiee ? fr.accueil.etat.grillePubliee : fr.accueil.etat.grilleAbsente}
             </span>
-          </div>
+          </LigneEtat>
         </div>
       </section>
 
@@ -137,20 +153,24 @@ function Contenu({ tableau }: { tableau: Tableau }) {
           {aEcrire === 0 ? fr.accueil.ecrire.rien : fr.accueil.ecrire.intro}
         </p>
         <div className={styles.filesAttente}>
-          <File
-            icone="defis"
-            vers="/defis"
-            nombre={a_ecrire.defis}
-            libelle={fr.accueil.ecrire.defis(a_ecrire.defis)}
-            calme
-          />
-          <File
-            icone="exercices"
-            vers="/exercices"
-            nombre={a_ecrire.exercices}
-            libelle={fr.accueil.ecrire.exercices(a_ecrire.exercices)}
-            calme
-          />
+          {ville ? null : (
+            <>
+              <File
+                icone="defis"
+                vers="/defis"
+                nombre={a_ecrire.defis}
+                libelle={fr.accueil.ecrire.defis(a_ecrire.defis)}
+                calme
+              />
+              <File
+                icone="exercices"
+                vers="/exercices"
+                nombre={a_ecrire.exercices}
+                libelle={fr.accueil.ecrire.exercices(a_ecrire.exercices)}
+                calme
+              />
+            </>
+          )}
           <File
             icone="recompenses"
             vers="/recompenses"
@@ -175,6 +195,27 @@ function Contenu({ tableau }: { tableau: Tableau }) {
         </div>
       </section>
     </>
+  )
+}
+
+/** A line of « En ce moment »: what it is, where it stands, and the page that changes it. */
+function LigneEtat({
+  vers,
+  libelle,
+  children,
+}: {
+  vers: string
+  libelle: string
+  children: ReactNode
+}) {
+  return (
+    <Link to={vers} className={styles.etatLigne}>
+      <span className={styles.etatLibelle}>{libelle}</span>
+      <span className={styles.etatContenu}>{children}</span>
+      <span className={styles.chevron} aria-hidden="true">
+        ›
+      </span>
+    </Link>
   )
 }
 

@@ -83,6 +83,20 @@ export async function lireDefisPourGrille(
   }))
 }
 
+/** La Ville on: the défis are out of the app, and the grid is written for what remains. */
+export async function villeEnLigne(ex: Executeur): Promise<boolean> {
+  const { rows } = await ex.query(`select actif from public.drapeaux where cle = 'ville'`)
+  return rows[0]?.['actif'] === true
+}
+
+/** The Arena's subjects, in their order, so the judged examples answer a real one. */
+export async function lireSujetsPourGrille(ex: Executeur): Promise<string[]> {
+  const { rows } = await ex.query(
+    `select texte from public.sujets_arene where actif order by ordre limit 12`,
+  )
+  return rows.map((r) => String(r['texte']))
+}
+
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 /**
@@ -95,7 +109,9 @@ export function creerProposeurGrille(ex: Executeur, redacteur: Redacteur) {
     // One after the other: the executor may be a single connection, which takes one query at a
     // time.
     const reperes = await lireReperes(ex)
-    const defis = await lireDefisPourGrille(ex)
+    const ville = await villeEnLigne(ex)
+    const defis = ville ? [] : await lireDefisPourGrille(ex)
+    const sujets = ville ? await lireSujetsPourGrille(ex) : []
     const motsBequilles = await lireListeMotsBequilles(ex, MOTS_BEQUILLES_V1)
     const actuelle =
       typeof grilleId === 'string' && UUID.test(grilleId) ? await lireCriteres(ex, grilleId) : null
@@ -103,6 +119,8 @@ export function creerProposeurGrille(ex: Executeur, redacteur: Redacteur) {
       consignes: entree.texte,
       actuelle,
       defis,
+      ville,
+      sujets,
       motsBequilles,
       reperes,
     })

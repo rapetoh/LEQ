@@ -62,7 +62,8 @@
   border-bottom: 0;
 }
 
-.nombre {
+.nombre,
+.tableau .nombre {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
@@ -71,8 +72,15 @@
   color: var(--texte-3);
 }
 
-.mono {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 12px;
-  color: var(--texte-3);
+/* Six columns do not fit a phone: the table scrolls inside its card, the page does not. */
+.defilement {
+  overflow-x: auto;
+}
+
+.defilement .tableau {
+  min-width: 640px;
+}
+
+.tableau td {
+  white-space: nowrap;
 }

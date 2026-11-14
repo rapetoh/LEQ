@@ -13,7 +13,6 @@ const lire = (etape: unknown) =>
       index={0}
       total={1}
       noms={new Map([['sam', 'Sam']])}
-      marque={() => null}
     />,
   )
 

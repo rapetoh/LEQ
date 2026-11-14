@@ -4,14 +4,20 @@ import {
   CarriereSchema,
   LieuSchema,
   PersonnageSchema,
+  ReponseDicteeLieuSchema,
+  ReponseDicteePersonnageSchema,
   ReponseDicteeSceneSchema,
   ScenarioRowSchema,
   type Activite,
   type BrouillonScene,
   type Carriere,
+  type FicheLieu,
+  type FichePersonnage,
   type Lieu,
   type Ouverture,
   type Personnage,
+  type ReponseDicteeLieu,
+  type ReponseDicteePersonnage,
   type ReponseDicteeScene,
   type Scenario,
   type ScenarioRow,
@@ -103,6 +109,36 @@ export function dicterScene(
   if (contexte.brouillon) parametres.brouillon = contexte.brouillon
   if (contexte.activite) parametres.activite = contexte.activite
   return demanderAssistant('scene', { ...entree, parametres }, ReponseDicteeSceneSchema)
+}
+
+/** Her words about a place, and the place as the dialog holds it, back with her change made. */
+export function dicterLieu(entree: EntreeAssistant, lieu: FicheLieu): Promise<ReponseDicteeLieu> {
+  return demanderAssistant('lieu', { ...entree, parametres: { lieu } }, ReponseDicteeLieuSchema)
+}
+
+/** Her words about a character, and the character as the dialog holds it, back changed. */
+export function dicterPersonnage(
+  entree: EntreeAssistant,
+  personnage: FichePersonnage,
+): Promise<ReponseDicteePersonnage> {
+  return demanderAssistant(
+    'personnage',
+    { ...entree, parametres: { personnage } },
+    ReponseDicteePersonnageSchema,
+  )
+}
+
+const EcouteSchema = z.object({ audio: z.string() })
+
+/** A line said in a voice, to hear it before choosing it. */
+export async function ecouterVoix(voix: string, texte: string): Promise<Blob> {
+  const { audio } = await demanderAssistant(
+    'ecoute',
+    { audio: null, texte: '', parametres: { voix, texte } },
+    EcouteSchema,
+  )
+  const octets = Uint8Array.from(atob(audio), (c) => c.charCodeAt(0))
+  return new Blob([octets], { type: 'audio/mpeg' })
 }
 
 /**

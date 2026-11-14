@@ -1,6 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { CategorieModeration, StatutPrisePublique } from '@leq/domaine'
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
+import { DialogueEdition } from '../../composants/DialogueEdition'
+import { Echec, Filtres, Squelette, Vide } from '../../composants/Etats'
 import { useNotifier } from '../../composants/toastContext'
 import { fr } from '../../fr'
 import {
@@ -14,11 +16,7 @@ import {
 import styles from '../banques/Banques.module.css'
 import propres from './Moderation.module.css'
 
-function formaterDate(iso: string): string {
-  return new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium', timeStyle: 'short' }).format(
-    new Date(iso),
-  )
-}
+const formatDate = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium', timeStyle: 'short' })
 
 type Filtre = StatutPrisePublique | 'tous'
 const FILTRES: readonly Filtre[] = ['signalee', 'publiee', 'retiree', 'tous']
@@ -37,7 +35,6 @@ export function Moderation() {
   const [filtre, setFiltre] = useState<Filtre>('signalee')
   const [ouverte, setOuverte] = useState<string | null>(null)
   const [aRetirer, setARetirer] = useState<PriseAModerer | null>(null)
-  const [motif, setMotif] = useState('')
 
   const decision = useMutation({
     mutationFn: ({
@@ -51,13 +48,16 @@ export function Moderation() {
     }) => modererPrise(id, statut, motif),
     onSuccess: () => {
       notifier({ type: 'succes', message: fr.moderation.traite })
+      void clientRequetes.invalidateQueries({ queryKey: ['tableau_de_bord'] })
       return clientRequetes.invalidateQueries({ queryKey: cleRequeteModeration })
     },
     onError: (erreur: Error) =>
       notifier({ type: 'erreur', message: fr.moderation.erreur, details: erreur.message }),
   })
 
-  const lignes = (prises.data ?? []).filter((p) => filtre === 'tous' || p.statut === filtre)
+  const toutes = prises.data ?? []
+  const lignes = toutes.filter((p) => filtre === 'tous' || p.statut === filtre)
+  const aRelire = toutes.filter((p) => p.statut === 'signalee').length
 
   return (
     <div className="page">
@@ -68,61 +68,67 @@ export function Moderation() {
         </div>
       </header>
 
-      <div className={styles.formulaireInline} style={{ marginBottom: 14 }}>
-        {FILTRES.map((valeur) => (
-          <button
-            key={valeur}
-            type="button"
-            className={`bouton ${filtre === valeur ? 'bouton-principal' : 'bouton-secondaire'}`}
-            aria-pressed={filtre === valeur}
-            onClick={() => setFiltre(valeur)}
-          >
-            {valeur === 'tous' ? fr.moderation.tous : fr.moderation.statuts[valeur]}
-          </button>
-        ))}
+      <div className="barre-outils">
+        <Filtres
+          libelle={fr.moderation.filtres.libelle}
+          valeur={filtre}
+          onChange={(valeur) => {
+            setFiltre(valeur)
+            setOuverte(null)
+          }}
+          options={FILTRES.map((cle) => ({
+            cle,
+            libelle:
+              cle === 'signalee'
+                ? fr.etats.avecNombre(fr.moderation.filtres.signalee, aRelire)
+                : fr.moderation.filtres[cle],
+          }))}
+        />
       </div>
 
       {prises.isPending ? (
-        <p className="etat" role="status">
-          {fr.commun.chargement}
-        </p>
+        <Squelette lignes={3} />
       ) : prises.isError ? (
-        <div className="etat etat-erreur" role="alert">
-          <p>{fr.moderation.erreurChargement}</p>
-          <p className="mono">{prises.error.message}</p>
-        </div>
+        <Echec titre={fr.moderation.erreurChargement} detail={prises.error.message} />
       ) : lignes.length === 0 ? (
-        <p className="etat">{fr.moderation.vide}</p>
+        <Vide marque={filtre === 'signalee' ? '✓' : '·'} titre={fr.moderation.vides[filtre]} />
       ) : (
         <div className={`carte ${styles.liste}`}>
           {lignes.map((prise) => (
             <div key={prise.id} className={propres.bloc}>
               <div
-                className={`${styles.ligne} ${prise.statut === 'retiree' ? styles.ligneInactive : ''}`}
+                className={`${propres.ligne} ${prise.statut === 'retiree' ? styles.ligneInactive : ''}`}
               >
-                <span className={styles.ordre}>{formaterDate(prise.cree_le)}</span>
-                <div>
+                <div className={propres.texte}>
                   <span className={styles.titre}>{prise.sujet ?? fr.moderation.sansSujet}</span>
                   <p className={styles.detail}>
-                    {fr.moderation.contextes[prise.contexte]}
-                    {prise.motif_retrait ? ` · ${prise.motif_retrait}` : ''}
-                    {prise.audio_supprime_le ? ` · ${fr.moderation.audioSupprime}` : ''}
+                    {[
+                      fr.moderation.contextes[prise.contexte],
+                      formatDate.format(new Date(prise.cree_le)),
+                      prise.motif_retrait ? fr.moderation.motifLigne(prise.motif_retrait) : null,
+                      prise.audio_supprime_le ? fr.moderation.audioSupprime : null,
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
                   </p>
                 </div>
-                <div className={styles.badges}>
-                  <span
-                    className={
-                      prise.statut === 'publiee'
-                        ? styles.badgeValide
-                        : prise.statut === 'retiree'
-                          ? styles.badgeInactif
-                          : styles.badge
-                    }
-                  >
-                    {fr.moderation.statuts[prise.statut]}
-                  </span>
-                </div>
-                <div className={styles.actions}>
+                {/* The chip above already names the status when the list shows only one. */}
+                {filtre === 'tous' ? (
+                  <div className={styles.badges}>
+                    <span
+                      className={
+                        prise.statut === 'publiee'
+                          ? styles.badgeValide
+                          : prise.statut === 'retiree'
+                            ? styles.badgeInactif
+                            : styles.badge
+                      }
+                    >
+                      {fr.moderation.statuts[prise.statut]}
+                    </span>
+                  </div>
+                ) : null}
+                <div className={propres.actions}>
                   <button
                     type="button"
                     className="bouton bouton-secondaire"
@@ -159,53 +165,88 @@ export function Moderation() {
         </div>
       )}
 
-      {aRetirer ? (
-        <div className={`carte ${styles.formulaire}`} style={{ marginTop: 16 }}>
-          <h2>{fr.moderation.retirerTitre}</h2>
-          <p className={styles.aide}>{fr.moderation.retirerAide}</p>
-          <label htmlFor="motif-retrait" className="etiquette">
-            {fr.moderation.motif}
-          </label>
-          <input
-            id="motif-retrait"
-            className="champ"
-            value={motif}
-            onChange={(e) => setMotif(e.target.value)}
+      {/* A dialog rather than a form under the list: on a long list, « Retirer » on the first
+          row opened a form out of sight, at the bottom of the page. */}
+      <DialogueEdition
+        ouvert={aRetirer !== null}
+        titre={fr.moderation.retirerTitre}
+        description={
+          aRetirer?.audio_supprime_le
+            ? fr.moderation.retirerAideSansAudio
+            : fr.moderation.retirerAide
+        }
+        onFermer={() => setARetirer(null)}
+      >
+        {aRetirer ? (
+          <Retrait
+            enCours={decision.isPending}
+            onRetirer={(motif) =>
+              decision.mutate(
+                { id: aRetirer.id, statut: 'retiree', motif },
+                {
+                  // Same as suspension: the reason must not survive a failed write and land on
+                  // the next take, so the dialog closes only once the decision is saved.
+                  onSuccess: () => {
+                    setARetirer(null)
+                    setOuverte(null)
+                  },
+                },
+              )
+            }
+            onAnnuler={() => setARetirer(null)}
           />
-          <div className={styles.piedFormulaire}>
-            <div>
-              <button
-                type="button"
-                className="bouton bouton-principal"
-                disabled={motif.trim() === '' || decision.isPending}
-                // Same as suspension: the reason must not survive a failed write and land on
-                // the next take.
-                onClick={() => {
-                  decision.mutate(
-                    { id: aRetirer.id, statut: 'retiree', motif: motif.trim() },
-                    {
-                      onSuccess: () => {
-                        setARetirer(null)
-                        setMotif('')
-                      },
-                    },
-                  )
-                }}
-              >
-                {fr.moderation.retirer}
-              </button>
-              <button
-                type="button"
-                className="bouton bouton-discret"
-                onClick={() => setARetirer(null)}
-              >
-                {fr.commun.annuler}
-              </button>
-            </div>
-          </div>
-        </div>
-      ) : null}
+        ) : null}
+      </DialogueEdition>
     </div>
+  )
+}
+
+function Retrait({
+  enCours,
+  onRetirer,
+  onAnnuler,
+}: {
+  enCours: boolean
+  onRetirer: (motif: string) => void
+  onAnnuler: () => void
+}) {
+  const id = useId()
+  const [motif, setMotif] = useState('')
+  return (
+    <form
+      className={styles.formulaire}
+      style={{ padding: 0 }}
+      onSubmit={(e) => {
+        e.preventDefault()
+        if (motif.trim() !== '') onRetirer(motif.trim())
+      }}
+    >
+      <div>
+        <label htmlFor={`${id}-motif`} className="etiquette">
+          {fr.moderation.motif}
+        </label>
+        <input
+          id={`${id}-motif`}
+          className="champ"
+          value={motif}
+          onChange={(e) => setMotif(e.target.value)}
+        />
+      </div>
+      <div className={styles.piedFormulaire}>
+        <div>
+          <button
+            type="submit"
+            className="bouton bouton-principal"
+            disabled={motif.trim() === '' || enCours}
+          >
+            {fr.moderation.retirer}
+          </button>
+          <button type="button" className="bouton bouton-discret" onClick={onAnnuler}>
+            {fr.commun.annuler}
+          </button>
+        </div>
+      </div>
+    </form>
   )
 }
 
@@ -241,15 +282,18 @@ function Relecture({ prise }: { prise: PriseAModerer }) {
   return (
     <div className={propres.relecture}>
       <div className={propres.colonne}>
-        <span className="etiquette">{fr.moderation.ecouter}</span>
-        {!prise.chemin_audio || prise.audio_supprime_le ? (
-          <p className={styles.detail}>{fr.moderation.audioSupprime}</p>
-        ) : url ? (
-          <audio controls preload="metadata" src={url} className={propres.lecteur} />
-        ) : erreurAudio ? (
-          <p className={`${styles.detail} mono`}>{erreurAudio}</p>
-        ) : (
-          <p className={styles.detail}>{fr.commun.chargement}</p>
+        {/* The row already says « audio supprimé »: nothing to listen to, no line to say so. */}
+        {!prise.chemin_audio || prise.audio_supprime_le ? null : (
+          <>
+            <span className="etiquette">{fr.moderation.ecouter}</span>
+            {url ? (
+              <audio controls preload="metadata" src={url} className={propres.lecteur} />
+            ) : erreurAudio ? (
+              <p className={styles.detail}>{fr.moderation.audioErreur}</p>
+            ) : (
+              <p className={styles.detail}>{fr.commun.chargement}</p>
+            )}
+          </>
         )}
 
         <span className="etiquette">{fr.moderation.filtre}</span>
@@ -272,13 +316,14 @@ function Relecture({ prise }: { prise: PriseAModerer }) {
 
       <div className={propres.colonne}>
         <span className="etiquette">
-          {fr.moderation.transcription}
-          {lecture.data?.prenom ? ` · ${lecture.data.prenom}` : ''}
+          {lecture.data?.prenom
+            ? fr.moderation.transcriptionDe(lecture.data.prenom)
+            : fr.moderation.transcription}
         </span>
         {lecture.isPending ? (
           <p className={styles.detail}>{fr.commun.chargement}</p>
         ) : lecture.isError ? (
-          <p className={`${styles.detail} mono`}>{lecture.error.message}</p>
+          <p className={styles.detail}>{fr.moderation.transcriptionErreur}</p>
         ) : lecture.data.texte && lecture.data.texte.trim() !== '' ? (
           <p className={propres.transcription}>{lecture.data.texte}</p>
         ) : (

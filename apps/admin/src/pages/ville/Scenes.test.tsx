@@ -13,11 +13,19 @@ vi.mock('../../services/ville', () => ({
     lieux: ['ville', 'lieux'],
     activites: ['ville', 'activites'],
     scenes: ['ville', 'scenes'],
+    personnages: ['ville', 'personnages'],
   },
   chargerScenes: vi.fn(),
   chargerActivites: vi.fn(),
   chargerLieux: vi.fn(),
+  chargerPersonnages: vi.fn(),
   modifierScene: vi.fn(),
+  dicterScene: vi.fn(),
+}))
+
+// The 3D page is a browser canvas: here it is only a frame.
+vi.mock('../../composants/ville/ApercuVille', () => ({
+  ApercuVille: ({ titre }: { titre: string }) => <div role="img" aria-label={titre} />,
 }))
 
 const lieu = (cle: string, nom: string, ordre: number): Lieu => ({
@@ -104,6 +112,7 @@ function rendre() {
     lieu('marche', 'Marché', 2),
   ])
   vi.mocked(services.modifierScene).mockResolvedValue()
+  vi.mocked(services.chargerPersonnages).mockResolvedValue([])
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
   return render(
     <QueryClientProvider client={client}>
@@ -116,26 +125,50 @@ function rendre() {
   )
 }
 
+/** Rendered with every place opened, the way she reads one place after another. */
+async function rendreOuvert() {
+  rendre()
+  const lieux = await screen.findAllByRole('button', { expanded: false })
+  for (const l of lieux) await userEvent.click(l)
+}
+
 describe('Scenes', () => {
-  it('lists the scenes in the order of the city, with where each comes from', async () => {
+  it('folds each place to one line until she opens it', async () => {
     rendre()
+    const tribunal = await screen.findByRole('button', { name: /Tribunal/ })
+    expect(tribunal).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByText("L'affaire du coq")).toBeNull()
+    await userEvent.click(tribunal)
+    expect(tribunal).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByText("L'affaire du coq")).toBeInTheDocument()
+    expect(screen.queryByText('Les fraises')).toBeNull()
+  })
+
+  it('lists the scenes by place and activity, in the order of the city', async () => {
+    await rendreOuvert()
     const titres = await screen.findAllByRole('button', { name: /fraises|coq/ })
     expect(titres.map((b) => b.textContent)).toEqual(["L'affaire du coq", 'Les fraises'])
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
+      expect.stringContaining('Tribunal'),
+      expect.stringContaining('Marché'),
+    ])
+    expect(screen.getByRole('heading', { level: 3, name: 'Plaider' })).toBeInTheDocument()
+    // The scenes to review are counted once; only the others carry a badge.
+    expect(screen.getByText('2 scènes, dont 1 à relire')).toBeInTheDocument()
     expect(screen.getByText('Écrite par toi')).toBeInTheDocument()
-    expect(screen.getByText('Provisoire')).toBeInTheDocument()
-    expect(screen.getByText('Tribunal · Plaider', { selector: 'p' })).toBeInTheDocument()
+    expect(screen.queryByText('À relire', { selector: 'span' })).toBeNull()
   })
 
   it('filters by place', async () => {
-    rendre()
+    await rendreOuvert()
     await screen.findByText('Les fraises')
     await userEvent.selectOptions(screen.getByLabelText('Lieu'), 'marche')
     expect(screen.queryByText("L'affaire du coq")).toBeNull()
-    expect(screen.getByText('1 scène')).toBeInTheDocument()
+    expect(screen.getByText('1 scène à relire')).toBeInTheDocument()
   })
 
   it('puts a scene back online with its switch', async () => {
-    rendre()
+    await rendreOuvert()
     await screen.findByText('Les fraises')
     await userEvent.click(screen.getByRole('switch', { name: /affaire du coq/ }))
     await waitFor(() =>
@@ -146,14 +179,44 @@ describe('Scenes', () => {
     )
   })
 
-  it('saves her texts, checked and set in French typography, and makes the scene hers', async () => {
-    rendre()
+  it('opens a scene to review and validates it as it is', async () => {
+    await rendreOuvert()
     await userEvent.click(await screen.findByRole('button', { name: 'Les fraises' }))
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Les fraises' }),
+    ).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Valider la scène' }))
+    await waitFor(() =>
+      expect(services.modifierScene).toHaveBeenCalledWith({
+        id: 's1',
+        valeur: expect.objectContaining({ provisoire: false }) as unknown,
+      }),
+    )
+  })
+
+  it('sends her words with the scene, kept in its activity', async () => {
+    await rendreOuvert()
+    vi.mocked(services.dicterScene).mockReturnValue(new Promise(() => {}))
+    await userEvent.click(await screen.findByRole('button', { name: 'Les fraises' }))
+    await userEvent.type(await screen.findByRole('textbox'), 'Plus de fraises.')
+    await userEvent.click(screen.getByRole('button', { name: 'Mettre à jour la scène' }))
+    const [entree, contexte] = vi.mocked(services.dicterScene).mock.calls[0]!
+    expect(entree.texte).toBe('Plus de fraises.')
+    expect(contexte.activite).toBe('criee')
+    expect(contexte.brouillon?.titre).toBe('Les fraises')
+  })
+
+  it('saves her texts, checked and set in French typography, and makes the scene hers', async () => {
+    await rendreOuvert()
+    await userEvent.click(await screen.findByRole('button', { name: 'Les fraises' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Modifier les textes' }))
     const dialogue = screen.getByRole('dialog')
     const accroche = within(dialogue).getByLabelText('Accroche')
     await userEvent.clear(accroche)
     await userEvent.type(accroche, 'Qui veut mes fraises ?')
-    await userEvent.click(within(dialogue).getByRole('button', { name: 'Enregistrer' }))
+    await userEvent.click(within(dialogue).getByRole('button', { name: 'Appliquer' }))
+    expect(services.modifierScene).not.toHaveBeenCalled()
+    await userEvent.click(screen.getByRole('button', { name: 'Enregistrer' }))
 
     await waitFor(() => expect(services.modifierScene).toHaveBeenCalled())
     const [modification] = vi.mocked(services.modifierScene).mock.calls[0]!
@@ -163,13 +226,14 @@ describe('Scenes', () => {
   })
 
   it('refuses a long dash and writes nothing', async () => {
-    rendre()
+    await rendreOuvert()
     await userEvent.click(await screen.findByRole('button', { name: 'Les fraises' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Modifier les textes' }))
     const dialogue = screen.getByRole('dialog')
     const consigne = within(dialogue).getByLabelText('Consigne')
     await userEvent.clear(consigne)
     await userEvent.type(consigne, 'Retiens-les — tous.')
-    await userEvent.click(within(dialogue).getByRole('button', { name: 'Enregistrer' }))
+    await userEvent.click(within(dialogue).getByRole('button', { name: 'Appliquer' }))
     expect(
       within(dialogue).getByText('Remplace le tiret long par une virgule ou un point.'),
     ).toBeInTheDocument()

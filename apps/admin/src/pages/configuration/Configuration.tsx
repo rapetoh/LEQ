@@ -11,9 +11,11 @@ import {
   cleRequeteConfiguration,
   enregistrerConfiguration,
 } from '../../services/configuration'
+import { chargerDrapeaux, cleRequeteDrapeaux, useDrapeauxMenu } from '../../services/drapeaux'
 import { LigneConfiguration } from './LigneConfiguration'
 import {
   CLES_AILLEURS,
+  CLES_DEFIS,
   CLES_RETIREES,
   SECTIONS,
   sectionDeCle,
@@ -38,11 +40,16 @@ function grouper(lignes: readonly EntreeConfiguration[]): Map<Section, EntreeCon
   return groupes
 }
 
+/** The name of a setting as the page shows it. */
+function libelleDe(ligne: EntreeConfiguration): string {
+  return fr.configuration.reglages[ligne.cle]?.libelle ?? ligne.description
+}
+
 /** Matches a search against what the person reads, and against the key they may know. */
 function correspond(ligne: EntreeConfiguration, recherche: string): boolean {
   if (recherche.trim() === '') return true
   const terme = recherche.trim().toLowerCase()
-  const libelle = fr.configuration.reglages[ligne.cle]?.libelle ?? ligne.description
+  const libelle = libelleDe(ligne)
   return (
     ligne.cle.toLowerCase().includes(terme) ||
     libelle.toLowerCase().includes(terme) ||
@@ -63,16 +70,27 @@ export function Configuration() {
 
   const [modifications, setModifications] = useState<Record<string, Saisie>>({})
   const [recherche, setRecherche] = useState('')
+  // With La Ville on, the défis are out of the app and so are the settings that only drive them.
+  // Until the switch is known (first visit, nothing remembered), the page waits rather than
+  // showing the défis' settings for a second and taking them away.
+  const drapeaux = useQuery({ queryKey: cleRequeteDrapeaux, queryFn: chargerDrapeaux })
+  const menu = useDrapeauxMenu()
+  const villeConnue = 'ville' in menu || !drapeaux.isPending
+  const villeActive = menu['ville'] === true
 
   const lignes = useMemo(
     () =>
       (requete.data ?? []).filter(
-        (ligne) => !CLES_RETIREES.includes(ligne.cle) && !CLES_AILLEURS.includes(ligne.cle),
+        (ligne) =>
+          !CLES_RETIREES.includes(ligne.cle) &&
+          !CLES_AILLEURS.includes(ligne.cle) &&
+          !(villeActive && CLES_DEFIS.includes(ligne.cle)),
       ),
-    [requete.data],
+    [requete.data, villeActive],
   )
   const parCle = useMemo(() => new Map(lignes.map((l) => [l.cle, l])), [lignes])
-  const clesModifiees = Object.keys(modifications)
+  // An edit on a setting the page no longer shows is neither counted nor saved.
+  const clesModifiees = Object.keys(modifications).filter((cle) => parCle.has(cle))
 
   const invalide = clesModifiees.some((cle) => {
     const ligne = parCle.get(cle)
@@ -124,7 +142,12 @@ export function Configuration() {
         notifier({
           type: 'erreur',
           message: fr.configuration.toasts.partiel(ecrites.length, echouees.length),
-          details: echouees.map((e) => `${e.cle} : ${e.raison}`).join('\n'),
+          details: echouees
+            .map((e) => {
+              const ligne = parCle.get(e.cle)
+              return fr.configuration.toasts.detailEchec(ligne ? libelleDe(ligne) : e.cle, e.raison)
+            })
+            .join('\n'),
         })
       }
       void clientRequetes.invalidateQueries({ queryKey: cleRequeteConfiguration })
@@ -163,10 +186,22 @@ export function Configuration() {
         compte={recherche.trim() ? fr.etats.resultats(visibles.length) : undefined}
       />
 
-      {requete.isPending ? (
+      {requete.isPending || !villeConnue ? (
         <Squelette lignes={6} />
       ) : requete.isError ? (
-        <Echec titre={fr.configuration.erreurChargement} detail={requete.error.message} />
+        <Echec
+          titre={fr.configuration.erreurChargement}
+          detail={requete.error.message}
+          action={
+            <button
+              type="button"
+              className="bouton bouton-secondaire"
+              onClick={() => void requete.refetch()}
+            >
+              {fr.commun.reessayer}
+            </button>
+          }
+        />
       ) : lignes.length === 0 ? (
         <Vide marque="⚙" titre={fr.configuration.vide} />
       ) : visibles.length === 0 ? (

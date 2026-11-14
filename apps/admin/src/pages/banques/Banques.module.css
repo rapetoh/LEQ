@@ -232,6 +232,22 @@
     grid-template-columns: 32px minmax(0, 1fr);
   }
 
+  /* On a phone the badges and the buttons go under the text, in its column: left in the 32 px
+     number column they were crushed and the button sat on top of them. The number stays level
+     with the title rather than floating in the middle of the stack. */
+  .ligne {
+    align-items: start;
+  }
+
+  .ligne > .badges,
+  .ligne > .actions {
+    grid-column: 2;
+  }
+
+  .ligne > .actions {
+    flex-wrap: wrap;
+  }
+
   .appui {
     grid-template-columns: 24px 1fr;
   }

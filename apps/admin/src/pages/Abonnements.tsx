@@ -36,13 +36,24 @@ export function Abonnements() {
     <div className="page">
       <header className="page-entete">
         <h1>{a.titre}</h1>
-        <p>{a.intro}</p>
       </header>
 
       {resume.isPending ? (
         <Squelette lignes={4} />
       ) : resume.isError ? (
-        <Echec titre={a.erreurChargement} detail={resume.error.message} />
+        <Echec
+          titre={a.erreurChargement}
+          detail={resume.error.message}
+          action={
+            <button
+              type="button"
+              className="bouton bouton-secondaire"
+              onClick={() => void resume.refetch()}
+            >
+              {fr.commun.reessayer}
+            </button>
+          }
+        />
       ) : resume.data.actifs.total === 0 && resume.data.derniers.length === 0 ? (
         <Vide
           marque="€"
@@ -82,7 +93,7 @@ function Contenu({ resume }: { resume: ResumeAbonnements }) {
         {moisAvecActivite.length === 0 ? (
           <Vide marque="◆" titre={a.mois.vide} />
         ) : (
-          <div className="carte">
+          <div className={`carte ${styles.defilement}`}>
             <table className={styles.tableau}>
               <thead>
                 <tr>
@@ -118,7 +129,7 @@ function Contenu({ resume }: { resume: ResumeAbonnements }) {
         {resume.derniers.length === 0 ? (
           <Vide marque="◆" titre={a.derniers.vide} />
         ) : (
-          <div className="carte">
+          <div className={`carte ${styles.defilement}`}>
             <table className={styles.tableau}>
               <thead>
                 <tr>
@@ -135,13 +146,9 @@ function Contenu({ resume }: { resume: ResumeAbonnements }) {
                   <tr key={p.id}>
                     <td>{formaterDate(p.paye_le)}</td>
                     <td>
-                      {p.prenom ?? a.derniers.sansPrenom}
-                      {p.utilisateur_id ? (
-                        <>
-                          {' '}
-                          <span className={styles.mono}>{p.utilisateur_id.slice(0, 8)}</span>
-                        </>
-                      ) : null}
+                      {p.utilisateur_id === null
+                        ? a.derniers.compteSupprime
+                        : (p.prenom ?? a.derniers.sansPrenom)}
                     </td>
                     <td>{p.formule ?? ''}</td>
                     <td>{a.types[p.type]}</td>

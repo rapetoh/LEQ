@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router'
 
 import { fr } from '../fr'
 import { chercherPages } from '../navigation'
+import { useDrapeauxMenu } from '../services/drapeaux'
 import { Icone } from './Icone'
 import styles from './PaletteNavigation.module.css'
 
@@ -16,7 +17,8 @@ export function PaletteNavigation({ onFermer }: { onFermer: () => void }) {
   const [terme, setTerme] = useState('')
   const [index, setIndex] = useState(0)
   const champ = useRef<HTMLInputElement>(null)
-  const pages = chercherPages(terme)
+  const drapeaux = useDrapeauxMenu()
+  const pages = chercherPages(terme, drapeaux)
   const choisie = pages[Math.min(index, pages.length - 1)]
 
   // Mounted at each opening, so it starts empty without resetting anything.

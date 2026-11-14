@@ -15,6 +15,7 @@ import {
   chargerPaire,
   invaliderArene,
   messageRefus,
+  useCorpsSansSujet,
   voter,
   type PaireAVoter,
 } from '@/services/arene'
@@ -324,6 +325,7 @@ function Fin({
   onRetour: () => void
 }) {
   const theme = useTheme()
+  const corpsSansSujet = useCorpsSansSujet()
   const titre =
     etat.phase === 'erreur'
       ? t('erreurs.generique')
@@ -344,7 +346,7 @@ function Fin({
       : etat.raison === 'parle_d_abord'
         ? t('arene.parleDAbordCorps')
         : etat.raison === 'aucun_sujet'
-          ? t('arene.aucunSujetCorps')
+          ? corpsSansSujet
           : etat.raison === 'assez_ecoute'
             ? t('arene.assezEcouteCorps')
             : etat.autres === 0
@@ -358,9 +360,11 @@ function Fin({
       <Titre niveau="ecran" centre>
         {titre}
       </Titre>
-      <Text style={[typographie.corps, styles.centreTexte, { color: theme.texteSecondaire }]}>
-        {corps}
-      </Text>
+      {corps ? (
+        <Text style={[typographie.corps, styles.centreTexte, { color: theme.texteSecondaire }]}>
+          {corps}
+        </Text>
+      ) : null}
       {gagnes > 0 ? (
         <Text style={[typographie.corpsFort, { color: theme.accent }]}>
           {t('arene.pointsGagnes', { points: gagnes })}

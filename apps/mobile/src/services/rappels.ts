@@ -1,6 +1,8 @@
 // Local notifications of chapter 12: the daily reminder at the hour the person chose, and the
 // streak alert in the evening when nothing was recorded today. Both honour the G3 switches and
 // are recomputed whenever the app comes back or a take lands. Nothing leaves the phone.
+// With the flag « ville » the défis are gone: the reminder points to the scene of the day, and
+// both say what keeps the streak, a scene played aloud (docs/VILLE.md, Data).
 import * as Notifications from 'expo-notifications'
 
 import { t } from '@/i18n/fr'
@@ -16,6 +18,8 @@ export type ReglagesRappels = {
   /** Local hour of the streak alert (configuration `heure_alerte_serie`). */
   heure_alerte_serie: number
   validee_aujourdhui: boolean
+  /** The flag « ville »: the texts speak of La Ville instead of the défi of the day. */
+  ville: boolean
 }
 
 export type PlanRappels = {
@@ -35,7 +39,10 @@ export function lireHeure(heure: string): { heure: number; minute: number } {
 }
 
 /** Pure: what should be scheduled right now. Tested. */
-export function planifier(reglages: ReglagesRappels, maintenant: Date = new Date()): PlanRappels {
+export function planifier(
+  reglages: Omit<ReglagesRappels, 'ville'>,
+  maintenant: Date = new Date(),
+): PlanRappels {
   const quotidien = reglages.notif_rappel ? lireHeure(reglages.heure_rappel) : null
   let alerte: Date | null = null
   if (reglages.notif_serie && !reglages.validee_aujourdhui) {
@@ -44,6 +51,24 @@ export function planifier(reglages: ReglagesRappels, maintenant: Date = new Date
     if (cible.getTime() > maintenant.getTime()) alerte = cible
   }
   return { quotidien, alerte }
+}
+
+type Contenu = { title: string; body: string }
+
+/** Pure: what the two notifications say, with or without La Ville. Tested. */
+export function textesRappels(ville: boolean): { quotidien: Contenu; serie: Contenu } {
+  return ville
+    ? {
+        quotidien: {
+          title: t('rappels.quotidienTitreVille'),
+          body: t('rappels.quotidienCorpsVille'),
+        },
+        serie: { title: t('rappels.serieTitre'), body: t('rappels.serieCorpsVille') },
+      }
+    : {
+        quotidien: { title: t('rappels.quotidienTitre'), body: t('rappels.quotidienCorps') },
+        serie: { title: t('rappels.serieTitre'), body: t('rappels.serieCorps') },
+      }
 }
 
 async function permissionAccordee(): Promise<boolean> {
@@ -57,6 +82,7 @@ async function permissionAccordee(): Promise<boolean> {
 /** Applies the plan to the system: cancels ours, schedules what is due. Best effort. */
 export async function appliquerRappels(reglages: ReglagesRappels): Promise<PlanRappels> {
   const plan = planifier(reglages)
+  const textes = textesRappels(reglages.ville)
   if (!(await permissionAccordee())) return plan
   try {
     await Notifications.cancelScheduledNotificationAsync(ID_RAPPEL_QUOTIDIEN)
@@ -64,7 +90,7 @@ export async function appliquerRappels(reglages: ReglagesRappels): Promise<PlanR
     if (plan.quotidien) {
       await Notifications.scheduleNotificationAsync({
         identifier: ID_RAPPEL_QUOTIDIEN,
-        content: { title: t('rappels.quotidienTitre'), body: t('rappels.quotidienCorps') },
+        content: textes.quotidien,
         trigger: {
           type: Notifications.SchedulableTriggerInputTypes.DAILY,
           hour: plan.quotidien.heure,
@@ -75,7 +101,7 @@ export async function appliquerRappels(reglages: ReglagesRappels): Promise<PlanR
     if (plan.alerte) {
       await Notifications.scheduleNotificationAsync({
         identifier: ID_ALERTE_SERIE,
-        content: { title: t('rappels.serieTitre'), body: t('rappels.serieCorps') },
+        content: textes.serie,
         trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: plan.alerte },
       })
     }

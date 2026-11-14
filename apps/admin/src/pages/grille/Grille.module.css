@@ -1,0 +1,222 @@
+/* The versions, as chips: one is open, the others a click away. */
+.versions {
+  margin-bottom: 18px;
+}
+
+/* The open version: its name and state on the left, what can be done to it on the right. */
+.entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 12px;
+}
+
+.actions,
+.actionsVide,
+.actionsCritere {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.actionsVide {
+  justify-content: center;
+}
+
+.actionsCritere {
+  gap: 4px;
+  justify-content: flex-end;
+}
+
+.aide {
+  margin-bottom: 12px;
+  color: var(--texte-2);
+  font-size: 13px;
+}
+
+/* A criterion: its place, what it is and reads, then the two buttons. */
+.critere {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: start;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--ligne);
+}
+
+.critere:last-child {
+  border-bottom: 0;
+}
+
+.critereTexte {
+  min-width: 0;
+}
+
+.definition {
+  margin-top: 6px;
+  color: var(--texte);
+  font-size: 13.5px;
+  line-height: 1.5;
+  max-width: 72ch;
+}
+
+@media (max-width: 760px) {
+  .critere {
+    grid-template-columns: 24px minmax(0, 1fr);
+  }
+
+  .actionsCritere {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+}
+
+/* The drafted grid, inside the dialog. */
+.proposition {
+  display: grid;
+  gap: 20px;
+}
+
+/* The three speakers side by side at every width: they are read as one comparison. */
+.calibrage {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.profil {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon-grand);
+  background: var(--surface-2);
+}
+
+.profilNote {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--bleu-nuit);
+  letter-spacing: -0.01em;
+}
+
+.profilNom {
+  color: var(--texte-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.axes {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon-grand);
+  overflow: hidden;
+}
+
+.axe {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--ligne);
+}
+
+.axe:last-child {
+  border-bottom: 0;
+}
+
+.axeNumero {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--texte-3);
+  padding-top: 2px;
+}
+
+.axeTexte {
+  min-width: 0;
+}
+
+.axeNom {
+  font-weight: 700;
+  color: var(--bleu-nuit);
+}
+
+.axeDetail {
+  margin-top: 2px;
+  color: var(--texte-2);
+  font-size: 12.5px;
+}
+
+.pourquoi {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: var(--rayon);
+  background: var(--bleu-clair);
+  color: var(--bleu-nuit);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.exemples {
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.exemples summary {
+  cursor: pointer;
+  color: var(--bleu);
+  font-weight: 700;
+}
+
+.exemples .etiquette {
+  margin-top: 10px;
+}
+
+.exemple {
+  color: var(--texte-2);
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.questions ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  color: var(--texte);
+  font-size: 13.5px;
+}
+
+.pied {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ligne);
+}
+
+@media (max-width: 600px) {
+  .calibrage {
+    gap: 6px;
+  }
+
+  .profil {
+    padding: 10px;
+  }
+
+  .profilNote {
+    font-size: 15px;
+  }
+
+  .profilNom {
+    font-size: 12px;
+  }
+}

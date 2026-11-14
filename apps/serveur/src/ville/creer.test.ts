@@ -473,4 +473,36 @@ describe('operationScene', () => {
     ])
     expect(r.appels[0]?.[0]?.content).toContain('« Les tomates »')
   })
+
+  it('moves a draft to another activity without words, and refuses an empty request', async () => {
+    const db: Executeur = {
+      query: vi.fn(async (sql: string) => {
+        const rows = sql.includes('from public.lieux')
+          ? CONTEXTE.lieux
+          : sql.includes('from public.activites')
+            ? CONTEXTE.activites
+            : sql.includes('from public.personnages')
+              ? CONTEXTE.personnages
+              : []
+        return { rows, rowCount: rows.length, command: 'SELECT', oid: 0, fields: [] }
+      }) as Executeur['query'],
+    }
+    const brouillon = { titre: 'Le vélo', activite: 'marchander', scenario: SCENE }
+    const r = redacteur(reponse())
+    const operation = operationScene(db, r.fake, relecteur().fake)
+    expect(operation.accepteVide).toBe(true)
+
+    await expect(operation.executer({ texte: '', parametres: {} })).rejects.toThrow('vide')
+    await expect(
+      operation.executer({ texte: '', parametres: { brouillon, activite: 'marchander' } }),
+    ).rejects.toThrow('vide')
+    expect(r.appels).toHaveLength(0)
+
+    // The fake writes a market scene for the tribunal, so the contract may send it back: only
+    // the request matters here.
+    await operation
+      .executer({ texte: '', parametres: { brouillon, activite: 'plaider' } })
+      .catch(() => null)
+    expect(r.appels[0]?.[0]?.content).toContain("Elle a changé d'activité")
+  })
 })

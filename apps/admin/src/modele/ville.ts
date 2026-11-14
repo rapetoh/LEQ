@@ -14,7 +14,9 @@ import {
   type ApparenceVille,
   type Depassement,
   type EtapeScene,
+  type Lieu,
   type Ouverture,
+  type ReponseDicteeScene,
   type Scenario,
   type ScenarioRow,
 } from '@leq/domaine'
@@ -90,9 +92,18 @@ export function etatScene(scene: Pick<ScenarioRow, 'origine' | 'provisoire'>): E
 
 const plier = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 
-export type FiltreScenes = { lieu: string; activite: string; recherche: string }
+export type FiltreScenes = {
+  lieu: string
+  activite: string
+  recherche: string
+  /** One state only; empty or absent for every state. */
+  etat?: EtatScene | ''
+}
 
-/** The scenes of a place, of an activity, whose title holds every word typed (accents aside). */
+/**
+ * The scenes of a place, of an activity, in one state, whose title holds every word typed
+ * (accents aside).
+ */
 export function filtrerScenes(
   scenes: readonly ScenarioRow[],
   activites: readonly Activite[],
@@ -104,9 +115,73 @@ export function filtrerScenes(
     const activite = parId.get(s.activite_id)
     if (filtre.activite !== '' && activite?.cle !== filtre.activite) return false
     if (filtre.lieu !== '' && activite?.lieu !== filtre.lieu) return false
+    if (filtre.etat && etatScene(s) !== filtre.etat) return false
     const titre = plier(s.titre)
     return mots.every((m) => titre.includes(m))
   })
+}
+
+/** The states the scenes are in, in a fixed order, each once. */
+export function etatsPresents(scenes: readonly ScenarioRow[]): EtatScene[] {
+  const presents = new Set(scenes.map(etatScene))
+  return (['provisoire', 'validee', 'rebecca', 'generateur'] as const).filter((e) =>
+    presents.has(e),
+  )
+}
+
+export type GroupeScenes = {
+  /** The place's key, or empty for scenes whose activity is unknown. */
+  cle: string
+  lieu: Lieu | null
+  total: number
+  activites: Array<{ cle: string; activite: Activite | null; scenes: ScenarioRow[] }>
+}
+
+/**
+ * Scenes already in the order of the city, grouped by place then by activity, so the place and
+ * the activity are said once above their scenes rather than on every line.
+ */
+export function grouperScenes(
+  scenes: readonly ScenarioRow[],
+  activites: readonly Activite[],
+  lieux: readonly Lieu[],
+): GroupeScenes[] {
+  const parId = new Map(activites.map((a) => [a.id, a]))
+  const parCle = new Map(lieux.map((l) => [l.cle, l]))
+  const groupes: GroupeScenes[] = []
+  for (const scene of scenes) {
+    const activite = parId.get(scene.activite_id) ?? null
+    const cle = activite?.lieu ?? ''
+    let groupe = groupes.at(-1)
+    if (!groupe || groupe.cle !== cle) {
+      groupe = { cle, lieu: parCle.get(cle) ?? null, total: 0, activites: [] }
+      groupes.push(groupe)
+    }
+    const cleActivite = activite?.cle ?? ''
+    let sous = groupe.activites.at(-1)
+    if (!sous || sous.cle !== cleActivite) {
+      sous = { cle: cleActivite, activite, scenes: [] }
+      groupe.activites.push(sous)
+    }
+    sous.scenes.push(scene)
+    groupe.total += 1
+  }
+  return groupes
+}
+
+/** A saved scene opened as a draft: what the creator shows, before she says anything. */
+export function reponseDepuisScene(
+  scene: Pick<ScenarioRow, 'titre' | 'contenu'>,
+  activite: string,
+): ReponseDicteeScene {
+  return {
+    texte: '',
+    brouillon: { titre: scene.titre, activite, scenario: scene.contenu },
+    questions: [],
+    incompris: [],
+    alertes: [],
+    corrections: [],
+  }
 }
 
 /** The scenes in the order of the city: place, then activity, then title. */

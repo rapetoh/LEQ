@@ -925,10 +925,14 @@ export function operationScene(
   relecteur: RelecteurScene,
 ): OperationAssistant {
   return {
+    // A draft moved to another activity needs no words: the new activity is the request.
+    accepteVide: true,
     async executer({ texte, parametres }) {
       const lu = BrouillonSceneSchema.safeParse(parametres.brouillon)
       const brouillon = lu.success ? lu.data : null
       const choisie = typeof parametres.activite === 'string' ? parametres.activite : null
+      if (texte.trim() === '' && (!brouillon || !choisie || choisie === brouillon.activite))
+        throw new Error('vide')
       const activite = choisie ?? brouillon?.activite ?? null
       const contexte = await lireContexteScene(db, activite)
       return creerScene({ texte, brouillon, activite }, contexte, redacteur, relecteur)

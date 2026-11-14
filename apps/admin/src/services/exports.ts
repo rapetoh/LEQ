@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { IsoTimestampSchema, UuidSchema } from '@leq/domaine'
+import { fr } from '../fr'
 import { supabase } from './supabase'
 
 export const cleRequeteDemandesExport = ['demandes_export'] as const
@@ -27,8 +28,9 @@ export async function chargerDemandesExport(): Promise<DemandeExport[]> {
   return z.array(DemandeExportSchema).parse(data)
 }
 
-export async function marquerDemandeTraitee(
-  id: string,
+/** Marks every request of one person handled (or open again): one copy answers them all. */
+export async function marquerDemandesTraitees(
+  ids: readonly string[],
   traiteePar: string,
   traitee: boolean,
 ): Promise<void> {
@@ -39,9 +41,40 @@ export async function marquerDemandeTraitee(
         ? { traitee_le: new Date().toISOString(), traitee_par: traiteePar }
         : { traitee_le: null, traitee_par: null },
     )
-    .eq('id', id)
+    .in('id', [...ids])
     .select('id')
   if (error) throw new Error(error.message)
   if (!Array.isArray(data) || data.length === 0)
     throw new Error('Aucune ligne modifiée pour cette demande.')
+}
+
+/**
+ * The copy of one person's data, as the file they receive: the sentences that say what is not in
+ * it, then every section `copie_donnees()` answers. Downloaded by the browser, sent by Rebecca.
+ */
+export async function telechargerCopie(utilisateurId: string): Promise<void> {
+  const { data, error } = await supabase.rpc('copie_donnees', { p_uid: utilisateurId })
+  if (error) throw new Error(error.message)
+  const { personne, ...sections } = z
+    .object({ personne: z.record(z.string(), z.unknown()) })
+    .catchall(z.unknown())
+    .parse(data)
+  const copie = {
+    a_propos_de_cette_copie: {
+      genere_le: new Date().toISOString(),
+      personne,
+      audio: fr.exports.copie.audio,
+      autres_personnes: fr.exports.copie.autresPersonnes,
+    },
+    ...sections,
+  }
+  const fichier = new Blob([JSON.stringify(copie, null, 2)], { type: 'application/json' })
+  const url = URL.createObjectURL(fichier)
+  const lien = document.createElement('a')
+  lien.href = url
+  lien.download = `leq-copie-donnees-${utilisateurId}-${new Date().toISOString().slice(0, 10)}.json`
+  document.body.append(lien)
+  lien.click()
+  lien.remove()
+  URL.revokeObjectURL(url)
 }

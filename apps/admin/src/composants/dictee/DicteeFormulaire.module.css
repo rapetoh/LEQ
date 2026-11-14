@@ -1,0 +1,27 @@
+/* Dictation above a form: open, a panel set apart from the fields; folded, one button. */
+
+.ouvert {
+  display: grid;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon-grand);
+  background: color-mix(in srgb, var(--bleu-clair) 45%, var(--surface));
+}
+
+.fermer {
+  justify-self: start;
+}
+
+.ferme {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+.ferme .bouton,
+.ferme > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}

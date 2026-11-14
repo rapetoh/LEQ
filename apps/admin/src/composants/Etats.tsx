@@ -39,11 +39,21 @@ export function Squelette({ lignes = 4 }: { lignes?: number }) {
   )
 }
 
-export function Echec({ titre, detail }: { titre: string; detail?: string | undefined }) {
+/** A failure says what failed and, when the page passes one, offers the way out (« Réessayer »). */
+export function Echec({
+  titre,
+  detail,
+  action,
+}: {
+  titre: string
+  detail?: string | undefined
+  action?: ReactNode
+}) {
   return (
     <div className="etat etat-erreur" role="alert">
       <p>{titre}</p>
       {detail ? <p className="mono">{detail}</p> : null}
+      {action ? <div>{action}</div> : null}
     </div>
   )
 }

@@ -5,7 +5,8 @@ import { Icone } from './composants/Icone'
 import { PaletteNavigation } from './composants/PaletteNavigation'
 import { fr } from './fr'
 import styles from './Layout.module.css'
-import { GROUPES, pageDe } from './navigation'
+import { groupesVisibles, pageDe } from './navigation'
+import { useDrapeauxMenu } from './services/drapeaux'
 
 const CLE_REPLIE = 'leq.admin.menuReplie'
 const n = fr.navigation
@@ -45,7 +46,8 @@ export function Layout() {
   const { session, deconnecter } = useSession()
   const email = session?.user.email ?? ''
   const { pathname } = useLocation()
-  const page = pageDe(pathname)
+  const drapeaux = useDrapeauxMenu()
+  const page = pageDe(pathname, drapeaux)
   const [replie, setReplie] = useState(lireReplie)
   const etroit = useEtroit()
   const plie = replie && !etroit
@@ -117,7 +119,7 @@ export function Layout() {
           </div>
 
           <nav aria-label={n.libelle} className={styles.navigation}>
-            {GROUPES.map((groupe) => (
+            {groupesVisibles(drapeaux).map((groupe) => (
               <div key={groupe.cle} className={styles.groupe}>
                 {groupe.libelle ? <p className={styles.groupeTitre}>{groupe.libelle}</p> : null}
                 {groupe.pages.map((lien) => (

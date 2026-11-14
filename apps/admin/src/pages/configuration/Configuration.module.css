@@ -12,15 +12,23 @@
 
 .ligne {
   display: grid;
-  grid-template-columns: minmax(220px, 1.4fr) minmax(200px, 1fr) auto;
+  /* The revert button has its own fixed column: it appears on an edited row without pushing
+     that row's field out of line with the others. */
+  grid-template-columns: minmax(220px, 1.4fr) minmax(200px, 1fr) 34px;
   gap: 16px;
   align-items: start;
   padding: 14px 18px;
   border-bottom: 1px solid var(--ligne);
 }
 
+/* A row edited and not yet saved is marked, so several edits can be found again before saving. */
+.ligne[data-modifie] {
+  background: var(--or-clair);
+  box-shadow: inset 3px 0 0 var(--or);
+}
+
 .ligne[data-long] {
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) 34px;
 }
 
 .ligne[data-long] .champ {
@@ -105,12 +113,25 @@
   padding-top: 1px;
 }
 
+/* A list of words grows with what it holds instead of hiding half of it behind a scroll. */
+.champ textarea {
+  field-sizing: content;
+  min-height: 5.5em;
+}
+
+/* Narrow: the name above, the field under it, and the revert button beside the field rather
+   than on a line of its own (an empty line under every row when there was nothing to revert). */
 @media (max-width: 900px) {
   .ligne {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
   }
 
-  .actions {
-    justify-content: flex-end;
+  .libelle {
+    grid-column: 1 / -1;
+  }
+
+  .actions:empty {
+    display: none;
   }
 }

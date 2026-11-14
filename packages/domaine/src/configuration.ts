@@ -10,6 +10,7 @@ import { IsoTimestampSchema, JsonSchema, UuidSchema } from './primitives.js'
 export const CLES_CONFIGURATION = [
   'points_par_defi',
   'points_par_vote',
+  'points_par_partie_ville',
   'duree_diagnostic_min_s',
   'duree_diagnostic_max_s',
   'etapes_par_jour_gratuit',
@@ -92,6 +93,10 @@ function nombre(
 export const DEFINITIONS_CONFIGURATION = {
   points_par_defi: nombre(25, 'Points gagnés pour un défi réussi'),
   points_par_vote: nombre(5, "Points gagnés pour un vote dans l'Arène"),
+  points_par_partie_ville: nombre(
+    25,
+    'Points gagnés pour la première victoire sur une scène de la ville, à un rang donné',
+  ),
   duree_diagnostic_min_s: nombre(60, 'Durée minimale de la prise de diagnostic'),
   duree_diagnostic_max_s: nombre(90, 'Durée maximale de la prise de diagnostic'),
   etapes_par_jour_gratuit: nombre(1, 'Étapes validables par jour en formule Gratuit'),

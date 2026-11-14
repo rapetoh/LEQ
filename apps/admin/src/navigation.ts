@@ -9,7 +9,14 @@ export type PageNavigation = {
   icone: NomIcone
   /** True for « / »: only the exact address is that page. */
   fin?: boolean
+  /** Shown only while this switch is off: what La Ville replaced in the app. */
+  sansDrapeau?: string
+  /** Shown only while this switch is on. */
+  avecDrapeau?: string
 }
+
+/** The switches the menu reads, by key. Unknown ones count as off. */
+export type DrapeauxMenu = Readonly<Record<string, boolean>>
 
 export type GroupeNavigation = { cle: string; libelle: string | null; pages: PageNavigation[] }
 
@@ -25,16 +32,20 @@ export const GROUPES: readonly GroupeNavigation[] = [
     cle: 'parcours',
     libelle: n.groupes.parcours,
     pages: [
-      { vers: '/defis', libelle: n.defis, icone: 'defis' },
-      { vers: '/exercices', libelle: n.exercices, icone: 'exercices' },
-      { vers: '/parcours', libelle: n.parcours, icone: 'parcours' },
-      { vers: '/grille', libelle: n.grille, icone: 'grille' },
+      // Rebecca took the défis out of the app when La Ville came (2026-10-24): with it on, their
+      // pages leave the menu, and the grid, which still judges the Arène's takes and the duels,
+      // moves next to them.
+      { vers: '/defis', libelle: n.defis, icone: 'defis', sansDrapeau: 'ville' },
+      { vers: '/exercices', libelle: n.exercices, icone: 'exercices', sansDrapeau: 'ville' },
+      { vers: '/parcours', libelle: n.parcours, icone: 'parcours', sansDrapeau: 'ville' },
+      { vers: '/grille', libelle: n.grille, icone: 'grille', sansDrapeau: 'ville' },
     ],
   },
   {
     cle: 'arene',
     libelle: n.groupes.arene,
     pages: [
+      { vers: '/grille', libelle: n.grille, icone: 'grille', avecDrapeau: 'ville' },
       { vers: '/sujets', libelle: n.sujets, icone: 'sujets' },
       { vers: '/theses', libelle: n.theses, icone: 'theses' },
       { vers: '/moderation', libelle: n.moderation, icone: 'moderation' },
@@ -80,29 +91,54 @@ export const GROUPES: readonly GroupeNavigation[] = [
   },
 ]
 
-export const PAGES: readonly (PageNavigation & { groupe: string | null })[] = GROUPES.flatMap((g) =>
-  g.pages.map((p) => ({ ...p, groupe: g.libelle })),
-)
+function visible(page: PageNavigation, drapeaux: DrapeauxMenu): boolean {
+  if (page.sansDrapeau && drapeaux[page.sansDrapeau] === true) return false
+  if (page.avecDrapeau && drapeaux[page.avecDrapeau] !== true) return false
+  return true
+}
 
-/** The page an address belongs to: the exact one, else the one it sits under (« /defis/12 »). */
-export function pageDe(chemin: string): (PageNavigation & { groupe: string | null }) | null {
-  return (
-    PAGES.find((p) =>
-      p.fin ? chemin === p.vers : chemin === p.vers || chemin.startsWith(`${p.vers}/`),
-    ) ?? null
+/** The menu as the switches make it: a group left with no page is not shown. */
+export function groupesVisibles(drapeaux: DrapeauxMenu): GroupeNavigation[] {
+  return GROUPES.map((g) => ({ ...g, pages: g.pages.filter((p) => visible(p, drapeaux)) })).filter(
+    (g) => g.pages.length > 0,
   )
 }
 
+export function pagesVisibles(
+  drapeaux: DrapeauxMenu,
+): (PageNavigation & { groupe: string | null })[] {
+  return groupesVisibles(drapeaux).flatMap((g) => g.pages.map((p) => ({ ...p, groupe: g.libelle })))
+}
+
+export const PAGES: readonly (PageNavigation & { groupe: string | null })[] = pagesVisibles({})
+
+/**
+ * The page an address belongs to: the exact one, else the one it sits under (« /defis/12 »). A
+ * page the menu hides still has its name above it, under the group it had.
+ */
+export function pageDe(
+  chemin: string,
+  drapeaux: DrapeauxMenu = {},
+): (PageNavigation & { groupe: string | null }) | null {
+  const correspond = (p: PageNavigation) =>
+    p.fin ? chemin === p.vers : chemin === p.vers || chemin.startsWith(`${p.vers}/`)
+  return pagesVisibles(drapeaux).find(correspond) ?? PAGES.find(correspond) ?? null
+}
+
 /** The pages a search keeps: every word typed found in the name or the group, accents aside. */
-export function chercherPages(terme: string): typeof PAGES {
+export function chercherPages(
+  terme: string,
+  drapeaux: DrapeauxMenu = {},
+): (PageNavigation & { groupe: string | null })[] {
+  const pages = pagesVisibles(drapeaux)
   const plier = (t: string) =>
     t
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
       .toLowerCase()
   const mots = plier(terme).split(/\s+/).filter(Boolean)
-  if (mots.length === 0) return PAGES
-  return PAGES.filter((p) => {
+  if (mots.length === 0) return pages
+  return pages.filter((p) => {
     const texte = plier(`${p.libelle} ${p.groupe ?? ''}`)
     return mots.every((m) => texte.includes(m))
   })

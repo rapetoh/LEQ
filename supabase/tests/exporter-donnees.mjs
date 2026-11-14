@@ -2,9 +2,11 @@
  * La copie des données d'une personne (chapitre 2, écran G3).
  *
  * G3 says out loud « Tu recevras une copie de tes données par e-mail ». The request lands in
- * `demandes_export` and the admin space shows it; this is what actually produces the copy, so
- * that the promise is not an empty one. It is deliberately a script and not a button: while the
- * volume is low, a copy leaves only when a person has read the request and sends it.
+ * `demandes_export` and the admin space shows it. Since 2026-11-14 the admin produces the copy
+ * itself (« Télécharger la copie », `copie_donnees()`), because Rebecca, who answers the
+ * requests, has neither a terminal nor the database password; a copy still leaves only when a
+ * person has read the request and sends it. This script stays for whoever has the terminal, with
+ * the same sections.
  *
  *   SUPABASE_PROJECT_REF=<ref> SUPABASE_DB_PASSWORD=<mdp> \
  *     node supabase/tests/exporter-donnees.mjs <adresse e-mail ou uuid> [dossier]
@@ -94,7 +96,9 @@ const SECTIONS = [
                     from public.tours_debat t where t.debat_id = d.id) as tours
        from public.debats d where d.utilisateur_id = $1 order by d.commence_le`,
   ],
+  ['parties_ville', 'select * from public.parties where utilisateur_id = $1 order by joue_le'],
   ['abonnements', 'select * from public.abonnements where utilisateur_id = $1'],
+  ['paiements', 'select * from public.paiements where utilisateur_id = $1 order by paye_le'],
   [
     'appareils_notifies',
     `select id, plateforme, desactive_le, cree_le from public.jetons_push

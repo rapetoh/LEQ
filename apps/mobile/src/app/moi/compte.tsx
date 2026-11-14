@@ -12,6 +12,7 @@ import { Icone } from '@/components/ui/Icone'
 import { LogoApple, LogoGoogle } from '@/components/ui/Logos'
 import { t } from '@/i18n/fr'
 import { seDeconnecter, supprimerCompteEtToutOublier } from '@/services/compte'
+import { useDrapeaux } from '@/services/configuration'
 import { nomFormule, useFormules } from '@/services/formules'
 import {
   adresseMasquee,
@@ -40,6 +41,7 @@ export default function MonCompte() {
   const points = usePoints()
   const serie = useSerie()
   const formules = useFormules()
+  const drapeaux = useDrapeaux()
   // What the person typed, or nothing yet: the field shows the saved name until then.
   const [brouillon, setBrouillon] = useState<string | null>(null)
   const [photoEnCours, setPhotoEnCours] = useState(false)
@@ -135,13 +137,19 @@ export default function MonCompte() {
     ])
   }
 
+  // With La Ville the défis are gone, and so is the line saying how many a day the tier allows.
+  const ville = drapeaux.data?.ville === true
   const droits = formule
     ? [
-        formule.etapes_par_jour === 0
-          ? t('moi.monCompte.etapesSansLimite')
-          : formule.etapes_par_jour === 1
-            ? t('moi.monCompte.etapeParJour')
-            : t('moi.monCompte.etapesParJour', { n: formule.etapes_par_jour }),
+        ...(ville
+          ? []
+          : [
+              formule.etapes_par_jour === 0
+                ? t('moi.monCompte.etapesSansLimite')
+                : formule.etapes_par_jour === 1
+                  ? t('moi.monCompte.etapeParJour')
+                  : t('moi.monCompte.etapesParJour', { n: formule.etapes_par_jour }),
+            ]),
         formule.debats_par_mois === 0
           ? t('moi.monCompte.debatsAucun')
           : formule.debats_par_mois === 1

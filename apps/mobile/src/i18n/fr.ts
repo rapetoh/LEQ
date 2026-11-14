@@ -70,12 +70,18 @@ export const fr = {
     commencer: "C'est parti",
     defi: 'Un défi par jour',
     defiCorps: "Tu enregistres une prise de deux minutes. C'est tout ce que la journée demande.",
+    ville: 'Une ville où tu prends la parole',
+    villeCorps:
+      'Tu plaides au tribunal, tu négocies au marché, tu passes un entretien. Les personnages réagissent à ce que tu dis.',
     retour: 'Un retour sur ta voix',
     retourCorps:
       'Ton débit, tes silences et tes mots béquilles sont mesurés sur ce que tu viens de dire.',
     arene: "L'Arène, quand tu veux",
     areneCorps:
       "Tu peux confronter ta voix à celle des autres sur le sujet de la semaine, ou défier quelqu'un.",
+    areneCorpsDuelDebat: "Tu peux défier quelqu'un en duel, ou débattre face à Rétor.",
+    areneCorpsDuel: "Tu peux défier quelqu'un en duel.",
+    areneCorpsDebat: 'Tu peux débattre face à Rétor.',
   },
 
   questions: {
@@ -121,6 +127,7 @@ export const fr = {
     echecTitre: "Ça n'a pas marché. L'erreur vient de chez nous.",
     echecCorps:
       'Ta prise est enregistrée sur ton téléphone. Ton défi du jour et ta série sont conservés.',
+    echecCorpsVille: 'Ta prise est enregistrée sur ton téléphone.',
     reessayer: "Réessayer l'envoi",
     plusTard: 'Plus tard, la prise reste ici',
     echecServeurCorps: "L'analyse n'a pas abouti et ta prise a été effacée. Tu peux la refaire.",
@@ -641,6 +648,11 @@ export const fr = {
     pointsSemaineVide: 'Rien gagné cette semaine.',
     mesRecompenses: 'Mes récompenses',
     erreurParcours: "On n'a pas pu charger ton défi du jour. Vérifie ta connexion, puis réessaie.",
+    // With La Ville, the card of the day is the city's scene of the day (2026-11-14).
+    serieValidee: "Ta série est validée pour aujourd'hui.",
+    toutGagne: 'Tu as gagné toutes les scènes ouvertes.',
+    ouvrirVille: 'Ouvrir la ville',
+    pointsAucunVille: 'Tes points commencent à ta première scène gagnée.',
   },
   arene: {
     aGagnerEtiquette: 'À gagner cette semaine',
@@ -681,6 +693,7 @@ export const fr = {
     encoreUnPassage: 'Encore un passage, et les votes ouvrent.',
     aucunSujetTitre: 'Pas de sujet cette semaine.',
     aucunSujetCorps: 'Ton défi du jour reste ouvert.',
+    aucunSujetCorpsVille: "La scène du jour t'attend dans La Ville.",
     parleDAbordTitre: "Parle d'abord.",
     parleDAbordCorps: "Les passages des autres restent masqués tant que tu n'as pas parlé.",
     rienAComparerTitre: 'Tu as tout écouté.',
@@ -1107,6 +1120,7 @@ export const fr = {
       bequilles: 'béquilles',
       silences: 'silences tenus',
       premiere: 'Faire ma prise du jour',
+      premiereVille: 'Faire ma prise de départ',
       ouvrir: 'Voir le retour de ta dernière prise',
     },
     monCompte: {
@@ -1151,6 +1165,7 @@ export const fr = {
     prochaine: 'Prochaine récompense',
     encore: 'encore {{manque}} pts',
     parDefi: '+{{points}} par défi relevé',
+    parScene: '+{{points}} par scène gagnée',
     parVote: '+{{points}} par vote',
     boutique: 'À échanger',
     duMois: 'Récompense du mois',
@@ -1232,8 +1247,11 @@ export const fr = {
   rappels: {
     quotidienTitre: "Ton défi du jour t'attend.",
     quotidienCorps: 'Deux minutes, et ta série continue.',
+    quotidienTitreVille: "La scène du jour t'attend.",
+    quotidienCorpsVille: 'Une scène à voix haute, et ta série continue.',
     serieTitre: 'Ta série est en danger.',
     serieCorps: 'Une prise avant minuit pour la conserver.',
+    serieCorpsVille: 'Une scène à voix haute avant minuit pour la conserver.',
   },
   envoi: {
     echec: {
