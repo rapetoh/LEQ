@@ -149,7 +149,7 @@ try {
   )
 
   const { rows: evaluations } = await base.query(
-    'select version_grille, note_totale from public.evaluations where tentative_id = $1',
+    'select version_grille, note_totale, redaction from public.evaluations where tentative_id = $1',
     [id],
   )
   verifier(
@@ -157,6 +157,10 @@ try {
     "l'évaluation est écrite",
     `grille ${evaluations[0]?.version_grille ?? 'aucune'}`,
   )
+  // The written feedback, printed whole: whether it is good is read by a person, not asserted.
+  const redaction = evaluations[0]?.redaction ?? null
+  verifier(redaction !== null, 'le retour écrit est là')
+  if (redaction) console.log(JSON.stringify(redaction, null, 2))
 
   verifier(ligne?.chemin_audio === null, "le chemin de l'audio est effacé de la ligne")
   verifier(ligne?.audio_supprime_le !== null, "la suppression de l'audio est datée")
