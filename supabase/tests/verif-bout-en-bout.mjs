@@ -10,7 +10,8 @@
  *     node supabase/tests/verif-bout-en-bout.mjs [chemin audio]
  *
  * Without an audio file it speaks one, in French, with the voice of the Mac it runs on. The take
- * it creates is deleted at the end, whatever happened.
+ * it creates is deleted at the end, whatever happened, unless GARDER=1: then it stays, and its
+ * feedback screen opens at the printed leq:// link on a phone signed in with the same account.
  */
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
@@ -169,7 +170,9 @@ try {
   const encoreLa = (restes ?? []).some((o) => o.name === `${id}.m4a`)
   verifier(!encoreLa, "l'objet audio n'est plus dans le bucket")
 } finally {
-  await base.query('delete from public.tentatives where id = $1', [id])
+  // GARDER=1 keeps the take, to open its feedback screen on a phone signed in with the same account.
+  if (process.env.GARDER === '1') console.log(`gardée : leq://retour/${id}`)
+  else await base.query('delete from public.tentatives where id = $1', [id])
   await base.query("delete from public.jobs where cle_idempotence = 'analyser:' || $1", [id])
   await supabase.storage.from('audio-tentatives').remove([chemin])
   await base.end()
