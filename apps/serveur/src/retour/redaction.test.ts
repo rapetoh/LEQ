@@ -180,12 +180,41 @@ describe('ce que le modèle lit', () => {
     expect(lignes).toContain('[silence de 1,6 s]')
   })
 
+  it('never cuts a line in the middle of a sentence the model could read as a pause', () => {
+    // The take of 2026-11-14: a 27-word sentence was cut before its last word.
+    const phrase =
+      'Du coup, euh, ma proposition est simple, on envoie les chiffres le vendredi, et le lundi, on ne parle que des trois problèmes qui bloquent.'
+    const enMots = (texte: string, depart: number) =>
+      texte.split(' ').map((mot, i) => ({
+        mot,
+        debut_s: depart + i * 0.3,
+        fin_s: depart + i * 0.3 + 0.25,
+        confiance: 0.9,
+      }))
+    const sansSilence = { ...MESURES_PRISE, silences: { ...MESURES_PRISE.silences, positions: [] } }
+    const lignes = transcriptionHorodatee(
+      { texte: phrase, mots: enMots(phrase, 21.5) },
+      sansSilence,
+    ).split('\n')
+    expect(lignes).toEqual([`[21.5] ${phrase}`])
+
+    // A take with no punctuation at all is still cut, and the line that carries on says so.
+    const fleuve = Array.from({ length: 70 }, (_, i) => `mot${i}`).join(' ')
+    const coupees = transcriptionHorodatee(
+      { texte: fleuve, mots: enMots(fleuve, 0) },
+      sansSilence,
+    ).split('\n')
+    expect(coupees).toHaveLength(2)
+    expect(coupees[1]).toMatch(/^\[18\.0\] … mot60 /)
+  })
+
   it('says the measures with their times', () => {
     const resume = resumerMesures(MESURES_PRISE)
     expect(resume).toContain('Silence avant le premier mot : 1,8 s.')
     expect(resume).toContain('« euh » 2 fois')
     expect(resume).toContain('9,3 s ; 9,7 s ; 14,6 s')
-    expect(resume).toContain('1,6 s à 13 s')
+    expect(resume).toContain('1,3 s à 8 s, entre deux phrases')
+    expect(resume).toContain("1,6 s à 13 s, au milieu d'une phrase")
     expect(resume).toContain('« de de » à 26,6 s')
   })
 

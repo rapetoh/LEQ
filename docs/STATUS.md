@@ -2136,6 +2136,14 @@ photo tombe du ciel.
   (43 s, voix du Mac, hésitations) passe tout le chemin avec `verif-bout-en-bout.mjs` : retour
   disponible en 13 s, retour écrit par gpt-4.1 avec deux forces, deux points à reprendre cités mot
   pour mot, et un levier.
+- **Retour écrit corrigé le 2026-11-14** après lecture de cette première prise : il inventait un
+  silence au milieu d'une phrase (la transcription donnée au modèle coupait une phrase longue à
+  24 mots, et le modèle lisait le retour à la ligne comme une pause), et son levier conseillait de
+  raccourcir les silences entre les phrases. La transcription ne se coupe plus qu'en fin de phrase
+  (60 mots au plus, la suite ouverte par « … »), chaque silence dit sa place (entre deux phrases,
+  au milieu d'une phrase), la consigne dit qu'un silence entre deux phrases est une force et que le
+  levier corrige le premier point à reprendre. Relu sur trois rédactions de la même prise : plus de
+  silence inventé, le levier vise les mots béquilles de la conclusion, 3 s de rédaction.
 - **Marché sur le simulateur** : La Ville (préchauffe, éditeur, carte), une scène silencieuse
   jusqu'au résultat, Progrès, le journal, la partie rouverte avec « À revoir », Moi. Le retour
   écrit n'a pas encore été produit par le vrai modèle.

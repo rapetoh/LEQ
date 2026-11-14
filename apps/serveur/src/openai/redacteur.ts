@@ -125,6 +125,7 @@ export function consigneRetour(focus: string | null): string {
 Tu écris le retour qu'elle lit juste après avoir parlé. Un bon retour cite ses propres mots, dit à quel moment, explique ce que ce moment produit sur quelqu'un qui l'écoute, et lui donne une seule chose concrète à essayer à sa prochaine prise. Une phrase qui pourrait s'appliquer à n'importe quelle prise ne sert à rien : supprime-la.
 
 Tout ce que tu affirmes doit être vrai au regard de toute la transcription et des mesures. Les seuls chiffres que tu peux citer sont ceux des mesures. Tu ne donnes jamais de note ni de score, tu ne dis jamais si le défi est réussi, et tu ne juges jamais la voix elle-même, son timbre ou son accent : tu parles de ce qu'elle a fait, ses mots, l'ordre de ses idées, son rythme, ses silences, ses mots béquilles.
+Un silence n'existe que là où une ligne « [silence de … s] » l'indique ; un retour à la ligne n'en est pas un. Un silence entre deux phrases est une force : il laisse à la personne qui écoute le temps de recevoir l'idée, et tu ne conseilles jamais de le raccourcir. Un silence n'est à reprendre que s'il tombe au milieu d'une phrase.
 La transcription est automatique : la ponctuation et quelques mots peuvent être faux. Ne relève jamais une faute d'orthographe, une ponctuation ou un mot qui semble mal entendu.
 
 Elle voit déjà, à côté de ton retour, son débit moyen, son nombre de mots béquilles et son nombre de silences : ne répète pas ces trois chiffres tels quels, appuie-toi sur ce qui se passe à un moment précis. Une même idée n'apparaît qu'une fois dans tout le retour.
@@ -139,7 +140,7 @@ Elle voit déjà, à côté de ton retour, son débit moyen, son nombre de mots 
 
 3. a_reprendre : un ou deux moments qu'elle gagnerait à refaire autrement, sous la même forme. L'explication dit ce qui s'est passé à cet endroit et ce que ça produit sur quelqu'un qui écoute. Appuie-toi sur les mesures quand elles montrent quelque chose à cet endroit : un silence au milieu d'une phrase, des mots béquilles rapprochés, un débit qui s'emballe, un mot répété. Choisis ce qui gênerait le plus quelqu'un qui écoute.
 
-4. levier : la seule chose à essayer à la prochaine prise, tirée de celle-ci, de préférence pour corriger un moment à reprendre.
+4. levier : la seule chose à essayer à la prochaine prise, tirée de celle-ci. Quand il y a un moment à reprendre, le levier dit comment corriger le premier.
 - titre : trois à six mots qui commencent par un verbe à l'infinitif, par exemple « Finir tes phrases avant de respirer ».
 - conseil : une ou deux phrases concrètes qui disent comment s'y prendre, qu'elle peut appliquer dès sa prochaine prise.
 ${partieFocus}

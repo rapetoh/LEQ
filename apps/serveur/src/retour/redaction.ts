@@ -364,13 +364,22 @@ function repere(secondes: number): string {
 }
 
 const FIN_DE_PHRASE = /[.!?…]["»)]*$/u
-const MOTS_PAR_LIGNE = 24
+/** A line ends with a sentence once it has this many words, so short sentences share a line. */
+const MOTS_AVANT_FIN_DE_LIGNE = 12
+/**
+ * Past this, a sentence that never ends (a take Whisper left unpunctuated) is cut anyway, and the
+ * line that carries on opens with « … ». A line used to be cut at 24 words wherever it fell, and
+ * the model read « …des trois problèmes qui » then « [29.8] bloquent. » as a pause in the middle
+ * of a sentence that had none (2026-11-14).
+ */
+const MOTS_MAX_PAR_LIGNE = 60
 
 /**
  * The transcript as the model reads it: one line per stretch of speech, each starting with the
  * second its first word was said, and every pause of at least a second on its own line between
- * the two stretches it separates. The quotes it gives back are checked against the words, so
- * the markers only have to be close.
+ * the two stretches it separates. A line ends where a sentence ends, never in the middle of one
+ * unless the sentence is far too long. The quotes it gives back are checked against the words,
+ * and their times are read on the words, so the markers only have to be close.
  */
 export function transcriptionHorodatee(transcription: Transcription, mesures: Mesures): string {
   const lus = lireTranscription(transcription)
@@ -381,10 +390,14 @@ export function transcriptionHorodatee(transcription: Transcription, mesures: Me
   const lignes: string[] = []
   let courante: string[] = []
   let debut: number | null = null
+  let suite = false
   const fermer = () => {
-    if (courante.length > 0) lignes.push(`[${repere(debut ?? 0)}] ${courante.join(' ')}`)
+    if (courante.length > 0) {
+      lignes.push(`[${repere(debut ?? 0)}] ${suite ? '… ' : ''}${courante.join(' ')}`)
+    }
     courante = []
     debut = null
+    suite = false
   }
   let s = 0
   for (const lu of lus) {
@@ -399,15 +412,21 @@ export function transcriptionHorodatee(transcription: Transcription, mesures: Me
       debut ??= lu.debut_s
     }
     courante.push(lu.texte)
-    if (
-      courante.length >= MOTS_PAR_LIGNE ||
-      (courante.length >= MOTS_PAR_LIGNE / 2 && FIN_DE_PHRASE.test(lu.texte))
-    ) {
+    if (courante.length >= MOTS_AVANT_FIN_DE_LIGNE && FIN_DE_PHRASE.test(lu.texte)) {
       fermer()
+    } else if (courante.length >= MOTS_MAX_PAR_LIGNE) {
+      fermer()
+      suite = true
     }
   }
   fermer()
   return lignes.join('\n')
+}
+
+const PLACE_SILENCE: Record<Mesures['silences']['positions'][number]['place'], string> = {
+  debut: 'avant le premier mot',
+  fin_de_phrase: 'entre deux phrases',
+  milieu_de_phrase: "au milieu d'une phrase",
 }
 
 /** At most this many times listed for one measure: enough to point at moments, bounded. */
@@ -455,13 +474,13 @@ export function resumerMesures(mesures: Mesures): string {
   if (tenus.length === 0) {
     lignes.push("Silences d'une seconde ou plus : aucun.")
   } else {
-    // Where each pause falls in a sentence is read on the transcript, where the model sees it:
-    // the engine splits sentences on long pauses when the words carry no punctuation, which is
-    // every Whisper take, so its own `place` would call every held pause a sentence end.
+    // Where each pause falls is the engine's `place`, read on Whisper's punctuated text since
+    // 2026-11-12. Said for each one, because a model left to guess treats every pause as a fault
+    // and told a person to cut the pauses she held between her sentences (2026-11-14).
     lignes.push(
       `Silences d'une seconde ou plus : ${tenus.length} (${tenus
         .slice(0, INSTANTS_MAX)
-        .map((p) => `${nombre(p.duree_s)} s à ${nombre(p.debut_s)} s`)
+        .map((p) => `${nombre(p.duree_s)} s à ${nombre(p.debut_s)} s, ${PLACE_SILENCE[p.place]}`)
         .join(' ; ')}).`,
     )
   }
