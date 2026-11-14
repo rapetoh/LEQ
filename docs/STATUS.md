@@ -2183,6 +2183,10 @@ Les décisions sont dans `docs/OPEN-INPUTS.md` (2026-11-14).
 - **Reste à Roch** : le prix (avec La Ville, Gratuit et Complet ne diffèrent que par le
   face-à-face) ; l'annonce de test « Roch est hyper belle!!! », visible de tous dans « Ses
   annonces ».
+- **Build 59 envoyé** (2026-11-14, 17 h 26, archivé à `ad824d5` depuis une copie de travail
+  propre, Organizer) : « Uploaded », `uploadedBuildNumber = 59`. Avertissements seulement : pas de
+  dSYM pour les frameworks précompilés (React, Hermes, ffmpeg), donc leurs plantages ne seront pas
+  symbolisés ; le code de l'application l'est. Prochain : 60.
 
 ## L'espace de Rebecca : récompenses, échanges, annonces, ateliers, personnes (2026-11-14)
 
