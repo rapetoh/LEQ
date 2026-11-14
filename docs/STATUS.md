@@ -2143,7 +2143,13 @@ photo tombe du ciel.
   (60 mots au plus, la suite ouverte par « … »), chaque silence dit sa place (entre deux phrases,
   au milieu d'une phrase), la consigne dit qu'un silence entre deux phrases est une force et que le
   levier corrige le premier point à reprendre. Relu sur trois rédactions de la même prise : plus de
-  silence inventé, le levier vise les mots béquilles de la conclusion, 3 s de rédaction.
+  silence inventé, le levier vise les mots béquilles de la conclusion, 3 s de rédaction. Redéployé
+  (v82, `bd4eba9`).
+- **Retour d'une scène de La Ville vérifié en ligne** (2026-11-14, v82) : trois appels à
+  `/ville/retour` sur « L'affaire du coq » avec un vrai compte, 3,4 à 8,7 s. Le retour crédite la
+  pièce citée (2015), relève la date fausse (2021 dite, 2023 au dossier) et le levier donne la
+  phrase à dire. Reste à le voir sur un téléphone : le simulateur tourne sur un profil anonyme,
+  la prise de test appartient au compte de test.
 - **Marché sur le simulateur** : La Ville (préchauffe, éditeur, carte), une scène silencieuse
   jusqu'au résultat, Progrès, le journal, la partie rouverte avec « À revoir », Moi. Le retour
   écrit n'a pas encore été produit par le vrai modèle.
