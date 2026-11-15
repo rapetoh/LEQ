@@ -2188,7 +2188,8 @@ Les décisions sont dans `docs/OPEN-INPUTS.md` (2026-11-14).
   (`formules.scenes_parlees_par_jour`, migration `20261114130000`). Le téléphone arrête la scène
   suivante avant qu'elle commence (fiche de la scène, résultat, carte de l'accueil) et le serveur
   refuse ses phrases. Sur le projet hébergé, Gratuit reste sans limite tant que les limites de test
-  sont levées ; `activer-essai.mjs --eteindre` le met à 3. Arrive avec le build 60.
+  sont levées ; `activer-essai.mjs --eteindre` le met à 3. Vu sur le simulateur (accueil, fiche
+  de la scène à une et à zéro scène restante), admin capturé en production (v84). Build 60.
 - **Build 59 envoyé** (2026-11-14, 17 h 26, archivé à `ad824d5` depuis une copie de travail
   propre, Organizer) : « Uploaded », `uploadedBuildNumber = 59`. Avertissements seulement : pas de
   dSYM pour les frameworks précompilés (React, Hermes, ffmpeg), donc leurs plantages ne seront pas
