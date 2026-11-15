@@ -16,7 +16,7 @@ export function useFormules() {
       const { data, error } = await supabase
         .from('formules')
         .select(
-          'cle, nom, ordre, etapes_par_jour, debats_par_mois, duree_debat_s, acces_communaute, produit_store, actif',
+          'cle, nom, ordre, etapes_par_jour, scenes_parlees_par_jour, debats_par_mois, duree_debat_s, acces_communaute, produit_store, actif',
         )
         .eq('actif', true)
         .order('ordre')

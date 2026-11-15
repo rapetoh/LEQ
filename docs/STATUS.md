@@ -2183,6 +2183,12 @@ Les décisions sont dans `docs/OPEN-INPUTS.md` (2026-11-14).
 - **Reste à Roch** : le prix (avec La Ville, Gratuit et Complet ne diffèrent que par le
   face-à-face) ; l'annonce de test « Roch est hyper belle!!! », visible de tous dans « Ses
   annonces ».
+- **Trois scènes à voix haute par jour en Gratuit** (2026-11-14, Roch d'accord) : Complet sans
+  limite, les scènes sans parler jamais comptées, la scène en cours toujours jouée jusqu'au bout
+  (`formules.scenes_parlees_par_jour`, migration `20261114130000`). Le téléphone arrête la scène
+  suivante avant qu'elle commence (fiche de la scène, résultat, carte de l'accueil) et le serveur
+  refuse ses phrases. Sur le projet hébergé, Gratuit reste sans limite tant que les limites de test
+  sont levées ; `activer-essai.mjs --eteindre` le met à 3. Arrive avec le build 60.
 - **Build 59 envoyé** (2026-11-14, 17 h 26, archivé à `ad824d5` depuis une copie de travail
   propre, Organizer) : « Uploaded », `uploadedBuildNumber = 59`. Avertissements seulement : pas de
   dSYM pour les frameworks précompilés (React, Hermes, ffmpeg), donc leurs plantages ne seront pas
@@ -2224,7 +2230,8 @@ simulées là où la production n'en a pas (aucune écriture pendant les capture
 
 **À remettre avant la boutique (2026-09-19).** Les limites sont levées sur le projet hébergé pour
 que Roch puisse essayer l'application sans être arrêté au bout d'un défi et d'un débat : Gratuit
-et Complet sont à volonté (`formules.etapes_par_jour` = 0, `debats_par_mois` = 50), avec
+et Complet sont à volonté (`formules.etapes_par_jour` et `scenes_parlees_par_jour` = 0,
+`debats_par_mois` = 50), avec
 `essais_max_etape_par_jour` et `prises_ecoutees_par_jour` à 50. Une commande les remet toutes :
 `node supabase/tests/activer-essai.mjs --eteindre`. Tant que ce n'est pas fait, aucune formule ne
 veut dire ce qu'elle vend.

@@ -5,7 +5,7 @@ import { supabase } from './supabase'
 export const cleRequeteFormules = ['formules'] as const
 
 const COLONNES =
-  'cle, nom, ordre, etapes_par_jour, debats_par_mois, duree_debat_s, acces_communaute, produit_store, actif'
+  'cle, nom, ordre, etapes_par_jour, scenes_parlees_par_jour, debats_par_mois, duree_debat_s, acces_communaute, produit_store, actif'
 
 export async function chargerFormules(): Promise<FormuleDetail[]> {
   const { data, error } = await supabase.from('formules').select(COLONNES).order('ordre')

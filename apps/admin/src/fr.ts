@@ -852,10 +852,11 @@ export const fr = {
     inactive: 'Inactive',
     droits: {
       etapes: 'Défis',
+      scenes: 'Scènes à voix haute',
       debats: 'Face-à-face',
       duree: 'Temps de parole',
     },
-    etapes: (n: number) => (n === 0 ? 'Sans limite' : `${n} par jour`),
+    parJour: (n: number) => (n === 0 ? 'Sans limite' : `${n} par jour`),
     debats: (n: number) => (n === 0 ? 'Aucun' : `${n} par mois`),
     duree: (s: number, debats: number) => {
       const min = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 }).format(s / 60)
@@ -871,6 +872,8 @@ export const fr = {
       ordreAide: 'La formule en position 1 est celle de chaque nouvel inscrit.',
       etapes: 'Défis par jour',
       etapesAide: '0\u00a0: sans limite.',
+      scenes: 'Scènes à voix haute par jour',
+      scenesAide: '0\u00a0: sans limite. Les scènes sans parler ne comptent pas.',
       debats: 'Face-à-face par mois',
       debatsAide: '0\u00a0: aucun.',
       duree: 'Temps de parole par face-à-face',

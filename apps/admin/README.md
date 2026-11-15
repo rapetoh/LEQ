@@ -8,7 +8,7 @@ Rebecca's administration space: a Vite + React single-page app talking to Supaba
 - A role gate: only a session whose token carries `app_metadata.role = 'admin'` sees the pages.
 - Configuration: every row of the `configuration` table, grouped by theme, edited inline with a field of the right type, validated against the contract (`@leq/domaine`), saved together from one bar. With the flag `ville` on, the settings that only drive the défis (`CLES_DEFIS` in `pages/configuration/sections.ts`) are not offered; the rows stay in the table (2026-11-14).
 - Fonctions (`/drapeaux`): every feature flag of `CLES_DRAPEAUX`, La Ville first, with a confirmation before turning one on and before turning La Ville off. With `ville` on, the `jeux` switch is not shown: the games live inside the défis La Ville replaces.
-- Formules: the tiers side by side with what each gives. With `ville` on, the défis a day are neither shown nor asked (`formules.etapes_par_jour` keeps its value).
+- Formules: the tiers side by side with what each gives. With `ville` on, the défis a day are neither shown nor asked (`formules.etapes_par_jour` keeps its value) and the spoken scenes a day take their place (`scenes_parlees_par_jour`, 0 for no limit).
 - Home: what is available now and the three spaces that come next (grid, challenges, banks), with no fake data.
 
 ## Run

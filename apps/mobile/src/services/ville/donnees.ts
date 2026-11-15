@@ -20,6 +20,7 @@ import { invaliderProgres } from '../progres'
 import { supabase, useSession } from '../supabase'
 
 import { lirePartie, lireRetour, type CorpsRetour, type PartieVue } from './partie'
+import { compterSceneParlee } from './voixHaute'
 
 export const BASE_SERVEUR = process.env.EXPO_PUBLIC_SERVEUR_URL ?? 'https://leq-serveur.fly.dev'
 
@@ -87,6 +88,8 @@ export const MaVilleSchema = z.object({
   relations: z.record(z.string(), z.number()),
   victoires: z.number(),
   affaire_du_jour: AffaireDuJourSchema.nullable(),
+  /** The tier's spoken scenes a day (0 for no limit) and the ones ended today. */
+  voix_haute: z.object({ par_jour: z.number(), jouees: z.number() }).optional(),
 })
 export type MaVille = z.infer<typeof MaVilleSchema>
 
@@ -285,6 +288,8 @@ export async function enregistrerPartie(
       .maybeSingle()
     points = Number(mouvement?.montant ?? 0)
   }
+  // A spoken play counts at once, so the next scene is refused before the city is read again.
+  if (p.parlee) client.setQueryData<MaVille>(CLE_VILLE, compterSceneParlee)
   void client.invalidateQueries({ queryKey: CLE_VILLE })
   invaliderProgres(client)
   return { id: data.id as string, points }

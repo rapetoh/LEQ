@@ -236,6 +236,13 @@ switched, the rest had not.
 | The scenes list folds each place to one line                                                                                                                                                                                                                                                                 | 529 scenes made a page forty thousand pixels long; Roch asked the same of the défis' acts on 2026-10-11                                                | none                                                                            |
 | With `ville` on, the grid's draft is written for the Arène, the duels and the first take, its judged examples answering a real subject of the Arène                                                                                                                                                          | A draft built on défis would calibrate the grid for takes that no longer exist                                                                         | none                                                                            |
 
-Open for Roch: with La Ville on, every plan gives the whole city, so Gratuit and Complet differ
-only by the face-à-face (and the duel answer length). What a free plan gives in La Ville is a
-pricing decision; no limit was invented.
+Settled the same day: with La Ville on, every plan gave the whole city, so Gratuit and Complet
+differed only by the face-à-face (and the duel answer length). I proposed a limit and Roch agreed
+(« if it is the best decision, go for it »): **Gratuit gives 3 spoken scenes a day, scenes played
+without speaking are never limited, Complet has no limit** (`formules.scenes_parlees_par_jour`,
+set by Rebecca on the Formules page). Why 3: a spoken scene is the only one that costs (the judge
+of phrases, the written retour); with one, a new player hits a wall in their first session; with
+three, a session is whole and the streak holds on Gratuit. The scene under way always plays to its
+end. No in-app purchase exists yet (RevenueCat waits for the account), so the screen that says the
+day's spoken scenes are played points to the scenes without speaking and to tomorrow, never to a
+Complet nobody can buy; when the purchase exists, that screen is where Complet is offered.

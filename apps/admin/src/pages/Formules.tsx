@@ -31,7 +31,8 @@ import stylesFormules from './Formules.module.css'
  * The tiers: what each one gives. A third one is a row here, never a release.
  *
  * With La Ville on, the défis are out of the app (Rebecca, 2026-10-24), so the number of défis a
- * day is neither shown nor asked; the column keeps its value for the day the switch goes off.
+ * day is neither shown nor asked; the column keeps its value for the day the switch goes off. The
+ * spoken scenes a day take its place, and only exist with La Ville.
  */
 export function Formules() {
   const notifier = useNotifier()
@@ -161,8 +162,8 @@ function Carte({
   // A speaking time means nothing on a tier that gives no face-à-face.
   const droits: Array<[string, string]> = [
     ...(avecDefis
-      ? [[f.droits.etapes, f.etapes(formule.etapes_par_jour)] as [string, string]]
-      : []),
+      ? [[f.droits.etapes, f.parJour(formule.etapes_par_jour)] as [string, string]]
+      : [[f.droits.scenes, f.parJour(formule.scenes_parlees_par_jour)] as [string, string]]),
     [f.droits.debats, f.debats(formule.debats_par_mois)],
     ...(formule.debats_par_mois > 0
       ? [
@@ -299,7 +300,21 @@ function FormulaireFormule({
               onChange={(v) => changer('etapes_par_jour', v)}
             />
           </Champ>
-        ) : null}
+        ) : (
+          <Champ
+            id={`${id}-scenes`}
+            libelle={f.scenes}
+            aide={f.scenesAide}
+            erreur={erreur('scenes_parlees_par_jour')}
+          >
+            <Nombre
+              id={`${id}-scenes`}
+              valeur={saisie.scenes_parlees_par_jour}
+              invalide={Boolean(erreurs.scenes_parlees_par_jour)}
+              onChange={(v) => changer('scenes_parlees_par_jour', v)}
+            />
+          </Champ>
+        )}
         <Champ
           id={`${id}-debats`}
           libelle={f.debats}

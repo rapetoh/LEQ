@@ -137,12 +137,18 @@ export default function MonCompte() {
     ])
   }
 
-  // With La Ville the défis are gone, and so is the line saying how many a day the tier allows.
+  // With La Ville the défis are gone: the tier's daily line counts its spoken scenes instead.
   const ville = drapeaux.data?.ville === true
   const droits = formule
     ? [
         ...(ville
-          ? []
+          ? [
+              formule.scenes_parlees_par_jour === 0
+                ? t('moi.monCompte.scenesSansLimite')
+                : formule.scenes_parlees_par_jour === 1
+                  ? t('moi.monCompte.sceneParJour')
+                  : t('moi.monCompte.scenesParJour', { n: formule.scenes_parlees_par_jour }),
+            ]
           : [
               formule.etapes_par_jour === 0
                 ? t('moi.monCompte.etapesSansLimite')

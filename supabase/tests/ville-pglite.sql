@@ -73,3 +73,21 @@ reset role;
 select 'execution de completer_partie par anon (false attendu)' as verif,
   has_function_privilege('anon', 'public.completer_partie(uuid, jsonb)', 'execute') as anon,
   has_function_privilege('authenticated', 'public.completer_partie(uuid, jsonb)', 'execute') as authentifie;
+
+-- The spoken scenes of the day (formules.scenes_parlees_par_jour): Gratuit gives 3, a silent play
+-- is never counted, a play of yesterday is not today's, and the count is read through ma_ville().
+set role authenticated;
+select set_config('request.jwt.claims', '{"sub":"22222222-2222-2222-2222-222222222222","role":"authenticated","app_metadata":{"role":"utilisateur"}}', false);
+insert into public.parties (utilisateur_id, scenario_id, activite_id, rang, issue, duree_s, parlee, joue_le, fuseau_horaire)
+  select '22222222-2222-2222-2222-222222222222', s.id, s.activite_id, 1, 'perdue', 60, true, now(), 'Europe/Paris' from public.scenarios s where s.cle = 'coq';
+insert into public.parties (utilisateur_id, scenario_id, activite_id, rang, issue, duree_s, parlee, joue_le, fuseau_horaire)
+  select '22222222-2222-2222-2222-222222222222', s.id, s.activite_id, 1, 'gagnee', 40, false, now(), 'Europe/Paris' from public.scenarios s where s.cle = 'coq';
+insert into public.parties (utilisateur_id, scenario_id, activite_id, rang, issue, duree_s, parlee, joue_le, fuseau_horaire)
+  select '22222222-2222-2222-2222-222222222222', s.id, s.activite_id, 1, 'perdue', 60, true, now() - interval '1 day', 'Europe/Paris' from public.scenarios s where s.cle = 'coq';
+select 'voix haute de B (par_jour 3, jouees 1 attendus)' as verif, public.ma_ville() -> 'voix_haute' as voix_haute;
+reset role;
+select 'formules (gratuit 3, complet 0 attendus)' as verif,
+  string_agg(cle || '=' || scenes_parlees_par_jour, ', ' order by ordre) as scenes from public.formules;
+select 'execution de scenes_parlees_du_jour (false, false attendus)' as verif,
+  has_function_privilege('anon', 'public.scenes_parlees_du_jour(uuid)', 'execute') as anon,
+  has_function_privilege('authenticated', 'public.scenes_parlees_du_jour(uuid)', 'execute') as authentifie;

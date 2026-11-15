@@ -1139,6 +1139,9 @@ export const fr = {
       etapesSansLimite: 'Défis illimités',
       etapeParJour: '1 défi par jour',
       etapesParJour: '{{n}} défis par jour',
+      scenesSansLimite: 'Scènes à voix haute illimitées',
+      sceneParJour: '1 scène à voix haute par jour',
+      scenesParJour: '{{n}} scènes à voix haute par jour',
       debatsAucun: 'Pas de face-à-face',
       debatParMois: '1 face-à-face par mois',
       debatsParMois: '{{n}} face-à-face par mois',
@@ -1337,6 +1340,14 @@ export const fr = {
       continuerQuandMeme: 'Continuer quand même',
       aToi: 'À toi',
       toi: 'Toi',
+    },
+    // The spoken scenes a tier gives a day (formules.scenes_parlees_par_jour).
+    voixHaute: {
+      restantes: "Encore {{n}} scènes à voix haute aujourd'hui.",
+      restanteUne: "Encore une scène à voix haute aujourd'hui.",
+      epuisees: "Tu as joué tes {{n}} scènes à voix haute pour aujourd'hui. Tu pourras en rejouer demain.",
+      epuiseeUne: "Tu as joué ta scène à voix haute pour aujourd'hui. Tu pourras en rejouer demain.",
+      enAttendant: 'En attendant, les scènes sans parler restent ouvertes.',
     },
     plaider: {
       citer: 'Cite les pièces décisives',

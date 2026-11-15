@@ -14,6 +14,7 @@ describe('validerFormule', () => {
       cle: 'atelier',
       nom: 'Atelier',
       etapes_par_jour: '0',
+      scenes_parlees_par_jour: '5',
       debats_par_mois: '20',
       duree_debat_min: '8',
       acces_communaute: true,
@@ -25,12 +26,30 @@ describe('validerFormule', () => {
         cle: 'atelier',
         ordre: 3,
         etapes_par_jour: 0,
+        scenes_parlees_par_jour: 5,
         debats_par_mois: 20,
         duree_debat_s: 480,
         acces_communaute: true,
         produit_store: 'leq_atelier_mensuel',
       },
     })
+  })
+
+  it('refuses a negative or a fractional number of spoken scenes', () => {
+    for (const [saisie, code] of [
+      ['-1', 'positif'],
+      ['2,5', 'entier'],
+      ['', 'requis'],
+    ] as const) {
+      const resultat = validerFormule({
+        ...saisieFormuleVierge(1),
+        cle: 'gratuit',
+        nom: 'Gratuit',
+        scenes_parlees_par_jour: saisie,
+      })
+      expect(resultat.ok).toBe(false)
+      if (!resultat.ok) expect(resultat.erreurs.scenes_parlees_par_jour).toBe(code)
+    }
   })
 
   it('refuses a debate with no speaking time and a key with capitals', () => {

@@ -30,15 +30,25 @@ try {
   // The limits that actually run are the rows of `formules` since 2026-09-12; the configuration
   // keys of the same name only seeded them. Both are moved, so nothing depends on which one a
   // future reader believes.
+  // The spoken scenes of La Ville a day (2026-11-14) are one more of the same: Gratuit gives 3.
   const formules = [
-    { cle: 'gratuit', essai: { etapes: 0, debats: 50 }, livre: { etapes: 1, debats: 0 } },
-    { cle: 'complet', essai: { etapes: 0, debats: 50 }, livre: { etapes: 0, debats: 8 } },
+    {
+      cle: 'gratuit',
+      essai: { etapes: 0, debats: 50, scenes: 0 },
+      livre: { etapes: 1, debats: 0, scenes: 3 },
+    },
+    {
+      cle: 'complet',
+      essai: { etapes: 0, debats: 50, scenes: 0 },
+      livre: { etapes: 0, debats: 8, scenes: 0 },
+    },
   ]
   for (const formule of formules) {
     const valeurs = eteindre ? formule.livre : formule.essai
     await client.query(
-      'update public.formules set etapes_par_jour = $1, debats_par_mois = $2 where cle = $3',
-      [valeurs.etapes, valeurs.debats, formule.cle],
+      `update public.formules set etapes_par_jour = $1, debats_par_mois = $2,
+              scenes_parlees_par_jour = $3 where cle = $4`,
+      [valeurs.etapes, valeurs.debats, valeurs.scenes, formule.cle],
     )
   }
 
@@ -76,7 +86,8 @@ try {
     [limites.map((limite) => limite.cle)],
   )
   const droits = await client.query(
-    'select cle, etapes_par_jour, debats_par_mois from public.formules order by ordre',
+    `select cle, etapes_par_jour, debats_par_mois, scenes_parlees_par_jour
+       from public.formules order by ordre`,
   )
   const sansGrille = await client.query(
     "select valeur from public.configuration where cle = 'validation_sans_grille'",
@@ -87,7 +98,7 @@ try {
   for (const ligne of quota.rows) console.log(`${ligne.cle} :`, ligne.valeur)
   for (const ligne of droits.rows) {
     console.log(
-      `formule ${ligne.cle} : ${ligne.etapes_par_jour} étape(s)/jour, ${ligne.debats_par_mois} débat(s)/mois`,
+      `formule ${ligne.cle} : ${ligne.etapes_par_jour} étape(s)/jour, ${ligne.scenes_parlees_par_jour} scène(s) à voix haute/jour, ${ligne.debats_par_mois} débat(s)/mois`,
     )
   }
   console.log('validation sans grille :', sansGrille.rows[0]?.valeur)

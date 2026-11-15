@@ -73,6 +73,7 @@ import {
   Plateau,
   scenarioParle,
 } from '@/services/ville/scene'
+import { scenesRestantes } from '@/services/ville/voixHaute'
 import { FondSombre } from '@/theme/FondSombre'
 import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
 
@@ -174,6 +175,16 @@ function Scene({
 
   const activite = ville.data?.activites.find((a) => a.id === scenario.activiteId)
   const lieu = ville.data?.lieux.find((l) => l.cle === activite?.lieu)
+
+  // The spoken scenes the tier gives today. The play on the result sheet counts from the moment
+  // it ends, while it is still being written.
+  const parle = scenarioParle(contenu)
+  const parJour = ville.data?.voix_haute?.par_jour ?? 0
+  const enEcriture =
+    phase === 'resultat' && enregistrement.etat === 'en_cours' && resultats.some((r) => r.parlee)
+  const restantes = scenesRestantes(ville.data?.voix_haute)
+  const reste = restantes === null ? null : Math.max(0, restantes - (enEcriture ? 1 : 0))
+  const voixHauteFinie = parle && reste === 0
 
   const monterDecor = useCallback(() => {
     page.current?.envoyer(commandeDecor(contenu.decor, personnages, moi))
@@ -356,6 +367,7 @@ function Scene({
   }, [])
 
   const jouer = (r: Rang) => {
+    if (voixHauteFinie) return
     setRang(r)
     partie.current += 1
     lien.current = null
@@ -472,9 +484,23 @@ function Scene({
                     </Texte>
                   ) : null}
                 </View>
-                <Meta parle={scenarioParle(contenu)} secondes={dureeEstimeeS(contenu, rang)} />
+                <Meta parle={parle} secondes={dureeEstimeeS(contenu, rang)} />
+                {parle && reste !== null && reste > 0 ? (
+                  <Texte faible>
+                    {reste === 1
+                      ? t('ville.voixHaute.restanteUne')
+                      : t('ville.voixHaute.restantes', { n: reste })}
+                  </Texte>
+                ) : null}
               </ScrollView>
-              <Bouton libelle={t('ville.scene.jeMeLance')} onPress={() => jouer(rang)} relief />
+              {voixHauteFinie ? (
+                <>
+                  <VoixHauteFinie parJour={parJour} />
+                  <Bouton libelle={t('ville.scene.retourVille')} onPress={quitter} relief />
+                </>
+              ) : (
+                <Bouton libelle={t('ville.scene.jeMeLance')} onPress={() => jouer(rang)} relief />
+              )}
             </Feuille>
           ) : null}
 
@@ -515,6 +541,7 @@ function Scene({
               rang={rang}
               enregistrement={enregistrement}
               serieValidee={serieValidee}
+              voixHauteFinie={voixHauteFinie ? parJour : null}
               retour={retour}
               nom={nom}
               hauteur={Math.round(height * 0.84)}
@@ -528,6 +555,20 @@ function Scene({
         </View>
       </FondSombre>
     </HauteurFeuille.Provider>
+  )
+}
+
+/** The day's spoken scenes are played: when they come back, and what stays open meanwhile. */
+function VoixHauteFinie({ parJour }: { parJour: number }) {
+  return (
+    <View style={styles.voixHaute}>
+      <Texte>
+        {parJour === 1
+          ? t('ville.voixHaute.epuiseeUne')
+          : t('ville.voixHaute.epuisees', { n: parJour })}
+      </Texte>
+      <Texte faible>{t('ville.voixHaute.enAttendant')}</Texte>
+    </View>
   )
 }
 
@@ -595,6 +636,7 @@ function Resultat({
   rang,
   enregistrement,
   serieValidee,
+  voixHauteFinie,
   retour,
   nom,
   hauteur,
@@ -608,6 +650,8 @@ function Resultat({
   rang: Rang
   enregistrement: { etat: 'en_cours' } | { etat: 'fait'; points: number } | { etat: 'echec' }
   serieValidee: boolean
+  /** The tier's spoken scenes a day, once today's are all played; null while some are left. */
+  voixHauteFinie: number | null
   retour: EtatRetour
   nom: (cle: string) => string
   hauteur: number
@@ -675,7 +719,12 @@ function Resultat({
         <BlocRetour etat={retour} conseil={conseil} />
         {parle ? <Text style={styles.automatique}>{t('ville.resultat.automatique')}</Text> : null}
       </ScrollView>
-      {gagnee && onSuivant ? (
+      {voixHauteFinie !== null ? (
+        <>
+          <VoixHauteFinie parJour={voixHauteFinie} />
+          <Bouton libelle={t('ville.resultat.retourVille')} onPress={onQuitter} relief />
+        </>
+      ) : gagnee && onSuivant ? (
         <>
           <Bouton
             libelle={t('ville.resultat.niveauSuivant', { niveau: nomNiveau((rang + 1) as Rang) })}
@@ -697,6 +746,7 @@ function Resultat({
 const styles = StyleSheet.create({
   ecran: { flex: 1, backgroundColor: couleurs.bleuNuit },
   centre: { alignItems: 'center', justifyContent: 'center' },
+  voixHaute: { gap: espaces.xs },
   chargement: { fontFamily: polices.bold, fontSize: 15, color: couleurs.encre3 },
   barre: {
     position: 'absolute',

@@ -476,7 +476,8 @@ The debate against Rétor, cahier chapter 10, shipped off behind the `face_a_fac
 
 ### formules
 
-- `cle` (pk), `nom`, `ordre`, `etapes_par_jour` (0: sans limite), `debats_par_mois` (0: la formule n'en donne aucun), `duree_debat_s`, `acces_communaute`, `produit_store`, `actif`, timestamps.
+- `cle` (pk), `nom`, `ordre`, `etapes_par_jour` (0: sans limite), `scenes_parlees_par_jour` (0: sans limite), `debats_par_mois` (0: la formule n'en donne aucun), `duree_debat_s`, `acces_communaute`, `produit_store`, `actif`, timestamps.
+- **Les scènes à voix haute par jour** (2026-11-14, Roch agreed): with La Ville the défis left the app, and every tier gave the whole city, so Gratuit and Complet differed only by the face-à-face. A tier now sets how many scenes of La Ville it gives a day played aloud: Gratuit 3, Complet 0 (no limit). A scene played without speaking never counts, and a spoken scene is the only one that costs (the judge of phrases, the written retour). A scene counts when it ends (its row of `parties`, `parlee`), so the one under way always plays to its end. `scenes_parlees_du_jour(uid)` (service role only) counts the spoken plays of the person's local day; `ma_ville().voix_haute` gives the phone `{par_jour, jouees}`, which stops the next scene before it starts, and the server refuses `/ville/phrase` and `/ville/replique` (`403 voix_haute`) by the same count. While the plan limits are lifted for testing (`activer-essai.mjs`), Gratuit's value is 0 like the rest; `--eteindre` puts it at 3.
 - **Une troisième formule est un réglage, pas une version** (decision of 12 September 2026). Two tiers used to be written into a check constraint and their rights into configuration keys named one per tier (`etapes_par_jour_gratuit`, `quota_face_a_face_complet`, `duree_face_a_face_gratuit_s`), so adding one meant a migration, code and a release. `etape_du_jour()`, `quota_debats()` and `ouvrir_debat()` read the row of the person's tier, and `formule_de()` answers whatever tier their subscription names, falling back to the first active one by `ordre`.
 - **L'accès à la communauté est une case sur une formule**, never a tier of its own: Rebecca's Discord community is sold inside a tier, and someone who takes one-to-one coaching with her gets everything.
 - Prices are not here. They live in App Store Connect and Play Console, and `produit_store` is the identifier that ties a tier to its store product.
@@ -619,7 +620,7 @@ The games section rebuilt as a city (docs/VILLE.md). Places, characters, activit
 
 - `jours_actifs(uid)` now also counts the local days with a spoken play (`parlee` and not `interrompue`): a scene keeps the streak like a take.
 - `reputations_de(uid)`: per career, the sum of the difficulties of the distinct scenarios won there (the best difficulty of each).
-- `ma_ville()` (authenticated): `{lieux[... ouvert], activites[... scenarios, gagnes], carrieres[... reputation, rang], relations {personnage: wins}, victoires, affaire_du_jour}`. A place is open by its context, `toujours`, its number of wins or a career rank. The day's case is a public scenario of an open place not yet won, drawn the same all day in the person's zone.
+- `ma_ville()` (authenticated): `{lieux[... ouvert], activites[... scenarios, gagnes], carrieres[... reputation, rang], relations {personnage: wins}, victoires, affaire_du_jour, voix_haute {par_jour, jouees}}`. A place is open by its context, `toujours`, its number of wins or a career rank. The day's case is a public scenario of an open place not yet won, drawn the same all day in the person's zone.
 - `scenarios_activite(activite uuid)` (authenticated): the activity's visible scenarios with `meilleur_rang` and `joues` for the person.
 
 ### Storage

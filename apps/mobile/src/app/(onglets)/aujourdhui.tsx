@@ -28,6 +28,7 @@ import { etatSemaine } from '@/services/pointsVue'
 import { usePoints, useSerie } from '@/services/progres'
 import { useAnnonces, useAteliers } from '@/services/rebecca'
 import { useMaVille } from '@/services/ville/donnees'
+import { scenesRestantes } from '@/services/ville/voixHaute'
 import {
   etatAujourdhui,
   minutesDe,
@@ -399,6 +400,9 @@ export function CarteSceneDuJour() {
   const icone = mecanique ? (ICONES[mecanique] ?? null) : null
   const parlee = mecanique ? estParlee(mecanique) : null
   const validee = serie.data?.validee_aujourdhui === true
+  // The tier's spoken scenes are all played today: the scene waits for tomorrow, the city is open.
+  const parJour = ville.data.voix_haute?.par_jour ?? 0
+  const finie = parlee === true && scenesRestantes(ville.data.voix_haute) === 0
 
   return (
     <View style={styles.heroOmbre}>
@@ -441,17 +445,43 @@ export function CarteSceneDuJour() {
             </Text>
           </View>
         ) : null}
-        <Pressable
-          accessibilityRole="button"
-          accessibilityHint={scene.titre}
-          onPress={() =>
-            router.push({ pathname: '/ville/scene/[id]', params: { id: scene.scenario_id } })
-          }
-          style={({ pressed }) => [styles.lancer, pressed && styles.presse]}
-        >
-          <Text style={styles.lancerTexte}>{t('aujourdhui.jeMeLance')}</Text>
-          <Icone sf="arrow.right" material="arrow-forward" taille={18} couleur={couleurs.rouge} />
-        </Pressable>
+        {finie ? (
+          <>
+            <View style={styles.bandeau}>
+              <Icone sf="mic.fill" material="mic" taille={14} couleur={couleurs.or} />
+              <Text style={[styles.bandeauTexte, { color: couleurs.encreClair, flex: 1 }]}>
+                {parJour === 1
+                  ? t('ville.voixHaute.epuiseeUne')
+                  : t('ville.voixHaute.epuisees', { n: parJour })}
+              </Text>
+            </View>
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => router.push('/(onglets)/ville')}
+              style={({ pressed }) => [styles.lancer, pressed && styles.presse]}
+            >
+              <Text style={styles.lancerTexte}>{t('aujourdhui.ouvrirVille')}</Text>
+              <Icone
+                sf="arrow.right"
+                material="arrow-forward"
+                taille={18}
+                couleur={couleurs.rouge}
+              />
+            </Pressable>
+          </>
+        ) : (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityHint={scene.titre}
+            onPress={() =>
+              router.push({ pathname: '/ville/scene/[id]', params: { id: scene.scenario_id } })
+            }
+            style={({ pressed }) => [styles.lancer, pressed && styles.presse]}
+          >
+            <Text style={styles.lancerTexte}>{t('aujourdhui.jeMeLance')}</Text>
+            <Icone sf="arrow.right" material="arrow-forward" taille={18} couleur={couleurs.rouge} />
+          </Pressable>
+        )}
         {validee ? (
           <View style={styles.bandeau}>
             <Icone sf="checkmark" material="check" taille={14} couleur={couleurs.or} />

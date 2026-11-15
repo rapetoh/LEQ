@@ -34,6 +34,8 @@ export const FormuleDetailSchema = z.object({
   nom: z.string().min(1),
   ordre: z.int(),
   etapes_par_jour: z.int().min(0),
+  /** Spoken scenes of La Ville a day; 0 for no limit. A scene played without speaking never counts. */
+  scenes_parlees_par_jour: z.int().min(0),
   debats_par_mois: z.int().min(0),
   duree_debat_s: z.int().positive(),
   acces_communaute: z.boolean(),

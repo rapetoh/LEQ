@@ -65,6 +65,34 @@ class Plafond {
   }
 }
 
+/**
+ * A tier's spoken scenes a day (`formules.scenes_parlees_par_jour`, 0 for no limit). A scene is
+ * counted when it ends, so the one under way is judged to its end; a phone that starts one more
+ * than its tier gives gets its phrases refused here, as its own screen refuses the scene. The
+ * answer is kept a minute: a phrase read twice a second costs one query a minute.
+ */
+export class VoixHaute {
+  private readonly lu = new Map<string, { reste: boolean; jusqua: number }>()
+  constructor(
+    private readonly db: Executeur,
+    private readonly dureeMs = 60_000,
+  ) {}
+  async reste(uid: string): Promise<boolean> {
+    const maintenant = Date.now()
+    const garde = this.lu.get(uid)
+    if (garde && garde.jusqua > maintenant) return garde.reste
+    const r = await this.db.query<{ reste: boolean }>(
+      `select f.scenes_parlees_par_jour = 0
+              or public.scenes_parlees_du_jour($1::uuid) < f.scenes_parlees_par_jour as reste
+         from public.droits_formule($1::uuid) f`,
+      [uid],
+    )
+    const reste = r.rows[0]?.reste ?? true
+    this.lu.set(uid, { reste, jusqua: maintenant + this.dureeMs })
+    return reste
+  }
+}
+
 async function lireScenario(
   db: Executeur,
   id: string,
@@ -217,6 +245,7 @@ export function routesVille(app: Hono, d: DependancesVille): void {
     retour: new Plafond(PLAFONDS.retourJour, 24 * 3600_000),
   }
   const redacteur = d.retour ?? redacteurOpenAI(d.openai)
+  const voixHaute = new VoixHaute(d.db)
   const qui = async (jeton: string | undefined) => {
     const t = (jeton ?? '').replace(/^Bearer\s+/i, '')
     return t === '' ? null : d.utilisateurDuJeton(t)
@@ -228,6 +257,7 @@ export function routesVille(app: Hono, d: DependancesVille): void {
     if (!plafonds.phrase.passe(uid)) return c.json({ ok: false, erreur: 'trop_vite' }, 429)
     const corps = CorpsPhrase.safeParse(await c.req.json().catch(() => null))
     if (!corps.success) return c.json({ ok: false, erreur: 'requete' }, 400)
+    if (!(await voixHaute.reste(uid))) return c.json({ ok: false, erreur: 'voix_haute' }, 403)
     const s = await lireScenario(d.db, corps.data.scenario_id, uid)
     if (!s) return c.json({ ok: false, erreur: 'introuvable' }, 404)
     const cibles = ciblesDeLEtape(
@@ -251,6 +281,7 @@ export function routesVille(app: Hono, d: DependancesVille): void {
     if (!plafonds.replique.passe(uid)) return c.json({ ok: false, erreur: 'trop_vite' }, 429)
     const corps = CorpsReplique.safeParse(await c.req.json().catch(() => null))
     if (!corps.success) return c.json({ ok: false, erreur: 'requete' }, 400)
+    if (!(await voixHaute.reste(uid))) return c.json({ ok: false, erreur: 'voix_haute' }, 403)
     const s = await lireScenario(d.db, corps.data.scenario_id, uid)
     const etape = s?.contenu.etapes[corps.data.etape]
     if (!s || !etape) return c.json({ ok: false, erreur: 'introuvable' }, 404)
