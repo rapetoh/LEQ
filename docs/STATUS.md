@@ -2190,10 +2190,10 @@ Les décisions sont dans `docs/OPEN-INPUTS.md` (2026-11-14).
   refuse ses phrases. Sur le projet hébergé, Gratuit reste sans limite tant que les limites de test
   sont levées ; `activer-essai.mjs --eteindre` le met à 3. Vu sur le simulateur (accueil, fiche
   de la scène à une et à zéro scène restante), admin capturé en production (v84). Build 60.
-- **Build 59 envoyé** (2026-11-14, 17 h 26, archivé à `ad824d5` depuis une copie de travail
-  propre, Organizer) : « Uploaded », `uploadedBuildNumber = 59`. Avertissements seulement : pas de
-  dSYM pour les frameworks précompilés (React, Hermes, ffmpeg), donc leurs plantages ne seront pas
-  symbolisés ; le code de l'application l'est. Prochain : 60.
+- **Build 60 envoyé** (2026-11-15, 7 h 03, archivé à `635360e` depuis une copie de travail
+  propre, Organizer) : « Uploaded », `uploadedBuildNumber = 60`. Il porte les trois scènes à voix
+  haute par jour. Mêmes avertissements que le 59 : pas de dSYM pour les frameworks précompilés
+  (React, Hermes, ffmpeg) ; le code de l'application est symbolisé. Prochain : 61.
 
 ## L'espace de Rebecca : récompenses, échanges, annonces, ateliers, personnes (2026-11-14)
 
