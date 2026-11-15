@@ -444,46 +444,51 @@ function Scene({
                 {activite && lieu ? <Surtitre>{`${lieu.nom} · ${activite.titre}`}</Surtitre> : null}
                 <TitreFeuille>{scenario.titre}</TitreFeuille>
                 <Texte>{contenu.situation}</Texte>
-                <View style={styles.niveaux}>
-                  <Text style={styles.etiquette}>{t('ville.scene.difficulte').toUpperCase()}</Text>
-                  <View style={styles.puces}>
-                    {RANGS.map((r) => {
-                      const ouvert = r <= plafond
-                      const choisi = r === rang
-                      return (
-                        <Pressable
-                          key={r}
-                          disabled={!ouvert}
-                          onPress={() => setRang(r)}
-                          accessibilityRole="button"
-                          accessibilityState={{ selected: choisi, disabled: !ouvert }}
-                          style={[
-                            styles.niveau,
-                            choisi && styles.niveauChoisi,
-                            !ouvert && styles.niveauFerme,
-                          ]}
-                        >
-                          {!ouvert ? (
-                            <Icone
-                              sf="lock.fill"
-                              material="lock"
-                              taille={11}
-                              couleur={couleurs.encre2}
-                            />
-                          ) : null}
-                          <Text style={[styles.niveauTexte, choisi && styles.niveauTexteChoisi]}>
-                            {nomNiveau(r)}
-                          </Text>
-                        </Pressable>
-                      )
-                    })}
+                {/* No difficulty to pick on a scene that cannot start today. */}
+                {voixHauteFinie ? null : (
+                  <View style={styles.niveaux}>
+                    <Text style={styles.etiquette}>
+                      {t('ville.scene.difficulte').toUpperCase()}
+                    </Text>
+                    <View style={styles.puces}>
+                      {RANGS.map((r) => {
+                        const ouvert = r <= plafond
+                        const choisi = r === rang
+                        return (
+                          <Pressable
+                            key={r}
+                            disabled={!ouvert}
+                            onPress={() => setRang(r)}
+                            accessibilityRole="button"
+                            accessibilityState={{ selected: choisi, disabled: !ouvert }}
+                            style={[
+                              styles.niveau,
+                              choisi && styles.niveauChoisi,
+                              !ouvert && styles.niveauFerme,
+                            ]}
+                          >
+                            {!ouvert ? (
+                              <Icone
+                                sf="lock.fill"
+                                material="lock"
+                                taille={11}
+                                couleur={couleurs.encre2}
+                              />
+                            ) : null}
+                            <Text style={[styles.niveauTexte, choisi && styles.niveauTexteChoisi]}>
+                              {nomNiveau(r)}
+                            </Text>
+                          </Pressable>
+                        )
+                      })}
+                    </View>
+                    {plafond < 4 ? (
+                      <Texte faible>
+                        {t('ville.scene.niveauFerme', { niveau: nomNiveau(plafond) })}
+                      </Texte>
+                    ) : null}
                   </View>
-                  {plafond < 4 ? (
-                    <Texte faible>
-                      {t('ville.scene.niveauFerme', { niveau: nomNiveau(plafond) })}
-                    </Texte>
-                  ) : null}
-                </View>
+                )}
                 <Meta parle={parle} secondes={dureeEstimeeS(contenu, rang)} />
                 {parle && reste !== null && reste > 0 ? (
                   <Texte faible>
