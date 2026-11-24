@@ -31,6 +31,7 @@ const lieu = (cle: string, nom: string, ordre: number): Lieu => ({
   bloc: null,
   reglages: null,
   ouverture: { genre: 'toujours' },
+  porte: false,
   ordre,
   provisoire: true,
   actif: true,

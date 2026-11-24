@@ -35,6 +35,7 @@ const lieu = (cle: string, nom: string, ordre: number): Lieu => ({
   bloc: null,
   reglages: null,
   ouverture: { genre: 'toujours' },
+  porte: false,
   ordre,
   provisoire: true,
   actif: true,
@@ -197,15 +198,16 @@ describe('Jeux', () => {
     expect(within(dialogue).getByLabelText('Position')).toHaveValue('1')
   })
 
-  it('keeps the type of a game that has scenes, and saves the rest', async () => {
+  it('keeps the place and the type of a game that has scenes, and saves the rest', async () => {
     vi.mocked(services.modifierActivite).mockResolvedValue()
     rendre()
     await userEvent.click(await screen.findByRole('button', { name: /Marché/ }))
     await userEvent.click(screen.getAllByRole('button', { name: 'Modifier' })[0]!)
     const dialogue = screen.getByRole('dialog')
     expect(within(dialogue).getByLabelText('Type de jeu')).toBeDisabled()
+    expect(within(dialogue).getByLabelText('Lieu')).toBeDisabled()
     expect(
-      within(dialogue).getByText('Le jeu a déjà 13 scènes, son type ne change plus.'),
+      within(dialogue).getByText('Le jeu a déjà 13 scènes, son lieu et son type ne changent plus.'),
     ).toBeInTheDocument()
     await userEvent.click(within(dialogue).getByRole('checkbox', { name: 'Débit' }))
     await userEvent.click(within(dialogue).getByRole('button', { name: 'Enregistrer' }))

@@ -2099,8 +2099,8 @@ export const fr = {
         aVoixHaute: 'À voix haute',
         mecaniqueFixe: (n: number) =>
           n === 1
-            ? 'Le jeu a déjà une scène, son type ne change plus.'
-            : `Le jeu a déjà ${n} scènes, son type ne change plus.`,
+            ? 'Le jeu a déjà une scène, son lieu et son type ne changent plus.'
+            : `Le jeu a déjà ${n} scènes, son lieu et son type ne changent plus.`,
         titre: 'Titre',
         description: 'Description',
         competences: 'Compétences travaillées',

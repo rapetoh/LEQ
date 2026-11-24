@@ -461,7 +461,8 @@ function FormulaireJeu({
           onResultat={(r) => {
             setSaisie((s) => {
               const apres = avecFiche(s, r.activite, activites, creation)
-              return fixe ? { ...apres, mecanique: s.mecanique } : apres
+              // A game with scenes keeps its place and its type: every scene is written for both.
+              return fixe ? { ...apres, lieu: s.lieu, mecanique: s.mecanique } : apres
             })
             setErreurs({})
             setIncompris(r.incompris)
@@ -476,6 +477,7 @@ function FormulaireJeu({
             id={`${id}-lieu`}
             className="champ"
             value={saisie.lieu}
+            disabled={fixe && !creation}
             aria-invalid={erreurs.lieu ? 'true' : undefined}
             onChange={(e) => {
               const lieu = e.target.value
