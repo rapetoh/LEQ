@@ -10,6 +10,9 @@ import {
   type Canal,
 } from './debat/index.js'
 import { creerOperationsAssistant } from './assistant.js'
+import { creerDecodeur } from './audio/decoder.js'
+import { ExtracteurProsodiePraat } from './audio/prosodie.js'
+import { mesureurTon } from './ville/registres.js'
 import type { DependancesVille } from './ville/routes.js'
 import { attendreFermeturesDebats, demarrerHttp, type DependancesAssistant } from './http.js'
 import { creerHandlers } from './jobs/index.js'
@@ -92,6 +95,7 @@ async function principal(): Promise<void> {
     }
     // La Ville: same key, same pool, the same check of the person's token as the face-à-face.
     if (config.openai) {
+      const journalTon = creerLogger(config.logLevel, { module: 'ville-ton' })
       ville = {
         utilisateurDuJeton: async (jeton) => {
           const { data, error } = await supabase.auth.getUser(jeton)
@@ -100,6 +104,16 @@ async function principal(): Promise<void> {
         db: pool,
         openai: config.openai,
         supabase,
+        // « Le ton juste »: each take measured with the same tools as a person's takes.
+        mesurerTon: mesureurTon(
+          creerDecodeur({ ffmpegPath: config.ffmpegPath, delaiMs: 20_000 }),
+          new ExtracteurProsodiePraat({
+            pythonPath: config.pythonPath,
+            scriptPath: config.prosodieScript,
+            delaiMs: 20_000,
+          }),
+        ),
+        journalTon: (p) => journalTon.info(p, 'prise de ton'),
       }
     }
     log.info(

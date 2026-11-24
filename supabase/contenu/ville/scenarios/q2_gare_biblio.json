@@ -493,9 +493,9 @@
               "phrase": "Le train de 18 h 12 pour Lyon partira avec quarante minutes de retard. Prochaine information à 18 h 30.",
               "question": "Laquelle calme le quai ?",
               "versions": [
-                { "ton": "Débit très rapide, voix basse et monocorde, aucune pause, comme une liste lue à la chaîne.", "juste": false, "explication": "Trop vite et sans relief : le quai entend « retard » et rate le chiffre." },
-                { "ton": "Voix posée et chaleureuse, débit lent, une courte pause avant « quarante minutes » et avant « 18 h 30 ».", "juste": true, "explication": "Le calme s'entend : le débit lent et la pause avant chaque chiffre laissent le temps de comprendre." },
-                { "ton": "Voix tendue et aiguë, débit saccadé, un soupir audible avant le chiffre, ton d'excuse inquiète.", "juste": false, "explication": "Une voix inquiète inquiète le quai : chacun se demande ce qu'on ne lui dit pas." }
+                { "ton": "Débit très rapide, voix basse et monocorde, aucune pause, comme une liste lue à la chaîne.", "registre": "plat", "juste": false, "explication": "Trop vite et sans relief : le quai entend « retard » et rate le chiffre." },
+                { "ton": "Voix posée et chaleureuse, débit lent, une courte pause avant « quarante minutes » et avant « 18 h 30 ».", "registre": "pose", "juste": true, "explication": "Le calme s'entend : le débit lent et la pause avant chaque chiffre laissent le temps de comprendre." },
+                { "ton": "Voix tendue et aiguë, débit saccadé, un soupir audible avant le chiffre, ton d'excuse inquiète.", "registre": "vif", "juste": false, "explication": "Une voix inquiète inquiète le quai : chacun se demande ce qu'on ne lui dit pas." }
               ]
             },
             {
@@ -503,9 +503,9 @@
               "phrase": "Le train pour Lyon entrera en gare à 18 h 49, voie 2. Merci de votre patience.",
               "question": "Laquelle garde la confiance du quai ?",
               "versions": [
-                { "ton": "Voix lasse et traînante, débit lent, chaque mot étiré, comme une corvée.", "juste": false, "explication": "La lassitude s'entend, et le quai doute que l'horaire soit tenu." },
-                { "ton": "Voix ironique, appui moqueur sur « patience », petit rire à la fin.", "juste": false, "explication": "L'ironie vexe des gens qui attendent depuis quarante minutes." },
-                { "ton": "Voix claire et assurée, débit moyen, un peu plus d'énergie sur « voie 2 », sourire dans la voix sur le remerciement.", "juste": true, "explication": "Une bonne nouvelle se dit avec un peu d'énergie : la voix assurée rend l'horaire crédible." }
+                { "ton": "Voix lasse et traînante, débit lent, chaque mot étiré, comme une corvée.", "registre": "plat", "juste": false, "explication": "La lassitude s'entend, et le quai doute que l'horaire soit tenu." },
+                { "ton": "Voix ironique, appui moqueur sur « patience », petit rire à la fin.", "registre": "vif", "juste": false, "explication": "L'ironie vexe des gens qui attendent depuis quarante minutes." },
+                { "ton": "Voix claire et assurée, débit posé, un peu plus d'énergie sur « voie 2 », sourire dans la voix sur le remerciement.", "registre": "pose", "juste": true, "explication": "Une bonne nouvelle se dit avec un peu d'énergie : la voix assurée rend l'horaire crédible." }
               ]
             }
           ],
@@ -542,9 +542,9 @@
               "phrase": "Attention, un train va passer sans arrêt voie 1. Éloignez-vous de la bordure du quai.",
               "question": "Laquelle fait reculer les voyageurs ?",
               "versions": [
-                { "ton": "Voix douce et chantante, débit lent, ton d'accueil, comme une annonce de bienvenue.", "juste": false, "explication": "Trop douce : le quai l'entend comme une information de plus, et personne ne bouge." },
-                { "ton": "Voix forte, ferme et nette, débit soutenu, chaque mot détaché, appui sur « Attention » et sur « Éloignez-vous ».", "juste": true, "explication": "Une consigne de sécurité se dit fort et net : on obéit à « Éloignez-vous » sans y réfléchir." },
-                { "ton": "Voix qui crie, paniquée, qui monte dans les aigus et se casse sur la fin.", "juste": false, "explication": "La panique fige les gens au lieu de les faire reculer." }
+                { "ton": "Voix douce et chantante, débit lent, ton d'accueil, comme une annonce de bienvenue.", "registre": "pose", "juste": false, "explication": "Trop douce : le quai l'entend comme une information de plus, et personne ne bouge." },
+                { "ton": "Voix forte, ferme et nette, débit soutenu, chaque mot détaché, appui sur « Attention » et sur « Éloignez-vous ».", "registre": "vif", "juste": true, "explication": "Une consigne de sécurité se dit fort et net : on obéit à « Éloignez-vous » sans y réfléchir." },
+                { "ton": "Voix qui crie, paniquée, qui monte dans les aigus et se casse sur la fin.", "registre": "vif", "juste": false, "explication": "La panique fige les gens au lieu de les faire reculer." }
               ]
             }
           ],
@@ -580,9 +580,9 @@
               "phrase": "Votre train est supprimé, je suis désolée. Le prochain part à 19 h 05, et votre billet reste valable.",
               "question": "Laquelle montre que tu es de son côté ?",
               "versions": [
-                { "ton": "Voix neutre et administrative, débit régulier, aucune chaleur, comme on lit un formulaire.", "juste": false, "explication": "Le ton de formulaire dit au voyageur qu'il est un dossier de plus." },
-                { "ton": "Voix plaintive, soupirs, débit traînant, appui insistant sur « désolée », comme si la peine était la sienne.", "juste": false, "explication": "Trop d'excuses : c'est le voyageur qui finit par consoler l'agent." },
-                { "ton": "Voix chaleureuse et directe, débit calme, courte pause après « désolée », énergie qui remonte sur « Le prochain part ».", "juste": true, "explication": "L'excuse est sincère et courte, puis la voix remonte vers la solution, et le voyageur suit." }
+                { "ton": "Voix neutre et administrative, débit régulier, aucune chaleur, comme on lit un formulaire.", "registre": "plat", "juste": false, "explication": "Le ton de formulaire dit au voyageur qu'il est un dossier de plus." },
+                { "ton": "Voix plaintive, soupirs, débit traînant, appui insistant sur « désolée », comme si la peine était la sienne.", "registre": "vif", "juste": false, "explication": "Trop d'excuses : c'est le voyageur qui finit par consoler l'agent." },
+                { "ton": "Voix chaleureuse et directe, débit calme, courte pause après « désolée », énergie qui remonte sur « Le prochain part ».", "registre": "pose", "juste": true, "explication": "L'excuse est sincère et courte, puis la voix remonte vers la solution, et le voyageur suit." }
               ]
             },
             {
@@ -590,9 +590,9 @@
               "phrase": "Voici votre nouveau billet. Voie 6, départ 19 h 05, voiture 12.",
               "question": "Laquelle l'aide à retenir les trois informations ?",
               "versions": [
-                { "ton": "Débit lent, voix claire, une pause nette après « Voie 6 » et après « départ 19 h 05 ».", "juste": true, "explication": "Trois informations, trois pauses : chacune a le temps de rester." },
-                { "ton": "Débit rapide, les trois informations enchaînées d'un seul souffle, voix pressée.", "juste": false, "explication": "D'un seul souffle, les chiffres se mélangent et le voyageur repart avec le mauvais." },
-                { "ton": "Voix chuchotée, très basse, presque confidentielle.", "juste": false, "explication": "Chuchotés dans un hall bruyant, les chiffres se perdent." }
+                { "ton": "Débit lent, voix claire, une pause nette après « Voie 6 » et après « départ 19 h 05 ».", "registre": "pose", "juste": true, "explication": "Trois informations, trois pauses : chacune a le temps de rester." },
+                { "ton": "Débit rapide, voix pressée et agitée, les trois informations enchaînées d'un seul souffle.", "registre": "vif", "juste": false, "explication": "D'un seul souffle, les chiffres se mélangent et le voyageur repart avec le mauvais." },
+                { "ton": "Voix chuchotée, très basse, presque confidentielle.", "registre": "plat", "juste": false, "explication": "Chuchotés dans un hall bruyant, les chiffres se perdent." }
               ]
             }
           ],
@@ -628,9 +628,9 @@
               "phrase": "Tu as perdu ta maman ? On va l'appeler ensemble au micro, et tu restes avec moi.",
               "question": "Laquelle rassure Noé ?",
               "versions": [
-                { "ton": "Voix aiguë et surexcitée, débit rapide, ton de jeu forcé.", "juste": false, "explication": "L'excitation forcée sonne faux : l'enfant ne sait plus s'il doit rire ou pleurer." },
-                { "ton": "Voix basse et douce, débit lent, sourire dans la voix, courte pause après la question.", "juste": true, "explication": "Un enfant qui pleure se calme sur une voix lente et basse, qui lui laisse le temps de répondre." },
-                { "ton": "Voix sèche et pressée, débit rapide, ton d'agent débordé.", "juste": false, "explication": "La hâte s'entend : l'enfant croit qu'il dérange et pleure plus fort." }
+                { "ton": "Voix aiguë et surexcitée, débit rapide, ton de jeu forcé.", "registre": "vif", "juste": false, "explication": "L'excitation forcée sonne faux : l'enfant ne sait plus s'il doit rire ou pleurer." },
+                { "ton": "Voix basse et douce, débit lent, sourire dans la voix, courte pause après la question.", "registre": "pose", "juste": true, "explication": "Un enfant qui pleure se calme sur une voix lente et basse, qui lui laisse le temps de répondre." },
+                { "ton": "Voix sèche et pressée, débit rapide, ton d'agent débordé.", "registre": "plat", "juste": false, "explication": "La hâte s'entend : l'enfant croit qu'il dérange et pleure plus fort." }
               ]
             },
             {
@@ -638,9 +638,9 @@
               "phrase": "Le petit Noé attend sa maman à l'accueil, dans le hall principal.",
               "question": "Laquelle fait venir sa mère au plus vite ?",
               "versions": [
-                { "ton": "Voix alarmée, débit précipité, ton d'urgence grave.", "juste": false, "explication": "Le ton d'alerte affole la mère et tout le hall, pour un enfant déjà en sécurité." },
-                { "ton": "Voix chantante et détachée, comme une annonce publicitaire.", "juste": false, "explication": "Dite comme une publicité, l'annonce se perd dans le bruit du hall." },
-                { "ton": "Voix claire et posée, débit lent, appui sur « Noé » et sur « à l'accueil ».", "juste": true, "explication": "Le prénom et le lieu, dits lentement : la mère comprend du premier coup où aller." }
+                { "ton": "Voix alarmée, débit précipité, ton d'urgence grave.", "registre": "vif", "juste": false, "explication": "Le ton d'alerte affole la mère et tout le hall, pour un enfant déjà en sécurité." },
+                { "ton": "Voix chantante et détachée, comme une annonce publicitaire.", "registre": "vif", "juste": false, "explication": "Dite comme une publicité, l'annonce se perd dans le bruit du hall." },
+                { "ton": "Voix claire et posée, débit lent, appui sur « Noé » et sur « à l'accueil ».", "registre": "pose", "juste": true, "explication": "Le prénom et le lieu, dits lentement : la mère comprend du premier coup où aller." }
               ]
             }
           ],
@@ -675,9 +675,9 @@
               "phrase": "Demain sera une grosse journée. Chacun connaît son poste, et on se parle à la radio dès qu'un quai déborde.",
               "question": "Laquelle donne confiance à l'équipe ?",
               "versions": [
-                { "ton": "Voix hésitante, débit irrégulier, petites pauses de doute, fins de phrase qui retombent.", "juste": false, "explication": "Si la cheffe doute, l'équipe doute : les fins qui retombent sonnent comme des questions." },
-                { "ton": "Voix sèche et menaçante, débit rapide, ton de reproche.", "juste": false, "explication": "Le reproche met l'équipe sur la défensive avant même que la journée commence." },
-                { "ton": "Voix énergique et confiante, débit moyen, sourire dans la voix, appui sur « Chacun connaît son poste ».", "juste": true, "explication": "Une énergie calme dit à l'équipe qu'elle est prête, et donne envie d'y aller." }
+                { "ton": "Voix hésitante, débit irrégulier, petites pauses de doute, fins de phrase qui retombent.", "registre": "plat", "juste": false, "explication": "Si la cheffe doute, l'équipe doute : les fins qui retombent sonnent comme des questions." },
+                { "ton": "Voix sèche et menaçante, débit rapide, ton de reproche.", "registre": "vif", "juste": false, "explication": "Le reproche met l'équipe sur la défensive avant même que la journée commence." },
+                { "ton": "Voix énergique et confiante, débit moyen, sourire dans la voix, appui sur « Chacun connaît son poste ».", "registre": "vif", "juste": true, "explication": "Une énergie calme dit à l'équipe qu'elle est prête, et donne envie d'y aller." }
               ]
             }
           ],

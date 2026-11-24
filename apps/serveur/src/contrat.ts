@@ -7,6 +7,9 @@ import { mesurer as mesurerMoteur } from '@leq/moteur'
 
 export type { Mesures, RegleCritere, Transcription }
 
+/** The pitch statistics of a track: how a spoken line of La Ville is checked (ville/registres.ts). */
+export { mesurerHauteur } from '@leq/moteur'
+
 /** Pitch and intensity tracks on one common time grid (`pas_s`), null where unvoiced or undefined. */
 export interface PisteProsodie {
   pas_s: number

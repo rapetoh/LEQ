@@ -471,6 +471,9 @@ function Contenu({ etape: e, nom }: { etape: EtapeScene; nom: (cle: string) => s
                   <li key={k} className={styles.element}>
                     <div className={styles.elementEntete}>
                       <span className={styles.replique}>{version.ton}</span>
+                      {version.registre ? (
+                        <span className={styles.badge}>{c.registres[version.registre]}</span>
+                      ) : null}
                       {version.juste ? (
                         <span className={`${styles.badge} ${styles.juste}`}>{c.juste}</span>
                       ) : null}

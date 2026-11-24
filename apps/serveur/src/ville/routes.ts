@@ -7,9 +7,11 @@ import {
   CibleSchema,
   estParlee,
   MecaniqueSchema,
+  RegistreTonSchema,
   ScenarioSchema,
   type Cible,
   type Rang,
+  type RegistreTon,
   type Scenario,
 } from '@leq/domaine'
 import type { SupabaseClient } from '@supabase/supabase-js'
@@ -20,6 +22,7 @@ import type { Executeur } from '../db.js'
 import type { ConfigOpenAI } from '../openai/client.js'
 import { jugerPhrase, repliquer, tourDebat, verdictDebat } from './modele.js'
 import { ecrireRendezVous } from './rendezVous.js'
+import type { MesureTon, MesureurTon } from './registres.js'
 import { ecrireRetour, redacteurOpenAI, RetourVide, type RedacteurRetour } from './retour.js'
 import { synthetiser, voixDe } from './voix.js'
 
@@ -30,6 +33,38 @@ export interface DependancesVille {
   supabase: SupabaseClient
   /** Writes the retour of a scene; the OpenAI model by default, a fake one in tests. */
   retour?: RedacteurRetour
+  /**
+   * Measures a take of « Le ton juste » against its register (ffmpeg and Praat); without it a
+   * tone is said once, unchecked.
+   */
+  mesurerTon?: MesureurTon
+  /** Told how each new take of a tone measured. */
+  journalTon?: (p: {
+    registre: RegistreTon
+    mesure: MesureTon | null
+    essais: number
+    atteint: boolean
+  }) => void
+}
+
+/**
+ * The register of a tone, read from the scenarios that use it: a phone built before registers
+ * existed sends the tone alone, and its takes are checked all the same.
+ */
+async function registreDuTon(db: Executeur, ton: string): Promise<RegistreTon | undefined> {
+  const r = await db.query<{ registre: string | null }>(
+    `select v->>'registre' as registre
+       from public.scenarios s
+            cross join lateral jsonb_array_elements(s.contenu->'etapes') e
+            cross join lateral jsonb_array_elements(e->'manches') m
+            cross join lateral jsonb_array_elements(m->'versions') v
+      where s.actif and e->>'mecanique' = 'ecouter_ton'
+        and v->>'ton' = $1 and v->>'registre' is not null
+      limit 1`,
+    [ton],
+  )
+  const lu = RegistreTonSchema.safeParse(r.rows[0]?.registre)
+  return lu.success ? lu.data : undefined
 }
 
 /**
@@ -145,6 +180,8 @@ const CorpsVoix = z.object({
   texte: z.string().min(1).max(400),
   /** How to say it, for « Le ton juste »: an instruction to the voice. */
   ton: z.string().max(300).optional(),
+  /** The register that take is measured against; read from the scenarios when absent. */
+  registre: RegistreTonSchema.optional(),
 })
 const CorpsDire = z.object({ personnage: z.string().max(60), texte: z.string().min(1).max(1200) })
 const CorpsRendezVous = z.object({ description: z.string().min(20).max(800) })
@@ -334,7 +371,15 @@ export function routesVille(app: Hono, d: DependancesVille): void {
     if (!corps.success) return c.json({ ok: false, erreur: 'requete' }, 400)
     const p = await lirePersonnage(d.db, corps.data.personnage)
     if (!p) return c.json({ ok: false, erreur: 'introuvable' }, 404)
-    const url = await voixDe(d.openai, d.supabase, p.voix, corps.data.texte, corps.data.ton)
+    const { texte, ton } = corps.data
+    const registre = ton
+      ? (corps.data.registre ?? (await registreDuTon(d.db, ton).catch(() => undefined)))
+      : undefined
+    const url = await voixDe(d.openai, d.supabase, p.voix, texte, ton, {
+      registre,
+      mesurer: d.mesurerTon,
+      ...(d.journalTon ? { surPrise: d.journalTon } : {}),
+    })
     return c.json({ ok: true, url })
   })
 

@@ -377,7 +377,12 @@ describe('the silent mechanics of 2026-11-05', () => {
   })
 
   it('asks for exactly one right tone', () => {
-    const version = (juste: boolean) => ({ ton: 'Voix posée.', juste, explication: 'Rassure.' })
+    const version = (juste: boolean) => ({
+      ton: juste ? 'Voix posée.' : 'Voix criée.',
+      registre: juste ? 'pose' : 'vif',
+      juste,
+      explication: 'Rassure.',
+    })
     expect(
       contrat({
         mecanique: 'ecouter_ton',
@@ -387,11 +392,38 @@ describe('the silent mechanics of 2026-11-05', () => {
             par: 'mamadou',
             phrase: 'Le train aura du retard.',
             question: 'Laquelle rassure le quai ?',
-            versions: [version(true), version(true)],
+            versions: [version(true), { ...version(true), registre: 'vif' }],
           },
         ],
       }),
     ).toEqual(['etapes.1.manches.0.versions : exactement une version juste'])
+  })
+
+  it('asks a register on every tone, and two of them at least in a round', () => {
+    const etape = (registres: Array<string | undefined>) => ({
+      mecanique: 'ecouter_ton',
+      consigne: 'Choisis le ton qui rassure.',
+      manches: [
+        {
+          par: 'mamadou',
+          phrase: 'Le train aura du retard.',
+          question: 'Laquelle rassure le quai ?',
+          versions: registres.map((registre, k) => ({
+            ton: `Voix ${k}.`,
+            ...(registre ? { registre } : {}),
+            juste: k === 0,
+            explication: 'Rassure.',
+          })),
+        },
+      ],
+    })
+    expect(contrat(etape(['pose', 'vif', 'plat']))).toEqual([])
+    expect(contrat(etape(['pose', undefined]))).toEqual([
+      'etapes.1.manches.0.versions.1.registre : vif, pose ou plat',
+    ])
+    expect(contrat(etape(['vif', 'vif']))).toEqual([
+      'etapes.1.manches.0.versions : au moins deux registres différents',
+    ])
   })
 
   it('never lets the reading change a face, a gesture or a box', async () => {

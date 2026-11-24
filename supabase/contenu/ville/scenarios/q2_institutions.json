@@ -2278,16 +2278,19 @@
               "versions": [
                 {
                   "ton": "Voix grave et posée, débit lent. Une pause d'une seconde avant « Nous allons nous battre », dit avec fermeté et chaleur, sans hausser le ton.",
+                  "registre": "pose",
                   "juste": true,
                   "explication": "Le calme ferme dit aux parents que le maire tient la situation. La pause donne son poids à l'engagement."
                 },
                 {
                   "ton": "Voix forte et indignée, débit rapide, colère contre l'État qui monte jusqu'à crier « nous battre ».",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "La colère fait applaudir une minute, puis inquiète : les parents veulent quelqu'un qui garde la tête froide."
                 },
                 {
                   "ton": "Voix neutre et monocorde, débit rapide et régulier, comme la lecture d'un compte rendu, sans aucune pause.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "Lue comme un procès-verbal, la promesse de se battre ne convainc personne."
                 }
@@ -2300,16 +2303,19 @@
               "versions": [
                 {
                   "ton": "Voix basse et fatiguée, débit traînant, la fin de chaque phrase avalée.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "Une invitation dite sans envie ne donne envie à personne, et l'heure se perd dans la fin avalée."
                 },
                 {
                   "ton": "Voix claire et énergique, débit modéré, sourire dans la voix. Une courte pause avant « jeudi à 18 heures », bien détaché.",
+                  "registre": "vif",
                   "juste": true,
                   "explication": "L'énergie donne envie de venir, et la pause fait retenir le jour et l'heure."
                 },
                 {
                   "ton": "Voix très rapide et enjouée, comme une publicité à la radio, sans aucune pause.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "Le ton publicitaire sonne faux après une mauvaise nouvelle, et le débit fait rater l'heure."
                 }
@@ -2356,16 +2362,19 @@
               "versions": [
                 {
                   "ton": "Voix très rapide et enjouée, débit de centre d'appels, phrases enchaînées sans respirer.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "Au rythme d'un centre d'appels, la question arrive avant que la première phrase soit comprise."
                 },
                 {
                   "ton": "Voix inquiète, presque alarmée, débit précipité, insistance tendue sur « très chaud ».",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "L'inquiétude se transmet : la personne retient le danger et oublie la question."
                 },
                 {
                   "ton": "Voix chaleureuse et posée, débit lent, articulation nette, un peu plus forte que d'habitude. Une courte pause après chaque phrase.",
+                  "registre": "pose",
                   "juste": true,
                   "explication": "Lentement, distinctement et un peu plus fort : au téléphone, une oreille de 85 ans suit sans faire répéter."
                 }
@@ -2378,16 +2387,19 @@
               "versions": [
                 {
                   "ton": "Voix calme et ferme, débit lent, une pause avant « appelez le 15 », le numéro bien détaché. Ton chaleureux sur la deuxième phrase.",
+                  "registre": "pose",
                   "juste": true,
                   "explication": "La pause et le numéro détaché font retenir le 15. Le rappel promis pour demain rassure."
                 },
                 {
                   "ton": "Voix murmurée et douce, comme pour ne pas déranger, volume faible.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "Une consigne de santé murmurée se perd au téléphone. Elle doit s'entendre nettement."
                 },
                 {
                   "ton": "Voix dramatique, chaque mot martelé, ton de danger imminent.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "Dramatiser fait peur sans aider : la personne retient l'alarme, et le numéro se perd."
                 }
@@ -2458,16 +2470,19 @@
               "versions": [
                 {
                   "ton": "Voix sarcastique, petit rire au début, ton moqueur sur « Madame Roux ».",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "La moquerie fait rire tes soutiens et braque tous les autres. Le chiffre passe au second plan."
                 },
                 {
                   "ton": "Voix nerveuse, débit précipité, qui monte dans les aigus, sur la défensive.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "Sur la défensive, même un bon chiffre sonne comme une excuse."
                 },
                 {
                   "ton": "Voix calme et ferme, débit posé, aucune agressivité. Une pause avant « 12 % ». La dernière phrase dite simplement, sans insister.",
+                  "registre": "pose",
                   "juste": true,
                   "explication": "Le calme et le chiffre bien posé font le travail. La salle croit la personne qui ne s'énerve pas."
                 }
@@ -2480,16 +2495,19 @@
               "versions": [
                 {
                   "ton": "Voix posée, forte sans crier, débit lent et régulier. Ton ferme et courtois, une pause après « Chacun aura la parole ».",
+                  "registre": "pose",
                   "juste": true,
                   "explication": "Fort sans crier, lent et précis : la salle entend qu'on la tient, et qu'on la respecte."
                 },
                 {
                   "ton": "Voix qui crie par-dessus le bruit, débit haché, agacement très audible.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "Crier par-dessus une salle bruyante ajoute du bruit. Le calme revient quand la voix descend."
                 },
                 {
                   "ton": "Voix hésitante et faible, ton d'excuse, la fin des phrases en suspens.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "Une demande de calme dite comme une excuse ne sera pas suivie."
                 }
@@ -2502,16 +2520,19 @@
               "versions": [
                 {
                   "ton": "Voix mielleuse et condescendante, très lente, comme on parle à un enfant.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "Parler à un adulte comme à un enfant le vexe, même pour lui donner une bonne nouvelle."
                 },
                 {
                   "ton": "Voix chaleureuse et lente, ton direct, sans sourire forcé. Une courte pause avant la deuxième phrase, dite clairement.",
+                  "registre": "pose",
                   "juste": true,
                   "explication": "La chaleur lui montre qu'il a été entendu, et la deuxième phrase, claire, lui donne la réponse."
                 },
                 {
-                  "ton": "Voix pressée, débit rapide, une pointe d'impatience, comme pour passer à la question suivante.",
+                  "ton": "Voix pressée et plate, débit rapide, une pointe d'impatience, comme pour passer à la question suivante.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "L'impatience dit à l'habitant qu'il dérange. Il n'entend plus la réponse."
                 }
@@ -2570,16 +2591,19 @@
               "versions": [
                 {
                   "ton": "Voix solennelle et lente, ton de cérémonie officielle, chaque mot appuyé.",
+                  "registre": "pose",
                   "juste": false,
                   "explication": "Une fête annoncée comme une cérémonie sonne comme une obligation."
                 },
                 {
                   "ton": "Voix plate et monocorde, lue sans intonation, débit régulier.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "Sans intonation, l'annonce passe inaperçue entre deux chansons."
                 },
                 {
                   "ton": "Voix enjouée et chaleureuse, sourire dans la voix, débit vif avec du rebond. Une petite pause avant « Apportez un plat ».",
+                  "registre": "vif",
                   "juste": true,
                   "explication": "Le sourire s'entend et donne envie. La pause met en avant la seule chose à faire : apporter un plat."
                 }
@@ -2591,17 +2615,20 @@
               "question": "Laquelle trouvera des bénévoles ?",
               "versions": [
                 {
-                  "ton": "Voix plaintive, avec des soupirs, ton de reproche, comme si personne n'aidait jamais.",
+                  "ton": "Voix plaintive et lente, avec des soupirs, ton de reproche, comme si personne n'aidait jamais.",
+                  "registre": "pose",
                   "juste": false,
                   "explication": "La culpabilité fait fuir. On s'engage pour une fête, rarement pour faire taire un reproche."
                 },
                 {
                   "ton": "Voix directe et énergique, débit franc, une pause avant « Qui est partant ? », la question lancée avec le sourire.",
+                  "registre": "vif",
                   "juste": true,
                   "explication": "Une demande directe et joyeuse donne envie de dire oui. La pause laisse la question arriver."
                 },
                 {
                   "ton": "Voix timide et hésitante, débit lent, la question finale presque inaudible.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "Une demande qu'on n'ose pas faire ne reçoit pas de réponse."
                 }
@@ -2648,16 +2675,19 @@
               "versions": [
                 {
                   "ton": "Voix enjouée, débit rapide, ton d'annonce de fête.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "Un ton de fête sur un décès choque, même pour un homme aimé de tous."
                 },
                 {
                   "ton": "Voix grave et chaleureuse, débit lent, une pause après « dimanche ». Un léger sourire sur « réveillé la place ».",
+                  "registre": "pose",
                   "juste": true,
                   "explication": "La gravité respecte le deuil, le sourire sur le souvenir dit qui il était. Ensemble, ils sonnent juste."
                 },
                 {
                   "ton": "Voix tremblante et larmoyante, sanglots retenus, débit très lent.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "Le maire parle au nom de toute la place. S'il s'effondre, l'hommage devient son chagrin à lui."
                 }
@@ -2670,16 +2700,19 @@
               "versions": [
                 {
                   "ton": "Voix emphatique et théâtrale, chaque mot appuyé, montée lyrique.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "L'emphase attire l'attention sur l'orateur. Devant le monument, elle sonne comme un spectacle."
                 },
                 {
                   "ton": "Voix rapide et neutre, débit de lecture administrative, sans aucune pause.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "Lue à la hâte, la date devient une formalité, et la cérémonie avec elle."
                 },
                 {
                   "ton": "Voix posée et solennelle, débit lent et régulier, une longue pause avant « La guerre était finie ».",
+                  "registre": "pose",
                   "juste": true,
                   "explication": "La lenteur et la pause laissent le silence parler. C'est ce que la place attend devant le monument."
                 }
@@ -2900,16 +2933,19 @@
               "versions": [
                 {
                   "ton": "Voix de matinale très enjouée, débit rapide, énergie haute, comme pour lancer un jeu.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "L'entrain habituel de la matinale, sur un décès, choque les auditeurs."
                 },
                 {
                   "ton": "Voix basse et chaleureuse, débit lent, une pause après « cette nuit ». De la douceur sur « fait danser ».",
+                  "registre": "pose",
                   "juste": true,
                   "explication": "La lenteur annonce la nouvelle, la chaleur dit l'affection de toute une région."
                 },
                 {
                   "ton": "Voix brisée, sanglots dans la gorge, débit très lent, longues hésitations.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "Une émotion trop forte prend toute la place. Les auditeurs entendent le chagrin d'Anouk et retiennent mal la nouvelle."
                 }
@@ -2922,16 +2958,19 @@
               "versions": [
                 {
                   "ton": "Voix soudain très enjouée, énergie de jingle, sourire forcé.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "Passer d'un coup à l'enthousiasme efface l'hommage qui vient de passer."
                 },
                 {
-                  "ton": "Voix encore en deuil, très lente et basse, comme si l'hommage continuait.",
+                  "ton": "Voix grave et endeuillée, très lente et basse, sans relief, comme pendant un hommage.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "Rester dans le deuil sur l'heure et la météo plombe toute la matinale."
                 },
                 {
-                  "ton": "Voix posée, un peu plus claire que pendant l'hommage, débit normal, une douceur qui remonte peu à peu.",
+                  "ton": "Voix posée et claire, débit normal, une douceur qui remonte peu à peu, sans aucun effet.",
+                  "registre": "pose",
                   "juste": true,
                   "explication": "Après une triste nouvelle, la voix remonte doucement. L'antenne reprend sans brusquer personne."
                 }
@@ -2982,16 +3021,19 @@
               "versions": [
                 {
                   "ton": "Voix calme et ferme, débit posé, articulation nette, une pause avant « ne prenez pas la route ».",
+                  "registre": "pose",
                   "juste": true,
                   "explication": "Le calme ferme donne la consigne sans affoler, et la pause la fait entendre comme une consigne."
                 },
                 {
                   "ton": "Voix affolée, débit très rapide, qui monte dans les aigus, ton de catastrophe.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "La panique se transmet. Un auditeur affolé retient le danger et oublie la consigne."
                 },
                 {
                   "ton": "Voix détendue et souriante, ton léger de chronique, petit rire au début.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "Dite avec légèreté, l'alerte ne sonne plus comme une alerte. Certains prendront la route quand même."
                 }
@@ -3003,17 +3045,20 @@
               "question": "Laquelle fait retenir le numéro ?",
               "versions": [
                 {
-                  "ton": "Voix rapide, phrase enchaînée d'un trait, le numéro avalé à la fin.",
+                  "ton": "Voix rapide et agitée, phrase enchaînée d'un trait, le numéro avalé à la fin.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "Avalé en fin de phrase, le numéro est perdu pour ceux qui en auraient besoin."
                 },
                 {
                   "ton": "Voix murmurée, très douce, presque confidentielle.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "Une consigne de secours murmurée se perd dans le bruit d'une cuisine ou d'une voiture."
                 },
                 {
                   "ton": "Voix lente et très claire, une pause avant « appelez le 112 », chaque chiffre détaché : un, un, deux.",
+                  "registre": "pose",
                   "juste": true,
                   "explication": "Détaché et précédé d'une pause, le numéro se retient du premier coup."
                 }
@@ -3060,16 +3105,19 @@
               "versions": [
                 {
                   "ton": "Voix de matinale très énergique, volume fort, rythme de jingle.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "L'énergie du matin, à minuit, agresse l'oreille de ceux qui veillent."
                 },
                 {
                   "ton": "Voix douce et proche, débit lent, volume bas, comme quelqu'un assis à côté. Un léger sourire.",
+                  "registre": "pose",
                   "juste": true,
                   "explication": "La nuit, la radio parle à une personne seule. Une voix proche et douce lui tient compagnie."
                 },
                 {
                   "ton": "Voix fatiguée et traînante, bâillement étouffé, ton d'ennui.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "Une voix qui s'ennuie donne envie de changer de station."
                 }
@@ -3082,16 +3130,19 @@
               "versions": [
                 {
                   "ton": "Voix ironique, léger rire moqueur sur « toute l'équipe ».",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "L'ironie blesse celle qui a écrit, et toute l'équipe qui écoute depuis la maternité."
                 },
                 {
                   "ton": "Voix robotique et neutre, chaque mot au même niveau, comme la lecture d'une liste.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "Lu comme une liste, le message perd la chaleur pour laquelle Lucie l'a envoyé."
                 },
                 {
                   "ton": "Voix chaleureuse et souriante, naturelle, débit tranquille, une pause avant « Elle embrasse ».",
+                  "registre": "pose",
                   "juste": true,
                   "explication": "Lu avec le sourire, le message arrive comme s'il venait d'une amie, ce que Lucie espérait en l'envoyant."
                 }
@@ -3142,16 +3193,19 @@
               "versions": [
                 {
                   "ton": "Voix neutre et plate, comme pour lire les cours de la Bourse.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "Dit sans émotion, un exploit devient un score de plus."
                 },
                 {
                   "ton": "Voix qui crie d'un bout à l'autre, débit si rapide que le score se perd.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "Crier tout du long écrase le moment fort, et le score devient inaudible."
                 },
                 {
                   "ton": "Voix énergique et joyeuse, débit vif qui accélère, une pause avant « dans la dernière seconde », dit avec éclat.",
+                  "registre": "vif",
                   "juste": true,
                   "explication": "L'énergie fait vivre le match, et la pause garde le meilleur pour la fin."
                 }
@@ -3164,16 +3218,19 @@
               "versions": [
                 {
                   "ton": "Voix sobre et posée, débit modéré, une légère tristesse, sans dramatiser.",
+                  "registre": "pose",
                   "juste": true,
                   "explication": "La sobriété respecte la déception des supporters, sans en rajouter."
                 },
                 {
-                  "ton": "Voix enjouée et souriante, le même ton que pour la victoire du basket.",
+                  "ton": "Voix enjouée et souriante, débit vif, énergie de bonne nouvelle, comme pour annoncer une victoire.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "Un sourire sur une relégation sonne comme une moquerie pour les supporters."
                 },
                 {
-                  "ton": "Voix moqueuse, petit rire sur « depuis 1998 ».",
+                  "ton": "Voix moqueuse et légère, débit vif, petit rire sur « depuis 1998 ».",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "Se moquer d'un club local à l'antenne, c'est se moquer d'une partie de ses auditeurs."
                 }
@@ -3224,16 +3281,19 @@
               "versions": [
                 {
                   "ton": "Voix douce et curieuse, débit lent, sourire dans la voix, intérêt sincère.",
+                  "registre": "pose",
                   "juste": true,
                   "explication": "Une curiosité sincère et douce met en confiance : Jade sent qu'on veut vraiment l'entendre."
                 },
                 {
-                  "ton": "Voix pressante et rapide, ton d'interrogatoire.",
+                  "ton": "Voix pressante, sèche et monocorde, débit rapide, ton d'interrogatoire.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "Pressée, une invitée timide se referme et répond par un mot."
                 },
                 {
                   "ton": "Voix sucrée et exagérée, comme pour parler à une petite fille.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "À 15 ans, ce ton vexe. Jade se sentira prise de haut avant même de répondre."
                 }
@@ -3246,16 +3306,19 @@
               "versions": [
                 {
                   "ton": "Voix agressive, débit haché, ton accusateur, volume qui monte.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "L'agressivité offre une sortie à l'élu : il se plaint du ton et oublie la question."
                 },
                 {
                   "ton": "Voix hésitante, ton d'excuse, la question finale presque murmurée.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "Une relance qui s'excuse invite l'élu à esquiver une deuxième fois."
                 },
                 {
                   "ton": "Voix polie et ferme, débit lent et calme, une pause avant « oui ou non ».",
+                  "registre": "pose",
                   "juste": true,
                   "explication": "Ferme et calme, la relance ne lui laisse ni échappatoire ni prétexte pour se vexer."
                 }

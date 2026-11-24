@@ -37,10 +37,12 @@ function oeil(peau) {
   a(reflet, 0.012, 0.018, 0.016)
   reflet.castShadow = false
   const g = groupe(blanc, reflet)
-  // The eyelid: a skin-coloured cap that comes down when the character blinks.
+  // The eyelid: a skin-coloured cap over the eye, its dome outwards (turned inwards, as it was
+  // until 2026-11-24, it was never drawn: no blink, no bored eyes). Centred, it closes the eye;
+  // raised, it leaves the lower part open.
   const paupiere = maille(new THREE.SphereGeometry(1, seg(24), seg(12, 4), 0, Math.PI * 2, 0, Math.PI / 2), mat(peau))
   paupiere.scale.set(0.046, 0.066, 0.024)
-  paupiere.rotation.x = -Math.PI / 2
+  paupiere.rotation.x = Math.PI / 2
   paupiere.visible = false
   g.add(paupiere)
   const arc = maille(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(
@@ -53,14 +55,15 @@ function oeil(peau) {
   return g
 }
 
-function bouche(couleurLevres) {
+function bouche(couleurLevres, trait = 1) {
   const g = new THREE.Group()
+  const l = 0.045 * (1 + (trait - 1) * 0.4)
   const courbe = new THREE.QuadraticBezierCurve3(
-    new THREE.Vector3(-0.045, 0.012, 0),
+    new THREE.Vector3(-l, 0.012, 0),
     new THREE.Vector3(0, -0.022, 0.004),
-    new THREE.Vector3(0.045, 0.012, 0),
+    new THREE.Vector3(l, 0.012, 0),
   )
-  const sourire = maille(new THREE.TubeGeometry(courbe, seg(20), 0.0085, seg(8, 4)), mat(couleurLevres, { roughness: 0.5 }))
+  const sourire = maille(new THREE.TubeGeometry(courbe, seg(20), 0.0085 * trait, seg(8, 4)), mat(couleurLevres, { roughness: 0.5 }))
   sourire.castShadow = false
   const ouverte = maille(new THREE.SphereGeometry(1, seg(24), seg(16, 4)), mat('#5b1a26', { roughness: 0.5 }))
   ouverte.scale.set(0.046, 0.036, 0.016)
@@ -226,8 +229,11 @@ function coiffure(style, couleur) {
 /**
  * options: peau, cheveux { style, couleur }, tenue ('pull' | 'chemise' | 'robe' | 'tablier' | 'tailleur'),
  * haut, bas, chaussures, sourcils ('doux' | 'malin' | 'severe'), lunettes, barbe
+ * `accent`: how strongly the face shows a feeling, 1 for everyone; a listener read from across a
+ * room (« Lis la salle ») gets 1.5: thicker brows and mouth, every movement of the face wider.
  */
-export function personnage(o = {}) {
+export function personnage(o = {}, { accent = 1 } = {}) {
+  const trait = 1 + (accent - 1) * 0.8
   const peau = o.peau ?? PEAUX[1]
   const haut = o.haut ?? '#114DA8'
   const bas = o.bas ?? '#2b3550'
@@ -370,7 +376,7 @@ export function personnage(o = {}) {
   })
   const couleurSourcil = o.cheveux?.couleur ?? CHEVEUX.brun
   const sourcils = [-1, 1].map((cote) => {
-    const s = boite(0.075, 0.019, 0.02, 0.009, couleurSourcil)
+    const s = boite(0.075 * (1 + (trait - 1) * 0.3), 0.019 * trait, 0.02, 0.009 * trait, couleurSourcil)
     poser(s, cote * 0.105, 0.065, 0.004)
     s.userData.base = s.quaternion.clone()
     const forme = o.sourcils ?? 'doux'
@@ -384,6 +390,7 @@ export function personnage(o = {}) {
     s.rotateZ(rz)
     s.position.y += dy
     s.userData.rz = rz
+    s.userData.y = s.position.y
     tete.add(s)
     return s
   })
@@ -396,7 +403,7 @@ export function personnage(o = {}) {
     joue.castShadow = false
     tete.add(joue)
   }
-  const b = bouche(o.levres ?? '#7a3b33')
+  const b = bouche(o.levres ?? '#7a3b33', trait)
   poser(b, 0, -0.145, 0.004)
   tete.add(b)
   if (o.barbe) {
@@ -417,6 +424,21 @@ export function personnage(o = {}) {
   }
   tete.add(coiffure(o.cheveux?.style ?? 'court', o.cheveux?.couleur ?? CHEVEUX.brun))
   corps.add(tete)
+
+  /** The face shown now: a blink closes the eyes and gives back this face's eyelids after. */
+  let visage = 'neutre'
+  /** Where a bored eyelid rests, half over the eye; lower on a listener read from afar. */
+  const paupiereEnnui = 0.04 - (accent - 1) * 0.02
+  const paupieres = (ferme) => {
+    for (const y of yeux) {
+      const p = y.userData.paupiere
+      const ennui = visage === 'ennui'
+      p.visible = ferme || ennui
+      p.position.y = ferme ? 0 : ennui ? paupiereEnnui : 0
+    }
+  }
+  /** A phone held in both hands, its screen lit (« tête baissée »), built the first time. */
+  let telephone = null
 
   racine.userData = {
     corps,
@@ -447,35 +469,66 @@ export function personnage(o = {}) {
       b.userData.ouverte.visible = ouvert
     },
     cligner(ferme) {
-      for (const y of yeux) y.userData.paupiere.visible = ferme
+      paupieres(ferme)
     },
-    /** neutre, joie, doute, ennui, colere: what the face shows. */
+    /** neutre, joie, doute, ennui, colere: what the face shows, `accent` times wider. */
     expression(nom) {
+      visage = nom
+      const k = accent
       const { sourire, ouverte, rire } = b.userData
       sourire.visible = nom === 'neutre' || nom === 'ennui' || nom === 'doute' || nom === 'colere'
       ouverte.visible = false
       rire.visible = nom === 'joie'
+      rire.scale.setScalar(1 + (k - 1) * 0.3)
       for (const y of yeux) {
         const u = y.userData
         u.arc.visible = nom === 'joie'
         for (const r of u.rond) r.visible = nom !== 'joie'
-        u.paupiere.visible = nom === 'ennui'
-        u.paupiere.position.y = nom === 'ennui' ? 0.026 : 0
       }
+      paupieres(false)
       sourcils.forEach((sc, i) => {
         const cote = i === 0 ? -1 : 1
         let rz = sc.userData.rz
-        if (nom === 'doute') rz = cote * -0.3
-        if (nom === 'colere') rz = cote * 0.34
-        if (nom === 'joie') rz = cote * -0.08
-        if (nom === 'ennui') rz = cote * 0.04
+        let dy = 0
+        if (nom === 'doute') {
+          rz = cote * -0.3 * k
+          dy = 0.012 * (k - 1)
+        }
+        if (nom === 'colere') {
+          rz = cote * 0.34 * k
+          dy = -0.012 * (k - 1)
+        }
+        if (nom === 'joie') {
+          rz = cote * -0.08 * k
+          dy = 0.008 * (k - 1)
+        }
+        if (nom === 'ennui') {
+          rz = cote * 0.04 * k
+          dy = -0.008 * (k - 1)
+        }
         sc.quaternion.copy(sc.userData.base)
         sc.rotateZ(rz)
+        sc.position.y = sc.userData.y + dy
       })
-      if (nom === 'doute') sourire.scale.set(0.7, -0.6, 1)
-      else if (nom === 'colere') sourire.scale.set(0.8, -1, 1)
-      else if (nom === 'ennui') sourire.scale.set(0.8, 0.15, 1)
+      if (nom === 'doute') sourire.scale.set(0.7, -0.6 * k, 1)
+      else if (nom === 'colere') sourire.scale.set(0.8, -1 * k, 1)
+      else if (nom === 'ennui') sourire.scale.set(0.8, 0.15 - 0.3 * (k - 1), 1)
       else sourire.scale.set(1, 1, 1)
+    },
+    /** Shows or hides the phone in the hands. */
+    telephone(visible) {
+      if (visible && !telephone) {
+        telephone = new THREE.Group()
+        const coque = boite(0.12, 0.2, 0.02, 0.014, '#20263a')
+        const ecran = new THREE.Mesh(new THREE.PlaneGeometry(0.1, 0.17), new THREE.MeshBasicMaterial({ color: '#9fdcff' }))
+        ecran.position.z = 0.011
+        telephone.add(coque, ecran)
+        // Between the hands at the chest, the screen up towards the bowed face and the room.
+        a(telephone, 0, 0.4, 0.21)
+        telephone.rotation.x = -1.3
+        corps.add(telephone)
+      }
+      if (telephone) telephone.visible = visible
     },
     /** Raises one forearm, as when pleading or waving. */
     geste(cote, angle) {

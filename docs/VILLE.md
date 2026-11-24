@@ -89,8 +89,8 @@ Rebecca played at Facile on 2026-11-13 and won 6 of 19: a reading the prompter n
 quiet voice that lost the crowd while it spoke, « Réponse trop courte » on answers that made their
 point, seven seconds to read a card of 155 characters, taps one second late on every filler. The
 rule since: **Facile is won on a first try by someone who gets the gist; Expert stays as
-demanding as it was.** `ecouter_ton` and `lire_salle` are being reworked apart and keep their
-rules. Everything below is a pure function of `packages/domaine/src/villeRegles.ts`, tested on
+demanding as it was.** `ecouter_ton` and `lire_salle` were reworked apart the same day (below,
+« Le ton juste and Lis la salle »). Everything below is a pure function of `packages/domaine/src/villeRegles.ts`, tested on
 reconstructions of her plays (`villeRang.test.ts`).
 
 Two rules every game with a count shares: a step's own `max_erreurs` and `minimum` are its Moyen
@@ -98,25 +98,78 @@ and Difficile; **Facile forgives one mistake more** and asks one right answer fe
 half right; **Expert forgives one fewer** (never under zero) and asks one more (never over the
 total). `erreursAuRang`, `minimumAuRang`.
 
-| Mechanic                              | Facile                                                                                                                                                | Moyen                           | Difficile                    | Expert                                       |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- | ---------------------------- | -------------------------------------------- |
-| `repondre`                            | start within 7 s, 2 s of voice is long enough, one answer fewer                                                                                       | 6 s, 3 s                        | 5 s, 4 s (as before)         | 4 s, 4 s, one answer more                    |
-| `tenir`                               | a quiet voice holds the crowd, band from -44 dB, a pause to think free, long silence half price                                                       | band from -41 dB, smaller costs | as before                    | as before (silence and fillers cost 1.5×)    |
-| `dire`                                | 80 % of the text, 40 % off the time aimed at, a third of the pauses                                                                                   | 90 %, 30 %, half                | 95 %, 25 %, half (as before) | 95 %, 20 %, two thirds, a faster aim         |
-| `echauffer`                           | half the drills; twister at 60 % heard, last two words may be lost; held sound 70 % with 1 s breaks; steps of 1.5 dB; siren over 7 semitones          | 70 %, 85 %, 2 dB, 8             | as before                    | all drills, twister 85 %, siren 12 semitones |
-| `choisir`                             | one right pick fewer, never under half                                                                                                                | the step's own                  | the step's own               | one more                                     |
-| `juger`                               | a second try, the first wrong pick explained                                                                                                          | one try                         | one try                      | one try                                      |
-| `ordonner`, `tri`, `couper`, `pauses` | one mistake more (`couper`: at least half the superfluous pieces found; `pauses`: half the marks)                                                     | the step's own                  | the step's own               | one fewer; `pauses` to the word              |
-| `reperer`                             | a tap 0.6 s before to 2 s after the filler counts, three quarters of the fillers in extra taps                                                        | -0.4 to +1.6 s                  | -0.2 to +1.2 s (as before)   | -0.2 to +1 s, a third in extra taps          |
-| `memoire`                             | two wrong taps                                                                                                                                        | one                             | none                         | none                                         |
-| `reflexe`                             | each card gets 2.5 s and a second per 15 characters of its text, at least the step's seconds; the difficulty then shortens it (`REGLAGES_RANG.duree`) |                                 |                              |                                              |
+| Mechanic                              | Facile                                                                                                                                                | Moyen                             | Difficile                    | Expert                                       |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ---------------------------- | -------------------------------------------- |
+| `repondre`                            | start within 7 s, 2 s of voice is long enough, one answer fewer                                                                                       | 6 s, 3 s                          | 5 s, 4 s (as before)         | 4 s, 4 s, one answer more                    |
+| `tenir`                               | a quiet voice holds the crowd, band from -44 dB, a pause to think free, long silence half price                                                       | band from -41 dB, smaller costs   | as before                    | as before (silence and fillers cost 1.5×)    |
+| `dire`                                | 80 % of the text, 40 % off the time aimed at, a third of the pauses                                                                                   | 90 %, 30 %, half                  | 95 %, 25 %, half (as before) | 95 %, 20 %, two thirds, a faster aim         |
+| `echauffer`                           | half the drills; twister at 60 % heard, last two words may be lost; held sound 70 % with 1 s breaks; steps of 1.5 dB; siren over 7 semitones          | 70 %, 85 %, 2 dB, 8               | as before                    | all drills, twister 85 %, siren 12 semitones |
+| `choisir`                             | one right pick fewer, never under half                                                                                                                | the step's own                    | the step's own               | one more                                     |
+| `juger`                               | a second try, the first wrong pick explained                                                                                                          | one try                           | one try                      | one try                                      |
+| `ordonner`, `tri`, `couper`, `pauses` | one mistake more (`couper`: at least half the superfluous pieces found; `pauses`: half the marks)                                                     | the step's own                    | the step's own               | one fewer; `pauses` to the word              |
+| `reperer`                             | a tap 0.6 s before to 2 s after the filler counts, three quarters of the fillers in extra taps                                                        | -0.4 to +1.6 s                    | -0.2 to +1.2 s (as before)   | -0.2 to +1 s, a third in extra taps          |
+| `memoire`                             | two wrong taps                                                                                                                                        | one                               | none                         | none                                         |
+| `reflexe`                             | each card gets 2.5 s and a second per 15 characters of its text, at least the step's seconds; the difficulty then shortens it (`REGLAGES_RANG.duree`) |                                   |                              |                                              |
+| `ecouter_ton`                         | two versions: the right one and the one whose register is furthest from it (`versionsJouees`)                                                         | three                             | all                          | all                                          |
+| `lire_salle`                          | an icon over every face that is not neutral, from the start (`signesVisibles`)                                                                        | the icons after a first wrong tap | none                         | none                                         |
 
 `couper` also says, at Facile and Moyen, how many pieces there are to cut. A `reflexe` card keeps
 its reason on screen after a wrong answer or a timeout until the person moves on, and its right
 answer sits first or second at random for each play (it strictly alternated). The options of
 `choisir` and `juger` show in an order drawn for each play (`ordreAuHasard`): the bank wrote the
-right one first in 88 rounds of 128. Expert `reflexe` is easier than before on long cards, by
+right one first in 88 rounds of 128. So do the versions of `ecouter_ton` (right first in 20 rounds of 86) and the moves of `lire_salle` after the room is read (right first in 59 of 64), with the same
+helper and a seed per play. Expert `reflexe` is easier than before on long cards, by
 decision: four seconds for 155 characters could not be read, at any level.
+
+### « Le ton juste » and « Lis la salle » (2026-11-24)
+
+Rebecca, 2026-11-13: « les voix se ressemblaient beaucoup, j'ai beaucoup perdu » (0 of 2), and
+« très intéressant mais pas assez intuitif… on ne voit pas suffisamment les visages ».
+
+**Le ton juste: the versions of a round are measured apart.** Every version carries a `registre`,
+the shape of the voice its take must reach: `vif` (the pitch moves a lot: shouted, excited,
+mocking, a question that rises), `pose` (calm and slow), `plat` (level: monotone, tired, dry and
+rushed, hesitant, whispered). A register is a shape, never a feeling; the feeling stays in `ton`.
+The server says the line with the actor's direction and the register's, measures the take with the
+pitch tracker that measures a person's takes (Praat through `prosodie/extraire.py`, on the same
+Fly image), and says it again when it misses, three takes at most within 16 s, the closest one
+kept (`apps/serveur/src/ville/registres.ts`). Targets, calibrated on 68 real takes: `plat` under
+6 semitones of pitch range (P5 to P95), `vif` from 11, `pose` 6 to 11 and at most 3.4 syllables a
+second, pauses included. The voice store key became `jeu3|voice|register|ton|text`, so every take
+made before is made again. A phone that does not send the register gets it from the scenarios.
+
+Measured on twelve rounds (36 versions), before and after: the versions written « monotone »
+averaged 10.6 semitones before, as melodic as the lively ones (12.9), and 5.7 after; the spread
+between the versions of a round went from 5.1 to 7.8 semitones; 28 takes of 36 reached their
+register, the 8 others came within 1 to 4 semitones of it. All 258 versions of the bank have a
+register (migration `20261124120000_ton_juste_registres`), and 25 directions were reworded: four
+pointed at another round (« le même ton que pour la victoire du basket »), which the voice never
+hears. Ten rounds keep two `vif` versions (an energetic right answer against an overdone one):
+their words, not their register, set them apart, and Facile plays the right one against the
+furthest register. Rebecca's creator sets the register on every version and is sent back a draft
+whose round has one register only.
+
+**Lis la salle: a room you can read on a phone.** The camera is the person's eyes: it looks from
+the person's own character towards the room (their figure leaves the picture), 20° above the
+listeners, rising only as far as it takes for no face to hide behind another head (heads tested
+as spheres, so 72 heights and headings are tried in under 10 ms in Chrome), and frames the
+listeners from the top of the head to the chest in the band above the sheet, framed again when the
+sheet changes height. Every listener turns to the camera, their posture on top. A piece of decor in
+front of a face (the TV set's railing, the front of the jury box) is hidden while the room is read.
+Listeners (`auditeur` in the protocol) are drawn with every feeling 1.5 times wider: thicker brows
+and mouth, brows further up or down, the bored eyelid lower. The eyelid itself had never been
+drawn (its cap faced into the head) and a blink then cleared a bored face; both are fixed, so
+blinks show on every character. `tete_baissee` holds a phone with a lit screen. The icons above
+faces are sprites with no word in them: a moon (dropped out), a question mark (doubt), a lightning
+bolt (anger), a star (won over). Text bubbles were turned down on purpose: they would turn reading
+bodies into reading words.
+
+**Every decor keeps the face of the person framed above the sheet.** The projection used to put a
+view's aim in the middle of the band left free; under a sheet of 55 to 70 % of the screen the aim
+of the café's `face` view put Inès's face at the sheet's top edge, cut at the eyes. Now the faces
+of the people a view frames (the framed cast, or else the people inside the band the view was
+drawn for, the person's own character left out when someone else is there) are kept inside the
+band with a margin, the picture moved up or down and seen wider if the band is too thin.
 
 Measurement fixes that came with it: the prompter of `dire` and of a tongue twister never goes back
 on what was read, and finds its place again when the first words were not recognised (two words in
