@@ -208,10 +208,7 @@ function CarteActivite({ activite, onPress }: { activite: ActiviteVue; onPress: 
       </View>
       <View style={styles.activiteCorps}>
         <Text style={[styles.activiteTitre, { color: theme.texte }]}>{activite.titre}</Text>
-        <Text
-          style={[styles.activiteDescription, { color: theme.texteSecondaire }]}
-          numberOfLines={2}
-        >
+        <Text style={[styles.activiteDescription, { color: theme.texteSecondaire }]}>
           {activite.description}
         </Text>
         {silencieuse ? (

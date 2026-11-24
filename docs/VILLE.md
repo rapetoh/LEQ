@@ -26,7 +26,11 @@ judgement of what was said is made by a model reading each finished phrase, not 
 ## The city
 
 Twenty-two places and the phone. Each place has a host, activities, and maps to one of the four
-onboarding contexts (`reponses_accueil.contexte`), which decides what opens first. The first
+onboarding contexts (`reponses_accueil.contexte`); one place per context is its door
+(`lieux.porte`: the park, the market, the office, the university), open from the start for whoever
+gave that context. Since 2026-11-24 a new person starts with home, the café and the phone plus
+their door, and every other place opens with their wins, one at a time (the « Opens » column below
+is the first wave's, replaced by `20261124130000`). The first
 twelve and the phone opened on 2026-11-02; the station, the restaurant, the library, the school,
 the doctor's, the bank, the museum, the stadium, the TV studio and the auditorium joined on
 2026-11-05, when Roch found the city too small.
@@ -235,8 +239,18 @@ the profile's character. Points go through `mouvements_points` with motif `ville
 - **Friendship**: per character, the scenes won with them; it opens the scenes that need it.
 - **The streak**: a played spoken step counts for the day, like a take (chapter 6).
 - **Opening the places**: `lieux.ouverture`, a rule per place (always, after n wins, after a rank
-  in a career). The place of the person's onboarding context is open from the start. The rules
+  in a career). The door of the person's onboarding context is open from the start; before
+  2026-11-24 every place of that context was, which opened nine to twelve places at once.
+  `configuration.ville_tout_ouvert` opens the whole city while the build is tested. The rules
   are Rebecca's (they are her path rules); the defaults are mine and marked provisional.
+- **The skills**: each activity trains one to three of nine skills (`COMPETENCES_VILLE`). A skill's
+  points are the distinct scenes won with it, each worth the best difficulty won on it; its level
+  is read from the points (`niveauCompetence`: level 2 at 4 points, level 10 at 200). The result
+  sheet says what a play gave each skill, Progrès shows all nine, the home screen the strongest
+  three.
+- **The scene of the day**: a scene not yet won in an open place; a playable one first (a silent
+  one once the day's spoken scenes are played), then a game the person has never tried, in the
+  order of the places and of their games, then a draw that holds all day.
 
 ## Content that keeps coming
 
