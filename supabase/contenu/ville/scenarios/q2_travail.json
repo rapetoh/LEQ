@@ -25,30 +25,30 @@
           "passages": [
             {
               "segments": [
-                { "texte": "Bon, alors, euh, je vais essayer de faire court.", "superflu": true },
+                { "texte": "Bon, alors, euh, je vais essayer de faire court.", "superflu": true, "pourquoi": "Annoncer que tu seras court retarde les 212 véhicules. Ouvre sur le chiffre." },
                 { "texte": "La semaine dernière, nous avons loué 212 véhicules.", "superflu": false },
-                { "texte": "C'est, euh, globalement plutôt pas mal, je trouve.", "superflu": true },
+                { "texte": "C'est, euh, globalement plutôt pas mal, je trouve.", "superflu": true, "pourquoi": "« Meilleure semaine depuis mars » le dit mieux. Ton jugement hésitant affaiblit le chiffre." },
                 { "texte": "C'est notre meilleure semaine depuis mars.", "superflu": false },
                 { "texte": "Les utilitaires sont tous partis dès le mercredi.", "superflu": false },
                 { "texte": "Pour décembre, nous ajoutons donc quatre utilitaires à la flotte.", "superflu": false },
                 { "texte": "Les retours en retard ont", "superflu": false },
-                { "texte": "en fait", "superflu": true },
+                { "texte": "en fait", "superflu": true, "pourquoi": "« En fait » coupe ta bonne nouvelle en deux. La phrase tient sans." },
                 { "texte": "baissé de moitié depuis les rappels par SMS.", "superflu": false },
-                                { "texte": "Je ne sais pas si c'est clair, n'hésitez pas à m'arrêter.", "superflu": true }
+                                { "texte": "Je ne sais pas si c'est clair, n'hésitez pas à m'arrêter.", "superflu": true, "pourquoi": "Tes chiffres étaient clairs. Demander s'ils le sont invite l'équipe à en douter." }
               ],
               "explication": "Annoncer qu'on va faire court, juger ses propres chiffres, demander si c'est clair : trois habitudes qui allongent sans rien dire."
             },
             {
               "segments": [
                 { "texte": "Côté planning, Thomas est en congé du 14 au 18.", "superflu": false },
-                { "texte": "Donc voilà, il ne sera pas là cette semaine-là.", "superflu": true },
+                { "texte": "Donc voilà, il ne sera pas là cette semaine-là.", "superflu": true, "pourquoi": "« En congé du 14 au 18 » vient de le dire. La redite n'apprend rien." },
                 { "texte": "Julien reprend ses clients pendant son absence.", "superflu": false },
                 { "texte": "Rania tient l'accueil le samedi matin.", "superflu": false },
-                { "texte": "Enfin, si ça lui va, bien sûr, je ne veux rien imposer.", "superflu": true },
+                { "texte": "Enfin, si ça lui va, bien sûr, je ne veux rien imposer.", "superflu": true, "pourquoi": "Le planning est une décision. « Si ça lui va » la rend négociable devant toute l'équipe." },
                 { "texte": "L'inventaire a lieu le samedi 22, à 8 h.", "superflu": false },
-                { "texte": "Pardon, je sais que c'est tôt, ce n'est pas moi qui ai choisi.", "superflu": true },
+                { "texte": "Pardon, je sais que c'est tôt, ce n'est pas moi qui ai choisi.", "superflu": true, "pourquoi": "T'excuser de l'horaire et dire que tu ne l'as pas choisi affaiblit la date de l'inventaire." },
                 { "texte": "Les volontaires s'inscrivent auprès de Karim avant jeudi.", "superflu": false },
-                { "texte": "Voilà, voilà, je crois que j'ai fait le tour.", "superflu": true }
+                { "texte": "Voilà, voilà, je crois que j'ai fait le tour.", "superflu": true, "pourquoi": "L'inscription avant jeudi était la dernière consigne. Cette phrase la fait oublier." }
               ],
               "explication": "Répéter l'absence de Thomas, ajouter « si ça lui va », t'excuser de l'horaire : chaque décision devient discutable."
             }
@@ -84,27 +84,27 @@
           "passages": [
             {
               "segments": [
-                { "texte": "Avant de commencer, je m'excuse, je n'ai pas eu beaucoup de temps pour préparer.", "superflu": true },
+                { "texte": "Avant de commencer, je m'excuse, je n'ai pas eu beaucoup de temps pour préparer.", "superflu": true, "pourquoi": "Annoncer que tu n'as pas préparé fait douter des 41 000 commandes avant de les entendre." },
                 { "texte": "Ce trimestre, l'équipe de nuit a préparé 41 000 commandes,", "superflu": false },
-                { "texte": "si je ne me trompe pas,", "superflu": true },
+                { "texte": "si je ne me trompe pas,", "superflu": true, "pourquoi": "Le chiffre est exact. « Si je ne me trompe pas » invite la direction à le vérifier." },
                 { "texte": "soit 9 % de plus qu'au printemps.", "superflu": false },
                 { "texte": "Les erreurs de préparation sont passées de 2,1 % à 1,4 %.", "superflu": false },
-                { "texte": "C'est quand même, je pense, une assez bonne nouvelle, enfin je crois.", "superflu": true },
+                { "texte": "C'est quand même, je pense, une assez bonne nouvelle, enfin je crois.", "superflu": true, "pourquoi": "De 2,1 % à 1,4 %, le chiffre parle seul. Trois hésitations le rendent moins bon qu'il n'est." },
                 { "texte": "C'est l'effet du double contrôle mis en place en août.", "superflu": false }
               ],
               "explication": "L'excuse du début et « je pense, enfin je crois » font douter de chiffres exacts. Annonce-les sans commentaire."
             },
             {
               "segments": [
-                { "texte": "Je vais être tout à fait honnête avec vous.", "superflu": true },
+                { "texte": "Je vais être tout à fait honnête avec vous.", "superflu": true, "pourquoi": "« Être honnête » laisse croire que tu ne l'étais pas sur les chiffres d'avant." },
                 { "texte": "Deux chariots sur six tombent en panne chaque semaine.", "superflu": false },
-                { "texte": "Ils tombent vraiment en panne très souvent.", "superflu": true },
+                { "texte": "Ils tombent vraiment en panne très souvent.", "superflu": true, "pourquoi": "« Deux sur six chaque semaine » le dit avec un chiffre. La redite l'affaiblit." },
                 { "texte": "Chaque panne coûte en moyenne quarante minutes de préparation.", "superflu": false },
                 { "texte": "Je demande le remplacement de ces deux chariots avant décembre.", "superflu": false },
                 { "texte": "Le devis s'élève à 18 000 € pour les deux.", "superflu": false },
-                { "texte": "Enfin, je dis ça, c'est vous qui voyez, évidemment.", "superflu": true },
+                { "texte": "Enfin, je dis ça, c'est vous qui voyez, évidemment.", "superflu": true, "pourquoi": "Ta demande avait un montant et une date. « C'est vous qui voyez » la retire." },
                 { "texte": "Le devis est dans le dossier que je vous ai envoyé lundi.", "superflu": false },
-                { "texte": "Voilà, merci pour votre écoute, j'espère que c'était clair.", "superflu": true }
+                { "texte": "Voilà, merci pour votre écoute, j'espère que c'était clair.", "superflu": true, "pourquoi": "Le devis dans le dossier était la bonne fin. Espérer avoir été clair la recouvre." }
               ],
               "explication": "Une panne redite, « c'est vous qui voyez » et l'espoir d'avoir été clair diluent ta demande. Finis sur le devis."
             }
@@ -140,25 +140,25 @@
           "passages": [
             {
               "segments": [
-                { "texte": "Alors, euh, je n'ai pas trop l'habitude de parler devant tout le monde.", "superflu": true },
+                { "texte": "Alors, euh, je n'ai pas trop l'habitude de parler devant tout le monde.", "superflu": true, "pourquoi": "Ton équipe te découvre. Annoncer ton trac la fait douter avant ta première phrase." },
                 { "texte": "Je prends la responsabilité du service client à partir d'aujourd'hui.", "superflu": false },
                 { "texte": "Pendant six ans, j'ai dirigé le service client d'une boutique de sport en ligne.", "superflu": false },
-                { "texte": "Enfin, dirigé, c'est un bien grand mot, on était une petite équipe.", "superflu": true },
+                { "texte": "Enfin, dirigé, c'est un bien grand mot, on était une petite équipe.", "superflu": true, "pourquoi": "Six ans à diriger, c'est ton expérience. La minimiser enlève à l'équipe une raison de te suivre." },
                 { "texte": "Mon premier objectif : répondre à chaque client en moins de 24 heures.", "superflu": false },
                 { "texte": "Aujourd'hui, nous sommes à trois jours en moyenne.", "superflu": false },
-                { "texte": "Ce qui fait, en fait, beaucoup, enfin vous voyez ce que je veux dire.", "superflu": true }
+                { "texte": "Ce qui fait, en fait, beaucoup, enfin vous voyez ce que je veux dire.", "superflu": true, "pourquoi": "Trois jours contre 24 heures se comparent seuls. Le commentaire hésitant brouille l'écart." }
               ],
               "explication": "Annoncer ton trac et minimiser ton propre parcours font douter l'équipe avant même ton objectif."
             },
             {
               "segments": [
                 { "texte": "Cette semaine, je vais m'asseoir une heure avec chacun de vous.", "superflu": false },
-                { "texte": "Rien de grave, hein, ce n'est pas un contrôle, je vous rassure tout de suite.", "superflu": true },
+                { "texte": "Rien de grave, hein, ce n'est pas un contrôle, je vous rassure tout de suite.", "superflu": true, "pourquoi": "Dire que ce n'est pas un contrôle fait penser à un contrôle. La phrase d'après dit déjà le but." },
                 { "texte": "Je veux comprendre ce qui vous ralentit au quotidien.", "superflu": false },
                 { "texte": "Vous pouvez déjà réserver votre créneau dans l'agenda partagé.", "superflu": false },
                 { "texte": "Je serai sur le plateau chaque matin dès 8 h 30.", "superflu": false },
-                { "texte": "Voilà, c'est à peu près tout, je crois, si je n'ai rien oublié.", "superflu": true },
-                { "texte": "Pardon, c'était un peu long.", "superflu": true }
+                { "texte": "Voilà, c'est à peu près tout, je crois, si je n'ai rien oublié.", "superflu": true, "pourquoi": "L'heure où l'on te trouve était une bonne fin. Douter d'avoir tout dit la fait oublier." },
+                { "texte": "Pardon, c'était un peu long.", "superflu": true, "pourquoi": "L'excuse finale est ce que l'équipe retient en dernier. Finis sur l'agenda." }
               ],
               "explication": "« Ce n'est pas un contrôle » fait penser à un contrôle, et l'excuse finale efface ta demande. Finis sur l'agenda."
             }
@@ -194,11 +194,11 @@
           "passages": [
             {
               "segments": [
-                { "texte": "Alors, je vais essayer de resituer un petit peu le contexte.", "superflu": true },
+                { "texte": "Alors, je vais essayer de resituer un petit peu le contexte.", "superflu": true, "pourquoi": "Annoncer le contexte retarde le contexte. « Vendredi, le site est resté en panne » l'ouvre seul." },
                 { "texte": "Vendredi, le site est resté en panne de 14 h à 16 h.", "superflu": false },
-                { "texte": "Deux heures, donc, de 14 h à 16 h.", "superflu": true },
+                { "texte": "Deux heures, donc, de 14 h à 16 h.", "superflu": true, "pourquoi": "« De 14 h à 16 h » vient d'être dit. La redite ne fait que rallonger." },
                 { "texte": "Une mise à jour envoyée à 13 h 55 a bloqué les réservations.", "superflu": false },
-                { "texte": "C'est, entre guillemets, un petit souci technique assez classique.", "superflu": true },
+                { "texte": "C'est, entre guillemets, un petit souci technique assez classique.", "superflu": true, "pourquoi": "300 clients bloqués ne trouvent pas ça classique. Minimiser la panne froisse l'équipe qui l'a subie." },
                 { "texte": "Environ 300 clients n'ont pas pu réserver.", "superflu": false },
                 { "texte": "Les réservations déjà payées n'ont pas été touchées.", "superflu": false }
               ],
@@ -207,12 +207,12 @@
             {
               "segments": [
                 { "texte": "Le site fonctionne de nouveau depuis 16 h.", "superflu": false },
-                { "texte": "Encore pardon, vraiment, je m'en veux énormément.", "superflu": true },
+                { "texte": "Encore pardon, vraiment, je m'en veux énormément.", "superflu": true, "pourquoi": "Une excuse appuyée tourne l'attention vers toi. L'équipe attend les mesures." },
                 { "texte": "Désormais, aucune mise à jour ne partira le vendredi après-midi.", "superflu": false },
                 { "texte": "Chaque mise à jour sera d'abord testée sur une copie du site.", "superflu": false },
-                { "texte": "Du coup, voilà, en gros, ça devrait aller mieux, normalement.", "superflu": true },
+                { "texte": "Du coup, voilà, en gros, ça devrait aller mieux, normalement.", "superflu": true, "pourquoi": "Tes deux mesures étaient fermes. « Normalement » les rend incertaines." },
                 { "texte": "Si un client vous en parle, proposez-lui le code de réduction de 10 %.", "superflu": false },
-                { "texte": "Après, chacun fait comme il le sent, hein.", "superflu": true }
+                { "texte": "Après, chacun fait comme il le sent, hein.", "superflu": true, "pourquoi": "Le code de 10 % était une consigne. « Chacun fait comme il le sent » l'annule." }
               ],
               "explication": "L'excuse de trop, « normalement » et « chacun fait comme il le sent » affaiblissent les deux mesures et la consigne aux commerciaux."
             }
@@ -247,26 +247,26 @@
           "passages": [
             {
               "segments": [
-                { "texte": "Bon, vous avez plein de choses à faire, je ne vais pas vous retenir longtemps.", "superflu": true },
+                { "texte": "Bon, vous avez plein de choses à faire, je ne vais pas vous retenir longtemps.", "superflu": true, "pourquoi": "Parler du temps des autres en prend. Le premier dossier peut ouvrir ta passation." },
                 { "texte": "Premier dossier : la toiture de la résidence Les Tilleuls.", "superflu": false },
                 { "texte": "Le couvreur doit rendre son devis le 12.", "superflu": false },
                 { "texte": "Sandrine, tu le transmets au conseil syndical dès réception.", "superflu": false },
-                { "texte": "Tu verras, c'est un dossier un petit peu compliqué, mais bon, ça va aller, je pense.", "superflu": true },
+                { "texte": "Tu verras, c'est un dossier un petit peu compliqué, mais bon, ça va aller, je pense.", "superflu": true, "pourquoi": "Sandrine sait quoi faire et quand. La prévenir que c'est compliqué l'inquiète sans l'aider." },
                 { "texte": "Deuxième dossier : l'ascenseur du 8, rue Pasteur, en panne depuis lundi.", "superflu": false },
                 { "texte": "Julien, tu appelles le réparateur chaque matin jusqu'à la remise en marche.", "superflu": false },
-                { "texte": "Chaque matin, j'insiste, vraiment chaque matin.", "superflu": true }
+                { "texte": "Chaque matin, j'insiste, vraiment chaque matin.", "superflu": true, "pourquoi": "« Chaque matin » était dit. L'insistance fait croire que tu doutes de Julien." }
               ],
               "explication": "L'ouverture sur le temps des autres, le dossier « un petit peu compliqué » et l'insistance redite n'apprennent rien à l'équipe."
             },
             {
               "segments": [
                 { "texte": "Troisième dossier : la réclamation de Mme Kowalski sur ses charges de l'an dernier.", "superflu": false },
-                { "texte": "Alors celui-là, je ne vous le cache pas, c'est le plus pénible.", "superflu": true },
+                { "texte": "Alors celui-là, je ne vous le cache pas, c'est le plus pénible.", "superflu": true, "pourquoi": "Juger le dossier pénible le rend pénible avant qu'on l'ouvre. La date du 30 suffit." },
                 { "texte": "Elle attend une réponse écrite avant le 30.", "superflu": false },
                 { "texte": "Le détail des calculs est dans le dossier partagé.", "superflu": false },
-                { "texte": "Enfin, normalement, si je l'ai bien rangé.", "superflu": true },
+                { "texte": "Enfin, normalement, si je l'ai bien rangé.", "superflu": true, "pourquoi": "Douter de ton rangement fait douter du dossier partagé. L'équipe devra tout vérifier." },
                 { "texte": "Pour tout le reste, Karim décide en mon absence.", "superflu": false },
-                { "texte": "Voilà, je crois que c'est tout, enfin j'espère, on verra bien.", "superflu": true }
+                { "texte": "Voilà, je crois que c'est tout, enfin j'espère, on verra bien.", "superflu": true, "pourquoi": "« Karim décide en mon absence » était la bonne fin. « On verra bien » inquiète ceux qui restent." }
               ],
               "explication": "Juger un dossier pénible, douter de ton propre rangement, finir sur « on verra bien » : tu inquiètes ceux qui restent."
             }

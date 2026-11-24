@@ -128,16 +128,25 @@ function position(db: number): number {
   return Math.max(0, Math.min(1, (db + 60) / 56))
 }
 
-/** The meter: the voice's loudness on a scale, the green band where it should sit. */
-export function Vumetre({ volumeDb }: { volumeDb: number | null }) {
-  const debutVert = position(VOLUME_VERT.min)
-  const finVert = position(VOLUME_VERT.max)
+/**
+ * The meter: the voice's loudness on a scale, the green band where it should sit. `bande` moves
+ * the green zone when a game's difficulty does (« Tenir la foule »).
+ */
+export function Vumetre({
+  volumeDb,
+  bande = VOLUME_VERT,
+}: {
+  volumeDb: number | null
+  bande?: { min: number; max: number }
+}) {
+  const debutVert = position(bande.min)
+  const finVert = position(bande.max)
   const aiguille = useSharedValue(0)
   useEffect(() => {
     aiguille.value = withTiming(volumeDb === null ? 0 : position(volumeDb), { duration: 140 })
   }, [volumeDb, aiguille])
   const style = useAnimatedStyle(() => ({ left: `${aiguille.value * 100}%` }))
-  const dansLeVert = volumeDb !== null && volumeDb >= VOLUME_VERT.min && volumeDb <= VOLUME_VERT.max
+  const dansLeVert = volumeDb !== null && volumeDb >= bande.min && volumeDb <= bande.max
   return (
     <View style={styles.vumetre}>
       <Text style={styles.vumetreTitre}>{t('jeux.enDirect.vumetre').toUpperCase()}</Text>

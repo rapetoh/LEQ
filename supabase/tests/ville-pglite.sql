@@ -91,3 +91,16 @@ select 'formules (gratuit 3, complet 0 attendus)' as verif,
 select 'execution de scenes_parlees_du_jour (false, false attendus)' as verif,
   has_function_privilege('anon', 'public.scenes_parlees_du_jour(uuid)', 'execute') as anon,
   has_function_privilege('authenticated', 'public.scenes_parlees_du_jour(uuid)', 'execute') as authentifie;
+
+-- « Va à l'essentiel » (20261124110000): every superfluous piece of the bank says why it can go,
+-- no needed piece carries a reason, and every piece of every passage is still there.
+select 'raisons de couper (30 etapes, 169 raisons, 0 manquante, 0 sur un utile attendus)' as verif,
+  count(distinct (s.cle, e.i)) as etapes,
+  count(*) filter (where (g ->> 'superflu')::boolean and g ? 'pourquoi') as raisons,
+  count(*) filter (where (g ->> 'superflu')::boolean and not g ? 'pourquoi') as manquantes,
+  count(*) filter (where not (g ->> 'superflu')::boolean and g ? 'pourquoi') as sur_utile
+  from public.scenarios s
+  cross join lateral jsonb_array_elements(s.contenu -> 'etapes') with ordinality as e(etape, i)
+  cross join lateral jsonb_array_elements(e.etape -> 'passages') as p(passage)
+  cross join lateral jsonb_array_elements(p.passage -> 'segments') as g
+  where e.etape ->> 'mecanique' = 'couper';

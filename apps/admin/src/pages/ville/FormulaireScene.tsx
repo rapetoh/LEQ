@@ -177,6 +177,8 @@ function libelleTexte(texte: TexteEtape): string {
       return t.conseilQuestion(n)
     case 'explicationPassage':
       return t.explicationPassage(n)
+    case 'pourquoiMorceau':
+      return t.pourquoiMorceau(n, k)
     case 'situationCarte':
       return t.situationCarte(n)
     case 'pourquoiCarte':

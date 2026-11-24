@@ -79,6 +79,45 @@ number of pieces or questions, objection strength, the audience's patience), nev
 so one written situation serves the whole career. Rank parameters live in the mechanic's code,
 with per-scenario overrides.
 
+### What a rank changes (2026-11-24)
+
+Rebecca played at Facile on 2026-11-13 and won 6 of 19: a reading the prompter never followed, a
+quiet voice that lost the crowd while it spoke, « Réponse trop courte » on answers that made their
+point, seven seconds to read a card of 155 characters, taps one second late on every filler. The
+rule since: **Facile is won on a first try by someone who gets the gist; Expert stays as
+demanding as it was.** `ecouter_ton` and `lire_salle` are being reworked apart and keep their
+rules. Everything below is a pure function of `packages/domaine/src/villeRegles.ts`, tested on
+reconstructions of her plays (`villeRang.test.ts`).
+
+Two rules every game with a count shares: a step's own `max_erreurs` and `minimum` are its Moyen
+and Difficile; **Facile forgives one mistake more** and asks one right answer fewer, never under
+half right; **Expert forgives one fewer** (never under zero) and asks one more (never over the
+total). `erreursAuRang`, `minimumAuRang`.
+
+| Mechanic                              | Facile                                                                                                                                                | Moyen                           | Difficile                    | Expert                                       |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- | ---------------------------- | -------------------------------------------- |
+| `repondre`                            | start within 7 s, 2 s of voice is long enough, one answer fewer                                                                                       | 6 s, 3 s                        | 5 s, 4 s (as before)         | 4 s, 4 s, one answer more                    |
+| `tenir`                               | a quiet voice holds the crowd, band from -44 dB, a pause to think free, long silence half price                                                       | band from -41 dB, smaller costs | as before                    | as before (silence and fillers cost 1.5×)    |
+| `dire`                                | 80 % of the text, 40 % off the time aimed at, a third of the pauses                                                                                   | 90 %, 30 %, half                | 95 %, 25 %, half (as before) | 95 %, 20 %, two thirds, a faster aim         |
+| `echauffer`                           | half the drills; twister at 60 % heard, last two words may be lost; held sound 70 % with 1 s breaks; steps of 1.5 dB; siren over 7 semitones          | 70 %, 85 %, 2 dB, 8             | as before                    | all drills, twister 85 %, siren 12 semitones |
+| `choisir`                             | one right pick fewer, never under half                                                                                                                | the step's own                  | the step's own               | one more                                     |
+| `juger`                               | a second try, the first wrong pick explained                                                                                                          | one try                         | one try                      | one try                                      |
+| `ordonner`, `tri`, `couper`, `pauses` | one mistake more (`couper`: at least half the superfluous pieces found; `pauses`: half the marks)                                                     | the step's own                  | the step's own               | one fewer; `pauses` to the word              |
+| `reperer`                             | a tap 0.6 s before to 2 s after the filler counts, three quarters of the fillers in extra taps                                                        | -0.4 to +1.6 s                  | -0.2 to +1.2 s (as before)   | -0.2 to +1 s, a third in extra taps          |
+| `memoire`                             | two wrong taps                                                                                                                                        | one                             | none                         | none                                         |
+| `reflexe`                             | each card gets 2.5 s and a second per 15 characters of its text, at least the step's seconds; the difficulty then shortens it (`REGLAGES_RANG.duree`) |                                 |                              |                                              |
+
+`couper` also says, at Facile and Moyen, how many pieces there are to cut. A `reflexe` card keeps
+its reason on screen after a wrong answer or a timeout until the person moves on, and its right
+answer sits first or second at random for each play (it strictly alternated). The options of
+`choisir` and `juger` show in an order drawn for each play (`ordreAuHasard`): the bank wrote the
+right one first in 88 rounds of 128. Expert `reflexe` is easier than before on long cards, by
+decision: four seconds for 155 characters could not be read, at any level.
+
+Measurement fixes that came with it: the prompter of `dire` and of a tongue twister never goes back
+on what was read, and finds its place again when the first words were not recognised (two words in
+a row further on); a « bonjour » of the loudness drill is measured on its own loudest moment.
+
 ## The twenty-one mechanics
 
 What each listens to, what the audience shows, and how it is won. Live signals are the ones
@@ -93,7 +132,7 @@ a model reading each finished phrase (`/ville/phrase`, below), measured at 30 ou
 | Mechanic     | The person                                          | Live signals                                                      | The audience shows                  | Won when                                                                       |
 | ------------ | --------------------------------------------------- | ----------------------------------------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------ |
 | `plaider`    | argues a case with pieces, answers an objection     | pieces cited (phrase judge), silences, objection reply time       | the scales tilt, the judge writes   | the decisive pieces are cited, the objection is answered, the scales lean over |
-| `repondre`   | answers questions one at a time                     | time to start, expected elements (phrase judge), length, silences | the asker nods, frowns, writes      | enough answers carry their expected element, none started after 5 s            |
+| `repondre`   | answers questions one at a time                     | time to start, expected elements (phrase judge), length, silences | the asker nods, frowns, writes      | enough answers carry their expected element, each started in time (by rank)    |
 | `tenir`      | holds a crowd on a subject                          | continuity, silences, loudness, pitch movement, filler words      | passers-by stop, gather, leave      | the crowd at the end reaches the goal                                          |
 | `dialoguer`  | reaches a goal in a conversation with a character   | the turn's transcript (phrase judge), turn length                 | the character's face and answers    | the goal is reached within the turns                                           |
 | `dire`       | delivers a written text                             | words in order (prompter), pauses at the marks, rate, loudness    | the prompter, the on-air light      | the text is read to the end with its pauses, in the time                       |
@@ -111,7 +150,7 @@ a model reading each finished phrase (`/ville/phrase`, below), measured at 30 ou
 | `ordonner`    | puts the parts of a speech in order                                | under the error limit                                              |
 | `reperer`     | listens to a recording and taps each filler word                   | enough are caught in time                                          |
 | `observer`    | looks at a scene before being asked about it                       | (a preparation, not judged)                                        |
-| `couper`      | taps what a passage can do without (« Va à l'essentiel »)          | every superfluous piece cut, the useful kept                       |
+| `couper`      | taps what a passage can do without (« Va à l'essentiel »)          | mistakes under the limit, half the superfluous pieces at least     |
 | `reflexe`     | answers a situation card in a few seconds (« Du tac au tac »)      | enough right answers in time                                       |
 | `ecouter_ton` | hears one sentence said in several tones, picks the one that fits  | enough rounds picked right                                         |
 | `lire_salle`  | reads an audience in 3D (faces, postures) and taps who is lost     | targets found with at most one wrong tap, and the right move after |

@@ -16,6 +16,7 @@ import {
   longueursDepassees,
   MECANIQUES,
   PLACES_DECORS,
+  pourquoiCouperAReprendre,
   ScenarioSchema,
   TIRETS,
   typographierVille,
@@ -134,7 +135,7 @@ const MECANIQUES_SCENE: Record<Mecanique, string> = {
   observer:
     "sans parler, la personne regarde une scène avant d'être interrogée dessus (toujours suivie d'une étape « repondre »). Des détails visibles en quinze secondes, puis des questions sur eux.",
   couper:
-    "sans parler, la personne touche les morceaux d'un texte qui ne servent à rien (« Va à l'essentiel »). Un à trois passages découpés en 6 à 16 segments dans l'ordre de lecture, lisibles quoi qu'on retire ; un tiers environ sont superflus : béquilles, précautions, répétitions, ouvertures qui tournent en rond, excuses qui affaiblissent. `explication` nomme l'habitude.",
+    "sans parler, la personne touche les morceaux d'un texte qui ne servent à rien (« Va à l'essentiel »). Un à trois passages découpés en 6 à 16 segments dans l'ordre de lecture, lisibles quoi qu'on retire ; un tiers environ sont superflus : béquilles, précautions, répétitions, ouvertures qui tournent en rond, excuses qui affaiblissent. Chaque segment superflu porte un `pourquoi` : ce qui fait partir ce morceau-là, dit à la personne en une phrase précise sur ce passage, jamais une règle générale (« « Je pense » fait douter de ton miel. », « « Du lundi au vendredi » disait déjà que le week-end est fermé. ») ; un segment utile n'en a pas. `explication` nomme l'habitude du passage.",
   reflexe:
     "sans parler, la personne choisit en quelques secondes la bonne réplique à une situation (« Du tac au tac »). Six à dix cartes ; la situation se lit en deux secondes ; la bonne et la mauvaise réponse sont plausibles toutes les deux et l'écart apprend quelque chose. `minimum` : environ deux tiers.",
   ecouter_ton:
@@ -172,6 +173,7 @@ const LONGUEURS_LUES: Array<[string, number]> = [
   ['conseil', LONGUEURS_SCENARIO.conseil],
   ['texte à dire', LONGUEURS_SCENARIO.texte],
   ['segment à couper', LONGUEURS_SCENARIO.segment],
+  ["pourquoi d'un segment superflu (couper)", LONGUEURS_SCENARIO.pourquoi],
   ["situation d'une carte (reflexe)", LONGUEURS_SCENARIO.situation_carte],
   ["réponse d'une carte (reflexe)", LONGUEURS_SCENARIO.reponse_carte],
   ["point d'un plan, leurre (memoire)", LONGUEURS_SCENARIO.point],
@@ -347,6 +349,12 @@ export function problemesEcriture(titre: string, scenario: Scenario): string[] {
   parcourir({ titre, ...scenario }, [], undefined)
   for (const d of longueursDepassees(titre, scenario))
     problemes.push(`${d.chemin} : ${d.longueur} caractères, ${d.max} au plus, à raccourcir`)
+  for (const x of pourquoiCouperAReprendre(scenario))
+    problemes.push(
+      x.manque
+        ? `${x.chemin} : manquant, dis pourquoi ce morceau superflu peut partir`
+        : `${x.chemin} : à retirer, un morceau utile ne dit pas pourquoi le couper`,
+    )
   return problemes
 }
 

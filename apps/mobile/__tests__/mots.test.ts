@@ -1,4 +1,4 @@
-import { CompteurExpressions, motsALire, nombreEnMots, normaliser, SuiviMots, suivreLecture, syllabes, trouverExpressions, type Mot } from '@/services/mots'
+import { CompteurExpressions, fusionnerLectures, motsALire, nombreEnMots, normaliser, SuiviMots, suivreLecture, syllabes, trouverExpressions, type Mot } from '@/services/mots'
 
 // The words of the voice games: what the recogniser sends, read back as the games need it.
 
@@ -86,6 +86,37 @@ describe('suivreLecture', () => {
 
   it('does not jump far ahead on a word said out of place', () => {
     expect(suivreLecture(texte, mots('nuit')).position).toBe(0)
+  })
+
+  it('finds its place again when the opening was not recognised', () => {
+    // « lu 0 » (2026-11-13): the first words of the fable came back mangled, and the prompter
+    // never left its first word although the rest was read.
+    const fable =
+      'Maître Corbeau, sur un arbre perché, tenait en son bec un fromage. Maître Renard, par l’odeur alléché, lui tint à peu près ce langage.'
+    const lecture = suivreLecture(
+      fable,
+      mots('mettre corps beau sûr hum arbre percé tenait en son bec un fromage maître renard par l odeur alléché lui tint à peu près ce langage'),
+    )
+    expect(lecture.position).toBe(motsALire(fable).length)
+    expect(lecture.lus.filter(Boolean).length).toBeGreaterThan(motsALire(fable).length * 0.7)
+  })
+
+  it('does not jump on two short words that are everywhere', () => {
+    const long = 'Bonsoir à tous, il est huit heures, voici le journal de la nuit et de la ville.'
+    expect(suivreLecture(long, mots('quelque chose de la')).position).toBe(0)
+  })
+})
+
+describe('fusionnerLectures', () => {
+  it('never moves a reading back when the recogniser drops what it heard', () => {
+    const texte = 'Un deux trois quatre cinq six sept huit neuf dix'
+    const avant = suivreLecture(texte, mots('un deux trois quatre'))
+    // The list of words came back with only the last one: alone, it is out of reach.
+    const apres = suivreLecture(texte, mots('dix'))
+    expect(apres.position).toBe(0)
+    const lecture = fusionnerLectures(avant, apres)
+    expect(lecture.position).toBe(4)
+    expect(lecture.lus.filter(Boolean)).toHaveLength(4)
   })
 })
 

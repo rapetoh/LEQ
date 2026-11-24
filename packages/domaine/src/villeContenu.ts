@@ -211,6 +211,7 @@ export const LONGUEURS_SCENARIO = {
   conseil: 120,
   texte: 900,
   segment: 90,
+  pourquoi: 120,
   situation_carte: 120,
   reponse_carte: 90,
   point: 80,
@@ -301,9 +302,11 @@ export function longueursDepassees(titre: string, scenario: Scenario): Depasseme
         break
       case 'couper':
         e.passages.forEach((passage, j) => {
-          passage.segments.forEach((seg, k) =>
-            voir(`${p}.passages.${j}.segments.${k}.texte`, 'segment', seg.texte, i),
-          )
+          passage.segments.forEach((seg, k) => {
+            voir(`${p}.passages.${j}.segments.${k}.texte`, 'segment', seg.texte, i)
+            if (seg.pourquoi)
+              voir(`${p}.passages.${j}.segments.${k}.pourquoi`, 'pourquoi', seg.pourquoi, i)
+          })
           voir(`${p}.passages.${j}.explication`, 'explication', passage.explication, i)
         })
         break
@@ -343,6 +346,28 @@ export function longueursDepassees(titre: string, scenario: Scenario): Depasseme
       default:
         break
     }
+  })
+  return trouves
+}
+
+/**
+ * The reasons of « Va à l'essentiel » out of place (2026-11-24): a superfluous piece that does not
+ * say why it can go, and a needed piece that carries a reason. The bank refuses both; a draft is
+ * sent back once to fix them.
+ */
+export function pourquoiCouperAReprendre(
+  scenario: Scenario,
+): { chemin: string; manque: boolean }[] {
+  const trouves: { chemin: string; manque: boolean }[] = []
+  scenario.etapes.forEach((e, i) => {
+    if (e.mecanique !== 'couper') return
+    e.passages.forEach((passage, j) =>
+      passage.segments.forEach((seg, k) => {
+        const chemin = `etapes.${i}.passages.${j}.segments.${k}.pourquoi`
+        if (seg.superflu && !seg.pourquoi) trouves.push({ chemin, manque: true })
+        if (!seg.superflu && seg.pourquoi) trouves.push({ chemin, manque: false })
+      }),
+    )
   })
   return trouves
 }

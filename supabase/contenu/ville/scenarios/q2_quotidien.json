@@ -437,7 +437,8 @@
                 },
                 {
                   "texte": "alors, euh, voilà,",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Trois mots pour rien entre ton bonjour et ton miel."
                 },
                 {
                   "texte": "ce miel vient de mes trois ruches,",
@@ -449,7 +450,8 @@
                 },
                 {
                   "texte": "Je ne sais pas si vous connaissez un peu les abeilles, mais bon.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Le passant n'a pas à connaître les abeilles. Cette phrase l'éloigne de ton pot."
                 },
                 {
                   "texte": "Il est récolté en juin, toutes fleurs,",
@@ -457,7 +459,8 @@
                 },
                 {
                   "texte": "c'est vraiment un très bon miel, je pense,",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "« Je pense » fait douter de ton miel. « Doux et crémeux » en dit plus que « très bon »."
                 },
                 {
                   "texte": "doux et crémeux.",
@@ -469,7 +472,8 @@
                 },
                 {
                   "texte": "Enfin, si ça vous intéresse, je dis ça comme ça.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Le prix vient d'être dit. « Si ça vous intéresse » donne au passant la permission de partir."
                 },
                 {
                   "texte": "Goûtez, la cuillère est là.",
@@ -486,7 +490,8 @@
                 },
                 {
                   "texte": "bon, je ne veux pas insister, hein,",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "T'excuser d'insister fait sentir au client qu'on insiste. Les petits pots se proposent seuls."
                 },
                 {
                   "texte": "j'ai aussi des petits pots à 5 €,",
@@ -494,7 +499,8 @@
                 },
                 {
                   "texte": "des petits pots, quoi, des plus petits,",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "« Petits pots » vient d'être dit. La redite n'ajoute que des « quoi »."
                 },
                 {
                   "texte": "pour goûter à la maison.",
@@ -506,7 +512,8 @@
                 },
                 {
                   "texte": "Voilà, voilà, je crois que j'ai tout dit.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "« Je suis là tous les samedis » donnait rendez-vous. Annoncer la fin l'efface."
                 },
                 {
                   "texte": "Vous me direz ce que vous en pensez.",
@@ -552,7 +559,8 @@
                 },
                 {
                   "texte": "ne soyez pas timides, je ne mords pas,",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "La blague retarde la carotte. Le passant s'est approché pour voir l'éplucheur."
                 },
                 {
                   "texte": "regardez bien cette carotte.",
@@ -564,7 +572,8 @@
                 },
                 {
                   "texte": "Trois secondes, hein, je vous ai dit trois, je n'exagère pas.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Le passant vient de le voir. Insister fait penser que tu exagères."
                 },
                 {
                   "texte": "Je tourne la lame,",
@@ -576,7 +585,8 @@
                 },
                 {
                   "texte": "Moi, personnellement, je l'utilise tous les jours depuis des années.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Ton usage à toi ne prouve rien au passant. Le lave-vaisselle et la garantie, si."
                 },
                 {
                   "texte": "Il passe au lave-vaisselle,",
@@ -609,7 +619,8 @@
                 },
                 {
                   "texte": "Je dis ça, je ne force personne, vous faites comme vous voulez.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Te défendre de forcer fait penser que tu forçais. Les deux à 20 € se vendent seuls."
                 },
                 {
                   "texte": "Je prends la carte bancaire et les espèces.",
@@ -617,7 +628,8 @@
                 },
                 {
                   "texte": "Voilà, euh, c'est à peu près tout ce que je voulais vous montrer.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "« Carte et espèces » invitait à payer. Cette phrase ferme la vente avant qu'elle se fasse."
                 }
               ],
               "explication": "Te défendre de forcer la main, annoncer que tu as fini : deux phrases qui retardent le moment de payer."
@@ -659,7 +671,8 @@
                 },
                 {
                   "texte": "enfin, de saison, je veux dire, ce qui pousse en ce moment, quoi,",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "« De saison » se comprend. L'expliquer fait croire que l'offre est compliquée."
                 },
                 {
                   "texte": "récoltés la veille à la ferme.",
@@ -671,7 +684,8 @@
                 },
                 {
                   "texte": "En gros, à peu près, ça dépend de ce que vous mangez, évidemment.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "« Deux personnes pour la semaine » était clair. Trois réserves le rendent incertain."
                 },
                 {
                   "texte": "C'est 15 € le panier,",
@@ -683,7 +697,8 @@
                 },
                 {
                   "texte": "Je ne sais pas si c'est clair, j'explique un peu mal.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Ton offre tenait en trois phrases claires. Dire que tu expliques mal la brouille après coup."
                 }
               ],
               "explication": "Les nuances et l'excuse finale font croire que l'offre est compliquée. Elle tient en trois phrases."
@@ -696,7 +711,8 @@
                 },
                 {
                   "texte": "Ah, c'est une très bonne question, on me la pose souvent.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Saluer la question retarde la réponse que la cliente attend : la pause pendant ses vacances."
                 },
                 {
                   "texte": "Prévenez-moi une semaine avant,",
@@ -712,7 +728,8 @@
                 },
                 {
                   "texte": "Il n'y a aucun souci, vraiment, ne vous inquiétez pas pour ça.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "« Vous ne payez rien » rassurait déjà. Rassurer deux fois fait chercher l'inquiétude."
                 },
                 {
                   "texte": "L'engagement est de trois mois,",
@@ -720,7 +737,8 @@
                 },
                 {
                   "texte": "voilà, c'est ça, trois mois,",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "« Trois mois » vient d'être dit. La redite coupe la phrase en deux."
                 },
                 {
                   "texte": "puis vous arrêtez quand vous voulez.",
@@ -766,7 +784,8 @@
                 },
                 {
                   "texte": "excusez-moi de vous déranger,",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Tu tiens un stand, les parents viennent à toi. L'excuse dit que tu déranges."
                 },
                 {
                   "texte": "vous avez des enfants de quel âge ?",
@@ -778,7 +797,8 @@
                 },
                 {
                   "texte": "enfin, il y en a un peu pour tous les âges, plus ou moins,",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "« De 2 à 8 ans » était précis. « Plus ou moins » rend la fourchette floue."
                 },
                 {
                   "texte": "tous complets et lavés.",
@@ -794,7 +814,8 @@
                 },
                 {
                   "texte": "Après, bon, ce sont des prix de vide-grenier, je ne cherche pas à faire fortune.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "2 € et 10 € se défendent seuls. Les justifier, c'est t'excuser de les demander."
                 },
                 {
                   "texte": "Vous pouvez regarder dans les caisses.",
@@ -815,7 +836,8 @@
                 },
                 {
                   "texte": "Il est complet, hein, il ne manque rien, tout est là.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "« Complet, avec les quatre voitures » l'a dit. Trois redites font chercher la pièce qui manque."
                 },
                 {
                   "texte": "Je vous le laisse à 8 €.",
@@ -823,7 +845,8 @@
                 },
                 {
                   "texte": "Si vous voulez, bien sûr, c'est vous qui voyez.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "« C'est vous qui voyez » repousse la décision. « Je vous le mets dans un sac ? » la provoque."
                 },
                 {
                   "texte": "Je vous le mets dans un sac ?",
@@ -869,7 +892,8 @@
                 },
                 {
                   "texte": "pardon, je ne vais pas vous prendre beaucoup de temps,",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "T'excuser du temps pris rend ta demande plus petite avant même de la faire."
                 },
                 {
                   "texte": "on collecte pour l'épicerie solidaire du quartier.",
@@ -881,7 +905,8 @@
                 },
                 {
                   "texte": "Enfin, c'est le principe, en gros, je simplifie un peu.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "« 10 % du prix » était un chiffre fort. Le nuancer le rend douteux."
                 },
                 {
                   "texte": "Il nous manque surtout de l'huile, du café et des produits pour bébé.",
@@ -893,7 +918,8 @@
                 },
                 {
                   "texte": "même tout petit, même un seul, n'importe quoi,",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "« N'importe quoi » efface la liste précise : l'huile, le café, les produits pour bébé."
                 },
                 {
                   "texte": "vous me le déposez en sortant.",
@@ -901,7 +927,8 @@
                 },
                 {
                   "texte": "Ça serait vraiment super sympa, enfin, si vous voulez.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "« Vous me le déposez en sortant » était clair. « Si vous voulez » rend la demande facultative."
                 }
               ],
               "explication": "T'excuser de prendre du temps et rabaisser ta demande l'affaiblissent. Le passant doit retenir ce qui manque et où le déposer."
@@ -914,7 +941,8 @@
                 },
                 {
                   "texte": "Vraiment, merci, merci, c'est super gentil, c'est adorable.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Un merci suffit. Les suivants retardent ce que la cliente veut savoir : où va son huile."
                 },
                 {
                   "texte": "L'huile part en premier,",
@@ -930,7 +958,8 @@
                 },
                 {
                   "texte": "Enfin, je dis ça, vous n'êtes pas obligée, hein.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "L'adresse de l'épicerie était une invitation. « Vous n'êtes pas obligée » la retire."
                 }
               ],
               "explication": "Un merci suffit. Dire où va son huile, c'est ce que la cliente retient en partant."
@@ -2975,7 +3004,8 @@
                 },
                 {
                   "texte": "Alors, je ne sais pas trop par où commencer, désolé·e de vous déranger.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Mme Vidal doit savoir la panne vite. Hésiter et t'excuser la font attendre."
                 },
                 {
                   "texte": "Depuis hier soir, le chauffe-eau ne chauffe plus.",
@@ -2983,7 +3013,8 @@
                 },
                 {
                   "texte": "Enfin, je crois que c'est le chauffe-eau, je ne suis pas plombier, hein.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Le voyant rouge le prouve. Douter de toi donne à Mme Vidal une raison d'attendre."
                 },
                 {
                   "texte": "Le voyant rouge clignote,",
@@ -2995,7 +3026,8 @@
                 },
                 {
                   "texte": "Deux fois, oui, et ça n'a rien donné.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "« Déjà essayé deux fois » vient d'être dit. La redite allonge le message."
                 },
                 {
                   "texte": "Je n'ai plus d'eau chaude du tout.",
@@ -3003,7 +3035,8 @@
                 },
                 {
                   "texte": "Bon, ce n'est pas dramatique, je me débrouille, mais quand même.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Minimiser la panne dit à Mme Vidal qu'elle peut attendre. Tu n'as plus d'eau chaude du tout."
                 },
                 {
                   "texte": "Est-ce que vous pouvez envoyer quelqu'un cette semaine ?",
@@ -3015,7 +3048,8 @@
                 },
                 {
                   "texte": "Voilà, voilà, je pense que j'ai tout dit.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "« Je suis là après 18 h » était la phrase à retenir. Celle-ci passe devant."
                 },
                 {
                   "texte": "Merci, à bientôt.",
@@ -3061,7 +3095,8 @@
                 },
                 {
                   "texte": "oui, bonjour, excusez-moi,",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Un bonjour vient d'être dit. Le second et l'excuse retardent le nom de Lina."
                 },
                 {
                   "texte": "j'appelle pour ma fille, Lina Benoît,",
@@ -3073,7 +3108,8 @@
                 },
                 {
                   "texte": "Alors, euh, voilà, comment vous dire.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "L'école attend la raison de l'appel. « Comment vous dire » la fait attendre."
                 },
                 {
                   "texte": "Elle a de la fièvre ce matin,",
@@ -3081,7 +3117,8 @@
                 },
                 {
                   "texte": "je l'ai prise deux fois, presque 39,5,",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "L'école doit savoir que Lina est absente. Sa température, c'est pour le médecin."
                 },
                 {
                   "texte": "et elle ne viendra pas aujourd'hui.",
@@ -3093,7 +3130,8 @@
                 },
                 {
                   "texte": "Je suis vraiment désolé·e, je sais que ce n'est pas pratique pour vous.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Une absence pour fièvre n'appelle pas d'excuse. L'école retient le rappel de demain."
                 },
                 {
                   "texte": "Si elle a des devoirs,",
@@ -3105,7 +3143,8 @@
                 },
                 {
                   "texte": "Enfin, s'il y en a, je ne sais pas, c'est comme vous voulez.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Le frère à 16 h 30 était une solution claire. « Comme vous voulez » la rend vague."
                 },
                 {
                   "texte": "Merci, bonne journée.",
@@ -3151,7 +3190,8 @@
                 },
                 {
                   "texte": "Bon, je fais vite, enfin, j'essaie, tu me connais.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Annoncer que tu fais vite prend déjà du temps. Thomas attend sa mission."
                 },
                 {
                   "texte": "Pour samedi, tu t'occupes des boissons,",
@@ -3163,7 +3203,8 @@
                 },
                 {
                   "texte": "Enfin, vingt, à peu près, tu vois l'idée.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Vingt bouteilles était précis. « À peu près » laisse Thomas deviner."
                 },
                 {
                   "texte": "Surtout, tu retiens Yasmine jusqu'à 20 h.",
@@ -3171,7 +3212,8 @@
                 },
                 {
                   "texte": "Pas avant 20 h, hein, vraiment, sinon tout tombe à l'eau.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "« Jusqu'à 20 h » était clair. L'insistance noie l'heure dans la menace."
                 },
                 {
                   "texte": "Emmène-la boire un verre au Rendez-vous,",
@@ -3179,7 +3221,8 @@
                 },
                 {
                   "texte": "enfin, tu fais comme tu le sens, c'est toi qui vois,",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Le Rendez-vous était une consigne utile. « C'est toi qui vois » la rend facultative."
                 },
                 {
                   "texte": "et à 20 h, vous montez chez Inès, au troisième.",
@@ -3195,7 +3238,8 @@
                 },
                 {
                   "texte": "Voilà, je crois que je n'ai rien oublié, normalement.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "« Ne dis rien à Yasmine » était la dernière consigne. Douter d'avoir tout dit la recouvre."
                 },
                 {
                   "texte": "À samedi.",
@@ -3245,7 +3289,8 @@
                 },
                 {
                   "texte": "je ne sais pas si vous vous souvenez de moi,",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "L'agence l'a appelé ce matin. Douter qu'on se souvienne de lui le rend oubliable."
                 },
                 {
                   "texte": "vous m'avez appelé ce matin à 10 h",
@@ -3257,7 +3302,8 @@
                 },
                 {
                   "texte": "Désolé, je n'ai pas pu décrocher, j'étais en cours, enfin, en TD, bref.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Un appel manqué n'appelle pas d'excuse. Le TD ne dit rien du stage."
                 },
                 {
                   "texte": "Le stage m'intéresse beaucoup.",
@@ -3265,7 +3311,8 @@
                 },
                 {
                   "texte": "Vraiment beaucoup, c'est exactement ce que je cherche, je pense.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "« Je pense » affaiblit l'envie que « m'intéresse beaucoup » venait de dire."
                 },
                 {
                   "texte": "Je suis libre à partir du 2 mars, pour six mois.",
@@ -3273,7 +3320,8 @@
                 },
                 {
                   "texte": "Enfin, si c'est toujours d'actualité, vous avez peut-être déjà trouvé quelqu'un.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Supposer que la place est prise donne à l'agence l'idée de ne pas rappeler."
                 },
                 {
                   "texte": "Vous pouvez me rappeler au 07 61 22 84 15,",
@@ -3289,7 +3337,8 @@
                 },
                 {
                   "texte": "Voilà, euh, au revoir.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "« Merci beaucoup, bonne journée » terminait le message. Ce second au revoir le traîne."
                 }
               ],
               "explication": "S'excuser, douter que le stage soit encore libre, insister sur son envie : l'agence retient le nom, la date de début et quand rappeler."
@@ -3331,7 +3380,8 @@
                 },
                 {
                   "texte": "excusez-moi de vous déranger,",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Tu réponds à son annonce, il attend des appels. L'excuse dit que tu déranges."
                 },
                 {
                   "texte": "je vous appelle pour le T2 de la rue Carnot.",
@@ -3339,7 +3389,8 @@
                 },
                 {
                   "texte": "Celui à 640 €, si j'ai bien lu l'annonce, je crois.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "La rue Carnot suffisait à situer l'appartement. Douter du loyer fait penser que tu as lu trop vite."
                 },
                 {
                   "texte": "Je voudrais le visiter cette semaine.",
@@ -3355,7 +3406,8 @@
                 },
                 {
                   "texte": "Enfin, je peux m'arranger, hein, ça dépend, je suis assez flexible.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Tes horaires étaient nets. « Ça dépend » les rend flous au moment de fixer une visite."
                 },
                 {
                   "texte": "Mon dossier est complet : CDI, trois fiches de paie et un garant.",
@@ -3363,7 +3415,8 @@
                 },
                 {
                   "texte": "Je suis quelqu'un de très calme, très sérieux, vraiment, je vous assure.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Ton dossier complet prouve ton sérieux. L'affirmer en plus fait douter."
                 },
                 {
                   "texte": "Je peux vous l'envoyer ce soir.",
@@ -3375,7 +3428,8 @@
                 },
                 {
                   "texte": "Voilà, j'espère vraiment que vous me rappellerez.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Ton numéro était la bonne fin. Espérer un rappel le rend moins probable."
                 },
                 {
                   "texte": "Merci, bonne soirée.",

@@ -4,6 +4,7 @@ import { ScenarioSchema } from './ville.js'
 import {
   longueursDepassees,
   PLACES_DECORS,
+  pourquoiCouperAReprendre,
   typographierVille,
   typographieVille,
 } from './villeContenu.js'
@@ -50,6 +51,53 @@ describe('longueursDepassees', () => {
     expect(longueursDepassees('Le banc', scenario)).toEqual([
       { chemin: 'accroche', champ: 'accroche', etape: null, longueur: 91, max: 90 },
       { chemin: 'etapes.0.conseil', champ: 'conseil', etape: 0, longueur: 121, max: 120 },
+    ])
+  })
+})
+
+describe('the reasons of « Va à l’essentiel »', () => {
+  const scenario = (segments: { texte: string; superflu: boolean; pourquoi?: string }[]) =>
+    ScenarioSchema.parse({
+      version: 1,
+      accroche: 'Le miel du marché.',
+      situation: 'Tu vends ton miel.',
+      decor: { cle: 'marche', distribution: [{ personnage: 'toi', place: 'vendeur' }] },
+      etapes: [
+        {
+          mecanique: 'couper',
+          consigne: 'Touche ce que ton boniment peut perdre.',
+          passages: [{ segments, explication: 'Les précautions font douter.' }],
+        },
+      ],
+    })
+
+  it('finds a superfluous piece without its reason, and a needed one with a reason', () => {
+    const s = scenario([
+      { texte: 'Bonjour,', superflu: false, pourquoi: 'Rien.' },
+      { texte: 'alors, euh,', superflu: true },
+      { texte: 'ce miel est à 9 €.', superflu: false },
+    ])
+    expect(pourquoiCouperAReprendre(s)).toEqual([
+      { chemin: 'etapes.0.passages.0.segments.0.pourquoi', manque: false },
+      { chemin: 'etapes.0.passages.0.segments.1.pourquoi', manque: true },
+    ])
+  })
+
+  it('holds a reason to 120 characters', () => {
+    const s = scenario([
+      { texte: 'Bonjour,', superflu: false },
+      { texte: 'je pense,', superflu: true, pourquoi: 'z'.repeat(121) },
+      { texte: 'ce miel est à 9 €.', superflu: false },
+    ])
+    expect(pourquoiCouperAReprendre(s)).toEqual([])
+    expect(longueursDepassees('Le miel', s)).toEqual([
+      {
+        chemin: 'etapes.0.passages.0.segments.1.pourquoi',
+        champ: 'pourquoi',
+        etape: 0,
+        longueur: 121,
+        max: 120,
+      },
     ])
   })
 })

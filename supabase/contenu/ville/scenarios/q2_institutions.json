@@ -1617,7 +1617,8 @@
                 },
                 {
                   "texte": "Alors, je vais essayer de faire court, promis.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Promettre d'être court rallonge déjà. Commence par la crèche."
                 },
                 {
                   "texte": "La crèche des Tilleuls ferme à 18 h.",
@@ -1629,7 +1630,8 @@
                 },
                 {
                   "texte": "Je pense que peut-être, enfin, c'est un sujet un petit peu important.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Si tu doutes que le sujet compte, la salle en doute aussi. Les horaires montraient qu'il compte."
                 },
                 {
                   "texte": "Chaque soir, des parents courent, paient une nounou ou renoncent à un emploi.",
@@ -1637,7 +1639,8 @@
                 },
                 {
                   "texte": "Voilà, c'est un peu ça, le problème, en gros.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Les parents qui courent disaient le problème. Le résumer « en gros » l'affaiblit."
                 },
                 {
                   "texte": "Nous ouvrirons la crèche jusqu'à 19 h 30 dès la rentrée.",
@@ -1649,7 +1652,8 @@
                 },
                 {
                   "texte": "Enfin, on essaiera, si tout va bien, on verra.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Ta promesse de 19 h 30 s'annule quand tu ajoutes « on verra »."
                 }
               ],
               "explication": "Les phrases qui annoncent, hésitent ou résument n'apportent rien. Et une promesse suivie de « on verra » n'en est plus une."
@@ -1658,7 +1662,8 @@
               "segments": [
                 {
                   "texte": "Excusez-moi, je vous ai déjà pris beaucoup de temps.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "T'excuser du temps pris donne envie que tu finisses, juste avant l'appel à voter."
                 },
                 {
                   "texte": "Dans dix jours, vous choisirez qui s'occupera de la ville pendant six ans.",
@@ -1666,7 +1671,8 @@
                 },
                 {
                   "texte": "Six ans, c'est long, c'est vraiment très long, six ans.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "La salle a entendu « six ans » la première fois. Les deux redites ralentissent ta fin."
                 },
                 {
                   "texte": "Nous avons fait trois promesses.",
@@ -1686,7 +1692,8 @@
                 },
                 {
                   "texte": "Voilà, en gros, c'est à peu près tout, je crois.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Tes trois promesses étaient nettes. « À peu près » les rend floues juste avant ta demande."
                 },
                 {
                   "texte": "Ce jour-là, venez voter, et faites venir vos voisins.",
@@ -1698,7 +1705,8 @@
                 },
                 {
                   "texte": "Merci beaucoup, vraiment, merci à tous.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Un « Merci » est déjà là. Le deuxième dilue ton appel à voter."
                 }
               ],
               "explication": "Excuses, redites et « voilà, en gros » affaiblissent une fin. Un discours se termine sur ce que tu demandes aux gens."
@@ -1761,7 +1769,8 @@
                 },
                 {
                   "texte": "Je ne suis pas spécialiste de ces questions, hein, je le dis tout de suite.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Les élus t'écoutent pour ton quartier. Te dire non spécialiste leur donne une raison de moins de t'écouter."
                 },
                 {
                   "texte": "Entre la résidence des Glycines et le marché, il y a 1,2 km d'avenue.",
@@ -1773,7 +1782,8 @@
                 },
                 {
                   "texte": "Pas un seul banc, je le répète, sur toute l'avenue.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "« Pas un seul banc » vient d'être dit. Le répéter ralentit ta demande."
                 },
                 {
                   "texte": "Les 140 résidents des Glycines ont plus de 75 ans.",
@@ -1781,7 +1791,8 @@
                 },
                 {
                   "texte": "C'est un petit peu embêtant, quelque part.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "140 résidents de plus de 75 ans parlent d'eux-mêmes. « Un petit peu embêtant » les minimise."
                 },
                 {
                   "texte": "Beaucoup ne vont plus au marché à pied.",
@@ -1789,7 +1800,8 @@
                 },
                 {
                   "texte": "Peut-être qu'on pourrait éventuellement envisager quelque chose.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Trois hésitations avant ta demande la vident. « Nous demandons six bancs » suit, et suffit."
                 },
                 {
                   "texte": "Nous demandons six bancs, un tous les 200 mètres.",
@@ -1802,7 +1814,8 @@
               "segments": [
                 {
                   "texte": "Alors, c'est une très bonne question, merci de la poser.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Saluer la question gagne du temps sans répondre. Les élus attendent le prix."
                 },
                 {
                   "texte": "Un banc coûte environ 800 €, posé.",
@@ -1814,7 +1827,8 @@
                 },
                 {
                   "texte": "Enfin, je crois, il faudrait revérifier, je ne voudrais pas dire de bêtise.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Ton chiffre de 4 800 € devient douteux dès que tu doutes de lui."
                 },
                 {
                   "texte": "La résidence propose d'en payer deux.",
@@ -1826,7 +1840,8 @@
                 },
                 {
                   "texte": "Voilà, je ne sais pas si j'ai bien répondu à votre question.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Les 3 200 € à la charge de la ville répondaient. Douter après fait douter du chiffre."
                 }
               ],
               "explication": "« Très bonne question » et « je ne sais pas si j'ai bien répondu » entourent tes chiffres de doute. Donne-les et arrête-toi."
@@ -1871,7 +1886,8 @@
               "segments": [
                 {
                   "texte": "Écoutez, je vais être très honnête avec vous.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "« Je vais être honnête » laisse entendre que tu ne l'étais pas avant. La journaliste peut le citer."
                 },
                 {
                   "texte": "La piscine rouvrira en avril, avec trois mois de retard.",
@@ -1879,7 +1895,8 @@
                 },
                 {
                   "texte": "Alors oui, c'est vrai, c'est un retard, on ne va pas se le cacher.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "« On ne va pas se le cacher » fait penser que tu aurais pu. Le retard était déjà dit."
                 },
                 {
                   "texte": "En vidant le bassin, les ouvriers ont trouvé une fissure sur toute la longueur.",
@@ -1891,7 +1908,8 @@
                 },
                 {
                   "texte": "Voilà, c'est un peu technique, mais bon, c'est comme ça.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "« C'est comme ça » ferait un titre résigné. La fissure expliquait tout."
                 },
                 {
                   "texte": "D'ici avril, les écoles nageront à Villeneuve, en car payé par la ville.",
@@ -1899,7 +1917,8 @@
                 },
                 {
                   "texte": "Je ne sais pas si c'est très clair, ce que je dis.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Douter d'être clair invite la journaliste à écrire que tu ne l'es pas."
                 },
                 {
                   "texte": "Les abonnements seront prolongés de trois mois.",
@@ -1912,7 +1931,8 @@
               "segments": [
                 {
                   "texte": "Alors, pour vous répondre, enfin, pour essayer de vous répondre.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "« Essayer de répondre » annonce une réponse incomplète. Donne le prix du car tout de suite."
                 },
                 {
                   "texte": "Le car coûte 9 000 € pour les trois mois.",
@@ -1924,7 +1944,8 @@
                 },
                 {
                   "texte": "Ça, c'est quand même une bonne nouvelle, je trouve, honnêtement.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Te féliciter toi-même peut faire le titre. La garantie décennale se suffit."
                 },
                 {
                   "texte": "La ville ne paie donc que le car.",
@@ -1932,7 +1953,8 @@
                 },
                 {
                   "texte": "Voilà, je pense que j'ai à peu près tout dit.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "« La ville ne paie que le car » était ta meilleure fin. « À peu près » la rend incertaine."
                 }
               ],
               "explication": "Ce qui entoure ta réponse la rend hésitante. Combien, et qui paie : c'est toute la réponse qu'attend la journaliste."
@@ -1999,7 +2021,8 @@
                 },
                 {
                   "texte": "Vraiment, ça fait très plaisir de voir autant de monde, sincèrement.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Le merci d'avant suffisait. Les riverains sont venus pour leurs canalisations."
                 },
                 {
                   "texte": "Les canalisations d'eau de la rue Voltaire ont quatre-vingts ans.",
@@ -2011,7 +2034,8 @@
                 },
                 {
                   "texte": "Donc, comme on dit, il était temps de faire quelque chose, quelque part.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Les fuites et les coupures le prouvaient. « Comme on dit » et « quelque part » diluent la raison."
                 },
                 {
                   "texte": "Les travaux commencent le 3 mars et durent huit semaines.",
@@ -2019,7 +2043,8 @@
                 },
                 {
                   "texte": "Enfin, huit semaines, normalement, on espère, on croise les doigts.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "« On croise les doigts » rend la date de fin incertaine pour chaque riverain."
                 },
                 {
                   "texte": "La rue sera fermée aux voitures de 8 h à 17 h, en semaine.",
@@ -2031,7 +2056,8 @@
                 },
                 {
                   "texte": "Je ne sais pas si vous avez des questions, enfin, on verra après.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Annoncer les questions avec « on verra » n'invite personne à en poser."
                 }
               ],
               "explication": "Une durée suivie de « normalement, on espère » fait douter de toute la date. Dis-la nette : le 3 mars, huit semaines."
@@ -2040,7 +2066,8 @@
               "segments": [
                 {
                   "texte": "Alors, c'est une question qu'on nous pose beaucoup, et c'est normal.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Le riverain veut savoir où se garer. Commenter sa question retarde la réponse."
                 },
                 {
                   "texte": "Pendant les travaux, vous pourrez vous garer gratuitement sur le parking du gymnase.",
@@ -2052,7 +2079,8 @@
                 },
                 {
                   "texte": "Donc, en gros, pour résumer ce que je viens de dire, vous pourrez vous garer.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Le parking du gymnase est dit deux phrases plus tôt. Ce résumé le redit en plus flou."
                 },
                 {
                   "texte": "Les livraisons et les ambulances pourront toujours passer.",
@@ -2060,7 +2088,8 @@
                 },
                 {
                   "texte": "J'espère que ça répond un peu à votre question, madame.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "« Un peu » rabaisse une réponse complète : le parking, les soirs, les ambulances."
                 }
               ],
               "explication": "Résumer ce que tu viens de dire deux phrases plus tôt, c'est le dire deux fois. La réponse tient dans les trois phrases utiles."
@@ -2127,7 +2156,8 @@
                 },
                 {
                   "texte": "Je voudrais d'abord remercier, bien sûr, et je n'oublie personne, enfin j'espère.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Annoncer les remerciements et craindre d'oublier quelqu'un retarde les mercis eux-mêmes."
                 },
                 {
                   "texte": "Merci aux agents de la ville, qui ont tenu bon pendant la crue de juin.",
@@ -2135,7 +2165,8 @@
                 },
                 {
                   "texte": "Merci aussi, évidemment, à toutes celles et ceux qui, de près ou de loin, ont contribué.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "« De près ou de loin » ne nomme personne. Les agents et les bénévoles, eux, se reconnaissent."
                 },
                 {
                   "texte": "Merci aux 300 bénévoles qui ont vidé les caves du bas de la ville.",
@@ -2143,7 +2174,8 @@
                 },
                 {
                   "texte": "Et merci, encore une fois, merci à tous, vraiment.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Après deux mercis précis, ce merci général les noie."
                 },
                 {
                   "texte": "Cette année, nous reconstruirons la passerelle emportée par la rivière.",
@@ -2155,7 +2187,8 @@
                 },
                 {
                   "texte": "Enfin, c'est l'objectif, on fera au mieux, comme toujours.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "« Elle rouvrira avant l'été » était une promesse. « On fera au mieux » la reprend."
                 }
               ],
               "explication": "Un merci précis touche. Un merci à ceux qui ont aidé « de près ou de loin » ne touche personne : garde ceux qui nomment."
@@ -2164,7 +2197,8 @@
               "segments": [
                 {
                   "texte": "Je ne vais pas faire un long discours, rassurez-vous.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Promettre d'être bref fait penser que tu pourrais être long. Commence par la maison de santé."
                 },
                 {
                   "texte": "En septembre, la maison de santé ouvrira avec quatre médecins.",
@@ -2172,7 +2206,8 @@
                 },
                 {
                   "texte": "Quatre médecins, oui, quatre, vous avez bien entendu.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "La salle a entendu. Un temps de silence après « quatre médecins » marque plus que la redite."
                 },
                 {
                   "texte": "Depuis le départ du docteur Morin, il n'en reste qu'un.",
@@ -2188,7 +2223,8 @@
                 },
                 {
                   "texte": "Voilà, voilà, je crois que j'ai fini.",
-                  "superflu": true
+                  "superflu": true,
+                  "pourquoi": "Tes vœux étaient la bonne dernière phrase. « Je crois que j'ai fini » les recouvre."
                 }
               ],
               "explication": "Annoncer qu'on sera bref, puis qu'on a fini, encadre le discours de mots vides. Laisse les vœux être ta dernière phrase."

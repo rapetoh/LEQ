@@ -412,6 +412,18 @@ function Contenu({ etape: e, nom }: { etape: EtapeScene; nom: (cle: string) => s
                   </span>
                 ))}
               </p>
+              {passage.segments.some((seg) => seg.superflu && seg.pourquoi) ? (
+                <ul className={styles.liste}>
+                  {passage.segments.map((seg, k) =>
+                    seg.superflu ? (
+                      <li key={k} className={styles.element}>
+                        <del className={styles.superflu}>{seg.texte}</del>
+                        {seg.pourquoi ? <p className={styles.explication}>{seg.pourquoi}</p> : null}
+                      </li>
+                    ) : null,
+                  )}
+                </ul>
+              ) : null}
               <p className={styles.explication}>{passage.explication}</p>
             </Bloc>
           ))}

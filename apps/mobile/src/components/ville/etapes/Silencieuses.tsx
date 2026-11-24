@@ -1,7 +1,15 @@
 // The steps played without speaking: choose (the pieces of a case, an opening), judge two pleas
 // (find what does not hold), put a speech in order. Each says right away what was right and why,
-// so the spoken step that follows starts from it.
-import { verdictChoisir, verdictOrdonner } from '@leq/domaine'
+// so the spoken step that follows starts from it. Options show in an order of their own for each
+// play (`ordreAuHasard`); the verdict reads the content's indexes.
+import {
+  erreursAuRang,
+  essaisJuger,
+  ordreAuHasard,
+  verdictChoisir,
+  verdictJuger,
+  verdictOrdonner,
+} from '@leq/domaine'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native'
 import Animated, {
@@ -35,16 +43,27 @@ function hauteurFeuille(h: number): number {
   return Math.round(h * 0.74)
 }
 
+/** A seed drawn once per play: the order the options show in. */
+function useGraine(): number {
+  const [graine] = useState(() => 1 + Math.floor(Math.random() * 1_000_000))
+  return graine
+}
+
 // ── Choisir ───────────────────────────────────────────────────────────────────────────────
 
 export function EtapeChoisir({ etape, ctx, surFin }: PropsEtape<'choisir'>) {
   const { height } = useWindowDimensions()
+  const graine = useGraine()
   const [manche, setManche] = useState(0)
   const [pris, setPris] = useState<number[]>([])
   const [revele, setRevele] = useState(false)
   const choix = useRef<number[][]>([])
   const m = etape.manches[manche]!
   const total = etape.manches.length
+  const ordre = useMemo(
+    () => ordreAuHasard(graine + manche * 7919, m.options.length),
+    [graine, manche, m.options.length],
+  )
 
   const basculer = (i: number) => {
     if (revele) return
@@ -71,7 +90,7 @@ export function EtapeChoisir({ etape, ctx, surFin }: PropsEtape<'choisir'>) {
       setRevele(false)
       return
     }
-    const v = verdictChoisir(etape, choix.current)
+    const v = verdictChoisir(etape, ctx.rang, choix.current)
     const attendues = etape.manches.reduce((s, x) => s + x.nombre, 0)
     surFin({
       mecanique: 'choisir',
@@ -101,7 +120,8 @@ export function EtapeChoisir({ etape, ctx, surFin }: PropsEtape<'choisir'>) {
               : t('ville.choisir.choisisN', { n: m.nombre })}
           </Texte>
           <View style={styles.options}>
-            {m.options.map((o, i) => {
+            {ordre.map((i) => {
+              const o = m.options[i]!
               const choisie = pris.includes(i)
               const etat: EtatOption = !revele
                 ? choisie
@@ -202,7 +222,14 @@ function Option({
 
 export function EtapeJuger({ etape, ctx, surFin }: PropsEtape<'juger'>) {
   const { height } = useWindowDimensions()
+  const graine = useGraine()
+  const ordre = useMemo(
+    () => ordreAuHasard(graine, etape.options.length),
+    [graine, etape.options.length],
+  )
   const [pris, setPris] = useState<number | null>(null)
+  /** The wrong picks already validated: at Facile, the first one leaves a second try. */
+  const [ecartees, setEcartees] = useState<number[]>([])
   const [revele, setRevele] = useState(false)
   /** The plea being spoken, by its index. */
   const [parle, setParle] = useState<number | null>(null)
@@ -238,13 +265,20 @@ export function EtapeJuger({ etape, ctx, surFin }: PropsEtape<'juger'>) {
     tour.current += 1
     ctx.plateau.arreter()
     setParle(null)
-    if (etape.options[pris]?.faible) vibrerSucces()
+    const juste = etape.options[pris]?.faible === true
+    if (juste) vibrerSucces()
     else vibrerErreur()
+    if (!juste && ecartees.length + 1 < essaisJuger(ctx.rang)) {
+      setEcartees([...ecartees, pris])
+      setPris(null)
+      return
+    }
     setRevele(true)
   }
 
   const continuer = () => {
-    const juste = pris !== null && etape.options[pris]?.faible === true
+    const juste = verdictJuger(etape, ctx.rang, [...ecartees, ...(pris === null ? [] : [pris])])
+      .gagnee
     const bonne = etape.options.find((o) => o.faible)
     surFin({
       mecanique: 'juger',
@@ -259,7 +293,7 @@ export function EtapeJuger({ etape, ctx, surFin }: PropsEtape<'juger'>) {
         },
       ],
       conseil: null,
-      resultat: { choix: pris },
+      resultat: { choix: pris, ecartees },
     })
   }
 
@@ -293,17 +327,21 @@ export function EtapeJuger({ etape, ctx, surFin }: PropsEtape<'juger'>) {
         ))}
         <TitreFeuille>{etape.question}</TitreFeuille>
         <View style={styles.options}>
-          {etape.options.map((o, i) => {
+          {ordre.map((i) => {
+            const o = etape.options[i]!
             const choisie = pris === i
+            const ecartee = ecartees.includes(i)
             const etat: EtatOption = !revele
-              ? choisie
-                ? 'choisie'
-                : 'libre'
+              ? ecartee
+                ? 'fausse'
+                : choisie
+                  ? 'choisie'
+                  : 'libre'
               : o.faible
                 ? choisie
                   ? 'juste'
                   : 'oubliee'
-                : choisie
+                : choisie || ecartee
                   ? 'fausse'
                   : 'eteinte'
             return (
@@ -311,9 +349,11 @@ export function EtapeJuger({ etape, ctx, surFin }: PropsEtape<'juger'>) {
                 key={i}
                 texte={o.texte}
                 etat={etat}
-                explication={revele && (choisie || o.faible) ? o.explication : null}
+                explication={
+                  ecartee || (revele && (choisie || o.faible)) ? o.explication : null
+                }
                 onPress={() => {
-                  if (revele) return
+                  if (revele || ecartee) return
                   vibrerLeger()
                   setPris(i)
                 }}
@@ -321,6 +361,11 @@ export function EtapeJuger({ etape, ctx, surFin }: PropsEtape<'juger'>) {
             )
           })}
         </View>
+        {!revele && ecartees.length > 0 ? (
+          <Animated.Text entering={FadeIn.duration(200)} style={styles.encore}>
+            {t('ville.juger.encoreUnEssai')}
+          </Animated.Text>
+        ) : null}
       </ScrollView>
       {revele ? (
         <Bouton libelle={t('ville.scene.continuer')} onPress={continuer} relief />
@@ -369,7 +414,7 @@ export function EtapeOrdonner({ etape, ctx, surFin }: PropsEtape<'ordonner'>) {
   }
 
   const continuer = () => {
-    const v = verdictOrdonner(etape, erreurs)
+    const v = verdictOrdonner(etape, ctx.rang, erreurs)
     const ligne: LigneBilan = {
       texte:
         erreurs === 0
@@ -390,12 +435,13 @@ export function EtapeOrdonner({ etape, ctx, surFin }: PropsEtape<'ordonner'>) {
     })
   }
 
+  const nPermises = erreursAuRang(etape.max_erreurs, ctx.rang)
   const permises =
-    etape.max_erreurs === 0
+    nPermises === 0
       ? t('ville.ordonner.aucunePermise')
-      : etape.max_erreurs === 1
+      : nPermises === 1
         ? t('ville.ordonner.unePermise')
-        : t('ville.ordonner.permises', { n: etape.max_erreurs })
+        : t('ville.ordonner.permises', { n: nPermises })
 
   return (
     <Feuille bas={ctx.bas} style={{ maxHeight: hauteurFeuille(height) }}>
@@ -434,7 +480,7 @@ export function EtapeOrdonner({ etape, ctx, surFin }: PropsEtape<'ordonner'>) {
         </View>
         {erreurs > 0 ? (
           <Text
-            style={[styles.compteErreurs, erreurs > etape.max_erreurs && styles.compteErreursTrop]}
+            style={[styles.compteErreurs, erreurs > nPermises && styles.compteErreursTrop]}
           >
             {erreurs === 1
               ? t('ville.ordonner.uneErreur')
@@ -590,4 +636,5 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   compteErreursTrop: { color: couleurs.orangeSurNuit },
+  encore: { fontFamily: polices.bold, fontSize: 14, color: couleurs.orangeSurNuit },
 })

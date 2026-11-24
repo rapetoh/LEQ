@@ -606,7 +606,7 @@ The games section rebuilt as a city (docs/VILLE.md). Places, characters, activit
 
 ### scenarios
 
-- `id uuid pk`, `cle unique`, `activite_id fk`, `titre`, `contenu jsonb` (`ScenarioSchema`: `{version: 1, accroche, situation, decor {cle, options, distribution[{personnage, place}], vue}, etapes[1..4]}`, each step in the shape of its mechanic), `origine in (banque, rebecca, generateur, personnel)`, `proprietaire_id fk profils` (set exactly when `origine = 'personnel'`: a scenario prepared from the person's real moment, visible to them alone), `publie_le` (null or past: visible), `cree_par`, `provisoire`, `actif`, timestamps.
+- `id uuid pk`, `cle unique`, `activite_id fk`, `titre`, `contenu jsonb` (`ScenarioSchema`: `{version: 1, accroche, situation, decor {cle, options, distribution[{personnage, place}], vue}, etapes[1..4]}`, each step in the shape of its mechanic; since `20261124110000` a `couper` segment is `{texte, superflu, pourquoi?}`, `pourquoi` being why that superfluous piece can go, 120 characters at most, present on every superfluous segment of the bank and on none that is needed), `origine in (banque, rebecca, generateur, personnel)`, `proprietaire_id fk profils` (set exactly when `origine = 'personnel'`: a scenario prepared from the person's real moment, visible to them alone), `publie_le` (null or past: visible), `cree_par`, `provisoire`, `actif`, timestamps.
 - RLS: authenticated read active, published rows that are public or their own; admin everything. The server's routes read a scenario under the same rule.
 
 ### parties

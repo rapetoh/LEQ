@@ -98,8 +98,8 @@ export function EtapeObserver({ etape, ctx, surFin }: PropsEtape<'observer'>) {
 /**
  * When each filler should come in the recording, from where it stands in the text: the time is
  * shared out by syllables, a comma counting as one more and a full stop as two (the voice pauses
- * there). Good to a few tenths of a second on a voice that speaks evenly, inside the 1.4 s a tap
- * is given.
+ * there). Good to a few tenths of a second on a voice that speaks evenly, inside the window a
+ * tap is given (`reglagesReperer`: 2.6 s at Facile, 1.2 s at Expert).
  */
 export function occurrencesEstimees(texte: string, cibles: readonly string[], dureeS: number) {
   const jetons = texte.split(/\s+/).filter(Boolean)
@@ -151,7 +151,7 @@ export function EtapeReperer({ etape, ctx, surFin }: PropsEtape<'reperer'>) {
   const terminer = () => {
     if (fini.current) return
     fini.current = true
-    const v = verdictReperer(etape, occurrences.current, taps.current)
+    const v = verdictReperer(etape, ctx.rang, occurrences.current, taps.current)
     const total = occurrences.current.length
     surFin({
       mecanique: 'reperer',
@@ -206,7 +206,7 @@ export function EtapeReperer({ etape, ctx, surFin }: PropsEtape<'reperer'>) {
     vibrerLeger()
     echelle.set(withSequence(withTiming(0.92, { duration: 60 }), withTiming(1, { duration: 140 })))
     // A tap near a filler not caught yet lights the counter at once.
-    const v = verdictReperer(etape, occurrences.current, taps.current)
+    const v = verdictReperer(etape, ctx.rang, occurrences.current, taps.current)
     setAttrapees(v.attrapees)
   }
 

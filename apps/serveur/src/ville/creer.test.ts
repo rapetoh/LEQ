@@ -243,6 +243,13 @@ describe('consignesScene', () => {
     expect(texte).toContain('« Les tomates »')
     expect(texte).toContain('- marche : places vendeur, client ; vues large, client')
   })
+
+  it('asks a reason on every superfluous piece to cut, and holds it to 120 characters', () => {
+    const texte = consignesScene(CONTEXTE, { texte: '', brouillon: null, activite: null })
+    expect(texte).toContain('Chaque segment superflu porte un `pourquoi`')
+    expect(texte).toContain("- pourquoi d'un segment superflu (couper) : 120")
+    expect(texte).toContain('"pourquoi"')
+  })
 })
 
 describe('the contract a draft is held to', () => {
@@ -437,6 +444,29 @@ describe('the writing a machine can check', () => {
     expect(problemesEcriture('x'.repeat(45), s)).toEqual([
       'accroche : phrase qui affirme puis nie son contraire, à réécrire',
       'titre : 45 caractères, 40 au plus, à raccourcir',
+    ])
+  })
+
+  it('asks why each superfluous piece of « Va à l’essentiel » can go, and nothing on a needed one', () => {
+    const couper = avecEtape({
+      mecanique: 'couper',
+      consigne: 'Touche ce que ton boniment peut perdre.',
+      passages: [
+        {
+          segments: [
+            { texte: 'Bonjour,', superflu: false, pourquoi: 'Un bonjour.' },
+            { texte: 'alors, euh,', superflu: true },
+            { texte: "c'est un bon vélo, je pense,", superflu: true, pourquoi: 'y'.repeat(121) },
+            { texte: 'à 150 €.', superflu: false },
+          ],
+          explication: 'Les précautions font douter du vélo.',
+        },
+      ],
+    }) as Scenario
+    expect(problemesEcriture('Le vélo', couper)).toEqual([
+      'etapes.0.passages.0.segments.2.pourquoi : 121 caractères, 120 au plus, à raccourcir',
+      'etapes.0.passages.0.segments.0.pourquoi : à retirer, un morceau utile ne dit pas pourquoi le couper',
+      'etapes.0.passages.0.segments.1.pourquoi : manquant, dis pourquoi ce morceau superflu peut partir',
     ])
   })
 })
