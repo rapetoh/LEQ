@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useId, useState } from 'react'
-import { NOMS_REGION, type Profil } from '@leq/domaine'
+import { NOMS_REGION, type FormuleDetail, type Profil } from '@leq/domaine'
+import { DialogueConfirmation } from '../../composants/Dialogue'
 import { DialogueEdition } from '../../composants/DialogueEdition'
 import { BarreOutils, Echec, Filtres, Squelette, Vide } from '../../composants/Etats'
 import { Icone } from '../../composants/Icone'
@@ -9,16 +10,31 @@ import lignes from '../../composants/Lignes.module.css'
 import { useNotifier } from '../../composants/toastContext'
 import { fr } from '../../fr'
 import {
+  dateLongue,
+  DUREES_OFFRE,
+  finOffre,
+  formuleApresRetrait,
+  formulesAOffrir,
+  offreDe,
+  type DureeOffre,
+} from '../../modele/offres'
+import { chargerFormules, cleRequeteFormules } from '../../services/formules'
+import {
+  chargerAbonnements,
   chargerComptes,
   chargerProfils,
   chargerSuspensions,
+  cleRequeteAbonnements,
   cleRequeteComptes,
   cleRequeteProfils,
   cleRequeteSuspensions,
+  offrirFormule,
   reactiverCompte,
+  retirerOffre,
   suspendreCompte,
 } from '../../services/utilisateurs'
 import styles from '../banques/Banques.module.css'
+import offreStyles from './Offre.module.css'
 
 const u = fr.utilisateurs
 
@@ -47,9 +63,43 @@ export function Utilisateurs() {
     queryFn: () => chargerComptes(ids),
     enabled: ids.length > 0,
   })
+  const formules = useQuery({ queryKey: cleRequeteFormules, queryFn: chargerFormules })
+  const abonnements = useQuery({ queryKey: cleRequeteAbonnements, queryFn: chargerAbonnements })
   const [recherche, setRecherche] = useState('')
   const [filtre, setFiltre] = useState<Filtre>('tous')
   const [aSuspendre, setASuspendre] = useState<Profil | null>(null)
+  const [aOffrir, setAOffrir] = useState<Profil | null>(null)
+  const [aRetirer, setARetirer] = useState<Profil | null>(null)
+  const maintenant = new Date()
+  const offrables = formulesAOffrir(formules.data ?? [])
+  const lignesAbonnements = abonnements.data ?? []
+  const nomFormule = (cle: string) => formules.data?.find((f) => f.cle === cle)?.nom ?? cle
+
+  const offre = useMutation({
+    mutationFn: offrirFormule,
+    onSuccess: (_rien, demande) => {
+      const prenom = profils.data?.find((p) => p.id === demande.utilisateur)?.prenom ?? null
+      notifier({ type: 'succes', message: u.offre.offert(nomFormule(demande.formule), prenom) })
+      setAOffrir(null)
+      return clientRequetes.invalidateQueries({ queryKey: cleRequeteAbonnements })
+    },
+    onError: (e: Error) =>
+      notifier({ type: 'erreur', message: u.offre.erreur, details: e.message }),
+  })
+  const retrait = useMutation({
+    mutationFn: retirerOffre,
+    onSuccess: () => {
+      notifier({ type: 'succes', message: u.offre.retire })
+      setARetirer(null)
+      return clientRequetes.invalidateQueries({ queryKey: cleRequeteAbonnements })
+    },
+    onError: (e: Error) =>
+      notifier({ type: 'erreur', message: u.offre.erreurRetrait, details: e.message }),
+  })
+  const apresRetrait = aRetirer
+    ? formuleApresRetrait(lignesAbonnements, aRetirer.id, formules.data ?? [], maintenant)
+    : null
+  const quiRetire = aRetirer?.prenom ?? u.laPersonne
 
   const invalider = () => {
     void clientRequetes.invalidateQueries({ queryKey: cleRequeteSuspensions })
@@ -115,6 +165,27 @@ export function Utilisateurs() {
         ) : null}
       </BarreOutils>
 
+      {profils.isSuccess && (formules.error ?? abonnements.error) ? (
+        <div className={offreStyles.alerte}>
+          <Echec
+            titre={u.offre.erreurChargement}
+            detail={(formules.error ?? abonnements.error)?.message}
+            action={
+              <button
+                type="button"
+                className="bouton bouton-secondaire"
+                onClick={() => {
+                  void formules.refetch()
+                  void abonnements.refetch()
+                }}
+              >
+                {fr.commun.reessayer}
+              </button>
+            }
+          />
+        </div>
+      ) : null}
+
       {profils.isPending ? (
         <Squelette lignes={6} />
       ) : profils.isError ? (
@@ -146,6 +217,7 @@ export function Utilisateurs() {
             if (p.suspendu_le) meta.push(u.suspenduLe(formaterDate(p.suspendu_le)))
             const motif = motifsOuverts.get(p.id)
             if (motif) meta.push(motif)
+            const offerte = offreDe(lignesAbonnements, p.id, maintenant)
             return (
               <div key={p.id} className={`${lignes.ligne} ${p.suspendu_le ? lignes.eteinte : ''}`}>
                 <Vignette
@@ -168,10 +240,18 @@ export function Utilisateurs() {
                   <p className={lignes.meta}>{meta.join(' · ')}</p>
                 </div>
                 <div className={lignes.cote}>
-                  {p.role === 'admin' || p.suspendu_le ? (
+                  {p.role === 'admin' || p.suspendu_le || offerte ? (
                     <div className={lignes.pastilles}>
                       {p.role === 'admin' ? (
                         <span className={lignes.pastilleSucces}>{u.admin}</span>
+                      ) : null}
+                      {offerte ? (
+                        <span className={lignes.pastilleSucces}>
+                          {u.offre.enCours(
+                            nomFormule(offerte.formule),
+                            offerte.jusquA ? dateLongue(offerte.jusquA) : null,
+                          )}
+                        </span>
                       ) : null}
                       {p.suspendu_le ? (
                         <span className={lignes.pastilleCalme}>{u.suspendu}</span>
@@ -180,6 +260,25 @@ export function Utilisateurs() {
                   ) : null}
                   {p.role === 'admin' ? null : (
                     <div className={lignes.actions}>
+                      {offerte ? (
+                        <button
+                          type="button"
+                          className="bouton bouton-discret"
+                          onClick={() => setARetirer(p)}
+                        >
+                          {u.offre.retirer}
+                        </button>
+                      ) : offrables.length > 0 && abonnements.isSuccess ? (
+                        <button
+                          type="button"
+                          className="bouton bouton-discret"
+                          onClick={() => setAOffrir(p)}
+                        >
+                          {u.offre.offrir(
+                            offrables.length === 1 ? offrables[0]!.nom : u.offre.uneFormule,
+                          )}
+                        </button>
+                      ) : null}
                       {p.suspendu_le ? (
                         <button
                           type="button"
@@ -230,7 +329,132 @@ export function Utilisateurs() {
           />
         ) : null}
       </DialogueEdition>
+
+      <DialogueEdition
+        ouvert={aOffrir !== null}
+        titre={u.offre.titre(
+          offrables.length === 1 ? offrables[0]!.nom : u.offre.uneFormule,
+          aOffrir?.prenom ?? null,
+        )}
+        description={aOffrir ? (comptes.data?.get(aOffrir.id)?.email ?? undefined) : undefined}
+        onFermer={() => setAOffrir(null)}
+      >
+        {aOffrir ? (
+          <FormulaireOffre
+            key={aOffrir.id}
+            profil={aOffrir}
+            formules={offrables}
+            enCours={offre.isPending}
+            onOffrir={(formule, jusquA) =>
+              offre.mutate({ utilisateur: aOffrir.id, formule, jusquA })
+            }
+            onAnnuler={() => setAOffrir(null)}
+          />
+        ) : null}
+      </DialogueEdition>
+
+      <DialogueConfirmation
+        ouvert={aRetirer !== null && !retrait.isPending}
+        titre={u.offre.retirerTitre}
+        message={
+          apresRetrait?.parAbonnement
+            ? u.offre.retirerGarde(quiRetire, apresRetrait.formule.nom)
+            : u.offre.retirerMessage(quiRetire, apresRetrait?.formule.nom ?? nomFormule('gratuit'))
+        }
+        libelleConfirmer={u.offre.retirer}
+        libelleAnnuler={fr.commun.annuler}
+        onConfirmer={() => {
+          if (aRetirer) retrait.mutate(aRetirer.id)
+        }}
+        onAnnuler={() => setARetirer(null)}
+      />
     </div>
+  )
+}
+
+/** The plan to give, for how long, and what the person will have. */
+function FormulaireOffre({
+  profil,
+  formules,
+  enCours,
+  onOffrir,
+  onAnnuler,
+}: {
+  profil: Profil
+  formules: readonly FormuleDetail[]
+  enCours: boolean
+  onOffrir: (formule: string, jusquA: Date | null) => void
+  onAnnuler: () => void
+}) {
+  const id = useId()
+  const [formule, setFormule] = useState(formules[0]?.cle ?? '')
+  const [duree, setDuree] = useState<DureeOffre | null>(null)
+  const nom = formules.find((f) => f.cle === formule)?.nom ?? formule
+  const fin = duree ? finOffre(duree, new Date()) : null
+  return (
+    <form
+      className={offreStyles.formulaire}
+      noValidate
+      onSubmit={(e) => {
+        e.preventDefault()
+        // Computed again on sending: the dialog may have stayed open past midnight.
+        if (duree && formule) onOffrir(formule, finOffre(duree, new Date()))
+      }}
+    >
+      {formules.length > 1 ? (
+        <div>
+          <label htmlFor={`${id}-formule`} className="etiquette">
+            {u.offre.formule}
+          </label>
+          <select
+            id={`${id}-formule`}
+            className="champ"
+            value={formule}
+            onChange={(e) => setFormule(e.target.value)}
+          >
+            {formules.map((f) => (
+              <option key={f.cle} value={f.cle}>
+                {f.nom}
+              </option>
+            ))}
+          </select>
+        </div>
+      ) : null}
+      <fieldset className={offreStyles.choix}>
+        <legend className="etiquette">{u.offre.duree}</legend>
+        <div className={offreStyles.durees}>
+          {DUREES_OFFRE.map((d) => (
+            <label key={d} className={offreStyles.duree}>
+              <input
+                type="radio"
+                name={`${id}-duree`}
+                value={d}
+                checked={duree === d}
+                onChange={() => setDuree(d)}
+              />
+              {u.offre.durees[d]}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      {duree ? (
+        <p className={offreStyles.resume} role="status">
+          {u.offre.resume(profil.prenom ?? u.laPersonne, nom, fin ? dateLongue(fin) : null)}
+        </p>
+      ) : null}
+      <div className={offreStyles.pied}>
+        <button
+          type="submit"
+          className="bouton bouton-principal"
+          disabled={duree === null || formule === '' || enCours}
+        >
+          {u.offre.offrir(nom)}
+        </button>
+        <button type="button" className="bouton bouton-discret" onClick={onAnnuler}>
+          {fr.commun.annuler}
+        </button>
+      </div>
+    </form>
   )
 }
 

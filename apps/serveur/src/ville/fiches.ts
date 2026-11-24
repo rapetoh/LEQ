@@ -1,15 +1,25 @@
-// Rebecca corrects a place or a character of La Ville by voice (admin, « Lieux » and
-// « Personnages »). She says what to change, « ouvre le marché après trois victoires », « rends
-// Mamadou plus bourru », and the record comes back whole with that change made and everything
-// else as it was. The dialog shows it in its fields; she checks it and saves it herself. Nothing
-// is written here. What she said that the record cannot take comes back quoted.
+// Rebecca corrects a place, a character or a game of La Ville by voice (admin, « Lieux »,
+// « Personnages », « Jeux »). She says what to change, « ouvre le marché après trois victoires »,
+// « rends Mamadou plus bourru », and the record comes back whole with that change made and
+// everything else as it was. A new game comes from nothing: « un jeu au marché où on négocie le
+// prix d'un tapis ». The dialog shows it in its fields; she checks it and saves it herself.
+// Nothing is written here. What she said that the record cannot take comes back quoted.
 import {
+  COMPETENCES_VILLE,
+  CompetenceVilleSchema,
+  FicheActiviteSchema,
   FicheLieuSchema,
   FichePersonnageSchema,
+  LONGUEURS_ACTIVITE,
+  MECANIQUES,
+  MecaniqueSchema,
   OuvertureSchema,
   typographieVille,
+  type CompetenceVille,
+  type FicheActivite,
   type FicheLieu,
   type FichePersonnage,
+  type Mecanique,
   type Ouverture,
 } from '@leq/domaine'
 
@@ -22,6 +32,7 @@ import {
   type ConfigOpenAI,
 } from '../openai/client.js'
 import { MODELE_DICTEE } from '../regles/dicter.js'
+import { MECANIQUES_SCENE } from './creer.js'
 
 /** One model call that answers in the JSON schema it is given. */
 export interface RedacteurFiche {
@@ -278,6 +289,142 @@ export function operationPersonnage(redacteur: RedacteurFiche): OperationAssista
         SCHEMA_PERSONNAGE,
       )
       return lirePersonnage(brut, actuel.data)
+    },
+  }
+}
+
+// ── A game ────────────────────────────────────────────────────────────────────────────────
+
+export type LieuFiche = { cle: string; nom: string; description: string }
+
+/** What the person does in each type of game: the first sentence of how a scene is written. */
+const ceQuOnYFait = (m: Mecanique) => (MECANIQUES_SCENE[m].split('. ')[0] ?? m).replace(/\.$/, '')
+
+/** The model answers with the city's own keys only: places, types and skills are closed lists. */
+export function schemaActivite(lieux: readonly LieuFiche[]): SchemaJson {
+  return {
+    nom: 'activite',
+    schema: {
+      type: 'object',
+      additionalProperties: false,
+      required: ['lieu', 'mecanique', 'titre', 'description', 'competences', 'incompris'],
+      properties: {
+        lieu: { type: 'string', enum: lieux.map((l) => l.cle) },
+        mecanique: { type: 'string', enum: [...MECANIQUES] },
+        titre: { type: 'string' },
+        description: { type: 'string' },
+        competences: { type: 'array', items: { type: 'string', enum: [...COMPETENCES_VILLE] } },
+        incompris: { type: 'array', items: { type: 'string' } },
+      },
+    },
+  }
+}
+
+export function consignesActivite(
+  actuelle: FicheActivite | null,
+  lieux: readonly LieuFiche[],
+  mecaniqueFixe: boolean,
+): string {
+  const listeLieux = lieux.map((l) => `- ${l.cle} : ${l.nom}, ${l.description}`).join('\n')
+  const listeMecaniques = MECANIQUES.map((m) => `- ${m} : ${ceQuOnYFait(m)}`).join('\n')
+  const nomLieu = (cle: string) => lieux.find((l) => l.cle === cle)?.nom ?? cle
+  const demande =
+    actuelle === null
+      ? "Elle te décrit un nouveau jeu pour la ville. Propose-le en entier à partir de ce qu'elle dit : le lieu, le type, le titre, la description et les compétences. Ce qu'elle ne précise pas, choisis-le pour servir au mieux son idée."
+      : `Elle te dit ce qu'elle veut changer dans un jeu de la ville. Renvoie le jeu entier, avec son changement fait.
+
+Le jeu, tel qu'il est :
+- lieu : ${actuelle.lieu} (${nomLieu(actuelle.lieu)})
+- type : ${actuelle.mecanique}
+- titre : « ${actuelle.titre} »
+- description : « ${actuelle.description} »
+- compétences : ${actuelle.competences.length === 0 ? '(aucune)' : actuelle.competences.join(', ')}`
+  const fixe = mecaniqueFixe
+    ? "\n\nCe jeu a déjà des scènes, écrites pour son type : garde le type tel qu'il est. Ce qu'elle dit pour le changer va dans « incompris »."
+    : ''
+  return `${CONTEXTE_VILLE} Dans chaque lieu, la personne choisit un jeu, et chaque jeu a ses scènes.
+
+${demande}${fixe}
+
+Ce que contient chaque champ :
+- lieu : la clé du lieu où se joue le jeu, prise dans la liste des lieux.
+- mecanique : le type de jeu, pris dans la liste des types, c'est-à-dire ce que la personne y fait.
+- titre : le nom du jeu sur la fiche du lieu, un à cinq mots, ${LONGUEURS_ACTIVITE.titre} caractères au plus, avec une majuscule, sans point final (« Marchander », « Le pitch d'ascenseur »).
+- description : la ligne sous le titre, ${LONGUEURS_ACTIVITE.description} caractères au plus. Une phrase courte, en tutoiement, qui dit ce que la personne y fait (« Obtiens le bon prix en restant aimable. »).
+- competences : une à trois compétences de la liste, celles que le jeu fait le plus travailler.
+
+Les lieux :
+${listeLieux}
+
+Les types de jeu :
+${listeMecaniques}
+
+Les compétences : ${COMPETENCES_VILLE.join(', ')}.
+
+${CONSIGNES_COMMUNES}`
+}
+
+/**
+ * The model's game, made into one the dialog accepts: an empty text keeps hers, a place or a
+ * type the city does not know keeps hers, and the type stays as it is once the game has scenes.
+ * The skills are the closed list's, each once; none named keeps hers.
+ */
+export function lireActivite(
+  brut: unknown,
+  actuelle: FicheActivite | null,
+  lieux: readonly LieuFiche[],
+  mecaniqueFixe: boolean,
+): { activite: FicheActivite; incompris: string[] } {
+  const r = (typeof brut === 'object' && brut !== null ? brut : {}) as Record<string, unknown>
+  const lieu = lieux.find((l) => l.cle === r.lieu)?.cle ?? actuelle?.lieu ?? lieux[0]?.cle
+  const lue = MecaniqueSchema.safeParse(r.mecanique)
+  const mecanique =
+    mecaniqueFixe && actuelle
+      ? actuelle.mecanique
+      : lue.success
+        ? lue.data
+        : (actuelle?.mecanique ?? 'dialoguer')
+  const nommees = Array.isArray(r.competences)
+    ? r.competences.flatMap((c): CompetenceVille[] => {
+        const lu = CompetenceVilleSchema.safeParse(c)
+        return lu.success ? [lu.data] : []
+      })
+    : []
+  const competences = [...new Set(nommees)]
+  const activite = FicheActiviteSchema.parse({
+    lieu,
+    mecanique,
+    titre: texteOu(r.titre, actuelle?.titre ?? '').replace(/\.$/, ''),
+    description: texteOu(r.description, actuelle?.description ?? ''),
+    competences: competences.length > 0 ? competences : (actuelle?.competences ?? []),
+  })
+  return { activite, incompris: citations(r.incompris) }
+}
+
+/**
+ * `parametres.activite` is the game as the dialog holds it, absent for a new one;
+ * `parametres.mecaniqueFixe` is true once the game has scenes.
+ */
+export function operationActivite(db: Executeur, redacteur: RedacteurFiche): OperationAssistant {
+  return {
+    async executer({ texte, parametres }) {
+      const lue =
+        parametres.activite === undefined || parametres.activite === null
+          ? null
+          : FicheActiviteSchema.safeParse(parametres.activite)
+      if (lue && !lue.success) throw new Error('activite')
+      const actuelle = lue ? lue.data : null
+      const mecaniqueFixe = actuelle !== null && parametres.mecaniqueFixe === true
+      const { rows: lieux } = await db.query<LieuFiche>(
+        `select cle, nom, description from public.lieux order by ordre, cle`,
+      )
+      if (lieux.length === 0) throw new Error('activite')
+      const brut = await redacteur.rediger(
+        consignesActivite(actuelle, lieux, mecaniqueFixe),
+        texte,
+        schemaActivite(lieux),
+      )
+      return lireActivite(brut, actuelle, lieux, mecaniqueFixe)
     },
   }
 }

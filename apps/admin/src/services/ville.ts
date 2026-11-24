@@ -4,6 +4,7 @@ import {
   CarriereSchema,
   LieuSchema,
   PersonnageSchema,
+  ReponseDicteeActiviteSchema,
   ReponseDicteeLieuSchema,
   ReponseDicteePersonnageSchema,
   ReponseDicteeSceneSchema,
@@ -11,17 +12,25 @@ import {
   type Activite,
   type BrouillonScene,
   type Carriere,
+  type FicheActivite,
   type FicheLieu,
   type FichePersonnage,
   type Lieu,
   type Ouverture,
   type Personnage,
+  type ReponseDicteeActivite,
   type ReponseDicteeLieu,
   type ReponseDicteePersonnage,
   type ReponseDicteeScene,
   type Scenario,
   type ScenarioRow,
 } from '@leq/domaine'
+import {
+  cleActivite,
+  nombresScenes,
+  type NombreScenes,
+  type ValeurActivite,
+} from '../modele/activites'
 import { cleLibre } from '../modele/defis'
 import { demanderAssistant, type EntreeAssistant } from './assistant'
 import { supabase } from './supabase'
@@ -32,6 +41,7 @@ import { supabase } from './supabase'
 export const clesVille = {
   lieux: ['ville', 'lieux'],
   activites: ['ville', 'activites'],
+  nombresScenes: ['ville', 'nombresScenes'],
   personnages: ['ville', 'personnages'],
   carrieres: ['ville', 'carrieres'],
   scenes: ['ville', 'scenes'],
@@ -89,6 +99,29 @@ export async function chargerScenes(): Promise<ScenarioRow[]> {
   return z.array(ScenarioRowSchema).parse(data)
 }
 
+/**
+ * How many scenes each game holds, private ones apart. Read by pages of a thousand rows, the
+ * most the database answers at once, so the count stays right as the bank grows.
+ */
+export async function chargerNombresScenes(): Promise<Map<string, NombreScenes>> {
+  const PAGE = 1000
+  const lignes: Array<{ activite_id: string; proprietaire_id: string | null }> = []
+  for (let debut = 0; ; debut += PAGE) {
+    const { data, error } = await supabase
+      .from('scenarios')
+      .select('activite_id, proprietaire_id')
+      .order('id')
+      .range(debut, debut + PAGE - 1)
+    if (error) throw new Error(error.message)
+    const page = z
+      .array(z.object({ activite_id: z.string(), proprietaire_id: z.string().nullable() }))
+      .parse(data)
+    lignes.push(...page)
+    if (page.length < PAGE) break
+  }
+  return nombresScenes(lignes)
+}
+
 /** The voices the characters already speak with, to choose from. */
 export async function chargerVoix(): Promise<string[]> {
   const { data, error } = await supabase.from('personnages').select('voix')
@@ -114,6 +147,20 @@ export function dicterScene(
 /** Her words about a place, and the place as the dialog holds it, back with her change made. */
 export function dicterLieu(entree: EntreeAssistant, lieu: FicheLieu): Promise<ReponseDicteeLieu> {
   return demanderAssistant('lieu', { ...entree, parametres: { lieu } }, ReponseDicteeLieuSchema)
+}
+
+/**
+ * Her words about a game, and the game as the dialog holds it, back with her change made; with
+ * no game, the new one she described. `mecaniqueFixe` keeps the type of a game that has scenes.
+ */
+export function dicterActivite(
+  entree: EntreeAssistant,
+  contexte: { activite: FicheActivite | null; mecaniqueFixe: boolean },
+): Promise<ReponseDicteeActivite> {
+  const parametres: Record<string, unknown> = contexte.activite
+    ? { activite: contexte.activite, mecaniqueFixe: contexte.mecaniqueFixe }
+    : {}
+  return demanderAssistant('activite', { ...entree, parametres }, ReponseDicteeActiviteSchema)
 }
 
 /** Her words about a character, and the character as the dialog holds it, back changed. */
@@ -221,6 +268,49 @@ export async function modifierLieu(modification: ModificationLieu): Promise<void
     .select('cle')
   if (error) throw new Error(error.message)
   exigerLigne(data, 'ce lieu')
+}
+
+/**
+ * Creates the game she wrote: hers, final. Its key is taken from the title and made free among
+ * every game's; it never shows.
+ */
+export async function creerActivite(valeur: ValeurActivite): Promise<Activite> {
+  const base = cleActivite(valeur.titre, [])
+  const { data: prises, error: erreurCles } = await supabase
+    .from('activites')
+    .select('cle')
+    .like('cle', `${base}%`)
+  if (erreurCles) throw new Error(erreurCles.message)
+  const cle = cleActivite(
+    valeur.titre,
+    z
+      .array(z.object({ cle: z.string() }))
+      .parse(prises)
+      .map((p) => p.cle),
+  )
+  const { data, error } = await supabase
+    .from('activites')
+    .insert({ ...valeur, cle, provisoire: false })
+    .select('*')
+    .single()
+  if (error) throw new Error(error.message)
+  return ActiviteSchema.parse(data)
+}
+
+export type ModificationActivite = {
+  id: string
+  /** Without `mecanique` once the game has scenes: every scene is written for its type. */
+  valeur: Omit<ValeurActivite, 'mecanique'> & { mecanique?: ValeurActivite['mecanique'] }
+}
+
+export async function modifierActivite(modification: ModificationActivite): Promise<void> {
+  const { data, error } = await supabase
+    .from('activites')
+    .update({ ...modification.valeur, provisoire: false })
+    .eq('id', modification.id)
+    .select('id')
+  if (error) throw new Error(error.message)
+  exigerLigne(data, 'ce jeu')
 }
 
 export type ModificationPersonnage = {

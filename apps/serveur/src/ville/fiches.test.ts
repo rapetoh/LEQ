@@ -2,13 +2,18 @@ import { describe, expect, it, vi } from 'vitest'
 
 import type { Executeur } from '../db.js'
 import {
+  consignesActivite,
   consignesLieu,
+  lireActivite,
   lireLieu,
+  operationActivite,
   operationEcoute,
   lirePersonnage,
   operationLieu,
   operationPersonnage,
+  schemaActivite,
   type CarriereFiche,
+  type LieuFiche,
   type RedacteurFiche,
 } from './fiches.js'
 
@@ -137,6 +142,126 @@ describe('a character, corrected by voice', () => {
     expect(r.appels[0]?.systeme).toContain(
       '« Jovial et têtu. Il cède si on lui parle de ses fruits. »',
     )
+  })
+})
+
+const LIEUX: LieuFiche[] = [
+  { cle: 'marche', nom: 'Marché', description: 'Vends à la criée et négocie au bon prix.' },
+  { cle: 'cafe', nom: 'Café', description: 'Discute et obtiens ce que tu veux.' },
+]
+
+const MARCHANDER = {
+  lieu: 'marche',
+  mecanique: 'dialoguer' as const,
+  titre: 'Marchander',
+  description: 'Obtiens le bon prix en restant aimable.',
+  competences: ['Tenue' as const, 'Présence' as const],
+}
+
+function dbLieux() {
+  const requetes: string[] = []
+  const db: Executeur = {
+    query: vi.fn(async (sql: string) => {
+      requetes.push(sql)
+      return { rows: LIEUX, rowCount: LIEUX.length, command: 'SELECT', oid: 0, fields: [] }
+    }) as Executeur['query'],
+  }
+  return { db, requetes }
+}
+
+describe('a game, created or corrected by voice', () => {
+  it('answers in the closed lists of the city: its places, the 21 types, the nine skills', () => {
+    const { schema } = schemaActivite(LIEUX)
+    const p = schema.properties as Record<string, { enum?: string[]; items?: { enum: string[] } }>
+    expect(p.lieu?.enum).toEqual(['marche', 'cafe'])
+    expect(p.mecanique?.enum).toHaveLength(21)
+    expect(p.competences?.items?.enum).toContain('Débit')
+    expect(p.competences?.items?.enum).not.toContain('Rythme')
+  })
+
+  it('asks for a whole new game when there is none, and for her change when there is one', () => {
+    const nouveau = consignesActivite(null, LIEUX, false)
+    expect(nouveau).toContain('nouveau jeu')
+    expect(nouveau).toContain('- marche : Marché, Vends à la criée')
+    expect(nouveau).toContain('- lire_salle : sans parler, la personne repère dans un public en 3D')
+    const change = consignesActivite(MARCHANDER, LIEUX, true)
+    expect(change).toContain('« Obtiens le bon prix en restant aimable. »')
+    expect(change).toContain('garde le type')
+  })
+
+  it('takes a new game whole, in the city typography, each skill once', () => {
+    const lu = lireActivite(
+      {
+        lieu: 'marche',
+        mecanique: 'dialoguer',
+        titre: 'Le tapis.',
+        description: "Négocie le prix d'un tapis : Mamadou en veut 300 € !",
+        competences: ['Tenue', 'Tenue', 'Rythme', 'Présence'],
+        incompris: [' et la musique '],
+      },
+      null,
+      LIEUX,
+      false,
+    )
+    expect(lu.activite).toEqual({
+      lieu: 'marche',
+      mecanique: 'dialoguer',
+      titre: 'Le tapis',
+      description: "Négocie le prix d'un tapis : Mamadou en veut 300 € !",
+      competences: ['Tenue', 'Présence'],
+    })
+    expect(lu.incompris).toEqual(['et la musique'])
+  })
+
+  it('keeps what she did not change, and the type of a game that has scenes', () => {
+    const lu = lireActivite(
+      {
+        lieu: 'tribunal',
+        mecanique: 'choisir',
+        titre: '',
+        description: '',
+        competences: [],
+        incompris: [],
+      },
+      MARCHANDER,
+      LIEUX,
+      true,
+    )
+    expect(lu.activite).toEqual(MARCHANDER)
+  })
+
+  it('changes the type of a game without scenes', () => {
+    const lu = lireActivite({ ...MARCHANDER, mecanique: 'reflexe' }, MARCHANDER, LIEUX, false)
+    expect(lu.activite.mecanique).toBe('reflexe')
+  })
+
+  it('reads the places, writes nothing, and refuses a game it cannot read', async () => {
+    const { db, requetes } = dbLieux()
+    const r = redacteur({
+      lieu: 'marche',
+      mecanique: 'dialoguer',
+      titre: 'Le tapis',
+      description: "Négocie le prix d'un tapis.",
+      competences: ['Tenue'],
+      incompris: [],
+    })
+    const operation = operationActivite(db, r.fake)
+    await expect(
+      operation.executer({ texte: 'Un jeu.', parametres: { activite: { titre: 'x' } } }),
+    ).rejects.toThrow()
+    const resultat = (await operation.executer({
+      texte: "Un jeu au marché où on négocie le prix d'un tapis.",
+      parametres: {},
+    })) as { activite: { titre: string; lieu: string } }
+    expect(resultat.activite).toMatchObject({ titre: 'Le tapis', lieu: 'marche' })
+    expect(requetes.every((q) => /^\s*select\b/i.test(q))).toBe(true)
+    expect(r.appels[0]?.systeme).toContain('nouveau jeu')
+
+    await operation.executer({
+      texte: 'Fais-en un jeu de réflexe.',
+      parametres: { activite: MARCHANDER, mecaniqueFixe: true },
+    })
+    expect(r.appels[1]?.systeme).toContain('garde le type')
   })
 })
 

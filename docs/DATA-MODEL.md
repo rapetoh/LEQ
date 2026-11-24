@@ -351,11 +351,13 @@ One path per person, built once (`obtenir_parcours()`). **The part not yet walke
 
 ### abonnements
 
-The offer a person is on. Absence of a row means Gratuit. RevenueCat writes it in a later slice.
+The offer a person is on, one row per source: a plan Rebecca offers (`manuel`) and, in a later slice, the store subscription RevenueCat writes (`revenuecat`), side by side. No row in force means the first active tier, Gratuit.
 
-- `utilisateur_id uuid pk references profils(id) on delete cascade`, `formule text not null check (formule in ('gratuit','complet'))`, `source text not null check (source in ('manuel','revenuecat'))`, `actif_jusqu_a timestamptz`, `cree_le`, `modifie_le`.
-- `formule_de(uid) returns text`: `complet` when a row says so and `actif_jusqu_a` is null or in the future, else `gratuit`.
-- RLS: the person reads own row; service role writes.
+- `utilisateur_id uuid references profils(id) on delete cascade`, `formule text not null references formules(cle) on update cascade`, `source text not null check (source in ('manuel','revenuecat'))`, `actif_jusqu_a timestamptz` (null: no end), `cree_le`, `modifie_le`; primary key `(utilisateur_id, source)` since `20261124100000_offrir_formule` (the person alone before, so an offer and a store subscription would have overwritten each other).
+- `formule_de(uid) returns text`: the best tier in force among the person's rows (the highest active `formules.ordre` whose `actif_jusqu_a` is null or ahead), else the first active tier by `ordre`. Every right the phone reads goes through it, directly or via `droits_formule`, so an offer reaches the phone with no change there.
+- `offrir_formule(p_utilisateur uuid, p_formule text, p_jusqu_a timestamptz) returns void` (security definer, admin only, execute to authenticated only): writes the person's `manuel` row, replacing the offer they had. Refused: an unknown or inactive tier (`formule_inconnue`), the first active tier (`formule_gratuite`), an end already past (`fin_passee`), a person without a profile (`personne_inconnue`), all `22023`. The admin sends the end of the day so many months ahead (« jusqu'au 12 mars 2027 » includes the 12th).
+- `retirer_formule_offerte(p_utilisateur uuid) returns void` (same rights): deletes the `manuel` row; a store subscription stays.
+- RLS: the person reads own rows, the admin reads every row (Les utilisateurs shows each offer from it); no client writes the table, the two functions above and the service role do.
 
 ### paiements
 
@@ -363,7 +365,7 @@ The money side, apart from the tier (ADR-009: a ledger, not a counter). One row 
 
 - `id`, `utilisateur_id` (references profils, `on delete set null`), `formule` (references formules), `produit_store`, `magasin` (apple, google, autre), `type` (achat, renouvellement, remboursement, essai), `montant numeric(10,2)` (what the person paid, in `devise`; a refund is negative), `montant_net numeric(10,2)` (what reaches LEQ after the store's share, when the store says it), `paye_le`, `source` (revenuecat, manuel), `evenement_id` (unique: a webhook retried twice writes one row), `cree_le`.
 - RLS: the admin reads; no client writes. The RevenueCat webhook (server, once the account exists) is the writer; `source = 'manuel'` is for a row written by hand from the SQL editor.
-- `resume_abonnements()` (admin only, one round trip): who is on a paid tier today (`actifs.total`, `actifs.par_formule`), the last twelve months (`mois[]`: new paid subscribers by `abonnements.cree_le`, payments, refunds, `montants` and `net` by currency), and the last fifty payments with the first name of who paid.
+- `resume_abonnements()` (admin only, one round trip): who is on a paid tier today (`actifs.total`, `actifs.par_formule`, store subscriptions only and each person once since `20261124100000`: an offered plan brings no money and shows on Les utilisateurs), the last twelve months (`mois[]`: new paid subscribers by `abonnements.cree_le`, payments, refunds, `montants` and `net` by currency), and the last fifty payments with the first name of who paid.
 
 ### Functions
 
@@ -604,6 +606,7 @@ The games section rebuilt as a city (docs/VILLE.md). Places, characters, activit
 ### activites
 
 - `id uuid pk`, `cle unique`, `lieu fk`, `titre`, `description`, `mecanique` (one of the twenty-one of `MECANIQUES`; the seven silent ones added by `20261105000000_ville_jeux_silencieux`), `competences text[]` (a closed list since `20261124090000`: `COMPETENCES_VILLE`, Démarrage, Structure, Clarté, Présence, Tenue, Voix, Débit, Silences, Articulation, kept by the check `activites_competences_connues`; a person sees these grow), `ordre`, `provisoire`, `actif`, timestamps.
+- Created and edited by Rebecca in the admin's « Jeux » since 2026-11-24 (RLS `activites_admin`): a new row is hers (`provisoire = false`), its `cle` taken from the title and made free among every activity's, its `ordre` after the place's last one by default; an edit sets `provisoire = false`. `mecanique` does not change once the activity has a scenario (the admin locks it; every scenario is written for it). `titre` holds 40 characters and `description` 80 (`LONGUEURS_ACTIVITE`, `@leq/domaine`). An activity with no scenario to play is still in `ma_ville().activites` (`scenarios` 0) and the phone leaves it off the place's sheet, so a new one reaches nobody before its first scene.
 
 ### scenarios
 

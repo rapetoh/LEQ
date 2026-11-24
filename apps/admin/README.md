@@ -10,6 +10,8 @@ Rebecca's administration space: a Vite + React single-page app talking to Supaba
 - Fonctions (`/drapeaux`): every feature flag of `CLES_DRAPEAUX`, La Ville first, with a confirmation before turning one on and before turning La Ville off. With `ville` on, the `jeux` switch is not shown: the games live inside the défis La Ville replaces.
 - Formules: the tiers side by side with what each gives. With `ville` on, the défis a day are neither shown nor asked (`formules.etapes_par_jour` keeps its value) and the spoken scenes a day take their place (`scenes_parlees_par_jour`, 0 for no limit).
 - Home: what is available now and the three spaces that come next (grid, challenges, banks), with no fake data.
+- Jeux (`/ville/jeux`, group La Ville): the games of the city (table `activites`) by place, with their type, line, skills, scenes and state. « Nouveau jeu » creates one by voice from nothing or by hand (operation `activite` of the assistant, nothing written before « Créer le jeu »), « Modifier » changes one (its type is locked once it has a scene). A new game is online by default: the phone shows it only once it has a scene. « Créer sa première scène » opens the creator with the game chosen (`/ville/creer?activite=`). Pure model in `src/modele/activites.ts`.
+- Utilisateurs: besides suspending, « Offrir Complet » gives a person the paid tier for 1, 3, 6 or 12 months or with no end (`offrir_formule`), the row shows « Complet offert jusqu'au … », and « Retirer l'offre » takes it back after saying what the person keeps (a store subscription stays). The tiers offered are the active ones after the free one; with more than one, the dialog asks which. Pure model in `src/modele/offres.ts`.
 
 ## Run
 

@@ -6,7 +6,14 @@
  */
 import { z } from 'zod'
 
-import { OuvertureSchema, ScenarioSchema, type ApparenceVille, type Scenario } from './ville.js'
+import {
+  CompetenceVilleSchema,
+  MecaniqueSchema,
+  OuvertureSchema,
+  ScenarioSchema,
+  type ApparenceVille,
+  type Scenario,
+} from './ville.js'
 
 // ── Decors ────────────────────────────────────────────────────────────────────────────────
 
@@ -405,3 +412,37 @@ export const ReponseDicteePersonnageSchema = z.object({
   incompris: z.array(z.string()),
 })
 export type ReponseDicteePersonnage = z.output<typeof ReponseDicteePersonnageSchema>
+
+/**
+ * The most characters a game's title and line hold on a place's sheet: the line shows on two
+ * lines of a phone card, and is cut past them.
+ */
+export const LONGUEURS_ACTIVITE = { titre: 40, description: 80 } as const
+
+/**
+ * A game of the city (an activity) as Rebecca creates or corrects it by voice, in « Jeux »: what
+ * the dialog edits in words. A new game comes back from nothing, so a text may be empty and the
+ * skills too; the form says what is missing before anything is saved.
+ */
+export const FicheActiviteSchema = z.object({
+  /** The place's key (`lieux.cle`). */
+  lieu: z
+    .string()
+    .regex(/^[a-z0-9][a-z0-9_]*$/)
+    .max(60),
+  mecanique: MecaniqueSchema,
+  titre: z.string().trim(),
+  description: z.string().trim(),
+  competences: z.array(CompetenceVilleSchema),
+})
+export type FicheActivite = z.output<typeof FicheActiviteSchema>
+
+export const ReponseDicteeActiviteSchema = z.object({
+  /** What she said, as transcribed. */
+  texte: z.string(),
+  /** The game with her change made, or the new game she described. */
+  activite: FicheActiviteSchema,
+  /** What she said that the game could not use, quoted. */
+  incompris: z.array(z.string()),
+})
+export type ReponseDicteeActivite = z.output<typeof ReponseDicteeActiviteSchema>

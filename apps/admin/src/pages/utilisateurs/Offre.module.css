@@ -1,0 +1,92 @@
+/* Offering a plan: the durations side by side, the one chosen marked, and what it gives. */
+
+/* The plans could not be read: said above the list, which still shows. */
+.alerte {
+  margin-bottom: 14px;
+}
+
+.formulaire {
+  display: grid;
+  gap: 18px;
+}
+
+.choix {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choix legend {
+  padding: 0;
+}
+
+.durees {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.duree {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 8px;
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon);
+  background: var(--surface);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--texte);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 0.12s ease,
+    background 0.12s ease;
+}
+
+.duree:hover {
+  border-color: var(--ligne-forte);
+}
+
+.duree:has(input:checked) {
+  border-color: var(--bleu);
+  background: var(--bleu-clair);
+  color: var(--bleu-nuit);
+}
+
+.duree:has(input:focus-visible) {
+  outline: 2px solid var(--bleu);
+  outline-offset: 2px;
+}
+
+/* The radio is read by assistive technology; the tile is what is seen and pressed. */
+.duree input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.resume {
+  padding: 12px 14px;
+  border-radius: var(--rayon);
+  background: var(--succes-fond);
+  color: var(--succes);
+  font-weight: 700;
+}
+
+.pied {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 1px solid var(--ligne);
+}
+
+@media (max-width: 640px) {
+  .durees {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

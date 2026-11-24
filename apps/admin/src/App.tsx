@@ -23,6 +23,7 @@ import { Theses } from './pages/debat/Theses'
 import { Parcours } from './pages/parcours/Parcours'
 import { Utilisateurs } from './pages/utilisateurs/Utilisateurs'
 import { Creer } from './pages/ville/Creer'
+import { Jeux } from './pages/ville/Jeux'
 import { Lieux } from './pages/ville/Lieux'
 import { Personnages } from './pages/ville/Personnages'
 import { Scenes } from './pages/ville/Scenes'
@@ -61,6 +62,7 @@ export function App() {
         <Route path="moderation" element={<Moderation />} />
         <Route path="ville/creer" element={<Creer />} />
         <Route path="ville/scenes" element={<Scenes />} />
+        <Route path="ville/jeux" element={<Jeux />} />
         <Route path="ville/lieux" element={<Lieux />} />
         <Route path="ville/personnages" element={<Personnages />} />
         <Route path="utilisateurs" element={<Utilisateurs />} />

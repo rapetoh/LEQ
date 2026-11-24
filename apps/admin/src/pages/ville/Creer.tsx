@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useId, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import type { ReponseDicteeScene } from '@leq/domaine'
 
 import { useSession } from '../../auth/sessionContext'
@@ -33,8 +33,10 @@ export function Creer() {
   const lieux = useQuery({ queryKey: clesVille.lieux, queryFn: chargerLieux })
   const activites = useQuery({ queryKey: clesVille.activites, queryFn: chargerActivites })
   const personnages = useQuery({ queryKey: clesVille.personnages, queryFn: chargerPersonnages })
+  const [parametres] = useSearchParams()
   const [reponse, setReponse] = useState<ReponseDicteeScene | null>(null)
-  const [activite, setActivite] = useState('')
+  // « Créer sa première scène » on a new game opens here with the game chosen (`?activite=`).
+  const [activite, setActivite] = useState(() => parametres.get('activite') ?? '')
   // A new answer box after each update, so what she said last is not left in it.
   const [tour, setTour] = useState(0)
   const [publiee, setPubliee] = useState<Publiee | null>(null)
@@ -48,6 +50,8 @@ export function Creer() {
   const erreur = lieux.error ?? activites.error ?? personnages.error
   const listeLieux = lieux.data ?? []
   const listeActivites = activites.data ?? []
+  // A game the city does not have (an old link, a deleted game) leaves the choice to her words.
+  const choisie = listeActivites.some((a) => a.cle === activite) ? activite : ''
 
   function recommencer() {
     setAbandon(false)
@@ -111,7 +115,7 @@ export function Creer() {
           <div className={styles.choix}>
             <ChoixActivite
               id={`${id}-activite`}
-              valeur={activite}
+              valeur={choisie}
               libre
               lieux={listeLieux}
               activites={listeActivites}
@@ -126,7 +130,7 @@ export function Creer() {
             attente={t.attente}
             erreur={t.erreurPreparation}
             envoyer={(entree) =>
-              dicterScene(entree, { brouillon: null, activite: activite || null })
+              dicterScene(entree, { brouillon: null, activite: choisie || null })
             }
             onResultat={(r) => {
               setReponse(r)

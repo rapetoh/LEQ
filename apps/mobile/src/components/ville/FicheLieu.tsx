@@ -73,6 +73,16 @@ export const ICONES: Partial<
   tri: { sf: 'square.grid.2x2.fill', material: 'category' },
 }
 
+/**
+ * The activities a place shows, in their order. One with no scene to play is left out: a game
+ * Rebecca has just created reaches nobody before its first scene.
+ */
+export function activitesDuLieu(activites: readonly ActiviteVue[], lieu: string): ActiviteVue[] {
+  return activites
+    .filter((a) => a.lieu === lieu && a.scenarios > 0)
+    .sort((a, b) => a.ordre - b.ordre)
+}
+
 export function FicheLieu({
   lieu,
   ville,
@@ -85,9 +95,7 @@ export function FicheLieu({
   const theme = useTheme()
   const router = useRouter()
   const carriere = ville.carrieres.find((c) => c.lieu === lieu.cle)
-  const activites = ville.activites
-    .filter((a) => a.lieu === lieu.cle)
-    .sort((a, b) => a.ordre - b.ordre)
+  const activites = activitesDuLieu(ville.activites, lieu.cle)
   const raison = lieu.ouvert ? null : raisonFermeture(lieu, ville, accord)
 
   return (

@@ -76,9 +76,12 @@ export async function lireContexteScene(
     db.query<{ cle: string; nom: string; description: string; hote: string | null }>(
       `select cle, nom, description, hote from public.lieux where actif order by ordre, cle`,
     ),
+    // The game she chose is offered even while it is offline, so a game she prepares offline
+    // can get its first scene before it goes live.
     db.query<{ cle: string; lieu: string; titre: string; description: string; mecanique: string }>(
       `select cle, lieu, titre, description, mecanique from public.activites
-        where actif order by lieu, ordre`,
+        where actif or cle = $1 order by lieu, ordre`,
+      [activite],
     ),
     db.query<{ cle: string; nom: string; role: string }>(
       `select cle, nom, role from public.personnages where actif order by cle`,
@@ -106,7 +109,7 @@ export async function lireContexteScene(
 }
 
 /** Each mechanic, what the person does and how it is written well (docs/VILLE-CONTENU.md). */
-const MECANIQUES_SCENE: Record<Mecanique, string> = {
+export const MECANIQUES_SCENE: Record<Mecanique, string> = {
   plaider:
     "la personne plaide une cause devant un juge en citant des pièces, et répond à une objection. Quatre à six pièces : deux décisives, une ou deux utiles, une faible qui touche sans rien prouver, et la pièce de la partie adverse quand il y en a une. L'objection reprend le meilleur argument adverse et se réfute avec une pièce décisive (`repond_avec`). `decision` : la phrase du juge, gagnée et perdue, une ligne chacune.",
   repondre:

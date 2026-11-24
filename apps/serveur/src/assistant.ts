@@ -37,6 +37,7 @@ import type { ConfigOpenAI } from './openai/client.js'
 import { lirePropositions, ProposeurOpenAI, type DefiDictee } from './regles/dicter.js'
 import { operationScene, RedacteurSceneOpenAI, RelecteurSceneOpenAI } from './ville/creer.js'
 import {
+  operationActivite,
   operationEcoute,
   operationLieu,
   operationPersonnage,
@@ -184,6 +185,9 @@ export function creerOperationsAssistant(
     // `parametres.lieu` or `parametres.personnage` being the record as the dialog holds it.
     lieu: operationLieu(pool, fiche),
     personnage: operationPersonnage(fiche),
+    // /ville/jeux: a game of the city, new from how she describes it or changed by her words;
+    // `parametres.activite` is the game as the dialog holds it, absent for a new one.
+    activite: operationActivite(pool, fiche),
     // A character's voice, heard in the dialog before she picks it.
     ecoute: operationEcoute((voix, texte) => synthetiser(openai, voix, texte)),
   }

@@ -43,6 +43,7 @@ export const fr = {
     abonnements: 'Abonnements',
     villeCreer: 'Créer une scène',
     villeScenes: 'Scènes',
+    villeJeux: 'Jeux',
     villeLieux: 'Lieux',
     villePersonnages: 'Personnages',
     seDeconnecter: 'Se déconnecter',
@@ -1349,6 +1350,39 @@ export const fr = {
     motif: 'Motif',
     suspenduFait: 'Compte suspendu.',
     reactive: 'Compte réactivé.',
+    // A plan Rebecca gives, to the students of her course for instance.
+    offre: {
+      enCours: (formule: string, fin: string | null) =>
+        fin === null ? `${formule} offert` : `${formule} offert jusqu'au ${fin}`,
+      uneFormule: 'une formule',
+      offrir: (formule: string) => `Offrir ${formule}`,
+      titre: (formule: string, prenom: string | null) =>
+        prenom === null ? `Offrir ${formule} à ce compte` : `Offrir ${formule} à ${prenom}`,
+      formule: 'Formule',
+      duree: 'Durée',
+      durees: {
+        un_mois: '1 mois',
+        trois_mois: '3 mois',
+        six_mois: '6 mois',
+        un_an: '1 an',
+        sans_fin: 'Sans fin',
+      },
+      resume: (qui: string, formule: string, fin: string | null) =>
+        fin === null
+          ? `${qui} aura ${formule} sans date de fin.`
+          : `${qui} aura ${formule} jusqu'au ${fin}.`,
+      offert: (formule: string, prenom: string | null) =>
+        prenom === null ? `${formule} offert.` : `${formule} offert à ${prenom}.`,
+      erreur: "L'offre n'a pas pu être enregistrée. Réessaie dans un instant.",
+      retirer: "Retirer l'offre",
+      retirerTitre: "Retirer l'offre ?",
+      retirerMessage: (qui: string, formule: string) => `${qui} repasse à la formule ${formule}.`,
+      retirerGarde: (qui: string, formule: string) =>
+        `${qui} garde la formule ${formule} par son abonnement.`,
+      retire: 'Offre retirée.',
+      erreurRetrait: "L'offre n'a pas pu être retirée. Réessaie dans un instant.",
+      erreurChargement: 'Impossible de charger les formules des comptes.',
+    },
   },
 
   sujets: {
@@ -1803,7 +1837,7 @@ export const fr = {
       situation: 'Situation',
       enScene: 'En scène',
       lieu: 'Lieu',
-      activite: 'Activité',
+      activite: 'Jeu',
       consigne: 'Consigne',
       conseil: 'Pour la prochaine fois',
       cache: 'Jamais montré à la personne',
@@ -1952,7 +1986,7 @@ export const fr = {
         "Décris la scène comme tu la raconterais à une collègue : où elle se passe, qui la personne a en face d'elle, ce qu'elle doit obtenir.",
       exemple:
         "Au marché, la personne marchande un vélo d'occasion avec Mamadou. Il cède si elle lui parle de l'entretien.",
-      activite: 'Activité',
+      activite: 'Jeu',
       activiteLibre: "D'après ce que tu dis",
       proposer: 'Préparer la scène',
       attente: "Jusqu'à deux minutes d'attente.",
@@ -1985,8 +2019,8 @@ export const fr = {
       creer: 'Créer une scène',
       lieu: 'Lieu',
       tousLieux: 'Tous les lieux',
-      activite: 'Activité',
-      toutesActivites: 'Toutes les activités',
+      activite: 'Jeu',
+      toutesActivites: 'Tous les jeux',
       etat: 'État',
       tousEtats: 'Tous les états',
       rechercher: 'Chercher un titre',
@@ -2009,7 +2043,7 @@ export const fr = {
         generateur: 'Affaires du jour',
       },
       sansLieu: 'Sans lieu',
-      sansActivite: 'Sans activité',
+      sansActivite: 'Sans jeu',
       vide: 'Aucune scène pour le moment.',
       erreurChargement: 'Impossible de charger les scènes.',
       introuvable: "Cette scène n'existe plus.",
@@ -2039,6 +2073,65 @@ export const fr = {
       enregistre: 'Scène enregistrée.',
       erreur: "La scène n'a pas pu être enregistrée. Réessaie dans un instant.",
       invalide: "La scène ne passe pas les vérifications. Rien n'a été changé.",
+    },
+
+    jeux: {
+      titre: 'Les jeux',
+      nouveau: 'Nouveau jeu',
+      rechercher: 'Chercher un jeu',
+      nombre: (n: number) => (n <= 1 ? `${n} jeu` : `${n} jeux`),
+      nombreLieu: (n: number) => (n === 0 ? 'Aucun jeu' : n === 1 ? '1 jeu' : `${n} jeux`),
+      scenes: (n: number) => (n === 0 ? 'Aucune scène' : n === 1 ? '1 scène' : `${n} scènes`),
+      vide: 'Aucun jeu pour le moment.',
+      videLieu: 'Aucun jeu dans ce lieu.',
+      nouveauIci: 'Créer un jeu ici',
+      erreurChargement: 'Impossible de charger les jeux.',
+      sansLieu: 'Sans lieu',
+      modifier: 'Modifier',
+      creerScene: 'Créer une scène',
+      modifierTitre: 'Modifier le jeu',
+      champs: {
+        lieu: 'Lieu',
+        choisirLieu: 'Choisis un lieu',
+        lieuHorsLigne: (nom: string) => `${nom} · hors ligne`,
+        mecanique: 'Type de jeu',
+        choisirMecanique: 'Choisis un type',
+        aVoixHaute: 'À voix haute',
+        mecaniqueFixe: (n: number) =>
+          n === 1
+            ? 'Le jeu a déjà une scène, son type ne change plus.'
+            : `Le jeu a déjà ${n} scènes, son type ne change plus.`,
+        titre: 'Titre',
+        description: 'Description',
+        competences: 'Compétences travaillées',
+        ordre: 'Position',
+        actif: 'En ligne',
+        actifAide: 'Hors ligne, le jeu disparaît de la ville.',
+      },
+      erreurs: {
+        lieu: 'Choisis un lieu.',
+        mecanique: 'Choisis un type de jeu.',
+        competences: 'Coche une compétence au moins.',
+      },
+      dictee: {
+        ouvrir: 'Dicter le jeu',
+        fermer: 'Remplir moi-même',
+        intro:
+          "Décris le jeu comme tu l'expliquerais à une collègue : où il se joue, ce que la personne y fait, ce qu'il fait travailler.",
+        exemple: "Un jeu au marché où on négocie le prix d'un tapis.",
+        exempleModifier: "Dis plutôt qu'on y négocie, et ajoute la compétence Débit.",
+        proposer: 'Préparer le jeu',
+        mettreAJour: 'Mettre à jour le jeu',
+        erreur: "Le jeu n'a pas pu être préparé. Réessaie dans un instant.",
+        incompris: 'Pas utilisé pour ce jeu',
+      },
+      creer: 'Créer le jeu',
+      cree: (titre: string) => `« ${titre} » est créé.`,
+      creeSuite: 'Il apparaîtra dans la ville avec sa première scène.',
+      premiereScene: 'Créer sa première scène',
+      enregistre: 'Jeu enregistré.',
+      erreur: "Le jeu n'a pas pu être enregistré. Réessaie dans un instant.",
+      erreurCreation: "Le jeu n'a pas pu être créé. Réessaie dans un instant.",
     },
 
     lieux: {
