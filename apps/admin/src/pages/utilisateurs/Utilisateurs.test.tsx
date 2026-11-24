@@ -121,7 +121,7 @@ describe('Utilisateurs, the plans offered', () => {
     expect(await screen.findByText('Complet offert')).toBeInTheDocument()
     expect(screen.getByText("Complet offert jusqu'au 12 mars 2099")).toBeInTheDocument()
     expect(screen.getAllByRole('button', { name: "Retirer l'offre" })).toHaveLength(2)
-    expect(screen.getAllByRole('button', { name: 'Offrir Complet' })).toHaveLength(1)
+    expect(await screen.findAllByRole('button', { name: 'Offrir Complet' })).toHaveLength(1)
   })
 
   it('offers Complet for the time she chooses, and says until when before sending', async () => {

@@ -268,7 +268,10 @@ export function Utilisateurs() {
                         >
                           {u.offre.retirer}
                         </button>
-                      ) : offrables.length > 0 && abonnements.isSuccess ? (
+                      ) : offrables.length > 0 &&
+                        abonnements.isSuccess &&
+                        compte &&
+                        !compte.anonyme ? (
                         <button
                           type="button"
                           className="bouton bouton-discret"
