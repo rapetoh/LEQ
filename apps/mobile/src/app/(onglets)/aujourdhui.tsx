@@ -29,7 +29,7 @@ import { etatSemaine } from '@/services/pointsVue'
 import { usePoints, useSerie } from '@/services/progres'
 import { useAnnonces, useAteliers } from '@/services/rebecca'
 import { useMaVille } from '@/services/ville/donnees'
-import { nomNiveau } from '@/services/ville/scene'
+import { nomNiveau } from '@/services/ville/niveaux'
 import { scenesRestantes } from '@/services/ville/voixHaute'
 import {
   etatAujourdhui,

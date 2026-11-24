@@ -18,7 +18,6 @@ import type {
   Moment as Lumiere,
 } from '@leq/ville/protocole'
 
-import { t } from '@/i18n/fr'
 
 import type { PersonnageVu } from './donnees'
 import { VoixScene } from './voix'
@@ -125,9 +124,7 @@ export function commandeSalle(
   return { ...base, acteurs }
 }
 
-export function nomNiveau(rang: Rang): string {
-  return t(`ville.niveaux.n${rang}`)
-}
+export { nomNiveau } from './niveaux'
 
 /** About how long a scenario takes at a rank, in seconds: speaking time plus reading time. */
 export function dureeEstimeeS(scenario: Scenario, rang: Rang): number {
