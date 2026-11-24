@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-11-24, « Next » rewritten against production (build 60, flags, what blocks the store). Update this file in the same commit as any change of state.
+Last updated: 2026-11-24, Rebecca's playtest weighed and shipped (section « La partie de Rebecca »), build 61. Update this file in the same commit as any change of state.
 
 How to read it: one line per phase, then the checklist of the phase in progress, then what has actually been verified on a machine versus what has only been written, then what is blocked and by whom, then the next actions in order.
 
@@ -2227,6 +2227,46 @@ simulées là où la production n'en a pas (aucune écriture pendant les capture
 - **À pousser avant le prochain `fly deploy`** : les deux migrations (`supabase db push`).
   Sans elles l'admin marche, sans adresse ni copie.
 
+## La partie de Rebecca, relue et tranchée (2026-11-24)
+
+Rebecca a joué La Ville le 2026-11-13 et en a parlé avec Roch le 14 (6,5 sur 10). Roch a partagé
+l'échange le 24 comme un point de vue à peser. Le registre lui donnait raison : 19 parties, 6
+gagnées, presque toutes les défaites en Facile. Les décisions, et ce qui n'est pas pris, sont dans
+`docs/OPEN-INPUTS.md` (« Rebecca's playtest of La Ville »). Trois agents en parallèle, chacun dans
+sa copie de travail, puis fusionnés et vérifiés ensemble.
+
+- **Par où commencer** (`20261124130000`) : chez toi, le café et le téléphone, plus la porte du
+  contexte d'accueil (`lieux.porte` : parc, marché, bureau, fac), puis un lieu par victoire
+  jusqu'à 30. `ville_tout_ouvert` ouvre toute la ville pendant l'essai (vrai sur le projet
+  hébergé) ; `activer-essai.mjs --eteindre` le remet à faux. La scène du jour va vers une scène
+  jouable, puis vers un jeu jamais essayé, dans l'ordre des lieux.
+- **Les compétences** (`20261124090000`, `@leq/domaine` `competences.ts`) : neuf, liste fermée ;
+  le résultat dit ce qu'une partie a donné à chacune, Progrès les montre toutes, l'accueil les
+  trois plus fortes. L'accueil montre aussi la dernière scène (la rejouer ou passer au niveau
+  suivant) et un duel en cours.
+- **Facile se gagne** (agent 1) : chaque jeu a ses seuils par niveau (`erreursAuRang`,
+  `minimumAuRang`, seuils propres à répondre, tenir, dire, s'échauffer, repérer) ; Du tac au tac
+  donne le temps de lire (de 8 à 12 s par carte au lieu de 7) et place la bonne réponse au hasard ;
+  Le mot juste et Juger mélangent leurs réponses ; Va à l'essentiel montre chaque morceau (deux
+  teintes alternées) et dit pourquoi chacun part (169 raisons, `20261124110000`).
+- **Le ton juste et Lis la salle** (agent 2) : chaque voix est mesurée (Praat sur le serveur) et
+  refaite jusqu'à son registre (`vif`, `pose`, `plat`, `20261124120000`) ; les versions plates sont
+  passées de 10,6 à 5,7 demi-tons en moyenne. La salle se voit de plus près, les visages et les
+  gestes se lisent, une icône au-dessus des têtes en Facile. Le cadrage garde le visage au-dessus
+  de la feuille dans tous les décors.
+- **L'admin** (agent 3) : la page « Jeux » (créer, modifier, dicter un jeu ; un jeu qui a des
+  scènes garde son lieu et son type ; un jeu sans scène n'arrive pas sur le téléphone) ;
+  « Offrir Complet » sur Utilisateurs, aux comptes inscrits (`20261124100000`, une ligne
+  d'abonnement par source) ; la porte de chaque lieu ; l'interrupteur de la ville entière.
+- **Le reste** : la feuille d'un lieu ne rebondit plus (ressorts de Reanimated 4 réglés en
+  ratio) ; la description d'un jeu n'est plus coupée (c'était l'affichage du théâtre).
+- **En ligne** : les cinq migrations poussées, serveur v86, voix du ton juste préparées sur le
+  serveur. Vu sur le simulateur, compte réel : accueil, résultat avec compétences, Progrès, feuille
+  du théâtre, Lis la salle en Facile jouée jusqu'au bout, Va à l'essentiel jouée avec ses raisons,
+  Du tac au tac. Admin capturé en production (Jeux, Utilisateurs, Lieux). Build 61.
+- **Reste à Roch** : jouer trois scènes à voix haute sur le build 61 ; le simulateur ne reconnaît
+  pas la parole, et Le ton juste s'écoute.
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites sont levées sur le projet hébergé pour
@@ -2242,13 +2282,13 @@ partiront de bonjour@liebeneloquence.com par Resend (gratuit jusqu'à 3 000 par 
 créé avec join.leq@gmail.com, sa clé API, puis trois enregistrements que Rebecca ajoute chez
 Hostinger. Remis à plus tard ; d'ici là le Gmail de test suffit pour essayer l'app.
 
-**Where the build stands (read against production on 2026-11-24).** Build 60 is in TestFlight.
+**Where the build stands (read against production on 2026-11-24).** Build 61 goes to TestFlight.
 Live flags: `ville`, `face_a_face`, `duels` on; `arene` off. 23 places, 112 activities (half
 spoken), 529 scenes, all `provisoire`. No grid published (three drafts, none by Rebecca). The last
 play on the hosted project dates from 2026-11-14. What stands between this and the store, in order:
 
 1. **Roch, and only Roch.**
-   - Play three spoken scenes of build 60 on his phone: the simulator cannot recognise speech, so
+   - Play three spoken scenes of build 61 on his phone: the simulator cannot recognise speech, so
      the live voice of La Ville has never been confirmed by him on a device.
    - The RevenueCat account: without it Complet cannot be bought and the app launches free only.
    - A Sentry account and its DSN: crash reporting.
@@ -2258,7 +2298,7 @@ play on the hosted project dates from 2026-11-14. What stands between this and t
    - The test announcement « Roch est hyper belle!!! », visible to everyone; he said « not yet ».
 2. **Rebecca, through Roch.** Publish a grid (it scores the duels, the Arena and the first take)
    and read the 529 provisional scenes, or correct them in her admin.
-3. **Me, at the store.** `activer-essai.mjs --eteindre` (the plan limits mean what they sell);
+3. **Me, at the store.** `activer-essai.mjs --eteindre` (the plan limits mean what they sell, and a new person starts La Ville with three places);
    `docs/STORE.md` rewritten for La Ville (it dates from 2026-09-12) and the screenshots; the
    first Android build, never run on a device.
 
