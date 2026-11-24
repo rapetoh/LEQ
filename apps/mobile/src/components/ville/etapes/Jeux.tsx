@@ -202,7 +202,11 @@ export function EtapeCouper({ etape, ctx, surFin }: PropsEtape<'couper'>) {
                     suppressHighlighting
                     accessibilityRole="button"
                     accessibilityState={{ selected: etat !== 'libre' && etat !== 'garde' }}
-                    style={STYLE_SEGMENT[etat]}
+                    style={[
+                      STYLE_SEGMENT[etat],
+                      // One piece in two takes a lighter tint: where a piece ends shows at a glance.
+                      etat === 'libre' && k % 2 === 1 ? styles.segmentImpair : null,
+                    ]}
                   >
                     {seg.texte}
                   </Text>
@@ -819,6 +823,7 @@ const STYLE_SEGMENT = StyleSheet.create<Record<EtatSegment, TextStyle>>({
 })
 
 const styles = StyleSheet.create({
+  segmentImpair: { backgroundColor: 'rgba(120, 170, 255, 0.3)' },
   defile: { gap: espaces.s, paddingBottom: espaces.s },
   ligneHaut: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   passage: {
