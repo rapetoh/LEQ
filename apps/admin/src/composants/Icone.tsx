@@ -28,6 +28,7 @@ export type NomIcone =
   | 'abonnements'
   | 'villeCreer'
   | 'villeScenes'
+  | 'villeJeux'
   | 'villeLieux'
   | 'villePersonnages'
   | 'panneau'
@@ -206,6 +207,15 @@ const CHEMINS: Record<NomIcone, React.ReactNode> = {
       <path d="M4 10h16v8.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z" />
       <path d="M4 10 3.4 7.4a1.4 1.4 0 0 1 1-1.7l12.6-3a1.4 1.4 0 0 1 1.7 1L19.3 6z" />
       <path d="m8.2 5.2 2.6 3.2M13.4 4l2.6 3.2" />
+    </>
+  ),
+  // A die: a game of the city, the way its scenes are played.
+  villeJeux: (
+    <>
+      <rect x="4" y="4" width="16" height="16" rx="3.5" />
+      <circle cx="8.6" cy="8.6" r="0.9" />
+      <circle cx="12" cy="12" r="0.9" />
+      <circle cx="15.4" cy="15.4" r="0.9" />
     </>
   ),
   // A house on its street: a place of the city.

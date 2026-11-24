@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { ProfilSchema, SuspensionSchema, type Profil, type Suspension } from '@leq/domaine'
+import type { LigneAbonnement } from '../modele/offres'
 import { supabase } from './supabase'
 
 export const cleRequeteProfils = ['profils'] as const
@@ -32,6 +33,46 @@ export async function suspendreCompte(utilisateurId: string, motif: string): Pro
 
 export async function reactiverCompte(utilisateurId: string): Promise<void> {
   const { error } = await supabase.rpc('reactiver_compte', { p_uid: utilisateurId })
+  if (error) throw new Error(error.message)
+}
+
+export const cleRequeteAbonnements = ['abonnements', 'personnes'] as const
+
+const LigneAbonnementSchema = z.object({
+  utilisateur_id: z.string(),
+  formule: z.string(),
+  source: z.enum(['manuel', 'revenuecat']),
+  actif_jusqu_a: z.string().nullable(),
+})
+
+/**
+ * Every subscription row, offers and store ones: the plan each person is on. The admin reads the
+ * table under its select policy.
+ */
+export async function chargerAbonnements(): Promise<LigneAbonnement[]> {
+  const { data, error } = await supabase
+    .from('abonnements')
+    .select('utilisateur_id, formule, source, actif_jusqu_a')
+  if (error) throw new Error(error.message)
+  return z.array(LigneAbonnementSchema).parse(data)
+}
+
+/** Gives a person a tier until `jusquA` (null: no end), replacing an offer they already have. */
+export async function offrirFormule(offre: {
+  utilisateur: string
+  formule: string
+  jusquA: Date | null
+}): Promise<void> {
+  const { error } = await supabase.rpc('offrir_formule', {
+    p_utilisateur: offre.utilisateur,
+    p_formule: offre.formule,
+    p_jusqu_a: offre.jusquA === null ? null : offre.jusquA.toISOString(),
+  })
+  if (error) throw new Error(error.message)
+}
+
+export async function retirerOffre(utilisateur: string): Promise<void> {
+  const { error } = await supabase.rpc('retirer_formule_offerte', { p_utilisateur: utilisateur })
   if (error) throw new Error(error.message)
 }
 

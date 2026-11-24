@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { ScenarioSchema } from './ville.js'
 import {
+  FicheActiviteSchema,
   longueursDepassees,
   PLACES_DECORS,
   typographierVille,
@@ -60,5 +61,29 @@ describe('PLACES_DECORS', () => {
       expect(decor.places.length).toBeGreaterThan(0)
       expect(decor.vues.length).toBeGreaterThan(0)
     }
+  })
+})
+
+describe('FicheActiviteSchema', () => {
+  const tapis = {
+    lieu: 'marche',
+    mecanique: 'dialoguer',
+    titre: 'Le tapis',
+    description: "Négocie le prix d'un tapis avec Mamadou.",
+    competences: ['Tenue', 'Présence'],
+  }
+
+  it('takes a game of the city, and a new one still empty', () => {
+    expect(FicheActiviteSchema.parse(tapis)).toEqual(tapis)
+    expect(
+      FicheActiviteSchema.safeParse({ ...tapis, titre: '', description: '', competences: [] })
+        .success,
+    ).toBe(true)
+  })
+
+  it('refuses a skill outside the closed list, a mechanic the city does not play, a bad key', () => {
+    expect(FicheActiviteSchema.safeParse({ ...tapis, competences: ['Rythme'] }).success).toBe(false)
+    expect(FicheActiviteSchema.safeParse({ ...tapis, mecanique: 'chanter' }).success).toBe(false)
+    expect(FicheActiviteSchema.safeParse({ ...tapis, lieu: 'Marché' }).success).toBe(false)
   })
 })

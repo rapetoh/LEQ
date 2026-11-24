@@ -287,6 +287,25 @@ Reviewed on 2026-11-14, so that nothing in the group is manual-only and nothing 
   line in that voice). The voice itself is never set by words, since a description of a timbre is
   not one of the provider's voices.
 
+« Jeux » (`/ville/jeux`, 2026-11-24): Rebecca could not create a game. An activity existed only
+through the content migrations, and the creator only picked an existing one. The page lists the
+games under their place (folded, as on « Scènes »; a place with no game says so and offers « Créer
+un jeu ici »), each with its type (the mechanic's name), its line, its skills, its scenes and « Hors
+ligne » when off. « Nouveau jeu » and « Modifier » open one dialog: place, type (the 21 mechanics,
+spoken then silent; locked once the game has a scene, public or private, since every scene is
+written for its mechanic), title (40 characters) and line (80, two lines of the phone card),
+skills (the closed list, one at least), position (after the place's last game by default), « En
+ligne ». The operation `activite` (`fiches.ts`) drafts a whole game from her words (« un jeu au
+marché où on négocie le prix d'un tapis ») or changes the one in the dialog, answering in the
+city's own keys only (places, mechanics, skills as enums), and keeps the type of a game that has
+scenes. A new game is hers (`provisoire = false`), its key taken from the title and never shown,
+and online by default: the phone shows a place's activities only once they have a scene to play
+(`activitesDuLieu` in `FicheLieu.tsx`), so a game reaches nobody before its first scene.
+« Créer sa première scène » opens the creator with the game chosen (`/ville/creer?activite=`),
+and the creator's context now includes the chosen game even while it is offline. The word for an
+activity in the admin is « jeu » everywhere (the scenes' filters and the creator's select said
+« activité »).
+
 ## Failure states
 
 Every one is a screen, written from the person's side:
@@ -324,5 +343,5 @@ necessary for the final goal to be fulfilled exactly »). Internal TestFlight bu
 2. Data: migration, schemas, provisional content.
 3. Server: `/ville/phrase`, `/ville/replique`, `/ville/rendez-vous`, the voices of the lines.
 4. App: the tab, the map, the places, the mechanics, results, failure states.
-5. Admin: Créer, Scènes, Lieux, Personnages.
+5. Admin: Créer, Scènes, Jeux, Lieux, Personnages.
 6. Content: every activity's scenarios, reviewed on the rendered screen.

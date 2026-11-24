@@ -110,7 +110,7 @@ const reponse = (accroche: string): ReponseDicteeScene => ({
   corrections: [{ chemin: 'etapes.0.consigne', raison: 'plus court' }],
 })
 
-function rendre(activites: Activite[] = [ACTIVITE]) {
+function rendre(activites: Activite[] = [ACTIVITE], adresse = '/ville/creer') {
   vi.mocked(services.chargerLieux).mockResolvedValue([LIEU])
   vi.mocked(services.chargerActivites).mockResolvedValue(activites)
   vi.mocked(services.chargerPersonnages).mockResolvedValue([MAMADOU])
@@ -122,7 +122,7 @@ function rendre(activites: Activite[] = [ACTIVITE]) {
         value={{ statut: 'pret', session, deconnecter: () => Promise.resolve() }}
       >
         <ToastProvider>
-          <MemoryRouter>
+          <MemoryRouter initialEntries={[adresse]}>
             <Creer />
           </MemoryRouter>
         </ToastProvider>
@@ -199,7 +199,7 @@ describe('Creer', () => {
 
     const miseAJour = screen.getByRole('button', { name: 'Mettre à jour la scène' })
     expect(miseAJour).toBeDisabled()
-    await userEvent.selectOptions(screen.getByLabelText('Activité'), 'plaider')
+    await userEvent.selectOptions(screen.getByLabelText('Jeu'), 'plaider')
     expect(miseAJour).toBeEnabled()
     await userEvent.click(miseAJour)
     await waitFor(() => expect(services.dicterScene).toHaveBeenCalledTimes(2))
@@ -209,6 +209,32 @@ describe('Creer', () => {
     const dialogue = screen.getByRole('dialog')
     await userEvent.click(within(dialogue).getByRole('button', { name: 'Garder la scène' }))
     expect(screen.getByRole('heading', { name: 'Le vélo de Mamadou' })).toBeInTheDocument()
+  })
+
+  it('opens with the game chosen when it comes from a new game, offline ones included', async () => {
+    const TAPIS: Activite = {
+      ...ACTIVITE,
+      id: '00000000-0000-4000-8000-000000000003',
+      cle: 'tapis',
+      titre: 'Le tapis',
+      actif: false,
+    }
+    vi.mocked(services.dicterScene).mockResolvedValue(reponse('Mamadou vend un tapis.'))
+    rendre([ACTIVITE, TAPIS], '/ville/creer?activite=tapis')
+    expect(await screen.findByLabelText('Jeu')).toHaveValue('tapis')
+    await userEvent.type(screen.getByRole('textbox'), 'Un tapis trop cher.')
+    await userEvent.click(screen.getByRole('button', { name: 'Préparer la scène' }))
+    await waitFor(() =>
+      expect(services.dicterScene).toHaveBeenCalledWith(
+        { audio: null, texte: 'Un tapis trop cher.' },
+        { brouillon: null, activite: 'tapis' },
+      ),
+    )
+  })
+
+  it('leaves the game to her words when the address names one the city does not have', async () => {
+    rendre([ACTIVITE], '/ville/creer?activite=disparu')
+    expect(await screen.findByLabelText('Jeu')).toHaveValue('')
   })
 
   it('keeps « Publier » off while the opening is longer than the phone shows', async () => {
