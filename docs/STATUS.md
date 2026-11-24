@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-11-05, La Ville half silent, ten places more, the voice answered while it speaks (section « La Ville, moitié sans parler »). Update this file in the same commit as any change of state.
+Last updated: 2026-11-24, « Next » rewritten against production (build 60, flags, what blocks the store). Update this file in the same commit as any change of state.
 
 How to read it: one line per phase, then the checklist of the phase in progress, then what has actually been verified on a machine versus what has only been written, then what is blocked and by whom, then the next actions in order.
 
@@ -2242,25 +2242,25 @@ partiront de bonjour@liebeneloquence.com par Resend (gratuit jusqu'à 3 000 par 
 créé avec join.leq@gmail.com, sa clé API, puis trois enregistrements que Rebecca ajoute chez
 Hostinger. Remis à plus tard ; d'ici là le Gmail de test suffit pour essayer l'app.
 
-Phases 0 to 8 are built, deployed and covered. What is left is not more code: it is the four
-inputs that were never ours to invent, and the accounts that gate the release.
+**Where the build stands (read against production on 2026-11-24).** Build 60 is in TestFlight.
+Live flags: `ville`, `face_a_face`, `duels` on; `arene` off. 23 places, 112 activities (half
+spoken), 529 scenes, all `provisoire`. No grid published (three drafts, none by Rebecca). The last
+play on the hosted project dates from 2026-11-14. What stands between this and the store, in order:
 
-1. **Roch, and only Roch.** Each of these unblocks work that is already written and waiting:
-   - a walkthrough of build 16 on his phone: the three sign-in doors, an e-mail through Gmail, an
-     event in PostHog, an Arena take published;
-   - a Sentry account and its DSN: crash reporting, the last unticked item of Phase 9 plumbing;
-   - the RevenueCat account: `abonnements` gets its writer and E1 gets its offers;
-   - a lawyer reads the chapter 2 statement now published in `apps/web`;
-   - the Supabase plan's backup retention, which the dashboard shows and the API would not tell
-     me: on the free plan there is no automated backup at all, and that is a decision, not an
-     oversight. The schema itself is safe either way, being the migrations in git.
-2. **Rebecca, through Roch (chapter 14).** The grid and its criteria, the path rules (her page exists since 2026-10-10),
-   the challenge and exercise banks, the Arena subjects, the offers and prices, the points rates.
-   Every one of these has a screen in the admin space waiting for it, and every provisional row
-   is badged `provisoire` in the app so nobody mistakes a placeholder for her work.
-3. **Me, meanwhile.** Hardening and the walkthroughs I can run myself. The four review passes are
-   closed; what I keep finding now comes from running the real pipeline against the hosted
-   project rather than from reading code.
+1. **Roch, and only Roch.**
+   - Play three spoken scenes of build 60 on his phone: the simulator cannot recognise speech, so
+     the live voice of La Ville has never been confirmed by him on a device.
+   - The RevenueCat account: without it Complet cannot be bought and the app launches free only.
+   - A Sentry account and its DSN: crash reporting.
+   - A lawyer reads the statement and the conditions published in `apps/web`.
+   - Backups: the Supabase free plan keeps none; Pro is the decision before real users.
+   - The Resend account (decided 2026-10-10): sign-in codes still leave from the test Gmail.
+   - The test announcement « Roch est hyper belle!!! », visible to everyone; he said « not yet ».
+2. **Rebecca, through Roch.** Publish a grid (it scores the duels, the Arena and the first take)
+   and read the 529 provisional scenes, or correct them in her admin.
+3. **Me, at the store.** `activer-essai.mjs --eteindre` (the plan limits mean what they sell);
+   `docs/STORE.md` rewritten for La Ville (it dates from 2026-09-12) and the screenshots; the
+   first Android build, never run on a device.
 
 ## Acceptance lists of later phases (from the plan, expanded before each phase starts)
 
