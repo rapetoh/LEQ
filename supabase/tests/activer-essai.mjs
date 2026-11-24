@@ -74,6 +74,12 @@ try {
     "update public.configuration set valeur = to_jsonb($1::boolean) where cle = 'validation_sans_grille'",
     [!eteindre],
   )
+  // The whole city open to everyone (2026-11-24): a new person starts with three places and one
+  // more per win; while the build is being tested every place is open.
+  await client.query(
+    "update public.configuration set valeur = to_jsonb($1::boolean) where cle = 'ville_tout_ouvert'",
+    [!eteindre],
+  )
   if (!eteindre) {
     // The rotation job activates the first subject on its next pass; do it now so the Arena is
     // not an empty room while the build is being tested.
@@ -92,6 +98,9 @@ try {
   const sansGrille = await client.query(
     "select valeur from public.configuration where cle = 'validation_sans_grille'",
   )
+  const toutOuvert = await client.query(
+    "select valeur from public.configuration where cle = 'ville_tout_ouvert'",
+  )
   await client.query('commit')
   console.log('drapeaux :', drapeaux.rows.map((r) => `${r.cle}=${r.actif}`).join(' '))
   console.log('sujet actif :', sujet.rows[0]?.texte ?? 'aucun')
@@ -102,6 +111,7 @@ try {
     )
   }
   console.log('validation sans grille :', sansGrille.rows[0]?.valeur)
+  console.log('ville entière ouverte :', toutOuvert.rows[0]?.valeur)
 } catch (erreur) {
   await client.query('rollback').catch(() => {})
   throw erreur

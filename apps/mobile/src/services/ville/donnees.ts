@@ -90,6 +90,25 @@ export const MaVilleSchema = z.object({
   affaire_du_jour: AffaireDuJourSchema.nullable(),
   /** The tier's spoken scenes a day (0 for no limit) and the ones ended today. */
   voix_haute: z.object({ par_jour: z.number(), jouees: z.number() }).optional(),
+  /** Per skill, the distinct scenes won with it, each worth the best difficulty won (1 to 4). */
+  competences: z
+    .array(z.object({ competence: z.string(), points: z.number(), scenes: z.number() }))
+    .default([]),
+  /** The last scene played these three days, and the best difficulty won on it. */
+  reprendre: z
+    .object({
+      scenario_id: z.string(),
+      titre: z.string(),
+      lieu: z.string(),
+      activite_id: z.string(),
+      activite: z.string(),
+      rang: z.number(),
+      issue: z.enum(['gagnee', 'perdue']),
+      joue_le: z.string(),
+      meilleur_rang: z.number().nullable(),
+    })
+    .nullable()
+    .default(null),
 })
 export type MaVille = z.infer<typeof MaVilleSchema>
 

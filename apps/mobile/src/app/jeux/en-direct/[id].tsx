@@ -370,7 +370,7 @@ function SegmentEnDirect({ seg }: { seg: Segment }) {
           <View style={styles.centre} pointerEvents="none">
             <Animated.Text
               key={compte}
-              entering={ZoomIn.springify().damping(12)}
+              entering={ZoomIn.springify(400).dampingRatio(0.6)}
               style={styles.compte}
             >
               {compte > 0 ? String(compte) : ''}
@@ -531,7 +531,7 @@ function Fin({
       style={[styles.feuille, styles.fin, { paddingBottom: insetBas + espaces.m }]}
     >
       <Animated.Text
-        entering={ZoomIn.delay(120).springify().damping(10)}
+        entering={ZoomIn.delay(120).springify(500).dampingRatio(0.55)}
         style={[styles.verdict, !resultat.gagne && styles.verdictPerdu]}
       >
         {resultat.gagne ? t('jeux.enDirect.resultat.gagne') : t('jeux.enDirect.resultat.perdu')}
@@ -546,8 +546,8 @@ function Fin({
             entering={
               i < resultat.etoiles
                 ? ZoomIn.delay(700 + i * 320)
-                    .springify()
-                    .damping(9)
+                    .springify(500)
+                    .dampingRatio(0.55)
                 : FadeIn.delay(300)
             }
           >

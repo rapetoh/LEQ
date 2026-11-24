@@ -107,7 +107,7 @@ describe('the line under a duel', () => {
 })
 
 describe('what the home points at', () => {
-  it('a turn to take first, then a fresh verdict, never an old one', () => {
+  it('a turn to take first, then a fresh verdict, then a duel under way, never an old verdict', () => {
     const aToi = duel({ id: 'a', lui: cote(true) })
     const attente = duel({ id: 'b', moi: cote(true) })
     const recent = duel({
@@ -123,7 +123,8 @@ describe('what the home points at', () => {
       clos_le: '2026-09-10T09:00:00Z',
     })
     expect(attentionDuel(aToi, MAINTENANT)).toBe('a_toi')
-    expect(attentionDuel(attente, MAINTENANT)).toBeNull()
+    expect(attentionDuel(attente, MAINTENANT)).toBe('en_cours')
+    expect(attentionDuel(duel({ id: 'e', adversaire: null }), MAINTENANT)).toBe('en_cours')
     expect(attentionDuel(recent, MAINTENANT)).toBe('verdict')
     expect(attentionDuel(vieux, MAINTENANT)).toBeNull()
     expect(duelAMettreEnAvant([vieux, recent, attente, aToi], MAINTENANT)).toEqual({
@@ -134,6 +135,10 @@ describe('what the home points at', () => {
       duel: recent,
       attention: 'verdict',
     })
-    expect(duelAMettreEnAvant([vieux, attente], MAINTENANT)).toBeNull()
+    expect(duelAMettreEnAvant([vieux, attente], MAINTENANT)).toEqual({
+      duel: attente,
+      attention: 'en_cours',
+    })
+    expect(duelAMettreEnAvant([vieux], MAINTENANT)).toBeNull()
   })
 })

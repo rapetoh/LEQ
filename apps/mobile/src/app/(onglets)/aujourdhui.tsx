@@ -1,4 +1,4 @@
-import { estParlee, type Mecanique } from '@leq/domaine'
+import { estParlee, type Mecanique, type Rang } from '@leq/domaine'
 import { useRouter } from 'expo-router'
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -14,13 +14,14 @@ import { Os, Squelette } from '@/components/ui/Squelette'
 import { Degrade } from '@/components/ui/Degrade'
 import { Icone } from '@/components/ui/Icone'
 import { PorteCompte } from '@/components/PorteCompte'
+import { CarteCompetences } from '@/components/ville/CarteCompetences'
 import { ICONES } from '@/components/ville/FicheLieu'
 import { t } from '@/i18n/fr'
 import { useActualisation } from '@/services/actualisation'
 import { useEstAnonyme } from '@/services/compte'
 import { jourDuSujet, useClassement, useMaPrise, useMesDuels, useSujet } from '@/services/arene'
 import { useConfiguration, useDrapeaux } from '@/services/configuration'
-import { duelAMettreEnAvant, nomAdversaire } from '@/services/duelVue'
+import { duelAMettreEnAvant, ligneEtat, nomAdversaire } from '@/services/duelVue'
 import { nomFormule, useFormules } from '@/services/formules'
 import { useEtapeDuJour, useRetour, useCarte } from '@/services/parcours'
 import { useDerniereMesure, useProfil } from '@/services/profil'
@@ -28,6 +29,7 @@ import { etatSemaine } from '@/services/pointsVue'
 import { usePoints, useSerie } from '@/services/progres'
 import { useAnnonces, useAteliers } from '@/services/rebecca'
 import { useMaVille } from '@/services/ville/donnees'
+import { nomNiveau } from '@/services/ville/scene'
 import { scenesRestantes } from '@/services/ville/voixHaute'
 import {
   etatAujourdhui,
@@ -44,7 +46,9 @@ import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
 // stands in it; the duel that waits for them; and what Rebecca offers this month. With La Ville on,
 // the card of the day is the city's scene of the day: Rebecca took the défis out of the app
 // (2026-10-24), and a home that opened on a challenge contradicted the tabs below it. Without it,
-// the card is the next step of the path. Nothing on this screen is a placeholder: a card that has
+// the card is the next step of the path. Under it, La Ville on, the last scene played (to replay
+// it or move up a level) and the strongest skills (meeting with Rebecca, 2026-11-14: the home is a
+// shortcut to where the person stands). Nothing on this screen is a placeholder: a card that has
 // nothing to show is not shown.
 
 function dateDuJour(): string {
@@ -192,7 +196,11 @@ export default function Aujourdhui() {
           <Os hauteur={260} rayon={rayons.hero} />
         </Squelette>
       ) : villeActive ? (
-        <CarteSceneDuJour />
+        <>
+          <CarteSceneDuJour />
+          <CarteDerniereScene />
+          <CompetencesAccueil onVoirTout={() => router.push('/(onglets)/progres')} />
+        </>
       ) : (
         <CarteDuJour />
       )}
@@ -321,12 +329,16 @@ export default function Aujourdhui() {
                   ? enAvant.duel.adversaire?.prenom
                     ? t('aujourdhui.duelATonTour', { nom: nomAdversaire(enAvant.duel) })
                     : t('aujourdhui.duelATonTourSansNom')
-                  : t('aujourdhui.duelVerdict')}
+                  : enAvant.attention === 'verdict'
+                    ? t('aujourdhui.duelVerdict')
+                    : t('aujourdhui.duelEnCours')}
               </Text>
               <Text style={[styles.duelDetail, { color: couleurs.encre3 }]} numberOfLines={1}>
                 {enAvant.attention === 'a_toi'
                   ? t('aujourdhui.duelATonTourDetail')
-                  : t('aujourdhui.duelVerdictDetail', { nom: nomAdversaire(enAvant.duel) })}
+                  : enAvant.attention === 'verdict'
+                    ? t('aujourdhui.duelVerdictDetail', { nom: nomAdversaire(enAvant.duel) })
+                    : ligneEtat(enAvant.duel)}
               </Text>
             </View>
             <Icone sf="arrow.right" material="arrow-forward" taille={18} couleur={couleurs.blanc} />
@@ -493,6 +505,73 @@ export function CarteSceneDuJour() {
       </View>
     </View>
   )
+}
+
+/**
+ * The last scene played these three days, when it is not the scene of the day: replay it after a
+ * loss, move up a level after a win. Not shown once it is won at every level, nor when it is a
+ * spoken scene and the day's spoken scenes are played.
+ */
+function CarteDerniereScene() {
+  const theme = useTheme()
+  const router = useRouter()
+  const ville = useMaVille()
+  const r = ville.data?.reprendre ?? null
+  if (!ville.data || !r) return null
+  if (r.scenario_id === ville.data.affaire_du_jour?.scenario_id) return null
+  const meilleur = r.meilleur_rang ?? 0
+  if (r.issue === 'gagnee' && meilleur >= 4) return null
+  const activite = ville.data.activites.find((a) => a.id === r.activite_id) ?? null
+  const parlee = activite ? estParlee(activite.mecanique as Mecanique) : false
+  if (parlee && scenesRestantes(ville.data.voix_haute) === 0) return null
+  const lieu = ville.data.lieux.find((l) => l.cle === r.lieu)?.nom ?? null
+  const etat =
+    r.issue === 'perdue'
+      ? t('aujourdhui.perdueEn', { niveau: nomNiveau(r.rang as Rang) })
+      : t('ville.activite.gagneeEn', { niveau: nomNiveau(meilleur as Rang) })
+  const action =
+    r.issue === 'perdue'
+      ? t('ville.resultat.rejouer')
+      : t('ville.resultat.niveauSuivant', { niveau: nomNiveau((meilleur + 1) as Rang) })
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityHint={action}
+      onPress={() => router.push({ pathname: '/ville/scene/[id]', params: { id: r.scenario_id } })}
+      style={({ pressed }) => [pressed && styles.presse]}
+    >
+      <Carte style={styles.reprendre}>
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text style={[styles.etiquetteBleue, { color: theme.lien }]}>
+            {t('aujourdhui.derniereScene')}
+          </Text>
+          <Text style={[styles.reprendreTitre, { color: theme.texte }]} numberOfLines={1}>
+            {r.titre}
+          </Text>
+          <Text
+            style={[styles.reprendreDetail, { color: theme.texteSecondaire }]}
+            numberOfLines={1}
+          >
+            {[lieu, etat].filter(Boolean).join(' · ')}
+          </Text>
+        </View>
+        <View style={[styles.reprendreAction, { backgroundColor: theme.carteDouce }]}>
+          <Text style={[styles.reprendreActionTexte, { color: theme.lien }]} numberOfLines={1}>
+            {action}
+          </Text>
+        </View>
+      </Carte>
+    </Pressable>
+  )
+}
+
+/** The three strongest skills of La Ville, once a scene won has made one grow. */
+function CompetencesAccueil({ onVoirTout }: { onVoirTout: () => void }) {
+  const ville = useMaVille()
+  const competences = ville.data?.competences ?? []
+  if (!competences.some((c) => c.points > 0)) return null
+  return <CarteCompetences competences={competences} limite={3} onVoirTout={onVoirTout} />
 }
 
 /** The orange card: the step of the day in its five states. */
@@ -928,5 +1007,21 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   duelTitre: { fontFamily: polices.extraBold, fontSize: 14, lineHeight: 18 },
+  reprendre: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: espaces.s,
+    paddingVertical: 14,
+    paddingHorizontal: espaces.l,
+  },
+  reprendreTitre: { fontFamily: polices.extraBold, fontSize: 15, lineHeight: 20 },
+  reprendreDetail: { fontFamily: polices.semiBold, fontSize: 12, lineHeight: 16 },
+  reprendreAction: {
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: rayons.pilule,
+    maxWidth: 150,
+  },
+  reprendreActionTexte: { fontFamily: polices.extraBold, fontSize: 13 },
   duelDetail: { fontFamily: polices.semiBold, fontSize: 12, lineHeight: 16 },
 })

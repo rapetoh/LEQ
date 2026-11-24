@@ -331,6 +331,7 @@ export default function Ville() {
       {!lieu && donnees ? (
         <Animated.View
           entering={FadeInDown.duration(300)}
+          exiting={FadeOut.duration(150)}
           style={[styles.bas, { paddingBottom: espaceBarre }]}
           pointerEvents="box-none"
           onLayout={(e) => setCouvertBas(e.nativeEvent.layout.height)}
@@ -400,11 +401,14 @@ export default function Ville() {
           >
             <Animated.View
               entering={FadeIn.duration(200)}
+              exiting={FadeOut.duration(200)}
               style={[StyleSheet.absoluteFill, styles.ombre]}
             />
           </Pressable>
           <Animated.View
-            entering={SlideInDown.springify().damping(18)}
+            // A ratio, not a damping: Reanimated 4's springs weigh 4 with a stiffness of 900, where
+            // damping(18) bounced the sheet past its place from the bottom of the screen.
+            entering={SlideInDown.springify(450).dampingRatio(0.9)}
             exiting={SlideOutDown.duration(200)}
             style={[
               styles.feuille,

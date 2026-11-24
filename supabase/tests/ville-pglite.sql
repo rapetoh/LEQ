@@ -91,3 +91,41 @@ select 'formules (gratuit 3, complet 0 attendus)' as verif,
 select 'execution de scenes_parlees_du_jour (false, false attendus)' as verif,
   has_function_privilege('anon', 'public.scenes_parlees_du_jour(uuid)', 'execute') as anon,
   has_function_privilege('authenticated', 'public.scenes_parlees_du_jour(uuid)', 'execute') as authentifie;
+
+-- Where to start (20261124130000): three places, plus the door of the onboarding context, then one
+-- place per win; the whole city in test mode; the skills of the scenes won; the last scene played;
+-- the day's case silent once the spoken scenes of the day are used up.
+set role authenticated;
+select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated","app_metadata":{"role":"utilisateur"}}', false);
+select 'lieux ouverts pour A, travail, 1 victoire (tribunal, cafe, chez_toi, telephone, bureau attendus)' as verif,
+  string_agg(l ->> 'cle', ', ' order by (l ->> 'ordre')::int) as ouverts
+  from jsonb_array_elements(public.ma_ville() -> 'lieux') l where (l ->> 'ouvert')::boolean;
+select 'competences de A (coq gagnee en 2 : 2 points, 1 scene par competence)' as verif, public.ma_ville() -> 'competences' as competences,
+  (select to_jsonb(competences) from public.activites a join public.scenarios s on s.activite_id = a.id where s.cle = 'coq') as attendues;
+select 'reprendre de A' as verif, public.ma_ville() -> 'reprendre' ->> 'titre' as titre,
+  public.ma_ville() -> 'reprendre' ->> 'issue' as issue, public.ma_ville() -> 'reprendre' ->> 'meilleur_rang' as meilleur_rang;
+select set_config('request.jwt.claims', '{"sub":"22222222-2222-2222-2222-222222222222","role":"authenticated","app_metadata":{"role":"utilisateur"}}', false);
+select 'lieux ouverts pour B, sans accueil, 1 victoire (tribunal, cafe, chez_toi, telephone attendus)' as verif,
+  string_agg(l ->> 'cle', ', ' order by (l ->> 'ordre')::int) as ouverts
+  from jsonb_array_elements(public.ma_ville() -> 'lieux') l where (l ->> 'ouvert')::boolean;
+select 'affaire du jour de B, voix haute restante (une scene parlee possible)' as verif,
+  (select public.scenario_parle(contenu) from public.scenarios where id = (public.ma_ville() -> 'affaire_du_jour' ->> 'scenario_id')::uuid) as parlee;
+insert into public.parties (utilisateur_id, scenario_id, activite_id, rang, issue, duree_s, parlee, joue_le, fuseau_horaire)
+  select '22222222-2222-2222-2222-222222222222', s.id, s.activite_id, 1, 'perdue', 60, true, now(), 'Europe/Paris' from public.scenarios s where s.cle = 'coq';
+insert into public.parties (utilisateur_id, scenario_id, activite_id, rang, issue, duree_s, parlee, joue_le, fuseau_horaire)
+  select '22222222-2222-2222-2222-222222222222', s.id, s.activite_id, 1, 'perdue', 60, true, now(), 'Europe/Paris' from public.scenarios s where s.cle = 'coq';
+select 'affaire du jour de B, 3 scenes parlees jouees (false attendu)' as verif, public.ma_ville() -> 'voix_haute' as voix_haute,
+  (select public.scenario_parle(contenu) from public.scenarios where id = (public.ma_ville() -> 'affaire_du_jour' ->> 'scenario_id')::uuid) as parlee;
+reset role;
+update public.configuration set valeur = 'true'::jsonb where cle = 'ville_tout_ouvert';
+set role authenticated;
+select 'lieux ouverts pour B, ville_tout_ouvert (23 attendus)' as verif,
+  count(*) filter (where (l ->> 'ouvert')::boolean) as ouverts, count(*) as lieux
+  from jsonb_array_elements(public.ma_ville() -> 'lieux') l;
+reset role;
+update public.configuration set valeur = 'false'::jsonb where cle = 'ville_tout_ouvert';
+select 'portes (bureau, fac, marche, parc attendus)' as verif, string_agg(cle, ', ' order by cle) as portes from public.lieux where porte;
+select 'ville_tout_ouvert hors essai (false attendu)' as verif, (select valeur from public.configuration where cle = 'ville_tout_ouvert') as valeur;
+select 'scenario_parle (true, false attendus)' as verif,
+  public.scenario_parle('{"etapes":[{"mecanique":"couper"},{"mecanique":"plaider"}]}') as mixte,
+  public.scenario_parle('{"etapes":[{"mecanique":"couper"}]}') as muet;

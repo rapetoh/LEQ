@@ -12,6 +12,8 @@ const VILLE: MaVille = {
   victoires: 0,
   affaire_du_jour: null,
   voix_haute: { par_jour: 3, jouees: 2 },
+  competences: [],
+  reprendre: null,
 }
 
 describe('scenesRestantes', () => {

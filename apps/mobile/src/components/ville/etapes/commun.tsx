@@ -406,7 +406,11 @@ export function CompteARebours({ n }: { n: number }) {
   if (n <= 0) return null
   return (
     <View style={styles.centre} pointerEvents="none">
-      <Animated.Text key={n} entering={ZoomIn.springify().damping(12)} style={styles.compte}>
+      <Animated.Text
+        key={n}
+        entering={ZoomIn.springify(400).dampingRatio(0.6)}
+        style={styles.compte}
+      >
         {String(n)}
       </Animated.Text>
     </View>

@@ -10,6 +10,7 @@ import { useEspaceBarreOnglets } from '@/components/BarreOnglets'
 import { Bulle } from '@/components/Bulle'
 import { EcranErreur } from '@/components/EcransEtat'
 import { LigneJournal, styleCarteJournal } from '@/components/journal/LigneJournal'
+import { CarteCompetences } from '@/components/ville/CarteCompetences'
 import { Bouton } from '@/components/ui/Bouton'
 import { Carte } from '@/components/ui/Carte'
 import { Degrade } from '@/components/ui/Degrade'
@@ -40,14 +41,15 @@ import {
   type LectureGrille,
 } from '@/services/progresVue'
 import { ilYA } from '@/services/rythme'
+import { useMaVille } from '@/services/ville/donnees'
 import { useTheme } from '@/theme/ThemeProvider'
 import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
 
 // D1 · Progrès. One fact in one place, in the order a person reads their progress: the streak and
-// the week on the hero, the month in three numbers, the latest performances with the door to the
-// whole journal, then what the voice is doing: Rebecca's grid when it has scored a take, the pace
-// and where it sits, the crutch words over six weeks, the first take against the latest. Counts
-// and measures, never a note on the voice. X1 stays until the person has done anything at all, a
+// the week on the hero, the month in three numbers, the skills La Ville makes grow, the latest
+// performances with the door to the whole journal, then what the voice is doing: Rebecca's grid
+// when it has scored a take, the pace and where it sits, the crutch words over six weeks, the
+// first take against the latest. Counts and measures, never a note on the voice. X1 stays until the person has done anything at all, a
 // take, a scene of La Ville or a debate; a card with nothing to show is not drawn.
 
 export default function Progres() {
@@ -73,6 +75,7 @@ function Progression({ resume }: { resume: ResumeProgres }) {
   const journal = useJournalRecent()
   const drapeaux = useDrapeaux()
   const ville = drapeaux.data?.ville === true
+  const maVille = useMaVille(ville)
   const entree = useEntree()
 
   // The tab stays mounted: coming back to it reads again what went stale while away.
@@ -175,6 +178,12 @@ function Progression({ resume }: { resume: ResumeProgres }) {
           </View>
         </Carte>
       </Animated.View>
+
+      {ville && maVille.data ? (
+        <Animated.View {...entree(2)}>
+          <CarteCompetences competences={maVille.data.competences} />
+        </Animated.View>
+      ) : null}
 
       {recents.length > 0 ? (
         <Animated.View {...entree(2)}>

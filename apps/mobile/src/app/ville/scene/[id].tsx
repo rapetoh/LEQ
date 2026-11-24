@@ -3,7 +3,13 @@
 // decides, as the judge or the crowd showed it. The play is written to the ledger at once, which
 // pays the first win at a difficulty and counts a spoken play for the streak; the written retour
 // of a spoken scene follows a few seconds later and is kept on the same row.
-import { RANGS, type Moment, type Rang } from '@leq/domaine'
+import {
+  gainsCompetences,
+  RANGS,
+  type Moment,
+  type PointsCompetence,
+  type Rang,
+} from '@leq/domaine'
 import type { Commande, Evenement } from '@leq/ville/protocole'
 import { useQueryClient } from '@tanstack/react-query'
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router'
@@ -24,6 +30,7 @@ import { useBarreEtatClaire } from '@/components/BarreEtat'
 import { Bouton } from '@/components/ui/Bouton'
 import { Icone } from '@/components/ui/Icone'
 import { BlocRetour, LignesPartie } from '@/components/ville/BilanPartie'
+import { CompetencesPartie } from '@/components/ville/CompetencesPartie'
 import {
   Feuille,
   HauteurFeuille,
@@ -164,6 +171,11 @@ function Scene({
   const lien = useRef<ReturnType<typeof lienRetour> | null>(null)
   const partie = useRef(0)
   const debut = useRef(0)
+  /** The best difficulty won and the skills' points when the play started: what it adds to. */
+  const [avant, setAvant] = useState<{ meilleur: number | null; points: PointsCompetence[] }>({
+    meilleur: null,
+    points: [],
+  })
 
   // The best difficulty is known once the list arrives: start the person where they left off.
   const rangInitial = useRef(false)
@@ -378,6 +390,7 @@ function Scene({
     setManche((m) => m + 1)
     setEchec(null)
     debut.current = Date.now()
+    setAvant({ meilleur, points: ville.data?.competences ?? [] })
     monterDecor()
     setPhase('etape')
   }
@@ -549,6 +562,8 @@ function Scene({
               voixHauteFinie={voixHauteFinie ? parJour : null}
               retour={retour}
               nom={nom}
+              competences={activite?.competences ?? []}
+              avant={avant}
               hauteur={Math.round(height * 0.84)}
               bas={insets.bottom}
               onRejouer={() => jouer(rang)}
@@ -644,6 +659,8 @@ function Resultat({
   voixHauteFinie,
   retour,
   nom,
+  competences,
+  avant,
   hauteur,
   bas,
   onRejouer,
@@ -659,6 +676,9 @@ function Resultat({
   voixHauteFinie: number | null
   retour: EtatRetour
   nom: (cle: string) => string
+  /** The skills of the scene's activity, and where they stood when the play started. */
+  competences: readonly string[]
+  avant: { meilleur: number | null; points: PointsCompetence[] }
   hauteur: number
   bas: number
   onRejouer: () => void
@@ -672,12 +692,21 @@ function Resultat({
     resultats.flatMap((r) => r.moments),
     rang,
   )
+  const gains = gainsCompetences({
+    competences,
+    gagnee,
+    rang,
+    meilleurAvant: avant.meilleur,
+    points: avant.points,
+  })
+  // A win at a difficulty already won: the next one up is what makes the skills grow.
+  const niveauAGagner = Math.max(rang, avant.meilleur ?? 0) + 1
 
   return (
     <Feuille bas={bas} style={{ maxHeight: hauteur }}>
       <ScrollView contentContainerStyle={styles.defile} showsVerticalScrollIndicator={false}>
         <Animated.Text
-          entering={ZoomIn.delay(100).springify().damping(11)}
+          entering={ZoomIn.delay(100).springify(500).dampingRatio(0.55)}
           style={[styles.verdict, !gagnee && styles.verdictPerdu]}
         >
           {gagnee ? t('ville.resultat.gagne') : t('ville.resultat.perdu')}
@@ -721,6 +750,13 @@ function Resultat({
         ) : null}
         {decision ? <Replique nom={decision.nom} texte={decision.texte} /> : null}
         <LignesPartie lignes={affichees} />
+        {enregistrement.etat === 'fait' ? (
+          <CompetencesPartie
+            gains={gains}
+            gagnee={gagnee}
+            niveauSuivant={niveauAGagner <= 4 ? nomNiveau(niveauAGagner as Rang) : null}
+          />
+        ) : null}
         <BlocRetour etat={retour} conseil={conseil} />
         {parle ? <Text style={styles.automatique}>{t('ville.resultat.automatique')}</Text> : null}
       </ScrollView>

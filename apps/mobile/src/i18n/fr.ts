@@ -643,6 +643,7 @@ export const fr = {
     duelATonTourDetail: 'À toi de parler',
     duelVerdict: 'Le verdict de ton duel est prêt',
     duelVerdictDetail: 'Contre {{nom}}',
+    duelEnCours: 'Ton duel est en cours',
     serieEnDanger: 'Ta série attend ta prise du jour.',
     pointsAucun: 'Tes points commencent à ton premier défi relevé.',
     pointsSemaineVide: 'Rien gagné cette semaine.',
@@ -653,6 +654,8 @@ export const fr = {
     toutGagne: 'Tu as gagné toutes les scènes ouvertes.',
     ouvrirVille: 'Ouvrir la ville',
     pointsAucunVille: 'Tes points commencent à ta première scène gagnée.',
+    derniereScene: 'Ta dernière scène',
+    perdueEn: 'Perdue en {{niveau}}',
   },
   arene: {
     aGagnerEtiquette: 'À gagner cette semaine',
@@ -1345,8 +1348,10 @@ export const fr = {
     voixHaute: {
       restantes: "Encore {{n}} scènes à voix haute aujourd'hui.",
       restanteUne: "Encore une scène à voix haute aujourd'hui.",
-      epuisees: "Tu as joué tes {{n}} scènes à voix haute pour aujourd'hui. Tu pourras en rejouer demain.",
-      epuiseeUne: "Tu as joué ta scène à voix haute pour aujourd'hui. Tu pourras en rejouer demain.",
+      epuisees:
+        "Tu as joué tes {{n}} scènes à voix haute pour aujourd'hui. Tu pourras en rejouer demain.",
+      epuiseeUne:
+        "Tu as joué ta scène à voix haute pour aujourd'hui. Tu pourras en rejouer demain.",
       enAttendant: 'En attendant, les scènes sans parler restent ouvertes.',
     },
     plaider: {
@@ -1565,8 +1570,23 @@ export const fr = {
       rejouer: 'Rejouer',
       niveauSuivant: 'Passer en {{niveau}}',
       retourVille: 'Retour à la ville',
+      competences: 'Compétences',
+      gain: '+{{n}}',
+      niveau: 'Niveau {{n}}',
+      niveauAtteint: 'Niveau {{n}} atteint',
+      competencesGagner: 'Gagne la scène pour les faire progresser.',
+      competencesNiveau: 'Gagne-la en {{niveau}} pour les faire progresser.',
+      competencesMax: 'Cette scène est gagnée à tous les niveaux.',
       enregistrementEchec:
         "Ta partie n'a pas pu être enregistrée. Vérifie ta connexion, puis réessaie.",
+    },
+    competences: {
+      titre: 'Tes compétences',
+      toutVoir: 'Tout voir',
+      vide: 'Gagne une scène de La Ville pour faire grandir tes compétences.',
+      niveau: 'Niveau {{n}}',
+      lecture: '{{competence}}, niveau {{niveau}}',
+      aDecouvrir: 'Pas encore travaillées : {{liste}}',
     },
     partie: {
       meta: '{{date}} · {{niveau}}',

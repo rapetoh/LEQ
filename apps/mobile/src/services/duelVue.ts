@@ -50,15 +50,15 @@ export function ligneEtat(duel: DuelVue, maintenant: Date = new Date()): string 
   return `${etat} · ${reste}`
 }
 
-export type AttentionDuel = 'a_toi' | 'verdict' | null
+export type AttentionDuel = 'a_toi' | 'verdict' | 'en_cours' | null
 
 /**
  * Whether the home points at this duel: it is the person's turn and someone is on the other
- * side, or a verdict fell within the last two days.
+ * side, a verdict fell within the last two days, or it is still open and waits on the other side.
  */
 export function attentionDuel(duel: DuelVue, maintenant: Date = new Date()): AttentionDuel {
   if (duel.statut === 'ouvert') {
-    return duel.adversaire && !duel.moi.a_parle ? 'a_toi' : null
+    return duel.adversaire && !duel.moi.a_parle ? 'a_toi' : 'en_cours'
   }
   if (duel.statut === 'clos' && duel.clos_le) {
     const age = maintenant.getTime() - Date.parse(duel.clos_le)
@@ -67,16 +67,22 @@ export function attentionDuel(duel: DuelVue, maintenant: Date = new Date()): Att
   return null
 }
 
-/** The duel the home shows first: a turn to take before a verdict to read, newest first. */
+/**
+ * The duel the home shows first: a turn to take, then a verdict to read, then a duel under way,
+ * newest first within each.
+ */
 export function duelAMettreEnAvant(
   duels: readonly DuelVue[],
   maintenant: Date = new Date(),
 ): { duel: DuelVue; attention: Exclude<AttentionDuel, null> } | null {
   let verdict: DuelVue | null = null
+  let enCours: DuelVue | null = null
   for (const duel of duels) {
     const attention = attentionDuel(duel, maintenant)
     if (attention === 'a_toi') return { duel, attention }
     if (attention === 'verdict' && !verdict) verdict = duel
+    if (attention === 'en_cours' && !enCours) enCours = duel
   }
-  return verdict ? { duel: verdict, attention: 'verdict' } : null
+  if (verdict) return { duel: verdict, attention: 'verdict' }
+  return enCours ? { duel: enCours, attention: 'en_cours' } : null
 }
