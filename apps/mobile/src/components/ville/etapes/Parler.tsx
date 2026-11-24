@@ -2,13 +2,19 @@
 // improvise on a drawn subject with a plan (improviser), tell a story that uses drawn cards
 // (raconter), and warm the voice up in front of the mirror (echauffer).
 import {
+  cibleDire,
   CONNECTEURS,
   REGLAGES_RANG,
+  reglagesEchauffer,
+  secondesSouffle,
   verdictDire,
+  verdictEchauffer,
   verdictImproviser,
   verdictRaconter,
+  virelangueDit,
   type Blanc,
   type EtapeDe,
+  type Rang,
 } from '@leq/domaine'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
@@ -17,7 +23,7 @@ import Animated, { FadeInDown, ZoomIn } from 'react-native-reanimated'
 import { AlerteBlanc } from '@/components/enDirect/Hud'
 import { Bouton } from '@/components/ui/Bouton'
 import { t } from '@/i18n/fr'
-import { motsALire, suivreLecture, type Lecture } from '@/services/mots'
+import { fusionnerLectures, motsALire, suivreLecture, type Lecture } from '@/services/mots'
 import { nombreEntier } from '@/services/nombres'
 import { jugerPhrase } from '@/services/ville/donnees'
 import type { BilanSeance, Seance } from '@/services/ville/seance'
@@ -148,9 +154,8 @@ function Prompteur({ mots, lecture }: { mots: readonly MotAffiche[]; lecture: Le
 }
 
 export function EtapeDire({ etape, ctx, surFin, surEchec }: PropsEtape<'dire'>) {
-  const reglage = REGLAGES_RANG[ctx.rang]
   const decoupe = useMemo(() => decouperTexte(etape.texte), [etape.texte])
-  const cible = Math.round(etape.duree_cible_s * (ctx.rang >= 3 ? reglage.duree + 0.1 : 1))
+  const cible = Math.round(cibleDire(etape, ctx.rang))
   const { compte, lancer, arreter, liberer, jouer } = useSeanceEtape()
   const [phase, setPhase] = useState<'brief' | 'direct' | 'fin'>('brief')
   const [lecture, setLecture] = useState<Lecture | null>(null)
@@ -235,7 +240,8 @@ export function EtapeDire({ etape, ctx, surFin, surEchec }: PropsEtape<'dire'>) 
       parle: s.voix().parle,
       texte: s.texteRecent(),
     })
-    const l = suivreLecture(decoupe.propre, s.mots())
+    // Never behind what was already read: the recogniser revises and sometimes drops words.
+    const l = fusionnerLectures(lectureRef.current, suivreLecture(decoupe.propre, s.mots()))
     lectureRef.current = l
     setLecture(l)
     if (l.position >= decoupe.total && finLecture.current === null) {
@@ -867,14 +873,13 @@ export function EtapeRaconter({ etape, index, ctx, surFin, surEchec }: PropsEtap
 
 type Exercice = EtapeDe<'echauffer'>['exercices'][number]
 
-const DELAI_EXERCICE_S = 25
-
-function consigneExercice(e: Exercice): string {
+/** A drill's instruction, with the seconds of a held sound the difficulty asks. */
+function consigneExercice(e: Exercice, rang: Rang): string {
   switch (e.genre) {
     case 'virelangue':
       return t('ville.echauffer.virelangue')
     case 'souffle':
-      return t('ville.echauffer.souffle', { n: e.duree_s })
+      return t('ville.echauffer.souffle', { n: secondesSouffle(e.duree_s, rang) })
     case 'volume':
       return t('ville.echauffer.volume')
     case 'sirene':
@@ -883,6 +888,7 @@ function consigneExercice(e: Exercice): string {
 }
 
 export function EtapeEchauffer({ etape, ctx, surFin, surEchec }: PropsEtape<'echauffer'>) {
+  const reglage = reglagesEchauffer(ctx.rang)
   const { compte, lancer, arreter, liberer, jouer } = useSeanceEtape()
   const [phase, setPhase] = useState<'brief' | 'direct' | 'fin'>('brief')
   const [indice, setIndice] = useState(0)
@@ -897,7 +903,8 @@ export function EtapeEchauffer({ etape, ctx, surFin, surEchec }: PropsEtape<'ech
   const motsAvant = useRef(0)
   const tenue = useRef(0)
   const paliers = useRef<number[]>([])
-  const segment = useRef({ en: false, duree: 0, volume: null as number | null })
+  const segment = useRef({ en: false, duree: 0, pic: -Infinity })
+  const lectureVirelangue = useRef<Lecture | null>(null)
   const hauteurs = useRef({ min: Infinity, max: 0 })
   const reussis = useRef<boolean[]>([])
   const entre = useRef(false)
@@ -914,9 +921,7 @@ export function EtapeEchauffer({ etape, ctx, surFin, surEchec }: PropsEtape<'ech
     setPhase('fin')
     const b = await arreter()
     if (!b) return
-    const n = etape.exercices.length
-    const ok = reussis.current.filter(Boolean).length
-    const gagnee = ok >= n - (n >= 4 ? 1 : 0)
+    const { gagnee } = verdictEchauffer(etape.exercices.length, ctx.rang, reussis.current)
     const ms = jouer(gagnee ? 'gagne' : 'perdu')
     setTimeout(() => void liberer(), ms + 600)
     surFin({
@@ -925,7 +930,7 @@ export function EtapeEchauffer({ etape, ctx, surFin, surEchec }: PropsEtape<'ech
       parlee: true,
       moments: [],
       lignes: etape.exercices.map((e, i) => ({
-        texte: `${consigneExercice(e)} · ${reussis.current[i] ? t('ville.echauffer.reussi') : t('ville.echauffer.manque')}`,
+        texte: `${consigneExercice(e, ctx.rang)} · ${reussis.current[i] ? t('ville.echauffer.reussi') : t('ville.echauffer.manque')}`,
         ok: reussis.current[i] ?? false,
       })),
       conseil: null,
@@ -933,7 +938,7 @@ export function EtapeEchauffer({ etape, ctx, surFin, surEchec }: PropsEtape<'ech
       parole: paroleDe(b, 3),
       resultat: { reussis: reussis.current },
     })
-  }, [arreter, etape.exercices, jouer, liberer, surFin])
+  }, [arreter, ctx.rang, etape.exercices, jouer, liberer, surFin])
 
   const ouvrir = (s: Seance, i: number) => {
     courant.current = i
@@ -946,7 +951,8 @@ export function EtapeEchauffer({ etape, ctx, surFin, surEchec }: PropsEtape<'ech
     tenue.current = 0
     paliers.current = []
     setNbPaliers(0)
-    segment.current = { en: false, duree: 0, volume: null }
+    segment.current = { en: false, duree: 0, pic: -Infinity }
+    lectureVirelangue.current = null
     hauteurs.current = { min: Infinity, max: 0 }
     entre.current = false
   }
@@ -979,39 +985,47 @@ export function EtapeEchauffer({ etape, ctx, surFin, surEchec }: PropsEtape<'ech
     const ecoule = s.temps() - debut.current
     switch (e.genre) {
       case 'virelangue': {
-        const l = suivreLecture(e.texte, s.mots().slice(motsAvant.current))
+        const l = fusionnerLectures(
+          lectureVirelangue.current,
+          suivreLecture(e.texte, s.mots().slice(motsAvant.current)),
+        )
+        lectureVirelangue.current = l
         setLecture(l)
         const total = l.lus.length
         setProgres(total ? l.position / total : 0)
-        if (l.position >= total && l.lus.filter(Boolean).length >= total * 0.8)
-          conclureExercice(s, true)
+        if (virelangueDit(ctx.rang, l)) conclureExercice(s, true)
         break
       }
       case 'souffle': {
+        // A breath shorter than the difficulty's break does not start the sound over.
+        const voulu = secondesSouffle(e.duree_s, ctx.rang)
         if (v.parle) tenue.current += 0.1
-        else if (v.silenceS > 0.35) tenue.current = 0
-        setProgres(tenue.current / e.duree_s)
-        if (tenue.current >= e.duree_s) conclureExercice(s, true)
+        else if (v.silenceS > reglage.coupureS) tenue.current = 0
+        setProgres(tenue.current / voulu)
+        if (tenue.current >= voulu) conclureExercice(s, true)
         break
       }
       case 'volume': {
+        // Each « bonjour » by its own loudest moment: the median of the last second and a half
+        // mixed the previous one in and flattened the steps.
         const seg = segment.current
         if (v.parle) {
           seg.en = true
           seg.duree += 0.1
-          seg.volume = v.volumeParoleDb ?? seg.volume
+          seg.pic = Math.max(seg.pic, v.niveauDb)
         } else if (seg.en && v.silenceS > 0.3) {
-          if (seg.duree >= 0.3 && seg.volume !== null) {
+          if (seg.duree >= 0.3 && Number.isFinite(seg.pic)) {
+            const volume = seg.pic
             const precedent = paliers.current[paliers.current.length - 1]
             paliers.current =
-              precedent === undefined || seg.volume >= precedent + 3
-                ? [...paliers.current, seg.volume]
-                : [seg.volume]
+              precedent === undefined || volume >= precedent + reglage.paliersDb
+                ? [...paliers.current, volume]
+                : [volume]
             setProgres(paliers.current.length / 3)
             setNbPaliers(paliers.current.length)
             if (paliers.current.length >= 3) conclureExercice(s, true)
           }
-          segment.current = { en: false, duree: 0, volume: null }
+          segment.current = { en: false, duree: 0, pic: -Infinity }
         }
         break
       }
@@ -1021,13 +1035,13 @@ export function EtapeEchauffer({ etape, ctx, surFin, surEchec }: PropsEtape<'ech
           hauteurs.current.min = Math.min(hauteurs.current.min, h)
           hauteurs.current.max = Math.max(hauteurs.current.max, h)
           const etendue = 12 * Math.log2(hauteurs.current.max / hauteurs.current.min)
-          setProgres(etendue / 10)
-          if (etendue >= 10) conclureExercice(s, true)
+          setProgres(etendue / reglage.sireneDemiTons)
+          if (etendue >= reglage.sireneDemiTons) conclureExercice(s, true)
         }
         break
       }
     }
-    if (ecoule >= DELAI_EXERCICE_S) conclureExercice(s, false)
+    if (ecoule >= reglage.delaiS) conclureExercice(s, false)
   }
   const ticRef = useRef(tic)
   useLayoutEffect(() => {
@@ -1061,7 +1075,7 @@ export function EtapeEchauffer({ etape, ctx, surFin, surEchec }: PropsEtape<'ech
         <Objectifs>
           {etape.exercices.map((e, i) => (
             <Objectif key={i} genre="voix">
-              {consigneExercice(e)}
+              {consigneExercice(e, ctx.rang)}
             </Objectif>
           ))}
         </Objectifs>
@@ -1082,7 +1096,7 @@ export function EtapeEchauffer({ etape, ctx, surFin, surEchec }: PropsEtape<'ech
                 n: etape.exercices.length,
               }).toUpperCase()}
             </Text>
-            <Text style={styles.exercice}>{consigneExercice(e)}</Text>
+            <Text style={styles.exercice}>{consigneExercice(e, ctx.rang)}</Text>
             {e.genre === 'virelangue' ? (
               <Text style={styles.virelangue}>
                 {e.texte.split(' ').map((mot, k) => (

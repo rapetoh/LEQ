@@ -37,6 +37,28 @@ describe('EtapeLisible, the silent steps', () => {
     expect(screen.getByText('le train part').tagName).toBe('SPAN')
   })
 
+  it('shows under each superfluous piece why it can go', () => {
+    lire({
+      mecanique: 'couper',
+      consigne: 'Touche ce qui ne sert à rien.',
+      passages: [
+        {
+          segments: [
+            { texte: 'Alors, euh,', superflu: true, pourquoi: "Deux mots avant l'heure du train." },
+            { texte: 'le train part', superflu: false },
+            { texte: 'à 8 h,', superflu: false },
+            { texte: 'je crois.', superflu: true, pourquoi: '« Je crois » fait douter de 8 h.' },
+          ],
+          explication: "L'ouverture tourne en rond.",
+        },
+      ],
+    })
+    const raison = screen.getByText("Deux mots avant l'heure du train.")
+    expect(raison.closest('li')?.querySelector('del')?.textContent).toBe('Alors, euh,')
+    expect(screen.getByText('« Je crois » fait douter de 8 h.').closest('li')).not.toBeNull()
+    expect(screen.getAllByText('je crois.')).toHaveLength(2)
+  })
+
   it('marks the right tone, and who says it', () => {
     lire({
       mecanique: 'ecouter_ton',

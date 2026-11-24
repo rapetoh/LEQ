@@ -2,7 +2,7 @@
 // voice carries and moves, drift away on a silence longer than the difficulty allows, and leave at
 // once on a filler word; a word to place brings people in. What decides is the crowd at the end,
 // the one the person watched gather or thin out.
-import { avancerFoule, choqueFoule, REGLAGES_RANG } from '@leq/domaine'
+import { avancerFoule, choqueFoule, REGLAGES_RANG, reglagesFoule } from '@leq/domaine'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import Animated, { FadeInDown, FadeOut } from 'react-native-reanimated'
@@ -259,7 +259,7 @@ export function EtapeTenir({ etape, ctx, surFin, surEchec }: PropsEtape<'tenir'>
       {phase === 'direct' && compte === 0 ? (
         <View style={[styles.bas, { paddingBottom: ctx.bas + espaces.m }]} pointerEvents="none">
           <RetourVoix niveau={voix.niveau} parle={voix.parle} texte={voix.texte} invite={t('ville.scene.aToi')} />
-          <Vumetre volumeDb={volume} />
+          <Vumetre volumeDb={volume} bande={reglagesFoule(ctx.rang).porte} />
         </View>
       ) : null}
     </>

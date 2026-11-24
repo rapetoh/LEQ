@@ -242,6 +242,47 @@ describe('editing a scene', () => {
     })
   })
 
+  it('lets her reword why a piece of « Va à l’essentiel » can go, piece by piece', () => {
+    const contenu = ScenarioSchema.parse({
+      ...CONTENU,
+      etapes: [
+        ...CONTENU.etapes,
+        {
+          mecanique: 'couper',
+          consigne: 'Touche ce que ton boniment peut perdre.',
+          passages: [
+            {
+              segments: [
+                { texte: 'Ce vélo,', superflu: false },
+                { texte: 'alors, euh,', superflu: true, pourquoi: 'Deux mots pour rien.' },
+                { texte: 'roule très bien.', superflu: false },
+                { texte: 'Enfin, je crois.', superflu: true },
+              ],
+              explication: 'Les hésitations font douter du vélo.',
+            },
+          ],
+        },
+      ],
+    })
+    const saisie = saisieDepuisScene({ titre: 'Le vélo', contenu })
+    const textes = saisie.etapes[1]!.textes
+    // A piece written before the reasons has none to reword.
+    expect(textes.map((x) => [x.chemin, x.genre, x.numeros])).toEqual([
+      ['passages.0.explication', 'explicationPassage', [1]],
+      ['passages.0.segments.1.pourquoi', 'pourquoiMorceau', [1, 1]],
+    ])
+    textes[1]!.valeur = 'Trois mots avant ton vélo : ils retardent la vente.'
+    const r = validerSaisieScene(contenu, saisie)
+    if (!r.ok) throw new Error('valide attendu')
+    const etape = r.valeur.contenu.etapes[1]
+    if (etape?.mecanique !== 'couper') throw new Error('couper attendu')
+    expect(etape.passages[0]!.segments[1]).toEqual({
+      texte: 'alors, euh,',
+      superflu: true,
+      pourquoi: 'Trois mots avant ton vélo : ils retardent la vente.',
+    })
+  })
+
   it('holds only the three opening fields to their length', () => {
     const { bloquants, autres } = partagerDepassements('Le vélo', {
       ...CONTENU,

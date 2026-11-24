@@ -124,11 +124,13 @@ describe('plaider', () => {
 })
 
 describe('répondre', () => {
-  it('ne compte pas une réponse commencée après 5 s, ni une réponse vide', () => {
-    expect(verdictReponse({ demarrageS: 6, paroleS: 10, elements: ['a'] }).raison).toBe('demarrage')
-    expect(verdictReponse({ demarrageS: null, paroleS: 0, elements: [] }).raison).toBe('silence')
-    expect(verdictReponse({ demarrageS: 1, paroleS: 9, elements: [] }).raison).toBe('element')
-    expect(verdictReponse({ demarrageS: 1, paroleS: 9, elements: ['a'] }).compte).toBe(true)
+  it('ne compte pas une réponse commencée après 5 s en Difficile, ni une réponse vide', () => {
+    expect(verdictReponse({ demarrageS: 6, paroleS: 10, elements: ['a'] }, 3).raison).toBe(
+      'demarrage',
+    )
+    expect(verdictReponse({ demarrageS: null, paroleS: 0, elements: [] }, 3).raison).toBe('silence')
+    expect(verdictReponse({ demarrageS: 1, paroleS: 9, elements: [] }, 3).raison).toBe('element')
+    expect(verdictReponse({ demarrageS: 1, paroleS: 9, elements: ['a'] }, 3).compte).toBe(true)
   })
 })
 
@@ -136,14 +138,14 @@ describe('tenir', () => {
   it('fait venir du monde quand la voix porte, et partir sur un blanc', () => {
     let part = 0.3
     for (let i = 0; i < 50; i++)
-      part = avancerFoule(part, { parle: true, silenceS: 0, volumeDb: -22, melodie: 5 }, 0.1, 1)
+      part = avancerFoule(part, { parle: true, silenceS: 0, volumeDb: -22, melodie: 5 }, 0.1, 3)
     expect(part).toBeCloseTo(0.6, 5)
     for (let i = 0; i < 20; i++)
       part = avancerFoule(
         part,
         { parle: false, silenceS: 4, volumeDb: null, melodie: null },
         0.1,
-        1,
+        3,
       )
     expect(part).toBeLessThan(0.4)
   })
@@ -159,7 +161,7 @@ describe('repérer', () => {
       cibles: ['du coup'],
       minimum: 2,
     }
-    const v = verdictReperer(etape, [{ t: 0.5 }, { t: 3.0 }], [0.9, 3.4, 8])
+    const v = verdictReperer(etape, 3, [{ t: 0.5 }, { t: 3.0 }], [0.9, 3.4, 8])
     expect(v.attrapees).toBe(2)
     expect(v.fausses).toBe(1)
     expect(v.gagnee).toBe(true)
@@ -213,8 +215,8 @@ describe('the silent mechanics of 2026-11-05', () => {
         },
       ],
     }
-    expect(verdictCouper(etape, [[1, 3]]).gagnee).toBe(true)
-    const v = verdictCouper(etape, [[0, 1]])
+    expect(verdictCouper(etape, 2, [[1, 3]]).gagnee).toBe(true)
+    const v = verdictCouper(etape, 2, [[0, 1]])
     expect(v).toMatchObject({ gagnee: false, utilesRetires: 1, oublies: 1, erreurs: 2 })
   })
 
@@ -234,8 +236,8 @@ describe('the silent mechanics of 2026-11-05', () => {
       tolerance: 1,
       max_erreurs: 0,
     }
-    expect(verdictPauses(etape, [3, 4]).gagnee).toBe(true)
-    expect(verdictPauses(etape, [2, 4, 6])).toMatchObject({ gagnee: false, enTrop: 1 })
+    expect(verdictPauses(etape, 2, [3, 4]).gagnee).toBe(true)
+    expect(verdictPauses(etape, 2, [2, 4, 6])).toMatchObject({ gagnee: false, enTrop: 1 })
   })
 
   it('counts quick answers and runs out of time', () => {
@@ -256,6 +258,7 @@ describe('the silent mechanics of 2026-11-05', () => {
       gagnee: true,
       ratees: 1,
     })
-    expect(secondesReflexe(etape, 4)).toBe(4.9)
+    // Short cards: the step's own seconds, shortened by the difficulty.
+    expect(secondesReflexe(etape, 4)).toEqual({ min: 4.9, max: 4.9 })
   })
 })

@@ -23,6 +23,7 @@ import {
   longueursDepassees,
   PersonnageSchema,
   PLACES_DECORS,
+  pourquoiCouperAReprendre,
   ScenarioSchema,
   typographieVille,
   typographierVille,
@@ -132,6 +133,10 @@ for (const fichier of readdirSync(dossierScenarios).filter((f) => f.endsWith('.j
         }
       }
     }
+    // « Va à l'essentiel » says why each superfluous piece can go (2026-11-24): the bank has one
+    // reason per superfluous piece, and none on a needed one.
+    for (const x of pourquoiCouperAReprendre(contenu))
+      erreur(ou, x.manque ? `${x.chemin} manquant sur un morceau superflu` : `${x.chemin} sur un morceau utile`)
     // Every length the screens are drawn for (docs/VILLE-CONTENU.md), the same contract as Rebecca's.
     for (const d of longueursDepassees(brut.titre, contenu)) erreur(ou, `${d.chemin} de ${d.longueur} caractères (${d.max} au plus)`)
     if (/[–—]/.test(JSON.stringify(contenu))) erreur(ou, 'tiret long ou demi-cadratin')

@@ -1,8 +1,15 @@
 // « Répondre »: a character asks, aloud, one question at a time; the person answers. An answer
-// counts when it starts within five seconds, lasts a few seconds and carries what the question
-// was after, as the judge of phrases reads it. The asker nods at what lands and frowns at a slow
+// counts when it starts in time (7 s at Facile, 4 at Expert), lasts a few seconds and carries what
+// the question was after, as the judge of phrases reads it. The asker nods at what lands and frowns at a slow
 // start. The person ends an answer by stopping, or with « J'ai fini ».
-import { REGLAGES_RANG, verdictRepondre, type Moment, type ReponseEntendue } from '@leq/domaine'
+import {
+  minimumRepondre,
+  REGLAGES_RANG,
+  reglagesReponse,
+  verdictRepondre,
+  type Moment,
+  type ReponseEntendue,
+} from '@leq/domaine'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -59,7 +66,8 @@ export function EtapeRepondre({ etape, index, ctx, surFin, surEchec }: PropsEtap
   const reglage = REGLAGES_RANG[ctx.rang]
   const { compte, lancer, arreter, liberer, jouer, seance } = useSeanceEtape()
   const n = etape.questions.length
-  const minimum = Math.min(etape.minimum, n)
+  const minimum = minimumRepondre(etape, ctx.rang)
+  const { demarrageMaxS } = reglagesReponse(ctx.rang)
 
   const [phase, setPhase] = useState<Phase>('brief')
   const [question, setQuestion] = useState(0)
@@ -97,7 +105,7 @@ export function EtapeRepondre({ etape, index, ctx, surFin, surEchec }: PropsEtap
           ...new Set(b.jugees.filter((j) => etiquettes.get(j.t) === i).flatMap((j) => j.cites)),
         ],
       }))
-      const v = verdictRepondre(etape, entendues)
+      const v = verdictRepondre(etape, ctx.rang, entendues)
       const lignes: LigneBilan[] = v.verdicts.map((vr, i) => {
         const raison =
           vr.raison === null
@@ -139,7 +147,7 @@ export function EtapeRepondre({ etape, index, ctx, surFin, surEchec }: PropsEtap
         resultat: { comptees: v.comptees, verdicts: v.verdicts },
       })
     },
-    [ctx.plateau, etape, jouer, liberer, reglage.blancMaxS, surFin],
+    [ctx.plateau, ctx.rang, etape, jouer, liberer, reglage.blancMaxS, surFin],
   )
 
   const finir = useCallback(async () => {
@@ -230,14 +238,14 @@ export function EtapeRepondre({ etape, index, ctx, surFin, surEchec }: PropsEtap
       if (demarrage.current === null) demarrage.current = ecouleS
       if (parole.current >= 2) setAParle(true)
     }
-    if (demarrage.current === null && ecouleS > 5 && !lente.current) {
+    if (demarrage.current === null && ecouleS > demarrageMaxS && !lente.current) {
       lente.current = true
       ctx.plateau.agir(etape.par, { nom: 'expression', valeur: 'doute' })
     }
     const max = q.duree_max_s * reglage.duree
     const finieParSilence = parole.current >= 2 && !v.parle && v.silenceS >= 2.6
-    if (ecouleS >= max || (demarrage.current === null && ecouleS >= 8) || finieParSilence)
-      suivante(s)
+    const sansReponse = demarrage.current === null && ecouleS >= Math.max(8, demarrageMaxS + 1)
+    if (ecouleS >= max || sansReponse || finieParSilence) suivante(s)
   }
   const ticRef = useRef(tic)
   useLayoutEffect(() => {
@@ -288,7 +296,9 @@ export function EtapeRepondre({ etape, index, ctx, surFin, surEchec }: PropsEtap
                 : t('ville.repondre.gagnerToutes')
               : t('ville.repondre.gagner', { min: minimum, n })}
           </Objectif>
-          <Objectif genre="temps">{t('ville.repondre.demarrer')}</Objectif>
+          <Objectif genre="temps">
+            {t('ville.repondre.demarrer', { n: nombreEntier(demarrageMaxS) })}
+          </Objectif>
         </Objectifs>
         <Bouton libelle={t('ville.scene.jeCommence')} onPress={() => void commencer()} relief />
       </Feuille>

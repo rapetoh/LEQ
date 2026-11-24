@@ -210,25 +210,56 @@ export function motsALire(texte: string): string[] {
   return normaliser(texte).split(' ').filter(Boolean).flatMap(motsDits)
 }
 
+/** How far ahead two words heard in a row may take a reading that lost its place. */
+const RATTRAPAGE = 40
+
 /**
  * How far into a text the person has read, karaoke style: each word heard moves the position to
  * the matching word of the text, up to five words ahead (a skipped word stays unread). Numbers
  * match whether they were written or heard in digits or in words.
+ *
+ * When the recogniser missed or mangled more than five words in a row, the reading had lost its
+ * place for good: Rebecca read a whole fable and the prompter stayed on its first word (« lu 0 »,
+ * 2026-11-13). Two words heard in a row that match two words in a row further on (one of them of
+ * four letters or more, so « de la » never moves it) put it back in place.
  */
 export function suivreLecture(texte: string, mots: readonly Mot[]): Lecture {
   const cible = motsALire(texte)
   const lus = cible.map(() => false)
   let position = 0
-  for (const dit of mots.flatMap((m) => motsDits(m.norme))) {
+  const dits = mots.flatMap((m) => motsDits(m.norme))
+  dits.forEach((dit, n) => {
     for (let k = 0; k < 6 && position + k < cible.length; k += 1) {
       if (memeMot(cible[position + k]!, dit)) {
         lus[position + k] = true
         position += k + 1
-        break
+        return
       }
     }
-  }
+    const suivant = dits[n + 1]
+    if (suivant === undefined || Math.max(dit.length, suivant.length) < 4) return
+    const fin = Math.min(cible.length - 1, position + RATTRAPAGE)
+    for (let j = position + 6; j < fin; j += 1) {
+      if (memeMot(cible[j]!, dit) && memeMot(cible[j + 1]!, suivant)) {
+        lus[j] = true
+        position = j + 1
+        return
+      }
+    }
+  })
   return { position, lus }
+}
+
+/**
+ * A reading followed over a whole step: never behind what was already reached. The recogniser
+ * revises and sometimes drops what it heard; a word once read stays read.
+ */
+export function fusionnerLectures(avant: Lecture | null, maintenant: Lecture): Lecture {
+  if (!avant || avant.lus.length !== maintenant.lus.length) return maintenant
+  return {
+    position: Math.max(avant.position, maintenant.position),
+    lus: maintenant.lus.map((lu, i) => lu || avant.lus[i] === true),
+  }
 }
 
 /** Syllables as spoken in French, near enough to measure a rate: vowel groups, the mute e off. */

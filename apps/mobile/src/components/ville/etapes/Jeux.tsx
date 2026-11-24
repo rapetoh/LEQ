@@ -1,18 +1,31 @@
 // Five of the city's silent games (2026-11-05): cut what a speech can do without, answer in a
 // few seconds, place the breaths of a text, rebuild a plan from memory, sort ideas into their
-// boxes. Each is short, each says at once what was right and why.
+// boxes. Each is short, each says at once what was right and why. What a difficulty forgives is
+// in @leq/domaine (villeRegles.ts, 2026-11-24), never here.
 import {
+  bonnesEnPremier,
   decouperPauses,
+  secondesCarte,
   secondesMemoire,
   secondesReflexe,
+  tolerancePauses,
   verdictCouper,
   verdictMemoire,
   verdictPauses,
   verdictReflexe,
   verdictTri,
+  type EtapeDe,
 } from '@leq/domaine'
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
+import {
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
+  type TextStyle,
+} from 'react-native'
 import Animated, {
   FadeIn,
   FadeInDown,
@@ -33,6 +46,7 @@ import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
 import {
   Feuille,
   Jauge,
+  LigneResultat,
   melanger,
   Objectif,
   Objectifs,
@@ -68,6 +82,27 @@ function Secousse({ declencheur, children }: { declencheur: number; children: Re
 
 // ── Va à l'essentiel ──────────────────────────────────────────────────────────────────────
 
+/**
+ * Each piece that mattered, after the cut: every superfluous one, removed or left, with why it
+ * could go; every needed one removed, said to be kept. Shown at the reveal and on the result.
+ */
+export function lignesCouper(
+  passages: EtapeDe<'couper'>['passages'],
+  retires: readonly (readonly number[])[],
+): LigneBilan[] {
+  return passages.flatMap((passage, i) =>
+    passage.segments.flatMap((seg, k): LigneBilan[] => {
+      const retire = (retires[i] ?? []).includes(k)
+      const texte = t('ville.couper.morceau', { texte: seg.texte })
+      if (seg.superflu)
+        return [{ texte, ok: retire, ...(seg.pourquoi ? { detail: seg.pourquoi } : {}) }]
+      return retire ? [{ texte, ok: false, detail: t('ville.couper.aGarder') }] : []
+    }),
+  )
+}
+
+type EtatSegment = 'libre' | 'retire' | 'bienRetire' | 'oublie' | 'malRetire' | 'garde'
+
 export function EtapeCouper({ etape, ctx, surFin }: PropsEtape<'couper'>) {
   useCadrageDistribution(ctx)
   const { height } = useWindowDimensions()
@@ -76,6 +111,7 @@ export function EtapeCouper({ etape, ctx, surFin }: PropsEtape<'couper'>) {
   const [revele, setRevele] = useState(false)
   const p = etape.passages[passage]!
   const mesRetires = retires[passage] ?? []
+  const aCouper = p.segments.filter((s) => s.superflu).length
 
   const basculer = (k: number) => {
     if (revele) return
@@ -88,7 +124,7 @@ export function EtapeCouper({ etape, ctx, surFin }: PropsEtape<'couper'>) {
   }
 
   const valider = () => {
-    const v = verdictCouper({ ...etape, passages: [p] }, [mesRetires])
+    const v = verdictCouper({ ...etape, passages: [p] }, ctx.rang, [mesRetires])
     if (v.erreurs === 0) vibrerSucces()
     else vibrerErreur()
     setRevele(true)
@@ -100,23 +136,16 @@ export function EtapeCouper({ etape, ctx, surFin }: PropsEtape<'couper'>) {
       setRevele(false)
       return
     }
-    const v = verdictCouper(etape, retires)
+    const v = verdictCouper(etape, ctx.rang, retires)
     const lignes: LigneBilan[] = [
       {
         texte: tNombre(v.superflusRetires, 'ville.couper.retire', 'ville.couper.retires', {
           total: v.superflusTotal,
         }),
-        ok: v.oublies === 0,
+        ok: v.gagnee,
       },
+      ...lignesCouper(etape.passages, retires),
     ]
-    if (v.utilesRetires > 0)
-      lignes.push({
-        texte:
-          v.utilesRetires === 1
-            ? t('ville.couper.unUtileRetire')
-            : t('ville.couper.utilesRetires', { n: v.utilesRetires }),
-        ok: false,
-      })
     surFin({
       mecanique: 'couper',
       gagnee: v.gagnee,
@@ -128,10 +157,18 @@ export function EtapeCouper({ etape, ctx, surFin }: PropsEtape<'couper'>) {
     })
   }
 
-  const reste = p.segments
-    .filter((s) => !s.superflu)
-    .map((s) => s.texte)
-    .join(' ')
+  const etatDe = (superflu: boolean, retire: boolean): EtatSegment =>
+    !revele
+      ? retire
+        ? 'retire'
+        : 'libre'
+      : superflu
+        ? retire
+          ? 'bienRetire'
+          : 'oublie'
+        : retire
+          ? 'malRetire'
+          : 'garde'
 
   return (
     <Feuille bas={ctx.bas} style={{ maxHeight: Math.round(height * 0.76) }}>
@@ -142,34 +179,44 @@ export function EtapeCouper({ etape, ctx, surFin }: PropsEtape<'couper'>) {
           </Surtitre>
         ) : null}
         <TitreFeuille>{etape.consigne}</TitreFeuille>
+        {/* Facile and Moyen say how many pieces there are to find. */}
+        {!revele && ctx.rang <= 2 ? (
+          <Texte faible>
+            {aCouper === 1
+              ? t('ville.couper.aCouperUn')
+              : t('ville.couper.aCouper', { n: aCouper })}
+          </Texte>
+        ) : null}
         <Animated.View key={passage} entering={FadeInDown.duration(220)} style={styles.passage}>
+          {/* Each piece is its own tinted span, with a gap of plain space around it: the person
+              sees what one tap removes before tapping (Rebecca, 2026-11-13: « je ne sais pas si
+              ça barre la phrase ou la moitié de la phrase »). */}
           <Text style={styles.passageTexte}>
             {p.segments.map((seg, k) => {
-              const retire = mesRetires.includes(k)
-              const style = !revele
-                ? retire
-                  ? styles.segmentRetire
-                  : styles.segment
-                : seg.superflu
-                  ? retire
-                    ? styles.segmentBienRetire
-                    : styles.segmentOublie
-                  : retire
-                    ? styles.segmentMalRetire
-                    : styles.segment
+              const etat = etatDe(seg.superflu, mesRetires.includes(k))
               return (
-                <Text key={k} onPress={() => basculer(k)} style={style} suppressHighlighting>
-                  {seg.texte}
-                  {k < p.segments.length - 1 ? ' ' : ''}
-                </Text>
+                <Fragment key={k}>
+                  <Text
+                    testID={`segment-${k}`}
+                    onPress={() => basculer(k)}
+                    suppressHighlighting
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: etat !== 'libre' && etat !== 'garde' }}
+                    style={STYLE_SEGMENT[etat]}
+                  >
+                    {seg.texte}
+                  </Text>
+                  {k < p.segments.length - 1 ? '  ' : null}
+                </Fragment>
               )
             })}
           </Text>
         </Animated.View>
         {revele ? (
           <Animated.View entering={FadeIn.duration(240)} style={styles.reveal}>
-            <Text style={styles.etiquette}>{t('ville.couper.reste').toUpperCase()}</Text>
-            <Text style={styles.reste}>{reste}</Text>
+            {lignesCouper([p], [mesRetires]).map((l, i) => (
+              <LigneResultat key={i} ligne={l} />
+            ))}
             <Text style={styles.explication}>{p.explication}</Text>
           </Animated.View>
         ) : null}
@@ -193,23 +240,25 @@ export function EtapeCouper({ etape, ctx, surFin }: PropsEtape<'couper'>) {
 export function EtapeReflexe({ etape, ctx, surFin }: PropsEtape<'reflexe'>) {
   useCadrageDistribution(ctx)
   const graine = useGraine()
-  const secondes = secondesReflexe(etape, ctx.rang)
   const [phase, setPhase] = useState<'brief' | 'jeu' | 'retour'>('brief')
   const [carte, setCarte] = useState(0)
+  // Each card has the time to read it (`secondesCarte`), shortened by the difficulty.
+  const secondes = secondesCarte(etape, carte, ctx.rang)
   const [reste, setReste] = useState(secondes)
   const [serie, setSerie] = useState(0)
   const [dernier, setDernier] = useState<boolean | null>(null)
   const reponses = useRef<(boolean | null)[]>([])
   const debut = useRef(0)
   const c = etape.cartes[carte]
-  // The right answer sits on the left or the right at random, card by card.
+  // The right answer sits first or second at random, card by card, the same for the whole play.
   const ordres = useMemo(
     () =>
-      etape.cartes.map((_, i) =>
-        (graine + i * 7) % 2 === 0 ? ['bonne', 'mauvaise'] : ['mauvaise', 'bonne'],
+      bonnesEnPremier(graine, etape.cartes.length).map((premiere) =>
+        premiere ? (['bonne', 'mauvaise'] as const) : (['mauvaise', 'bonne'] as const),
       ),
-    [etape.cartes, graine],
+    [etape.cartes.length, graine],
   )
+  const bornes = secondesReflexe(etape, ctx.rang)
 
   const terminer = (liste: (boolean | null)[]) => {
     const v = verdictReflexe(etape, liste)
@@ -238,6 +287,16 @@ export function EtapeReflexe({ etape, ctx, surFin }: PropsEtape<'reflexe'>) {
     })
   }
 
+  const suivante = () => {
+    if (carte + 1 >= etape.cartes.length) {
+      terminer(reponses.current)
+      return
+    }
+    setCarte(carte + 1)
+    setReste(secondesCarte(etape, carte + 1, ctx.rang))
+    setPhase('jeu')
+  }
+
   const repondre = (juste: boolean | null) => {
     if (phase !== 'jeu') return
     reponses.current[carte] = juste
@@ -246,19 +305,9 @@ export function EtapeReflexe({ etape, ctx, surFin }: PropsEtape<'reflexe'>) {
     if (juste) vibrerSucces()
     else vibrerErreur()
     setPhase('retour')
-    // A right answer moves on fast; a wrong one leaves time to read why.
-    setTimeout(
-      () => {
-        if (carte + 1 >= etape.cartes.length) {
-          terminer(reponses.current)
-          return
-        }
-        setCarte(carte + 1)
-        setReste(secondes)
-        setPhase('jeu')
-      },
-      juste ? 700 : 2200,
-    )
+    // A right answer moves on fast; after a wrong one or a card run out, why stays on screen
+    // until the person moves on.
+    if (juste) setTimeout(suivante, 700)
   }
   const repondreRef = useRef(repondre)
   useEffect(() => {
@@ -286,7 +335,12 @@ export function EtapeReflexe({ etape, ctx, surFin }: PropsEtape<'reflexe'>) {
         <TitreFeuille>{etape.consigne}</TitreFeuille>
         <Objectifs>
           <Objectif genre="temps">
-            {t('ville.reflexe.temps', { n: nombreEntier(Math.round(secondes)) })}
+            {Math.round(bornes.min) === Math.round(bornes.max)
+              ? t('ville.reflexe.temps', { n: nombreEntier(Math.round(bornes.max)) })
+              : t('ville.reflexe.tempsEntre', {
+                  min: nombreEntier(Math.round(bornes.min)),
+                  max: nombreEntier(Math.round(bornes.max)),
+                })}
           </Objectif>
           <Objectif genre="cible">
             {tNombre(
@@ -351,9 +405,13 @@ export function EtapeReflexe({ etape, ctx, surFin }: PropsEtape<'reflexe'>) {
         })}
       </View>
       {phase === 'retour' && dernier !== true ? (
-        <Animated.Text entering={FadeIn.duration(200)} style={styles.explication}>
-          {dernier === null ? `${t('ville.reflexe.tropTard')}. ${c.pourquoi}` : c.pourquoi}
-        </Animated.Text>
+        <Animated.View entering={FadeIn.duration(200)} style={styles.reveal}>
+          {dernier === null ? (
+            <Text style={styles.tropTard}>{t('ville.reflexe.tropTard')}</Text>
+          ) : null}
+          <Text style={styles.explication}>{c.pourquoi}</Text>
+          <Bouton libelle={t('ville.scene.continuer')} onPress={suivante} relief />
+        </Animated.View>
       ) : null}
     </Feuille>
   )
@@ -365,6 +423,7 @@ export function EtapePauses({ etape, ctx, surFin }: PropsEtape<'pauses'>) {
   useCadrageDistribution(ctx)
   const { height } = useWindowDimensions()
   const { mots, marques } = useMemo(() => decouperPauses(etape.texte), [etape.texte])
+  const tolerance = tolerancePauses(etape, ctx.rang)
   const [posees, setPosees] = useState<number[]>([])
   const [revele, setRevele] = useState(false)
 
@@ -375,14 +434,14 @@ export function EtapePauses({ etape, ctx, surFin }: PropsEtape<'pauses'>) {
   }
 
   const valider = () => {
-    const v = verdictPauses(etape, posees)
+    const v = verdictPauses(etape, ctx.rang, posees)
     if (v.gagnee) vibrerSucces()
     else vibrerErreur()
     setRevele(true)
   }
 
   const continuer = () => {
-    const v = verdictPauses(etape, posees)
+    const v = verdictPauses(etape, ctx.rang, posees)
     const lignes: LigneBilan[] = [
       {
         texte: tNombre(v.trouvees, 'ville.pauses.trouvee', 'ville.pauses.trouvees', {
@@ -417,7 +476,7 @@ export function EtapePauses({ etape, ctx, surFin }: PropsEtape<'pauses'>) {
             const posee = posees.includes(i)
             const attendue = marques.includes(i)
             const proche = (liste: readonly number[]) =>
-              liste.some((m) => Math.abs(m - i) <= etape.tolerance)
+              liste.some((m) => Math.abs(m - i) <= tolerance)
             const etat = !revele
               ? posee
                 ? 'posee'
@@ -655,7 +714,7 @@ export function EtapeTri({ etape, ctx, surFin }: PropsEtape<'tri'>) {
       setN(n + 1)
       return
     }
-    const v = verdictTri(etape, erreursApres)
+    const v = verdictTri(etape, ctx.rang, erreursApres)
     surFin({
       mecanique: 'tri',
       gagnee: v.gagnee,
@@ -741,15 +800,27 @@ export function EtapeTri({ etape, ctx, surFin }: PropsEtape<'tri'>) {
   )
 }
 
+/** A piece of a passage to cut, by its state: tinted while it can be tapped, then read. */
+const STYLE_SEGMENT = StyleSheet.create<Record<EtatSegment, TextStyle>>({
+  libre: { color: couleurs.blanc, backgroundColor: 'rgba(255, 255, 255, 0.1)' },
+  retire: {
+    color: couleurs.encre2,
+    backgroundColor: 'rgba(255, 255, 255, 0.04)',
+    textDecorationLine: 'line-through',
+  },
+  bienRetire: { color: couleurs.vertSurNuit, textDecorationLine: 'line-through' },
+  oublie: { color: couleurs.bleuNuit, backgroundColor: couleurs.orangeSurNuit },
+  malRetire: {
+    color: couleurs.roseSurNuit,
+    backgroundColor: 'rgba(255, 138, 158, 0.14)',
+    textDecorationLine: 'line-through',
+  },
+  garde: { color: couleurs.blanc },
+})
+
 const styles = StyleSheet.create({
   defile: { gap: espaces.s, paddingBottom: espaces.s },
   ligneHaut: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  etiquette: {
-    fontFamily: polices.extraBold,
-    fontSize: 11,
-    letterSpacing: 1.2,
-    color: couleurs.or,
-  },
   passage: {
     borderRadius: rayons.l,
     backgroundColor: 'rgba(255, 255, 255, 0.05)',
@@ -761,14 +832,9 @@ const styles = StyleSheet.create({
     lineHeight: 30,
     color: couleurs.blanc,
   },
-  segment: { color: couleurs.blanc },
-  segmentRetire: { color: couleurs.encre2, textDecorationLine: 'line-through' },
-  segmentBienRetire: { color: couleurs.vertSurNuit, textDecorationLine: 'line-through' },
-  segmentOublie: { color: couleurs.bleuNuit, backgroundColor: couleurs.orangeSurNuit },
-  segmentMalRetire: { color: couleurs.roseSurNuit, textDecorationLine: 'line-through' },
   reveal: { gap: 6 },
-  reste: { ...typographie.corps, color: couleurs.blanc },
   explication: { ...typographie.petit, fontSize: 14, lineHeight: 20, color: couleurs.encre3 },
+  tropTard: { fontFamily: polices.extraBold, fontSize: 14, color: couleurs.orangeSurNuit },
   serie: { fontFamily: polices.extraBold, fontSize: 13, color: couleurs.or },
   carteReflexe: {
     borderRadius: rayons.xl,

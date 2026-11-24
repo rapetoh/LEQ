@@ -43,6 +43,7 @@ and `node supabase/contenu/ville/generer.mjs` validates them and writes the data
 | `coulisses`, `reussite` (dialoguer)       | 600 | never shown: read by the character model                                                                   |
 | `conseil`                                 | 120 | the result, when the written retour has no levier (2026-11-12: the levier now says it, from what was said) |
 | `dire.texte`                              | 900 | the prompter, one line at a time; a written text stays near 700, a quoted one (a fable) may run to 900     |
+| a `couper` segment's `pourquoi`           | 120 | the reveal of « Va à l'essentiel » and the result, under the piece it explains                             |
 
 ## The writing rules
 
@@ -134,10 +135,17 @@ Each is short (under two minutes), and its explanation teaches one thing in one 
   repetitions of what was just said, throat-clearing openings (« Alors, euh, pour commencer, je
   voulais juste vous dire que »), apologies that weaken. About a third of the segments are
   superfluous. A useful segment is never cut by a careful reader; `explication` names the habit.
+  Every superfluous segment carries a `pourquoi` (2026-11-24): why that very piece can go, said to
+  the person in one sentence about this passage, never a general rule. « « Je pense » fait douter
+  de ton miel. », « « Du lundi au vendredi » disait déjà que le week-end est fermé. Le redire
+  allonge l'attente. » A needed segment has none. The generator refuses a bank scene that misses
+  one; the scene creator sends a draft back once to add it.
 - **reflexe** (« Du tac au tac »): six to ten cards. `situation` is what just happened or what was
   said, in one line the person reads in two seconds; `bonne` and `mauvaise` are both plausible,
   under 90 characters each, and the difference teaches something (keep the floor, answer the
-  real question, do not apologise, turn a trap around). `minimum` is about two thirds.
+  real question, do not apologise, turn a trap around). `minimum` is about two thirds. A card's
+  time grows with what there is to read on it (`secondesCarte`), so a longer card is never
+  unfair, only slower.
 - **ecouter_ton** (« Le ton juste »): one to three rounds. The same `phrase` (one or two
   sentences, under 160 characters) is said by a character in two to four `ton`s that a listener
   tells apart at once: an instruction to the voice model, in French, precise about pace, energy,

@@ -21,6 +21,33 @@ export interface Blanc {
   duree: number
 }
 
+// ── What a difficulty changes (2026-11-24) ────────────────────────────────────────────────
+
+/*
+ * Rebecca lost 13 of her first 19 plays at Facile (2026-11-13). The rule since: Facile is won on
+ * a first try by someone who gets the gist, Expert stays as demanding as it was. A step's own
+ * numbers (`max_erreurs`, `minimum`) are its Moyen and Difficile; Facile forgives one mistake
+ * more, never under half right, and Expert one fewer. docs/VILLE.md, « What a rank changes ».
+ */
+
+/** Mistakes a step forgives at a difficulty: one more at Facile, one fewer at Expert, never under 0. */
+export function erreursAuRang(base: number, rang: Rang): number {
+  if (rang === 1) return base + 1
+  if (rang === 4) return Math.max(0, base - 1)
+  return base
+}
+
+/**
+ * Right answers a step needs at a difficulty, out of `total`: one fewer at Facile but never under
+ * half, one more at Expert but never over the total.
+ */
+export function minimumAuRang(minimum: number, total: number, rang: Rang): number {
+  const m = Math.max(1, Math.min(minimum, total))
+  if (rang === 1) return Math.max(1, Math.min(m, Math.max(m - 1, Math.ceil(total / 2))))
+  if (rang === 4) return Math.max(1, Math.min(total, m + 1))
+  return m
+}
+
 // ── Plaider ───────────────────────────────────────────────────────────────────────────────
 
 const POIDS: Record<Piece['poids'], number> = { decisive: 18, utile: 10, faible: 4, adverse: 8 }
@@ -156,20 +183,50 @@ export interface VerdictReponse {
   raison: 'silence' | 'demarrage' | 'trop_court' | 'element' | null
 }
 
-/** One answer counts when it starts within 5 s, lasts a few seconds and carries an element. */
-export function verdictReponse(reponse: ReponseEntendue): VerdictReponse {
+/**
+ * What an answer is held to at a difficulty: the seconds to start it, the seconds of speech it
+ * needs. « Réponse trop courte » cost Rebecca a scene at Facile on two answers that carried their
+ * point: speech is counted while the voice is heard, so a sentence of three seconds counts about
+ * two. The point itself is the judge of phrases' to see, at every difficulty.
+ */
+export function reglagesReponse(rang: Rang): { demarrageMaxS: number; paroleMinS: number } {
+  switch (rang) {
+    case 1:
+      return { demarrageMaxS: 7, paroleMinS: 2 }
+    case 2:
+      return { demarrageMaxS: 6, paroleMinS: 3 }
+    case 3:
+      return { demarrageMaxS: 5, paroleMinS: 4 }
+    case 4:
+      return { demarrageMaxS: 4, paroleMinS: 4 }
+  }
+}
+
+/** One answer counts when it starts in time, lasts long enough and carries an element. */
+export function verdictReponse(reponse: ReponseEntendue, rang: Rang): VerdictReponse {
+  const r = reglagesReponse(rang)
   if (reponse.demarrageS === null || reponse.paroleS < 1)
     return { compte: false, raison: 'silence' }
-  if (reponse.demarrageS > 5) return { compte: false, raison: 'demarrage' }
-  if (reponse.paroleS < 4) return { compte: false, raison: 'trop_court' }
+  if (reponse.demarrageS > r.demarrageMaxS) return { compte: false, raison: 'demarrage' }
+  if (reponse.paroleS < r.paroleMinS) return { compte: false, raison: 'trop_court' }
   if (reponse.elements.length === 0) return { compte: false, raison: 'element' }
   return { compte: true, raison: null }
 }
 
-export function verdictRepondre(etape: EtapeDe<'repondre'>, reponses: ReponseEntendue[]) {
-  const verdicts = reponses.map(verdictReponse)
+/** The answers that must count to win « Répondre » at a difficulty. */
+export function minimumRepondre(etape: EtapeDe<'repondre'>, rang: Rang): number {
+  return minimumAuRang(etape.minimum, etape.questions.length, rang)
+}
+
+export function verdictRepondre(
+  etape: EtapeDe<'repondre'>,
+  rang: Rang,
+  reponses: ReponseEntendue[],
+) {
+  const verdicts = reponses.map((r) => verdictReponse(r, rang))
   const comptees = verdicts.filter((v) => v.compte).length
-  return { gagnee: comptees >= Math.min(etape.minimum, etape.questions.length), comptees, verdicts }
+  const minimum = minimumRepondre(etape, rang)
+  return { gagnee: comptees >= minimum, comptees, minimum, verdicts }
 }
 
 // ── Tenir ─────────────────────────────────────────────────────────────────────────────────
@@ -187,6 +244,72 @@ export interface SignauxFoule {
 /** The loudness band where a voice carries without shouting (JEUX.md, « Le vumètre »). */
 export const VOLUME_PORTE = { min: -38, max: -12 }
 
+/** How the crowd of « Tenir la foule » moves at a difficulty. Shares of the crowd per second. */
+export interface ReglagesFoule {
+  /** The loudness band where the voice carries, dBFS. */
+  porte: { min: number; max: number }
+  /** Pitch movement, in semitones, from which a voice sounds alive. */
+  vivante: number
+  /** While speaking: a voice that carries and moves, one that carries flat, one that does not carry. */
+  vivant: number
+  plat: number
+  horsPortee: number
+  /** A silence past 1.2 s, then past the difficulty's limit (`REGLAGES_RANG.blancMaxS`). */
+  silenceCourt: number
+  silenceLong: number
+  /** At once, on a filler word and on a word to place. */
+  bequille: number
+  motImpose: number
+}
+
+/**
+ * Rebecca kept 1 person of 20 and 3 of 17 at Facile (2026-11-13): a voice under the band lost
+ * people the whole time it spoke. At Facile a quiet voice holds the crowd, the band reaches 6 dB
+ * lower, a pause to think costs nothing and a long silence half; Difficile and Expert are
+ * unchanged.
+ */
+export function reglagesFoule(rang: Rang): ReglagesFoule {
+  const r = REGLAGES_RANG[rang]
+  switch (rang) {
+    case 1:
+      return {
+        porte: { min: -44, max: VOLUME_PORTE.max },
+        vivante: 2,
+        vivant: 0.07,
+        plat: 0.04,
+        horsPortee: 0,
+        silenceCourt: 0,
+        silenceLong: -0.06,
+        bequille: -0.03,
+        motImpose: 0.1,
+      }
+    case 2:
+      return {
+        porte: { min: -41, max: VOLUME_PORTE.max },
+        vivante: 2.5,
+        vivant: 0.065,
+        plat: 0.03,
+        horsPortee: -0.01,
+        silenceCourt: -0.01,
+        silenceLong: -0.1,
+        bequille: -0.045,
+        motImpose: 0.08,
+      }
+    default:
+      return {
+        porte: VOLUME_PORTE,
+        vivante: 3,
+        vivant: 0.06,
+        plat: 0.02,
+        horsPortee: -0.02,
+        silenceCourt: -0.02,
+        silenceLong: -0.12 * r.foule,
+        bequille: -0.05 * r.foule,
+        motImpose: 0.08,
+      }
+  }
+}
+
 /**
  * One step of the crowd, `dt` seconds: a voice that carries and moves brings people in, a silence
  * longer than the rank allows sends them away, a flat or too quiet voice loses them slowly. Answers
@@ -194,24 +317,24 @@ export const VOLUME_PORTE = { min: -38, max: -12 }
  */
 export function avancerFoule(part: number, s: SignauxFoule, dt: number, rang: Rang): number {
   const r = REGLAGES_RANG[rang]
+  const f = reglagesFoule(rang)
   let derive = 0
   if (s.parle) {
-    const porte =
-      s.volumeDb !== null && s.volumeDb >= VOLUME_PORTE.min && s.volumeDb <= VOLUME_PORTE.max
-    const vivante = s.melodie === null || s.melodie >= 3
-    derive = porte ? (vivante ? 0.06 : 0.02) : -0.02
+    const porte = s.volumeDb !== null && s.volumeDb >= f.porte.min && s.volumeDb <= f.porte.max
+    const vivante = s.melodie === null || s.melodie >= f.vivante
+    derive = porte ? (vivante ? f.vivant : f.plat) : f.horsPortee
   } else if (s.silenceS > r.blancMaxS) {
-    derive = -0.12 * r.foule
+    derive = f.silenceLong
   } else if (s.silenceS > 1.2) {
-    derive = -0.02
+    derive = f.silenceCourt
   }
   return Math.max(0, Math.min(1, part + derive * dt))
 }
 
 /** A word said: a filler sends people away at once, a word to place brings them in. */
 export function choqueFoule(part: number, genre: 'bequille' | 'mot_impose', rang: Rang): number {
-  const r = REGLAGES_RANG[rang]
-  return Math.max(0, Math.min(1, part + (genre === 'bequille' ? -0.05 * r.foule : 0.08)))
+  const f = reglagesFoule(rang)
+  return Math.max(0, Math.min(1, part + (genre === 'bequille' ? f.bequille : f.motImpose)))
 }
 
 // ── Improviser, raconter, dire ────────────────────────────────────────────────────────────
@@ -289,52 +412,216 @@ export interface EntreeDire {
   pauses: number
 }
 
+/**
+ * What a reading is held to at a difficulty: the share of the text followed, how far from the
+ * time aimed at, the share of the marks where a pause was made.
+ */
+export function reglagesDire(rang: Rang): { lu: number; ecart: number; pauses: number } {
+  switch (rang) {
+    case 1:
+      return { lu: 0.8, ecart: 0.4, pauses: 1 / 3 }
+    case 2:
+      return { lu: 0.9, ecart: 0.3, pauses: 1 / 2 }
+    case 3:
+      return { lu: 0.95, ecart: 0.25, pauses: 1 / 2 }
+    case 4:
+      return { lu: 0.95, ecart: 0.2, pauses: 2 / 3 }
+  }
+}
+
+/** The seconds aimed at for a text: its own until Moyen, faster from Difficile. */
+export function cibleDire(etape: EtapeDe<'dire'>, rang: Rang): number {
+  return etape.duree_cible_s * (rang >= 3 ? REGLAGES_RANG[rang].duree + 0.1 : 1)
+}
+
 export function verdictDire(etape: EtapeDe<'dire'>, rang: Rang, e: EntreeDire) {
-  const r = REGLAGES_RANG[rang]
+  const r = reglagesDire(rang)
   const marques = pausesDuTexte(etape.texte)
-  const cible = etape.duree_cible_s * (rang >= 3 ? r.duree + 0.1 : 1)
-  const fini = e.lu >= 0.95
-  const rythme = Math.abs(e.dureeS - cible) <= cible * 0.25
-  const respire = marques === 0 || e.pauses >= Math.ceil(marques / 2)
+  const cible = cibleDire(etape, rang)
+  const fini = e.lu >= r.lu
+  const rythme = Math.abs(e.dureeS - cible) <= cible * r.ecart
+  const respire = marques === 0 || e.pauses >= Math.ceil(marques * r.pauses - 1e-9)
   return { gagnee: fini && rythme && respire, fini, rythme, respire, cible }
+}
+
+// ── Échauffer ─────────────────────────────────────────────────────────────────────────────
+
+export interface ReglagesEchauffer {
+  /** Tongue twister: the share of its words heard, and how many of its last words may be missed. */
+  lu: number
+  finManquee: number
+  /** Held sound: the share of the seconds asked, and the break that starts it over. */
+  souffle: number
+  coupureS: number
+  /** Loudness: dB between one « bonjour » and the next, louder. */
+  paliersDb: number
+  /** Siren: the semitones from the lowest to the highest note. */
+  sireneDemiTons: number
+  /** Seconds before a drill is missed. */
+  delaiS: number
+}
+
+/**
+ * Rebecca reached one drill of four at Facile (2026-11-13). A drill is a gesture, and Facile
+ * counts the gesture made: most of the words of a tongue twister, most of a held sound with a
+ * short break, three « bonjour » that each rise a little.
+ */
+export function reglagesEchauffer(rang: Rang): ReglagesEchauffer {
+  switch (rang) {
+    case 1:
+      return {
+        lu: 0.6,
+        finManquee: 2,
+        souffle: 0.7,
+        coupureS: 1,
+        paliersDb: 1.5,
+        sireneDemiTons: 7,
+        delaiS: 30,
+      }
+    case 2:
+      return {
+        lu: 0.7,
+        finManquee: 1,
+        souffle: 0.85,
+        coupureS: 0.6,
+        paliersDb: 2,
+        sireneDemiTons: 8,
+        delaiS: 25,
+      }
+    case 3:
+      return {
+        lu: 0.8,
+        finManquee: 0,
+        souffle: 1,
+        coupureS: 0.35,
+        paliersDb: 3,
+        sireneDemiTons: 10,
+        delaiS: 25,
+      }
+    case 4:
+      return {
+        lu: 0.85,
+        finManquee: 0,
+        souffle: 1,
+        coupureS: 0.35,
+        paliersDb: 3,
+        sireneDemiTons: 12,
+        delaiS: 20,
+      }
+  }
+}
+
+/** The seconds a held sound is asked for at a difficulty. */
+export function secondesSouffle(dureeS: number, rang: Rang): number {
+  return Math.max(4, Math.round(dureeS * reglagesEchauffer(rang).souffle))
+}
+
+/** A tongue twister is said when enough of its words were heard, up to its end or near it. */
+export function virelangueDit(
+  rang: Rang,
+  lecture: { position: number; lus: readonly boolean[] },
+): boolean {
+  const r = reglagesEchauffer(rang)
+  const total = lecture.lus.length
+  if (total === 0) return false
+  const entendus = lecture.lus.filter(Boolean).length
+  return lecture.position >= total - r.finManquee && entendus >= total * r.lu
+}
+
+/** The drills to reach: half at Facile, all but one (of four or more) until Difficile, all at Expert. */
+export function minimumEchauffer(n: number, rang: Rang): number {
+  if (rang === 1) return Math.ceil(n / 2)
+  if (rang === 4) return n
+  return n - (n >= 4 ? 1 : 0)
+}
+
+export function verdictEchauffer(n: number, rang: Rang, reussis: readonly boolean[]) {
+  const faits = reussis.filter(Boolean).length
+  const minimum = minimumEchauffer(n, rang)
+  return { gagnee: faits >= minimum, faits, minimum }
 }
 
 // ── Silent mechanics ──────────────────────────────────────────────────────────────────────
 
-export function verdictChoisir(etape: EtapeDe<'choisir'>, choix: number[][]) {
+/** The right picks « Choisir » needs at a difficulty, out of every pick asked for. */
+export function minimumChoisir(etape: EtapeDe<'choisir'>, rang: Rang): number {
+  const total = etape.manches.reduce((s, m) => s + m.nombre, 0)
+  return minimumAuRang(etape.minimum, total, rang)
+}
+
+export function verdictChoisir(etape: EtapeDe<'choisir'>, rang: Rang, choix: number[][]) {
   let justes = 0
   etape.manches.forEach((m, i) => {
     const pris = choix[i] ?? []
     justes += pris.filter((k) => m.options[k]?.juste).length
   })
-  return { gagnee: justes >= etape.minimum, justes }
+  const minimum = minimumChoisir(etape, rang)
+  return { gagnee: justes >= minimum, justes, minimum }
 }
 
-export function verdictOrdonner(etape: EtapeDe<'ordonner'>, erreurs: number) {
-  return { gagnee: erreurs <= etape.max_erreurs, erreurs }
+/** « Juger »: the tries to find the weak argument, two at Facile (the first wrong one explained). */
+export function essaisJuger(rang: Rang): number {
+  return rang === 1 ? 2 : 1
 }
 
-/** A tap within 1.2 s after a filler starts catches it. */
+/** `choix`: the options picked, in order, one per try. */
+export function verdictJuger(etape: EtapeDe<'juger'>, rang: Rang, choix: readonly number[]) {
+  const essais = choix.slice(0, essaisJuger(rang))
+  const trouve = essais.findIndex((i) => etape.options[i]?.faible === true)
+  return { gagnee: trouve >= 0, essai: trouve >= 0 ? trouve + 1 : null }
+}
+
+export function verdictOrdonner(etape: EtapeDe<'ordonner'>, rang: Rang, erreurs: number) {
+  const permises = erreursAuRang(etape.max_erreurs, rang)
+  return { gagnee: erreurs <= permises, erreurs, permises }
+}
+
+/**
+ * When a tap catches a filler, around the moment it starts in the recording (estimated from the
+ * text), and the taps beside every filler that are forgiven. Rebecca caught 2 of 8 with 5 taps
+ * around them at Facile (2026-11-13): a tap comes after the word is heard, and the estimate
+ * drifts by a few tenths over a long recording.
+ */
+export function reglagesReperer(
+  rang: Rang,
+  occurrences: number,
+): { avantS: number; apresS: number; faussesPermises: number } {
+  switch (rang) {
+    case 1:
+      return { avantS: 0.6, apresS: 2, faussesPermises: Math.max(2, Math.ceil(occurrences * 0.75)) }
+    case 2:
+      return { avantS: 0.4, apresS: 1.6, faussesPermises: Math.max(1, Math.floor(occurrences / 2)) }
+    case 3:
+      return { avantS: 0.2, apresS: 1.2, faussesPermises: Math.max(1, Math.floor(occurrences / 2)) }
+    case 4:
+      return { avantS: 0.2, apresS: 1, faussesPermises: Math.max(1, Math.floor(occurrences / 3)) }
+  }
+}
+
+/** A tap in the window around a filler catches it; each tap catches one filler at most. */
 export function verdictReperer(
   etape: EtapeDe<'reperer'>,
+  rang: Rang,
   occurrences: { t: number }[],
   taps: number[],
 ) {
+  const r = reglagesReperer(rang, occurrences.length)
   const restants = [...taps].sort((a, b) => a - b)
   let attrapees = 0
   for (const o of occurrences) {
-    const i = restants.findIndex((t) => t >= o.t - 0.2 && t <= o.t + 1.2)
+    const i = restants.findIndex((t) => t >= o.t - r.avantS && t <= o.t + r.apresS)
     if (i >= 0) {
       attrapees += 1
       restants.splice(i, 1)
     }
   }
   const fausses = restants.length
+  const minimum = minimumAuRang(etape.minimum, occurrences.length, rang)
   return {
-    gagnee:
-      attrapees >= etape.minimum && fausses <= Math.max(1, Math.floor(occurrences.length / 2)),
+    gagnee: attrapees >= minimum && fausses <= r.faussesPermises,
     attrapees,
     fausses,
+    minimum,
   }
 }
 
@@ -347,8 +634,16 @@ export function ciblesDe(etape: EtapeDe<'plaider'> | EtapeDe<'improviser'>): Cib
 
 // ── The silent mechanics of 2026-11-05 ───────────────────────────────────────────────────
 
-/** « Va à l'essentiel »: `retires[p]` are the segments removed in passage p. */
-export function verdictCouper(etape: EtapeDe<'couper'>, retires: readonly (readonly number[])[]) {
+/**
+ * « Va à l'essentiel »: `retires[p]` are the segments removed in passage p. A mistake is a
+ * superfluous piece left or a needed one removed; at least half the superfluous pieces are found
+ * to win, whatever the difficulty forgives.
+ */
+export function verdictCouper(
+  etape: EtapeDe<'couper'>,
+  rang: Rang,
+  retires: readonly (readonly number[])[],
+) {
   let superflusTotal = 0
   let superflusRetires = 0
   let utilesRetires = 0
@@ -363,19 +658,77 @@ export function verdictCouper(etape: EtapeDe<'couper'>, retires: readonly (reado
   })
   const oublies = superflusTotal - superflusRetires
   const erreurs = oublies + utilesRetires
+  const permises = erreursAuRang(etape.max_erreurs, rang)
   return {
-    gagnee: erreurs <= etape.max_erreurs,
+    gagnee: erreurs <= permises && superflusRetires >= Math.ceil(superflusTotal / 2),
     superflusTotal,
     superflusRetires,
     utilesRetires,
     oublies,
     erreurs,
+    permises,
   }
 }
 
-/** Seconds per card of « Du tac au tac » at a difficulty. */
-export function secondesReflexe(etape: EtapeDe<'reflexe'>, rang: Rang): number {
-  return Math.max(2, Math.round(etape.secondes * REGLAGES_RANG[rang].duree * 10) / 10)
+/**
+ * Seconds to answer card `i` of « Du tac au tac » at a difficulty: the time to read what is on it
+ * (2.5 s, and a second for every fifteen characters of the situation and both answers), never
+ * under the step's own seconds, then shortened by the difficulty. « 7 ou 8 secondes, pas le temps
+ * de lire » (Rebecca, 2026-11-13): a card of 155 characters had 7 s at Facile, it has 12.8 s.
+ */
+export function secondesCarte(etape: EtapeDe<'reflexe'>, i: number, rang: Rang): number {
+  const c = etape.cartes[i]
+  const lecture = c ? 2.5 + (c.situation + c.bonne + c.mauvaise).length / 15 : 0
+  const base = Math.max(etape.secondes, lecture)
+  return Math.max(2, Math.round(base * REGLAGES_RANG[rang].duree * 10) / 10)
+}
+
+/** The shortest and the longest time a card of the step gets at a difficulty. */
+export function secondesReflexe(
+  etape: EtapeDe<'reflexe'>,
+  rang: Rang,
+): { min: number; max: number } {
+  const toutes = etape.cartes.map((_, i) => secondesCarte(etape, i, rang))
+  return { min: Math.min(...toutes), max: Math.max(...toutes) }
+}
+
+/**
+ * For each card, whether the right answer comes first: at random, the same for a given seed, so
+ * a play never moves its answers and two plays rarely place them alike. It strictly alternated
+ * before 2026-11-24, and a player could learn the side instead of the answer.
+ */
+export function bonnesEnPremier(graine: number, n: number): boolean[] {
+  const alea = aleaDe(graine)
+  return Array.from({ length: n }, () => alea() < 0.5)
+}
+
+/**
+ * The order to show `n` options in: at random, the same for a given seed, the content's own order
+ * included. In the bank the right option of « Choisir » was written first in 88 rounds of 128
+ * (2026-11-24): shown in that order, « the first one » won most rounds. The verdict keeps reading
+ * the content's indexes; only the screen uses this order.
+ */
+export function ordreAuHasard(graine: number, n: number): number[] {
+  const alea = aleaDe(graine)
+  const ordre = Array.from({ length: n }, (_, i) => i)
+  for (let i = n - 1; i > 0; i -= 1) {
+    const j = Math.floor(alea() * (i + 1))
+    ;[ordre[i], ordre[j]] = [ordre[j]!, ordre[i]!]
+  }
+  return ordre
+}
+
+/** mulberry32: a small generator, numbers in [0, 1), that spreads consecutive seeds well. */
+function aleaDe(graine: number): () => number {
+  let s = Math.floor(graine) >>> 0
+  return () => {
+    s = (s + 0x6d2b79f5) >>> 0
+    let x = s
+    x = Math.imul(x ^ (x >>> 15), x | 1)
+    x ^= x + Math.imul(x ^ (x >>> 7), x | 61)
+    x = (x ^ (x >>> 14)) >>> 0
+    return x / 4294967296
+  }
 }
 
 /** `reponses[i]`: true for the right answer, false for the wrong one, null when time ran out. */
@@ -425,13 +778,19 @@ export function decouperPauses(texte: string): { mots: string[]; marques: number
   return { mots, marques: marques.filter((m) => m < mots.length - 1) }
 }
 
+/** Words of slack around a pause at a difficulty: the step's own, one fewer at Expert. */
+export function tolerancePauses(etape: EtapeDe<'pauses'>, rang: Rang): number {
+  return rang === 4 ? Math.max(0, etape.tolerance - 1) : etape.tolerance
+}
+
 /** « Place les pauses »: `posees` are the word indexes after which the person put a pause. */
-export function verdictPauses(etape: EtapeDe<'pauses'>, posees: readonly number[]) {
+export function verdictPauses(etape: EtapeDe<'pauses'>, rang: Rang, posees: readonly number[]) {
   const { marques } = decouperPauses(etape.texte)
+  const tolerance = tolerancePauses(etape, rang)
   const restantes = [...new Set(posees)].sort((a, b) => a - b)
   let trouvees = 0
   for (const m of marques) {
-    const i = restantes.findIndex((p) => Math.abs(p - m) <= etape.tolerance)
+    const i = restantes.findIndex((p) => Math.abs(p - m) <= tolerance)
     if (i >= 0) {
       trouvees += 1
       restantes.splice(i, 1)
@@ -440,13 +799,17 @@ export function verdictPauses(etape: EtapeDe<'pauses'>, posees: readonly number[
   const manquees = marques.length - trouvees
   const enTrop = restantes.length
   const erreurs = manquees + enTrop
+  const part = rang === 1 ? 0.5 : 0.6
   return {
-    gagnee: erreurs <= etape.max_erreurs && trouvees >= Math.ceil(marques.length * 0.6),
+    gagnee:
+      erreurs <= erreursAuRang(etape.max_erreurs, rang) &&
+      trouvees >= Math.ceil(marques.length * part),
     attendues: marques.length,
     trouvees,
     manquees,
     enTrop,
     erreurs,
+    tolerance,
   }
 }
 
@@ -455,12 +818,18 @@ export function secondesMemoire(etape: EtapeDe<'memoire'>, rang: Rang): number {
   return Math.max(4, Math.round(etape.secondes * REGLAGES_RANG[rang].duree))
 }
 
+/** « Sans notes »: the wrong taps forgiven, two at Facile, one at Moyen, none after. */
+export function erreursMemoire(rang: Rang): number {
+  return rang === 1 ? 2 : rang === 2 ? 1 : 0
+}
+
 /** « Sans notes »: a wrong tap (out of order, or a point that was not there) is an error. */
 export function verdictMemoire(rang: Rang, erreurs: number) {
-  return { gagnee: erreurs <= (rang <= 2 ? 1 : 0), erreurs }
+  return { gagnee: erreurs <= erreursMemoire(rang), erreurs }
 }
 
 /** « Trie les idées »: a wrong box is an error. */
-export function verdictTri(etape: EtapeDe<'tri'>, erreurs: number) {
-  return { gagnee: erreurs <= etape.max_erreurs, erreurs }
+export function verdictTri(etape: EtapeDe<'tri'>, rang: Rang, erreurs: number) {
+  const permises = erreursAuRang(etape.max_erreurs, rang)
+  return { gagnee: erreurs <= permises, erreurs, permises }
 }

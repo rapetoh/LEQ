@@ -271,16 +271,16 @@
           "passages": [
             {
               "segments": [
-                { "texte": "Alors, euh, bonjour à tous, juste une petite information.", "superflu": true },
+                { "texte": "Alors, euh, bonjour à tous, juste une petite information.", "superflu": true, "pourquoi": "« Votre attention, s'il vous plaît » ouvre déjà l'annonce. Ce début la fait attendre." },
                 { "texte": "Votre attention, s'il vous plaît.", "superflu": false },
                 { "texte": "Le train de 10 h 32 pour Clermont-Ferrand partira voie 4.", "superflu": false },
-                { "texte": "Ce changement vient d'une réorganisation des voies décidée ce matin.", "superflu": true },
+                { "texte": "Ce changement vient d'une réorganisation des voies décidée ce matin.", "superflu": true, "pourquoi": "La cause interne n'aide personne à trouver la voie 4." },
                 { "texte": "Pour rejoindre la voie 4, prenez le passage souterrain.", "superflu": false },
                 { "texte": "Les personnes à mobilité réduite peuvent prendre l'ascenseur du quai 1.", "superflu": false },
                 { "texte": "Le départ reste prévu à 10 h 32.", "superflu": false },
-                { "texte": "Enfin, normalement, sauf imprévu, mais a priori ça devrait aller.", "superflu": true },
+                { "texte": "Enfin, normalement, sauf imprévu, mais a priori ça devrait aller.", "superflu": true, "pourquoi": "L'heure était sûre. Trois précautions la rendent incertaine pour tout le quai." },
                 { "texte": "Merci de votre attention.", "superflu": false },
-                { "texte": "Et encore désolé pour ce petit désagrément, vraiment.", "superflu": true }
+                { "texte": "Et encore désolé pour ce petit désagrément, vraiment.", "superflu": true, "pourquoi": "« Merci de votre attention » terminait l'annonce. L'excuse ajoutée la rallonge." }
               ],
               "explication": "Les raisons internes, les « normalement » et les excuses en trop noient l'information. Le quai retient l'heure et la voie."
             }
@@ -314,26 +314,26 @@
             {
               "segments": [
                 { "texte": "Mesdames et messieurs, votre attention, s'il vous plaît.", "superflu": false },
-                { "texte": "Nous sommes vraiment, sincèrement, profondément désolés.", "superflu": true },
+                { "texte": "Nous sommes vraiment, sincèrement, profondément désolés.", "superflu": true, "pourquoi": "Trois adverbes avant l'heure de départ. Le quai attend l'information, l'excuse vient à la fin." },
                 { "texte": "Le train de 19 h 04 pour Toulouse partira avec environ vingt-cinq minutes de retard.", "superflu": false },
-                { "texte": "C'est un petit peu embêtant, on le sait bien.", "superflu": true },
+                { "texte": "C'est un petit peu embêtant, on le sait bien.", "superflu": true, "pourquoi": "Le quai le sait. Commenter le retard ne dit rien de l'heure." },
                 { "texte": "Il partira de la voie 3, comme prévu.", "superflu": false },
-                { "texte": "Je pense que peut-être il pourrait arriver un tout petit peu plus tôt.", "superflu": true },
+                { "texte": "Je pense que peut-être il pourrait arriver un tout petit peu plus tôt.", "superflu": true, "pourquoi": "Une supposition sur l'heure sème le doute. Le point de 19 h 15 donnera l'heure sûre." },
                 { "texte": "Nous vous donnerons de nouvelles informations à 19 h 15.", "superflu": false },
-                { "texte": "Encore une fois, toutes nos excuses, vraiment.", "superflu": true },
+                { "texte": "Encore une fois, toutes nos excuses, vraiment.", "superflu": true, "pourquoi": "La dernière phrase s'excuse déjà. Deux fois, c'est une de trop." },
                 { "texte": "Nous vous prions de nous excuser pour la gêne occasionnée.", "superflu": false }
               ],
               "explication": "Une seule excuse suffit, en fin d'annonce. Les « un petit peu » et les « peut-être » font douter de l'horaire."
             },
             {
               "segments": [
-                { "texte": "Rebonjour à tous, c'est encore moi au micro.", "superflu": true },
+                { "texte": "Rebonjour à tous, c'est encore moi au micro.", "superflu": true, "pourquoi": "Le quai reconnaît la voix. Dire qui parle retarde l'heure qu'il attend." },
                 { "texte": "Information pour les voyageurs du train de 19 h 04 à destination de Toulouse.", "superflu": false },
                 { "texte": "Il entrera en gare à 19 h 27, voie 3.", "superflu": false },
-                { "texte": "Bon, ça reste du retard, mais moins qu'annoncé, c'est déjà ça.", "superflu": true },
+                { "texte": "Bon, ça reste du retard, mais moins qu'annoncé, c'est déjà ça.", "superflu": true, "pourquoi": "Commenter la bonne nouvelle n'aide personne à monter. L'heure de départ suffit." },
                 { "texte": "Son départ est prévu à 19 h 31.", "superflu": false },
                 { "texte": "Éloignez-vous de la bordure du quai à l'arrivée du train.", "superflu": false },
-                { "texte": "Voilà, merci, et bon courage à tous.", "superflu": true }
+                { "texte": "Voilà, merci, et bon courage à tous.", "superflu": true, "pourquoi": "« Bon courage » après la consigne de sécurité la fait oublier. Elle doit rester la dernière." }
               ],
               "explication": "Une mise à jour donne l'heure, la voie et le départ. Commenter le retard n'aide personne à monter."
             }
@@ -366,15 +366,15 @@
           "passages": [
             {
               "segments": [
-                { "texte": "Alors, en fait, du coup, pour le car, euh.", "superflu": true },
+                { "texte": "Alors, en fait, du coup, pour le car, euh.", "superflu": true, "pourquoi": "Quatre béquilles avant l'heure du car. Le voyageur pressé décroche avant 8 h 10." },
                 { "texte": "Il part à 8 h 10 de la gare routière, juste en face de la sortie nord.", "superflu": false },
-                { "texte": "La gare routière, c'est l'endroit d'où partent les cars.", "superflu": true },
+                { "texte": "La gare routière, c'est l'endroit d'où partent les cars.", "superflu": true, "pourquoi": "Le voyageur sait ce qu'est une gare routière. La définir l'éloigne de l'heure et du lieu." },
                 { "texte": "Vous verrez un panneau jaune « Car de remplacement ».", "superflu": false },
-                { "texte": "Je ne sais pas si vous voyez, mais bon, il est assez visible.", "superflu": true },
+                { "texte": "Je ne sais pas si vous voyez, mais bon, il est assez visible.", "superflu": true, "pourquoi": "« Un panneau jaune » suffisait. Douter qu'il le voie lui fait douter du panneau." },
                 { "texte": "Votre billet de train est valable dans le car.", "superflu": false },
                 { "texte": "Il arrive à Poitiers vers 9 h 20.", "superflu": false },
                 { "texte": "Soyez-y cinq minutes avant le départ.", "superflu": false },
-                { "texte": "Voilà, voilà, je crois que j'ai à peu près tout dit.", "superflu": true }
+                { "texte": "Voilà, voilà, je crois que j'ai à peu près tout dit.", "superflu": true, "pourquoi": "« Cinq minutes avant le départ » était la bonne dernière phrase. Celle-ci l'efface." }
               ],
               "explication": "Les « en fait », les définitions inutiles et les « voilà, voilà » allongent la réponse. Le voyageur veut l'heure, le lieu, le billet."
             }
@@ -407,16 +407,16 @@
           "passages": [
             {
               "segments": [
-                { "texte": "Bon, bonjour tout le monde, merci d'être là si tôt, je sais que c'est dur.", "superflu": true },
+                { "texte": "Bon, bonjour tout le monde, merci d'être là si tôt, je sais que c'est dur.", "superflu": true, "pourquoi": "Plaindre l'équipe d'être là tôt retarde ta première consigne. Un bonjour suffit." },
                 { "texte": "La voie 2 est fermée toute la journée pour des travaux.", "superflu": false },
-                { "texte": "Je ne sais pas trop pourquoi, c'est la direction qui a décidé.", "superflu": true },
+                { "texte": "Je ne sais pas trop pourquoi, c'est la direction qui a décidé.", "superflu": true, "pourquoi": "Dire que tu ne sais pas pourquoi fait douter l'équipe de la décision que tu portes." },
                 { "texte": "Tous les trains de la voie 2 partent voie 3.", "superflu": false },
                 { "texte": "Le premier train concerné part à 6 h 42.", "superflu": false },
                 { "texte": "Malika et Julien, vous restez sur le quai 3 pour orienter les voyageurs.", "superflu": false },
-                { "texte": "Enfin, si ça vous va, je ne veux rien imposer, hein.", "superflu": true },
+                { "texte": "Enfin, si ça vous va, je ne veux rien imposer, hein.", "superflu": true, "pourquoi": "Malika et Julien entendent qu'ils peuvent dire non. Ta consigne devient une proposition." },
                 { "texte": "Les annonces de changement de voie passent toutes les dix minutes.", "superflu": false },
                 { "texte": "On refait un point à midi, ici.", "superflu": false },
-                { "texte": "Voilà, je crois que c'est tout, je ne vais pas vous embêter plus longtemps.", "superflu": true }
+                { "texte": "Voilà, je crois que c'est tout, je ne vais pas vous embêter plus longtemps.", "superflu": true, "pourquoi": "« On refait un point à midi » finissait net. Dire que tu les embêtes efface le rendez-vous." }
               ],
               "explication": "Devant une équipe, les « si ça vous va » et les justifications transforment une consigne en suggestion."
             }
@@ -449,15 +449,15 @@
           "passages": [
             {
               "segments": [
-                { "texte": "Mesdames et messieurs, si vous le permettez, une petite information.", "superflu": true },
+                { "texte": "Mesdames et messieurs, si vous le permettez, une petite information.", "superflu": true, "pourquoi": "Un danger s'annonce par « Attention ». « Si vous le permettez » demande la permission d'alerter." },
                 { "texte": "Attention, un train va passer sans arrêt voie 1.", "superflu": false },
-                { "texte": "C'est un train de marchandises qui transporte du fret vers Le Havre.", "superflu": true },
+                { "texte": "C'est un train de marchandises qui transporte du fret vers Le Havre.", "superflu": true, "pourquoi": "Ce que transporte le train ne protège personne. Chaque seconde compte avant la consigne." },
                 { "texte": "Éloignez-vous de la bordure du quai.", "superflu": false },
-                { "texte": "Enfin, si possible, ce serait mieux pour votre sécurité.", "superflu": true },
+                { "texte": "Enfin, si possible, ce serait mieux pour votre sécurité.", "superflu": true, "pourquoi": "« Si possible » rend facultatif ce qui protège des vies. Le quai doit entendre un ordre." },
                 { "texte": "Tenez les enfants par la main.", "superflu": false },
                 { "texte": "Ne traversez pas les voies.", "superflu": false },
                 { "texte": "Je répète : un train va passer sans arrêt voie 1.", "superflu": false },
-                { "texte": "Merci beaucoup, et passez une excellente journée.", "superflu": true }
+                { "texte": "Merci beaucoup, et passez une excellente journée.", "superflu": true, "pourquoi": "La répétition du danger était la bonne fin. La politesse après la fait oublier." }
               ],
               "explication": "Une annonce de sécurité commence par « Attention ». Les politesses et le « si possible » transforment l'ordre en conseil."
             }

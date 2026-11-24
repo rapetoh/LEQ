@@ -129,3 +129,16 @@ select 'ville_tout_ouvert hors essai (false attendu)' as verif, (select valeur f
 select 'scenario_parle (true, false attendus)' as verif,
   public.scenario_parle('{"etapes":[{"mecanique":"couper"},{"mecanique":"plaider"}]}') as mixte,
   public.scenario_parle('{"etapes":[{"mecanique":"couper"}]}') as muet;
+
+-- « Va à l'essentiel » (20261124110000): every superfluous piece of the bank says why it can go,
+-- no needed piece carries a reason, and every piece of every passage is still there.
+select 'raisons de couper (30 etapes, 169 raisons, 0 manquante, 0 sur un utile attendus)' as verif,
+  count(distinct (s.cle, e.i)) as etapes,
+  count(*) filter (where (g ->> 'superflu')::boolean and g ? 'pourquoi') as raisons,
+  count(*) filter (where (g ->> 'superflu')::boolean and not g ? 'pourquoi') as manquantes,
+  count(*) filter (where not (g ->> 'superflu')::boolean and g ? 'pourquoi') as sur_utile
+  from public.scenarios s
+  cross join lateral jsonb_array_elements(s.contenu -> 'etapes') with ordinality as e(etape, i)
+  cross join lateral jsonb_array_elements(e.etape -> 'passages') as p(passage)
+  cross join lateral jsonb_array_elements(p.passage -> 'segments') as g
+  where e.etape ->> 'mecanique' = 'couper';

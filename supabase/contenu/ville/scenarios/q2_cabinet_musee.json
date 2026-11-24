@@ -439,18 +439,18 @@
           "passages": [
             {
               "segments": [
-                { "texte": "Alors, euh, avant tout, je voulais juste vous dire une chose.", "superflu": true },
+                { "texte": "Alors, euh, avant tout, je voulais juste vous dire une chose.", "superflu": true, "pourquoi": "Annoncer qu'on va dire une chose retarde la chose : Amel attend son résultat." },
                 { "texte": "Votre prise de sang montre que vous manquez de fer.", "superflu": false },
                 { "texte": "C'est ce qui vous fatigue.", "superflu": false },
-                { "texte": "Le fer sert à fabriquer l'hémoglobine, qui transporte l'oxygène dans le sang.", "superflu": true },
+                { "texte": "Le fer sert à fabriquer l'hémoglobine, qui transporte l'oxygène dans le sang.", "superflu": true, "pourquoi": "Le rôle de l'hémoglobine ne change rien à ce qu'Amel doit faire pour se soigner." },
                 { "texte": "Je vous prescris du fer, un comprimé par jour pendant trois mois.", "superflu": false },
                 { "texte": "Évitez de le prendre avec du thé ou du café : ils freinent son passage dans le sang.", "superflu": false },
-                { "texte": "Le thé contient des tanins, qui se lient au fer dans l'intestin.", "superflu": true },
+                { "texte": "Le thé contient des tanins, qui se lient au fer dans l'intestin.", "superflu": true, "pourquoi": "« Sans thé ni café » suffit à Amel. L'histoire des tanins ne l'aide pas à s'en souvenir." },
                 { "texte": "Vos selles peuvent devenir noires, c'est normal.", "superflu": false },
-                { "texte": "Ça peut un petit peu surprendre, je pense, enfin peut-être.", "superflu": true },
+                { "texte": "Ça peut un petit peu surprendre, je pense, enfin peut-être.", "superflu": true, "pourquoi": "« Je pense, enfin peut-être » inquiète Amel juste après l'avoir rassurée." },
                 { "texte": "Mangez aussi de la viande rouge, du boudin ou des lentilles.", "superflu": false },
                 { "texte": "On refera une prise de sang dans trois mois.", "superflu": false },
-                { "texte": "Voilà, voilà, je crois que c'est à peu près tout.", "superflu": true }
+                { "texte": "Voilà, voilà, je crois que c'est à peu près tout.", "superflu": true, "pourquoi": "« À peu près tout » laisse croire à Amel qu'il manque quelque chose." }
               ],
               "explication": "Le préambule, les hésitations et le cours de biologie cachaient l'essentiel : le fer chaque jour, sans thé ni café, pendant trois mois."
             }
@@ -482,14 +482,14 @@
             {
               "segments": [
                 { "texte": "Bonjour, vous êtes bien au cabinet du docteur Kaplan, médecin généraliste.", "superflu": false },
-                { "texte": "Nous vous remercions sincèrement de votre appel et de votre patience.", "superflu": true },
+                { "texte": "Nous vous remercions sincèrement de votre appel et de votre patience.", "superflu": true, "pourquoi": "Le patient a déjà patienté. Ce merci retarde le 15 et les horaires qu'il attend." },
                 { "texte": "En cas d'urgence vitale, appelez le 15.", "superflu": false },
                 { "texte": "Le cabinet est ouvert du lundi au vendredi, de 8 h 30 à 19 h.", "superflu": false },
-                { "texte": "Le samedi et le dimanche, le cabinet est fermé, je répète, fermé le week-end.", "superflu": true },
+                { "texte": "Le samedi et le dimanche, le cabinet est fermé, je répète, fermé le week-end.", "superflu": true, "pourquoi": "« Du lundi au vendredi » disait déjà que le week-end est fermé. Le redire allonge l'attente." },
                 { "texte": "Pour prendre rendez-vous, rappelez pendant ces horaires ou réservez en ligne.", "superflu": false },
-                { "texte": "Comme vous le savez sans doute, les cabinets médicaux sont très sollicités en ce moment.", "superflu": true },
+                { "texte": "Comme vous le savez sans doute, les cabinets médicaux sont très sollicités en ce moment.", "superflu": true, "pourquoi": "Le patient le sait, il appelle justement. Cette phrase ne l'aide pas à obtenir un rendez-vous." },
                 { "texte": "Du 4 au 18 août, le Dr Kaplan est en congé : un médecin le remplace, aux mêmes horaires.", "superflu": false },
-                { "texte": "Voilà, je crois que nous avons fait le tour de l'essentiel.", "superflu": true },
+                { "texte": "Voilà, je crois que nous avons fait le tour de l'essentiel.", "superflu": true, "pourquoi": "Un répondeur qui doute d'avoir tout dit fait douter des horaires qu'il vient de donner." },
                 { "texte": "Bonne journée.", "superflu": false }
               ],
               "explication": "Les remerciements, la répétition et la digression faisaient attendre le patient avant les horaires et le rendez-vous."
@@ -524,16 +524,16 @@
           "passages": [
             {
               "segments": [
-                { "texte": "Bon, alors, écoutez, je vais essayer de faire simple.", "superflu": true },
+                { "texte": "Bon, alors, écoutez, je vais essayer de faire simple.", "superflu": true, "pourquoi": "Promettre de faire simple prend du temps. Le médecin peut commencer par le patch." },
                 { "texte": "Ce patch vous donne de la nicotine, sans la fumée.", "superflu": false },
                 { "texte": "C'est la fumée qui rend malade, bien plus que la nicotine.", "superflu": false },
-                { "texte": "La nicotine agit sur des récepteurs du cerveau, qui libèrent de la dopamine.", "superflu": true },
+                { "texte": "La nicotine agit sur des récepteurs du cerveau, qui libèrent de la dopamine.", "superflu": true, "pourquoi": "M. Wojcik a besoin du geste. Le détour par la dopamine le lui fait attendre." },
                 { "texte": "Collez-en un neuf chaque matin, sur une peau sans poils.", "superflu": false },
                 { "texte": "Changez d'endroit chaque jour.", "superflu": false },
-                { "texte": "Enfin, vous voyez ce que je veux dire, je pense.", "superflu": true },
+                { "texte": "Enfin, vous voyez ce que je veux dire, je pense.", "superflu": true, "pourquoi": "Le geste était clair. Demander s'il a compris le fait douter de ce qu'il vient d'entendre." },
                 { "texte": "Si l'envie de fumer revient souvent, dites-le-moi : on augmentera la dose.", "superflu": false },
                 { "texte": "Les patchs sont remboursés sur ordonnance.", "superflu": false },
-                { "texte": "Pardon, je parle beaucoup, c'est un sujet qui me tient à cœur.", "superflu": true },
+                { "texte": "Pardon, je parle beaucoup, c'est un sujet qui me tient à cœur.", "superflu": true, "pourquoi": "M. Wojcik n'a pas à entendre que son médecin se trouve bavard. L'excuse retarde la fin." },
                 { "texte": "On se revoit dans un mois.", "superflu": false }
               ],
               "explication": "L'entrée en matière, l'excuse et le détour par la dopamine cachaient le geste à retenir : un patch neuf chaque matin, à un autre endroit."
@@ -569,15 +569,15 @@
             {
               "segments": [
                 { "texte": "Le test le confirme : c'est une infection de la vessie.", "superflu": false },
-                { "texte": "On appelle ça une cystite, du grec kustis, qui veut dire vessie.", "superflu": true },
+                { "texte": "On appelle ça une cystite, du grec kustis, qui veut dire vessie.", "superflu": true, "pourquoi": "L'étymologie ne soigne rien. Nadège a déjà entendu « infection de la vessie »." },
                 { "texte": "C'est très fréquent et ça se soigne bien.", "superflu": false },
                 { "texte": "Prenez ce sachet ce soir, en une seule fois, après avoir uriné.", "superflu": false },
-                { "texte": "Un seul sachet, je dis bien un seul, une seule prise.", "superflu": true },
+                { "texte": "Un seul sachet, je dis bien un seul, une seule prise.", "superflu": true, "pourquoi": "« En une seule fois » le disait. Trois redites font croire à un piège." },
                 { "texte": "Buvez beaucoup d'eau dans les jours qui viennent.", "superflu": false },
                 { "texte": "Les brûlures passent en général en deux ou trois jours.", "superflu": false },
-                { "texte": "Enfin, normalement, en principe, sauf exception.", "superflu": true },
+                { "texte": "Enfin, normalement, en principe, sauf exception.", "superflu": true, "pourquoi": "Trois précautions après « deux ou trois jours » enlèvent à Nadège la date qui la rassurait." },
                 { "texte": "Si vous avez de la fièvre ou mal dans le bas du dos, revenez tout de suite.", "superflu": false },
-                { "texte": "Je dis ça, mais je ne veux surtout pas vous faire peur, hein.", "superflu": true }
+                { "texte": "Je dis ça, mais je ne veux surtout pas vous faire peur, hein.", "superflu": true, "pourquoi": "Dire qu'on ne veut pas faire peur fait peur. La consigne sur la fièvre suffisait." }
               ],
               "explication": "L'étymologie, la répétition et les précautions noyaient trois consignes : le sachet ce soir, beaucoup d'eau, revenir en cas de fièvre."
             }
@@ -612,12 +612,12 @@
             {
               "segments": [
                 { "texte": "Ce que vous avez chaque printemps, c'est une allergie au pollen de bouleau.", "superflu": false },
-                { "texte": "Comment dire, c'est un petit peu compliqué à expliquer.", "superflu": true },
+                { "texte": "Comment dire, c'est un petit peu compliqué à expliquer.", "superflu": true, "pourquoi": "Annoncer que c'est compliqué rend la suite compliquée. L'explication d'après est simple." },
                 { "texte": "Votre corps prend ce pollen pour un ennemi et se défend trop fort.", "superflu": false },
-                { "texte": "Il fabrique des anticorps, les IgE, qui libèrent de l'histamine.", "superflu": true },
+                { "texte": "Il fabrique des anticorps, les IgE, qui libèrent de l'histamine.", "superflu": true, "pourquoi": "Les IgE et l'histamine sont des mots de médecin. Rania retient que son corps se défend trop fort." },
                 { "texte": "D'où le nez qui coule et les yeux qui piquent.", "superflu": false },
                 { "texte": "Un traitement simple calme ces crises.", "superflu": false },
-                { "texte": "C'est une allergie, voilà, une allergie au pollen, comme je disais.", "superflu": true }
+                { "texte": "C'est une allergie, voilà, une allergie au pollen, comme je disais.", "superflu": true, "pourquoi": "La première phrase l'a dit. La troisième fois n'apprend rien à Rania." }
               ],
               "explication": "L'hésitation, le détail sur l'histamine et la répétition retardaient l'idée à garder : son corps réagit trop fort au pollen."
             },
@@ -625,12 +625,12 @@
               "segments": [
                 { "texte": "Le pollen de bouleau vole surtout en mars et en avril.", "superflu": false },
                 { "texte": "Pendant cette période, aérez tôt le matin ou tard le soir.", "superflu": false },
-                { "texte": "Enfin, c'est ce qu'on conseille en général, je crois.", "superflu": true },
+                { "texte": "Enfin, c'est ce qu'on conseille en général, je crois.", "superflu": true, "pourquoi": "« Je crois » enlève sa force au conseil d'aérer. Rania ne sait plus s'il faut le suivre." },
                 { "texte": "Rincez-vous les cheveux le soir : le pollen s'y accroche.", "superflu": false },
                 { "texte": "Évitez de faire sécher votre linge dehors.", "superflu": false },
-                { "texte": "Je sais, ce n'est pas très pratique, excusez-moi.", "superflu": true },
+                { "texte": "Je sais, ce n'est pas très pratique, excusez-moi.", "superflu": true, "pourquoi": "S'excuser d'un conseil donne envie de ne pas le suivre." },
                 { "texte": "Prenez le comprimé chaque jour de la saison, même les jours sans crise.", "superflu": false },
-                { "texte": "Les plus récents font beaucoup moins dormir que les anciens.", "superflu": true }
+                { "texte": "Les plus récents font beaucoup moins dormir que les anciens.", "superflu": true, "pourquoi": "Rania n'a jamais pris les anciens. Comparer l'éloigne du geste : un comprimé chaque jour." }
               ],
               "explication": "L'hésitation, l'excuse et la comparaison avec les anciens comprimés diluaient les quatre gestes de la saison."
             }

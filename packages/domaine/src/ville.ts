@@ -330,6 +330,19 @@ export const EtapeObserverSchema = z.object({
 
 // ── The silent mechanics of 2026-11-05: half of the city is played without speaking ──────
 
+/** A piece of a passage to cut, and for a superfluous one, why it can go. */
+export const SegmentCouperSchema = z.object({
+  texte: Texte,
+  superflu: z.boolean(),
+  /**
+   * Why this very piece can go, said at the reveal and on the result (2026-11-24): « « Je
+   * pense » fait douter de ton miel. » Written on superfluous pieces only, 120 characters at most
+   * (`LONGUEURS_SCENARIO.pourquoi`); the bank's generator and the scene creator check both.
+   * Optional so a scene written before stays readable.
+   */
+  pourquoi: Texte.optional(),
+})
+
 /** « Va à l'essentiel »: tap the words a speech can do without (brevity, after Elevate's kind). */
 export const EtapeCouperSchema = z.object({
   ...EtapeBase,
@@ -338,17 +351,14 @@ export const EtapeCouperSchema = z.object({
     .array(
       z.object({
         /** The passage in order, cut where a tap can remove a piece. */
-        segments: z
-          .array(z.object({ texte: Texte, superflu: z.boolean() }))
-          .min(3)
-          .max(24),
+        segments: z.array(SegmentCouperSchema).min(3).max(24),
         /** What made those pieces superfluous, shown after. */
         explication: Texte,
       }),
     )
     .min(1)
     .max(4),
-  /** Needed pieces removed, or superfluous ones left, that still win. */
+  /** Needed pieces removed, or superfluous ones left, that still win, at Moyen (`erreursAuRang`). */
   max_erreurs: z.int().min(0).max(5).default(1),
 })
 
@@ -368,7 +378,10 @@ export const EtapeReflexeSchema = z.object({
     )
     .min(4)
     .max(12),
-  /** Seconds per card at the first difficulty; the next ones are shorter. */
+  /**
+   * Seconds per card at the first difficulty, at least: a card with more to read gets the time to
+   * read it (`secondesCarte`), and the next difficulties are shorter.
+   */
   secondes: z.int().min(3).max(15).default(7),
   /** Cards to get right to win. */
   minimum: z.int().min(1),

@@ -224,6 +224,7 @@ export function verifierTexte(
 export type GenreTexteEtape =
   | 'conseilQuestion'
   | 'explicationPassage'
+  | 'pourquoiMorceau'
   | 'situationCarte'
   | 'pourquoiCarte'
   | 'questionManche'
@@ -259,13 +260,35 @@ export function textesEtape(etape: EtapeScene): TexteEtape[] {
         max: L.conseil,
       }))
     case 'couper':
-      return etape.passages.map((passage, j) => ({
-        chemin: `passages.${j}.explication`,
-        genre: 'explicationPassage',
-        numeros: [j + 1],
-        valeur: passage.explication,
-        max: L.explication,
-      }))
+      return etape.passages.flatMap((passage, j): TexteEtape[] => {
+        // Each superfluous piece's reason, counted among the superfluous pieces of its passage.
+        const raisons = passage.segments
+          .map((seg, k) => ({ seg, k }))
+          .filter(({ seg }) => seg.superflu)
+          .flatMap(({ seg, k }, rang): TexteEtape[] =>
+            seg.pourquoi === undefined
+              ? []
+              : [
+                  {
+                    chemin: `passages.${j}.segments.${k}.pourquoi`,
+                    genre: 'pourquoiMorceau',
+                    numeros: [j + 1, rang + 1],
+                    valeur: seg.pourquoi,
+                    max: L.pourquoi,
+                  },
+                ],
+          )
+        return [
+          {
+            chemin: `passages.${j}.explication`,
+            genre: 'explicationPassage',
+            numeros: [j + 1],
+            valeur: passage.explication,
+            max: L.explication,
+          },
+          ...raisons,
+        ]
+      })
     case 'reflexe':
       return etape.cartes.flatMap((carte, j): TexteEtape[] => [
         {

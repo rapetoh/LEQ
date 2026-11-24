@@ -1374,7 +1374,7 @@ export const fr = {
       gagner: '{{min}} bonnes réponses sur {{n}} pour gagner',
       gagnerToutes: 'Une bonne réponse à chaque question pour gagner',
       gagnerUne: 'Une bonne réponse pour gagner',
-      demarrer: 'Commence à répondre en moins de 5 s',
+      demarrer: 'Commence à répondre en moins de {{n}} s',
       question: 'Question {{i}} sur {{n}}',
       retenue: 'Réponse retenue',
       raisons: {
@@ -1476,6 +1476,7 @@ export const fr = {
     },
     juger: {
       reecouter: 'Réécouter',
+      encoreUnEssai: 'Encore un essai.',
       trouve: 'Argument faible trouvé',
       manque: "Ce n'était pas l'argument faible",
     },
@@ -1504,14 +1505,16 @@ export const fr = {
     },
     couper: {
       aToucher: 'Touche les morceaux en trop',
-      reste: 'Ce qui reste',
+      aCouper: '{{n}} morceaux à couper',
+      aCouperUn: 'Un morceau à couper',
       retires: '{{n}} morceaux superflus retirés sur {{total}}',
       retire: '{{n}} morceau superflu retiré sur {{total}}',
-      utilesRetires: '{{n}} morceaux utiles retirés',
-      unUtileRetire: '1 morceau utile retiré',
+      morceau: '« {{texte}} »',
+      aGarder: 'Celui-là, il fallait le garder.',
     },
     reflexe: {
-      temps: '{{n}} s par carte',
+      temps: '{{n}} s par carte',
+      tempsEntre: 'De {{min}} à {{max}} s par carte',
       justes: '{{n}} bonnes réponses sur {{total}}',
       juste: '{{n}} bonne réponse sur {{total}}',
       ratees: '{{n}} cartes sans réponse à temps',
