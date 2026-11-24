@@ -6,6 +6,7 @@ import {
   REGLAGES_RANG,
   type ApparenceVille,
   type Rang,
+  type RegistreTon,
   type Scenario,
 } from '@leq/domaine'
 import type {
@@ -119,6 +120,7 @@ export function commandeSalle(
       apparence: perso ? versApparence(perso) : apparenceFigurant(k),
       expression: p.expression,
       geste: p.geste,
+      auditeur: true,
     })
   })
   return { ...base, acteurs }
@@ -257,10 +259,12 @@ export class Plateau {
       assourdir,
       surDebut,
       ton,
+      registre,
     }: {
       audio?: string | null
-      /** How to say a written line (« Le ton juste »). */
+      /** How to say a written line (« Le ton juste »), and the register its take is held to. */
       ton?: string
+      registre?: RegistreTon | undefined
       assourdir?: (ms: number) => void
       /** Called when the voice starts, with its length; 0 when there is no voice. */
       surDebut?: (ms: number) => void
@@ -282,7 +286,7 @@ export class Plateau {
       const jouer =
         audio !== undefined
           ? this.voix.direAudio(audio, surFin)
-          : this.voix.dire(personnage, texte, surFin, ton)
+          : this.voix.dire(personnage, texte, surFin, ton, registre)
       void jouer.then((ms) => {
         surDebut?.(ms)
         if (ms > 0) {

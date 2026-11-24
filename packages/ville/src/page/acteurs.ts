@@ -18,6 +18,7 @@ interface Membres {
   expression(nom: Expression): void
   geste(cote: 'gauche' | 'droit', angle: number): void
   lever(cote: 'gauche' | 'droit', angle?: number, avant?: number, etirement?: number): void
+  telephone(visible: boolean): void
 }
 
 const cible = new THREE.Vector3()
@@ -108,9 +109,15 @@ export class Acteur {
   poser(geste: GestePublic): void {
     const m = this.membres
     this.posture = { cap: 0, inclinaison: 0 }
-    for (const b of m.bras) b.rotation.set(0, 0, 0)
+    // A raised arm was stretched to clear the head: back to its length first.
+    for (const b of m.bras) {
+      b.rotation.set(0, 0, 0)
+      b.scale.set(1, 1, 1)
+      b.children[1]?.scale.set(1, 1, 1)
+    }
     m.bras[0]!.rotation.z = -0.16
     m.bras[1]!.rotation.z = 0.16
+    m.telephone(geste === 'tete_baissee')
     switch (geste) {
       case 'main_levee':
         m.lever('droit', 2.7, 0.3)
@@ -120,9 +127,10 @@ export class Acteur {
         this.regard = null
         break
       case 'tete_baissee':
+        // Head down on the phone, both hands holding it in front of the chest.
         this.posture.inclinaison = 0.6
-        m.bras[0]!.rotation.x = -0.75
-        m.bras[1]!.rotation.x = -0.75
+        m.bras[0]!.rotation.set(-0.8, 0, 0.42)
+        m.bras[1]!.rotation.set(-0.8, 0, -0.42)
         break
       case 'bras_croises':
         m.bras[0]!.rotation.set(-1.15, 0, 0.75)

@@ -10,6 +10,7 @@ import {
   type ApparenceVille,
   type Cible,
   type Moment,
+  type RegistreTon,
   type RetourPartie,
   type Scenario,
 } from '@leq/domaine'
@@ -511,10 +512,12 @@ export async function voixDeLigne(
   personnage: string,
   texte: string,
   ton?: string,
+  /** The register the take is measured against (« Le ton juste »). */
+  registre?: RegistreTon,
 ): Promise<string> {
   const r = await poster<{ url: string }>(
     '/ville/voix',
-    { personnage, texte, ...(ton ? { ton } : {}) },
+    { personnage, texte, ...(ton ? { ton } : {}), ...(ton && registre ? { registre } : {}) },
     30_000,
   )
   return r.url

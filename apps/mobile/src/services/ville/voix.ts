@@ -2,6 +2,7 @@
 // from the server's store of spoken lines; a reply in a conversation arrives with its audio. While
 // a character speaks, its mouth moves on stage and the listening is deaf, so its words are never
 // taken for the person's.
+import type { RegistreTon } from '@leq/domaine'
 import { AudioContext, type AudioBufferSourceNode } from 'react-native-audio-api'
 
 import { voixDeLigne } from './donnees'
@@ -10,10 +11,15 @@ import { voixDeLigne } from './donnees'
 const adresses = new Map<string, Promise<string>>()
 
 /** Fetches a line ahead, said in a given tone when there is one (« Le ton juste »). */
-export function prechargerLigne(personnage: string, texte: string, ton?: string): void {
-  const cle = `${personnage}|${ton ?? ''}|${texte}`
+export function prechargerLigne(
+  personnage: string,
+  texte: string,
+  ton?: string,
+  registre?: RegistreTon,
+): void {
+  const cle = `${personnage}|${ton ?? ''}|${registre ?? ''}|${texte}`
   if (!adresses.has(cle)) {
-    const p = voixDeLigne(personnage, texte, ton)
+    const p = voixDeLigne(personnage, texte, ton, registre)
     p.catch(() => adresses.delete(cle))
     adresses.set(cle, p)
   }
@@ -35,9 +41,15 @@ export class VoixScene {
    * Plays a written line of a character; answers its length in milliseconds once it started
    * (0 when it could not play: the scene goes on with the bubble alone).
    */
-  async dire(personnage: string, texte: string, surFin?: () => void, ton?: string): Promise<number> {
-    const cle = `${personnage}|${ton ?? ''}|${texte}`
-    prechargerLigne(personnage, texte, ton)
+  async dire(
+    personnage: string,
+    texte: string,
+    surFin?: () => void,
+    ton?: string,
+    registre?: RegistreTon,
+  ): Promise<number> {
+    const cle = `${personnage}|${ton ?? ''}|${registre ?? ''}|${texte}`
+    prechargerLigne(personnage, texte, ton, registre)
     try {
       const url = await adresses.get(cle)!
       return await this.jouer(url, surFin)

@@ -347,9 +347,9 @@
               "phrase": "On est menés de deux buts. Il reste quarante-cinq minutes.",
               "question": "Laquelle remet l'équipe debout ?",
               "versions": [
-                { "ton": "Voix posée et ferme, débit moyen, une courte pause avant « quarante-cinq minutes », puis l'énergie monte jusqu'au dernier mot.", "juste": true, "explication": "Le calme dit que rien n'est perdu, et l'énergie qui monte donne envie d'y retourner." },
-                { "ton": "Voix forte et en colère, débit rapide, chaque mot claqué comme un reproche.", "juste": false, "explication": "La colère fait entendre une faute à punir : l'équipe baisse encore la tête." },
-                { "ton": "Voix basse et lasse, débit lent, un soupir entre les deux phrases, la fin qui retombe.", "juste": false, "explication": "La lassitude annonce la défaite avant même la reprise." }
+                { "ton": "Voix posée et ferme, débit moyen, une courte pause avant « quarante-cinq minutes », puis l'énergie monte jusqu'au dernier mot.", "registre": "pose", "juste": true, "explication": "Le calme dit que rien n'est perdu, et l'énergie qui monte donne envie d'y retourner." },
+                { "ton": "Voix forte et en colère, débit rapide, chaque mot claqué comme un reproche.", "registre": "vif", "juste": false, "explication": "La colère fait entendre une faute à punir : l'équipe baisse encore la tête." },
+                { "ton": "Voix basse et lasse, débit lent, un soupir entre les deux phrases, la fin qui retombe.", "registre": "plat", "juste": false, "explication": "La lassitude annonce la défaite avant même la reprise." }
               ]
             },
             {
@@ -357,9 +357,9 @@
               "phrase": "Sacha, ce ballon perdu, on l'oublie. J'ai besoin de toi devant.",
               "question": "Laquelle rend confiance à Sacha ?",
               "versions": [
-                { "ton": "Ton ironique, un sourire moqueur dans la voix, appui lourd sur « on l'oublie ».", "juste": false, "explication": "L'ironie retourne les mots : Sacha comprend que personne n'oubliera." },
-                { "ton": "Voix chaleureuse et sûre, débit calme, appui doux sur « besoin de toi ».", "juste": true, "explication": "La chaleur et l'appui sur « besoin de toi » lui rendent sa place dans l'équipe." },
-                { "ton": "Voix sèche et pressée, débit très rapide, aucune chaleur, comme une formalité.", "juste": false, "explication": "Expédié, le pardon sonne comme une formalité, et l'erreur pèse toujours sur Sacha." }
+                { "ton": "Ton ironique, un sourire moqueur dans la voix, appui lourd sur « on l'oublie ».", "registre": "vif", "juste": false, "explication": "L'ironie retourne les mots : Sacha comprend que personne n'oubliera." },
+                { "ton": "Voix chaleureuse et sûre, débit calme, appui doux sur « besoin de toi ».", "registre": "pose", "juste": true, "explication": "La chaleur et l'appui sur « besoin de toi » lui rendent sa place dans l'équipe." },
+                { "ton": "Voix sèche et pressée, débit très rapide, aucune chaleur, comme une formalité.", "registre": "plat", "juste": false, "explication": "Expédié, le pardon sonne comme une formalité, et l'erreur pèse toujours sur Sacha." }
               ]
             }
           ],
@@ -395,9 +395,9 @@
               "phrase": "On monte sur leur numéro 7. Et on court au repli.",
               "question": "Laquelle passe dans le bruit de la salle ?",
               "versions": [
-                { "ton": "Voix forte mais débit très rapide, les mots enchaînés sans respirer.", "juste": false, "explication": "Trop vite, les mots se collent : dans le bruit, il n'en reste que la moitié." },
-                { "ton": "Voix moyenne et hésitante, débit irrégulier, la fin qui monte comme une question.", "juste": false, "explication": "Une consigne dite comme une question laisse chacun douter de ce qu'il faut faire." },
-                { "ton": "Voix forte et grave, débit lent, chaque mot détaché, un silence net entre les deux phrases.", "juste": true, "explication": "Fort et lent, chaque mot détaché : la consigne passe au-dessus des tribunes." }
+                { "ton": "Voix forte mais débit très rapide, les mots enchaînés sans respirer.", "registre": "vif", "juste": false, "explication": "Trop vite, les mots se collent : dans le bruit, il n'en reste que la moitié." },
+                { "ton": "Voix moyenne et hésitante, débit irrégulier, la fin qui monte comme une question.", "registre": "vif", "juste": false, "explication": "Une consigne dite comme une question laisse chacun douter de ce qu'il faut faire." },
+                { "ton": "Voix forte et grave, débit lent, chaque mot détaché, un silence net entre les deux phrases.", "registre": "pose", "juste": true, "explication": "Fort et lent, chaque mot détaché : la consigne passe au-dessus des tribunes." }
               ]
             },
             {
@@ -405,9 +405,9 @@
               "phrase": "Il reste deux minutes. On a le temps.",
               "question": "Laquelle calme l'équipe ?",
               "versions": [
-                { "ton": "Voix basse et posée, débit lent, une respiration audible avant « On a le temps ».", "juste": true, "explication": "Lente et basse, la voix fait redescendre la pression : l'équipe joue juste au lieu de se précipiter." },
-                { "ton": "Voix aiguë et tendue, débit rapide, presque criée.", "juste": false, "explication": "La tension de la voix contredit les mots : l'équipe entend la panique." },
-                { "ton": "Voix détachée, presque ennuyée, débit traînant.", "juste": false, "explication": "Dite sans engagement, la phrase laisse croire que le résultat t'est égal." }
+                { "ton": "Voix basse et posée, débit lent, une respiration audible avant « On a le temps ».", "registre": "pose", "juste": true, "explication": "Lente et basse, la voix fait redescendre la pression : l'équipe joue juste au lieu de se précipiter." },
+                { "ton": "Voix aiguë et tendue, débit rapide, presque criée.", "registre": "vif", "juste": false, "explication": "La tension de la voix contredit les mots : l'équipe entend la panique." },
+                { "ton": "Voix détachée, presque ennuyée, débit traînant.", "registre": "plat", "juste": false, "explication": "Dite sans engagement, la phrase laisse croire que le résultat t'est égal." }
               ]
             }
           ],
@@ -443,9 +443,9 @@
               "phrase": "Ils ont gagné le tournoi l'an dernier. Nous, on n'a rien à perdre.",
               "question": "Laquelle donne envie d'entrer sur le terrain ?",
               "versions": [
-                { "ton": "Voix tendue et basse, débit rapide, la gorge serrée.", "juste": false, "explication": "La peur s'entend, et l'équipe entre sur le terrain avec ta boule au ventre." },
-                { "ton": "Ton moqueur et hautain, petit rire méprisant sur « l'an dernier ».", "juste": false, "explication": "La moquerie fait rire une seconde, puis fait oublier pourquoi l'adversaire a gagné." },
-                { "ton": "Voix claire et souriante, énergie franche, débit vif, appui sur « rien à perdre ».", "juste": true, "explication": "Le sourire fait entendre une chance à saisir, et l'énergie donne envie d'y aller." }
+                { "ton": "Voix tendue et basse, débit rapide, la gorge serrée.", "registre": "plat", "juste": false, "explication": "La peur s'entend, et l'équipe entre sur le terrain avec ta boule au ventre." },
+                { "ton": "Ton moqueur et hautain, petit rire méprisant sur « l'an dernier ».", "registre": "vif", "juste": false, "explication": "La moquerie fait rire une seconde, puis fait oublier pourquoi l'adversaire a gagné." },
+                { "ton": "Voix claire et souriante, énergie franche, débit vif, appui sur « rien à perdre ».", "registre": "vif", "juste": true, "explication": "Le sourire fait entendre une chance à saisir, et l'énergie donne envie d'y aller." }
               ]
             },
             {
@@ -453,9 +453,9 @@
               "phrase": "Je suis fière de jouer avec vous.",
               "question": "Laquelle sonne sincère ?",
               "versions": [
-                { "ton": "Voix douce et lente, une pause avant « avec vous », beaucoup de chaleur dans le timbre.", "juste": true, "explication": "La lenteur et la pause laissent arriver les mots : l'équipe y croit." },
-                { "ton": "Voix rapide et plate, comme une formule récitée.", "juste": false, "explication": "Récitée vite, la phrase sonne comme une formule qu'on dit avant chaque match." },
-                { "ton": "Voix très forte, presque criée, comme un cri de guerre.", "juste": false, "explication": "Criée, la phrase devient un slogan et perd ce qu'elle a de personnel." }
+                { "ton": "Voix douce et lente, une pause avant « avec vous », beaucoup de chaleur dans le timbre.", "registre": "pose", "juste": true, "explication": "La lenteur et la pause laissent arriver les mots : l'équipe y croit." },
+                { "ton": "Voix rapide et plate, comme une formule récitée.", "registre": "plat", "juste": false, "explication": "Récitée vite, la phrase sonne comme une formule qu'on dit avant chaque match." },
+                { "ton": "Voix très forte, presque criée, comme un cri de guerre.", "registre": "vif", "juste": false, "explication": "Criée, la phrase devient un slogan et perd ce qu'elle a de personnel." }
               ]
             }
           ],
@@ -491,9 +491,9 @@
               "phrase": "On a perdu en trois sets. Jeudi, on travaille la réception.",
               "question": "Laquelle donne envie de revenir jeudi ?",
               "versions": [
-                { "ton": "Ton amer et sarcastique, appui lourd sur « trois sets ».", "juste": false, "explication": "Le sarcasme fait de la défaite un reproche : chacun rentre en se demandant si c'est sa faute." },
-                { "ton": "Ton léger et joyeux, presque rieur, comme si rien ne s'était passé.", "juste": false, "explication": "Trop léger, le ton dit que la défaite ne compte pas, alors que l'équipe a tout donné." },
-                { "ton": "Voix calme et chaleureuse, débit posé, ton factuel, légère fermeté sur « jeudi ».", "juste": true, "explication": "Calme et précise, la phrase prend la défaite au sérieux et donne déjà rendez-vous." }
+                { "ton": "Voix amère et sarcastique, débit lent, appui lourd et moqueur sur « trois sets ».", "registre": "vif", "juste": false, "explication": "Le sarcasme fait de la défaite un reproche : chacun rentre en se demandant si c'est sa faute." },
+                { "ton": "Ton léger et joyeux, presque rieur, comme si rien ne s'était passé.", "registre": "vif", "juste": false, "explication": "Trop léger, le ton dit que la défaite ne compte pas, alors que l'équipe a tout donné." },
+                { "ton": "Voix calme et chaleureuse, débit posé, ton factuel, légère fermeté sur « jeudi ».", "registre": "pose", "juste": true, "explication": "Calme et précise, la phrase prend la défaite au sérieux et donne déjà rendez-vous." }
               ]
             },
             {
@@ -501,9 +501,9 @@
               "phrase": "Votre deuxième set, c'est le meilleur volley qu'on ait joué cette année.",
               "question": "Laquelle sonne vrai ?",
               "versions": [
-                { "ton": "Voix monotone et rapide, comme une politesse qu'on expédie.", "juste": false, "explication": "Expédié, le compliment sonne comme une consolation obligatoire." },
-                { "ton": "Voix sincère et posée, débit lent, une pause après « deuxième set », la chaleur qui monte.", "juste": true, "explication": "Posé et précis, le compliment montre que tu as vraiment regardé le match." },
-                { "ton": "Voix exagérément enthousiaste, très aiguë, presque théâtrale.", "juste": false, "explication": "Trop appuyé, le compliment sonne faux le soir d'une défaite." }
+                { "ton": "Voix monotone et rapide, comme une politesse qu'on expédie.", "registre": "plat", "juste": false, "explication": "Expédié, le compliment sonne comme une consolation obligatoire." },
+                { "ton": "Voix sincère et posée, débit lent, une pause après « deuxième set », la chaleur qui monte.", "registre": "pose", "juste": true, "explication": "Posé et précis, le compliment montre que tu as vraiment regardé le match." },
+                { "ton": "Voix exagérément enthousiaste, très aiguë, presque théâtrale.", "registre": "vif", "juste": false, "explication": "Trop appuyé, le compliment sonne faux le soir d'une défaite." }
               ]
             }
           ],
@@ -539,9 +539,9 @@
               "phrase": "Tu commences sur le banc. J'aurai besoin de toi en seconde période.",
               "question": "Laquelle garde Ilyès dans le match ?",
               "versions": [
-                { "ton": "Voix gênée, débit hésitant, pauses maladroites, la fin presque murmurée.", "juste": false, "explication": "La gêne fait entendre une sanction cachée : il ne retient que le mot « banc »." },
-                { "ton": "Voix franche et chaleureuse, débit posé, aucune hésitation, appui sur « besoin de toi ».", "juste": true, "explication": "Dite franchement, la nouvelle est claire, et l'appui sur « besoin de toi » lui donne une mission." },
-                { "ton": "Voix froide et administrative, débit rapide, sans aucune variation.", "juste": false, "explication": "Froide et rapide, la phrase sonne comme une mise à l'écart." }
+                { "ton": "Voix gênée, débit hésitant, pauses maladroites, la fin presque murmurée.", "registre": "plat", "juste": false, "explication": "La gêne fait entendre une sanction cachée : il ne retient que le mot « banc »." },
+                { "ton": "Voix franche et chaleureuse, débit posé, aucune hésitation, appui sur « besoin de toi ».", "registre": "pose", "juste": true, "explication": "Dite franchement, la nouvelle est claire, et l'appui sur « besoin de toi » lui donne une mission." },
+                { "ton": "Voix froide et administrative, débit rapide, sans aucune variation.", "registre": "plat", "juste": false, "explication": "Froide et rapide, la phrase sonne comme une mise à l'écart." }
               ]
             },
             {
@@ -549,9 +549,9 @@
               "phrase": "Tu as raté ce penalty. Le prochain, c'est encore toi qui le tires.",
               "question": "Laquelle lui rend confiance ?",
               "versions": [
-                { "ton": "Voix agacée et sèche, un soupir avant la deuxième phrase.", "juste": false, "explication": "Le soupir annule la confiance : il entend une décision prise à contrecœur." },
-                { "ton": "Voix très douce et plaintive, comme pour consoler un petit enfant.", "juste": false, "explication": "Trop de douceur le traite en victime. Il a besoin qu'on le traite en tireur." },
-                { "ton": "Voix calme et sûre, débit lent, appui sur « encore toi », un léger sourire.", "juste": true, "explication": "Calme et sûre, ta voix lui dit que ta confiance n'a pas bougé." }
+                { "ton": "Voix agacée, sèche et plate, débit rapide, un soupir avant la deuxième phrase.", "registre": "plat", "juste": false, "explication": "Le soupir annule la confiance : il entend une décision prise à contrecœur." },
+                { "ton": "Voix très douce et plaintive, comme pour consoler un petit enfant.", "registre": "vif", "juste": false, "explication": "Trop de douceur le traite en victime. Il a besoin qu'on le traite en tireur." },
+                { "ton": "Voix calme et sûre, débit lent, appui sur « encore toi », un léger sourire.", "registre": "pose", "juste": true, "explication": "Calme et sûre, ta voix lui dit que ta confiance n'a pas bougé." }
               ]
             }
           ],

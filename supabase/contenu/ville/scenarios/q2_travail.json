@@ -1073,9 +1073,9 @@
               "phrase": "Rodrigue, as-tu du cœur ?",
               "question": "Don Diègue, humilié, demande à son fils de le venger. Laquelle met Rodrigue à l'épreuve ?",
               "versions": [
-                { "ton": "Voix légère et amusée, débit rapide, intonation qui monte gaiement, comme une taquinerie entre amis.", "juste": false, "explication": "Sur ce ton, la question devient une plaisanterie. Don Diègue joue pourtant son honneur." },
-                { "ton": "Voix grave et contenue, débit lent. Une pause nette après « Rodrigue », puis la question posée bas, comme un défi qui attend sa réponse.", "juste": true, "explication": "La pause après le prénom et la voix basse font de la question une épreuve : Rodrigue doit répondre." },
-                { "ton": "Voix douce et inquiète, presque chuchotée, débit hésitant, comme un médecin qui prend des nouvelles d'un malade.", "juste": false, "explication": "La douceur inquiète fait entendre une question de santé. Ici, « cœur » veut dire courage." }
+                { "ton": "Voix légère et amusée, débit rapide, intonation qui monte gaiement, comme une taquinerie entre amis.", "registre": "vif", "juste": false, "explication": "Sur ce ton, la question devient une plaisanterie. Don Diègue joue pourtant son honneur." },
+                { "ton": "Voix grave et contenue, débit lent. Une pause nette après « Rodrigue », puis la question posée bas, comme un défi qui attend sa réponse.", "registre": "pose", "juste": true, "explication": "La pause après le prénom et la voix basse font de la question une épreuve : Rodrigue doit répondre." },
+                { "ton": "Voix douce et inquiète, presque chuchotée, débit hésitant, comme un médecin qui prend des nouvelles d'un malade.", "registre": "plat", "juste": false, "explication": "La douceur inquiète fait entendre une question de santé. Ici, « cœur » veut dire courage." }
               ]
             },
             {
@@ -1083,9 +1083,9 @@
               "phrase": "Va, je ne te hais point.",
               "question": "Chimène aime Rodrigue, qui vient de tuer son père. Laquelle avoue cet amour sans le dire ?",
               "versions": [
-                { "ton": "Voix douce qui se brise légèrement, débit très lent, une longue pause après « Va », la suite dite à voix basse, presque à regret.", "juste": true, "explication": "La pause et la voix qui se brise font entendre ce que les mots taisent : elle l'aime encore." },
-                { "ton": "Voix froide et sèche, débit rapide, mots coupés net, sans aucune chaleur, comme pour congédier quelqu'un.", "juste": false, "explication": "Sèche, la réplique sonne comme un renvoi. Le public n'entend plus l'amour que Chimène cache." },
-                { "ton": "Voix forte et joyeuse, énergie haute, sourire audible, comme une bonne nouvelle lancée à toute la salle.", "juste": false, "explication": "La joie livre le secret d'un coup, et la scène perd sa tension." }
+                { "ton": "Voix douce qui se brise légèrement, débit très lent, une longue pause après « Va », la suite dite à voix basse, presque à regret.", "registre": "pose", "juste": true, "explication": "La pause et la voix qui se brise font entendre ce que les mots taisent : elle l'aime encore." },
+                { "ton": "Voix froide et sèche, débit rapide, mots coupés net, sans aucune chaleur, comme pour congédier quelqu'un.", "registre": "plat", "juste": false, "explication": "Sèche, la réplique sonne comme un renvoi. Le public n'entend plus l'amour que Chimène cache." },
+                { "ton": "Voix forte et joyeuse, énergie haute, sourire audible, comme une bonne nouvelle lancée à toute la salle.", "registre": "vif", "juste": false, "explication": "La joie livre le secret d'un coup, et la scène perd sa tension." }
               ]
             }
           ],
@@ -1121,9 +1121,9 @@
               "phrase": "Que diable allait-il faire dans cette galère ?",
               "question": "Géronte apprend qu'il doit payer la rançon de son fils. Laquelle fait rire ?",
               "versions": [
-                { "ton": "Voix grave et brisée, débit lent, longue pause avant « galère », comme un père accablé de chagrin.", "juste": false, "explication": "Le chagrin sincère rend la scène triste. Molière fait rire de l'avarice de Géronte." },
-                { "ton": "Voix neutre et posée, débit régulier, comme une simple question d'information à un collègue.", "juste": false, "explication": "Posée comme une vraie question, la réplique tombe à plat : rien ne montre ce que Géronte ressent." },
-                { "ton": "Voix plaintive et outrée, débit qui s'accélère, la voix qui monte dans l'aigu sur « galère », comme un avare qui voit fondre son argent.", "juste": true, "explication": "L'indignation qui monte sur « galère » montre l'avare : il pleure sa bourse plus que son fils." }
+                { "ton": "Voix grave et brisée, débit lent, longue pause avant « galère », comme un père accablé de chagrin.", "registre": "pose", "juste": false, "explication": "Le chagrin sincère rend la scène triste. Molière fait rire de l'avarice de Géronte." },
+                { "ton": "Voix neutre et posée, débit régulier, comme une simple question d'information à un collègue.", "registre": "plat", "juste": false, "explication": "Posée comme une vraie question, la réplique tombe à plat : rien ne montre ce que Géronte ressent." },
+                { "ton": "Voix plaintive et outrée, débit qui s'accélère, la voix qui monte dans l'aigu sur « galère », comme un avare qui voit fondre son argent.", "registre": "vif", "juste": true, "explication": "L'indignation qui monte sur « galère » montre l'avare : il pleure sa bourse plus que son fils." }
               ]
             },
             {
@@ -1131,9 +1131,9 @@
               "phrase": "Sans dot.",
               "question": "Harpagon a trouvé un mari qui prend sa fille sans dot. Laquelle montre son avarice ?",
               "versions": [
-                { "ton": "Voix ravie et gourmande, débit lent, chaque mot savouré, avec un petit rire satisfait, comme un argument qui règle tout.", "juste": true, "explication": "Harpagon savoure ces deux mots comme une affaire en or : c'est ce plaisir qui fait rire." },
-                { "ton": "Voix désolée et basse, un soupir avant de parler, comme un père qui avoue une honte.", "juste": false, "explication": "Honteux, Harpagon deviendrait touchant. Ici, il est ravi de ne rien payer." },
-                { "ton": "Voix sèche et agacée, débit rapide, comme quelqu'un qu'on dérange pour rien.", "juste": false, "explication": "L'agacement cache le vrai ressort : Harpagon est enchanté de garder son argent." }
+                { "ton": "Voix ravie et gourmande, débit lent, chaque mot savouré, avec un petit rire satisfait, comme un argument qui règle tout.", "registre": "vif", "juste": true, "explication": "Harpagon savoure ces deux mots comme une affaire en or : c'est ce plaisir qui fait rire." },
+                { "ton": "Voix désolée et basse, un soupir avant de parler, comme un père qui avoue une honte.", "registre": "pose", "juste": false, "explication": "Honteux, Harpagon deviendrait touchant. Ici, il est ravi de ne rien payer." },
+                { "ton": "Voix sèche, plate et agacée, débit rapide, comme quelqu'un qu'on dérange pour rien.", "registre": "plat", "juste": false, "explication": "L'agacement cache le vrai ressort : Harpagon est enchanté de garder son argent." }
               ]
             }
           ],
@@ -1169,9 +1169,9 @@
               "phrase": "Je le vis, je rougis, je pâlis à sa vue.",
               "question": "Phèdre avoue un amour interdit pour Hippolyte. Laquelle fait entendre son trouble ?",
               "versions": [
-                { "ton": "Voix claire et rapide, débit régulier, comme une liste récitée par cœur, sans aucune pause.", "juste": false, "explication": "Récitée d'un trait, la phrase devient une liste. Le trouble de Phèdre disparaît." },
-                { "ton": "Voix tremblante et retenue, débit lent, une pause à chaque virgule, le souffle de plus en plus court jusqu'à « sa vue ».", "juste": true, "explication": "Les pauses aux virgules font vivre les trois temps du trouble : voir, rougir, pâlir." },
-                { "ton": "Voix puissante et fière, très sonore, comme une reine qui proclame une victoire devant sa cour.", "juste": false, "explication": "Phèdre avoue une honte. La fierté contredit le sens des mots." }
+                { "ton": "Voix claire et rapide, débit régulier, comme une liste récitée par cœur, sans aucune pause.", "registre": "plat", "juste": false, "explication": "Récitée d'un trait, la phrase devient une liste. Le trouble de Phèdre disparaît." },
+                { "ton": "Voix tremblante et retenue, débit lent, une pause à chaque virgule, le souffle de plus en plus court jusqu'à « sa vue ».", "registre": "pose", "juste": true, "explication": "Les pauses aux virgules font vivre les trois temps du trouble : voir, rougir, pâlir." },
+                { "ton": "Voix puissante et fière, très sonore, comme une reine qui proclame une victoire devant sa cour.", "registre": "vif", "juste": false, "explication": "Phèdre avoue une honte. La fierté contredit le sens des mots." }
               ]
             },
             {
@@ -1179,9 +1179,9 @@
               "phrase": "Pour qui sont ces serpents qui sifflent sur vos têtes ?",
               "question": "Oreste sombre dans la folie et croit voir des serpents. Laquelle fait peur ?",
               "versions": [
-                { "ton": "Voix calme et curieuse, débit posé, comme quelqu'un qui demande son chemin.", "juste": false, "explication": "Calme, Oreste semble poser une vraie question. La salle ne croit plus à sa folie." },
-                { "ton": "Voix moqueuse et légère, petit rire au début, comme une blague entre amis.", "juste": false, "explication": "La moquerie casse la tragédie : la salle rit au lieu d'avoir peur." },
-                { "ton": "Voix haletante et terrifiée, débit qui s'emballe, les « s » appuyés et sifflés, la fin presque criée.", "juste": true, "explication": "Les « s » sifflés font entendre les serpents, et la voix qui s'emballe montre la folie qui monte." }
+                { "ton": "Voix calme et curieuse, débit posé, comme quelqu'un qui demande son chemin.", "registre": "pose", "juste": false, "explication": "Calme, Oreste semble poser une vraie question. La salle ne croit plus à sa folie." },
+                { "ton": "Voix moqueuse et légère, petit rire au début, comme une blague entre amis.", "registre": "vif", "juste": false, "explication": "La moquerie casse la tragédie : la salle rit au lieu d'avoir peur." },
+                { "ton": "Voix haletante et terrifiée, débit qui s'emballe, les « s » appuyés et sifflés, la fin presque criée.", "registre": "vif", "juste": true, "explication": "Les « s » sifflés font entendre les serpents, et la voix qui s'emballe montre la folie qui monte." }
               ]
             }
           ],
@@ -1216,9 +1216,9 @@
               "phrase": "Bonsoir à tous, et merci d'être venus. Le spectacle commence dans cinq minutes : pensez à éteindre vos téléphones.",
               "question": "Laquelle installe la salle et fait éteindre les téléphones ?",
               "versions": [
-                { "ton": "Voix monocorde et pressée, débit rapide, aucune pause, comme une annonce répétée cent fois.", "juste": false, "explication": "Récitée vite, l'annonce glisse sur la salle : personne ne range son téléphone." },
-                { "ton": "Voix sévère et forte, débit haché, appui lourd sur « éteindre », comme un rappel à l'ordre.", "juste": false, "explication": "Le ton de reproche met la salle mal à l'aise avant même le premier mot du spectacle." },
-                { "ton": "Voix chaleureuse et souriante, débit posé, courte pause après « venus », la consigne des téléphones dite clairement, sans hausser le ton.", "juste": true, "explication": "Le sourire accueille, la pause sépare le merci de la consigne, et la consigne dite clairement est suivie." }
+                { "ton": "Voix monocorde et pressée, débit rapide, aucune pause, comme une annonce répétée cent fois.", "registre": "plat", "juste": false, "explication": "Récitée vite, l'annonce glisse sur la salle : personne ne range son téléphone." },
+                { "ton": "Voix sévère et forte, débit haché, appui lourd sur « éteindre », comme un rappel à l'ordre.", "registre": "vif", "juste": false, "explication": "Le ton de reproche met la salle mal à l'aise avant même le premier mot du spectacle." },
+                { "ton": "Voix chaleureuse et souriante, débit posé, courte pause après « venus », la consigne des téléphones dite clairement, sans hausser le ton.", "registre": "pose", "juste": true, "explication": "Le sourire accueille, la pause sépare le merci de la consigne, et la consigne dite clairement est suivie." }
               ]
             },
             {
@@ -1226,9 +1226,9 @@
               "phrase": "Merci à tous. Les comédiens restent quelques minutes pour répondre à vos questions.",
               "question": "Laquelle donne envie de rester pour les questions ?",
               "versions": [
-                { "ton": "Voix vive et ouverte, sourire audible, une pause après « Merci à tous », la suite dite comme une vraie invitation.", "juste": true, "explication": "L'énergie et la pause donnent du poids au merci, et l'invitation sonne sincère : on a envie de rester." },
-                { "ton": "Voix fatiguée et basse, débit traînant, un soupir avant de commencer, comme si on espérait que personne ne reste.", "juste": false, "explication": "La fatigue s'entend : la salle comprend qu'il vaut mieux partir." },
-                { "ton": "Voix aiguë et nerveuse, débit très rapide, tout enchaîné sans respirer.", "juste": false, "explication": "Dite d'un souffle, l'annonce passe inaperçue, et le public se lève sans l'avoir entendue." }
+                { "ton": "Voix vive et ouverte, sourire audible, une pause après « Merci à tous », la suite dite comme une vraie invitation.", "registre": "vif", "juste": true, "explication": "L'énergie et la pause donnent du poids au merci, et l'invitation sonne sincère : on a envie de rester." },
+                { "ton": "Voix fatiguée et basse, débit traînant, un soupir avant de commencer, comme si on espérait que personne ne reste.", "registre": "plat", "juste": false, "explication": "La fatigue s'entend : la salle comprend qu'il vaut mieux partir." },
+                { "ton": "Voix aiguë et nerveuse, débit très rapide, tout enchaîné sans respirer.", "registre": "vif", "juste": false, "explication": "Dite d'un souffle, l'annonce passe inaperçue, et le public se lève sans l'avoir entendue." }
               ]
             }
           ],
@@ -1264,9 +1264,9 @@
               "phrase": "Je suis désolé. Je n'aurais pas dû dire ça.",
               "question": "Laquelle sonne comme de vraies excuses ?",
               "versions": [
-                { "ton": "Voix rapide et plate, débit expédié, agacement contenu, comme pour clore la discussion au plus vite.", "juste": false, "explication": "Expédiées, les excuses sonnent comme une corvée : l'autre entend qu'il veut passer à autre chose." },
-                { "ton": "Voix basse et posée, débit lent, une pause avant « Je n'aurais pas dû », aucune trace d'ironie.", "juste": true, "explication": "La lenteur et la pause montrent qu'il pèse ses mots. On le croit." },
-                { "ton": "Voix ironique et traînante, appui moqueur sur « désolé », petit rire à la fin.", "juste": false, "explication": "L'ironie retourne la phrase : il ne regrette rien." }
+                { "ton": "Voix rapide et plate, débit expédié, agacement contenu, comme pour clore la discussion au plus vite.", "registre": "plat", "juste": false, "explication": "Expédiées, les excuses sonnent comme une corvée : l'autre entend qu'il veut passer à autre chose." },
+                { "ton": "Voix basse et posée, débit lent, une pause avant « Je n'aurais pas dû », aucune trace d'ironie.", "registre": "pose", "juste": true, "explication": "La lenteur et la pause montrent qu'il pèse ses mots. On le croit." },
+                { "ton": "Voix ironique et traînante, appui moqueur sur « désolé », petit rire à la fin.", "registre": "vif", "juste": false, "explication": "L'ironie retourne la phrase : il ne regrette rien." }
               ]
             },
             {
@@ -1274,9 +1274,9 @@
               "phrase": "Bravo. Je suis vraiment contente pour toi.",
               "question": "Laquelle est sincère ?",
               "versions": [
-                { "ton": "Voix serrée et forcée, sourire crispé, débit trop lent, une pause gênée avant « contente ».", "juste": false, "explication": "La pause gênée trahit la jalousie que les mots cachent." },
-                { "ton": "Voix distraite et absente, débit monotone, comme quelqu'un qui lit ses messages en même temps.", "juste": false, "explication": "Distraite, elle dit bravo sans écouter : la phrase ne veut plus rien dire." },
-                { "ton": "Voix chaleureuse et vive, sourire audible, débit naturel, légère montée de joie sur « contente ».", "juste": true, "explication": "La chaleur et la montée sur « contente » font entendre une joie sincère." }
+                { "ton": "Voix serrée et forcée, sourire crispé, débit trop lent, une pause gênée avant « contente ».", "registre": "pose", "juste": false, "explication": "La pause gênée trahit la jalousie que les mots cachent." },
+                { "ton": "Voix distraite et absente, débit monotone, comme quelqu'un qui lit ses messages en même temps.", "registre": "plat", "juste": false, "explication": "Distraite, elle dit bravo sans écouter : la phrase ne veut plus rien dire." },
+                { "ton": "Voix chaleureuse et vive, sourire audible, débit naturel, légère montée de joie sur « contente ».", "registre": "vif", "juste": true, "explication": "La chaleur et la montée sur « contente » font entendre une joie sincère." }
               ]
             },
             {
@@ -1284,9 +1284,9 @@
               "phrase": "On peut parler cinq minutes ?",
               "question": "Laquelle prépare l'autre à une triste nouvelle ?",
               "versions": [
-                { "ton": "Voix légère et enjouée, sourire audible, débit rapide.", "juste": false, "explication": "Enjouée, la question annonce un service à rendre ou une bonne nouvelle." },
-                { "ton": "Voix grave et douce, débit lent, une pause avant « cinq minutes », sans sourire.", "juste": true, "explication": "La voix grave et la pause préparent l'autre : il sent que c'est sérieux, et qu'on le ménage." },
-                { "ton": "Voix sèche et agacée, débit rapide, comme un chef qui convoque.", "juste": false, "explication": "Sèche, la demande annonce un reproche. Une triste nouvelle demande de la douceur." }
+                { "ton": "Voix légère et enjouée, sourire audible, débit rapide.", "registre": "vif", "juste": false, "explication": "Enjouée, la question annonce un service à rendre ou une bonne nouvelle." },
+                { "ton": "Voix grave et douce, débit lent, une pause avant « cinq minutes », sans sourire.", "registre": "pose", "juste": true, "explication": "La voix grave et la pause préparent l'autre : il sent que c'est sérieux, et qu'on le ménage." },
+                { "ton": "Voix sèche et plate, débit rapide, agacée, comme un chef qui convoque.", "registre": "plat", "juste": false, "explication": "Sèche, la demande annonce un reproche. Une triste nouvelle demande de la douceur." }
               ]
             }
           ],

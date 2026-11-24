@@ -164,6 +164,9 @@ function executer(c: Commande): void {
     case 'marquer':
       if (courante?.genre === 'decor') courante.vivante.marquer(c.place, c.etat)
       break
+    case 'signes':
+      if (courante?.genre === 'decor') courante.vivante.signes(c.signes)
+      break
     case 'pause':
       enPause = true
       break

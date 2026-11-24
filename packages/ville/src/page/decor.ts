@@ -6,8 +6,25 @@ import * as THREE from 'three'
 import { CASTING, PASSANTS } from '../monde/casting.js'
 import { DECORS } from '../monde/decors/index.js'
 import { personnage } from '../monde/perso.js'
-import type { Acteur as ActeurHote, Apparence, GestePublic } from '../protocole'
+import type { Acteur as ActeurHote, Apparence, GestePublic, Signe } from '../protocole'
 import { Acteur } from './acteurs'
+import { creerSigne, TAILLE_SIGNE } from './signes'
+
+const HAUT = new THREE.Vector3(0, 1, 0)
+/** The face a listener of « Lis la salle » is drawn with: every feeling 1.5 times wider. */
+const ACCENT_AUDITEUR = 1.5
+/**
+ * How high the camera looks at a room from, tried in this order: low enough to see faces rather
+ * than the tops of heads, raised only as far as it takes for no face to hide behind another.
+ */
+const HAUTEURS_SALLE = [20, 24, 28, 32, 36, 40, 44, 48]
+/**
+ * The headings tried around the line from the person to the room: a room in two groups (the
+ * investors at their table, the public on the side) is seen whole from further round.
+ */
+const CAPS_SALLE = [0, -20, 20, -40, 40, -60, 60, -80, 80]
+/** A view's subjects are the people inside the band it was framed for (header 0.12, panel 0.42). */
+const BANDE_DE_REFERENCE = { haut: 0.12, bas: 0.42 }
 
 interface Vue {
   position: [number, number, number]
@@ -64,6 +81,15 @@ export class DecorVivant {
   private readonly passants: Passant[] = []
   private presents = 0
   readonly tailleFoule: number
+  /** The listeners of « Lis la salle », by key. */
+  private readonly auditeurs = new Set<string>()
+  /** The people the camera frames on purpose; null: the ones the current view frames. */
+  private sujets: string[] | null = null
+  /** A room being read: framed again when the panel under it changes height. */
+  private salle: string[] | null = null
+  /** The pieces of decor hidden because they stood between the camera and a face. */
+  private caches: THREE.Object3D[] = []
+  private readonly signesAffiches = new Map<string, THREE.Sprite>()
 
   constructor(
     cle: string,
@@ -95,6 +121,7 @@ export class DecorVivant {
       if (!marque) continue
       this.marques.set(a.cle, marque)
       this.placeDe.set(a.cle, a.place)
+      if (a.auditeur) this.auditeurs.add(a.cle)
       this.placer(a.cle, marque, a.apparence)
       const acteur = this.acteurs.get(a.cle)
       if (acteur && a.expression) acteur.membres.expression(a.expression)
@@ -144,22 +171,31 @@ export class DecorVivant {
   }
 
   /**
-   * Frames the people at these places together: the camera keeps the direction it looks from and
-   * moves so they all fit in the band above the panels, heads included.
+   * Frames the people at these places together. A room to read (« Lis la salle ») is framed from
+   * where its listeners look, low enough to see their faces; any other cast keeps the direction
+   * the current view looks from and is seen from above.
    */
   cadrerSur(places: string[]): void {
-    const points: THREE.Vector3[] = []
-    for (const [cle, p] of this.placeDe) {
-      if (!places.includes(p)) continue
-      const tete = this.acteurs.get(cle)?.membres.tete
-      if (tete) points.push(tete.getWorldPosition(new THREE.Vector3()))
-    }
-    if (points.length === 0) return
+    this.montrerCaches()
+    const cles = [...this.placeDe].filter(([, p]) => places.includes(p)).map(([c]) => c)
+    const acteurs = cles.flatMap((c) => {
+      const a = this.acteurs.get(c)
+      return a ? [{ cle: c, acteur: a }] : []
+    })
+    if (acteurs.length === 0) return
+    this.sujets = acteurs.map((a) => a.cle)
     // House lights up: a room is read in the light, even a theatre.
     if (!this.lumiereSalle) {
       this.lumiereSalle = new THREE.HemisphereLight('#fff4e6', '#5a463a', 1.6)
       this.scene.add(this.lumiereSalle)
     }
+    if (acteurs.some((a) => this.auditeurs.has(a.cle))) {
+      this.salle = places
+      this.cadrerSalle(acteurs)
+      return
+    }
+    this.salle = null
+    const points = acteurs.map((a) => a.acteur.membres.tete.getWorldPosition(new THREE.Vector3()))
     const sphere = new THREE.Sphere().setFromPoints(points)
     const rayon = Math.max(0.8, sphere.radius + 0.3)
     // From the side the current view looks from, but from above (about 40°): rows behind are not
@@ -176,6 +212,242 @@ export class DecorVivant {
     const champ = Math.min(horizontal * 0.94, vertical * 0.5)
     const distance = rayon / Math.sin(champ / 2)
     const position = sphere.center.clone().addScaledVector(direction, -distance)
+    this.allerA(position, sphere.center)
+  }
+
+  /**
+   * A room to read, seen through the person's eyes: the camera looks from the person's own
+   * character towards the room, or from where the listeners look when the person is not on stage,
+   * or from the current view when they sit facing every way. It starts 20° above them and rises
+   * only until no face hides behind someone else's head; a piece of decor still in front of a face
+   * (a railing, the front of a box) is hidden while the room is read. Everyone listening turns to
+   * the camera, their posture (looking away, head down) on top, and fits the band above the panel
+   * from the top of the head to the chest, where crossed arms and a phone are.
+   */
+  private cadrerSalle(acteurs: { cle: string; acteur: Acteur }[]): void {
+    const q = new THREE.Quaternion()
+    const centreSalle = new THREE.Vector3()
+    const regard = new THREE.Vector3()
+    for (const { acteur } of acteurs) {
+      centreSalle.add(acteur.figure.getWorldPosition(new THREE.Vector3()))
+      const avant = new THREE.Vector3(0, 0, 1).applyQuaternion(
+        (acteur.figure.parent ?? acteur.figure).getWorldQuaternion(q),
+      )
+      avant.y = 0
+      if (avant.lengthSq() > 1e-6) regard.add(avant.normalize())
+    }
+    centreSalle.divideScalar(acteurs.length)
+    regard.divideScalar(acteurs.length)
+    const horizontal = new THREE.Vector3()
+    const toi = acteurs.some((a) => a.cle === 'toi') ? null : this.acteurs.get('toi')
+    const depuisToi = toi
+      ? centreSalle.clone().sub(toi.figure.getWorldPosition(new THREE.Vector3())).setY(0)
+      : null
+    if (depuisToi && depuisToi.length() >= 1.5) horizontal.copy(depuisToi).normalize()
+    else if (regard.length() >= 0.45) horizontal.copy(regard).negate().normalize()
+    else {
+      this.camera.getWorldDirection(horizontal)
+      horizontal.y = 0
+      if (horizontal.lengthSq() < 1e-6) horizontal.set(0, 0, -1)
+      horizontal.normalize()
+    }
+    const tourner = (vers: THREE.Vector3) => {
+      for (const { cle, acteur } of acteurs) {
+        if (!this.auditeurs.has(cle)) continue
+        const ici = acteur.figure.getWorldPosition(new THREE.Vector3())
+        const cap = Math.atan2(vers.x - ici.x, vers.z - ici.z)
+        const parent = acteur.figure.parent
+        const capParent = parent
+          ? new THREE.Euler().setFromQuaternion(parent.getWorldQuaternion(q), 'YXZ').y
+          : 0
+        acteur.figure.rotation.y = angle(cap - capParent)
+      }
+      this.scene.updateMatrixWorld(true)
+    }
+    // Facing the way the camera looks from, before the heads are measured.
+    tourner(centreSalle.clone().addScaledVector(horizontal, -50))
+    // The camera is the person's eyes: their own character leaves the picture while they read.
+    if (toi) {
+      toi.figure.visible = false
+      this.caches.push(toi.figure)
+    }
+
+    const points: THREE.Vector3[] = []
+    for (const { acteur } of acteurs) {
+      const tete = acteur.membres.tete
+      const centre = tete.getWorldPosition(new THREE.Vector3())
+      const e = tete.getWorldScale(new THREE.Vector3()).y
+      // The head whole from any heading tried, and the chest under it.
+      points.push(
+        centre.clone().addScaledVector(HAUT, 0.42 * e),
+        centre.clone().addScaledVector(HAUT, -0.62 * e),
+        centre.clone().add(new THREE.Vector3(0.36 * e, 0, 0)),
+        centre.clone().add(new THREE.Vector3(-0.36 * e, 0, 0)),
+        centre.clone().add(new THREE.Vector3(0, 0, 0.36 * e)),
+        centre.clone().add(new THREE.Vector3(0, 0, -0.36 * e)),
+      )
+      // A raised hand belongs in the picture.
+      for (const bras of acteur.membres.bras) {
+        const main = bras.children[1]?.getWorldPosition(new THREE.Vector3())
+        if (main && main.y > centre.y - 0.1 * e) points.push(main)
+      }
+    }
+
+    // For each heading around that one, the lowest height at which no face hides behind another;
+    // then the heading that frames the room closest, a little against height (faces seen from
+    // above read less well).
+    let choix: { position: THREE.Vector3; cible: THREE.Vector3; note: number } | null = null
+    for (const ecart of CAPS_SALLE) {
+      const cap = horizontal.clone().applyAxisAngle(HAUT, THREE.MathUtils.degToRad(ecart))
+      for (const degres of HAUTEURS_SALLE) {
+        const hauteur = THREE.MathUtils.degToRad(degres)
+        const d = cap.clone().multiplyScalar(Math.cos(hauteur))
+        d.y = -Math.sin(hauteur)
+        const cadre = this.ajuster(points, d.normalize())
+        const caches = this.visagesCaches(cadre.position, acteurs)
+        const note =
+          cadre.distance * (1 + 0.015 * (degres - 20) + 0.003 * Math.abs(ecart)) + 1000 * caches
+        if (!choix || note < choix.note) choix = { ...cadre, note }
+        if (caches === 0) break
+      }
+    }
+    if (!choix) return
+    tourner(choix.position)
+    for (const o of this.decorDevant(choix.position, acteurs)) {
+      o.visible = false
+      this.caches.push(o)
+    }
+    this.allerA(choix.position, choix.cible)
+  }
+
+  /**
+   * Where the camera stands, looking along `d`, for these points to fill the band above the panel
+   * (with a margin), whatever the depth of each: the tightest distance, the picture centred.
+   */
+  private ajuster(
+    points: THREE.Vector3[],
+    d: THREE.Vector3,
+  ): { position: THREE.Vector3; cible: THREE.Vector3; distance: number } {
+    const bande = Math.max(0.12, 1 - this.marges.haut - this.marges.bas)
+    const zoom = THREE.MathUtils.clamp(bande / 0.46, 0.4, 1)
+    const tv = Math.tan(THREE.MathUtils.degToRad(this.camera.fov) / 2) / zoom
+    const th = tv * this.camera.aspect
+    const mx = 0.94
+    const my = bande * 0.88
+    const droite = new THREE.Vector3().crossVectors(d, HAUT).normalize()
+    const haut = new THREE.Vector3().crossVectors(droite, d).normalize()
+    const centre = new THREE.Vector3()
+    for (const p of points) centre.add(p)
+    centre.divideScalar(points.length)
+    const rel = points.map((p) => {
+      const v = p.clone().sub(centre)
+      return { x: v.dot(droite), y: v.dot(haut), z: v.dot(d) }
+    })
+    let ex = 0
+    let ey = 0
+    let distance = 1.2
+    for (let k = 0; k < 4; k += 1) {
+      distance = 1.2
+      for (const r of rel)
+        distance = Math.max(
+          distance,
+          Math.abs(r.x - ex) / (mx * th) - r.z,
+          Math.abs(r.y - ey) / (my * tv) - r.z,
+        )
+      let minX = Infinity
+      let maxX = -Infinity
+      let minY = Infinity
+      let maxY = -Infinity
+      for (const r of rel) {
+        const px = (r.x - ex) / (distance + r.z)
+        const py = (r.y - ey) / (distance + r.z)
+        minX = Math.min(minX, px)
+        maxX = Math.max(maxX, px)
+        minY = Math.min(minY, py)
+        maxY = Math.max(maxY, py)
+      }
+      ex += ((minX + maxX) / 2) * distance
+      ey += ((minY + maxY) / 2) * distance
+    }
+    const cible = centre.clone().addScaledVector(droite, ex).addScaledVector(haut, ey)
+    return { position: cible.clone().addScaledVector(d, -distance), cible, distance }
+  }
+
+  /**
+   * From this point, how many of these faces someone else's head hides: a face whose eyes are
+   * hidden counts whole, one with only the mouth hidden counts less. Heads are spheres here: the
+   * test runs for every height and heading tried, so it stays cheap.
+   */
+  private visagesCaches(
+    position: THREE.Vector3,
+    acteurs: { cle: string; acteur: Acteur }[],
+  ): number {
+    const tetes: THREE.Sphere[] = []
+    const tetesDe = new Map<Acteur, THREE.Sphere>()
+    const e = new THREE.Vector3()
+    for (const a of this.acteurs.values()) {
+      if (!a.figure.visible) continue
+      const tete = a.membres.tete
+      const sphere = new THREE.Sphere(
+        tete.getWorldPosition(new THREE.Vector3()),
+        0.3 * tete.getWorldScale(e).y,
+      )
+      tetes.push(sphere)
+      tetesDe.set(a, sphere)
+    }
+    const rayon = new THREE.Ray()
+    const touche = new THREE.Vector3()
+    let caches = 0
+    for (const { acteur } of acteurs) {
+      const sienne = tetesDe.get(acteur)
+      if (!sienne) continue
+      const [yeux, bouche] = pointsDuVisage(acteur, position).map((point) => {
+        const loin = point.distanceTo(position)
+        rayon.set(position, point.clone().sub(position).normalize())
+        return tetes.some(
+          (t) =>
+            t !== sienne &&
+            rayon.intersectSphere(t, touche) !== null &&
+            touche.distanceTo(position) < loin - 0.02,
+        )
+      })
+      caches += yeux ? 1 : bouche ? 0.4 : 0
+    }
+    return caches
+  }
+
+  /** The pieces of decor between this point and the faces (a railing, the front of a box). */
+  private decorDevant(
+    position: THREE.Vector3,
+    acteurs: { cle: string; acteur: Acteur }[],
+  ): THREE.Object3D[] {
+    const figures = new Set<THREE.Object3D>()
+    for (const a of this.acteurs.values()) figures.add(a.figure)
+    for (const p of this.passants) figures.add(p.figure)
+    const rayon = new THREE.Raycaster()
+    rayon.camera = this.camera
+    const decor = new Set<THREE.Object3D>()
+    for (const { acteur } of acteurs) {
+      for (const point of pointsDuVisage(acteur, position)) {
+        const vers = point.clone().sub(position)
+        rayon.far = vers.length() - 0.04
+        rayon.set(position, vers.normalize())
+        for (const t of rayon.intersectObject(this.scene, true)) {
+          const qui = proprietaire(t.object, figures)
+          if (qui === null && t.object instanceof THREE.Mesh) decor.add(t.object)
+        }
+      }
+    }
+    return [...decor]
+  }
+
+  private montrerCaches(): void {
+    for (const o of this.caches) o.visible = true
+    this.caches = []
+  }
+
+  /** A glide of the camera from where it is to this point, looking at that one. */
+  private allerA(position: THREE.Vector3, cible: THREE.Vector3): void {
     this.depart = {
       position: this.camera.position.toArray() as [number, number, number],
       cible: this.cibleActuelle(),
@@ -183,10 +455,44 @@ export class DecorVivant {
     }
     this.arrivee = {
       position: position.toArray() as [number, number, number],
-      cible: sphere.center.toArray() as [number, number, number],
+      cible: cible.toArray() as [number, number, number],
       fov: this.camera.fov,
     }
     this.transition = 0
+  }
+
+  /** The signs above these listeners, in place of the ones shown before. */
+  signes(liste: { place: string; signe: Signe }[]): void {
+    for (const s of this.signesAffiches.values()) {
+      this.scene.remove(s)
+      s.material.dispose()
+    }
+    this.signesAffiches.clear()
+    for (const { place, signe } of liste) {
+      const cle = [...this.placeDe].find(([, p]) => p === place)?.[0]
+      if (!cle || !this.acteurs.has(cle)) continue
+      const s = creerSigne(signe)
+      // Anchored by its bottom edge, a little above the top of the head.
+      s.center.set(0.5, -0.12)
+      this.scene.add(s)
+      this.signesAffiches.set(cle, s)
+    }
+    this.placerSignes()
+  }
+
+  private placerSignes(): void {
+    if (this.signesAffiches.size === 0) return
+    const taille =
+      (TAILLE_SIGNE * 2 * Math.tan(THREE.MathUtils.degToRad(this.camera.fov) / 2)) /
+      this.camera.zoom
+    const echelle = new THREE.Vector3()
+    for (const [cle, s] of this.signesAffiches) {
+      const tete = this.acteurs.get(cle)?.membres.tete
+      if (!tete) continue
+      tete.getWorldPosition(s.position)
+      s.position.y += 0.4 * tete.getWorldScale(echelle).y
+      s.scale.set(taille, taille, 1)
+    }
   }
 
   /** A ring on the floor under the person at a place: picked (gold), right (green), wrong (red). */
@@ -228,7 +534,9 @@ export class DecorVivant {
 
   private placer(cle: string, marque: THREE.Object3D, apparence: Apparence): void {
     const p = marque.userData.place as MarquePlace
-    const figure = personnage(apparence)
+    const figure = personnage(apparence, {
+      accent: this.auditeurs.has(cle) ? ACCENT_AUDITEUR : 1,
+    })
     figure.scale.setScalar(p.echelle)
     marque.add(figure)
     this.acteurs.set(cle, new Acteur(figure, { assis: p.assis }))
@@ -256,6 +564,9 @@ export class DecorVivant {
   allerVers(nom: string): void {
     const v = this.vues[nom]
     if (!v) return
+    this.sujets = null
+    this.salle = null
+    this.montrerCaches()
     this.depart = {
       position: this.camera.position.toArray() as [number, number, number],
       cible: this.cibleActuelle(),
@@ -305,18 +616,95 @@ export class DecorVivant {
       this.zoom = null
     }
     this.projeter()
+    // A room being read is framed again for the band it now has.
+    if (this.salle) this.cadrerSur(this.salle)
   }
 
-  /** The projection, with the vertical shift of the free band. */
+  /**
+   * The projection, with the vertical shift of the free band. The view's axis goes to the band's
+   * middle; then the faces of the people the camera frames are kept inside the band with a margin,
+   * moved up or down and, if the band is too thin for them, seen from wider. Without that, a panel
+   * that took 55 to 70 % of the screen cut a face at the eyes (« Refuser sans mentir », 2026-11-24).
+   */
   private projeter(): void {
-    const milieu = (this.marges.haut + (1 - this.marges.bas)) / 2
-    const bande = 1 - this.marges.haut - this.marges.bas
+    const { haut, bas } = this.marges
+    const milieu = (haut + (1 - bas)) / 2
+    const bande = 1 - haut - bas
     // A point on the view's axis lands at NDC y = -elements[9]: put it at the band's middle.
-    this.decalageVise = -(1 - 2 * milieu)
-    this.zoomVise = THREE.MathUtils.clamp(bande / 0.46, 0.4, 1)
+    let zoom = THREE.MathUtils.clamp(bande / 0.46, 0.4, 1)
+    let centre = 1 - 2 * milieu
+    const visages = this.pentesVisages()
+    if (visages) {
+      const f = 1 / Math.tan(THREE.MathUtils.degToRad(this.camera.fov) / 2)
+      const marge = 0.05
+      const bas0 = -1 + 2 * bas + marge
+      const haut0 = 1 - 2 * haut - marge
+      if (haut0 > bas0) {
+        let a = f * zoom
+        const etendue = visages.max - visages.min
+        if (etendue > 0 && a * etendue > haut0 - bas0)
+          a = Math.max(f * 0.25, (haut0 - bas0) / etendue)
+        if (a * visages.max + centre > haut0) centre = haut0 - a * visages.max
+        if (a * visages.min + centre < bas0) centre = bas0 - a * visages.min
+        zoom = a / f
+      }
+    }
+    this.decalageVise = -centre
+    this.zoomVise = zoom
     if (this.decalage === null) this.decalage = this.decalageVise
     if (this.zoom === null) this.zoom = this.zoomVise
     this.appliquerDecalage()
+  }
+
+  /**
+   * The faces the camera frames, as slopes on the camera's vertical axis (height over depth), from
+   * the top of the head to the chin: the people framed on purpose, or else the ones inside the
+   * band the view was drawn for. The person's own character is left out when someone else is
+   * there: a view over their shoulder shows the back of their head at the bottom on purpose.
+   */
+  private pentesVisages(): { min: number; max: number } | null {
+    this.camera.updateMatrixWorld()
+    const inverse = this.camera.matrixWorldInverse
+    const f = 1 / Math.tan(THREE.MathUtils.degToRad(this.camera.fov) / 2)
+    const centreReference = 1 - (BANDE_DE_REFERENCE.haut + 1 - BANDE_DE_REFERENCE.bas)
+    const candidats = this.sujets
+      ? this.sujets.flatMap((c) => {
+          const a = this.acteurs.get(c)
+          return a ? [[c, a] as const] : []
+        })
+      : [...this.acteurs]
+    const retenus: { cle: string; tete: THREE.Object3D }[] = []
+    const p = new THREE.Vector3()
+    for (const [cle, acteur] of candidats) {
+      const tete = acteur.membres.tete
+      tete.getWorldPosition(p).applyMatrix4(inverse)
+      if (p.z > -0.3) continue
+      if (!this.sujets) {
+        const x = (f * p.x) / -p.z / this.camera.aspect
+        const y = (f * p.y) / -p.z + centreReference
+        if (Math.abs(x) > 1 || y < -1 + 2 * BANDE_DE_REFERENCE.bas - 0.1 || y > 1) continue
+      }
+      retenus.push({ cle, tete })
+    }
+    const sujets = retenus.length > 1 ? retenus.filter((r) => r.cle !== 'toi') : retenus
+    if (sujets.length === 0) return null
+    let min = Infinity
+    let max = -Infinity
+    const e = new THREE.Vector3()
+    for (const { tete } of sujets) {
+      const centre = tete.getWorldPosition(new THREE.Vector3())
+      const echelle = tete.getWorldScale(e).y
+      for (const dy of [0.42, -0.36]) {
+        p.copy(centre)
+          .addScaledVector(HAUT, dy * echelle)
+          .applyMatrix4(inverse)
+        if (p.z > -0.05) continue
+        const pente = p.y / -p.z
+        min = Math.min(min, pente)
+        max = Math.max(max, pente)
+      }
+    }
+    return min <= max ? { min, max } : null
   }
 
   private appliquerDecalage(): void {
@@ -349,6 +737,7 @@ export class DecorVivant {
       })
     }
     for (const p of this.passants) this.avancerPassant(p, t, dt)
+    this.placerSignes()
   }
 
   private avancerPassant(p: Passant, t: number, dt: number): void {
@@ -394,4 +783,39 @@ export class DecorVivant {
 /** The look of a built-in character, for a host that sends only its key. */
 export function apparenceConnue(cle: string): Apparence | null {
   return ((CASTING as Record<string, Apparence>)[cle] ?? null) as Apparence | null
+}
+
+/** An angle brought back between -π and π. */
+function angle(a: number): number {
+  return Math.atan2(Math.sin(a), Math.cos(a))
+}
+
+/**
+ * Whose body an object is part of: one of these figures, null for the decor, or « invisible »
+ * for something not drawn (a passer-by away, a hidden piece, a sign).
+ */
+function proprietaire(
+  objet: THREE.Object3D,
+  figures: ReadonlySet<THREE.Object3D>,
+): THREE.Object3D | null | 'invisible' {
+  if (objet instanceof THREE.Sprite) return 'invisible'
+  let qui: THREE.Object3D | null = null
+  for (let o: THREE.Object3D | null = objet; o; o = o.parent) {
+    if (!o.visible) return 'invisible'
+    if (!qui && figures.has(o)) qui = o
+  }
+  return qui
+}
+
+/** The eyes and the mouth of someone turned to this point. */
+function pointsDuVisage(acteur: Acteur, depuis: THREE.Vector3): THREE.Vector3[] {
+  const tete = acteur.membres.tete
+  const e = tete.getWorldScale(new THREE.Vector3()).y
+  const centre = tete.getWorldPosition(new THREE.Vector3())
+  const vers = depuis.clone().sub(centre).setY(0).normalize()
+  const yeux = centre
+    .clone()
+    .addScaledVector(vers, 0.26 * e)
+    .addScaledVector(HAUT, -0.03 * e)
+  return [yeux, yeux.clone().addScaledVector(HAUT, -0.11 * e)]
 }

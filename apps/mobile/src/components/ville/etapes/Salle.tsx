@@ -1,7 +1,17 @@
 // Two silent games played with the stage itself: hear the same words said in different tones and
 // pick the one that fits, then read a room in 3D (who is lost, who has a question) and tap them.
-import { verdictEcouterTon, verdictLireSalle } from '@leq/domaine'
-import { useCallback, useEffect, useRef, useState } from 'react'
+// The versions and the moves to pick show in an order of their own for each play
+// (`ordreAuHasard`); the verdict reads the content's indexes.
+import {
+  ordreAuHasard,
+  signesVisibles,
+  verdictEcouterTon,
+  verdictLireSalle,
+  versionsJouees,
+  type EtapeDe,
+} from '@leq/domaine'
+import type { Signe } from '@leq/ville/protocole'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native'
 import Animated, { FadeIn } from 'react-native-reanimated'
 
@@ -17,6 +27,12 @@ import { Feuille, Replique, Surtitre, Texte, TitreFeuille, type PropsEtape } fro
 
 const attendre = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
 
+/** A seed drawn once per play: the order the versions and the moves show in. */
+function useGraine(): number {
+  const [graine] = useState(() => 1 + Math.floor(Math.random() * 1_000_000))
+  return graine
+}
+
 // ── Le ton juste ──────────────────────────────────────────────────────────────────────────
 
 export function EtapeEcouterTon({ etape, ctx, surFin }: PropsEtape<'ecouter_ton'>) {
@@ -31,24 +47,36 @@ export function EtapeEcouterTon({ etape, ctx, surFin }: PropsEtape<'ecouter_ton'
   const tour = useRef(0)
   const m = etape.manches[manche]!
   const plateau = ctx.plateau
+  const { rang } = ctx
+  const graine = useGraine()
+  /** The versions this difficulty plays, by their index in the round, in this play's order. */
+  const jouees = useMemo(() => {
+    const retenues = versionsJouees(m, rang)
+    return ordreAuHasard(graine + manche * 7919, retenues.length).map((k) => retenues[k]!)
+  }, [m, rang, graine, manche])
 
-  // Every version is asked for at once, the next round's too: the first one plays while the
-  // others arrive.
+  // Every version played is asked for at once, the next round's too: the first one plays while
+  // the others arrive.
   useEffect(() => {
     for (const mm of etape.manches.slice(manche, manche + 2))
-      for (const v of mm.versions) prechargerLigne(mm.par, mm.phrase, v.ton)
-  }, [etape.manches, manche])
+      for (const i of versionsJouees(mm, rang)) {
+        const v = mm.versions[i]!
+        prechargerLigne(mm.par, mm.phrase, v.ton, v.registre)
+      }
+  }, [etape.manches, manche, rang])
 
   const ecouter = useCallback(
     async (depuis: number, seule: boolean) => {
       const moi = ++tour.current
       plateau.arreter()
-      for (let i = depuis; i < m.versions.length; i += 1) {
+      for (let k = jouees.indexOf(depuis); k >= 0 && k < jouees.length; k += 1) {
         if (tour.current !== moi) return
+        const i = jouees[k]!
         setJoue(i)
         let ms = 0
         await plateau.dire(m.par, m.phrase, {
           ton: m.versions[i]!.ton,
+          registre: m.versions[i]!.registre,
           surDebut: (x) => {
             ms = x
           },
@@ -63,19 +91,19 @@ export function EtapeEcouterTon({ etape, ctx, surFin }: PropsEtape<'ecouter_ton'
       }
       if (tour.current === moi) setJoue(null)
     },
-    [plateau, m],
+    [plateau, m, jouees],
   )
 
   useEffect(() => {
     plateau.agir(m.par, { nom: 'regarder', cible: 'toi' })
     // A beat once the sheet is up, then the versions one after the other.
-    const id = setTimeout(() => void ecouter(0, false), 400)
+    const id = setTimeout(() => void ecouter(jouees[0] ?? 0, false), 400)
     return () => {
       clearTimeout(id)
       tour.current += 1
       plateau.arreter()
     }
-  }, [plateau, ecouter, m.par])
+  }, [plateau, ecouter, m.par, jouees])
 
   const prendre = (i: number) => {
     if (revele) return
@@ -132,7 +160,8 @@ export function EtapeEcouterTon({ etape, ctx, surFin }: PropsEtape<'ecouter_ton'
         <Replique nom={ctx.nom(m.par)} texte={m.phrase} />
         {!revele ? <Texte faible>{t('ville.ton.ecoute')}</Texte> : null}
         <View key={manche} style={styles.versions}>
-          {m.versions.map((v, i) => {
+          {jouees.map((i, position) => {
+            const v = m.versions[i]!
             const etat = !revele
               ? pris === i
                 ? 'pris'
@@ -167,7 +196,9 @@ export function EtapeEcouterTon({ etape, ctx, surFin }: PropsEtape<'ecouter_ton'
                       couleur={joue === i ? couleurs.bleuNuit : couleurs.or}
                     />
                   </View>
-                  <Text style={styles.versionNom}>{t('ville.ton.version', { n: i + 1 })}</Text>
+                  <Text style={styles.versionNom}>
+                    {t('ville.ton.version', { n: position + 1 })}
+                  </Text>
                   {etat === 'juste' || etat === 'pris' || etat === 'fausse' ? (
                     <Icone
                       sf={etat === 'fausse' ? 'xmark' : 'checkmark'}
@@ -199,7 +230,7 @@ export function EtapeEcouterTon({ etape, ctx, surFin }: PropsEtape<'ecouter_ton'
               libelle={t('commun.reessayer')}
               onPress={() => {
                 setMuet(false)
-                void ecouter(0, false)
+                void ecouter(jouees[0] ?? 0, false)
               }}
               variante="nuit"
             />
@@ -244,13 +275,15 @@ export function EtapeLireSalle({ etape, ctx, surFin }: PropsEtape<'lire_salle'>)
   )
   const reussies = useRef<boolean[]>([])
   const m = etape.manches[manche]!
-  const { envoyer, decor, personnages, moi, surToucher } = ctx
+  const { envoyer, decor, personnages, moi, surToucher, rang } = ctx
 
-  // The round's room: its listeners in their seats, framed together, the house lights up.
+  // The round's room: its listeners in their seats, framed together, the house lights up; on
+  // Facile, a sign over every face that says something.
   useEffect(() => {
     envoyer(commandeSalle(decor, personnages, moi, m.public))
     envoyer({ type: 'cadrerSur', places: m.public.map((p) => p.place) })
-  }, [envoyer, decor, personnages, moi, m.public])
+    if (signesVisibles(rang, 0)) envoyer({ type: 'signes', signes: signesDe(m) })
+  }, [envoyer, decor, personnages, moi, m, rang])
 
   const finRecherche = useCallback(() => {
     setPhase(m.ensuite ? 'ensuite' : 'revele')
@@ -280,6 +313,9 @@ export function EtapeLireSalle({ etape, ctx, surFin }: PropsEtape<'lire_salle'>)
       minuterieRefus.current = setTimeout(() => setRefusVisible(false), 1200)
       const n = erreurs + 1
       setErreurs(n)
+      // On Moyen, the signs come after a first wrong tap.
+      if (signesVisibles(rang, n) && !signesVisibles(rang, erreurs))
+        envoyer({ type: 'signes', signes: signesDe(m) })
       if (n >= ESSAIS) {
         // Enough guessing: the room shows who it was.
         setRate(true)
@@ -294,6 +330,13 @@ export function EtapeLireSalle({ etape, ctx, surFin }: PropsEtape<'lire_salle'>)
     surToucher((cle, place) => surTouche.current(cle, place))
     return () => surToucher(null)
   }, [surToucher])
+
+  const graine = useGraine()
+  /** The moves to pick from, by their index in the content, in this play's order. */
+  const ordreSuite = useMemo(
+    () => ordreAuHasard(graine + manche * 7919, m.ensuite?.options.length ?? 0),
+    [graine, manche, m.ensuite],
+  )
 
   const choisir = (i: number) => {
     if (phase !== 'ensuite') return
@@ -368,14 +411,14 @@ export function EtapeLireSalle({ etape, ctx, surFin }: PropsEtape<'lire_salle'>)
       {phase === 'ensuite' && m.ensuite ? (
         <Animated.View entering={FadeIn.duration(220)} style={styles.suite}>
           <TitreFeuille>{m.ensuite.question}</TitreFeuille>
-          {m.ensuite.options.map((o, i) => (
+          {ordreSuite.map((i) => (
             <Pressable
               key={i}
               onPress={() => choisir(i)}
               accessibilityRole="button"
               style={({ pressed }) => [styles.option, pressed && styles.optionPressee]}
             >
-              <Text style={styles.optionTexte}>{o.texte}</Text>
+              <Text style={styles.optionTexte}>{m.ensuite?.options[i]?.texte}</Text>
             </Pressable>
           ))}
         </Animated.View>
@@ -396,6 +439,13 @@ export function EtapeLireSalle({ etape, ctx, surFin }: PropsEtape<'lire_salle'>)
         </Animated.View>
       ) : null}
     </Feuille>
+  )
+}
+
+/** The signs over a round's listeners: one for each face that is not neutral. */
+function signesDe(m: EtapeDe<'lire_salle'>['manches'][number]): { place: string; signe: Signe }[] {
+  return m.public.flatMap((p) =>
+    p.expression === 'neutre' ? [] : [{ place: p.place, signe: p.expression }],
   )
 }
 

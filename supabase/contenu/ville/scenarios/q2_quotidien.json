@@ -33,16 +33,19 @@
               "versions": [
                 {
                   "ton": "Voix basse et monotone, débit lent et régulier, sans aucune variation, comme une liste récitée par habitude.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "Sans relief, l'annonce se perd dans le bruit du marché : personne ne tourne la tête."
                 },
                 {
                   "ton": "Voix forte et joyeuse, débit vif, un sourire dans la voix, une courte pause avant chaque prix, dit nettement.",
+                  "registre": "vif",
                   "juste": true,
                   "explication": "La voix porte, elle sourit, et la pause avant le prix fait retenir le chiffre."
                 },
                 {
                   "ton": "Voix criée et pressée, débit très rapide, les mots collés les uns aux autres, aucune pause, les prix avalés.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "Elle porte, mais tout va trop vite : le passant n'attrape ni l'origine ni le prix."
                 }
@@ -55,16 +58,19 @@
               "versions": [
                 {
                   "ton": "Voix pressante et insistante, débit rapide, ton appuyé de vendeur qui force la main.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "L'insistance fait reculer : elle entend qu'on veut lui vendre quoi qu'il arrive."
                 },
                 {
-                  "ton": "Voix sèche, un soupir avant de parler, débit saccadé, ton de quelqu'un qui en a assez d'attendre.",
+                  "ton": "Voix sèche et plate, un soupir avant de parler, débit saccadé, ton de quelqu'un qui en a assez d'attendre.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "Le soupir dit l'impatience : elle se sent de trop et repart sans goûter."
                 },
                 {
                   "ton": "Voix calme et chaleureuse, débit posé, ton complice, une courte pause après « Goûtez, madame ».",
+                  "registre": "pose",
                   "juste": true,
                   "explication": "Le calme lui laisse le temps de décider, et la pause lui tend vraiment la fraise."
                 }
@@ -77,16 +83,19 @@
               "versions": [
                 {
                   "ton": "Voix sincère et tranquille, débit posé, ton simple et direct, un léger sourire sur la fin.",
+                  "registre": "pose",
                   "juste": true,
                   "explication": "L'erreur est reconnue simplement, sans drame : la cliente repart en confiance et revient."
                 },
                 {
                   "ton": "Voix très gênée, débit précipité, voix qui monte dans les aigus, ton de quelqu'un pris en faute.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "Trop de gêne fait douter : elle se demande si c'était vraiment une erreur."
                 },
                 {
                   "ton": "Voix désinvolte, débit rapide, petit rire, ton de quelqu'un qui trouve ça sans importance.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "Le rire minimise l'erreur, et ces 2 € comptent pour elle."
                 }
@@ -132,16 +141,19 @@
               "versions": [
                 {
                   "ton": "Voix forte de criée, débit rapide, ton d'annonce lancée à toute l'allée.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "Criée à toute l'allée, l'histoire devient une réclame : personne ne s'approche pour la suite."
                 },
                 {
                   "ton": "Voix basse et confiante, débit lent, ton de confidence, une pause avant « Trois générations ».",
+                  "registre": "pose",
                   "juste": true,
                   "explication": "Le ton de confidence fait approcher le client, et la pause donne du poids à l'histoire."
                 },
                 {
                   "ton": "Voix plate et pressée, débit régulier, ton d'inventaire, sans aucune pause.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "Dite comme un inventaire, l'histoire ne fait rien sentir : le buffet reste un meuble parmi d'autres."
                 }
@@ -154,16 +166,19 @@
               "versions": [
                 {
                   "ton": "Voix hésitante, débit irrégulier, une longue hésitation avant le chiffre, le prix dit plus bas que le reste.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "L'hésitation sur le chiffre dit au client qu'il peut descendre : il va marchander."
                 },
                 {
                   "ton": "Voix agressive, débit rapide, ton sur la défensive, comme si le client avait déjà protesté.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "Défendre un prix avant qu'on le conteste fait douter de lui."
                 },
                 {
                   "ton": "Voix calme et assurée, débit posé, le chiffre dit sans hésiter, ton qui ne s'excuse de rien.",
+                  "registre": "pose",
                   "juste": true,
                   "explication": "Un prix dit avec assurance paraît juste, et le client discute moins."
                 }
@@ -209,16 +224,19 @@
               "versions": [
                 {
                   "ton": "Voix trop enjouée, débit rapide, ton de bonimenteur qui en fait trop, un rire à la fin.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "Trop d'enthousiasme sonne comme un boniment : l'acheteur se demande ce qu'on lui cache."
                 },
                 {
                   "ton": "Voix lasse, débit traînant, ton de quelqu'un qui répète la même chose pour la centième fois.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "La lassitude fait croire que la révision a été bâclée."
                 },
                 {
                   "ton": "Voix posée et précise, débit régulier, chaque élément de la liste bien séparé, ton sérieux et tranquille.",
+                  "registre": "pose",
                   "juste": true,
                   "explication": "Chaque pièce révisée est entendue, et l'acheteur sait ce qu'il achète."
                 }
@@ -231,16 +249,19 @@
               "versions": [
                 {
                   "ton": "Voix souriante et ferme, débit calme, une courte pause après « je ne peux pas », le nouveau prix dit avec entrain.",
+                  "registre": "pose",
                   "juste": true,
                   "explication": "Ferme sur le refus, chaleureux sur la suite : l'acheteur reste dans la discussion."
                 },
                 {
                   "ton": "Voix vexée et sèche, débit rapide, ton de quelqu'un qui se sent insulté.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "Vexé, le vendeur ferme la porte : l'acheteur part chercher ailleurs."
                 },
                 {
                   "ton": "Voix gênée et hésitante, débit lent, le nouveau prix dit comme une question.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "Un prix dit comme une question appelle une autre offre, plus basse."
                 }
@@ -286,16 +307,19 @@
               "versions": [
                 {
                   "ton": "Voix forte et insistante, débit rapide, ton de vendeur qui se jette sur le client.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "Trop fort, trop vite : le client se sent pris et repose le disque."
                 },
                 {
                   "ton": "Voix murmurée et timide, débit hésitant, presque inaudible.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "Le client n'entend qu'un murmure, et la conversation ne démarre pas."
                 },
                 {
                   "ton": "Voix détendue et amicale, volume moyen, débit tranquille, ton de conversation, une pause après la question.",
+                  "registre": "pose",
                   "juste": true,
                   "explication": "Un ton de conversation laisse le client libre, et la pause l'invite à répondre."
                 }
@@ -308,16 +332,19 @@
               "versions": [
                 {
                   "ton": "Voix ennuyée, débit traînant, ton de quelqu'un qui pense à autre chose.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "L'ennui dit que l'offre n'a rien de spécial : le client hésite encore."
                 },
                 {
                   "ton": "Voix enjouée et nette, débit vif, le prix bien détaché, ton de bonne affaire partagée.",
+                  "registre": "vif",
                   "juste": true,
                   "explication": "Le prix détaché et l'entrain font sentir la bonne affaire : le client sort son porte-monnaie."
                 },
                 {
                   "ton": "Voix suppliante, débit lent, ton de quelqu'un qui a besoin de vendre à tout prix.",
+                  "registre": "pose",
                   "juste": false,
                   "explication": "Le client sent le besoin de vendre et attend une offre encore plus basse."
                 }
@@ -363,16 +390,19 @@
               "versions": [
                 {
                   "ton": "Voix basse et gênée, débit qui accélère sur le mot « fêlure », comme pour le cacher.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "Le défaut avalé sonne comme un aveu forcé : le client se demande s'il y en a d'autres."
                 },
                 {
                   "ton": "Voix franche et tranquille, débit posé, ton honnête, le mot « fêlure » dit au même volume que le reste.",
+                  "registre": "pose",
                   "juste": true,
                   "explication": "Dit franchement, le défaut devient une preuve d'honnêteté, et le prix une évidence."
                 },
                 {
                   "ton": "Voix moqueuse, ton désinvolte, petit rire, comme si le défaut était une plaisanterie.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "Le rire minimise le défaut, et le client se méfie de ce qu'on prend à la légère."
                 }
@@ -385,16 +415,19 @@
               "versions": [
                 {
                   "ton": "Voix hautaine, débit lent et appuyé, ton de spécialiste qui fait la leçon.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "Le ton de la leçon met le client en position d'élève, et il résiste."
                 },
                 {
                   "ton": "Voix pressée et distraite, débit rapide, ton de quelqu'un qui veut se débarrasser du client.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "Pressé, le conseil sonne comme une façon d'abréger : le client n'y croit pas."
                 },
                 {
                   "ton": "Voix complice et posée, débit tranquille, ton de conseil entre amis, une courte pause avant « prenez plutôt l'autre ».",
+                  "registre": "pose",
                   "juste": true,
                   "explication": "Le ton complice rend le conseil sincère : le client achète moins cher, et il reviendra."
                 }
@@ -2634,16 +2667,19 @@
               "versions": [
                 {
                   "ton": "Voix ennuyée et monotone, débit traînant, ton d'annonce enregistrée à contrecœur.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "L'ennui s'entend : le client se demande si ce plombier a envie de venir."
                 },
                 {
                   "ton": "Voix posée et chaleureuse, débit régulier, articulation nette, une courte pause entre le nom, l'adresse et le problème.",
+                  "registre": "pose",
                   "juste": true,
                   "explication": "Le client entend un professionnel calme, et il sait exactement quoi laisser dans son message."
                 },
                 {
-                  "ton": "Voix précipitée, débit très rapide, mots avalés, ton de quelqu'un qui court entre deux chantiers.",
+                  "ton": "Voix précipitée et agitée, débit très rapide, mots avalés, ton de quelqu'un qui court entre deux chantiers.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "Trop vite : le client n'a pas compris quoi laisser, et il appelle le plombier suivant."
                 }
@@ -2656,16 +2692,19 @@
               "versions": [
                 {
                   "ton": "Voix fatiguée, un soupir au début, débit lent, ton de quelqu'un qui rappelle par obligation.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "Le soupir fait croire au client qu'il dérange."
                 },
                 {
                   "ton": "Voix hésitante, débit irrégulier, l'heure dite comme une question incertaine, plusieurs hésitations.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "Un horaire hésitant fait douter qu'il viendra vraiment à 14 h."
                 },
                 {
                   "ton": "Voix enjouée et souriante, débit vif et clair, l'heure bien détachée, ton de quelqu'un qui a une solution.",
+                  "registre": "vif",
                   "juste": true,
                   "explication": "Le sourire et l'heure bien détachée disent au client que son problème est pris en main."
                 }
@@ -2706,17 +2745,20 @@
               "question": "Laquelle fait accepter le changement sans agacer ?",
               "versions": [
                 {
-                  "ton": "Voix pressée, débit très rapide, horaires avalés, ton de quelqu'un qui a vingt appels à passer.",
+                  "ton": "Voix pressée et monocorde, débit très rapide, horaires avalés, ton de quelqu'un qui a vingt appels à passer.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "Le patient n'a pas retenu les horaires, et il se sent un numéro de plus."
                 },
                 {
                   "ton": "Voix désolée à l'excès, débit lent, soupirs, ton dramatique, comme pour une très mauvaise nouvelle.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "Trop de regrets font d'un simple report une catastrophe, et le patient s'en agace."
                 },
                 {
                   "ton": "Voix souriante et posée, débit régulier, les deux horaires bien détachés, une courte pause entre eux.",
+                  "registre": "pose",
                   "juste": true,
                   "explication": "Les deux horaires sont clairs, et le sourire fait du report une simple question d'agenda."
                 }
@@ -2729,16 +2771,19 @@
               "versions": [
                 {
                   "ton": "Voix sèche et administrative, débit rapide, ton de règlement qu'on applique.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "Le patient entend un refus, et la liste d'attente sonne comme une façon de s'en débarrasser."
                 },
                 {
                   "ton": "Voix chaleureuse et engagée, débit posé, un appui sur « je vous rappelle », ton de promesse tenue.",
+                  "registre": "pose",
                   "juste": true,
                   "explication": "L'appui sur « je vous rappelle » est un engagement : le patient raccroche avec une solution."
                 },
                 {
                   "ton": "Voix incertaine, débit lent, ton qui doute, la fin de la phrase qui retombe.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "Si la secrétaire doute, le patient doute aussi qu'on le rappelle."
                 }
@@ -2780,16 +2825,19 @@
               "versions": [
                 {
                   "ton": "Voix enjouée et commerciale, débit rapide, sourire forcé, ton de publicité.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "L'entrain sonne faux face à sa colère : il entend qu'on ne le prend pas au sérieux."
                 },
                 {
                   "ton": "Voix calme et grave, débit lent, ton attentif, une vraie pause après « Je comprends ».",
+                  "registre": "pose",
                   "juste": true,
                   "explication": "Le calme et la pause lui montrent qu'il est écouté : sa colère retombe."
                 },
                 {
                   "ton": "Voix monotone et lasse, débit mécanique, ton de phrase lue sur un écran.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "Le client reconnaît un texte récité, et sa colère monte d'un cran."
                 }
@@ -2802,16 +2850,19 @@
               "versions": [
                 {
                   "ton": "Voix ferme et posée, débit régulier, chaque horaire bien détaché, ton d'engagement.",
+                  "registre": "pose",
                   "juste": true,
                   "explication": "Les horaires détachés et le ton ferme font de la promesse un rendez-vous."
                 },
                 {
                   "ton": "Voix rapide et distraite, débit précipité, les horaires avalés, ton de fin d'appel.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "Le client n'a pas noté les horaires, et il rappellera une quatrième fois."
                 },
                 {
                   "ton": "Voix hésitante et prudente, débit lent, ton de quelqu'un qui doute que le technicien vienne.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "Si la voix doute, le client doute aussi, et la promesse ne vaut plus rien."
                 }
@@ -2853,16 +2904,19 @@
               "versions": [
                 {
                   "ton": "Voix paniquée, souffle court, débit très rapide, mots qui se chevauchent, voix qui monte dans les aigus.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "La panique avale l'adresse : il faudra la redemander, et chaque seconde compte."
                 },
                 {
                   "ton": "Voix tremblante et faible, débit hésitant, longues hésitations, l'adresse à peine audible.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "Trop bas et trop hésitant : l'adresse se perd."
                 },
                 {
                   "ton": "Voix ferme et claire, débit lent, chaque mot articulé, l'adresse dite encore plus lentement.",
+                  "registre": "pose",
                   "juste": true,
                   "explication": "L'adresse articulée lentement est notée du premier coup, et les secours partent tout de suite."
                 }
@@ -2875,16 +2929,19 @@
               "versions": [
                 {
                   "ton": "Voix affolée, débit rapide, phrases enchaînées sans respirer, ton suppliant.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "Les informations sont là, mais noyées : les secours doivent te calmer avant de te guider."
                 },
                 {
                   "ton": "Voix calme et posée, débit lent, une courte pause après chaque phrase, ton de quelqu'un qui décrit ce qu'il voit.",
+                  "registre": "pose",
                   "juste": true,
                   "explication": "Chaque phrase apporte une information, et les pauses laissent aux secours le temps de poser leurs questions."
                 },
                 {
                   "ton": "Voix détachée et nonchalante, débit traînant, ton presque ennuyé.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "Le ton détaché fait douter de la gravité, et les secours doivent tout vérifier deux fois."
                 }
@@ -2926,16 +2983,19 @@
               "versions": [
                 {
                   "ton": "Voix gênée, débit hésitant, petits rires nerveux, la nouvelle date dite comme une question.",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "La gêne fait craindre un deuxième retard : le client se demande si jeudi tiendra."
                 },
                 {
                   "ton": "Voix nette et posée, débit régulier, ton direct, la nouvelle date dite avec assurance.",
+                  "registre": "pose",
                   "juste": true,
                   "explication": "Le retard est annoncé franchement, et la nouvelle date sonne comme un engagement."
                 },
                 {
                   "ton": "Voix désinvolte, ton léger, débit rapide, comme si le retard était sans importance.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "Prendre le retard à la légère, c'est dire au client que son projet compte peu."
                 }
@@ -2948,16 +3008,19 @@
               "versions": [
                 {
                   "ton": "Voix agressive, débit sec, ton de reproche, appui lourd sur « pas encore réglée ».",
+                  "registre": "vif",
                   "juste": false,
                   "explication": "Le reproche met le client sur la défensive : il cherche une excuse au lieu d'une date."
                 },
                 {
                   "ton": "Voix timide, débit très lent, excuses dans le ton, la fin de la phrase qui retombe.",
+                  "registre": "plat",
                   "juste": false,
                   "explication": "Le ton s'excuse de réclamer : le client comprend qu'il peut encore attendre."
                 },
                 {
                   "ton": "Voix aimable et ferme, débit calme, ton d'égal à égal, un léger appui sur « une date ».",
+                  "registre": "pose",
                   "juste": true,
                   "explication": "Aimable et ferme : le client entend qu'on tient à lui, et qu'on attend une date."
                 }

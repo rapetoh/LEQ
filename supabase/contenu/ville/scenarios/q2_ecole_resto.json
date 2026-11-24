@@ -591,9 +591,9 @@
               "phrase": "On s'assoit, on sort le cahier rouge. Je compte jusqu'à trois.",
               "question": "Laquelle ramène le calme ?",
               "versions": [
-                { "ton": "Voix forte et aiguë, débit rapide, agacée, presque criée, sans aucune pause.", "juste": false, "explication": "Crier par-dessus le bruit ajoute du bruit : la classe monte d'un cran pour se faire entendre." },
-                { "ton": "Voix grave et posée, volume moyen, débit lent, une pause nette après « On s'assoit » et avant « Je compte ».", "juste": true, "explication": "Une voix plus basse et plus lente que la classe oblige à se taire pour l'entendre." },
-                { "ton": "Voix douce et hésitante, l'intonation monte à la fin de chaque phrase, comme une question.", "juste": false, "explication": "Dite comme une question, la consigne devient une proposition, et la classe la discute." }
+                { "ton": "Voix forte et aiguë, débit rapide, agacée, presque criée, sans aucune pause.", "registre": "vif", "juste": false, "explication": "Crier par-dessus le bruit ajoute du bruit : la classe monte d'un cran pour se faire entendre." },
+                { "ton": "Voix grave et posée, volume moyen, débit lent, une pause nette après « On s'assoit » et avant « Je compte ».", "registre": "pose", "juste": true, "explication": "Une voix plus basse et plus lente que la classe oblige à se taire pour l'entendre." },
+                { "ton": "Voix douce et hésitante, l'intonation monte à la fin de chaque phrase, comme une question.", "registre": "vif", "juste": false, "explication": "Dite comme une question, la consigne devient une proposition, et la classe la discute." }
               ]
             },
             {
@@ -601,9 +601,9 @@
               "phrase": "Je vois des tables prêtes au fond. Merci, Adèle et Rayan.",
               "question": "Laquelle donne envie aux autres de suivre ?",
               "versions": [
-                { "ton": "Voix ironique et appuyée, un soupir avant « Merci », comme un reproche adressé aux autres.", "juste": false, "explication": "L'ironie vise ceux qui ne sont pas prêts : ils se braquent au lieu de suivre." },
-                { "ton": "Voix plate et monotone, débit rapide, comme une liste lue sans regarder personne.", "juste": false, "explication": "Un merci récité ne félicite personne, et les autres n'ont aucune raison de s'y mettre." },
-                { "ton": "Voix chaleureuse et sincère, un sourire dans la voix, débit tranquille, les deux prénoms bien détachés.", "juste": true, "explication": "Un merci sincère, avec les prénoms, montre aux autres ce qui est attendu, et ils veulent leur tour." }
+                { "ton": "Voix ironique et appuyée, un soupir avant « Merci », comme un reproche adressé aux autres.", "registre": "vif", "juste": false, "explication": "L'ironie vise ceux qui ne sont pas prêts : ils se braquent au lieu de suivre." },
+                { "ton": "Voix plate et monotone, débit rapide, comme une liste lue sans regarder personne.", "registre": "plat", "juste": false, "explication": "Un merci récité ne félicite personne, et les autres n'ont aucune raison de s'y mettre." },
+                { "ton": "Voix chaleureuse et sincère, un sourire dans la voix, débit tranquille, les deux prénoms bien détachés.", "registre": "pose", "juste": true, "explication": "Un merci sincère, avec les prénoms, montre aux autres ce qui est attendu, et ils veulent leur tour." }
               ]
             },
             {
@@ -611,9 +611,9 @@
               "phrase": "Chut. Ceux qui m'entendent posent un doigt sur la bouche.",
               "question": "Laquelle fait baisser le bruit le plus vite ?",
               "versions": [
-                { "ton": "Voix forte et claire, débit normal, comme une annonce dans un couloir.", "juste": false, "explication": "À voix forte, tout le monde entend sans effort, et personne n'a besoin de se taire." },
-                { "ton": "Voix aiguë et pressée, un « chut » appuyé et agacé, répété deux fois.", "juste": false, "explication": "Un « chut » agacé fait un bruit de plus, et la classe l'imite en riant." },
-                { "ton": "Presque chuchoté, très lent, calme et un peu mystérieux, une longue pause après « Chut ».", "juste": true, "explication": "Le chuchotement oblige à se taire pour entendre, et ceux qui entendent font taire les autres." }
+                { "ton": "Voix forte et claire, débit normal, sans aucune intonation, comme une annonce dans un couloir.", "registre": "plat", "juste": false, "explication": "À voix forte, tout le monde entend sans effort, et personne n'a besoin de se taire." },
+                { "ton": "Voix aiguë et pressée, un « chut » appuyé et agacé, répété deux fois.", "registre": "vif", "juste": false, "explication": "Un « chut » agacé fait un bruit de plus, et la classe l'imite en riant." },
+                { "ton": "Presque chuchoté, très lent, calme et un peu mystérieux, une longue pause après « Chut ».", "registre": "pose", "juste": true, "explication": "Le chuchotement oblige à se taire pour entendre, et ceux qui entendent font taire les autres." }
               ]
             }
           ],
@@ -648,9 +648,9 @@
               "phrase": "Vous avez vingt minutes. Lisez chaque question jusqu'au bout avant d'écrire.",
               "question": "Laquelle aide la classe à bien démarrer ?",
               "versions": [
-                { "ton": "Débit très rapide, voix tendue et sèche, les mots enchaînés comme si le temps pressait déjà.", "juste": false, "explication": "La précipitation se transmet : les élèves partent vite et sautent la fin des questions." },
-                { "ton": "Débit lent et régulier, voix calme et claire, une courte pause avant « vingt minutes » et avant « jusqu'au bout ».", "juste": true, "explication": "Le débit lent rassure, et les pauses font ressortir les deux choses à retenir : le temps et la lecture." },
-                { "ton": "Voix grave et sévère, lente, chaque mot martelé comme un avertissement.", "juste": false, "explication": "Un ton menaçant fait de la consigne un danger, et les élèves anxieux se bloquent." }
+                { "ton": "Débit très rapide, voix tendue, sèche et monocorde, les mots enchaînés comme si le temps pressait déjà.", "registre": "plat", "juste": false, "explication": "La précipitation se transmet : les élèves partent vite et sautent la fin des questions." },
+                { "ton": "Débit lent et régulier, voix calme et claire, une courte pause avant « vingt minutes » et avant « jusqu'au bout ».", "registre": "pose", "juste": true, "explication": "Le débit lent rassure, et les pauses font ressortir les deux choses à retenir : le temps et la lecture." },
+                { "ton": "Voix forte et sévère, lente, chaque mot martelé avec force, comme un avertissement.", "registre": "vif", "juste": false, "explication": "Un ton menaçant fait de la consigne un danger, et les élèves anxieux se bloquent." }
               ]
             },
             {
@@ -658,9 +658,9 @@
               "phrase": "Si une question vous bloque, passez à la suivante. Vous y reviendrez à la fin.",
               "question": "Laquelle rassure les élèves qui paniquent ?",
               "versions": [
-                { "ton": "Voix douce et chaleureuse, débit posé, un léger sourire dans la voix, une pause après « passez à la suivante ».", "juste": true, "explication": "La chaleur dit à l'élève bloqué que c'est normal, et la pause lui laisse le temps d'entendre la solution." },
-                { "ton": "Voix plate et monotone, débit moyen, sans aucune variation, comme un règlement lu à voix haute.", "juste": false, "explication": "Récitée, la phrase passe inaperçue, et l'élève qui panique ne l'entend pas comme une permission." },
-                { "ton": "Voix très enjouée et forte, exagérée, comme pour annoncer un jeu.", "juste": false, "explication": "Trop d'entrain sonne faux pour un élève inquiet, et il ne croit pas ce qu'on lui dit." }
+                { "ton": "Voix douce et chaleureuse, débit posé, un léger sourire dans la voix, une pause après « passez à la suivante ».", "registre": "pose", "juste": true, "explication": "La chaleur dit à l'élève bloqué que c'est normal, et la pause lui laisse le temps d'entendre la solution." },
+                { "ton": "Voix plate et monotone, débit moyen, sans aucune variation, comme un règlement lu à voix haute.", "registre": "plat", "juste": false, "explication": "Récitée, la phrase passe inaperçue, et l'élève qui panique ne l'entend pas comme une permission." },
+                { "ton": "Voix très enjouée et forte, exagérée, comme pour annoncer un jeu.", "registre": "vif", "juste": false, "explication": "Trop d'entrain sonne faux pour un élève inquiet, et il ne croit pas ce qu'on lui dit." }
               ]
             },
             {
@@ -668,9 +668,9 @@
               "phrase": "Il reste cinq minutes. Relisez votre dernière réponse.",
               "question": "Laquelle annonce le temps sans affoler la classe ?",
               "versions": [
-                { "ton": "Voix forte et pressante, accent appuyé sur « cinq », débit qui accélère.", "juste": false, "explication": "Appuyer sur le chiffre en fait une alarme, et les élèves bâclent leur fin." },
-                { "ton": "Voix chuchotée, très lente, presque inaudible.", "juste": false, "explication": "Trop bas, la moitié de la classe n'entend pas, et l'autre moitié lève la tête pour demander." },
-                { "ton": "Voix calme, volume moyen, débit normal, ton neutre et informatif, une pause après « cinq minutes ».", "juste": true, "explication": "Une information donnée calmement reste une information : la classe s'organise au lieu de s'affoler." }
+                { "ton": "Voix forte et pressante, accent appuyé sur « cinq », débit qui accélère.", "registre": "vif", "juste": false, "explication": "Appuyer sur le chiffre en fait une alarme, et les élèves bâclent leur fin." },
+                { "ton": "Voix chuchotée, très lente, presque inaudible.", "registre": "plat", "juste": false, "explication": "Trop bas, la moitié de la classe n'entend pas, et l'autre moitié lève la tête pour demander." },
+                { "ton": "Voix calme, volume moyen, débit normal, ton neutre et informatif, une pause après « cinq minutes ».", "registre": "pose", "juste": true, "explication": "Une information donnée calmement reste une information : la classe s'organise au lieu de s'affoler." }
               ]
             }
           ],
@@ -705,9 +705,9 @@
               "phrase": "J'ai une mauvaise nouvelle. La sortie au zoo de demain est annulée.",
               "question": "Laquelle annonce la nouvelle sans faire monter la déception ?",
               "versions": [
-                { "ton": "Voix très triste et traînante, longs soupirs, débit lent, comme pour une catastrophe.", "juste": false, "explication": "Ton chagrin donne l'ampleur de la nouvelle : la classe en fait un drame avec toi." },
-                { "ton": "Voix claire et calme, débit posé, franche, sans aucune dramatisation, une courte pause après « nouvelle ».", "juste": true, "explication": "Dite simplement, la nouvelle reste une nouvelle : la classe est déçue, mais elle écoute la suite." },
-                { "ton": "Voix rapide et basse, marmonnée, la fin des mots avalée, comme pressée d'en finir.", "juste": false, "explication": "Marmonnée, la nouvelle sonne comme une faute qu'on cache, et les questions fusent." }
+                { "ton": "Voix très triste et théâtrale, longs soupirs, débit lent, la voix qui monte et se brise, comme pour une catastrophe.", "registre": "vif", "juste": false, "explication": "Ton chagrin donne l'ampleur de la nouvelle : la classe en fait un drame avec toi." },
+                { "ton": "Voix claire et calme, débit posé, franche, sans aucune dramatisation, une courte pause après « nouvelle ».", "registre": "pose", "juste": true, "explication": "Dite simplement, la nouvelle reste une nouvelle : la classe est déçue, mais elle écoute la suite." },
+                { "ton": "Voix rapide et basse, marmonnée, la fin des mots avalée, comme pressée d'en finir.", "registre": "plat", "juste": false, "explication": "Marmonnée, la nouvelle sonne comme une faute qu'on cache, et les questions fusent." }
               ]
             },
             {
@@ -715,9 +715,9 @@
               "phrase": "Le car ne peut pas venir demain. Je l'ai appris ce midi, comme vous.",
               "question": "Laquelle évite que la classe cherche un coupable ?",
               "versions": [
-                { "ton": "Voix sur la défensive, un peu trop forte, débit rapide, comme pour se justifier.", "juste": false, "explication": "Se justifier laisse croire qu'on a quelque chose à se reprocher, et la classe cherche à qui en vouloir." },
-                { "ton": "Voix ironique et lasse, avec un petit rire, comme si c'était une habitude.", "juste": false, "explication": "Le petit rire dit que l'adulte s'en moque, et la déception de la classe tourne à la colère." },
-                { "ton": "Voix posée et sincère, débit normal, ton de confidence, une pause avant « comme vous ».", "juste": true, "explication": "Le ton de confidence met l'adulte du côté de la classe, et personne ne cherche de coupable." }
+                { "ton": "Voix sur la défensive, un peu trop forte, débit rapide, comme pour se justifier.", "registre": "vif", "juste": false, "explication": "Se justifier laisse croire qu'on a quelque chose à se reprocher, et la classe cherche à qui en vouloir." },
+                { "ton": "Voix lasse et ironique, plate, avec un petit rire, comme si c'était une habitude.", "registre": "plat", "juste": false, "explication": "Le petit rire dit que l'adulte s'en moque, et la déception de la classe tourne à la colère." },
+                { "ton": "Voix posée et sincère, débit normal, ton de confidence, une pause avant « comme vous ».", "registre": "pose", "juste": true, "explication": "Le ton de confidence met l'adulte du côté de la classe, et personne ne cherche de coupable." }
               ]
             },
             {
@@ -725,9 +725,9 @@
               "phrase": "On ira le 12 juin. Et ce jour-là, on restera pour le repas des girafes.",
               "question": "Laquelle redonne envie à la classe ?",
               "versions": [
-                { "ton": "Énergie qui monte, voix plus vive et souriante, débit qui accélère un peu, une pause avant « des girafes ».", "juste": true, "explication": "L'énergie qui monte sur la bonne nouvelle fait passer la classe de la déception à l'attente." },
-                { "ton": "La même voix calme et neutre que pour la mauvaise nouvelle, sans aucun changement.", "juste": false, "explication": "Sans changement de ton, la bonne nouvelle passe inaperçue derrière la mauvaise." },
-                { "ton": "Voix très forte, presque criée, surexcitée, débit précipité.", "juste": false, "explication": "Crier la bonne nouvelle déclenche des cris en retour, et la date du 12 juin se perd dans le bruit." }
+                { "ton": "Énergie qui monte, voix plus vive et souriante, débit qui accélère un peu, une pause avant « des girafes ».", "registre": "vif", "juste": true, "explication": "L'énergie qui monte sur la bonne nouvelle fait passer la classe de la déception à l'attente." },
+                { "ton": "Voix calme et neutre, débit régulier, sans aucun élan ni sourire, exactement comme pour annoncer une mauvaise nouvelle.", "registre": "plat", "juste": false, "explication": "Sans changement de ton, la bonne nouvelle passe inaperçue derrière la mauvaise." },
+                { "ton": "Voix très forte, presque criée, surexcitée, débit précipité.", "registre": "vif", "juste": false, "explication": "Crier la bonne nouvelle déclenche des cris en retour, et la date du 12 juin se perd dans le bruit." }
               ]
             }
           ],
@@ -762,9 +762,9 @@
               "phrase": "Prends ton temps, Lina. On t'attend.",
               "question": "Laquelle aide Lina à continuer ?",
               "versions": [
-                { "ton": "Voix impatiente, débit rapide, un soupir à la fin, comme un adulte pressé.", "juste": false, "explication": "Le soupir dit le contraire des mots : Lina entend qu'on s'impatiente, et elle bloque encore plus." },
-                { "ton": "Voix douce et basse, débit lent, chaleureuse, une pause après « Lina ».", "juste": true, "explication": "Une voix lente et douce donne à Lina le temps qu'elle n'osait pas prendre." },
-                { "ton": "Voix forte et apitoyée, très appuyée, pour que toute la classe entende.", "juste": false, "explication": "La pitié à voix haute met Lina encore plus en vue, au moment où elle voudrait disparaître." }
+                { "ton": "Voix impatiente et sèche, sans intonation, débit rapide, un soupir à la fin, comme un adulte pressé.", "registre": "plat", "juste": false, "explication": "Le soupir dit le contraire des mots : Lina entend qu'on s'impatiente, et elle bloque encore plus." },
+                { "ton": "Voix douce et basse, débit lent, chaleureuse, une pause après « Lina ».", "registre": "pose", "juste": true, "explication": "Une voix lente et douce donne à Lina le temps qu'elle n'osait pas prendre." },
+                { "ton": "Voix forte et apitoyée, très appuyée, pour que toute la classe entende.", "registre": "vif", "juste": false, "explication": "La pitié à voix haute met Lina encore plus en vue, au moment où elle voudrait disparaître." }
               ]
             },
             {
@@ -772,9 +772,9 @@
               "phrase": "Noé, Sacha, chacun ici a le droit de chercher un mot.",
               "question": "Laquelle arrête les rires sans humilier personne ?",
               "versions": [
-                { "ton": "Voix ferme et calme, volume moyen, débit lent, sans colère, les deux prénoms bien détachés.", "juste": true, "explication": "Le calme et la fermeté posent la règle sans faire de Noé et Sacha des victimes à leur tour." },
-                { "ton": "Voix forte, sèche et en colère, comme une punition devant tout le monde.", "juste": false, "explication": "La colère en public humilie à son tour, et la classe retient l'incident plus que la règle." },
-                { "ton": "Voix amusée, avec un petit rire complice.", "juste": false, "explication": "Le rire complice approuve les moqueries, et Lina comprend que les adultes rient d'elle aussi." }
+                { "ton": "Voix ferme et calme, volume moyen, débit lent, sans colère, les deux prénoms bien détachés.", "registre": "pose", "juste": true, "explication": "Le calme et la fermeté posent la règle sans faire de Noé et Sacha des victimes à leur tour." },
+                { "ton": "Voix forte, sèche et en colère, comme une punition devant tout le monde.", "registre": "vif", "juste": false, "explication": "La colère en public humilie à son tour, et la classe retient l'incident plus que la règle." },
+                { "ton": "Voix amusée et légère, débit rapide, avec un petit rire complice au milieu de la phrase.", "registre": "vif", "juste": false, "explication": "Le rire complice approuve les moqueries, et Lina comprend que les adultes rient d'elle aussi." }
               ]
             },
             {
@@ -782,9 +782,9 @@
               "phrase": "Chry-san-thè-me. C'est un mot difficile, même pour les grands. Tu reprends la phrase ?",
               "question": "Laquelle donne envie à Lina de reprendre ?",
               "versions": [
-                { "ton": "Voix professorale et monotone, comme une correction au tableau.", "juste": false, "explication": "Dit comme une correction, le mot devient une faute, et Lina relit avec la peur de se tromper." },
-                { "ton": "Voix rapide et légère, sans pause entre les syllabes, comme si rien ne s'était passé.", "juste": false, "explication": "Trop vite, Lina n'a pas entendu les syllabes, et elle bloquera au même endroit." },
-                { "ton": "Voix claire et encourageante, syllabes posées lentement, une petite montée enthousiaste sur la question finale.", "juste": true, "explication": "Découper le mot lentement l'aide à le dire, et la question finale lui rend la parole." }
+                { "ton": "Voix professorale et monotone, comme une correction au tableau.", "registre": "plat", "juste": false, "explication": "Dit comme une correction, le mot devient une faute, et Lina relit avec la peur de se tromper." },
+                { "ton": "Voix rapide et légère, sans pause entre les syllabes, comme si rien ne s'était passé.", "registre": "vif", "juste": false, "explication": "Trop vite, Lina n'a pas entendu les syllabes, et elle bloquera au même endroit." },
+                { "ton": "Voix claire et encourageante, syllabes posées lentement, une petite montée enthousiaste sur la question finale.", "registre": "pose", "juste": true, "explication": "Découper le mot lentement l'aide à le dire, et la question finale lui rend la parole." }
               ]
             }
           ],
@@ -819,9 +819,9 @@
               "phrase": "Ce soir, vous êtes des enquêteurs. Quelqu'un a volé la boîte à craies du tableau.",
               "question": "Laquelle donne envie de jouer ?",
               "versions": [
-                { "ton": "Voix neutre et monotone, débit régulier, comme une consigne d'exercice lue dans un manuel.", "juste": false, "explication": "Lue comme une consigne, l'histoire n'a pas commencé, et la fatigue reste." },
-                { "ton": "Voix très forte et surexcitée, débit précipité, sans aucune pause.", "juste": false, "explication": "La classe s'excite avec toi, et personne n'a entendu l'histoire." },
-                { "ton": "Voix vive et mystérieuse, débit varié, plus basse sur « Quelqu'un », une longue pause avant « volé ».", "juste": true, "explication": "Le mystère et la pause créent une attente : la classe se penche pour connaître la suite." }
+                { "ton": "Voix neutre et monotone, débit régulier, comme une consigne d'exercice lue dans un manuel.", "registre": "plat", "juste": false, "explication": "Lue comme une consigne, l'histoire n'a pas commencé, et la fatigue reste." },
+                { "ton": "Voix très forte et surexcitée, débit précipité, sans aucune pause.", "registre": "vif", "juste": false, "explication": "La classe s'excite avec toi, et personne n'a entendu l'histoire." },
+                { "ton": "Voix vive et mystérieuse, débit varié, plus basse sur « Quelqu'un », une longue pause avant « volé ».", "registre": "vif", "juste": true, "explication": "Le mystère et la pause créent une attente : la classe se penche pour connaître la suite." }
               ]
             },
             {
@@ -829,9 +829,9 @@
               "phrase": "Premier indice : une trace de craie, juste à côté de la porte.",
               "question": "Laquelle fait chercher la classe en silence ?",
               "versions": [
-                { "ton": "Presque chuchoté, lent, complice, une pause après « indice ».", "juste": true, "explication": "Le chuchotement fait du silence une partie du jeu : pour entendre l'indice, il faut se taire." },
-                { "ton": "Voix forte et joyeuse, comme une annonce au micro.", "juste": false, "explication": "Annoncé fort, l'indice met tout le monde debout, et la recherche tourne à la cohue." },
-                { "ton": "Voix rapide et affairée, la fin de la phrase avalée.", "juste": false, "explication": "La moitié de la classe n'a pas entendu où chercher, et les questions couvrent la suite." }
+                { "ton": "Presque chuchoté, lent, complice, une pause après « indice ».", "registre": "pose", "juste": true, "explication": "Le chuchotement fait du silence une partie du jeu : pour entendre l'indice, il faut se taire." },
+                { "ton": "Voix forte et joyeuse, comme une annonce au micro.", "registre": "vif", "juste": false, "explication": "Annoncé fort, l'indice met tout le monde debout, et la recherche tourne à la cohue." },
+                { "ton": "Voix rapide et affairée, la fin de la phrase avalée.", "registre": "plat", "juste": false, "explication": "La moitié de la classe n'a pas entendu où chercher, et les questions couvrent la suite." }
               ]
             },
             {
@@ -839,9 +839,9 @@
               "phrase": "Bravo, vous avez trouvé le coupable. Mardi prochain, une nouvelle enquête vous attend.",
               "question": "Laquelle donne envie de revenir ?",
               "versions": [
-                { "ton": "Voix plate et fatiguée, débit lent, comme pressée de ranger.", "juste": false, "explication": "Une fin sans énergie dit que le jeu était une corvée, même pour l'adulte." },
-                { "ton": "Voix chaleureuse et fière, débit posé, puis une touche de mystère sur la dernière phrase.", "juste": true, "explication": "La fierté récompense, et le mystère final laisse une question ouverte jusqu'à mardi." },
-                { "ton": "Voix forte et emballée, « Bravo » presque crié, débit très rapide.", "juste": false, "explication": "L'emballement relance l'agitation au moment où les parents arrivent, et la dernière phrase se perd." }
+                { "ton": "Voix plate et fatiguée, débit lent, comme pressée de ranger.", "registre": "plat", "juste": false, "explication": "Une fin sans énergie dit que le jeu était une corvée, même pour l'adulte." },
+                { "ton": "Voix chaleureuse et fière, débit posé, puis une touche de mystère sur la dernière phrase.", "registre": "pose", "juste": true, "explication": "La fierté récompense, et le mystère final laisse une question ouverte jusqu'à mardi." },
+                { "ton": "Voix forte et emballée, « Bravo » presque crié, débit très rapide.", "registre": "vif", "juste": false, "explication": "L'emballement relance l'agitation au moment où les parents arrivent, et la dernière phrase se perd." }
               ]
             }
           ],

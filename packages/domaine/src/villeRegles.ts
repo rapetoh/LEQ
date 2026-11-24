@@ -6,7 +6,7 @@
  * One principle holds throughout (docs/VILLE.md): what moved the audience on screen is what
  * decides the verdict. A step never wins or loses on something the person did not see react.
  */
-import type { Cible, EtapeDe, Moment, Piece, Rang } from './ville.js'
+import type { Cible, EtapeDe, Moment, Piece, Rang, RegistreTon } from './ville.js'
 import { REGLAGES_RANG } from './ville.js'
 
 /** A finished phrase, as judged: which targets it carries. */
@@ -742,10 +742,62 @@ export function verdictReflexe(etape: EtapeDe<'reflexe'>, reponses: readonly (bo
   }
 }
 
-/** « Le ton juste »: `choix[m]` is the version picked in round m. */
+/**
+ * Where each register of « Le ton juste » sits: how much the voice moves, how fast it comes. The
+ * distances follow what the takes measure (apps/serveur/src/ville/registres.ts): a calm version
+ * is furthest from a lively one, a flat one furthest from a lively one too.
+ */
+const POSITION_REGISTRE: Record<RegistreTon, readonly [number, number]> = {
+  plat: [0, 0.5],
+  pose: [1, 0],
+  vif: [2, 2],
+}
+
+/** Versions of a round heard at each difficulty: Facile two, Moyen three, Difficile and Expert all. */
+const VERSIONS_PAR_RANG: Record<Rang, number> = { 1: 2, 2: 3, 3: Infinity, 4: Infinity }
+
+/**
+ * The versions of a round played at a difficulty, by their index in the round, in the round's
+ * order: the right one, and among the others the ones whose registers are furthest from it.
+ * Versions without a register count as closest, so they go first; ties keep the round's order.
+ */
+export function versionsJouees(
+  manche: EtapeDe<'ecouter_ton'>['manches'][number],
+  rang: Rang,
+): number[] {
+  const toutes = manche.versions.map((_, i) => i)
+  const n = VERSIONS_PAR_RANG[rang]
+  if (toutes.length <= n) return toutes
+  const juste = manche.versions.findIndex((v) => v.juste)
+  if (juste < 0) return toutes.slice(0, n)
+  const ref = manche.versions[juste]!.registre
+  const distance = (i: number) => {
+    const r = manche.versions[i]!.registre
+    if (!ref || !r) return 0
+    const [a, b] = POSITION_REGISTRE[ref]
+    const [c, d] = POSITION_REGISTRE[r]
+    return Math.hypot(a - c, b - d)
+  }
+  const autres = toutes
+    .filter((i) => i !== juste)
+    .sort((x, y) => distance(y) - distance(x) || x - y)
+    .slice(0, n - 1)
+  return [juste, ...autres].sort((x, y) => x - y)
+}
+
+/** « Le ton juste »: `choix[m]` is the version picked in round m (its index in the round). */
 export function verdictEcouterTon(etape: EtapeDe<'ecouter_ton'>, choix: readonly number[]) {
   const justes = etape.manches.filter((m, i) => m.versions[choix[i] ?? -1]?.juste === true).length
   return { gagnee: justes >= Math.min(etape.minimum, etape.manches.length), justes }
+}
+
+/**
+ * « Lis la salle »: whether the signs above the listeners show (an icon over each face that is
+ * not neutral). Facile from the start, Moyen after a first wrong tap, never on Difficile and
+ * Expert, where only the rings that show the answer after three wrong taps remain.
+ */
+export function signesVisibles(rang: Rang, erreurs: number): boolean {
+  return rang === 1 || (rang === 2 && erreurs >= 1)
 }
 
 /** « Lis la salle »: one flag per round, read the room right (targets found, the right move). */

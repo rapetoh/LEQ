@@ -630,10 +630,11 @@ The games section rebuilt as a city (docs/VILLE.md). Places, characters, activit
 
 ### Storage
 
-- Bucket `ville-voix` (public): the characters' written lines, spoken once by the server and kept under a hash of voice and text.
+- Bucket `ville-voix` (public): the characters' written lines, spoken once by the server and kept under a hash of voice and text; a line of « Le ton juste » under a hash of `jeu3`, voice, register, direction and text, its take measured against its register before it is kept (2026-11-24).
 
 ### Content
 
+- Every version of an `ecouter_ton` round may carry `registre` (`vif`, `pose`, `plat`, `REGISTRES_TON`): the shape its spoken take is measured against. The 258 provisional versions got one in `20261124120000_ton_juste_registres`.
 - `supabase/contenu/ville/*.json` is the source of the provisional content (83 characters, 13 places, 45 activities, 214 scenarios); `generer.mjs` validates it (schemas, decor places, writing rules) and writes the content migration, which inserts only absent rows, so a row Rebecca edits is never overwritten.
 
 ## Le journal (migration `20261112020000_mon_journal`)

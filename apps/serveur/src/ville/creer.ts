@@ -142,7 +142,7 @@ export const MECANIQUES_SCENE: Record<Mecanique, string> = {
   reflexe:
     "sans parler, la personne choisit en quelques secondes la bonne réplique à une situation (« Du tac au tac »). Six à dix cartes ; la situation se lit en deux secondes ; la bonne et la mauvaise réponse sont plausibles toutes les deux et l'écart apprend quelque chose. `minimum` : environ deux tiers.",
   ecouter_ton:
-    "sans parler, la personne écoute une même phrase dite sur deux à quatre tons et choisit celui qui atteint le but (« Le ton juste »). `ton` : une consigne précise à la voix (débit, énergie, chaleur, pauses) ; des tons qu'une oreille distingue tout de suite ; une seule version juste.",
+    "sans parler, la personne écoute une même phrase dite sur deux à quatre tons et choisit celui qui atteint le but (« Le ton juste »). `ton` : une consigne précise à la voix (débit, énergie, chaleur, pauses) ; des tons qu'une oreille distingue tout de suite ; une seule version juste. `registre` sur chaque version, la forme de la voix que l'enregistrement doit atteindre : `vif` quand elle monte et descend beaucoup (criée, enjouée, moqueuse, une question qui monte), `pose` quand elle est calme et lente, `plat` quand elle ne bouge presque pas (monotone, lasse, sèche et pressée, hésitante, chuchotée). Le registre suit les mots du `ton` ; dans une manche, au moins deux registres, et autant que possible la version juste dans un registre à elle.",
   lire_salle:
     'sans parler, la personne repère dans un public en 3D qui décroche, doute ou veut intervenir, puis choisit quoi faire (« Lis la salle »). Uniquement des places de public du décor ; la plupart des gens attentifs, un à trois porteurs du signal demandé ; `cibles` exactement ces places.',
   pauses:
@@ -294,6 +294,7 @@ const CLES_TECHNIQUES = new Set([
   'categorie',
   'expression',
   'geste',
+  'registre',
 ])
 
 /** A step's keys that are places, not words, in that mechanic only (« reperer » taps words). */
@@ -503,6 +504,14 @@ export function problemesContrat(
           personnage(`${p}.manches.${j}.par`, m.par, false)
           if (m.versions.filter((x) => x.juste).length !== 1)
             problemes.push(`${p}.manches.${j}.versions : exactement une version juste`)
+          // Each take is measured against its register: versions that share one can sound alike.
+          m.versions.forEach((v, k) => {
+            if (!v.registre)
+              problemes.push(`${p}.manches.${j}.versions.${k}.registre : vif, pose ou plat`)
+          })
+          const registres = new Set(m.versions.map((v) => v.registre).filter(Boolean))
+          if (registres.size === 1 && m.versions.every((v) => v.registre))
+            problemes.push(`${p}.manches.${j}.versions : au moins deux registres différents`)
         })
         break
       case 'lire_salle': {

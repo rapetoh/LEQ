@@ -387,6 +387,18 @@ export const EtapeReflexeSchema = z.object({
   minimum: z.int().min(1),
 })
 
+/**
+ * How a version of « Le ton juste » must sound, checked on the spoken take: `vif` moves a lot
+ * (a wide pitch range: lively, loud, excited, angry), `pose` is calm and slower with a moderate
+ * melody, `plat` barely moves (monotone, tired, administrative). The server measures each take
+ * against its register and says it again until it gets there (apps/serveur/src/ville/registres.ts),
+ * so the versions of a round are heard apart; the easier difficulties keep the versions whose
+ * registers are furthest from the right one (`versionsJouees`).
+ */
+export const REGISTRES_TON = ['vif', 'pose', 'plat'] as const
+export const RegistreTonSchema = z.enum(REGISTRES_TON)
+export type RegistreTon = z.infer<typeof RegistreTonSchema>
+
 /** « Le ton juste »: the same words said in several tones; the person picks the one that works. */
 export const EtapeEcouterTonSchema = z.object({
   ...EtapeBase,
@@ -405,6 +417,8 @@ export const EtapeEcouterTonSchema = z.object({
             z.object({
               /** Hidden: how the voice says it (an instruction to the speech model, in French). */
               ton: Texte,
+              /** Hidden: the register the take is measured against. */
+              registre: RegistreTonSchema.optional(),
               juste: z.boolean(),
               explication: Texte,
             }),

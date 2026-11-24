@@ -81,9 +81,17 @@ export interface Acteur {
   /** The face they start with, and their posture. */
   expression?: Expression
   geste?: GestePublic
+  /**
+   * Someone in the room to read (« Lis la salle »): a face drawn to be read from afar, and turned
+   * to the person when the camera frames the room.
+   */
+  auditeur?: boolean
 }
 
 export type Expression = 'neutre' | 'joie' | 'doute' | 'ennui' | 'colere'
+
+/** The sign above a listener on the easier difficulties of « Lis la salle »: an icon, no words. */
+export type Signe = 'ennui' | 'doute' | 'colere' | 'joie'
 
 /** What a listener's body says, held until told otherwise (« Lis la salle »). */
 export type GestePublic = 'aucun' | 'main_levee' | 'detourne' | 'tete_baissee' | 'bras_croises'
@@ -141,6 +149,8 @@ export type Commande =
   | { type: 'touchable'; actif: boolean }
   /** A ring on the floor under someone: picked, right, wrong, or none. */
   | { type: 'marquer'; place: string; etat: 'choisi' | 'juste' | 'faux' | null }
+  /** The signs above these listeners, in place of any shown before; an empty list clears them. */
+  | { type: 'signes'; signes: { place: string; signe: Signe }[] }
   | { type: 'pause' }
   | { type: 'reprise' }
 

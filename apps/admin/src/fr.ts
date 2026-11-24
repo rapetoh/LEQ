@@ -1915,6 +1915,8 @@ export const fr = {
       manche: (n: number) => `Manche ${n}`,
       ditePar: (nom: string) => `Dite par ${nom}`,
       tons: 'Les tons',
+      /** The register the spoken take is held to, beside each version's direction. */
+      registres: { vif: 'Voix vive', pose: 'Voix posée', plat: 'Voix plate' },
       public: 'Le public',
       personneN: (n: number) => `Personne ${n}`,
       visages: {
