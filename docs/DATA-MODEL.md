@@ -602,7 +602,7 @@ The games section rebuilt as a city (docs/VILLE.md). Places, characters, activit
 
 ### activites
 
-- `id uuid pk`, `cle unique`, `lieu fk`, `titre`, `description`, `mecanique` (one of the twenty-one of `MECANIQUES`; the seven silent ones added by `20261105000000_ville_jeux_silencieux`), `competences text[]`, `ordre`, `provisoire`, `actif`, timestamps.
+- `id uuid pk`, `cle unique`, `lieu fk`, `titre`, `description`, `mecanique` (one of the twenty-one of `MECANIQUES`; the seven silent ones added by `20261105000000_ville_jeux_silencieux`), `competences text[]` (a closed list since `20261124090000`: `COMPETENCES_VILLE`, Démarrage, Structure, Clarté, Présence, Tenue, Voix, Débit, Silences, Articulation, kept by the check `activites_competences_connues`; a person sees these grow), `ordre`, `provisoire`, `actif`, timestamps.
 
 ### scenarios
 

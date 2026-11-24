@@ -69,7 +69,6 @@
   "mecanique": "echauffer",
   "competences": [
    "Articulation",
-   "Souffle",
    "Voix"
   ],
   "ordre": 1
@@ -609,7 +608,7 @@
   "mecanique": "pauses",
   "competences": [
    "Silences",
-   "Rythme"
+   "Débit"
   ],
   "ordre": 6
  },
@@ -844,7 +843,7 @@
   "mecanique": "dire",
   "competences": [
    "Voix",
-   "Rythme"
+   "Débit"
   ],
   "ordre": 1
  },
@@ -925,7 +924,7 @@
   "mecanique": "pauses",
   "competences": [
    "Silences",
-   "Rythme"
+   "Débit"
   ],
   "ordre": 4
  },

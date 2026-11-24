@@ -62,6 +62,28 @@ export function estParlee(m: Mecanique): boolean {
   return !MECANIQUES_SILENCIEUSES.includes(m)
 }
 
+// ── Skills ────────────────────────────────────────────────────────────────────────────────
+
+/**
+ * The skills an activity trains, the ones a person sees grow as they win scenes (2026-11-24).
+ * `activites.competences` holds these labels and a check constraint keeps it to them: a skill is
+ * part of the progression a person reads, so a new one is a migration, never a typo in a form.
+ * « Rythme » became « Débit » and « Souffle » became « Voix » (migration 20261124090000).
+ */
+export const COMPETENCES_VILLE = [
+  'Démarrage',
+  'Structure',
+  'Clarté',
+  'Présence',
+  'Tenue',
+  'Voix',
+  'Débit',
+  'Silences',
+  'Articulation',
+] as const
+export const CompetenceVilleSchema = z.enum(COMPETENCES_VILLE)
+export type CompetenceVille = z.infer<typeof CompetenceVilleSchema>
+
 /** Something a phrase can carry: a piece of evidence, an expected element, a card. */
 export const CibleSchema = z.object({
   cle: Cle,
