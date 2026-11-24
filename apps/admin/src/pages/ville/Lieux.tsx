@@ -96,7 +96,14 @@ export function Lieux() {
                   {lieu.nom}
                 </button>
                 <p className={styles.ligneDetail}>{lieu.description}</p>
-                <p className={styles.meta}>{resumeOuverture(lieu.ouverture, listeCarrieres)}</p>
+                <p className={styles.meta}>
+                  {[
+                    resumeOuverture(lieu.ouverture, listeCarrieres),
+                    lieu.porte ? t.ouvertures.porte(LIBELLES_CONTEXTE[lieu.contexte]) : null,
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
+                </p>
               </div>
               <div className={styles.badges}>
                 {lieu.actif ? null : (
@@ -152,6 +159,7 @@ function FormulaireLieu({
     nom: string
     description: string
     ouverture: Ouverture
+    porte: boolean
     ordre: number
     actif: boolean
   }) => void
@@ -219,6 +227,7 @@ function FormulaireLieu({
           onResultat={(r) => {
             setSaisie((s) => ({
               ...saisieDepuisLieu({ ...r.lieu, ordre: 0, actif: s.actif }),
+              porte: s.porte,
               ordre: s.ordre,
             }))
             setErreurs({})
@@ -245,13 +254,7 @@ function FormulaireLieu({
       />
 
       <div className={styles.groupe}>
-        <Champ
-          id={`${id}-ouverture`}
-          libelle={c.ouverture}
-          {...(saisie.genre === 'toujours'
-            ? {}
-            : { aide: c.ouvertureAccueil(LIBELLES_CONTEXTE[lieu.contexte]) })}
-        >
+        <Champ id={`${id}-ouverture`} libelle={c.ouverture}>
           <select
             id={`${id}-ouverture`}
             className="champ"
@@ -322,6 +325,21 @@ function FormulaireLieu({
             </Champ>
           </>
         ) : null}
+      </div>
+
+      <div className={styles.interrupteur}>
+        <Interrupteur
+          id={`${id}-porte`}
+          actif={saisie.porte}
+          libelle={c.porte}
+          onChange={(v) => changer('porte', v)}
+        />
+        <div>
+          <label htmlFor={`${id}-porte`} className="etiquette">
+            {c.porte}
+          </label>
+          <p className={styles.compteur}>{c.ouvertureAccueil(LIBELLES_CONTEXTE[lieu.contexte])}</p>
+        </div>
       </div>
 
       <Champ id={`${id}-ordre`} libelle={c.ordre} erreur={erreur('ordre')}>

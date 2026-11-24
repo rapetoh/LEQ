@@ -150,6 +150,7 @@ export const fr = {
     },
     sections: {
       points: 'Points gagnés',
+      ville: 'La Ville',
       parcours: 'Défis',
       diagnostic: "Prise de départ, à l'inscription",
       analyse: 'Analyse et note',
@@ -190,6 +191,10 @@ export const fr = {
         libelle: 'Note pour valider un défi',
         aide: 'Quand le défi ne fixe pas la sienne.',
         unite: 'points',
+      },
+      ville_tout_ouvert: {
+        libelle: 'Ouvrir toute la ville à tout le monde',
+        aide: 'Éteint, chacun commence avec trois lieux et en ouvre un par victoire.',
       },
       validation_sans_grille: {
         libelle: "Valider les défis tant que ta grille de notation n'est pas publiée",
@@ -2046,6 +2051,7 @@ export const fr = {
         toujours: 'Ouvert dès le départ',
         victoires: (n: number) => (n === 1 ? 'Après une victoire' : `Après ${n} victoires`),
         rang: (rang: number, carriere: string) => `Au rang ${rang} de la carrière ${carriere}`,
+        porte: (reponse: string) => `dès l'accueil pour « ${reponse} »`,
       },
       champs: {
         nom: 'Nom',
@@ -2053,6 +2059,7 @@ export const fr = {
         ouverture: 'Ouverture',
         ouvertureAccueil: (reponse: string) =>
           `Ouvert dès le départ pour qui a répondu « ${reponse} » à l'accueil.`,
+        porte: "Ouvert dès l'accueil",
         genres: {
           toujours: 'Dès le départ',
           victoires: 'Après un nombre de victoires',

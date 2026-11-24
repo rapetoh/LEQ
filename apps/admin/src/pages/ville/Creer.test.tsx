@@ -45,6 +45,7 @@ const LIEU: Lieu = {
   bloc: null,
   reglages: null,
   ouverture: { genre: 'toujours' },
+  porte: false,
   ordre: 1,
   provisoire: true,
   actif: true,

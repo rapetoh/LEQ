@@ -626,6 +626,8 @@ export const LieuSchema = z.object({
   bloc: z.tuple([z.int(), z.int()]).nullable(),
   reglages: z.record(z.string(), z.unknown()).nullable(),
   ouverture: OuvertureSchema,
+  /** Open from the start for whoever gave its context at onboarding (2026-11-24). */
+  porte: z.boolean().default(false),
   ordre: z.int(),
   provisoire: z.boolean(),
   actif: z.boolean(),

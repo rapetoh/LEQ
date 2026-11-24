@@ -206,6 +206,7 @@ export type ModificationLieu = {
     nom: string
     description: string
     ouverture: Ouverture
+    porte: boolean
     ordre: number
     actif: boolean
     provisoire: false

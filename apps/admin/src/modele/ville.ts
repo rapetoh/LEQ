@@ -424,6 +424,8 @@ export type SaisieLieu = {
   victoires: string
   carriere: string
   rang: string
+  /** Open from the start for whoever gave the place's context at onboarding. */
+  porte: boolean
   ordre: string
   actif: boolean
 }
@@ -432,6 +434,7 @@ export function saisieDepuisLieu(lieu: {
   nom: string
   description: string
   ouverture: Ouverture
+  porte?: boolean
   ordre: number
   actif: boolean
 }): SaisieLieu {
@@ -443,6 +446,7 @@ export function saisieDepuisLieu(lieu: {
     victoires: o.genre === 'victoires' ? String(o.n) : '3',
     carriere: o.genre === 'rang' ? o.carriere : '',
     rang: o.genre === 'rang' ? String(o.rang) : '2',
+    porte: lieu.porte ?? false,
     ordre: String(lieu.ordre),
     actif: lieu.actif,
   }
@@ -459,6 +463,7 @@ export function validerLieu(saisie: SaisieLieu):
         nom: string
         description: string
         ouverture: Ouverture
+        porte: boolean
         ordre: number
         actif: boolean
       }
@@ -489,6 +494,7 @@ export function validerLieu(saisie: SaisieLieu):
       nom: nom.valeur,
       description: description.valeur,
       ouverture: OuvertureSchema.parse(ouverture),
+      porte: saisie.porte,
       ordre: ordre ?? 0,
       actif: saisie.actif,
     },

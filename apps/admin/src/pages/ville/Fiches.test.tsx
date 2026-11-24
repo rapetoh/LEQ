@@ -43,6 +43,7 @@ const MARCHE: Lieu = {
   bloc: null,
   reglages: null,
   ouverture: { genre: 'victoires', n: 1 },
+  porte: false,
   ordre: 6,
   provisoire: true,
   actif: true,

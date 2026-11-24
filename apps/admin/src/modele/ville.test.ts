@@ -274,6 +274,12 @@ describe('editing a place', () => {
     expect(rang.ok && rang.valeur.ouverture).toEqual({ genre: 'rang', carriere: 'avocat', rang: 2 })
   })
 
+  it('keeps whether the place is open from the start for its onboarding context', () => {
+    expect(saisieDepuisLieu(lieu).porte).toBe(false)
+    const porte = validerLieu({ ...saisieDepuisLieu({ ...lieu, porte: true }) })
+    expect(porte.ok && porte.valeur.porte).toBe(true)
+  })
+
   it('asks for a career and at least one win', () => {
     const r = validerLieu({ ...saisieDepuisLieu(lieu), genre: 'victoires', victoires: '0' })
     expect(!r.ok && r.erreurs).toEqual({ victoires: 'victoires' })
