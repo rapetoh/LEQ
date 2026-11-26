@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-11-24, Rebecca's playtest weighed and shipped (section « La partie de Rebecca »), build 61. Update this file in the same commit as any change of state.
+Last updated: 2026-11-26, Rebecca's playtest weighed and shipped (section « La partie de Rebecca »), build 61 on TestFlight. Update this file in the same commit as any change of state.
 
 How to read it: one line per phase, then the checklist of the phase in progress, then what has actually been verified on a machine versus what has only been written, then what is blocked and by whom, then the next actions in order.
 
@@ -2264,6 +2264,10 @@ sa copie de travail, puis fusionnés et vérifiés ensemble.
   serveur. Vu sur le simulateur, compte réel : accueil, résultat avec compétences, Progrès, feuille
   du théâtre, Lis la salle en Facile jouée jusqu'au bout, Va à l'essentiel jouée avec ses raisons,
   Du tac au tac. Admin capturé en production (Jeux, Utilisateurs, Lieux). Build 61.
+- **Build 61 envoyé** (2026-11-26, 9 h 57, archivé à `2a79143` depuis une copie de travail
+  propre, Organizer) : « Uploaded », `uploadedBuildNumber = 61`. Un premier essai le 2026-11-25
+  s'est arrêté à l'étape du compte (Mac déverrouillé quelques secondes, puis reverrouillé) ; le
+  second a attendu une minute de déverrouillage. Prochain : 62.
 - **Reste à Roch** : jouer trois scènes à voix haute sur le build 61 ; le simulateur ne reconnaît
   pas la parole, et Le ton juste s'écoute.
 
@@ -2282,7 +2286,7 @@ partiront de bonjour@liebeneloquence.com par Resend (gratuit jusqu'à 3 000 par 
 créé avec join.leq@gmail.com, sa clé API, puis trois enregistrements que Rebecca ajoute chez
 Hostinger. Remis à plus tard ; d'ici là le Gmail de test suffit pour essayer l'app.
 
-**Where the build stands (read against production on 2026-11-24).** Build 61 goes to TestFlight.
+**Where the build stands (read against production on 2026-11-24).** Build 61 is on TestFlight (2026-11-26).
 Live flags: `ville`, `face_a_face`, `duels` on; `arene` off. 23 places, 112 activities (half
 spoken), 529 scenes, all `provisoire`. No grid published (three drafts, none by Rebecca). The last
 play on the hosted project dates from 2026-11-14. What stands between this and the store, in order:
