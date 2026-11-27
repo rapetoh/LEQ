@@ -4,16 +4,18 @@
 // unless the `ville` and `quartier` flags are both on, and nobody here is ever invented.
 import {
   adresseDe,
-  ApparenceSchema,
-  DETAIL_SIGNALEMENT_MAX,
+  BlocageVuSchema,
   DuelSchema,
   lireRefusArene,
-  type AdresseQuartier,
+  lireRefusQuartier,
+  lireVoisinsVille,
+  LONGUEUR_MAX_DETAIL_SIGNALEMENT,
+  type BlocageVu,
   type MotifSignalement,
+  type VoisinVille,
 } from '@leq/domaine'
 import type { Voisin } from '@leq/ville/protocole'
 import { useQuery, type QueryClient, type UseQueryResult } from '@tanstack/react-query'
-import { z } from 'zod'
 
 import { t } from '@/i18n/fr'
 
@@ -21,11 +23,13 @@ import { ErreurArene, invaliderArene } from '../arene'
 import { useDrapeaux } from '../configuration'
 import { supabase, useSession } from '../supabase'
 
+import { texteAdresse } from './adresse'
 import { versApparence } from './apparence'
 
-export { adresseDe, type AdresseQuartier }
+export { adresseDe, texteAdresse, type BlocageVu }
 
 export const CLE_VOISINS = ['voisins_ville'] as const
+export const CLE_BLOCAGES = ['mes_blocages'] as const
 
 /** A house's key on the map: `voisin:` and the player's id (packages/ville, `Voisin.cle`). */
 export const PREFIXE_VOISIN = 'voisin:'
@@ -40,48 +44,14 @@ export function idDeCleVoisin(cle: string | null): string | null {
   return cle.slice(PREFIXE_VOISIN.length) || null
 }
 
-const VoisinVuSchema = z.object({
-  id: z.string(),
-  /** Null unless the player publishes under their first name. */
-  prenom: z.string().nullable(),
-  adresse: z.number().int().positive(),
-  apparence: ApparenceSchema,
-  accord: z.enum(['il', 'elle']).nullable(),
-  /** Their best career, as its key and the rank reached; null before any. */
-  carriere: z.object({ cle: z.string(), rang: z.number() }).nullable(),
-  victoires: z.number(),
-  /** The three strongest skills. */
-  competences: z.array(z.object({ competence: z.string(), points: z.number() })).default([]),
-  /** The last three scenes won. */
-  recentes: z
-    .array(
-      z.object({
-        scenario_id: z.string(),
-        titre: z.string(),
-        lieu: z.string(),
-        rang: z.number(),
-        joue_le: z.string(),
-      }),
-    )
-    .default([]),
-  /** The duel open between the person and this player, if there is one. */
-  duel_en_cours: z.string().nullable(),
-})
-export type VoisinVu = z.infer<typeof VoisinVuSchema>
+/** A house of the person's city, as `voisins_ville()` answers it (`@leq/domaine`). */
+export type VoisinVu = VoisinVille
 
 /**
  * The rows of `voisins_ville()`, each read on its own: one malformed row (a character saved by
  * an older build) leaves that house out instead of emptying the whole neighbourhood.
  */
-export function lireVoisins(data: unknown): VoisinVu[] {
-  if (!Array.isArray(data)) return []
-  const lus: VoisinVu[] = []
-  for (const ligne of data) {
-    const lu = VoisinVuSchema.safeParse(ligne)
-    if (lu.success) lus.push(lu.data)
-  }
-  return lus
-}
+export const lireVoisins = lireVoisinsVille
 
 export async function chargerVoisins(): Promise<VoisinVu[]> {
   const { data, error } = await supabase.rpc('voisins_ville')
@@ -117,12 +87,6 @@ export function useVoisins(): Voisinage {
   return { actif, voisins: actif ? (requete.data ?? AUCUN) : AUCUN, requete }
 }
 
-/** « 14 rue des Tilleuls ». */
-export function texteAdresse(adresse: number): string {
-  const { numero, rue } = adresseDe(adresse)
-  return t('ville.quartier.adresse', { numero: String(numero), rue })
-}
-
 /** The sign on the house: the first name, or the address when the player shows none. */
 export function libelleVoisin(v: Pick<VoisinVu, 'prenom' | 'adresse'>): string {
   return v.prenom?.trim() || texteAdresse(v.adresse)
@@ -153,6 +117,7 @@ export function voisinsPourCarte(voisins: readonly VoisinVu[]): Voisin[] {
   }))
 }
 
+/** A refusal of the database, kept with its code so `messageRefus` can say it. */
 function refuser(message: string): never {
   throw new ErreurArene(lireRefusArene(message), message)
 }
@@ -180,8 +145,8 @@ export async function defierJoueur(
 }
 
 /**
- * Blocks that player: each leaves the other's city. Their house leaves the map at once, before
- * the neighbourhood is read again.
+ * Blocks that player: each leaves the other's city, and a duel open between them ends. Their
+ * house leaves the map at once, before the neighbourhood is read again.
  */
 export async function bloquerJoueur(joueur: string, client: QueryClient): Promise<void> {
   const { error } = await supabase.rpc('bloquer_joueur', { p_joueur: joueur })
@@ -189,24 +154,61 @@ export async function bloquerJoueur(joueur: string, client: QueryClient): Promis
   client.setQueryData<VoisinVu[]>(CLE_VOISINS, (voisins) => voisins?.filter((v) => v.id !== joueur))
   invaliderVoisins(client)
   invaliderArene(client)
+  void client.invalidateQueries({ queryKey: CLE_BLOCAGES })
+}
+
+/** The people the person blocked, newest first, named as their house names them. */
+export async function chargerBlocages(): Promise<BlocageVu[]> {
+  const { data, error } = await supabase.rpc('mes_blocages')
+  if (error) throw new Error(error.message)
+  if (!Array.isArray(data)) return []
+  return data.flatMap((ligne: unknown) => {
+    const lu = BlocageVuSchema.safeParse(ligne)
+    return lu.success ? [lu.data] : []
+  })
+}
+
+/** The person's blocks, under the same two flags as the neighbourhood (Réglages). */
+export function useBlocages(): UseQueryResult<BlocageVu[]> & { actif: boolean } {
+  const drapeaux = useDrapeaux()
+  const { pret, session } = useSession()
+  const actif = drapeaux.data?.ville === true && drapeaux.data?.quartier === true
+  const requete = useQuery({
+    queryKey: CLE_BLOCAGES,
+    queryFn: chargerBlocages,
+    enabled: actif && pret && session !== null,
+    staleTime: 60_000,
+  })
+  return Object.assign(requete, { actif })
+}
+
+/** Lifts a block: each may find the other's house in their city again. */
+export async function debloquerJoueur(joueur: string, client: QueryClient): Promise<void> {
+  const { error } = await supabase.rpc('debloquer_joueur', { p_joueur: joueur })
+  if (error) throw new Error(error.message)
+  client.setQueryData<BlocageVu[]>(CLE_BLOCAGES, (blocages) =>
+    blocages?.filter((b) => b.id !== joueur),
+  )
+  void client.invalidateQueries({ queryKey: CLE_BLOCAGES })
+  invaliderVoisins(client)
 }
 
 /**
  * Reports that player to the admin's « Signalements ». A report already open from the person on
- * the same player counts as sent: the database keeps one per author and target.
+ * the same player counts as sent (`deja_signale`): the database keeps one per author and target.
  */
 export async function signalerJoueur(signalement: {
   joueur: string
   motif: MotifSignalement
   detail?: string | null
 }): Promise<void> {
-  const detail = signalement.detail?.trim().slice(0, DETAIL_SIGNALEMENT_MAX) || null
+  const detail = signalement.detail?.trim().slice(0, LONGUEUR_MAX_DETAIL_SIGNALEMENT) || null
   const { error } = await supabase.rpc('signaler_joueur', {
     p_joueur: signalement.joueur,
     p_motif: signalement.motif,
     p_detail: detail,
   })
   if (!error) return
-  if (error.code === '23505' || /deja_signale/.test(error.message)) return
+  if (lireRefusQuartier(error.message) === 'deja_signale') return
   throw new Error(error.message)
 }

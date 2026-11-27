@@ -7,6 +7,7 @@ import {
   DuelSchema,
   DuelVueSchema,
   lireRefusArene,
+  lireRefusQuartier,
   PaireAVoterSchema,
   PrisePubliqueSchema,
   SujetAreneSchema,
@@ -16,6 +17,7 @@ import {
   type PaireAVoter,
   type PrisePublique,
   type RefusArene,
+  type RefusQuartier,
   type SujetArene,
 } from '@leq/domaine'
 
@@ -72,13 +74,28 @@ const MESSAGES_REFUS: Readonly<Record<RefusArene, CleTexte>> = {
   sujet_requis: 'duel.erreurCreation',
   sujet_ferme: 'arene.refusSujetFerme',
   duels_eteints: 'arene.refusDuelsEteints',
+}
+
+/**
+ * The neighbourhood's refusals (`defier_joueur`, `bloquer_joueur`, `signaler_joueur`). The ones
+ * no screen can provoke (oneself, a reason or a detail the phone never sends) read as unknown.
+ */
+const MESSAGES_REFUS_QUARTIER: Readonly<Record<RefusQuartier, CleTexte>> = {
   quartier_eteint: 'arene.refusQuartierEteint',
   joueur_introuvable: 'arene.refusJoueurIntrouvable',
+  hors_du_quartier: 'arene.refusHorsDuQuartier',
   duel_en_cours: 'arene.refusDuelEnCours',
+  blocage_sur_soi: 'arene.refusInconnu',
+  signalement_sur_soi: 'arene.refusInconnu',
+  motif_inconnu: 'arene.refusInconnu',
+  detail_trop_long: 'arene.refusInconnu',
+  deja_signale: 'arene.refusInconnu',
 }
 
 /** The sentence to show for a refusal of the database, in the person's words. */
 export function messageRefus(erreur: unknown): string {
+  const quartier = erreur instanceof Error ? lireRefusQuartier(erreur.message) : null
+  if (quartier) return t(MESSAGES_REFUS_QUARTIER[quartier])
   const refus = erreur instanceof ErreurArene ? erreur.refus : null
   return t(refus ? MESSAGES_REFUS[refus] : 'arene.refusInconnu')
 }

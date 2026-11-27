@@ -115,7 +115,8 @@ describe('the sheet of a house', () => {
     expect(ecran.getByText('Ses compétences')).toBeTruthy()
     expect(ecran.getByText('Structure')).toBeTruthy()
     expect(ecran.getByText('Voix')).toBeTruthy()
-    expect(ecran.getByText('Ses dernières victoires')).toBeTruthy()
+    // One win: the label says it in the singular.
+    expect(ecran.getByText('Sa dernière victoire')).toBeTruthy()
     expect(ecran.getByText('Le témoin qui hésite')).toBeTruthy()
     expect(ecran.getByText('Tribunal · Difficile')).toBeTruthy()
   })
@@ -132,7 +133,7 @@ describe('the sheet of a house', () => {
     )
     expect(ecran.getByText('Débute dans la ville')).toBeTruthy()
     expect(ecran.queryByText('Ses compétences')).toBeNull()
-    expect(ecran.queryByText('Ses dernières victoires')).toBeNull()
+    expect(ecran.queryByText('Sa dernière victoire')).toBeNull()
   })
 
   it('counts the scenes won when there is no title yet', async () => {

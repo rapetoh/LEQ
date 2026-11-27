@@ -209,6 +209,12 @@ export const fr = {
       ville: 'Apparaître dans la ville',
       villeDetailPrenom:
         'Les autres joueurs voient ta maison, ton prénom, ton titre et tes victoires.',
+      bloques: 'Personnes bloquées',
+      bloqueSansNom: 'Une personne de la ville',
+      debloquer: 'Débloquer',
+      debloquerTitre: 'Débloquer {{nom}} ?',
+      debloquerAdresse: 'Débloquer le {{adresse}} ?',
+      debloquerCorps: 'Vous pourrez de nouveau vous voir dans la ville et vous défier.',
       villeDetailAdresse:
         'Les autres joueurs voient ta maison, son adresse, ton titre et tes victoires.',
       export: 'Recevoir une copie de mes données',
@@ -760,6 +766,8 @@ export const fr = {
     refusQuartierEteint: "Ce duel n'est plus possible pour le moment.",
     refusJoueurIntrouvable: "Cette personne n'est plus dans ta ville.",
     refusDuelEnCours: 'Un duel est déjà en cours entre vous.',
+    refusHorsDuQuartier:
+      "Ta maison n'est pas encore dans la ville. Joue une scène jusqu'au bout et garde « Apparaître dans la ville » dans Réglages.",
     refusInconnu: "Ça n'a pas marché. Réessaie dans un instant.",
 
     // C8 · Le podium de fin de semaine.

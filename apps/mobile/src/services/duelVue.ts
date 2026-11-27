@@ -5,10 +5,17 @@ import { issueDuel, type DuelVue } from '@leq/domaine'
 import { t } from '@/i18n/fr'
 
 import { texteReste } from './delai'
+import { texteAdresse } from './ville/adresse'
 
-/** The other person's first name, or the neutral word when the profile carries none. */
+/**
+ * The other person's first name; for a player of the city who keeps it private, the address of
+ * their house, as the map names it; otherwise the neutral word.
+ */
 export function nomAdversaire(duel: Pick<DuelVue, 'adversaire'>): string {
-  return duel.adversaire?.prenom?.trim() || t('duel.adversaireSansNom')
+  const prenom = duel.adversaire?.prenom?.trim()
+  if (prenom) return prenom
+  const adresse = duel.adversaire?.adresse
+  return adresse ? texteAdresse(adresse) : t('duel.adversaireSansNom')
 }
 
 export type BadgeDuel = 'termine' | 'expire' | null

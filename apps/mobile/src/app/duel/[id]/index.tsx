@@ -24,7 +24,7 @@ import { lecteur, urlSignee } from '@/services/lecture'
 import { urlAvatar } from '@/services/photo'
 import { useProfil } from '@/services/profil'
 import { compter } from '@/services/usage'
-import { defierJoueur, libelleVoisin, useVoisins } from '@/services/ville/quartier'
+import { defierJoueur } from '@/services/ville/quartier'
 import { useTheme } from '@/theme/ThemeProvider'
 import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
 
@@ -51,7 +51,6 @@ export default function EcranDuel() {
   const clientRequetes = useQueryClient()
   const duels = useMesDuels()
   const profil = useProfil()
-  const { voisins } = useVoisins()
   const [ecoute, setEcoute] = useState<Ecoute>(null)
   const [message, setMessage] = useState<string | null>(null)
   const [revanche, setRevanche] = useState(false)
@@ -64,15 +63,8 @@ export default function EcranDuel() {
     return <EcranErreur message={t('arene.refusInconnu')} reessayer={() => void duels.refetch()} />
   }
 
-  // A neighbour who shows no first name is named by their house, as on the map.
-  const voisin =
-    voisins.find(
-      (v) =>
-        (duel.adversaire?.id !== undefined && v.id === duel.adversaire.id) ||
-        v.duel_en_cours === duel.id,
-    ) ?? null
-  const nom =
-    duel.adversaire?.prenom?.trim() || (voisin ? libelleVoisin(voisin) : nomAdversaire(duel))
+  // A player of the city who keeps their first name private is named by their house.
+  const nom = nomAdversaire(duel)
   const issue = issueDuel(duel)
   const lien = duel.jeton ? lienInvitationDuel(BASE_LIEN, duel.jeton) : null
 
@@ -113,13 +105,12 @@ export default function EcranDuel() {
   const relancer = async () => {
     setRevanche(true)
     try {
-      // The other side lives in the person's city: the rematch goes straight to them, without a
-      // link. Otherwise it is a new invitation to send.
-      const autre = duel.adversaire?.id
-      const nouveau =
-        autre && voisins.some((v) => v.id === autre)
-          ? await defierJoueur(autre, duel.sujet, clientRequetes)
-          : (await creerDuel(duel.sujet)).id
+      // A duel from a house: the rematch goes straight back to that person, without a link.
+      // Otherwise it is a new invitation to send.
+      const autre = duel.origine === 'quartier' ? duel.adversaire?.id : null
+      const nouveau = autre
+        ? await defierJoueur(autre, duel.sujet, clientRequetes)
+        : (await creerDuel(duel.sujet)).id
       compter('duel_cree')
       invaliderArene(clientRequetes)
       if (devant()) router.replace(`/duel/${nouveau}`)

@@ -31,6 +31,12 @@ import {
   useSerie,
 } from '@/services/progres'
 import { supabase, useSession } from '@/services/supabase'
+import {
+  debloquerJoueur,
+  texteAdresse,
+  useBlocages,
+  type BlocageVu,
+} from '@/services/ville/quartier'
 import { useContexteTheme, type ModeNuit } from '@/theme/ThemeProvider'
 import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
 
@@ -79,6 +85,29 @@ export default function Reglages() {
   const serie = useSerie()
   const drapeaux = useDrapeaux()
   const quartier = drapeaux.data?.ville === true && drapeaux.data?.quartier === true
+  const blocages = useBlocages()
+  const deblocage = useMutation({
+    mutationFn: (joueur: string) => debloquerJoueur(joueur, clientRequetes),
+    onSuccess: () => setMessage(null),
+    onError: () => setMessage(t('reglages.erreur')),
+  })
+
+  /** A block as its house named it: the first name, else the address. */
+  const nomBloque = (b: BlocageVu): string =>
+    b.prenom?.trim() || (b.adresse ? texteAdresse(b.adresse) : t('reglages.voix.bloqueSansNom'))
+
+  const confirmerDeblocage = (b: BlocageVu) => {
+    const prenom = b.prenom?.trim()
+    const titre = prenom
+      ? t('reglages.voix.debloquerTitre', { nom: prenom })
+      : b.adresse
+        ? t('reglages.voix.debloquerAdresse', { adresse: texteAdresse(b.adresse) })
+        : t('reglages.voix.debloquerTitre', { nom: t('ville.quartier.cettePersonne') })
+    Alert.alert(titre, t('reglages.voix.debloquerCorps'), [
+      { text: t('commun.annuler'), style: 'cancel' },
+      { text: t('reglages.voix.debloquer'), onPress: () => deblocage.mutate(b.id) },
+    ])
+  }
 
   const recuperation = useMutation({
     mutationFn: activerRecuperation,
@@ -288,6 +317,35 @@ export default function Reglages() {
                   : null,
               )
             : null}
+          {/* The people the person blocked, each with the way back. No block, no row. */}
+          {quartier && blocages.data && blocages.data.length > 0 ? (
+            <View
+              style={[
+                styles.ligne,
+                styles.colonne,
+                { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: theme.bordure },
+              ]}
+            >
+              <Text style={[styles.libelle, { color: theme.texte }]}>
+                {t('reglages.voix.bloques')}
+              </Text>
+              {blocages.data.map((b) => (
+                <View key={b.id} style={styles.bloque}>
+                  <Text
+                    style={[styles.detail, styles.bloqueNom, { color: theme.texteSecondaire }]}
+                    numberOfLines={1}
+                  >
+                    {nomBloque(b)}
+                  </Text>
+                  {lien(
+                    t('reglages.voix.debloquer'),
+                    () => confirmerDeblocage(b),
+                    deblocage.isPending && deblocage.variables === b.id,
+                  )}
+                </View>
+              ))}
+            </View>
+          ) : null}
           <Pressable
             accessibilityRole="button"
             onPress={() => void demanderExport()}
@@ -512,4 +570,7 @@ const styles = StyleSheet.create({
     paddingVertical: espaces.xs,
   },
   sousLigne: { paddingBottom: espaces.m },
+  colonne: { flexDirection: 'column', alignItems: 'stretch', gap: espaces.xs },
+  bloque: { flexDirection: 'row', alignItems: 'center', gap: espaces.s },
+  bloqueNom: { flex: 1, fontSize: 14 },
 })

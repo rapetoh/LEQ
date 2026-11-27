@@ -112,7 +112,7 @@ describe('a new duel', () => {
   })
 
   it('says why the database refused, in the words of the duel', async () => {
-    defierMock.mockRejectedValue(new ErreurArene('duel_en_cours', 'duel_en_cours'))
+    defierMock.mockRejectedValue(new ErreurArene(null, 'duel_en_cours'))
     const ecran = await rendre({ adversaire: 'v1', nom: 'Camille' }, [voisin()])
     await creer(ecran, 'Faut-il tout dire ?')
     expect(ecran.getByText('Un duel est déjà en cours entre vous.')).toBeTruthy()
@@ -121,16 +121,19 @@ describe('a new duel', () => {
 })
 
 describe('the refusals of a duel from a house', () => {
-  it('has a sentence for each', () => {
+  it('has a sentence for each a person can meet', () => {
+    // The database's message is the code, as `defier_joueur` raises it.
     const lire = (code: string) => messageRefus(new ErreurArene(null, code))
-    expect(messageRefus(new ErreurArene('joueur_introuvable', ''))).toBe(
-      "Cette personne n'est plus dans ta ville.",
+    expect(lire('joueur_introuvable')).toBe("Cette personne n'est plus dans ta ville.")
+    expect(lire('quartier_eteint')).toBe("Ce duel n'est plus possible pour le moment.")
+    expect(lire('hors_du_quartier')).toBe(
+      "Ta maison n'est pas encore dans la ville. Joue une scène jusqu'au bout et garde «\u202fApparaître dans la ville\u202f» dans Réglages.",
     )
-    expect(messageRefus(new ErreurArene('quartier_eteint', ''))).toBe(
-      "Ce duel n'est plus possible pour le moment.",
-    )
-    expect(messageRefus(new ErreurArene('duels_eteints', ''))).toBe(
+    expect(messageRefus(new ErreurArene('duels_eteints', 'duels_eteints'))).toBe(
       'Les duels sont fermés pour le moment.',
+    )
+    expect(messageRefus(new ErreurArene('duel_sur_soi', 'duel_sur_soi'))).toBe(
+      'On ne se défie pas soi-même.',
     )
     expect(lire('autre chose')).toBe("Ça n'a pas marché. Réessaie dans un instant.")
   })

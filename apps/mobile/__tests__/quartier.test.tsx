@@ -7,8 +7,11 @@ import { supabase } from '@/services/supabase'
 import {
   adresseDe,
   bloquerJoueur,
+  chargerBlocages,
+  CLE_BLOCAGES,
   CLE_VOISINS,
   cleVoisin,
+  debloquerJoueur,
   defierJoueur,
   idDeCleVoisin,
   libelleVoisin,
@@ -16,6 +19,7 @@ import {
   signalerJoueur,
   texteAdresse,
   titreDefi,
+  useBlocages,
   useVoisins,
   voisinsPourCarte,
   type VoisinVu,
@@ -34,6 +38,8 @@ const rpc = supabase.rpc as unknown as jest.Mock
 const useDrapeauxMock = useDrapeaux as unknown as jest.Mock
 
 const NB = ' '
+const V1 = '00000000-0000-4000-8000-0000000000a1'
+const V2 = '00000000-0000-4000-8000-0000000000a2'
 
 const APPARENCE = {
   peau: '#a0643f',
@@ -46,7 +52,7 @@ const APPARENCE = {
 
 function ligne(extra: Partial<VoisinVu> = {}): Record<string, unknown> {
   return {
-    id: 'v1',
+    id: V1,
     prenom: 'Camille',
     adresse: 14,
     apparence: APPARENCE,
@@ -100,21 +106,21 @@ describe('the address of a house', () => {
 
 describe('the houses on the map', () => {
   it('keys each house by the player, and gives the first lots to the first houses', () => {
-    const voisins = lireVoisins([ligne(), ligne({ id: 'v2', prenom: null, adresse: 1 })])
+    const voisins = lireVoisins([ligne(), ligne({ id: V2, prenom: null, adresse: 1 })])
     const maisons = voisinsPourCarte(voisins)
     expect(maisons.map((m) => [m.cle, m.libelle, m.rang])).toEqual([
-      ['voisin:v1', 'Camille', 0],
-      ['voisin:v2', `2${NB}rue des Tilleuls`, 1],
+      [`voisin:${V1}`, 'Camille', 0],
+      [`voisin:${V2}`, `2${NB}rue des Tilleuls`, 1],
     ])
     expect(maisons[0]!.apparence).toEqual(APPARENCE)
-    expect(idDeCleVoisin(cleVoisin('v2'))).toBe('v2')
+    expect(idDeCleVoisin(cleVoisin(V2))).toBe(V2)
     expect(idDeCleVoisin('tribunal')).toBeNull()
     expect(idDeCleVoisin(null)).toBeNull()
   })
 
   it('leaves out a malformed row instead of emptying the neighbourhood', () => {
     const voisins = lireVoisins([ligne(), { id: 'cassé', adresse: 'nulle part' }, null])
-    expect(voisins.map((v) => v.id)).toEqual(['v1'])
+    expect(voisins.map((v) => v.id)).toEqual([V1])
     expect(lireVoisins(null)).toEqual([])
   })
 })
@@ -154,10 +160,10 @@ describe('the gestures on a house', () => {
     })
     const client = nouveauClient()
     const invalider = jest.spyOn(client, 'invalidateQueries')
-    const id = await defierJoueur('v1', 'Le silence est-il une réponse ?', client)
+    const id = await defierJoueur(V1, 'Le silence est-il une réponse ?', client)
     expect(id).toBe('00000000-0000-4000-8000-000000000001')
     expect(rpc).toHaveBeenCalledWith('defier_joueur', {
-      p_joueur: 'v1',
+      p_joueur: V1,
       p_sujet: 'Le silence est-il une réponse ?',
     })
     const cles = invalider.mock.calls.map((c) => JSON.stringify(c[0]?.queryKey))
@@ -167,48 +173,93 @@ describe('the gestures on a house', () => {
 
   it('reads a refusal of the database as one the person understands', async () => {
     rpc.mockResolvedValue({ data: null, error: { message: 'duel_en_cours' } })
-    await expect(defierJoueur('v1', 'Sujet', nouveauClient())).rejects.toMatchObject({
-      refus: 'duel_en_cours',
+    await expect(defierJoueur(V1, 'Sujet', nouveauClient())).rejects.toMatchObject({
+      message: 'duel_en_cours',
     })
   })
 
   it('takes a blocked house off the map before the neighbourhood is read again', async () => {
     rpc.mockResolvedValue({ data: null, error: null })
     const client = nouveauClient()
-    client.setQueryData(CLE_VOISINS, lireVoisins([ligne(), ligne({ id: 'v2' })]))
-    await bloquerJoueur('v1', client)
-    expect(rpc).toHaveBeenCalledWith('bloquer_joueur', { p_joueur: 'v1' })
-    expect(client.getQueryData<VoisinVu[]>(CLE_VOISINS)?.map((v) => v.id)).toEqual(['v2'])
+    client.setQueryData(CLE_VOISINS, lireVoisins([ligne(), ligne({ id: V2 })]))
+    await bloquerJoueur(V1, client)
+    expect(rpc).toHaveBeenCalledWith('bloquer_joueur', { p_joueur: V1 })
+    expect(client.getQueryData<VoisinVu[]>(CLE_VOISINS)?.map((v) => v.id)).toEqual([V2])
   })
 
   it('keeps the house when the block failed', async () => {
     rpc.mockResolvedValue({ data: null, error: { message: 'network' } })
     const client = nouveauClient()
     client.setQueryData(CLE_VOISINS, lireVoisins([ligne()]))
-    await expect(bloquerJoueur('v1', client)).rejects.toThrow('network')
+    await expect(bloquerJoueur(V1, client)).rejects.toThrow('network')
     expect(client.getQueryData<VoisinVu[]>(CLE_VOISINS)).toHaveLength(1)
   })
 
   it('sends a report with its reason and what was typed, trimmed', async () => {
     rpc.mockResolvedValue({ data: null, error: null })
-    await signalerJoueur({ joueur: 'v1', motif: 'autre', detail: '  des insultes  ' })
+    await signalerJoueur({ joueur: V1, motif: 'autre', detail: '  des insultes  ' })
     expect(rpc).toHaveBeenCalledWith('signaler_joueur', {
-      p_joueur: 'v1',
+      p_joueur: V1,
       p_motif: 'autre',
       p_detail: 'des insultes',
     })
-    await signalerJoueur({ joueur: 'v1', motif: 'harcelement' })
+    await signalerJoueur({ joueur: V1, motif: 'harcelement' })
     expect(rpc).toHaveBeenLastCalledWith('signaler_joueur', {
-      p_joueur: 'v1',
+      p_joueur: V1,
       p_motif: 'harcelement',
       p_detail: null,
     })
   })
 
   it('counts a report already open on that player as sent', async () => {
-    rpc.mockResolvedValue({ data: null, error: { code: '23505', message: 'duplicate key' } })
-    await expect(signalerJoueur({ joueur: 'v1', motif: 'nom' })).resolves.toBeUndefined()
+    rpc.mockResolvedValue({ data: null, error: { code: 'P0001', message: 'deja_signale' } })
+    await expect(signalerJoueur({ joueur: V1, motif: 'nom' })).resolves.toBeUndefined()
     rpc.mockResolvedValue({ data: null, error: { code: 'XX000', message: 'boom' } })
-    await expect(signalerJoueur({ joueur: 'v1', motif: 'nom' })).rejects.toThrow('boom')
+    await expect(signalerJoueur({ joueur: V1, motif: 'nom' })).rejects.toThrow('boom')
+  })
+})
+
+describe('the blocks, in Réglages', () => {
+  it('reads the people blocked, leaving out a row it cannot read', async () => {
+    rpc.mockResolvedValue({
+      data: [
+        { id: V1, prenom: null, adresse: 14, apparence: null, bloque_le: '2026-11-27T10:00:00Z' },
+        { id: 'cassé' },
+      ],
+      error: null,
+    })
+    const blocages = await chargerBlocages()
+    expect(rpc).toHaveBeenCalledWith('mes_blocages')
+    expect(blocages.map((b) => b.id)).toEqual([V1])
+  })
+
+  it('lifts a block and reads the neighbourhood again', async () => {
+    rpc.mockResolvedValue({ data: null, error: null })
+    const client = nouveauClient()
+    client.setQueryData(CLE_BLOCAGES, [
+      {
+        id: V1,
+        prenom: 'Camille',
+        adresse: 14,
+        apparence: null,
+        bloque_le: '2026-11-27T10:00:00Z',
+      },
+    ])
+    const invalider = jest.spyOn(client, 'invalidateQueries')
+    await debloquerJoueur(V1, client)
+    expect(rpc).toHaveBeenCalledWith('debloquer_joueur', { p_joueur: V1 })
+    expect(client.getQueryData(CLE_BLOCAGES)).toEqual([])
+    expect(invalider.mock.calls.map((c) => JSON.stringify(c[0]?.queryKey))).toContain(
+      JSON.stringify(CLE_VOISINS),
+    )
+  })
+
+  it('asks for no block while the neighbourhood is off', async () => {
+    useDrapeauxMock.mockReturnValue({ data: { ville: true, quartier: false } })
+    const { result } = await renderHook(() => useBlocages(), {
+      wrapper: avecRequetes().enveloppe,
+    })
+    expect(result.current.actif).toBe(false)
+    expect(rpc).not.toHaveBeenCalled()
   })
 })
