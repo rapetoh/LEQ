@@ -1,6 +1,7 @@
-// Every static mesh is merged with the others that share its material, its shadow flags and its
-// area of the city, the way the phone draws the city: about one draw per material per block, and
-// a block off the screen is skipped whole. People, and anything listed in `exclus`, stay apart.
+// Every static mesh is merged with the others that share its material, its shadow flags, its layer
+// and its area of the city, the way the phone draws the city: about one draw per material per
+// block, and a block off the screen is skipped whole. People, and anything listed in `exclus`,
+// stay apart.
 // With `couleurs`, materials that differ only by their colour draw together too: the colour moves
 // to the vertices, and a block costs a handful of draws instead of one per paint.
 import * as THREE from 'three'
@@ -12,7 +13,7 @@ const BLANC = new THREE.Color('#ffffff')
 
 /** What a material is apart from its colour, or its own id when it cannot share (a texture, a glow). */
 function famille(m) {
-  if (!m.isMeshStandardMaterial || m.map || m.vertexColors || m.emissive.getHex() !== 0) return m.uuid
+  if (!m.isMeshStandardMaterial || m.map || m.emissive.getHex() !== 0) return m.uuid
   return ['standard', m.roughness, m.metalness, m.transparent ? m.opacity : 1, m.depthWrite, m.side, m.name, m.flatShading].join('|')
 }
 
@@ -69,11 +70,14 @@ function assembler(g, matrice) {
     const m = normale.elements
     const n = P.count
     if (col) {
+      // A part already merged (a figure made light) carries its colours on its vertices, under a
+      // white material: they are kept.
       const { r, g: v2, b } = o.material.color
+      const V = o.material.vertexColors ? geo.attributes.color : null
       for (let i = 0; i < n; i++) {
-        col[(v + i) * 3] = r
-        col[(v + i) * 3 + 1] = v2
-        col[(v + i) * 3 + 2] = b
+        col[(v + i) * 3] = r * (V ? lire(V, i, 0) : 1)
+        col[(v + i) * 3 + 1] = v2 * (V ? lire(V, i, 1) : 1)
+        col[(v + i) * 3 + 2] = b * (V ? lire(V, i, 2) : 1)
       }
     }
     for (let i = 0; i < n; i++) {
@@ -141,7 +145,7 @@ export function fusionner(scene, exclus = [], { zones = true, pas = PAS_ZONE, co
       zone = `${Math.round(centreMaille.x / pas)}:${Math.round(centreMaille.z / pas)}`
     }
     const fam = couleurs ? famille(o.material) : o.material.uuid
-    const cle = `${fam}|${o.castShadow ? 1 : 0}|${o.receiveShadow ? 1 : 0}|${zone}`
+    const cle = `${fam}|${o.castShadow ? 1 : 0}|${o.receiveShadow ? 1 : 0}|${o.layers.mask}|${zone}`
     let g = groupes.get(cle)
     if (!g) groupes.set(cle, (g = nouveauGroupe(o, couleurs)))
     ajouter(g, o)

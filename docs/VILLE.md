@@ -325,6 +325,58 @@ not a list of invitations. Decided the same day (docs/OPEN-INPUTS.md, « Le quar
 - **The switch.** The flag `quartier` (on at creation) shows or hides the whole neighbourhood; with
   `ville` off nothing of it exists.
 
+### On the map (`packages/ville`, 2026-11-27)
+
+The host sends the houses in `carte.voisins` and again, whenever the list changes, in the
+`voisins` command (`protocole.ts`). What the page does with them:
+
+- **The lots.** `lotsDuQuartier(ajoutes)` (`monde/carte.js`) takes the outer ring's blocks no
+  place uses (a place created in the admin keeps its block), orders them by the distance from
+  home's door to the block's middle, cuts each in two lots side by side facing +z, the one nearer
+  home first, and stops at 24 lots. With every block free, the houses fill [4,0], [4,1], [4,-1],
+  [4,2], [1,4], [4,-2], [2,4], [0,4], [4,3], [3,4], [-1,4] and [1,-4]: the east and the south of
+  the ring, the part « Toute la ville » shows. The neighbours are sorted by `rang` (the host's
+  order for equal ranks) and the i-th takes the i-th lot (`placerVoisins`), so rank 0 lives
+  nearest home. A block of the ring without a player keeps its calm houses; a block with one
+  player gives the other half to two trees. The calm blocks are still drawn from the seeded draws
+  in the same order, so the rest of the city never changes with the neighbourhood.
+- **A house** (`monde/voisins.js`): a pavillon 12 % larger than the calm ones, its walls, roof,
+  door, shutters, flowers and garden thing (a table under a parasol, a vegetable patch, a bicycle
+  or a bench) drawn from the player's key alone (FNV-1a, then a seeded sequence), from a palette
+  warmer than the calm houses'. Doors face away from the twin house; a front garden with its path,
+  a gate between two white posts, a low hedge, a mailbox in the door's colour, a lamp by the door,
+  the name on an enamel plate over the door (one small texture per block, drawn only up close),
+  and the player's character on the step, turned a little towards whoever comes.
+- **A place like the others.** Each house is a place under its key: its own tap box (its lot, not
+  the block), a door the person walks to (through the gate, then a step aside on the path so both
+  characters show, turned towards the player), `lieu` on a tap and `arrive` at the door. The walks
+  to and from a house use the streets with a stop in front of each house; every other walk keeps
+  the streets it had. The houses are not counted in the framing of « Toute la ville ». The view's
+  centre now goes 1.5 m past the outer boulevard (it stopped 7 m inside it) so a house on the far
+  side of the ring can sit in the middle of the band the host leaves free.
+- **The names.** In the neighbourhood (the map up to 26 m wide, where faces are drawn) each house
+  has a light marker, a blue house and the name, over the player's head. The two names of a block
+  fly away from each other (left for the left lot, right for the right one), so neither covers the
+  other player, and a name that would leave the screen slides back in while it still covers its
+  tip. Wider than 26 m, the names go and a small house remains on each: 24 names would bury the
+  22 places, and the house still says someone lives there and still opens its sheet.
+- **A new list.** The same list again changes nothing. Otherwise the houses are places at once
+  (taps, markers, walks), and the blocks whose people changed are built again one per image, the
+  old houses kept until the new ones stand. Someone standing at a house that leaves or moves steps
+  back out to the street; a walk to a house that moves follows it, a walk to one that leaves ends
+  in the street. A city sent again without `voisins` keeps the houses it shows.
+- **The cost.** The players at their doors never move, so each is drawn in plain materials and
+  merged with its house: a block of two houses and two people is about eight draws. Measured in
+  headless Chrome on the Mac (`MESURE=1 outils/rendre.mjs`, three runs each, medians), before
+  (main) and with 24 neighbours: « Toute la ville » 736 draws and 2.0 ms an image before, 765 and
+  2.2 ms after (563 000 triangles, 632 000); home in the neighbourhood view, 591 draws and 1.7 ms
+  before, 613 and 1.9 ms after; the auditorium, beside the ring, 216 draws and 1.4 ms before, 253
+  and 1.5 ms after. The map is built in 0.39 s with 24 houses instead of 0.33 s, behind the host's
+  veil. Sending 24 houses to a map on screen took 66 to 101 ms in one image when built at once;
+  one block per image, the longest image is 16 ms and the command itself 1 ms. Building merged
+  characters also showed that `fusionner` lost the vertex colours of a figure already made light
+  (its clothes came out black); it now keeps them.
+
 ## The 3D city
 
 `packages/ville` holds the whole world as code: the kit (rounded boxes, cylinders, materials), the

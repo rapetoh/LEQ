@@ -12,6 +12,7 @@ import { bureau, caisse, fac, kiosque, lieuKit, mairie, marche, salleDesFetes, t
 import {
   auditorium, banque, bibliotheque, cabinet, ecole, gare, musee, quartierCalme, restaurant, stade, studioTv,
 } from './batiments3.js'
+import { JARDIN_MAISON, PORTE_MAISON, PROFONDEUR_MAISON } from './voisins.js'
 
 // The grid: a square of 2·P0, roads of width RL, blocks of width B, RANGS rings of blocks.
 const P0 = 3.4
@@ -77,6 +78,66 @@ export function lotsLibres(ajoutes = []) {
   const pris = new Set([...Object.values(LIEUX), ...ajoutes].map((l) => l.bloc.join(',')))
   const lots = blocs().filter((b) => !pris.has(b.join(',')))
   return lots.sort((p, q) => Math.max(Math.abs(p[0]), Math.abs(p[1])) - Math.max(Math.abs(q[0]), Math.abs(q[1])))
+}
+
+/** At most this many players' houses in a city (« Le quartier », docs/VILLE.md): two per block. */
+export const MAX_VOISINS = 24
+
+/** A block of the outer ring: the calm houses, or the players' houses. */
+export function anneauExterieur([bx, bz]) {
+  return Math.max(Math.abs(bx), Math.abs(bz)) === RANGS
+}
+
+/**
+ * The lots of the players' houses: the outer ring's blocks that no place uses, nearest home first
+ * (the distance from home's door to the block's middle), each cut in two lots side by side whose
+ * houses face +z, the lot nearer home first. Two lots per block, `MAX_VOISINS` lots at most.
+ * Each lot says where its house stands, where its player waits at the door, the path a visitor
+ * walks from the street, where the visitor stops and which way they turn there.
+ */
+export function lotsDuQuartier(ajoutes = []) {
+  const pris = new Set([...Object.values(LIEUX), ...ajoutes].map((l) => l.bloc.join(',')))
+  const chezToi = acces(LIEUX.chez_toi.bloc, LIEUX.chez_toi.face).porte
+  const distance = (x, z) => Math.hypot(x - chezToi.x, z - chezToi.z)
+  const candidats = blocs()
+    .filter((b) => anneauExterieur(b) && !pris.has(b.join(',')))
+    .map(([bx, bz]) => ({ bloc: [bx, bz], d: distance(centre(bx), centre(bz)) }))
+    .sort((p, q) => p.d - q.d || p.bloc[0] - q.bloc[0] || p.bloc[1] - q.bloc[1])
+  const lots = []
+  for (const { bloc } of candidats) {
+    const [bx, bz] = bloc
+    const cx = centre(bx)
+    const cz = centre(bz)
+    const lx = taille(bx)
+    const lz = taille(bz)
+    // The lawn's front edge, the house's front, the door on the side away from the twin house.
+    const bord = cz + lz / 2 - 0.2
+    const facade = bord - JARDIN_MAISON
+    const paire = [-1, 1].map((cote) => {
+      const x = cx + (cote * lx) / 4
+      const porte = x + cote * PORTE_MAISON
+      return {
+        bloc,
+        cote,
+        centre: { x: cx, z: cz },
+        l: lx / 2,
+        p: lz,
+        x,
+        z: facade - PROFONDEUR_MAISON / 2,
+        facade,
+        seuil: { x: porte, z: facade + 0.42 },
+        // Through the gate, then a step aside on the path: the visitor and the player both show.
+        allee: [{ x: porte, z: bord + 0.15 }],
+        porte: { x: porte - 0.35, z: facade + 1.4 },
+        cap: 2.5,
+        rue: { x: porte, z: cz + lz / 2 + RL / 2 },
+      }
+    })
+    paire.sort((p, q) => distance(p.seuil.x, p.seuil.z) - distance(q.seuil.x, q.seuil.z))
+    lots.push(...paire)
+    if (lots.length >= MAX_VOISINS) break
+  }
+  return lots.slice(0, MAX_VOISINS)
 }
 
 /** A place's door on the sidewalk, and the point of the street in front of it. */
@@ -148,7 +209,7 @@ function dallage() {
 /**
  * Builds the city in `scene`. `ajoutes` are the places created from the admin: a block and the
  * settings of `lieuKit`. Answers each place's position, door and street point, and its hit box
- * for taps.
+ * for taps, and the calm blocks of the outer ring by their coordinates (`"bx,bz"`).
  */
 export function construireVille(scene, { ajoutes = [] } = {}) {
   remettreHasard()
@@ -280,10 +341,15 @@ export function construireVille(scene, { ajoutes = [] } = {}) {
   // places stand out, or now and then a garden. The fourth ring is lower: houses and gardens.
   const couleurs = ['#efe8dc', '#ece6de', '#e4e8ee', '#eee4dc', '#e6ebe0']
   const portes = ['#8fa3c4', '#9aa8bf', '#b3a596']
+  // Each block of the outer ring is kept apart by its coordinates: a player's house takes its
+  // place when the neighbourhood is drawn, and the seeded draws stay the same either way.
+  const calmes = new Map()
   for (const [bx, bz] of libres) {
     const cx = centre(bx), cz = centre(bz), lx = taille(bx), lz = taille(bz)
-    if (Math.max(Math.abs(bx), Math.abs(bz)) === RANGS) {
-      scene.add(quartierCalme(cx, cz, lx, lz))
+    if (anneauExterieur([bx, bz])) {
+      const calme = quartierCalme(cx, cz, lx, lz)
+      scene.add(calme)
+      calmes.set(`${bx},${bz}`, calme)
       continue
     }
     if (hasard() < 0.18) {
@@ -326,7 +392,7 @@ export function construireVille(scene, { ajoutes = [] } = {}) {
     const boiteTap = new THREE.Box3(new THREE.Vector3(x - demi, 0, z - demi), new THREE.Vector3(x + demi, l.y, z + demi))
     lieux[cle] = { x, z, y: l.y, porte, rue, boite: boiteTap }
   }
-  return { lieux }
+  return { lieux, calmes }
 }
 
 /** The map's orthographic camera, looking down at 48° from the south-east. */

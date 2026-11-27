@@ -796,8 +796,11 @@ const MURS = ['#f3eadb', '#f1e2d6', '#e9edf0', '#eef0e2', '#f4e6cf']
 const TOITS = ['#c7714d', '#b9694a', '#8f9cb2', '#9aa6ba']
 const VOLETS = ['#9bb7cf', '#a8c49a', '#c9a27e', '#b8c3d6']
 
-/** A one-storey house under a pitched roof: the outer ring's quiet streets. */
-export function pavillon({ L = 2.5, P = 2.6, couleur = MURS[0], toit = TOITS[0], volets = VOLETS[0], porte = '#8fa3c4' } = {}) {
+/**
+ * A one-storey house under a pitched roof: the outer ring's quiet streets. The door is on the left
+ * of the front (`cotePorte` -1) or on the right (1), the window on the other side.
+ */
+export function pavillon({ L = 2.5, P = 2.6, couleur = MURS[0], toit = TOITS[0], volets = VOLETS[0], porte = '#8fa3c4', cotePorte = -1 } = {}) {
   const g = new THREE.Group()
   const H = 2.0
   g.add(a(boite(L, H, P, 0.04, couleur), 0, H / 2, 0))
@@ -805,9 +808,9 @@ export function pavillon({ L = 2.5, P = 2.6, couleur = MURS[0], toit = TOITS[0],
   const t = toitDeuxPans(L, P, 0.95, toit, couleur, 0.14)
   a(t, 0, H, 0)
   g.add(t)
-  g.add(a(boite(0.62, 1.35, 0.08, 0.03, porte), -L / 4, 0.68, P / 2 + 0.02))
+  g.add(a(boite(0.62, 1.35, 0.08, 0.03, porte), (cotePorte * L) / 4, 0.68, P / 2 + 0.02))
   const f = croisee(0.5, 0.6, { volets })
-  a(f, L / 4 + 0.1, 1.15, P / 2 + 0.02)
+  a(f, -cotePorte * (L / 4 + 0.1), 1.15, P / 2 + 0.02)
   g.add(f)
   const cote = croisee(0.5, 0.6, {})
   cote.rotation.y = Math.PI / 2
