@@ -16,7 +16,7 @@ type LigneConfiguration = {
 }
 
 type LigneDrapeau = {
-  cle: 'arene' | 'duels' | 'face_a_face' | 'ville'
+  cle: 'arene' | 'duels' | 'face_a_face' | 'jeux' | 'ville' | 'quartier'
   actif: boolean
 }
 
@@ -27,7 +27,9 @@ export const DRAPEAUX_PAR_DEFAUT: Drapeaux = {
   arene: false,
   duels: false,
   face_a_face: false,
+  jeux: false,
   ville: false,
+  quartier: false,
 }
 
 export const CLE_REQUETE_CONFIGURATION = ['configuration'] as const

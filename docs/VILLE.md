@@ -293,8 +293,10 @@ not a list of invitations. Decided the same day (docs/OPEN-INPUTS.md, « Le quar
   they are never there. Nobody is invented: an empty neighbourhood stays empty.
 - **Their home.** Each player gets a permanent address the day they make their character
   (`profils.adresse`, a number given once, in order): the street is `rues[(adresse - 1) % 12]`
-  (twelve names in `fr.ts`, `ville.quartier.rues`), the number `2 + 2 × floor((adresse - 1) / 12)`.
-  The address is the same for everyone who sees it.
+  (twelve names, `RUES_QUARTIER` in `packages/domaine/src/quartier.ts`, checked by
+  `npm run strings`), the number `2 + 2 × floor((adresse - 1) / 12)`. The address is the same for
+  everyone who sees it, the admin included: the names first lived in the phone's `fr.ts`, and the
+  admin's « Signalements » could not have written the same house the same way.
 - **Their name.** The first name when the person turned on « Publier sous mon prénom et ma photo »
   (`publier_sous_prenom`, the Arena's rule), otherwise the address alone. The photo never shows in
   the city: the character is the face.

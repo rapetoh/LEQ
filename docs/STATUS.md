@@ -2340,6 +2340,24 @@ s'arrêtait pas quand l'écran partait. Corrigé par classe, pas par écran :
 - **Build 62 envoyé** (2026-11-27, 13 h 32, archivé à `9a1351a` depuis une copie de travail
   propre, Organizer) : « Uploaded », `uploadedBuildNumber = 62`. Prochain : 63.
 
+## Le quartier : l'application et l'espace (2026-11-27)
+
+Écrit contre le contrat (`docs/DATA-MODEL.md`, « Le quartier ») ; la migration et la carte 3D
+viennent à part. Rien n'est encore sur un téléphone ni sur Fly.
+
+- **Application.** Les maisons partent dans la commande `carte`, puis seules (`voisins`) quand la
+  liste change ; un toucher sur une maison y mène le personnage et ouvre sa fiche
+  (`FicheVoisin`, dans la feuille commune `FeuilleVille`) : le prénom ou l'adresse, le titre, les
+  scènes gagnées, trois compétences, trois dernières victoires, « Défier » ou « Voir le duel » ; le
+  menu signale (trois motifs, confirmation) ou bloque (confirmation, la maison quitte la carte).
+  Un duel venu d'une maison nomme la personne et part par `defier_joueur`, sans lien ; la revanche
+  aussi quand `mes_duels()` donne `adversaire.id`. Réglages : « Apparaître dans la ville ».
+- **Espace.** Le drapeau « Le quartier » sous La Ville ; la page « Signalements » (à traiter
+  d'abord, marquer traité, suspendre avec le formulaire des Utilisateurs).
+- **Vérifié** : tests mobiles (service, fiche, nouveau duel, écran du duel), tests de l'espace
+  (modèle et page), `npm run strings`. Non vérifié : tout ce qui touche la base hébergée et la
+  carte, jusqu'à la fusion des trois parties.
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites sont levées sur le projet hébergé pour

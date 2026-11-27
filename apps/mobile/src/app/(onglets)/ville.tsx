@@ -1,5 +1,6 @@
 // La Ville (docs/VILLE.md): the toy town in 3D, the person's character walking it. A tap on a
-// place walks there and opens its sheet: its career, its activities, or what opens it. The day's
+// place walks there and opens its sheet: its career, its activities, or what opens it. A tap on a
+// neighbour's house (« Le quartier ») walks there too and opens that player's sheet. The day's
 // case sits at the bottom, the phone beside it. When the 3D page cannot draw, the same places are
 // listed, with the same actions.
 //
@@ -14,32 +15,31 @@ import {
   type ReglagesLieu,
   type Repere,
 } from '@leq/ville/protocole'
+import { useQueryClient } from '@tanstack/react-query'
 import { useFocusEffect, useIsFocused, useRouter } from 'expo-router'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native'
-import Animated, {
-  FadeIn,
-  FadeInDown,
-  FadeOut,
-  SlideInDown,
-  SlideOutDown,
-} from 'react-native-reanimated'
+import Animated, { FadeInDown, FadeOut } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { Avatar } from '@/components/Avatar'
 import { useEspaceBarreOnglets } from '@/components/BarreOnglets'
 import { Bouton } from '@/components/ui/Bouton'
 import { Icone } from '@/components/ui/Icone'
+import { FeuilleVille } from '@/components/ville/FeuilleVille'
 import { FicheLieu, titreDe } from '@/components/ville/FicheLieu'
+import { FicheVoisin } from '@/components/ville/FicheVoisin'
 import { PageVille, type PageVilleRef } from '@/components/ville/PageVille'
 import { Patience } from '@/components/ville/Patience'
 import { useMinuteries } from '@/hooks/useMinuteries'
 import { t } from '@/i18n/fr'
+import { useDrapeaux } from '@/services/configuration'
 import { nombreEntier } from '@/services/nombres'
 import { useAvatarUrl } from '@/services/photo'
 import { useProfil } from '@/services/profil'
 import { usePoints, useSerie } from '@/services/progres'
 import { useMaVille, useMonPersonnage, type MaVille } from '@/services/ville/donnees'
+import { CLE_VOISINS, idDeCleVoisin, useVoisins, voisinsPourCarte } from '@/services/ville/quartier'
 import { APPARENCE_PAR_DEFAUT, lumiereDe, versApparence } from '@/services/ville/scene'
 import { useTheme } from '@/theme/ThemeProvider'
 import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
@@ -85,6 +85,9 @@ export default function Ville() {
   const points = usePoints()
   const photo = useAvatarUrl()
   const minuteries = useMinuteries()
+  const drapeaux = useDrapeaux()
+  const voisinage = useVoisins()
+  const clientRequetes = useQueryClient()
 
   const page = useRef<PageVilleRef>(null)
   const focalise = useIsFocused()
@@ -109,6 +112,17 @@ export default function Ville() {
 
   const envoyer = useCallback((c: Commande) => page.current?.envoyer(c), [])
 
+  // The neighbours' houses, as the map builds them. The city carries the ones of the moment; a
+  // change afterwards (someone hidden, blocked, a refresh) goes alone, so the city is not rebuilt.
+  const voisins = voisinage.voisins
+  const voisinsCarte = useMemo(() => voisinsPourCarte(voisins), [voisins])
+  const voisinsCarteRef = useRef(voisinsCarte)
+  useEffect(() => {
+    voisinsCarteRef.current = voisinsCarte
+  })
+  /** What the page holds of the neighbourhood, null until the city is sent. */
+  const voisinsEnvoyes = useRef<string | null>(null)
+
   // The first visit: the person makes their character before walking the city. Only when the tab
   // is shown: the page is mounted before, while another tab has the screen.
   useEffect(() => {
@@ -127,6 +141,11 @@ export default function Ville() {
   const donnees = ville.data
   const envoyerCarte = useCallback(() => {
     if (!donnees) return
+    const maisons = voisinsCarteRef.current
+    // Standing at a house that is no longer there: the walk starts again from the square.
+    if (idDeCleVoisin(position.current) && !maisons.some((v) => v.cle === position.current)) {
+      position.current = null
+    }
     envoyer({
       type: 'carte',
       reperes: reperesDe(donnees),
@@ -134,7 +153,9 @@ export default function Ville() {
       position: position.current,
       moment: lumiereDe(),
       ajoutes: ajoutesDe(donnees),
+      voisins: maisons,
     })
+    voisinsEnvoyes.current = JSON.stringify(maisons)
     // Built while another tab has the screen: drawn once, then asleep until the tab is shown.
     if (!focaliseRef.current) envoyer({ type: 'pause' })
   }, [donnees, joueur, envoyer])
@@ -142,19 +163,32 @@ export default function Ville() {
     envoyerCarte()
   }, [envoyerCarte])
 
+  // The neighbourhood changed after the city was built: the houses alone are sent again.
+  useEffect(() => {
+    if (!pret || voisinsEnvoyes.current === null) return
+    const signature = JSON.stringify(voisinsCarte)
+    if (signature === voisinsEnvoyes.current) return
+    voisinsEnvoyes.current = signature
+    envoyer({ type: 'voisins', voisins: voisinsCarte })
+  }, [pret, voisinsCarte, envoyer])
+
   // The walking character stays in the band the header and the bottom leave free.
   useEffect(() => {
     if (!pret || couvertBas === 0) return
     envoyer({ type: 'marges', haut: (insets.top + 64) / height, bas: couvertBas / height })
   }, [pret, couvertBas, insets.top, height, envoyer])
 
-  // The map sleeps while a scene or another tab has the screen.
+  // The map sleeps while a scene or another tab has the screen. Back in front, the neighbourhood
+  // is read again: someone may have moved in, hidden their house or answered a duel.
   useFocusEffect(
     useCallback(() => {
       setMonte(true)
       envoyer({ type: 'reprise' })
+      if (clientRequetes.getQueryState(CLE_VOISINS)?.fetchStatus === 'idle') {
+        void clientRequetes.invalidateQueries({ queryKey: CLE_VOISINS })
+      }
       return () => envoyer({ type: 'pause' })
-    }, [envoyer]),
+    }, [envoyer, clientRequetes]),
   )
 
   // Shown and still not drawn after a while: the list of places takes over.
@@ -175,6 +209,7 @@ export default function Ville() {
       }
       if (e.type === 'visible') setVisible(true)
       if (e.type === 'erreur' && !visible) setCarteKo(true)
+      // A place or a neighbour's house: the character walks there and its sheet opens.
       if (e.type === 'lieu') {
         position.current = e.cle
         envoyer({ type: 'aller', lieu: e.cle })
@@ -200,6 +235,9 @@ export default function Ville() {
     return c && c.reputation > 0 ? titreDe(c, accord) : null
   }, [donnees, accord])
   const lieu = donnees?.lieux.find((l) => l.cle === ouvert) ?? null
+  const idVoisin = idDeCleVoisin(ouvert)
+  // A house blocked or hidden while its sheet was open is gone from the list: so is its sheet.
+  const voisin = idVoisin ? (voisins.find((v) => v.id === idVoisin) ?? null) : null
   const affaire = donnees?.affaire_du_jour ?? null
   const telephone = donnees?.lieux.find((l) => l.cle === TELEPHONE)
   const prenom = profil.data?.prenom ?? null
@@ -328,7 +366,7 @@ export default function Ville() {
       </View>
 
       {/* The phone, the view, the day's case. */}
-      {!lieu && donnees ? (
+      {!lieu && !voisin && donnees ? (
         <Animated.View
           entering={FadeInDown.duration(300)}
           exiting={FadeOut.duration(150)}
@@ -390,54 +428,24 @@ export default function Ville() {
         </Animated.View>
       ) : null}
 
-      {/* The sheet of the place the person walked to. */}
+      {/* The sheet of the place the person walked to, or of the house. */}
       {lieu && donnees ? (
-        <>
-          <Pressable
-            style={StyleSheet.absoluteFill}
-            onPress={() => setOuvert(null)}
-            accessibilityRole="button"
-            accessibilityLabel={t('commun.fermer')}
-          >
-            <Animated.View
-              entering={FadeIn.duration(200)}
-              exiting={FadeOut.duration(200)}
-              style={[StyleSheet.absoluteFill, styles.ombre]}
-            />
-          </Pressable>
-          <Animated.View
-            // A ratio, not a damping: Reanimated 4's springs weigh 4 with a stiffness of 900, where
-            // damping(18) bounced the sheet past its place from the bottom of the screen.
-            entering={SlideInDown.springify(450).dampingRatio(0.9)}
-            exiting={SlideOutDown.duration(200)}
-            style={[
-              styles.feuille,
-              {
-                backgroundColor: theme.fond,
-                maxHeight: Math.round(height * 0.72),
-                paddingBottom: espaceBarre,
-              },
-            ]}
-            onLayout={(e) => setCouvertBas(e.nativeEvent.layout.height)}
-          >
-            <View style={[styles.poignee, { backgroundColor: theme.bordure }]} />
-            <Pressable
-              onPress={() => setOuvert(null)}
-              hitSlop={12}
-              accessibilityRole="button"
-              accessibilityLabel={t('commun.fermer')}
-              style={[styles.fermer, { backgroundColor: theme.carteDouce }]}
-            >
-              <Icone sf="xmark" material="close" taille={14} couleur={theme.texte} />
-            </Pressable>
-            <ScrollView
-              contentContainerStyle={styles.feuilleContenu}
-              showsVerticalScrollIndicator={false}
-            >
-              <FicheLieu lieu={lieu} ville={donnees} accord={accord} />
-            </ScrollView>
-          </Animated.View>
-        </>
+        <FeuilleVille
+          onFermer={() => setOuvert(null)}
+          onLayout={(e) => setCouvertBas(e.nativeEvent.layout.height)}
+        >
+          <FicheLieu lieu={lieu} ville={donnees} accord={accord} />
+        </FeuilleVille>
+      ) : voisin && donnees ? (
+        <FicheVoisin
+          // A fresh sheet per house: a message about one never shows on the next.
+          key={voisin.id}
+          voisin={voisin}
+          ville={donnees}
+          duels={drapeaux.data?.duels === true}
+          onFermer={() => setOuvert(null)}
+          onLayout={(e) => setCouvertBas(e.nativeEvent.layout.height)}
+        />
       ) : null}
     </View>
   )
@@ -545,32 +553,4 @@ const styles = StyleSheet.create({
     paddingVertical: 11,
   },
   jouerTexte: { fontFamily: polices.extraBold, fontSize: 15, color: couleurs.blanc },
-  ombre: { backgroundColor: 'rgba(0, 22, 54, 0.18)' },
-  feuille: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
-    paddingTop: espaces.s,
-    ...OMBRE,
-  },
-  poignee: { alignSelf: 'center', width: 40, height: 5, borderRadius: 3, marginBottom: espaces.xs },
-  fermer: {
-    position: 'absolute',
-    top: espaces.m,
-    right: espaces.m,
-    width: 30,
-    height: 30,
-    borderRadius: 15,
-    alignItems: 'center',
-    justifyContent: 'center',
-    zIndex: 2,
-  },
-  feuilleContenu: {
-    paddingHorizontal: espaces.l,
-    paddingTop: espaces.xs,
-    paddingBottom: espaces.m,
-  },
 })

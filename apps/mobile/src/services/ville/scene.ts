@@ -19,6 +19,7 @@ import type {
   Moment as Lumiere,
 } from '@leq/ville/protocole'
 
+import { versApparence } from './apparence'
 import type { PersonnageVu } from './donnees'
 import { VoixScene } from './voix'
 
@@ -34,12 +35,7 @@ export const APPARENCE_PAR_DEFAUT: ApparenceVille = {
   chaussures: '#f4f1ea',
 }
 
-/** A look as the page reads it: the fields left out are absent, never undefined. */
-export function versApparence(a: ApparenceVille): Apparence {
-  return Object.fromEntries(
-    Object.entries(a).filter(([, v]) => v !== undefined),
-  ) as unknown as Apparence
-}
+export { versApparence }
 
 /** The light of the person's own hour (the same cut as the page's `momentDe`). */
 export function lumiereDe(heure = new Date().getHours()): Lumiere {

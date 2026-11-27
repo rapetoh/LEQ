@@ -71,6 +71,10 @@ const MESSAGES_REFUS: Readonly<Record<RefusArene, CleTexte>> = {
   duel_complet: 'arene.refusDuelComplet',
   sujet_requis: 'duel.erreurCreation',
   sujet_ferme: 'arene.refusSujetFerme',
+  duels_eteints: 'arene.refusDuelsEteints',
+  quartier_eteint: 'arene.refusQuartierEteint',
+  joueur_introuvable: 'arene.refusJoueurIntrouvable',
+  duel_en_cours: 'arene.refusDuelEnCours',
 }
 
 /** The sentence to show for a refusal of the database, in the person's words. */

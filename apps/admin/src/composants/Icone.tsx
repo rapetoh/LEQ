@@ -23,6 +23,7 @@ export type NomIcone =
   | 'theses'
   | 'moderation'
   | 'utilisateurs'
+  | 'signalements'
   | 'exports'
   | 'formules'
   | 'abonnements'
@@ -170,6 +171,13 @@ const CHEMINS: Record<NomIcone, React.ReactNode> = {
     <>
       <circle cx="12" cy="8.5" r="3.5" />
       <path d="M5 20c0-3.6 3-6.2 7-6.2s7 2.6 7 6.2" />
+    </>
+  ),
+  // A word raised about someone: a bubble with an exclamation mark.
+  signalements: (
+    <>
+      <path d="M5 4.5h14A1.5 1.5 0 0 1 20.5 6v9a1.5 1.5 0 0 1-1.5 1.5h-8.5L6 20v-3.5H5A1.5 1.5 0 0 1 3.5 15V6A1.5 1.5 0 0 1 5 4.5z" />
+      <path d="M12 8v3.6M12 14.2v.1" />
     </>
   ),
   // A page leaving: a copy of someone's data, asked for and sent.

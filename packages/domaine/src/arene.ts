@@ -166,9 +166,16 @@ export const DuelVueSchema = z.object({
   role: RoleDuelSchema,
   /** The invitation token, given to the inviter only, to share the link again. */
   jeton: z.string().nullable().default(null),
-  /** Null until someone joins. */
+  /**
+   * Null until someone joins. `id` is the other person's profile, when the database gives it: a
+   * rematch of a duel from a house goes straight back to that person.
+   */
   adversaire: z
-    .object({ prenom: z.string().nullable(), avatar: z.string().nullable() })
+    .object({
+      id: UuidSchema.optional(),
+      prenom: z.string().nullable(),
+      avatar: z.string().nullable(),
+    })
     .nullable()
     .default(null),
   moi: CoteDuelSchema,
@@ -272,6 +279,12 @@ export const REFUS_ARENE = [
   'prenom_requis',
   'email_requis',
   'sujet_ferme',
+  // A duel from a house (`defier_joueur`, docs/VILLE.md « Le quartier »): duels or the
+  // neighbourhood switched off, a player no longer in the caller's city, a duel already open.
+  'duels_eteints',
+  'quartier_eteint',
+  'joueur_introuvable',
+  'duel_en_cours',
 ] as const
 export type RefusArene = (typeof REFUS_ARENE)[number]
 

@@ -34,6 +34,7 @@ import {
   suspendreCompte,
 } from '../../services/utilisateurs'
 import styles from '../banques/Banques.module.css'
+import { FormulaireSuspension } from './FormulaireSuspension'
 import offreStyles from './Offre.module.css'
 
 const u = fr.utilisateurs
@@ -318,7 +319,7 @@ export function Utilisateurs() {
           <FormulaireSuspension
             // A fresh form per person: a reason typed for someone else never pre-fills it.
             key={aSuspendre.id}
-            profil={aSuspendre}
+            prenom={aSuspendre.prenom}
             enCours={suspension.isPending}
             onSuspendre={(motif) =>
               // The dialog stays open until the write lands, so a failed suspension keeps the
@@ -456,60 +457,6 @@ function FormulaireOffre({
         <button type="button" className="bouton bouton-discret" onClick={onAnnuler}>
           {fr.commun.annuler}
         </button>
-      </div>
-    </form>
-  )
-}
-
-function FormulaireSuspension({
-  profil,
-  enCours,
-  onSuspendre,
-  onAnnuler,
-}: {
-  profil: Profil
-  enCours: boolean
-  onSuspendre: (motif: string) => void
-  onAnnuler: () => void
-}) {
-  const id = useId()
-  const [motif, setMotif] = useState('')
-  return (
-    <form
-      className={styles.formulaire}
-      style={{ padding: 0 }}
-      noValidate
-      onSubmit={(e) => {
-        e.preventDefault()
-        if (motif.trim() !== '') onSuspendre(motif.trim())
-      }}
-    >
-      <p>{u.suspendreMessage(profil.prenom ?? u.laPersonne)}</p>
-      <div>
-        <label htmlFor={`${id}-motif`} className="etiquette">
-          {u.motif}
-        </label>
-        <textarea
-          id={`${id}-motif`}
-          className="champ"
-          rows={3}
-          value={motif}
-          onChange={(e) => setMotif(e.target.value)}
-        />
-      </div>
-      <div className={styles.piedFormulaire}>
-        <div>
-          <button
-            type="submit"
-            className="bouton bouton-danger"
-            disabled={motif.trim() === '' || enCours}
-          >
-            {u.suspendre}
-          </button>
-          <button type="button" className="bouton bouton-discret" onClick={onAnnuler}>
-            {fr.commun.annuler}
-          </button>
-        </div>
       </div>
     </form>
   )

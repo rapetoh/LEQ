@@ -648,7 +648,8 @@ and `quartier` on.
   cities. Réglages « Apparaître dans la ville ».
 - `adresse integer unique`: given once from the sequence `adresses_seq` when `personnage` is first
   set (trigger `donner_adresse`), backfilled in order of `cree_le` for the characters that exist.
-  Street and number are derived on the phone (`ville.quartier.rues`).
+  Street and number are derived from it by `adresseDe` and the twelve streets of `RUES_QUARTIER`
+  (`packages/domaine/src/quartier.ts`), the same on the phone and in the admin's « Signalements ».
 
 ### drapeaux
 
@@ -685,7 +686,13 @@ scenes won), duel_en_cours uuid | null}]`. `prenom` is null unless the player ha
   checks of `creer_duel` (flag `duels`, not anonymous, not suspended, the subject's length), plus
   the flag `quartier`, a target listed by the caller's `voisins_ville()` rule, and no open duel
   between the two (`duel_en_cours`). Inserts the duel with `invite_id` and `invite_prenom` set,
-  then `notifier_duel(duel, 'defie', auth.uid())`.
+  then `notifier_duel(duel, 'defie', auth.uid())`. Its refusals, as the app reads them
+  (`REFUS_ARENE`): `duels_eteints`, `quartier_eteint`, `joueur_introuvable` (the target is not in
+  the caller's city), `duel_en_cours`, and those of `creer_duel` (`compte_requis`,
+  `compte_suspendu`, `sujet_requis`).
+- `mes_duels()` may give `adversaire.id` (the other side's profile, optional in `DuelVueSchema`):
+  the app then sends a rematch through `defier_joueur` when that person is in the caller's city,
+  instead of a new link.
 - `EVENEMENTS_DUEL` gains `defie`: the push goes to the opponent, « {prénom} te défie », and opens
   the duel.
 

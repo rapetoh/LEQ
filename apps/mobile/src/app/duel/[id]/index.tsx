@@ -24,6 +24,7 @@ import { lecteur, urlSignee } from '@/services/lecture'
 import { urlAvatar } from '@/services/photo'
 import { useProfil } from '@/services/profil'
 import { compter } from '@/services/usage'
+import { defierJoueur, libelleVoisin, useVoisins } from '@/services/ville/quartier'
 import { useTheme } from '@/theme/ThemeProvider'
 import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
 
@@ -31,7 +32,8 @@ import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
 // have spoken and, once the duel is closed, their take to hear. Under them, what happens now:
 // an invitation to send, a take to record, a wait, or the verdict. The duel is private and the
 // verdict is rendered by the analysis on Rebecca's grid; while her grid is not in place the
-// screen says so and puts the two takes' measures side by side.
+// screen says so and puts the two takes' measures side by side. A duel from a neighbour's house
+// (« Le quartier ») has its opponent from the start: no link to send, each side answers here.
 
 // Where the public pages live. Phase 9 points EXPO_PUBLIC_LIEN_DUEL at the real domain.
 const BASE_LIEN = process.env.EXPO_PUBLIC_LIEN_DUEL ?? 'https://leq-serveur.fly.dev'
@@ -49,6 +51,7 @@ export default function EcranDuel() {
   const clientRequetes = useQueryClient()
   const duels = useMesDuels()
   const profil = useProfil()
+  const { voisins } = useVoisins()
   const [ecoute, setEcoute] = useState<Ecoute>(null)
   const [message, setMessage] = useState<string | null>(null)
   const [revanche, setRevanche] = useState(false)
@@ -61,7 +64,15 @@ export default function EcranDuel() {
     return <EcranErreur message={t('arene.refusInconnu')} reessayer={() => void duels.refetch()} />
   }
 
-  const nom = nomAdversaire(duel)
+  // A neighbour who shows no first name is named by their house, as on the map.
+  const voisin =
+    voisins.find(
+      (v) =>
+        (duel.adversaire?.id !== undefined && v.id === duel.adversaire.id) ||
+        v.duel_en_cours === duel.id,
+    ) ?? null
+  const nom =
+    duel.adversaire?.prenom?.trim() || (voisin ? libelleVoisin(voisin) : nomAdversaire(duel))
   const issue = issueDuel(duel)
   const lien = duel.jeton ? lienInvitationDuel(BASE_LIEN, duel.jeton) : null
 
@@ -102,10 +113,16 @@ export default function EcranDuel() {
   const relancer = async () => {
     setRevanche(true)
     try {
-      const nouveau = await creerDuel(duel.sujet)
+      // The other side lives in the person's city: the rematch goes straight to them, without a
+      // link. Otherwise it is a new invitation to send.
+      const autre = duel.adversaire?.id
+      const nouveau =
+        autre && voisins.some((v) => v.id === autre)
+          ? await defierJoueur(autre, duel.sujet, clientRequetes)
+          : (await creerDuel(duel.sujet)).id
       compter('duel_cree')
       invaliderArene(clientRequetes)
-      if (devant()) router.replace(`/duel/${nouveau.id}`)
+      if (devant()) router.replace(`/duel/${nouveau}`)
     } catch (erreur) {
       setMessage(messageRefus(erreur))
       setRevanche(false)
