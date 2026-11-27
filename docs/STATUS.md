@@ -2308,7 +2308,11 @@ s'arrêtait pas quand l'écran partait. Corrigé par classe, pas par écran :
   moment de son lancement et échouent sur l'ancien code), 341 tests serveur. Sur le simulateur :
   quitter « Parle-moi de toi » pendant la préparation n'ouvre plus rien (aucun journal de garde,
   aucune activité audio) ; jouée jusqu'au bout avec une voix française, la scène ouvre le micro,
-  reconnaît les mots, juge, affiche le résultat et le retour écrit.
+  reconnaît les mots, juge, affiche le résultat et le retour écrit. Serveur v87. `leq://diagnostic`
+  avant l'archive : chaîne d'enregistrement, audio du face-à-face et micro du jeu ouverts par la
+  garde.
+- **Build 62 envoyé** (2026-11-27, 13 h 32, archivé à `9a1351a` depuis une copie de travail
+  propre, Organizer) : « Uploaded », `uploadedBuildNumber = 62`. Prochain : 63.
 
 ## Next
 
