@@ -12,6 +12,7 @@ import { chiffreRomain } from '@/services/rythme'
 import { useBarreEtatClaire } from '@/components/BarreEtat'
 import { useTheme } from '@/theme/ThemeProvider'
 import { espaces, typographie } from '@/theme/tokens'
+import { allerAOnglet } from '@/services/onglets'
 
 // H3 · L'acte traversé. Replaces H2 when the last défi of an act is validated: the act
 // turns gold, Bulle celebrates, the next land shows itself. Sober, adult. The act's own
@@ -103,20 +104,20 @@ export default function ActeTraverse() {
               acte: chiffreRomain(suivant.numero),
               titre: suivant.titre,
             })}
-            onPress={() => router.replace('/(onglets)/defis')}
+            onPress={() => allerAOnglet('defis')}
           />
         ) : (
           <Bouton
             variante="or"
             libelle={t('defi.resultat.carte')}
-            onPress={() => router.replace('/(onglets)/defis')}
+            onPress={() => allerAOnglet('defis')}
           />
         )}
         <Bouton
           libelle={t('defi.acteTraverse.plusTard')}
           variante="texte"
           surFondSombre
-          onPress={() => router.replace('/(onglets)/aujourdhui')}
+          onPress={() => allerAOnglet('aujourdhui')}
         />
       </View>
     </View>

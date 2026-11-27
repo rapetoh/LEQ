@@ -16,7 +16,7 @@ import {
   verdictTri,
   type EtapeDe,
 } from '@leq/domaine'
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   Pressable,
   ScrollView,
@@ -25,6 +25,7 @@ import {
   useWindowDimensions,
   View,
   type TextStyle,
+  type ViewStyle,
 } from 'react-native'
 import Animated, {
   FadeIn,
@@ -39,7 +40,7 @@ import Animated, {
 
 import { Bouton } from '@/components/ui/Bouton'
 import { useMinuteries } from '@/hooks/useMinuteries'
-import { t, tNombre } from '@/i18n/fr'
+import { t, tNombre, type CleTexte } from '@/i18n/fr'
 import { nombreEntier } from '@/services/nombres'
 import { vibrerErreur, vibrerLeger, vibrerSucces } from '@/services/vibrations'
 import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
@@ -47,7 +48,6 @@ import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
 import {
   Feuille,
   Jauge,
-  LigneResultat,
   melanger,
   Objectif,
   Objectifs,
@@ -188,40 +188,60 @@ export function EtapeCouper({ etape, ctx, surFin }: PropsEtape<'couper'>) {
               : t('ville.couper.aCouper', { n: aCouper })}
           </Texte>
         ) : null}
-        <Animated.View key={passage} entering={FadeInDown.duration(220)} style={styles.passage}>
-          {/* Each piece is its own tinted span, with a gap of plain space around it: the person
-              sees what one tap removes before tapping (Rebecca, 2026-11-13: « je ne sais pas si
-              ça barre la phrase ou la moitié de la phrase »). */}
-          <Text style={styles.passageTexte}>
-            {p.segments.map((seg, k) => {
-              const etat = etatDe(seg.superflu, mesRetires.includes(k))
-              return (
-                <Fragment key={k}>
-                  <Text
-                    testID={`segment-${k}`}
-                    onPress={() => basculer(k)}
-                    suppressHighlighting
-                    accessibilityRole="button"
-                    accessibilityState={{ selected: etat !== 'libre' && etat !== 'garde' }}
-                    style={[
-                      STYLE_SEGMENT[etat],
-                      // One piece in two takes a lighter tint: where a piece ends shows at a glance.
-                      etat === 'libre' && k % 2 === 1 ? styles.segmentImpair : null,
-                    ]}
-                  >
-                    {seg.texte}
+        {/* One card per piece, in the order of the speech: the person sees what one tap cuts
+            before tapping, and the whole card is the target (Rebecca, 2026-11-13: « je ne sais
+            pas si ça barre la phrase ou la moitié de la phrase »; Roch, 2026-11-27: two shades
+            inside one paragraph did not read as buttons). While the person cuts, the pieces sit
+            side by side and wrap like the text, so the message still reads as one; at the reveal
+            they stand one per line, each saying what it was and why a piece could go. */}
+        <Animated.View
+          key={`${passage}-${revele ? 'revele' : 'coupe'}`}
+          entering={FadeInDown.duration(220)}
+          style={revele ? styles.morceaux : styles.morceauxFlux}
+        >
+          {p.segments.map((seg, k) => {
+            const etat = etatDe(seg.superflu, mesRetires.includes(k))
+            const verdict = VERDICT_SEGMENT[etat]
+            // « À garder » says it all for a needed piece; a piece to cut says why it could go.
+            const raison =
+              etat === 'bienRetire' || etat === 'oublie' ? (seg.pourquoi ?? null) : null
+            return (
+              <Pressable
+                key={k}
+                testID={`segment-${k}`}
+                onPress={() => basculer(k)}
+                disabled={revele}
+                accessibilityRole="button"
+                accessibilityState={{ selected: mesRetires.includes(k), disabled: revele }}
+                accessibilityLabel={verdict ? `${seg.texte}, ${t(verdict.libelle)}` : seg.texte}
+                style={({ pressed }) => [
+                  styles.morceau,
+                  revele ? null : styles.morceauFlux,
+                  STYLE_MORCEAU[etat],
+                  pressed && !revele ? styles.morceauPresse : null,
+                ]}
+              >
+                <Text
+                  style={[
+                    styles.morceauTexte,
+                    revele ? styles.morceauTexteLigne : null,
+                    STYLE_MORCEAU_TEXTE[etat],
+                  ]}
+                >
+                  {seg.texte}
+                </Text>
+                {verdict ? (
+                  <Text style={[styles.morceauVerdict, { color: verdict.couleur }]}>
+                    {t(verdict.libelle)}
                   </Text>
-                  {k < p.segments.length - 1 ? '  ' : null}
-                </Fragment>
-              )
-            })}
-          </Text>
+                ) : null}
+                {raison ? <Text style={styles.morceauRaison}>{raison}</Text> : null}
+              </Pressable>
+            )
+          })}
         </Animated.View>
         {revele ? (
-          <Animated.View entering={FadeIn.duration(240)} style={styles.reveal}>
-            {lignesCouper([p], [mesRetires]).map((l, i) => (
-              <LigneResultat key={i} ligne={l} />
-            ))}
+          <Animated.View entering={FadeIn.duration(240)}>
             <Text style={styles.explication}>{p.explication}</Text>
           </Animated.View>
         ) : null}
@@ -808,39 +828,74 @@ export function EtapeTri({ etape, ctx, surFin }: PropsEtape<'tri'>) {
   )
 }
 
-/** A piece of a passage to cut, by its state: tinted while it can be tapped, then read. */
-const STYLE_SEGMENT = StyleSheet.create<Record<EtatSegment, TextStyle>>({
-  libre: { color: couleurs.blanc, backgroundColor: 'rgba(255, 255, 255, 0.1)' },
-  retire: {
-    color: couleurs.encre2,
-    backgroundColor: 'rgba(255, 255, 255, 0.04)',
-    textDecorationLine: 'line-through',
-  },
-  bienRetire: { color: couleurs.vertSurNuit, textDecorationLine: 'line-through' },
-  oublie: { color: couleurs.bleuNuit, backgroundColor: couleurs.orangeSurNuit },
-  malRetire: {
-    color: couleurs.roseSurNuit,
-    backgroundColor: 'rgba(255, 138, 158, 0.14)',
-    textDecorationLine: 'line-through',
-  },
-  garde: { color: couleurs.blanc },
+/** A piece of a passage to cut, by its state: a card to tap, then the card read. */
+const STYLE_MORCEAU = StyleSheet.create<Record<EtatSegment, ViewStyle>>({
+  libre: {},
+  retire: { borderColor: couleurs.voile, backgroundColor: 'transparent' },
+  bienRetire: { borderColor: couleurs.vertSurNuit, backgroundColor: couleurs.vertSurNuitFond },
+  oublie: { borderColor: couleurs.orangeSurNuit, backgroundColor: couleurs.orangeSurNuitFond },
+  malRetire: { borderColor: couleurs.roseSurNuit, backgroundColor: couleurs.roseSurNuitFond },
+  garde: { borderColor: 'transparent' },
 })
 
+const STYLE_MORCEAU_TEXTE = StyleSheet.create<Record<EtatSegment, TextStyle>>({
+  libre: {},
+  retire: { color: couleurs.encre2, textDecorationLine: 'line-through' },
+  bienRetire: { textDecorationLine: 'line-through' },
+  oublie: {},
+  malRetire: { textDecorationLine: 'line-through' },
+  garde: { color: couleurs.encre3 },
+})
+
+/** What a card says at the reveal, when it mattered. */
+const VERDICT_SEGMENT: Record<EtatSegment, { libelle: CleTexte; couleur: string } | null> = {
+  libre: null,
+  retire: null,
+  bienRetire: { libelle: 'ville.couper.bienCoupe', couleur: couleurs.vertSurNuit },
+  oublie: { libelle: 'ville.couper.oublie', couleur: couleurs.orangeSurNuit },
+  malRetire: { libelle: 'ville.couper.malCoupe', couleur: couleurs.roseSurNuit },
+  garde: null,
+}
+
 const styles = StyleSheet.create({
-  segmentImpair: { backgroundColor: 'rgba(120, 170, 255, 0.3)' },
   defile: { gap: espaces.s, paddingBottom: espaces.s },
   ligneHaut: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  passage: {
-    borderRadius: rayons.l,
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
-    padding: espaces.m,
-  },
   passageTexte: {
     fontFamily: polices.semiBold,
     fontSize: 18,
     lineHeight: 30,
     color: couleurs.blanc,
   },
+  morceaux: { gap: espaces.xs },
+  morceauxFlux: { flexDirection: 'row', flexWrap: 'wrap', gap: espaces.xs },
+  morceau: {
+    minHeight: 48,
+    justifyContent: 'center',
+    gap: 6,
+    borderRadius: rayons.l,
+    borderWidth: 1.5,
+    borderColor: couleurs.voileFort,
+    backgroundColor: couleurs.voileClair,
+    paddingHorizontal: 14,
+    paddingVertical: 11,
+  },
+  morceauFlux: {
+    maxWidth: '100%',
+    minHeight: 44,
+    borderRadius: rayons.m,
+    paddingHorizontal: 12,
+    paddingVertical: 9,
+  },
+  morceauPresse: { backgroundColor: couleurs.voile },
+  morceauTexte: {
+    fontFamily: polices.semiBold,
+    fontSize: 16.5,
+    lineHeight: 23,
+    color: couleurs.blanc,
+  },
+  morceauTexteLigne: { alignSelf: 'stretch' },
+  morceauVerdict: { fontFamily: polices.extraBold, fontSize: 13, letterSpacing: 0.3 },
+  morceauRaison: { ...typographie.petit, fontSize: 14, lineHeight: 20, color: couleurs.encre3 },
   reveal: { gap: 6 },
   explication: { ...typographie.petit, fontSize: 14, lineHeight: 20, color: couleurs.encre3 },
   tropTard: { fontFamily: polices.extraBold, fontSize: 14, color: couleurs.orangeSurNuit },

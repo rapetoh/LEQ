@@ -28,7 +28,14 @@ jest.mock('@/services/enDirect/sons', () => ({
     async fermer() {}
   },
 }))
-jest.mock('@/services/micro', () => ({ demanderMicro: jest.fn() }))
+jest.mock('@/services/micro', () => {
+  const demanderMicro = jest.fn()
+  return {
+    demanderMicro,
+    // The step asks its permissions when the person starts it (services/micro.ts).
+    autoriserEcoute: async () => ((await demanderMicro()) === 'accorde' ? null : 'micro'),
+  }
+})
 jest.mock('@/services/ville/voix', () => ({ prechargerLigne: jest.fn() }))
 jest.mock('@/services/ville/donnees', () => ({ jugerPhrase: jest.fn() }))
 jest.mock('@/services/ville/seance', () => ({
@@ -122,8 +129,10 @@ describe('a spoken step left halfway never reaches the microphone', () => {
 
   it('opens it when the preparation runs out with the step on screen', async () => {
     await commencer()
-    await act(() => jest.advanceTimersByTimeAsync(20_000))
+    // The permission is asked when the person starts, before the fifteen seconds.
     expect(demanderMicro).toHaveBeenCalledTimes(1)
+    expect(mockJournal.creees).toBe(0)
+    await act(() => jest.advanceTimersByTimeAsync(20_000))
     expect(mockJournal.ouvertes).toBe(1)
     expect(mockJournal.demarrees).toBe(1)
   })
@@ -133,7 +142,8 @@ describe('a spoken step left halfway never reaches the microphone', () => {
     await act(() => jest.advanceTimersByTimeAsync(5_000))
     await ecran.unmount()
     await act(() => jest.advanceTimersByTimeAsync(60_000))
-    expect(demanderMicro).not.toHaveBeenCalled()
+    // Asked once, at the start; the countdown that would open the microphone died.
+    expect(demanderMicro).toHaveBeenCalledTimes(1)
     expect(mockJournal.creees).toBe(0)
   })
 

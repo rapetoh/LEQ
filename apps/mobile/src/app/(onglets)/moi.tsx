@@ -20,6 +20,7 @@ import { ilYA } from '@/services/rythme'
 import { useSession } from '@/services/supabase'
 import { useTheme } from '@/theme/ThemeProvider'
 import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
+import { allerAOnglet } from '@/services/onglets'
 
 // G1 · Moi, as the mockup lays it out: the person first (who they are, how they speak), the
 // three numbers replayed from the ledgers (ADR-009), then the doors. The card at the top opens
@@ -197,7 +198,7 @@ export default function Moi() {
             <Pressable
               accessibilityRole="button"
               onPress={() =>
-                ville ? router.push('/accueil/micro') : router.replace('/(onglets)/aujourdhui')
+                ville ? router.push('/accueil/micro') : allerAOnglet('aujourdhui')
               }
               hitSlop={8}
             >

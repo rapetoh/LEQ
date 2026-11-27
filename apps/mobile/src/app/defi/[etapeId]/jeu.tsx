@@ -25,6 +25,7 @@ import { vibrerSucces } from '@/services/vibrations'
 import { FondSombre } from '@/theme/FondSombre'
 import { useTheme } from '@/theme/ThemeProvider'
 import { couleurs, espaces, polices } from '@/theme/tokens'
+import { allerAOnglet } from '@/services/onglets'
 
 // A game played by tapping, from the first word to the result. The result is computed here and
 // shown at once; the game is sent as an attempt and the step moves when the server, scoring the
@@ -74,7 +75,7 @@ export default function PartieJeu() {
           setFin(null)
           setManche((m) => m + 1)
         }}
-        onContinuer={() => router.replace('/(onglets)/aujourdhui')}
+        onContinuer={() => allerAOnglet('aujourdhui')}
       />
     )
   }

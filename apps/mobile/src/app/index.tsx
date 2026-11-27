@@ -10,5 +10,7 @@ const ECRAN_INITIAL = __DEV__ ? (process.env.EXPO_PUBLIC_ECRAN_INITIAL ?? null) 
 export default function Index() {
   const { accueilTermine } = useDemarrage()
   if (ECRAN_INITIAL) return <Redirect href={ECRAN_INITIAL} />
+  // The app's first screen becomes the tabs: there is no copy of them yet to go back to.
+  // eslint-disable-next-line no-restricted-syntax
   return <Redirect href={accueilTermine ? '/(onglets)/aujourdhui' : '/accueil/bienvenue'} />
 }

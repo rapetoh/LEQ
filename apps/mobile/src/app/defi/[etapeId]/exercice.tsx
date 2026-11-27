@@ -15,6 +15,7 @@ import { t } from '@/i18n/fr'
 import { chargerExerciceParId } from '@/services/parcours'
 import { useTheme } from '@/theme/ThemeProvider'
 import { espaces, typographie } from '@/theme/tokens'
+import { allerAOnglet } from '@/services/onglets'
 
 // The short exercise of X5: a timed practice, out loud, with Bulle beside it and nothing
 // recorded. It does not count as a step and is not analysed (docs/OPEN-INPUTS.md asks
@@ -64,7 +65,8 @@ export default function Exercice() {
     )
   }
   const ex = exercice.data
-  const revenir = () => router.replace(etapeId ? `/defi/${etapeId}` : '/(onglets)/aujourdhui')
+  const revenir = () =>
+    etapeId ? router.replace(`/defi/${etapeId}`) : allerAOnglet('aujourdhui')
 
   return (
     <ScrollView

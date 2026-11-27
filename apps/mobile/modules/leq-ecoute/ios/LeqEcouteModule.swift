@@ -28,6 +28,15 @@ public class LeqEcouteModule: Module {
       return etat
     }
 
+    /// Asks ahead what `demarrer` needs, so a spoken step asks its permissions when the person
+    /// starts it, never after its preparation: nothing more when iOS 26 recognises French on the
+    /// device, the speech permission otherwise. True when listening can start.
+    AsyncFunction("autoriser") { () async -> Bool in
+      if #available(iOS 26.0, *), await SessionEcoute.francaisDisponible() { return true }
+      guard SessionAncienne.possible() else { return false }
+      return await SessionAncienne.autoriser()
+    }
+
     /// Opens a session for audio at `frequence` Hz, mono. `motsCles` are words the game expects
     /// (a word to place, the words of a text to read): the recogniser leans towards them.
     AsyncFunction("demarrer") { (frequence: Double, motsCles: [String]) async throws in

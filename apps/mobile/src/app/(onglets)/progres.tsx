@@ -44,6 +44,7 @@ import { ilYA } from '@/services/rythme'
 import { useMaVille } from '@/services/ville/donnees'
 import { useTheme } from '@/theme/ThemeProvider'
 import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
+import { allerAOnglet } from '@/services/onglets'
 
 // D1 · Progrès. One fact in one place, in the order a person reads their progress: the streak and
 // the week on the hero, the month in three numbers, the skills La Ville makes grow, the latest
@@ -602,7 +603,7 @@ function PremierJour() {
         libelle={t(ville ? 'progres.vide.actionVille' : 'progres.vide.action')}
         style={styles.action}
         onPress={() =>
-          ville ? router.navigate('/(onglets)/ville') : router.push('/accueil/micro')
+          ville ? allerAOnglet('ville') : router.push('/accueil/micro')
         }
       />
     </ScrollView>

@@ -42,6 +42,7 @@ import { fermeLActe } from '@/services/rythme'
 import { compter } from '@/services/usage'
 import { useTheme } from '@/theme/ThemeProvider'
 import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
+import { allerAOnglet, allerVers, type Destination } from '@/services/onglets'
 
 // B5 · Le retour (B5b with the flags off): Bulle answers "d'après l'analyse", never as
 // Rebecca. Counts, never a note on the voice. Bulle and her speech card at the top (the outcome,
@@ -110,10 +111,10 @@ function ContenuRetour({ retour }: { retour: DonneesRetour }) {
       await publierPrise(retour.id)
       compter('arene_prise_publiee', { contexte: retour.type })
       invaliderArene(clientRequetes)
-      if (devant())
-        router.replace(
-          retour.type === 'duel' && retour.duel_id ? `/duel/${retour.duel_id}` : '/(onglets)/arene',
-        )
+      if (devant()) {
+        if (retour.type === 'duel' && retour.duel_id) router.replace(`/duel/${retour.duel_id}`)
+        else allerAOnglet('arene')
+      }
     } catch (erreur) {
       setPublication({ enCours: false, erreur: messageRefus(erreur) })
     }
@@ -217,7 +218,7 @@ function ContenuRetour({ retour }: { retour: DonneesRetour }) {
     corps = t(redaction ? 'retour.grilleAttend' : 'defi.resultat.grilleAttend')
   }
 
-  const actions: { libelle: string; cible: string; variante?: 'secondaire' | 'texte' }[] = []
+  const actions: { libelle: string; cible: Destination; variante?: 'secondaire' | 'texte' }[] = []
   if (publique) {
     // The buttons below are the publish gesture, not a route.
   } else if (resultat === 'etape_validee' && etape) {
@@ -230,16 +231,16 @@ function ContenuRetour({ retour }: { retour: DonneesRetour }) {
       })
       actions.push({
         libelle: t('defi.resultat.carte'),
-        cible: '/(onglets)/defis',
+        cible: { onglet: 'defis' },
         variante: 'texte',
       })
     } else {
-      actions.push({ libelle: t('defi.resultat.carte'), cible: '/(onglets)/defis' })
+      actions.push({ libelle: t('defi.resultat.carte'), cible: { onglet: 'defis' } })
     }
     if (!suivante || fermeLActe(retour)) {
       actions.push({
         libelle: t('defi.versAujourdhui'),
-        cible: '/(onglets)/aujourdhui',
+        cible: { onglet: 'aujourdhui' },
         variante: 'texte',
       })
     }
@@ -254,15 +255,15 @@ function ContenuRetour({ retour }: { retour: DonneesRetour }) {
     }
     actions.push({
       libelle: t('defi.versAujourdhui'),
-      cible: '/(onglets)/aujourdhui',
+      cible: { onglet: 'aujourdhui' },
       variante: 'texte',
     })
   } else {
-    actions.push({ libelle: t('defi.versAujourdhui'), cible: '/(onglets)/aujourdhui' })
+    actions.push({ libelle: t('defi.versAujourdhui'), cible: { onglet: 'aujourdhui' } })
     if (!ville) {
       actions.push({
         libelle: t('defi.resultat.carte'),
-        cible: '/(onglets)/defis',
+        cible: { onglet: 'defis' },
         variante: 'texte',
       })
     }
@@ -547,7 +548,7 @@ function ContenuRetour({ retour }: { retour: DonneesRetour }) {
               <Bouton
                 libelle={t('retour.garderPourMoi')}
                 variante="blanc"
-                onPress={() => router.replace('/(onglets)/arene')}
+                onPress={() => allerAOnglet('arene')}
               />
             ) : null}
           </>
@@ -557,7 +558,7 @@ function ContenuRetour({ retour }: { retour: DonneesRetour }) {
               key={action.libelle}
               libelle={action.libelle}
               variante={action.variante ?? 'principal'}
-              onPress={() => router.replace(action.cible)}
+              onPress={() => allerVers(action.cible, 'replace')}
             />
           ))
         )}
@@ -723,7 +724,6 @@ function Vide({
   action?: { libelle: string; onPress: () => void }
 }) {
   const theme = useTheme()
-  const router = useRouter()
   const insets = useSafeAreaInsets()
   return (
     <View
@@ -746,7 +746,7 @@ function Vide({
         <Bouton
           libelle={t('defi.versAujourdhui')}
           variante={action ? 'texte' : 'principal'}
-          onPress={() => router.replace('/(onglets)/aujourdhui')}
+          onPress={() => allerAOnglet('aujourdhui')}
         />
       </View>
     </View>

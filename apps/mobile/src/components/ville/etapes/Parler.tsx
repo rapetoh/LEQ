@@ -29,6 +29,7 @@ import { jugerPhrase } from '@/services/ville/donnees'
 import type { BilanSeance, Seance } from '@/services/ville/seance'
 import { vibrerErreur, vibrerLeger, vibrerSucces } from '@/services/vibrations'
 import { couleurs, espaces, polices, rayons } from '@/theme/tokens'
+import { autoriserEcoute } from '@/services/micro'
 
 import {
   AttenteReseau,
@@ -465,6 +466,8 @@ export function EtapeImproviser({ etape, index, ctx, surFin, surEchec }: PropsEt
     ticRef.current = tic
   })
 
+  /** A tap on « Je commence » is taken once, until the step is back on its brief. */
+  const demarre = useRef(false)
   const parler = async () => {
     setPhase('direct')
     const s = await lancer({
@@ -500,10 +503,23 @@ export function EtapeImproviser({ etape, index, ctx, surFin, surEchec }: PropsEt
           : {}),
       },
     })
-    if (!s) setPhase('brief')
+    if (!s) {
+      demarre.current = false
+      setPhase('brief')
+    }
   }
 
-  const commencer = () => {
+  const commencer = async () => {
+    if (demarre.current) return
+    demarre.current = true
+    // The permissions first: their sheets come now, not when the preparation is over.
+    const manque = await autoriserEcoute()
+    if (!minuteries.vivant()) return
+    if (manque) {
+      demarre.current = false
+      surEchec(manque)
+      return
+    }
     if (etape.preparation_s <= 3) {
       void parler()
       return
@@ -549,7 +565,7 @@ export function EtapeImproviser({ etape, index, ctx, surFin, surEchec }: PropsEt
             </View>
           </View>
         ) : null}
-        <Bouton libelle={t('ville.scene.jeCommence')} onPress={commencer} relief />
+        <Bouton libelle={t('ville.scene.jeCommence')} onPress={() => void commencer()} relief />
       </Feuille>
     )
   }

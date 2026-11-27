@@ -1,5 +1,5 @@
 import { ordreAuHasard, type EtapeDe, type Rang } from '@leq/domaine'
-import { act, fireEvent, render } from '@testing-library/react-native'
+import { act, fireEvent, within, render } from '@testing-library/react-native'
 
 import type { ContexteScene, ResultatEtape } from '@/components/ville/etapes/commun'
 import { EtapeCouper, EtapeReflexe, lignesCouper } from '@/components/ville/etapes/Jeux'
@@ -73,7 +73,7 @@ const miel: EtapeDe<'couper'> = {
 }
 
 describe('Va à l’essentiel', () => {
-  it('draws each piece as its own span, tinted, so a tap shows what it strikes', async () => {
+  it('draws each piece as its own card, so a tap shows what it cuts', async () => {
     const ecran = await rendre(
       <EtapeCouper
         etape={miel}
@@ -85,20 +85,55 @@ describe('Va à l’essentiel', () => {
     )
     for (let k = 0; k < 6; k += 1) {
       const morceau = ecran.getByTestId(`segment-${k}`)
-      expect(morceau.props.children).toBe(miel.passages[0]!.segments[k]!.texte)
-      expect([morceau.props.style].flat()).toContainEqual(
-        expect.objectContaining({ backgroundColor: expect.any(String) }),
-      )
+      expect(morceau.props.accessibilityRole).toBe('button')
+      expect(within(morceau).getByText(miel.passages[0]!.segments[k]!.texte)).toBeTruthy()
     }
     // Facile says how many pieces there are to find.
     expect(ecran.getByText(t('ville.couper.aCouper', { n: 2 }))).toBeTruthy()
     await fireEvent.press(ecran.getByTestId('segment-1'))
-    expect([ecran.getByTestId('segment-1').props.style].flat()).toContainEqual(
-      expect.objectContaining({ textDecorationLine: 'line-through' }),
+    const barre = (k: number) =>
+      [
+        within(ecran.getByTestId(`segment-${k}`)).getByText(miel.passages[0]!.segments[k]!.texte)
+          .props.style,
+      ]
+        .flat(3)
+        .some(
+          (st: { textDecorationLine?: string } | null) => st?.textDecorationLine === 'line-through',
+        )
+    expect(barre(1)).toBe(true)
+    expect(barre(2)).toBe(false)
+    expect(ecran.getByTestId('segment-1').props.accessibilityState).toMatchObject({
+      selected: true,
+    })
+  })
+
+  it('says on each card what it was, and why a piece could go', async () => {
+    const ecran = await rendre(
+      <EtapeCouper
+        etape={miel}
+        index={0}
+        ctx={contexte(1)}
+        surFin={jest.fn()}
+        surEchec={jest.fn()}
+      />,
     )
-    expect([ecran.getByTestId('segment-2').props.style].flat()).not.toContainEqual(
-      expect.objectContaining({ textDecorationLine: 'line-through' }),
-    )
+    const segments = miel.passages[0]!.segments
+    const superflus = segments.flatMap((s, k) => (s.superflu ? [k] : []))
+    const utile = segments.findIndex((s) => !s.superflu)
+    // One piece to cut found, one forgotten, one needed piece cut by mistake.
+    await fireEvent.press(ecran.getByTestId(`segment-${superflus[0]}`))
+    await fireEvent.press(ecran.getByTestId(`segment-${utile}`))
+    await fireEvent.press(ecran.getByText(t('ville.scene.valider')))
+    const carte = (k: number) => within(ecran.getByTestId(`segment-${k}`))
+    expect(carte(superflus[0]!).getByText(t('ville.couper.bienCoupe'))).toBeTruthy()
+    expect(carte(superflus[0]!).getByText(segments[superflus[0]!]!.pourquoi!)).toBeTruthy()
+    expect(carte(superflus[1]!).getByText(t('ville.couper.oublie'))).toBeTruthy()
+    expect(carte(superflus[1]!).getByText(segments[superflus[1]!]!.pourquoi!)).toBeTruthy()
+    expect(carte(utile).getByText(t('ville.couper.malCoupe'))).toBeTruthy()
+    // Said once: the label, not a sentence repeating it.
+    expect(carte(utile).queryByText(t('ville.couper.aGarder'))).toBeNull()
+    // The reason is said once, on its card.
+    expect(ecran.getAllByText(segments[superflus[0]!]!.pourquoi!)).toHaveLength(1)
   })
 
   it('does not count the pieces for the person at Expert', async () => {
@@ -124,7 +159,7 @@ describe('Va à l’essentiel', () => {
     await fireEvent.press(ecran.getByText(t('ville.scene.valider')))
     expect(ecran.getByText('Trois mots pour rien avant ton miel.')).toBeTruthy()
     expect(ecran.getByText('« Je pense » fait douter de ton miel.')).toBeTruthy()
-    expect(ecran.getByText(t('ville.couper.aGarder'))).toBeTruthy()
+    expect(ecran.getByText(t('ville.couper.malCoupe'))).toBeTruthy()
     expect(ecran.getByText(miel.passages[0]!.explication)).toBeTruthy()
     await fireEvent.press(ecran.getByText(t('ville.scene.continuer')))
     const resultat = surFin.mock.calls[0]![0]

@@ -10,6 +10,7 @@ import { t } from '@/i18n/fr'
 import { useDrapeaux } from '@/services/configuration'
 import { useTheme } from '@/theme/ThemeProvider'
 import { espaces, typographie } from '@/theme/tokens'
+import { allerAOnglet } from '@/services/onglets'
 
 // H5 · Le défi du jour est fait, and H5b when the Arena is off. The limit is told as a
 // full day, never as a punishment. The Complet door is there, discreet; the offers
@@ -55,12 +56,12 @@ export default function Limite() {
         {areneActive ? (
           <Bouton
             libelle={t('defi.termine.voirArene')}
-            onPress={() => router.replace('/(onglets)/arene')}
+            onPress={() => allerAOnglet('arene')}
           />
         ) : (
           <Bouton
             libelle={t('defi.termine.voirProgres')}
-            onPress={() => router.replace('/(onglets)/progres')}
+            onPress={() => allerAOnglet('progres')}
           />
         )}
         <Bouton libelle={t('commun.retour')} variante="texte" onPress={() => router.back()} />

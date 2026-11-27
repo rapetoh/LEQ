@@ -25,6 +25,7 @@ import { useBarreEtatClaire } from '@/components/BarreEtat'
 import { FondSombre } from '@/theme/FondSombre'
 import { useTheme } from '@/theme/ThemeProvider'
 import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
+import { allerAOnglet } from '@/services/onglets'
 
 // E4 · Le débrief. Written from the text of the debate and never from its sound, because there
 // is no sound kept anywhere (chapter 2). The screen says so, at the bottom, in one line.
@@ -292,7 +293,7 @@ export default function Debrief() {
           <Bouton
             libelle={t('commun.retour')}
             variante="secondaire"
-            onPress={() => router.replace('/(onglets)/moi')}
+            onPress={() => allerAOnglet('moi')}
           />
         </View>
       </ScrollView>

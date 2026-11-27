@@ -14,6 +14,7 @@ let mockParams: Record<string, string> = { mode: 'connexion' }
 const mockMarquer = jest.fn()
 
 jest.mock('expo-router', () => ({
+  router: { replace: (...a: unknown[]) => mockReplace(...a) },
   useRouter: () => ({ replace: mockReplace, back: mockBack, push: jest.fn() }),
   useLocalSearchParams: () => mockParams,
 }))

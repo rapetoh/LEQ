@@ -1511,6 +1511,9 @@ export const fr = {
       retire: '{{n}} morceau superflu retiré sur {{total}}',
       morceau: '« {{texte}} »',
       aGarder: 'Celui-là, il fallait le garder.',
+      bienCoupe: 'Bien coupé',
+      oublie: 'Oublié',
+      malCoupe: 'À garder',
     },
     reflexe: {
       temps: '{{n}} s par carte',

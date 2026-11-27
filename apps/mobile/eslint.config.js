@@ -5,6 +5,9 @@ const expoConfig = require('eslint-config-expo/flat')
 const minuteries =
   'Screens and components start timers through useMinuteries (src/hooks/useMinuteries.ts), which dies with them: a raw countdown opened the microphone outside its scene on 2026-11-27.'
 
+const onglets =
+  'Go to a tab with allerAOnglet or allerVers (src/services/onglets.ts): a /(onglets)/ path stacks a second copy of the tabs, and a drag on the city map went back to it on 2026-11-27.'
+
 module.exports = defineConfig([
   expoConfig,
   {
@@ -19,6 +22,30 @@ module.exports = defineConfig([
         'error',
         { name: 'setTimeout', message: minuteries },
         { name: 'setInterval', message: minuteries },
+      ],
+    },
+  },
+  {
+    // A tab is reached through allerAOnglet (src/services/onglets.ts): a `/(onglets)/` path given
+    // to the router stacks a second copy of the tabs, and a drag on the map went back to it.
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['**/*.test.{ts,tsx}'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: 'Literal[value=/^\\/\\(onglets\\)\\//]',
+          message: onglets,
+        },
+        {
+          selector: 'TemplateElement[value.raw=/^\\/\\(onglets\\)\\//]',
+          message: onglets,
+        },
+        {
+          // The same tabs, written without their group.
+          selector: 'Literal[value=/^\\/(aujourdhui|arene|defis|jeux|ville|progres|moi)(\\?.*)?$/]',
+          message: onglets,
+        },
       ],
     },
   },

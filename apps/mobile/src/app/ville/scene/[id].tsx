@@ -12,7 +12,7 @@ import {
 } from '@leq/domaine'
 import type { Commande, Evenement } from '@leq/ville/protocole'
 import { useQueryClient } from '@tanstack/react-query'
-import { Redirect, useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router'
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   Linking,
@@ -53,6 +53,7 @@ import { t } from '@/i18n/fr'
 import { fuseauDuTelephone } from '@/services/fuseau'
 import { nombreEntier } from '@/services/nombres'
 import { useSerie } from '@/services/progres'
+import { allerAOnglet } from '@/services/onglets'
 import { useSession } from '@/services/supabase'
 import {
   completerPartie,
@@ -96,7 +97,7 @@ export default function EcranScene() {
   useBarreEtatClaire()
   usePorteMicro()
 
-  if (typeof id !== 'string') return <Redirect href="/(onglets)/ville" />
+  if (typeof id !== 'string') return <VersLaVille />
   if (scenario.isError) return <Introuvable />
   if (!scenario.data || !personnages.data || moi.isPending) return <Chargement />
   return (
@@ -106,6 +107,12 @@ export default function EcranScene() {
       moi={moi.data?.personnage ?? null}
     />
   )
+}
+
+/** A scene link without a scene: back to the city, the tabs that exist. */
+function VersLaVille() {
+  useEffect(() => allerAOnglet('ville'), [])
+  return null
 }
 
 function Chargement() {

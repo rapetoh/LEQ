@@ -23,6 +23,7 @@ import { ecrireProfilLocal } from '@/services/profilLocal'
 import { supabase } from '@/services/supabase'
 import { useContexteTheme, useTheme } from '@/theme/ThemeProvider'
 import { espaces, typographie } from '@/theme/tokens'
+import { allerAOnglet } from '@/services/onglets'
 
 // A5 · L'analyse, X2 · L'envoi, X3 · L'analyse a échoué: one screen, several states.
 // Bulle says what is really happening; the person may leave and be told when it is ready.
@@ -89,7 +90,7 @@ export function EcranAnalyse({ id, suite }: { id: string | null; suite: 'profil'
   const quitter = () => {
     void activerNotifications().finally(() => {
       if (suite === 'profil') marquerAccueilTermine()
-      router.replace('/(onglets)/aujourdhui')
+      allerAOnglet('aujourdhui')
     })
   }
 
@@ -124,7 +125,7 @@ export function EcranAnalyse({ id, suite }: { id: string | null; suite: 'profil'
 
   const refaire = () => {
     if (suite === 'profil') router.replace('/accueil/prise')
-    else router.replace('/(onglets)/aujourdhui')
+    else allerAOnglet('aujourdhui')
   }
 
   return (

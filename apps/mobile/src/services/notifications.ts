@@ -8,6 +8,7 @@ import * as Notifications from 'expo-notifications'
 import { Platform } from 'react-native'
 
 import { supabase } from './supabase'
+import type { Destination } from '@/services/onglets'
 
 const CANAL_ANDROID = 'retours'
 
@@ -97,10 +98,10 @@ export interface CibleNotification {
  * Where a tapped notification goes when it is not a feedback: B1b for an announcement (X6),
  * the podium of that week for the end of an Arena week (C8).
  */
-export function routePourCible(cible: CibleNotification): string | null {
+export function routePourCible(cible: CibleNotification): Destination | null {
   if (cible.annonce_id) return '/aujourdhui/rebecca'
   if (cible.sujet_id) return `/arene/podium/${cible.sujet_id}`
-  if (cible.prise_id) return '/(onglets)/arene'
+  if (cible.prise_id) return { onglet: 'arene' }
   if (cible.duel_id) return `/duel/${cible.duel_id}`
   return null
 }

@@ -30,6 +30,7 @@ import { useFamillesJournal, useJournal } from '@/services/journal'
 import { grouperParJour, type JourJournal } from '@/services/journalVue'
 import { useTheme } from '@/theme/ThemeProvider'
 import { espaces, polices, rayons, typographie } from '@/theme/tokens'
+import { allerAOnglet } from '@/services/onglets'
 
 // Le journal: everything the person has done, newest first, by day. Each row opens its feedback:
 // a take its retour, a scene of La Ville its result, a face-à-face its debrief, a duel its
@@ -53,7 +54,7 @@ export default function Journal() {
 
   const retour = () => {
     if (router.canGoBack()) router.back()
-    else router.replace('/(onglets)/progres')
+    else allerAOnglet('progres')
   }
   const actualiser = async () => {
     setActualisation(true)
@@ -211,7 +212,7 @@ export default function Journal() {
             </Text>
             <Bouton
               libelle={t(ville ? 'journal.vide.actionVille' : 'journal.vide.action')}
-              onPress={() => router.navigate(ville ? '/(onglets)/ville' : '/(onglets)/aujourdhui')}
+              onPress={() => allerAOnglet(ville ? 'ville' : 'aujourdhui')}
               style={styles.boutonEtat}
             />
           </View>

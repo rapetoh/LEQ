@@ -6,6 +6,12 @@ import { FournisseurTheme } from '@/theme/ThemeProvider'
 
 // The layout decides which tabs exist; expo-router's Tabs is replaced by a flat list that
 // renders a tab's title unless href is null, which is how expo-router removes a tab.
+const mockPile = {
+  dispatch: jest.fn(),
+  addListener: () => () => undefined,
+  getState: () => undefined,
+}
+
 jest.mock('expo-router', () => {
   const React = require('react')
   const { Text, View } = require('react-native')
@@ -17,7 +23,7 @@ jest.mock('expo-router', () => {
     name: string
     options?: { title?: string; href?: unknown }
   }) => (options?.href === null ? null : <Text>{options?.title ?? name}</Text>)
-  return { Tabs }
+  return { Tabs, useNavigation: () => mockPile }
 })
 
 jest.mock('@/components/ui/Icone', () => ({ Icone: () => null }))

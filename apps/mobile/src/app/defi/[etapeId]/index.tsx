@@ -17,6 +17,7 @@ import { minutesDe, positionDefi, surtitreFormat } from '@/services/rythme'
 import { compter } from '@/services/usage'
 import { useTheme } from '@/theme/ThemeProvider'
 import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
+import { allerAOnglet } from '@/services/onglets'
 
 // B3 · Le brief du défi, and its H6 (texte) and H7 (long) variants. Same brief from B1
 // and from the orange node of the map. Drawn as the mockup draws it: the head with its
@@ -74,7 +75,7 @@ export default function Brief() {
         texte={t('defi.essaisEpuises.corps')}
         action={{
           libelle: t('defi.versAujourdhui'),
-          onPress: () => router.replace('/(onglets)/aujourdhui'),
+          onPress: () => allerAOnglet('aujourdhui'),
         }}
       />
     )
@@ -292,7 +293,6 @@ function Message({
   action?: { libelle: string; onPress: () => void }
 }) {
   const theme = useTheme()
-  const router = useRouter()
   const insets = useSafeAreaInsets()
   return (
     <View
@@ -317,7 +317,7 @@ function Message({
       <View style={styles.actions}>
         <Bouton
           libelle={action?.libelle ?? t('defi.resultat.carte')}
-          onPress={action?.onPress ?? (() => router.replace('/(onglets)/defis'))}
+          onPress={action?.onPress ?? (() => allerAOnglet('defis'))}
         />
       </View>
     </View>

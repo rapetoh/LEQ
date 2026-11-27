@@ -64,6 +64,11 @@ after a step was left during its countdown:
   write or a navigation, check `vivant()` (or `useEcranDevant()` before navigating). A take plays
   with `lecteur.jouer(promesseDAdresse)` on a screen that calls `useLectureDeLEcran()`.
 
+A third rule since the same day: a tab is reached through `allerAOnglet` or `allerVers`
+(`src/services/onglets.ts`), never a `/(onglets)/…` path given to the router. Those paths stacked a
+second copy of the tabs, and iOS 26's back swipe from anywhere on the screen took a drag on the
+city map back to the old copy. `eslint.config.js` refuses them.
+
 ## Not here yet
 
 RevenueCat and the offers screen's real prices (account awaited), crash reporting. The `CLAUDE.md` and `AGENTS.md` files come from the Expo template and document SDK 57 conventions; the LEQ rules are in `docs/`.

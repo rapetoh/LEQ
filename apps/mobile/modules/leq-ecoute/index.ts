@@ -25,6 +25,11 @@ interface ModuleNatif {
   disponible(): Promise<boolean>
   /** What the system says about French on this phone, for the diagnostic screen. */
   etat(): Promise<string>
+  /**
+   * Asks ahead what `demarrer` needs (the speech permission when the phone recognises French
+   * through the older recogniser). Absent from builds made before 2026-11-27.
+   */
+  autoriser?(): Promise<boolean>
   demarrer(frequence: number, motsCles: string[]): Promise<void>
   envoyer(echantillons: Float32Array): void
   arreter(): Promise<void>

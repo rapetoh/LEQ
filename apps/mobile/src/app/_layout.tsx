@@ -17,6 +17,7 @@ import { synchroniserFuseau } from '@/services/fuseau'
 import { FournisseurSession, useSession } from '@/services/supabase'
 import { useIdentiteUsage } from '@/services/usage'
 import { FournisseurTheme, useTheme } from '@/theme/ThemeProvider'
+import { allerVers } from '@/services/onglets'
 
 // The native launch screen is plain bleu nuit. It stays until the launch overlay (the mark
 // writing itself, `Lancement`) has drawn its first frame on the same colour, so the handoff is
@@ -124,7 +125,7 @@ function Coquille({ policesPretes }: { policesPretes: boolean }) {
         return
       }
       const route = routePourCible(cible)
-      if (route) router.push(route)
+      if (route) allerVers(route)
     })
   }, [router])
 

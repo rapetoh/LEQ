@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-11-27, the microphone held to the screen that uses it (section « Le micro ne s'ouvre que sur l'écran qui l'utilise »), build 62. Update this file in the same commit as any change of state.
+Last updated: 2026-11-27, three fixes for build 63 (section « Un seul jeu d'onglets, des morceaux à toucher, les autorisations d'abord »), build 62 on TestFlight. Update this file in the same commit as any change of state.
 
 How to read it: one line per phase, then the checklist of the phase in progress, then what has actually been verified on a machine versus what has only been written, then what is blocked and by whom, then the next actions in order.
 
@@ -2268,6 +2268,32 @@ sa copie de travail, puis fusionnés et vérifiés ensemble.
   propre, Organizer) : « Uploaded », `uploadedBuildNumber = 61`. Un premier essai le 2026-11-25
   s'est arrêté à l'étape du compte (Mac déverrouillé quelques secondes, puis reverrouillé) ; le
   second a attendu une minute de déverrouillage. Prochain : 62.
+
+## Un seul jeu d'onglets, des morceaux à toucher, les autorisations d'abord (2026-11-27)
+
+Trois défauts relevés par Roch le 27, corrigés à la racine pour le build 63.
+
+- **Le glissé sur la carte ramenait à l'Arène.** Un écran au-dessus des onglets envoyait vers un
+  onglet par `router.replace('/(onglets)/…')` (ou `push`, `navigate`) : la pile racine recevait une
+  seconde copie des onglets, et iOS 26 fait revenir en arrière d'un glissé n'importe où sur
+  l'écran, donc un glissé sur la carte rendait l'ancienne copie. Tout passage vers un onglet passe
+  désormais par `allerAOnglet` / `allerVers` (`apps/mobile/src/services/onglets.ts`), qui revient
+  aux onglets existants (`NAVIGATE` avec `pop` sur la pile racine, chaque onglet garde son état,
+  la ville n'est pas reconstruite) ; une règle ESLint refuse tout chemin `/(onglets)/…` ou
+  `/ville`, `/arene`… ailleurs. Vu sur le simulateur : `defi/limite` vers Progrès laisse
+  `pile: (onglets)` seule (journal de développement), et un glissé sur la carte, du milieu comme du
+  bord gauche, ne quitte plus la ville.
+- **Va à l'essentiel : des morceaux qui se lisent comme des boutons.** Deux teintes alternées dans
+  un paragraphe ne disaient pas ce qu'un toucher coupe. Chaque morceau est un bouton bordé ; tant
+  qu'on coupe, ils se suivent et passent à la ligne comme le texte ; à la révélation, un par ligne,
+  chacun dit « Bien coupé », « Oublié » ou « À garder », et la raison d'un morceau à couper est
+  écrite sur sa carte (une seule fois à l'écran). Joué sur le simulateur (Téléphone, Lina est
+  malade).
+- **Les autorisations avant la préparation.** La feuille du système pour la reconnaissance vocale
+  apparaissait à la fin des quinze secondes. « Je commence » demande maintenant le micro, puis la
+  reconnaissance quand le téléphone en a besoin (`autoriserEcoute`, `services/micro.ts`, et la
+  fonction native `LeqEcoute.autoriser`, absente des builds antérieurs, sans effet alors), avant
+  de compter.
 
 ## Le micro ne s'ouvre que sur l'écran qui l'utilise (2026-11-27)
 

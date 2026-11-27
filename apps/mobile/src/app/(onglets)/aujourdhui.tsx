@@ -40,6 +40,7 @@ import {
 } from '@/services/rythme'
 import { useTheme } from '@/theme/ThemeProvider'
 import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
+import { allerAOnglet } from '@/services/onglets'
 
 // B1 · Aujourd'hui, laid out as the mockup draws it: the greeting and the streak, the card of the
 // day in orange; what to work on next beside the points; the week's subject with where the person
@@ -158,7 +159,7 @@ export default function Aujourdhui() {
                   ? t('aujourdhui.serieLibelleUn', { jours: serie.data.courante })
                   : t('aujourdhui.serieLibelle', { jours: serie.data.courante })
               }
-              onPress={() => router.push('/(onglets)/progres')}
+              onPress={() => allerAOnglet('progres')}
               style={({ pressed }) => [
                 styles.compteur,
                 {
@@ -199,7 +200,7 @@ export default function Aujourdhui() {
         <>
           <CarteSceneDuJour />
           <CarteDerniereScene />
-          <CompetencesAccueil onVoirTout={() => router.push('/(onglets)/progres')} />
+          <CompetencesAccueil onVoirTout={() => allerAOnglet('progres')} />
         </>
       ) : (
         <CarteDuJour />
@@ -262,7 +263,7 @@ export default function Aujourdhui() {
       {areneActive && sujet.data ? (
         <Pressable
           accessibilityRole="button"
-          onPress={() => router.push('/(onglets)/arene')}
+          onPress={() => allerAOnglet('arene')}
           style={({ pressed }) => [styles.sujetOmbre, pressed && styles.presse]}
         >
           <View style={styles.sujet}>
@@ -400,7 +401,7 @@ export function CarteSceneDuJour() {
         <Bouton
           libelle={t('aujourdhui.ouvrirVille')}
           variante="secondaire"
-          onPress={() => router.push('/(onglets)/ville')}
+          onPress={() => allerAOnglet('ville')}
         />
       </Carte>
     )
@@ -469,7 +470,7 @@ export function CarteSceneDuJour() {
             </View>
             <Pressable
               accessibilityRole="button"
-              onPress={() => router.push('/(onglets)/ville')}
+              onPress={() => allerAOnglet('ville')}
               style={({ pressed }) => [styles.lancer, pressed && styles.presse]}
             >
               <Text style={styles.lancerTexte}>{t('aujourdhui.ouvrirVille')}</Text>
@@ -744,7 +745,7 @@ export function CarteDuJour() {
           </Text>
           <Pressable
             accessibilityRole="button"
-            onPress={() => router.push('/(onglets)/defis')}
+            onPress={() => allerAOnglet('defis')}
             style={({ pressed }) => [styles.lancer, pressed && styles.presse]}
           >
             <Text style={[styles.lancerTexte, { color: couleurs.bleu }]}>
@@ -784,7 +785,7 @@ export function CarteDuJour() {
         <Bouton
           libelle={t('aujourdhui.voirCarte')}
           variante="texte"
-          onPress={() => router.push('/(onglets)/defis')}
+          onPress={() => allerAOnglet('defis')}
         />
       ) : null}
       <Text style={[typographie.petit, { color: theme.texteTertiaire }]}>{formule}</Text>

@@ -14,6 +14,7 @@ import { demanderMicro } from '@/services/micro'
 import { useBarreEtatClaire } from '@/components/BarreEtat'
 import { useTheme } from '@/theme/ThemeProvider'
 import { espaces, rayons, typographie } from '@/theme/tokens'
+import { allerAOnglet } from '@/services/onglets'
 
 // A2 · Le micro, le contrat. Three promises before the system prompt.
 
@@ -40,7 +41,7 @@ export default function Micro() {
   }
   const sansMicro = () => {
     marquerAccueilTermine()
-    router.replace('/(onglets)/aujourdhui')
+    allerAOnglet('aujourdhui')
   }
 
   const activerMicro = async () => {

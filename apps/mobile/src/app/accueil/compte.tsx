@@ -31,6 +31,7 @@ import { supabase } from '@/services/supabase'
 import { compter } from '@/services/usage'
 import { useTheme } from '@/theme/ThemeProvider'
 import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
+import { allerAOnglet } from '@/services/onglets'
 
 // A7 · Garder son profil, as the mockup draws it: the profile the person just earned, held in a
 // bleu nuit card, one line, and the doors. Apple and Google through the system sheet, e-mail
@@ -77,7 +78,7 @@ export default function Compte() {
     marquerAccueilTermine()
     // Sent by a door: back to it. Otherwise the app opens on Aujourd'hui.
     if (raison) router.back()
-    else router.replace('/(onglets)/aujourdhui')
+    else allerAOnglet('aujourdhui')
   }
 
   /** The first name the signed-in account already has, if any. */
