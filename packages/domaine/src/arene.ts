@@ -88,10 +88,19 @@ export const VERDICTS_DUEL = ['inviteur', 'invite', 'egalite', 'sans_verdict'] a
 export const VerdictDuelSchema = z.enum(VERDICTS_DUEL)
 export type VerdictDuel = z.infer<typeof VerdictDuelSchema>
 
+/**
+ * Where a duel comes from (2026-11-27): `lien`, an invitation shared by a link; `quartier`, a
+ * challenge from a house of La Ville, its opponent known from the start and never sent a link.
+ */
+export const ORIGINES_DUEL = ['lien', 'quartier'] as const
+export const OrigineDuelSchema = z.enum(ORIGINES_DUEL)
+export type OrigineDuel = z.infer<typeof OrigineDuelSchema>
+
 export const DuelSchema = z.object({
   id: UuidSchema,
   inviteur_id: UuidSchema,
   invite_id: UuidSchema.nullable(),
+  origine: OrigineDuelSchema.default('lien'),
   sujet: z.string().min(1),
   jeton: z.string().min(1),
   duree_max_s: z.int().positive(),
@@ -163,12 +172,22 @@ export const DuelVueSchema = z.object({
   cree_le: IsoTimestampSchema,
   clos_le: IsoTimestampSchema.nullable(),
   duree_max_s: z.int().positive(),
+  origine: OrigineDuelSchema.default('lien'),
   role: RoleDuelSchema,
-  /** The invitation token, given to the inviter only, to share the link again. */
+  /** The invitation token, given to the inviter of a duel by link only, to share the link again. */
   jeton: z.string().nullable().default(null),
-  /** Null until someone joins. */
+  /**
+   * Null until someone joins. From a house, the other side follows the Arena's rule: the first
+   * name and the photo only under « Publier sous mon prénom et ma photo », and always the player
+   * and the address, to name the house and reach it again.
+   */
   adversaire: z
-    .object({ prenom: z.string().nullable(), avatar: z.string().nullable() })
+    .object({
+      prenom: z.string().nullable(),
+      avatar: z.string().nullable(),
+      id: UuidSchema.nullable().default(null),
+      adresse: z.int().positive().nullable().default(null),
+    })
     .nullable()
     .default(null),
   moi: CoteDuelSchema,

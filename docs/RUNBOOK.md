@@ -605,7 +605,12 @@ that only render when there is data.
   every migration on an in-memory Postgres (PGlite) with stand-ins for Supabase's schemas and
   roles, then runs the checks file and prints its selects. `supabase/tests/ville-pglite.sql` checks
   the city on its real content: visibility, a private scene, points paid once per difficulty,
-  places opened, the streak.
+  places opened, the streak. Given a pgTAP suite (one that calls `no_plan()`), it runs the suite on
+  stand-ins for `ok`, `is`, `isnt`, `throws_ok`, `lives_ok` and `finish`, prints the assertions
+  that fail and exits 1 on any: `node supabase/tests/rejouer-pglite.mjs supabase/tests/quartier.sql`.
+  A suite written for the hosted project may assume its flags are on (`arene.sql` needs `arene` and
+  `duels`); a scratch copy with an `insert into public.drapeaux ... on conflict do update` first
+  runs it here.
 - **The 3D page.** `npm run build -w @leq/ville` writes `packages/ville/dist/page.html` and
   `page.js` (the page as a string, which the app's web view loads). `node packages/ville/outils/rendre.mjs
 out.png 402 874 '<commands JSON>' 2500` opens it in headless Chrome at a phone's size, sends

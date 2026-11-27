@@ -416,10 +416,12 @@ export async function lireDuelANotifier(
   ex: Executeur,
   duelId: string,
 ): Promise<DuelANotifier | null> {
+  // Each side is named as the other reads it in the app (`nom_adversaire`): a duel from a house of
+  // La Ville joins strangers, whose first name follows the Arena's rule (2026-11-27).
   const { rows } = await ex.query(
     `select d.id, d.sujet, d.jeton, d.statut, d.verdict, d.inviteur_id, d.invite_id,
-            pi.prenom as inviteur_prenom,
-            coalesce(nullif(btrim(coalesce(d.invite_prenom, '')), ''), pv.prenom) as invite_prenom,
+            public.nom_adversaire(d, d.invite_id) as inviteur_prenom,
+            public.nom_adversaire(d, d.inviteur_id) as invite_prenom,
             d.invite_email,
             coalesce(u.is_anonymous, false) as invite_anonyme,
             exists (select 1 from public.prises_publiques p
@@ -427,8 +429,6 @@ export async function lireDuelANotifier(
             exists (select 1 from public.prises_publiques p
                      where p.duel_id = d.id and p.utilisateur_id = d.invite_id) as a_parle_invite
        from public.duels d
-       left join public.profils pi on pi.id = d.inviteur_id
-       left join public.profils pv on pv.id = d.invite_id
        left join auth.users u on u.id = d.invite_id
       where d.id = $1`,
     [duelId],

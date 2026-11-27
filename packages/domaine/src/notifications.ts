@@ -102,6 +102,18 @@ export function messageDuelRejoint(prenom: string | null) {
   } as const
 }
 
+/**
+ * A duel opened from a house of La Ville (2026-11-27). The challenger is named under the Arena's
+ * rule, so a stranger who keeps their first name private is someone from the city. The subject
+ * stays in the app: it is a stranger's text, read where it can be reported.
+ */
+export function messageDuelDefie(prenom: string | null) {
+  return {
+    titre: prenom ? `${prenom} te défie` : "Quelqu'un de la ville te défie",
+    corps: "Un duel t'attend dans LEQ.",
+  } as const
+}
+
 export function messageDuelRepondu(prenom: string | null) {
   return {
     titre: prenom ? `${prenom} a répondu` : 'Ton adversaire a répondu',
