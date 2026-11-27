@@ -19,7 +19,6 @@ import type {
   Moment as Lumiere,
 } from '@leq/ville/protocole'
 
-
 import type { PersonnageVu } from './donnees'
 import { VoixScene } from './voix'
 
@@ -76,16 +75,37 @@ export function commandeDecor(
 }
 
 const PEAUX = ['#f1c7a5', '#a0643f', '#d9a27a', '#6b4128', '#e3b58f', '#8d5a3b']
-const CHEVEUX: Apparence['cheveux']['style'][] = ['court', 'long', 'afro', 'chignon', 'plaque', 'tresses', 'queue', 'chauve']
+const CHEVEUX: Apparence['cheveux']['style'][] = [
+  'court',
+  'long',
+  'afro',
+  'chignon',
+  'plaque',
+  'tresses',
+  'queue',
+  'chauve',
+]
 const TEINTES = ['#231c1a', '#5b3a24', '#b07a45', '#3b2a20', '#d8c7a8', '#7a4a2a']
 const TENUES: Apparence['tenue'][] = ['pull', 'chemise', 'robe', 'tailleur', 'pull', 'chemise']
-const HAUTS = ['#3D6FB6', '#C2462E', '#2F8F6B', '#E0A030', '#6C4FA3', '#D9D4C7', '#B5476E', '#2E4B5F']
+const HAUTS = [
+  '#3D6FB6',
+  '#C2462E',
+  '#2F8F6B',
+  '#E0A030',
+  '#6C4FA3',
+  '#D9D4C7',
+  '#B5476E',
+  '#2E4B5F',
+]
 
 /** A listener with no character of their own: varied, the same for the same seat. */
 export function apparenceFigurant(k: number): Apparence {
   return {
     peau: PEAUX[k % PEAUX.length]!,
-    cheveux: { style: CHEVEUX[(k * 5 + 1) % CHEVEUX.length]!, couleur: TEINTES[(k * 7 + 2) % TEINTES.length]! },
+    cheveux: {
+      style: CHEVEUX[(k * 5 + 1) % CHEVEUX.length]!,
+      couleur: TEINTES[(k * 7 + 2) % TEINTES.length]!,
+    },
     tenue: TENUES[(k * 3 + 1) % TENUES.length]!,
     haut: HAUTS[(k * 5 + 3) % HAUTS.length]!,
     bas: '#26334f',
@@ -270,6 +290,8 @@ export class Plateau {
       surDebut?: (ms: number) => void
     } = {},
   ): Promise<void> {
+    // A closed stage says nothing: a sequence still running after its scene left ends here.
+    if (this.fermee) return Promise.resolve()
     return new Promise((fini) => {
       let termine = false
       let joue = false
@@ -288,6 +310,10 @@ export class Plateau {
           ? this.voix.direAudio(audio, surFin)
           : this.voix.dire(personnage, texte, surFin, ton, registre)
       void jouer.then((ms) => {
+        if (this.fermee) {
+          finir()
+          return
+        }
         surDebut?.(ms)
         if (ms > 0) {
           joue = true

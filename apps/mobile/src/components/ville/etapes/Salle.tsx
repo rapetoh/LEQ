@@ -17,6 +17,7 @@ import Animated, { FadeIn } from 'react-native-reanimated'
 
 import { Bouton } from '@/components/ui/Bouton'
 import { Icone } from '@/components/ui/Icone'
+import { useMinuteries } from '@/hooks/useMinuteries'
 import { t, tNombre } from '@/i18n/fr'
 import { commandeSalle } from '@/services/ville/scene'
 import { prechargerLigne } from '@/services/ville/voix'
@@ -24,8 +25,6 @@ import { vibrerErreur, vibrerLeger, vibrerSucces } from '@/services/vibrations'
 import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
 
 import { Feuille, Replique, Surtitre, Texte, TitreFeuille, type PropsEtape } from './commun'
-
-const attendre = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
 
 /** A seed drawn once per play: the order the versions and the moves show in. */
 function useGraine(): number {
@@ -45,6 +44,7 @@ export function EtapeEcouterTon({ etape, ctx, surFin }: PropsEtape<'ecouter_ton'
   const [joue, setJoue] = useState<number | null>(null)
   const [muet, setMuet] = useState(false)
   const tour = useRef(0)
+  const minuteries = useMinuteries()
   const m = etape.manches[manche]!
   const plateau = ctx.plateau
   const { rang } = ctx
@@ -87,23 +87,23 @@ export function EtapeEcouterTon({ etape, ctx, surFin }: PropsEtape<'ecouter_ton'
           break
         }
         if (seule) break
-        await attendre(450)
+        await minuteries.attendre(450)
       }
       if (tour.current === moi) setJoue(null)
     },
-    [plateau, m, jouees],
+    [plateau, m, jouees, minuteries],
   )
 
   useEffect(() => {
     plateau.agir(m.par, { nom: 'regarder', cible: 'toi' })
     // A beat once the sheet is up, then the versions one after the other.
-    const id = setTimeout(() => void ecouter(jouees[0] ?? 0, false), 400)
+    const annuler = minuteries.apres(400, () => void ecouter(jouees[0] ?? 0, false))
     return () => {
-      clearTimeout(id)
+      annuler()
       tour.current += 1
       plateau.arreter()
     }
-  }, [plateau, ecouter, m.par, jouees])
+  }, [plateau, ecouter, m.par, jouees, minuteries])
 
   const prendre = (i: number) => {
     if (revele) return
@@ -266,13 +266,8 @@ export function EtapeLireSalle({ etape, ctx, surFin }: PropsEtape<'lire_salle'>)
   /** A wrong tap is said for a moment, then the instruction comes back. */
   const [refus, setRefus] = useState(0)
   const [refusVisible, setRefusVisible] = useState(false)
-  const minuterieRefus = useRef<ReturnType<typeof setTimeout> | null>(null)
-  useEffect(
-    () => () => {
-      if (minuterieRefus.current) clearTimeout(minuterieRefus.current)
-    },
-    [],
-  )
+  const minuteries = useMinuteries()
+  const minuterieRefus = useRef<(() => void) | null>(null)
   const reussies = useRef<boolean[]>([])
   const m = etape.manches[manche]!
   const { envoyer, decor, personnages, moi, surToucher, rang } = ctx
@@ -300,17 +295,17 @@ export function EtapeLireSalle({ etape, ctx, surFin }: PropsEtape<'lire_salle'>)
         envoyer({ type: 'marquer', place, etat: 'juste' })
         if (suite.length === m.cibles.length) {
           vibrerSucces()
-          setTimeout(finRecherche, 650)
+          minuteries.apres(650, finRecherche)
         } else vibrerLeger()
         return
       }
       vibrerErreur()
       envoyer({ type: 'marquer', place, etat: 'faux' })
-      setTimeout(() => envoyer({ type: 'marquer', place, etat: null }), 1100)
+      minuteries.apres(1100, () => envoyer({ type: 'marquer', place, etat: null }))
       setRefus((r) => r + 1)
       setRefusVisible(true)
-      if (minuterieRefus.current) clearTimeout(minuterieRefus.current)
-      minuterieRefus.current = setTimeout(() => setRefusVisible(false), 1200)
+      minuterieRefus.current?.()
+      minuterieRefus.current = minuteries.apres(1200, () => setRefusVisible(false))
       const n = erreurs + 1
       setErreurs(n)
       // On Moyen, the signs come after a first wrong tap.
@@ -321,7 +316,7 @@ export function EtapeLireSalle({ etape, ctx, surFin }: PropsEtape<'lire_salle'>)
         setRate(true)
         for (const c of m.cibles)
           if (!trouves.includes(c)) envoyer({ type: 'marquer', place: c, etat: 'choisi' })
-        setTimeout(finRecherche, 900)
+        minuteries.apres(900, finRecherche)
       }
     }
   })

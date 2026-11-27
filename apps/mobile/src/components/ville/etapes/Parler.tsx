@@ -156,7 +156,7 @@ function Prompteur({ mots, lecture }: { mots: readonly MotAffiche[]; lecture: Le
 export function EtapeDire({ etape, ctx, surFin, surEchec }: PropsEtape<'dire'>) {
   const decoupe = useMemo(() => decouperTexte(etape.texte), [etape.texte])
   const cible = Math.round(cibleDire(etape, ctx.rang))
-  const { compte, lancer, arreter, liberer, jouer } = useSeanceEtape()
+  const { compte, lancer, arreter, liberer, jouer, minuteries } = useSeanceEtape()
   const [phase, setPhase] = useState<'brief' | 'direct' | 'fin'>('brief')
   const [lecture, setLecture] = useState<Lecture | null>(null)
   const [temps, setTemps] = useState(0)
@@ -192,7 +192,7 @@ export function EtapeDire({ etape, ctx, surFin, surEchec }: PropsEtape<'dire'>) 
     const dureeS = finLecture.current ?? b.dureeS
     const v = verdictDire(etape, ctx.rang, { dureeS, lu, pauses: pauses.current.size })
     const ms = jouer(v.gagnee ? 'gagne' : 'perdu')
-    setTimeout(() => void liberer(), ms + 600)
+    minuteries.apres(ms + 600, () => void liberer())
     const lignes: LigneBilan[] = [
       {
         texte: v.fini ? t('ville.dire.lu') : t('ville.dire.luPartiel', { n: Math.round(lu * 100) }),
@@ -230,7 +230,7 @@ export function EtapeDire({ etape, ctx, surFin, surEchec }: PropsEtape<'dire'>) 
       parole: paroleDe(b, 2.5),
       resultat: { lu, dureeS, pauses: pauses.current.size },
     })
-  }, [arreter, ctx.rang, decoupe, etape, jouer, liberer, surEchec, surFin])
+  }, [arreter, ctx.rang, decoupe, etape, jouer, liberer, minuteries, surEchec, surFin])
 
   const tic = (s: Seance) => {
     const maintenant = s.temps()
@@ -246,7 +246,7 @@ export function EtapeDire({ etape, ctx, surFin, surEchec }: PropsEtape<'dire'>) 
     setLecture(l)
     if (l.position >= decoupe.total && finLecture.current === null) {
       finLecture.current = maintenant
-      setTimeout(() => void finir(), 900)
+      minuteries.apres(900, () => void finir())
     }
     if (maintenant >= cible * 2.2) void finir()
   }
@@ -346,7 +346,7 @@ export function EtapeImproviser({ etape, index, ctx, surFin, surEchec }: PropsEt
   const reglage = REGLAGES_RANG[ctx.rang]
   const duree = Math.round(etape.duree_s * reglage.duree)
   const [sujet] = useState(() => etape.sujets[Math.floor(Math.random() * etape.sujets.length)]!)
-  const { compte, lancer, arreter, liberer, jouer, seance } = useSeanceEtape()
+  const { compte, lancer, arreter, rejuger, liberer, jouer, minuteries } = useSeanceEtape()
   const [phase, setPhase] = useState<'brief' | 'prepa' | 'direct' | 'fin' | 'reseau'>('brief')
   const [prepa, setPrepa] = useState(etape.preparation_s)
   const [voix, setVoix] = useState({ niveau: 0, parle: false, texte: '' })
@@ -376,7 +376,7 @@ export function EtapeImproviser({ etape, index, ctx, surFin, surEchec }: PropsEt
         elements,
       })
       const ms = jouer(v.gagnee ? 'gagne' : 'perdu')
-      setTimeout(() => void liberer(), ms + 600)
+      minuteries.apres(ms + 600, () => void liberer())
       const lignes: LigneBilan[] = [
         { texte: v.tenu ? t('ville.improviser.tenu') : t('ville.improviser.pasTenu'), ok: v.tenu },
       ]
@@ -423,7 +423,7 @@ export function EtapeImproviser({ etape, index, ctx, surFin, surEchec }: PropsEt
         },
       })
     },
-    [ctx.rang, etape, jouer, liberer, reglage.blancMaxS, sujet, surFin],
+    [ctx.rang, etape, jouer, liberer, minuteries, reglage.blancMaxS, sujet, surFin],
   )
 
   const finir = useCallback(async () => {
@@ -479,7 +479,7 @@ export function EtapeImproviser({ etape, index, ctx, surFin, surEchec }: PropsEt
             interditsRef.current = [...interditsRef.current, mot]
             setInterdits(interditsRef.current)
             setAlerte(mot)
-            setTimeout(() => setAlerte((a) => (a === mot ? null : a)), 1400)
+            minuteries.apres(1400, () => setAlerte((a) => (a === mot ? null : a)))
             vibrerErreur()
           } else {
             connecteursRef.current = [...connecteursRef.current, mot]
@@ -510,14 +510,15 @@ export function EtapeImproviser({ etape, index, ctx, surFin, surEchec }: PropsEt
     }
     setPhase('prepa')
     const debut = Date.now()
-    const id = setInterval(() => {
+    // Dies with the step: leaving during the preparation never reaches the microphone.
+    const annuler = minuteries.chaque(200, () => {
       const reste = Math.max(0, etape.preparation_s - (Date.now() - debut) / 1000)
       setPrepa(Math.ceil(reste))
       if (reste <= 0) {
-        clearInterval(id)
+        annuler()
         void parler()
       }
-    }, 200)
+    })
   }
 
   if (phase === 'brief') {
@@ -558,7 +559,7 @@ export function EtapeImproviser({ etape, index, ctx, surFin, surEchec }: PropsEt
       <AttenteReseau
         bas={ctx.bas}
         onReessayer={async () => {
-          const b = await seance.current?.rejuger()
+          const b = await rejuger()
           if (b && b.nonJugees === 0) await conclure(b)
         }}
       />
@@ -648,7 +649,7 @@ export function EtapeRaconter({ etape, index, ctx, surFin, surEchec }: PropsEtap
       option: c.options[Math.floor(Math.random() * c.options.length)]!,
     })),
   )
-  const { compte, lancer, arreter, liberer, jouer, seance } = useSeanceEtape()
+  const { compte, lancer, arreter, rejuger, liberer, jouer, minuteries } = useSeanceEtape()
   const [phase, setPhase] = useState<'brief' | 'direct' | 'fin' | 'reseau'>('brief')
   const [temps, setTemps] = useState(0)
   const [silence, setSilence] = useState(0)
@@ -675,7 +676,7 @@ export function EtapeRaconter({ etape, index, ctx, surFin, surEchec }: PropsEtap
         pauseFinale,
       })
       const ms = jouer(v.gagnee ? 'gagne' : 'perdu')
-      setTimeout(() => void liberer(), ms + 600)
+      minuteries.apres(ms + 600, () => void liberer())
       const lignes: LigneBilan[] = cartes.map((c) => ({
         texte: utilisees.includes(c.cle)
           ? t('ville.raconter.carteUtilisee', { carte: c.option })
@@ -710,7 +711,7 @@ export function EtapeRaconter({ etape, index, ctx, surFin, surEchec }: PropsEtap
         resultat: { cartes: cartes.map((c) => c.option), utilisees, pauseFinale },
       })
     },
-    [cartes, ctx.rang, etape, jouer, liberer, reglage.blancMaxS, surFin],
+    [cartes, ctx.rang, etape, jouer, liberer, minuteries, reglage.blancMaxS, surFin],
   )
 
   const finir = useCallback(async () => {
@@ -827,7 +828,7 @@ export function EtapeRaconter({ etape, index, ctx, surFin, surEchec }: PropsEtap
       <AttenteReseau
         bas={ctx.bas}
         onReessayer={async () => {
-          const b = await seance.current?.rejuger()
+          const b = await rejuger()
           if (b && b.nonJugees === 0) await conclure(b)
         }}
       />
@@ -889,7 +890,7 @@ function consigneExercice(e: Exercice, rang: Rang): string {
 
 export function EtapeEchauffer({ etape, ctx, surFin, surEchec }: PropsEtape<'echauffer'>) {
   const reglage = reglagesEchauffer(ctx.rang)
-  const { compte, lancer, arreter, liberer, jouer } = useSeanceEtape()
+  const { compte, lancer, arreter, liberer, jouer, minuteries } = useSeanceEtape()
   const [phase, setPhase] = useState<'brief' | 'direct' | 'fin'>('brief')
   const [indice, setIndice] = useState(0)
   const [progres, setProgres] = useState(0)
@@ -923,7 +924,7 @@ export function EtapeEchauffer({ etape, ctx, surFin, surEchec }: PropsEtape<'ech
     if (!b) return
     const { gagnee } = verdictEchauffer(etape.exercices.length, ctx.rang, reussis.current)
     const ms = jouer(gagnee ? 'gagne' : 'perdu')
-    setTimeout(() => void liberer(), ms + 600)
+    minuteries.apres(ms + 600, () => void liberer())
     surFin({
       mecanique: 'echauffer',
       gagnee,
@@ -938,7 +939,7 @@ export function EtapeEchauffer({ etape, ctx, surFin, surEchec }: PropsEtape<'ech
       parole: paroleDe(b, 3),
       resultat: { reussis: reussis.current },
     })
-  }, [arreter, ctx.rang, etape.exercices, jouer, liberer, surFin])
+  }, [arreter, ctx.rang, etape.exercices, jouer, liberer, minuteries, surFin])
 
   const ouvrir = (s: Seance, i: number) => {
     courant.current = i
@@ -966,11 +967,11 @@ export function EtapeEchauffer({ etape, ctx, surFin, surEchec }: PropsEtape<'ech
       vibrerSucces()
       jouer('etoile', 0.8)
     }
-    setTimeout(() => {
+    minuteries.apres(1300, () => {
       const prochain = courant.current + 1
       if (prochain >= etape.exercices.length) void finir()
       else ouvrir(s, prochain)
-    }, 1300)
+    })
   }
 
   const tic = (s: Seance) => {

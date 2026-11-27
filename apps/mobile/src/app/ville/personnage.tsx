@@ -13,6 +13,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Bouton } from '@/components/ui/Bouton'
 import { Icone } from '@/components/ui/Icone'
 import { PageVille, type PageVilleRef } from '@/components/ville/PageVille'
+import { useEcranDevant } from '@/hooks/useEcranDevant'
 import { t } from '@/i18n/fr'
 import { useSession } from '@/services/supabase'
 import { enregistrerPersonnage, useMonPersonnage } from '@/services/ville/donnees'
@@ -66,6 +67,7 @@ function Editeur({
 }) {
   const theme = useTheme()
   const router = useRouter()
+  const devant = useEcranDevant()
   const insets = useSafeAreaInsets()
   const { height } = useWindowDimensions()
   const client = useQueryClient()
@@ -122,7 +124,7 @@ function Editeur({
       await enregistrerPersonnage(uid, apparence, accord)
       await client.invalidateQueries({ queryKey: ['ville', 'moi'] })
       setEnvoi('repos')
-      router.back()
+      if (devant()) router.back()
     } catch {
       setEnvoi('echec')
     }

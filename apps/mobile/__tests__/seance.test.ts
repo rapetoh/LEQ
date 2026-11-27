@@ -98,4 +98,60 @@ describe('Seance', () => {
     expect(maxEnVol).toBe(1)
     expect(textes.map((t) => t.split(' ').length)).toEqual([4, 8, 12])
   })
+
+  it('cuts a breathless answer into phrases the judge accepts (2026-11-27)', async () => {
+    const longueurs: number[] = []
+    const seance = new Seance({
+      juger: async (_c, p) => {
+        longueurs.push(p.texte.split(' ').length)
+        return []
+      },
+    })
+    await seance.ouvrir(() => undefined)
+    seance.demarrer()
+    // 120 words with no pause: the recogniser never finalises, the silence never comes.
+    const mots = Array.from({ length: 120 }, (_, i) => ({
+      mot: `mot${i}`,
+      debut: i * 0.3,
+      fin: i * 0.3 + 0.25,
+    }))
+    for (let n = 1; n <= mots.length; n += 1) {
+      const vus = mots.slice(0, n)
+      surTexte!({ texte: vus.map((m) => m.mot).join(' '), definitif: false, mots: vus })
+      await jest.advanceTimersByTimeAsync(300)
+    }
+    const bilan = await seance.fermer()
+    expect(bilan.phrases.length).toBeGreaterThanOrEqual(3)
+    for (const p of bilan.phrases) expect(p.texte.split(' ').length).toBeLessThanOrEqual(45)
+    expect(Math.max(...longueurs)).toBeLessThanOrEqual(45)
+    expect(bilan.nonJugees).toBe(0)
+  })
+
+  it('never waits for the network on a refusal that will not change', async () => {
+    const refus = Object.assign(new Error('requete'), { statut: 400 })
+    const panne = new Error('Network request failed')
+    let reponse: Error = refus
+    const seance = new Seance({ juger: async () => Promise.reject(reponse) })
+    await seance.ouvrir(() => undefined)
+    seance.demarrer()
+    surTexte!({ ...provisoire(6), definitif: true })
+    await jest.advanceTimersByTimeAsync(10)
+    reponse = panne
+    surTexte!({
+      texte: 'et puis encore',
+      definitif: true,
+      mots: [
+        { mot: 'et', debut: 5, fin: 5.2 },
+        { mot: 'puis', debut: 5.3, fin: 5.5 },
+        { mot: 'encore', debut: 5.6, fin: 5.9 },
+      ],
+    })
+    await jest.advanceTimersByTimeAsync(10)
+    const fermeture = seance.fermer()
+    await jest.advanceTimersByTimeAsync(7000)
+    const bilan = await fermeture
+    // The refused phrase counts as judged with nothing in it; the one the network lost waits.
+    expect(bilan.nonJugees).toBe(1)
+    expect(bilan.jugees).toHaveLength(1)
+  })
 })

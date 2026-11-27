@@ -38,6 +38,7 @@ import Animated, {
 } from 'react-native-reanimated'
 
 import { Bouton } from '@/components/ui/Bouton'
+import { useMinuteries } from '@/hooks/useMinuteries'
 import { t, tNombre } from '@/i18n/fr'
 import { nombreEntier } from '@/services/nombres'
 import { vibrerErreur, vibrerLeger, vibrerSucces } from '@/services/vibrations'
@@ -243,6 +244,7 @@ export function EtapeCouper({ etape, ctx, surFin }: PropsEtape<'couper'>) {
 
 export function EtapeReflexe({ etape, ctx, surFin }: PropsEtape<'reflexe'>) {
   useCadrageDistribution(ctx)
+  const minuteries = useMinuteries()
   const graine = useGraine()
   const [phase, setPhase] = useState<'brief' | 'jeu' | 'retour'>('brief')
   const [carte, setCarte] = useState(0)
@@ -311,7 +313,7 @@ export function EtapeReflexe({ etape, ctx, surFin }: PropsEtape<'reflexe'>) {
     setPhase('retour')
     // A right answer moves on fast; after a wrong one or a card run out, why stays on screen
     // until the person moves on.
-    if (juste) setTimeout(suivante, 700)
+    if (juste) minuteries.apres(700, suivante)
   }
   const repondreRef = useRef(repondre)
   useEffect(() => {
@@ -322,16 +324,16 @@ export function EtapeReflexe({ etape, ctx, surFin }: PropsEtape<'reflexe'>) {
   useEffect(() => {
     if (phase !== 'jeu') return
     debut.current = Date.now()
-    const id = setInterval(() => {
+    const annuler = minuteries.chaque(100, () => {
       const r = Math.max(0, secondes - (Date.now() - debut.current) / 1000)
       setReste(r)
       if (r <= 0) {
-        clearInterval(id)
+        annuler()
         repondreRef.current(null)
       }
-    }, 100)
-    return () => clearInterval(id)
-  }, [phase, carte, secondes])
+    })
+    return annuler
+  }, [phase, carte, secondes, minuteries])
 
   if (phase === 'brief') {
     return (
@@ -548,6 +550,7 @@ function Legende({ couleur, texte }: { couleur: string; texte: string }) {
 
 export function EtapeMemoire({ etape, ctx, surFin }: PropsEtape<'memoire'>) {
   useCadrageDistribution(ctx)
+  const minuteries = useMinuteries()
   const { height } = useWindowDimensions()
   const graine = useGraine()
   const secondes = secondesMemoire(etape, ctx.rang)
@@ -567,16 +570,16 @@ export function EtapeMemoire({ etape, ctx, surFin }: PropsEtape<'memoire'>) {
   useEffect(() => {
     if (phase !== 'lecture') return
     const debut = Date.now()
-    const id = setInterval(() => {
+    const annuler = minuteries.chaque(100, () => {
       const r = Math.max(0, secondes - (Date.now() - debut) / 1000)
       setReste(r)
       if (r <= 0) {
-        clearInterval(id)
+        annuler()
         setPhase('rappel')
       }
-    }, 100)
-    return () => clearInterval(id)
-  }, [phase, secondes])
+    })
+    return annuler
+  }, [phase, secondes, minuteries])
 
   const toucher = (k: number) => {
     if (places.includes(k)) return
@@ -586,7 +589,7 @@ export function EtapeMemoire({ etape, ctx, surFin }: PropsEtape<'memoire'>) {
       setPlaces(suite)
       if (suite.length === etape.points.length) {
         vibrerSucces()
-        setTimeout(() => {
+        minuteries.apres(700, () => {
           const v = verdictMemoire(ctx.rang, erreurs)
           surFin({
             mecanique: 'memoire',
@@ -607,7 +610,7 @@ export function EtapeMemoire({ etape, ctx, surFin }: PropsEtape<'memoire'>) {
             conseil: null,
             resultat: { erreurs },
           })
-        }, 700)
+        })
       }
     } else {
       vibrerErreur()
@@ -698,6 +701,7 @@ export function EtapeMemoire({ etape, ctx, surFin }: PropsEtape<'memoire'>) {
 
 export function EtapeTri({ etape, ctx, surFin }: PropsEtape<'tri'>) {
   useCadrageDistribution(ctx)
+  const minuteries = useMinuteries()
   const graine = useGraine()
   const ordre = useMemo(
     () =>
@@ -746,7 +750,7 @@ export function EtapeTri({ etape, ctx, surFin }: PropsEtape<'tri'>) {
     if (juste) {
       vibrerLeger()
       setRetour({ juste: true, choisie: categorie })
-      setTimeout(() => suivant(erreurs), 550)
+      minuteries.apres(550, () => suivant(erreurs))
     } else {
       vibrerErreur()
       setErreurs((e) => e + 1)

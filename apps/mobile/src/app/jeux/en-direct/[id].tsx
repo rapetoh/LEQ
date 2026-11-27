@@ -15,6 +15,8 @@ import Animated, {
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { useBarreEtatClaire } from '@/components/BarreEtat'
+import { useMinuteries } from '@/hooks/useMinuteries'
+import { usePorteMicro } from '@/hooks/usePorteMicro'
 import {
   AlerteBlanc,
   ChatDirect,
@@ -138,6 +140,8 @@ export default function EcranSegment() {
 
 function SegmentEnDirect({ seg }: { seg: Segment }) {
   useBarreEtatClaire()
+  usePorteMicro()
+  const minuteries = useMinuteries()
   const router = useRouter()
   const insets = useSafeAreaInsets()
   const enregistrer = useEnregistrerResultat()
@@ -158,7 +162,7 @@ function SegmentEnDirect({ seg }: { seg: Segment }) {
   const direct = useRef<Direct | null>(null)
   const sons = useRef(new Sons())
   const chat = useRef(new Chat())
-  const boucle = useRef<ReturnType<typeof setInterval> | null>(null)
+  const boucle = useRef<(() => void) | null>(null)
   const idCoeurs = useRef(0)
   const fini = useRef(false)
 
@@ -180,7 +184,7 @@ function SegmentEnDirect({ seg }: { seg: Segment }) {
   }, [besoinDeMots])
 
   const arreterBoucle = () => {
-    if (boucle.current) clearInterval(boucle.current)
+    boucle.current?.()
     boucle.current = null
   }
 
@@ -211,30 +215,31 @@ function SegmentEnDirect({ seg }: { seg: Segment }) {
     setPhase('fin')
     niveau.set(withTiming(0, { duration: 300 }))
     void enregistrer(seg.id, r)
+    // Left while the segment was closing: no jingle on another screen (the cleanup freed the rest).
+    if (!minuteries.vivant()) return
     const dureeJingle = sons.current.jouer(r.gagne ? 'gagne' : 'perdu')
     for (let i = 0; i < r.etoiles; i += 1) {
-      setTimeout(
-        () => {
-          sons.current.jouer('etoile', 0.8)
-          vibrerLeger()
-        },
-        dureeJingle + 250 + i * 320,
-      )
+      minuteries.apres(dureeJingle + 250 + i * 320, () => {
+        sons.current.jouer('etoile', 0.8)
+        vibrerLeger()
+      })
     }
-    setTimeout(
-      () => {
-        void d.liberer()
-        void sons.current.fermer()
-      },
-      dureeJingle + 400 + r.etoiles * 320 + 600,
-    )
-  }, [seg, enregistrer, niveau])
+    const sonsDuTour = sons.current
+    minuteries.apres(dureeJingle + 400 + r.etoiles * 320 + 600, () => {
+      // « Rejouer » may have started a new round meanwhile: it owns the sounds and the session now.
+      if (direct.current !== d) return
+      void d.liberer()
+      void sonsDuTour.fermer()
+    })
+  }, [seg, enregistrer, niveau, minuteries])
 
   const lancer = useCallback(async () => {
     if ((await demanderMicro()) !== 'accorde') {
       setPhase('microRefuse')
       return
     }
+    // Left while the permission was being asked: nothing opens.
+    if (!minuteries.vivant()) return
     fini.current = false
     setMessages([])
     setCoeurs([])
@@ -257,28 +262,35 @@ function SegmentEnDirect({ seg }: { seg: Segment }) {
       await d.ouvrir(() => {
         arreterBoucle()
         void d.abandonner()
+        // The round is over: a countdown still running stops at its next beat.
+        if (direct.current === d) direct.current = null
         setPhase('interrompu')
       })
+      if (!minuteries.vivant() || direct.current !== d) {
+        void d.abandonner()
+        return
+      }
       await sons.current.charger()
     } catch {
       setPhase('interrompu')
       return
     }
+    if (!minuteries.vivant() || direct.current !== d) return
     // 0.3 s learn the room, then 3, 2, 1, each tick heard by nobody but the person.
     for (const n of [3, 2, 1]) {
-      await new Promise((r) => setTimeout(r, n === 3 ? 450 : 750))
+      await minuteries.attendre(n === 3 ? 450 : 750)
       if (direct.current !== d) return
       setCompte(n)
       d.micro.assourdir(sons.current.jouer('tic', 0.7) + 60)
       vibrerLeger()
     }
-    await new Promise((r) => setTimeout(r, 750))
+    await minuteries.attendre(750)
     if (direct.current !== d) return
     d.micro.assourdir(sons.current.jouer('antenne', 0.9) + 80)
     d.prendreLAntenne()
     setCompte(0)
     setPhase('direct')
-    boucle.current = setInterval(() => {
+    boucle.current = minuteries.chaque(100, () => {
       const reactions = d.avancer(0.1)
       const courant = d.etat()
       setEtat(courant)
@@ -299,8 +311,8 @@ function SegmentEnDirect({ seg }: { seg: Segment }) {
       const texteFini =
         courant.lecture !== null && courant.lecture.position >= courant.lecture.lus.length
       if (courant.t >= seg.dureeS || texteFini) void finir()
-    }, 100)
-  }, [seg, textes.texte, bouche, rebond, niveau, finir, lancerCoeurs])
+    })
+  }, [seg, textes.texte, bouche, rebond, niveau, finir, lancerCoeurs, minuteries])
 
   // A segment lasts under a minute and replays in one tap: leaving asks nothing. A dialog
   // would let the dead air run on behind it, which is how it was (2026-10-24, the simulator).
@@ -312,7 +324,10 @@ function SegmentEnDirect({ seg }: { seg: Segment }) {
   }, [router])
 
   const rejouer = () => {
+    // The last round gives its session back now; the new one claims it after.
+    const ancien = direct.current
     direct.current = null
+    void ancien?.liberer()
     setEtat(null)
     setPhase('brief')
     setManche((m) => m + 1)

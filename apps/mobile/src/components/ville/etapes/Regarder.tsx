@@ -13,6 +13,7 @@ import Animated, {
 } from 'react-native-reanimated'
 
 import { Bouton } from '@/components/ui/Bouton'
+import { useMinuteries } from '@/hooks/useMinuteries'
 import { t, tNombre } from '@/i18n/fr'
 import { normaliser, syllabes } from '@/services/mots'
 import { nombreEntier } from '@/services/nombres'
@@ -36,6 +37,7 @@ import {
 // ── Observer ──────────────────────────────────────────────────────────────────────────────
 
 export function EtapeObserver({ etape, ctx, surFin }: PropsEtape<'observer'>) {
+  const minuteries = useMinuteries()
   const [phase, setPhase] = useState<'consigne' | 'regarde'>('consigne')
   const duree = Math.round(etape.duree_s * REGLAGES_RANG[ctx.rang].duree)
   const [reste, setReste] = useState(duree)
@@ -49,11 +51,11 @@ export function EtapeObserver({ etape, ctx, surFin }: PropsEtape<'observer'>) {
   useEffect(() => {
     if (phase !== 'regarde') return
     const debut = Date.now()
-    const id = setInterval(() => {
+    const annuler = minuteries.chaque(200, () => {
       const r = Math.max(0, duree - Math.floor((Date.now() - debut) / 1000))
       setReste(r)
       if (r === 0) {
-        clearInterval(id)
+        annuler()
         vibrerLeger()
         if (etape.decor) ctx.envoyer(commandeDecor(ctx.decor, ctx.personnages, ctx.moi))
         surFin({
@@ -66,8 +68,8 @@ export function EtapeObserver({ etape, ctx, surFin }: PropsEtape<'observer'>) {
           resultat: {},
         })
       }
-    }, 200)
-    return () => clearInterval(id)
+    })
+    return annuler
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase])
 
@@ -125,6 +127,7 @@ export function occurrencesEstimees(texte: string, cibles: readonly string[], du
 }
 
 export function EtapeReperer({ etape, ctx, surFin }: PropsEtape<'reperer'>) {
+  const minuteries = useMinuteries()
   const [phase, setPhase] = useState<'consigne' | 'chargement' | 'ecoute' | 'indisponible'>(
     'consigne',
   )
@@ -159,7 +162,12 @@ export function EtapeReperer({ etape, ctx, surFin }: PropsEtape<'reperer'>) {
       parlee: false,
       moments: [],
       lignes: [
-        { texte: tNombre(v.attrapees, 'ville.reperer.attrapee', 'ville.reperer.attrapees', { total }), ok: v.gagnee },
+        {
+          texte: tNombre(v.attrapees, 'ville.reperer.attrapee', 'ville.reperer.attrapees', {
+            total,
+          }),
+          ok: v.gagnee,
+        },
         ...(v.fausses > 0
           ? [
               {
@@ -196,7 +204,7 @@ export function EtapeReperer({ etape, ctx, surFin }: PropsEtape<'reperer'>) {
         },
       })
       .then(() => {
-        if (!fini.current) setTimeout(terminer, 1200)
+        if (!fini.current) minuteries.apres(1200, terminer)
       })
   }
 

@@ -24,6 +24,7 @@ import Animated, {
 
 import { Bouton } from '@/components/ui/Bouton'
 import { Icone } from '@/components/ui/Icone'
+import { useMinuteries } from '@/hooks/useMinuteries'
 import { t, tNombre } from '@/i18n/fr'
 import { prechargerLigne } from '@/services/ville/voix'
 import { vibrerErreur, vibrerLeger, vibrerSucces } from '@/services/vibrations'
@@ -98,7 +99,12 @@ export function EtapeChoisir({ etape, ctx, surFin }: PropsEtape<'choisir'>) {
       parlee: false,
       moments: [],
       lignes: [
-        { texte: tNombre(v.justes, 'ville.choisir.juste', 'ville.choisir.justes', { total: attendues }), ok: v.gagnee },
+        {
+          texte: tNombre(v.justes, 'ville.choisir.juste', 'ville.choisir.justes', {
+            total: attendues,
+          }),
+          ok: v.gagnee,
+        },
       ],
       conseil: null,
       resultat: { justes: v.justes, choix: choix.current },
@@ -277,8 +283,10 @@ export function EtapeJuger({ etape, ctx, surFin }: PropsEtape<'juger'>) {
   }
 
   const continuer = () => {
-    const juste = verdictJuger(etape, ctx.rang, [...ecartees, ...(pris === null ? [] : [pris])])
-      .gagnee
+    const juste = verdictJuger(etape, ctx.rang, [
+      ...ecartees,
+      ...(pris === null ? [] : [pris]),
+    ]).gagnee
     const bonne = etape.options.find((o) => o.faible)
     surFin({
       mecanique: 'juger',
@@ -349,9 +357,7 @@ export function EtapeJuger({ etape, ctx, surFin }: PropsEtape<'juger'>) {
                 key={i}
                 texte={o.texte}
                 etat={etat}
-                explication={
-                  ecartee || (revele && (choisie || o.faible)) ? o.explication : null
-                }
+                explication={ecartee || (revele && (choisie || o.faible)) ? o.explication : null}
                 onPress={() => {
                   if (revele || ecartee) return
                   vibrerLeger()
@@ -385,6 +391,7 @@ export function EtapeJuger({ etape, ctx, surFin }: PropsEtape<'juger'>) {
 
 export function EtapeOrdonner({ etape, ctx, surFin }: PropsEtape<'ordonner'>) {
   const { height } = useWindowDimensions()
+  const minuteries = useMinuteries()
   const [graine] = useState(() => 1 + Math.floor(Math.random() * 10_000))
   const melange = useMemo(
     () =>
@@ -405,7 +412,7 @@ export function EtapeOrdonner({ etape, ctx, surFin }: PropsEtape<'ordonner'>) {
       vibrerLeger()
       setPlaces((p) => [...p, i])
       setRefus(null)
-      if (places.length + 1 === etape.morceaux.length) setTimeout(vibrerSucces, 120)
+      if (places.length + 1 === etape.morceaux.length) minuteries.apres(120, vibrerSucces)
     } else {
       vibrerErreur()
       setErreurs((e) => e + 1)
@@ -479,9 +486,7 @@ export function EtapeOrdonner({ etape, ctx, surFin }: PropsEtape<'ordonner'>) {
             ))}
         </View>
         {erreurs > 0 ? (
-          <Text
-            style={[styles.compteErreurs, erreurs > nPermises && styles.compteErreursTrop]}
-          >
+          <Text style={[styles.compteErreurs, erreurs > nPermises && styles.compteErreursTrop]}>
             {erreurs === 1
               ? t('ville.ordonner.uneErreur')
               : t('ville.ordonner.erreurs', { n: erreurs })}

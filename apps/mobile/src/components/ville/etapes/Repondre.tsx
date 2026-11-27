@@ -64,7 +64,7 @@ export const VUES_INTERLOCUTEUR = [
 
 export function EtapeRepondre({ etape, index, ctx, surFin, surEchec }: PropsEtape<'repondre'>) {
   const reglage = REGLAGES_RANG[ctx.rang]
-  const { compte, lancer, arreter, liberer, jouer, seance } = useSeanceEtape()
+  const { compte, lancer, arreter, rejuger, liberer, jouer, seance, minuteries } = useSeanceEtape()
   const n = etape.questions.length
   const minimum = minimumRepondre(etape, ctx.rang)
   const { demarrageMaxS } = reglagesReponse(ctx.rang)
@@ -130,7 +130,7 @@ export function EtapeRepondre({ etape, index, ctx, surFin, surEchec }: PropsEtap
       })
       const premiereManquee = v.verdicts.findIndex((x) => !x.compte)
       const ms = jouer(v.gagnee ? 'gagne' : 'perdu')
-      setTimeout(() => void liberer(), ms + 600)
+      minuteries.apres(ms + 600, () => void liberer())
       ctx.plateau.agir(etape.par, { nom: 'expression', valeur: v.gagnee ? 'joie' : 'neutre' })
       const propre = { ...b, blancs: sansLesRepliques(b.blancs, plages.current) }
       surFin({
@@ -147,7 +147,7 @@ export function EtapeRepondre({ etape, index, ctx, surFin, surEchec }: PropsEtap
         resultat: { comptees: v.comptees, verdicts: v.verdicts },
       })
     },
-    [ctx.plateau, ctx.rang, etape, jouer, liberer, reglage.blancMaxS, surFin],
+    [ctx.plateau, ctx.rang, etape, jouer, liberer, minuteries, reglage.blancMaxS, surFin],
   )
 
   const finir = useCallback(async () => {
@@ -212,12 +212,12 @@ export function EtapeRepondre({ etape, index, ctx, surFin, surEchec }: PropsEtap
       vibrerLeger()
       const prochaine = courante.current + 1
       if (prochaine >= n) {
-        setTimeout(() => void finir(), 500)
+        minuteries.apres(500, () => void finir())
         return
       }
-      setTimeout(() => poser(s, prochaine), 900)
+      minuteries.apres(900, () => poser(s, prochaine))
     },
-    [ctx.plateau, etape.par, finir, n, poser],
+    [ctx.plateau, etape.par, finir, minuteries, n, poser],
   )
 
   const tic = (s: Seance) => {
@@ -310,7 +310,7 @@ export function EtapeRepondre({ etape, index, ctx, surFin, surEchec }: PropsEtap
       <AttenteReseau
         bas={ctx.bas}
         onReessayer={async () => {
-          const b = await seance.current?.rejuger()
+          const b = await rejuger()
           if (b && b.nonJugees === 0) await conclure(b)
         }}
       />

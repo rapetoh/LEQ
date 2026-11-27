@@ -2,7 +2,7 @@ import { issueDuel, lienInvitationDuel, type CoteDuel, type DuelVue } from '@leq
 import { useQueryClient } from '@tanstack/react-query'
 import * as Clipboard from 'expo-clipboard'
 import { useLocalSearchParams, useRouter } from 'expo-router'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { RefreshControl, ScrollView, Share, StyleSheet, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
@@ -13,6 +13,8 @@ import { Bouton } from '@/components/ui/Bouton'
 import { Carte } from '@/components/ui/Carte'
 import { Icone } from '@/components/ui/Icone'
 import { Titre } from '@/components/ui/Titre'
+import { useLectureDeLEcran } from '@/hooks/useLectureDeLEcran'
+import { useEcranDevant } from '@/hooks/useEcranDevant'
 import { t } from '@/i18n/fr'
 import { useActualisation } from '@/services/actualisation'
 import { creerDuel, invaliderArene, messageRefus, useMesDuels } from '@/services/arene'
@@ -42,6 +44,7 @@ export default function EcranDuel() {
   const theme = useTheme()
   const { enCours: actualisation, actualiser } = useActualisation()
   const router = useRouter()
+  const devant = useEcranDevant()
   const insets = useSafeAreaInsets()
   const clientRequetes = useQueryClient()
   const duels = useMesDuels()
@@ -50,7 +53,7 @@ export default function EcranDuel() {
   const [message, setMessage] = useState<string | null>(null)
   const [revanche, setRevanche] = useState(false)
 
-  useEffect(() => () => lecteur.arreter(), [])
+  useLectureDeLEcran()
 
   if (duels.isPending) return <EcranChargement />
   const duel = duels.data?.find((d) => d.id === id)
@@ -72,8 +75,8 @@ export default function EcranDuel() {
     }
     setEcoute({ prise: cote.prise_id, etat: 'chargement' })
     try {
-      await lecteur.jouer(await urlSignee(cote.chemin_audio), () => setEcoute(null))
-      setEcoute({ prise: cote.prise_id, etat: 'lecture', depuis: maintenant() })
+      if (await lecteur.jouer(urlSignee(cote.chemin_audio), () => setEcoute(null)))
+        setEcoute({ prise: cote.prise_id, etat: 'lecture', depuis: maintenant() })
     } catch (erreur) {
       console.warn('duel: lecture impossible', erreur)
       setEcoute(null)
@@ -102,7 +105,7 @@ export default function EcranDuel() {
       const nouveau = await creerDuel(duel.sujet)
       compter('duel_cree')
       invaliderArene(clientRequetes)
-      router.replace(`/duel/${nouveau.id}`)
+      if (devant()) router.replace(`/duel/${nouveau.id}`)
     } catch (erreur) {
       setMessage(messageRefus(erreur))
       setRevanche(false)

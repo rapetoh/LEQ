@@ -13,6 +13,7 @@ import Animated, {
 } from 'react-native-reanimated'
 
 import { Icone } from '@/components/ui/Icone'
+import { useMinuteries } from '@/hooks/useMinuteries'
 import { t } from '@/i18n/fr'
 import type { MessageChat } from '@/services/enDirect/chat'
 import { VOLUME_VERT } from '@/services/enDirect/public'
@@ -286,12 +287,12 @@ function Coeur({
   surFin: () => void
 }) {
   const avance = useSharedValue(0)
+  const minuteries = useMinuteries()
   useEffect(() => {
     avance.set(withTiming(1, { duration: 1700, easing: Easing.out(Easing.quad) }))
     // The parent drops the heart once it has risen.
-    const minuteur = setTimeout(surFin, 1750)
-    return () => clearTimeout(minuteur)
-  }, [avance, surFin])
+    return minuteries.apres(1750, surFin)
+  }, [avance, surFin, minuteries])
   const style = useAnimatedStyle(() => ({
     opacity: avance.value < 0.15 ? avance.value / 0.15 : 1 - (avance.value - 0.15) / 0.85,
     transform: [

@@ -10,6 +10,8 @@ import { EcranChargement } from '@/components/EcransEtat'
 import { Bouton } from '@/components/ui/Bouton'
 import { Degrade } from '@/components/ui/Degrade'
 import { Titre } from '@/components/ui/Titre'
+import { useMinuteries } from '@/hooks/useMinuteries'
+import { useLectureDeLEcran } from '@/hooks/useLectureDeLEcran'
 import { t } from '@/i18n/fr'
 import {
   chargerPaire,
@@ -48,6 +50,8 @@ export default function Voter() {
   const router = useRouter()
   const insets = useSafeAreaInsets()
   const clientRequetes = useQueryClient()
+  const minuteries = useMinuteries()
+  useLectureDeLEcran()
   const configuration = useConfiguration()
   const points = configuration.data?.points_par_vote ?? 5
   const [etat, setEtat] = useState<Etat>({ phase: 'chargement' })
@@ -73,12 +77,9 @@ export default function Voter() {
 
   useEffect(() => {
     // The first pair is drawn after the first paint: the screen already shows its waiting state.
-    const minuteur = setTimeout(() => void suivante(1, true), 0)
-    return () => {
-      clearTimeout(minuteur)
-      lecteur.arreter()
-    }
-  }, [suivante])
+    const annuler = minuteries.apres(0, () => void suivante(1, true))
+    return annuler
+  }, [suivante, minuteries])
 
   const ecouter = async (priseId: string) => {
     if (ecoute?.prise === priseId) {
@@ -89,7 +90,9 @@ export default function Voter() {
     }
     setMessageLecture(null)
     setEcoute({ prise: priseId, etat: 'chargement' })
-    try {
+    let introuvable = false
+    // The address is fetched inside the play, so leaving meanwhile means it never starts.
+    const adresse = (async () => {
       const { data, error } = await supabase
         .from('prises_publiques')
         .select('chemin_audio')
@@ -97,16 +100,23 @@ export default function Voter() {
         .maybeSingle()
       if (error) throw new Error(error.message)
       const chemin = (data as { chemin_audio?: string | null } | null)?.chemin_audio
+      if (!chemin) {
+        introuvable = true
+        throw new Error('prise sans audio')
+      }
+      return urlSignee(chemin)
+    })()
+    try {
+      if (await lecteur.jouer(adresse, () => setEcoute(null)))
+        setEcoute({ prise: priseId, etat: 'lecture', depuis: maintenant() })
+    } catch (erreur) {
       // A take whose audio is gone, or withdrawn by moderation: say it, rather than a control
       // that does nothing twice and leaves the person voting on a voice they never heard.
-      if (!chemin) {
+      if (introuvable) {
         setEcoute(null)
         setMessageLecture(t('arene.lectureIndisponible'))
         return
       }
-      await lecteur.jouer(await urlSignee(chemin), () => setEcoute(null))
-      setEcoute({ prise: priseId, etat: 'lecture', depuis: maintenant() })
-    } catch (erreur) {
       console.warn('arène: lecture impossible', erreur)
       setEcoute(null)
       setMessageLecture(t('arene.lectureEchouee'))

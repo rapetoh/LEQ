@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Bouton } from '@/components/ui/Bouton'
 import { Carte } from '@/components/ui/Carte'
 import { Titre } from '@/components/ui/Titre'
+import { useEcranDevant } from '@/hooks/useEcranDevant'
 import { t } from '@/i18n/fr'
 import { creerDuel, invaliderArene, messageRefus } from '@/services/arene'
 import { compter } from '@/services/usage'
@@ -20,6 +21,7 @@ import { espaces, rayons, typographie } from '@/theme/tokens'
 export default function NouveauDuel() {
   const theme = useTheme()
   const router = useRouter()
+  const devant = useEcranDevant()
   const insets = useSafeAreaInsets()
   const clientRequetes = useQueryClient()
   const [sujet, setSujet] = useState('')
@@ -33,7 +35,7 @@ export default function NouveauDuel() {
       const duel = await creerDuel(sujet.trim())
       compter('duel_cree')
       invaliderArene(clientRequetes)
-      router.replace(`/duel/${duel.id}`)
+      if (devant()) router.replace(`/duel/${duel.id}`)
     } catch (erreur) {
       setMessage(messageRefus(erreur))
       setEnvoi(false)

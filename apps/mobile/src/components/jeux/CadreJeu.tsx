@@ -11,6 +11,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { useBarreEtatClaire } from '@/components/BarreEtat'
 import { Icone } from '@/components/ui/Icone'
+import { useMinuteries } from '@/hooks/useMinuteries'
 import { t } from '@/i18n/fr'
 import { FondSombre } from '@/theme/FondSombre'
 import { useTheme } from '@/theme/ThemeProvider'
@@ -133,6 +134,7 @@ export function Vies({ restantes, total }: { restantes: number; total: number })
 export function CompteARebours({ onFini }: { onFini: () => void }) {
   const [reste, setReste] = useState(3)
   const echelle = useSharedValue(0.6)
+  const minuteries = useMinuteries()
   const fini = useRef(onFini)
   useEffect(() => {
     fini.current = onFini
@@ -144,9 +146,8 @@ export function CompteARebours({ onFini }: { onFini: () => void }) {
     }
     echelle.set(0.6)
     echelle.set(withSpring(1, { damping: 9 }))
-    const minuteur = setTimeout(() => setReste((r) => r - 1), 700)
-    return () => clearTimeout(minuteur)
-  }, [reste, echelle])
+    return minuteries.apres(700, () => setReste((r) => r - 1))
+  }, [reste, echelle, minuteries])
   const style = useAnimatedStyle(() => ({ transform: [{ scale: echelle.get() }] }))
   if (reste === 0) return null
   return (

@@ -15,6 +15,7 @@ import { PortraitRebecca } from '@/components/Rebecca'
 import { Bouton } from '@/components/ui/Bouton'
 import { Carte } from '@/components/ui/Carte'
 import { Titre } from '@/components/ui/Titre'
+import { useMinuteries } from '@/hooks/useMinuteries'
 import { t } from '@/i18n/fr'
 import { chargerTranscription, messageRefus, useDebat } from '@/services/debat'
 import { urlAvatar } from '@/services/photo'
@@ -46,6 +47,7 @@ export default function Debrief() {
   useBarreEtatClaire()
   const router = useRouter()
   const insets = useSafeAreaInsets()
+  const minuteries = useMinuteries()
   const { debatId = '' } = useLocalSearchParams<{ debatId: string }>()
   const debat = useDebat(debatId)
   const profil = useProfil()
@@ -69,18 +71,16 @@ export default function Debrief() {
 
   useEffect(() => {
     if (debrief !== null || debat.isError || essais >= ESSAIS_MAX) return
-    const battement = setInterval(() => {
+    return minuteries.chaque(INTERVALLE_MS, () => {
       setEssais((precedents) => precedents + 1)
       void rafraichir()
-    }, INTERVALLE_MS)
-    return () => clearInterval(battement)
-  }, [debrief, debat.isError, essais, rafraichir])
+    })
+  }, [debrief, debat.isError, essais, rafraichir, minuteries])
 
   useEffect(() => {
     if (cible === null) return
-    const fin = setTimeout(() => setCible(null), SURLIGNAGE_MS)
-    return () => clearTimeout(fin)
-  }, [cible])
+    return minuteries.apres(SURLIGNAGE_MS, () => setCible(null))
+  }, [cible, minuteries])
 
   /** Opens the debate and brings the quoted turn into view, once it has been laid out. */
   const allerAuTour = (numero: number) => {
@@ -94,7 +94,7 @@ export default function Debrief() {
           animated: true,
         })
       } else if (restants > 0) {
-        setTimeout(() => essayer(restants - 1), 60)
+        minuteries.apres(60, () => essayer(restants - 1))
       }
     }
     essayer(20)

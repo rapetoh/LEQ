@@ -13,6 +13,7 @@ import Animated, {
 import { scheduleOnRN } from 'react-native-worklets'
 
 import { Icone } from '@/components/ui/Icone'
+import { useMinuteries } from '@/hooks/useMinuteries'
 import { t } from '@/i18n/fr'
 import { melanger } from '@/services/jeux'
 import { vibrerErreur, vibrerLeger } from '@/services/vibrations'
@@ -59,6 +60,7 @@ export function MotsTombants({
   onFin: (reponses: ReponsesJeu, dureeS: number) => void
   onQuitter: () => void
 }) {
+  const minuteries = useMinuteries()
   const [phase, setPhase] = useState<'rebours' | 'partie'>('rebours')
   const [mots, setMots] = useState<MotEnChute[]>([])
   const [hauteur, setHauteur] = useState(0)
@@ -109,11 +111,11 @@ export function MotsTombants({
     if (phase !== 'partie' || hauteur === 0) return
     debut.current = Date.now()
     let prochain = 0
-    const battement = setInterval(() => {
+    const annuler = minuteries.chaque(80, () => {
       const passe = Date.now() - debut.current
       setEcoule(passe)
       if (passe >= dureeMs) {
-        clearInterval(battement)
+        annuler()
         terminer()
         return
       }
@@ -136,9 +138,9 @@ export function MotsTombants({
           dureeMs: CHUTE_DEBUT_MS - (CHUTE_DEBUT_MS - CHUTE_FIN_MS) * avance,
         },
       ])
-    }, 80)
-    return () => clearInterval(battement)
-  }, [phase, hauteur, dureeMs, terminer, tirerMot])
+    })
+    return annuler
+  }, [phase, hauteur, dureeMs, terminer, tirerMot, minuteries])
 
   useEffect(() => {
     if (phase === 'partie' && vies === 0) terminer()

@@ -45,7 +45,7 @@ export function EtapeTenir({ etape, ctx, surFin, surEchec }: PropsEtape<'tenir'>
   const duree = Math.round(etape.duree_s * reglage.duree)
   const taille = Math.max(1, ctx.tailleFoule)
   const objectifN = Math.max(1, Math.ceil(etape.objectif * taille))
-  const { compte, lancer, arreter, liberer, jouer } = useSeanceEtape()
+  const { compte, lancer, arreter, liberer, jouer, minuteries } = useSeanceEtape()
 
   const [phase, setPhase] = useState<'brief' | 'direct' | 'fin'>('brief')
   const [temps, setTemps] = useState(0)
@@ -97,7 +97,7 @@ export function EtapeTenir({ etape, ctx, surFin, surEchec }: PropsEtape<'tenir'>
     const final = Math.round(partRef.current * taille)
     const gagnee = final >= objectifN
     const ms = jouer(gagnee ? 'gagne' : 'perdu')
-    setTimeout(() => void liberer(), ms + 600)
+    minuteries.apres(ms + 600, () => void liberer())
     const finale =
       final === 0
         ? t('ville.tenir.finaleAucune')
@@ -127,7 +127,18 @@ export function EtapeTenir({ etape, ctx, surFin, surEchec }: PropsEtape<'tenir'>
       parole: paroleDe(b, reglage.blancMaxS),
       resultat: { presents: final, taille, objectif: objectifN, places: placesRef.current },
     })
-  }, [arreter, etape, jouer, liberer, objectifN, reglage.blancMaxS, surEchec, surFin, taille])
+  }, [
+    arreter,
+    etape,
+    jouer,
+    liberer,
+    minuteries,
+    objectifN,
+    reglage.blancMaxS,
+    surEchec,
+    surFin,
+    taille,
+  ])
 
   const tic = (s: Seance) => {
     const maintenant = s.temps()
@@ -173,7 +184,7 @@ export function EtapeTenir({ etape, ctx, surFin, surEchec }: PropsEtape<'tenir'>
         surBequille: (mot) => {
           vibrerErreur()
           setBequille(mot)
-          setTimeout(() => setBequille((b) => (b === mot ? null : b)), 1400)
+          minuteries.apres(1400, () => setBequille((b) => (b === mot ? null : b)))
           appliquer(choqueFoule(partRef.current, 'bequille', ctx.rang))
         },
       },
@@ -258,7 +269,12 @@ export function EtapeTenir({ etape, ctx, surFin, surEchec }: PropsEtape<'tenir'>
       <CompteARebours n={compte} />
       {phase === 'direct' && compte === 0 ? (
         <View style={[styles.bas, { paddingBottom: ctx.bas + espaces.m }]} pointerEvents="none">
-          <RetourVoix niveau={voix.niveau} parle={voix.parle} texte={voix.texte} invite={t('ville.scene.aToi')} />
+          <RetourVoix
+            niveau={voix.niveau}
+            parle={voix.parle}
+            texte={voix.texte}
+            invite={t('ville.scene.aToi')}
+          />
           <Vumetre volumeDb={volume} bande={reglagesFoule(ctx.rang).porte} />
         </View>
       ) : null}

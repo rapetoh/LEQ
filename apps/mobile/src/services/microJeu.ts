@@ -11,6 +11,7 @@ import { AudioManager, AudioRecorder, type AudioEventSubscription } from 'react-
 
 import { LeqEcoute, type TexteReconnu } from '../../modules/leq-ecoute'
 import { Ecoute } from './ecoute'
+import { prendreJetonMicro, tenirMicro, type JetonMicro } from './gardeMicro'
 import { lecteur } from './lecture'
 import { prendreSessionAudio, rendreSessionAudio, type ReclamationAudio } from './sessionAudio'
 
@@ -45,8 +46,16 @@ export class MicroJeu {
   private abandonne = false
   /** Frames are ignored until this time (ms): the phone's own vibration is not a voice. */
   private sourdJusqua = 0
+  /** Releases the guard (services/gardeMicro.ts) once the microphone stops. */
+  private lacher: (() => void) | null = null
 
   async demarrer(options: OptionsMicroJeu = {}): Promise<void> {
+    let jeton: JetonMicro
+    try {
+      jeton = prendreJetonMicro()
+    } catch (erreur) {
+      throw new ErreurMicroJeu(messageDe(erreur))
+    }
     lecteur.arreter()
     this.abandonne = false
     try {
@@ -90,7 +99,8 @@ export class MicroJeu {
         this.ecoute.pousser(echantillons, sourd)
         // While the phone itself speaks (a character's line, a vibration), the recogniser hears
         // silence: otherwise the character's words would be taken for the person's.
-        if (this.motsDisponibles) LeqEcoute?.envoyer(sourd ? new Float32Array(echantillons.length) : echantillons)
+        if (this.motsDisponibles)
+          LeqEcoute?.envoyer(sourd ? new Float32Array(echantillons.length) : echantillons)
       },
     )
     recorder.onError((erreur) => console.warn('jeu: erreur micro', erreur.message))
@@ -103,6 +113,19 @@ export class MicroJeu {
     if (this.abandonne) {
       await this.arreter()
       return
+    }
+    // The screen may have gone while the native layer was starting: the guard refuses, and the
+    // microphone closes before it heard anything.
+    try {
+      this.lacher = tenirMicro(jeton, {
+        couper: () => {
+          void this.arreter()
+          options.surInterruption?.()
+        },
+      })
+    } catch (erreur) {
+      await this.arreter()
+      throw new ErreurMicroJeu(messageDe(erreur))
     }
     AudioManager.observeAudioInterruptions(true)
     this.interruption = AudioManager.addSystemEventListener('interruption', (e) => {
@@ -121,6 +144,8 @@ export class MicroJeu {
    */
   async arreter({ garderSession = false }: { garderSession?: boolean } = {}): Promise<void> {
     this.abandonne = true
+    this.lacher?.()
+    this.lacher = null
     this.interruption?.remove()
     this.interruption = undefined
     try {
@@ -146,7 +171,6 @@ export class MicroJeu {
 
   async rendreSession(): Promise<void> {
     try {
-      AudioManager.observeAudioInterruptions(false)
       await rendreSessionAudio(this.reclamation)
     } catch {
       // Best effort, as for the debate: nothing useful is left to do if it refuses.

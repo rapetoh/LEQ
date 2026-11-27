@@ -12,6 +12,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated'
 
+import { useMinuteries } from '@/hooks/useMinuteries'
 import { couleurs } from '@/theme/tokens'
 
 // The launch, drawn over the app while it loads: the mark writes itself. The screen holds plain
@@ -88,6 +89,7 @@ type Props = {
 
 export function Lancement({ pret, onPremierRendu, onFin }: Props) {
   const mouvementReduit = useReducedMotion()
+  const minuteries = useMinuteries()
   const [demarre, setDemarre] = useState(false)
   const [gesteFini, setGesteFini] = useState(false)
 
@@ -118,8 +120,7 @@ export function Lancement({ pret, onPremierRendu, onFin }: Props) {
       // Reduce Motion on nothing will ever animate it there.
       chute.set(1)
       visibilitePoint.set(1)
-      const immobile = setTimeout(() => setGesteFini(true), TEMPS.reposImmobile)
-      return () => clearTimeout(immobile)
+      return minuteries.apres(TEMPS.reposImmobile, () => setGesteFini(true))
     }
 
     const lettres = [lettre0, lettre1, lettre2]
@@ -164,8 +165,7 @@ export function Lancement({ pret, onPremierRendu, onFin }: Props) {
       ),
     )
 
-    const minuteur = setTimeout(() => setGesteFini(true), TEMPS.sortie)
-    return () => clearTimeout(minuteur)
+    return minuteries.apres(TEMPS.sortie, () => setGesteFini(true))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [demarre, mouvementReduit])
 

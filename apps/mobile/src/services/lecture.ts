@@ -31,9 +31,16 @@ export class Lecteur {
   private surFin: (() => void) | null = null
   private generation = 0
 
-  async jouer(url: string, surFin?: () => void): Promise<void> {
+  /**
+   * Plays a take; answers false when it was stopped or superseded before it could start. The
+   * address may still be on its way: the play takes its turn now, so leaving the screen while the
+   * address is fetched (`arreter`) means it never starts.
+   */
+  async jouer(adresse: string | Promise<string>, surFin?: () => void): Promise<boolean> {
     this.arreter()
     const mienne = ++this.generation
+    const url = await adresse
+    if (mienne !== this.generation) return false
     const contexte = this.contexte ?? new AudioContext()
     this.contexte = contexte
     // Decoded by the context, so the buffer comes out at the context's own rate. The takes are
@@ -41,7 +48,7 @@ export class Lecteur {
     // its 16 kHz and the context played it three times too fast and too high, which is the
     // cartoon voice Roch heard on his own passage (2026-09-17).
     const mémoire = await contexte.decodeAudioData(url)
-    if (mienne !== this.generation) return
+    if (mienne !== this.generation) return false
     const source = contexte.createBufferSource()
     source.buffer = mémoire
     source.connect(contexte.destination)
@@ -54,6 +61,7 @@ export class Lecteur {
     }
     source.start(contexte.currentTime)
     this.source = source
+    return true
   }
 
   arreter(): void {

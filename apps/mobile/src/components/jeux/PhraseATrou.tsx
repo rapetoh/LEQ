@@ -10,6 +10,7 @@ import Animated, {
 
 import { Bouton } from '@/components/ui/Bouton'
 import { Icone } from '@/components/ui/Icone'
+import { useMinuteries } from '@/hooks/useMinuteries'
 import { t } from '@/i18n/fr'
 import { melanger } from '@/services/jeux'
 import { vibrerErreur, vibrerLeger } from '@/services/vibrations'
@@ -34,6 +35,7 @@ export function PhraseATrou({
 }) {
   // The order of the choices is shuffled once per game; the answer keeps its original index.
   const [ordres] = useState(() => jeu.questions.map((q) => melanger(q.choix.map((_c, i) => i))))
+  const minuteries = useMinuteries()
   const [debut] = useState(() => Date.now())
   const [index, setIndex] = useState(0)
   const [choix, setChoix] = useState<Choix[]>([])
@@ -49,17 +51,17 @@ export function PhraseATrou({
   // When the clock runs out, the sentence counts as missed.
   useEffect(() => {
     if (!chrono || repondu) return
-    const battement = setInterval(() => {
+    const annuler = minuteries.chaque(100, () => {
       const instant = Date.now()
       setMaintenant(instant)
       if (instant - debutQuestion >= jeu.secondes_par_question * 1000) {
-        clearInterval(battement)
+        annuler()
         vibrerErreur()
         setChoix((c) => (c.length > index ? c : [...c, null]))
       }
-    }, 100)
-    return () => clearInterval(battement)
-  }, [index, chrono, repondu, debutQuestion, jeu.secondes_par_question])
+    })
+    return annuler
+  }, [index, chrono, repondu, debutQuestion, jeu.secondes_par_question, minuteries])
 
   const repondre = (k: number) => {
     if (repondu) return

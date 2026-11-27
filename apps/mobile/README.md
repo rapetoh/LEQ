@@ -49,6 +49,21 @@ The words come from a local native module, `modules/leq-ecoute`: Apple's SpeechA
 and later, SFSpeechRecognizer on the device otherwise and on the simulator. A build made before
 the module exists has no words and the games say so; `leq://diagnostic` checks the whole chain.
 
+## Nothing outlives its screen (2026-11-27)
+
+Two rules, both enforced by `eslint.config.js`, since the microphone opened on the city's map
+after a step was left during its countdown:
+
+- **The microphone** opens only through `microJeu`, `enregistrement` or `debatAudio`, and each
+  passes `src/services/gardeMicro.ts` when its native recorder starts. A screen that records calls
+  `usePorteMicro()` first thing; without a focused screen holding a door, a recorder is refused,
+  and leaving, covering or backgrounding the screen stops (or pauses) it.
+- **Timers** in `src/app`, `src/components` and `src/hooks` go through `useMinuteries()`
+  (`apres`, `chaque`, `attendre`, `vivant`): they die with the component, and an async sequence
+  waiting on `attendre` stops there. After any other await that leads to sound, the microphone, a
+  write or a navigation, check `vivant()` (or `useEcranDevant()` before navigating). A take plays
+  with `lecteur.jouer(promesseDAdresse)` on a screen that calls `useLectureDeLEcran()`.
+
 ## Not here yet
 
 RevenueCat and the offers screen's real prices (account awaited), crash reporting. The `CLAUDE.md` and `AGENTS.md` files come from the Expo template and document SDK 57 conventions; the LEQ rules are in `docs/`.

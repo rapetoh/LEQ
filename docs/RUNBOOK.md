@@ -533,7 +533,17 @@ Three traps met in one evening, each looking like an app crash:
 - **The words of the games on the simulator.** SpeechAnalyzer is never available there, so the
   module falls back to SFSpeechRecognizer, whose permission `simctl privacy` cannot grant: tap
   « Allow » with `idb ui tap` (`~/Library/Python/3.9/bin/idb`). A voice played by the Mac's
-  speaker (`afplay`) reaches the simulator's microphone well enough for every check.
+  speaker (`afplay`) reaches the simulator's microphone well enough for every check:
+  `say -v Jacques -r 165 -o /tmp/x.aiff "…"` makes the French speech. The microphone also hears
+  the room, so only when nobody is talking near the Mac, and the Mac's volume is the speaker's.
+  On 2026-11-27 the iPhone 18 Pro simulator's French recogniser broke after one good run
+  (`kLSRErrorDomain` 300, « Failed to create recognizer from … mini.json », then 102 « Failed to
+  access assets »: the on-device fr_FR asset is a cryptex the simulator cannot mount); a reboot did
+  not help, a fresh device did (« LEQ voix »: `simctl create`, `simctl install` of the dev client's
+  `LEQ.app` from the other device, `leq://expo-development-client/?url=http%3A%2F%2Flocalhost%3A8081`,
+  sign in with `compte-ecrans.mjs --code`). The development console prints `garde: micro ouvert`,
+  `micro coupé`, `micro refusé` (src/services/gardeMicro.ts): leaving a step and reading no
+  `micro ouvert` afterwards is the check that the microphone stayed shut.
 - **Expo's precompiled Debug modules crash at launch** in `ExpoViewProps` (`EXC_BAD_ACCESS` in
   `Props::Props()`). For the simulator, compile them from source:
   `cd ios && EXPO_USE_PRECOMPILED_MODULES=0 pod install`, then

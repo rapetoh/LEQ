@@ -1,7 +1,7 @@
 import type { DuelVue, LigneClassement } from '@leq/domaine'
 import { useQueryClient } from '@tanstack/react-query'
 import { useRouter } from 'expo-router'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Alert, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native'
 
 import { Avatar, AvatarsDuel } from '@/components/Avatar'
@@ -18,6 +18,7 @@ import { CarteSquelette, Os, Squelette } from '@/components/ui/Squelette'
 import { Degrade } from '@/components/ui/Degrade'
 import { Icone } from '@/components/ui/Icone'
 import { Titre } from '@/components/ui/Titre'
+import { useLectureDeLEcran } from '@/hooks/useLectureDeLEcran'
 import { t } from '@/i18n/fr'
 import {
   invaliderArene,
@@ -171,7 +172,7 @@ function Sujet() {
   const [ecoute, setEcoute] = useState<Ecoute>(null)
   const [message, setMessage] = useState<string | null>(null)
   const [retrait, setRetrait] = useState(false)
-  useEffect(() => () => lecteur.arreter(), [])
+  useLectureDeLEcran()
   const ecouter = async (priseId: string, chemin: string) => {
     if (ecoute?.prise === priseId) {
       if (ecoute.etat === 'chargement') return
@@ -182,8 +183,8 @@ function Sujet() {
     setMessage(null)
     setEcoute({ prise: priseId, etat: 'chargement' })
     try {
-      await lecteur.jouer(await urlSignee(chemin), () => setEcoute(null))
-      setEcoute({ prise: priseId, etat: 'lecture', depuis: maintenant() })
+      if (await lecteur.jouer(urlSignee(chemin), () => setEcoute(null)))
+        setEcoute({ prise: priseId, etat: 'lecture', depuis: maintenant() })
     } catch (erreur) {
       console.warn('arène: lecture impossible', erreur)
       setEcoute(null)

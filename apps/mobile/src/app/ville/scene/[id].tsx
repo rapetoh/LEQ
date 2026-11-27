@@ -12,7 +12,7 @@ import {
 } from '@leq/domaine'
 import type { Commande, Evenement } from '@leq/ville/protocole'
 import { useQueryClient } from '@tanstack/react-query'
-import { Redirect, useLocalSearchParams, useRouter } from 'expo-router'
+import { Redirect, useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   Linking,
@@ -30,6 +30,8 @@ import { useBarreEtatClaire } from '@/components/BarreEtat'
 import { Bouton } from '@/components/ui/Bouton'
 import { Icone } from '@/components/ui/Icone'
 import { BlocRetour, LignesPartie } from '@/components/ville/BilanPartie'
+import { useMinuteries } from '@/hooks/useMinuteries'
+import { usePorteMicro } from '@/hooks/usePorteMicro'
 import { CompetencesPartie } from '@/components/ville/CompetencesPartie'
 import {
   Feuille,
@@ -92,6 +94,7 @@ export default function EcranScene() {
   const personnages = usePersonnages()
   const moi = useMonPersonnage()
   useBarreEtatClaire()
+  usePorteMicro()
 
   if (typeof id !== 'string') return <Redirect href="/(onglets)/ville" />
   if (scenario.isError) return <Introuvable />
@@ -137,6 +140,7 @@ function Scene({
   moi: ContexteScene['moi']
 }) {
   const router = useRouter()
+  const minuteries = useMinuteries()
   const insets = useSafeAreaInsets()
   const { height } = useWindowDimensions()
   const client = useQueryClient()
@@ -147,6 +151,13 @@ function Scene({
 
   const page = useRef<PageVilleRef>(null)
   const envoyer = useCallback((c: Commande) => page.current?.envoyer(c), [])
+  // The stage sleeps while another screen covers the scene, as the city's map does.
+  useFocusEffect(
+    useCallback(() => {
+      envoyer({ type: 'reprise' })
+      return () => envoyer({ type: 'pause' })
+    }, [envoyer]),
+  )
   const [plateau] = useState(() => new Plateau())
   useEffect(() => plateau.brancher(envoyer), [plateau, envoyer])
   const contenu = scenario.contenu
@@ -363,17 +374,27 @@ function Scene({
       if (index + 1 < contenu.etapes.length) {
         // « Lis la salle » seats its own audience: the next step gets the scene's cast back.
         if (contenu.etapes[index]?.mecanique === 'lire_salle') monterDecor()
-        setTimeout(() => setIndex(index + 1), r.gagnee === null ? 0 : 450)
+        minuteries.apres(r.gagnee === null ? 0 : 450, () => setIndex(index + 1))
         return
       }
       setSerieValidee(liste.some((x) => x.parlee) && serie.data?.validee_aujourdhui === false)
       setPhase('resultat')
       void enregistrer(liste, ecrireRetour(liste))
     },
-    [contenu.etapes, ecrireRetour, enregistrer, index, monterDecor, serie.data?.validee_aujourdhui],
+    [
+      contenu.etapes,
+      ecrireRetour,
+      enregistrer,
+      index,
+      minuteries,
+      monterDecor,
+      serie.data?.validee_aujourdhui,
+    ],
   )
 
   const surEchec = useCallback((e: EchecEtape) => {
+    // A step that fails while the noise question is up takes the question with it.
+    setBruitDemande(null)
     setEchec(e)
     setPhase('echec')
   }, [])

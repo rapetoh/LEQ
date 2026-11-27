@@ -32,6 +32,7 @@ import {
   TRAME_DEBAT,
   versInt16,
 } from './pcm'
+import { prendreJetonMicro, tenirMicro, type JetonMicro } from './gardeMicro'
 import {
   prendreSessionAudio,
   rendreSessionAudio,
@@ -81,6 +82,10 @@ export class AudioDebat {
   private reclamation: ReclamationAudio | null = null
   /** When the audio queued so far will have finished playing, as a clock reading. */
   private finDeVoix = 0
+  /** Releases the guard (services/gardeMicro.ts) once the debate stops. */
+  private lacher: (() => void) | null = null
+  /** Paused by the background: nothing restarts the microphone before the app comes back. */
+  private suspendu = false
 
   async demarrer(
     surTrame: EcouteurTrame,
@@ -88,6 +93,12 @@ export class AudioDebat {
     surNiveau?: EcouteurNiveau,
   ): Promise<void> {
     if (this.ouvert) return
+    let jeton: JetonMicro
+    try {
+      jeton = prendreJetonMicro()
+    } catch (erreur) {
+      throw new ErreurDebatAudio(messageDe(erreur))
+    }
     // Whatever the take player still holds goes first: one audio session, one owner at a time.
     lecteur.arreter()
     this.abandonne = false
@@ -136,6 +147,23 @@ export class AudioDebat {
       await this.arreter()
       return
     }
+    // Leaving the screen stops the debate's microphone; the background only pauses it, and it
+    // listens again when the app comes back with the debate in front.
+    try {
+      this.lacher = tenirMicro(jeton, {
+        couper: (raison) => {
+          if (raison === 'pause') void this.suspendre()
+          else void this.arreter()
+        },
+        reprendre: () => {
+          this.suspendu = false
+          void this.reprendreApresInterruption()
+        },
+      })
+    } catch (erreur) {
+      await this.arreter()
+      throw new ErreurDebatAudio(messageDe(erreur))
+    }
 
     AudioManager.observeAudioInterruptions(true)
     this.abonnementInterruption = AudioManager.addSystemEventListener(
@@ -155,9 +183,22 @@ export class AudioDebat {
     this.ouvert = true
   }
 
+  /** The app went to the background: the turn ends on what was heard, and the recorder stops. */
+  private async suspendre(): Promise<void> {
+    if (!this.ouvert || this.abandonne || !this.recorder) return
+    this.suspendu = true
+    this.envoiActif = false
+    this.surInterruption?.('coupe')
+    try {
+      await this.recorder.stop()
+    } catch (erreur) {
+      console.warn('debat: pause du micro', messageDe(erreur))
+    }
+  }
+
   /** Brings the microphone back after a call, an alarm, or anything else that took the session. */
   private async reprendreApresInterruption(): Promise<void> {
-    if (!this.ouvert || this.abandonne || !this.recorder) return
+    if (!this.ouvert || this.abandonne || this.suspendu || !this.recorder) return
     try {
       this.reclamation = await prendreSessionAudio(OPTIONS_SESSION_DEBAT)
       const reprise = await this.recorder.start()
@@ -166,6 +207,26 @@ export class AudioDebat {
     } catch (erreur) {
       console.warn('debat: micro non repris', messageDe(erreur))
       this.surInterruption?.('coupe')
+    }
+  }
+
+  /**
+   * The debate is over or cut: the microphone stops now, Rétor's last words still play. The
+   * screen that says « terminé » or « interrompu » must not be listening.
+   */
+  async fermerMicro(): Promise<void> {
+    this.envoiActif = false
+    this.ouvert = false
+    this.lacher?.()
+    this.lacher = null
+    const recorder = this.recorder
+    this.recorder = null
+    try {
+      recorder?.clearOnAudioReady()
+      recorder?.clearOnError()
+      await recorder?.stop()
+    } catch (erreur) {
+      console.warn('debat: arrêt du micro', messageDe(erreur))
     }
   }
 
@@ -204,6 +265,8 @@ export class AudioDebat {
 
   async arreter(): Promise<void> {
     this.abandonne = true
+    this.lacher?.()
+    this.lacher = null
     this.ouvert = false
     this.envoiActif = false
     this.surInterruption = null
@@ -227,7 +290,6 @@ export class AudioDebat {
     this.contexte = null
     this.finDeVoix = 0
     try {
-      AudioManager.observeAudioInterruptions(false)
       await rendreSessionAudio(this.reclamation)
     } catch {
       // Giving the session back is best effort: nothing useful is left to do if it refuses.

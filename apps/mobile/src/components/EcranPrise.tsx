@@ -1,6 +1,8 @@
 import type { AppuiPlan, ReponsesJeu, TypeTentative } from '@leq/domaine'
 import { randomUUID } from 'expo-crypto'
 import { File } from 'expo-file-system'
+import { useMinuteries } from '@/hooks/useMinuteries'
+import { usePorteMicro } from '@/hooks/usePorteMicro'
 import { useNetworkState } from 'expo-network'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
@@ -65,6 +67,8 @@ export type ProprietesPrise = {
 export function EcranPrise(props: ProprietesPrise) {
   const theme = useTheme()
   useBarreEtatClaire()
+  usePorteMicro()
+  const minuteries = useMinuteries()
   const insets = useSafeAreaInsets()
   const reseau = useNetworkState()
   const { type, etapeId, dureeMin, dureeMax, onTerminee, onAnnuler } = props
@@ -83,7 +87,7 @@ export function EcranPrise(props: ProprietesPrise) {
   const idRef = useRef<string | null>(null)
   const demarrageRef = useRef(false)
   const [demarrageEnCours, setDemarrageEnCours] = useState(false)
-  const minuteur = useRef<ReturnType<typeof setInterval> | null>(null)
+  const minuteur = useRef<(() => void) | null>(null)
   const maxRef = useRef(dureeMax)
   useEffect(() => {
     maxRef.current = dureeMax
@@ -106,12 +110,12 @@ export function EcranPrise(props: ProprietesPrise) {
       await file.annuler(idRef.current).catch(() => undefined)
       idRef.current = null
     }
-    if (minuteur.current) clearInterval(minuteur.current)
+    minuteur.current?.()
   }
 
   useEffect(() => {
     return () => {
-      if (minuteur.current) clearInterval(minuteur.current)
+      minuteur.current?.()
       if (enregistrement.estEnCours()) void abandonner()
     }
   }, [])
@@ -119,18 +123,18 @@ export function EcranPrise(props: ProprietesPrise) {
   // Preparation countdown of the long format.
   useEffect(() => {
     if (phase !== 'preparation') return
-    const compteur = setInterval(() => {
+    const annuler = minuteries.chaque(1000, () => {
       setPreparationRestante((restante) => {
         if (restante <= 1) {
-          clearInterval(compteur)
+          annuler()
           setPhase('pret')
           return 0
         }
         return restante - 1
       })
-    }, 1000)
-    return () => clearInterval(compteur)
-  }, [phase])
+    })
+    return annuler
+  }, [phase, minuteries])
 
   const terminer = async () => {
     const id = idRef.current
@@ -139,7 +143,7 @@ export function EcranPrise(props: ProprietesPrise) {
       setMessage(t('prise.tropCourte', { min: dureeMin }))
       return
     }
-    if (minuteur.current) clearInterval(minuteur.current)
+    minuteur.current?.()
     try {
       const prise = await enregistrement.arreter()
       await file.terminer(id, prise)
@@ -169,6 +173,8 @@ export function EcranPrise(props: ProprietesPrise) {
       setDemarrageEnCours(false)
       return
     }
+    // The person may have left while the permission was asked: nothing starts for a gone screen.
+    if (!minuteries.vivant()) return
     const id = randomUUID()
     idRef.current = id
     try {
@@ -180,6 +186,10 @@ export function EcranPrise(props: ProprietesPrise) {
         jeu: props.jeu ?? null,
         ...horodatageLocal(),
       })
+      if (!minuteries.vivant()) {
+        await abandonner()
+        return
+      }
       await enregistrement.demarrer(
         id,
         (dbfs) => setNiveaux((courants) => [...courants.slice(1), dbfs]),
@@ -190,13 +200,17 @@ export function EcranPrise(props: ProprietesPrise) {
           })
         },
       )
+      if (!minuteries.vivant()) {
+        await abandonner()
+        return
+      }
       setSecondes(0)
       setPhase('en_cours')
-      minuteur.current = setInterval(() => {
+      minuteur.current = minuteries.chaque(250, () => {
         const duree = enregistrement.duree()
         setSecondes(duree)
         if (duree >= maxRef.current) void terminer()
-      }, 250)
+      })
     } catch (erreur) {
       console.warn('prise: démarrage impossible', erreur)
       setDetail(erreur instanceof Error ? erreur.message : String(erreur))

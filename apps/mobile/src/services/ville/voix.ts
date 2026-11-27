@@ -36,6 +36,8 @@ export class VoixScene {
   private contexte: AudioContext | null = null
   private source: AudioBufferSourceNode | null = null
   private generation = 0
+  /** Closed with its scene: nothing it was asked before plays any more, nothing new opens. */
+  private fermee = false
 
   /**
    * Plays a written line of a character; answers its length in milliseconds once it started
@@ -50,11 +52,20 @@ export class VoixScene {
   ): Promise<number> {
     const cle = `${personnage}|${ton ?? ''}|${registre ?? ''}|${texte}`
     prechargerLigne(personnage, texte, ton, registre)
+    // The turn is taken now, not once the line arrives: a line still being fetched when the
+    // scene stops or moves on must never be heard afterwards.
+    this.arreter()
+    const mienne = this.generation
     try {
       const url = await adresses.get(cle)!
+      if (mienne !== this.generation || this.fermee) return 0
       return await this.jouer(url, surFin)
     } catch (erreur) {
-      console.warn('ville: voix', personnage, erreur instanceof Error ? erreur.message : String(erreur))
+      console.warn(
+        'ville: voix',
+        personnage,
+        erreur instanceof Error ? erreur.message : String(erreur),
+      )
       surFin?.()
       return 0
     }
@@ -62,7 +73,7 @@ export class VoixScene {
 
   /** Plays a reply that came with its audio (mp3 in base64). */
   async direAudio(audio: string | null, surFin?: () => void): Promise<number> {
-    if (!audio) {
+    if (!audio || this.fermee) {
       surFin?.()
       return 0
     }
@@ -75,12 +86,13 @@ export class VoixScene {
   }
 
   private async jouer(source: string | ArrayBuffer, surFin?: () => void): Promise<number> {
+    if (this.fermee) return 0
     this.arreter()
-    const mienne = ++this.generation
+    const mienne = this.generation
     const contexte = this.contexte ?? new AudioContext()
     this.contexte = contexte
     const tampon = await contexte.decodeAudioData(source as never)
-    if (mienne !== this.generation) return 0
+    if (mienne !== this.generation || this.fermee) return 0
     const noeud = contexte.createBufferSource()
     noeud.buffer = tampon
     noeud.connect(contexte.destination)
@@ -105,6 +117,7 @@ export class VoixScene {
   }
 
   async fermer(): Promise<void> {
+    this.fermee = true
     this.arreter()
     const c = this.contexte
     this.contexte = null

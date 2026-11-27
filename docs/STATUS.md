@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-11-26, Rebecca's playtest weighed and shipped (section « La partie de Rebecca »), build 61 on TestFlight. Update this file in the same commit as any change of state.
+Last updated: 2026-11-27, the microphone held to the screen that uses it (section « Le micro ne s'ouvre que sur l'écran qui l'utilise »), build 62. Update this file in the same commit as any change of state.
 
 How to read it: one line per phase, then the checklist of the phase in progress, then what has actually been verified on a machine versus what has only been written, then what is blocked and by whom, then the next actions in order.
 
@@ -2268,8 +2268,47 @@ sa copie de travail, puis fusionnés et vérifiés ensemble.
   propre, Organizer) : « Uploaded », `uploadedBuildNumber = 61`. Un premier essai le 2026-11-25
   s'est arrêté à l'étape du compte (Mac déverrouillé quelques secondes, puis reverrouillé) ; le
   second a attendu une minute de déverrouillage. Prochain : 62.
-- **Reste à Roch** : jouer trois scènes à voix haute sur le build 61 ; le simulateur ne reconnaît
-  pas la parole, et Le ton juste s'écoute.
+
+## Le micro ne s'ouvre que sur l'écran qui l'utilise (2026-11-27)
+
+Roch a lancé « Parle-moi de toi » sur le build 61, l'a quitté pendant les 15 s de préparation,
+et le micro s'est ouvert sur la feuille de Chez toi (point orange, capture). Cause : le compte à
+rebours de préparation était un `setInterval` lancé par le bouton, sans nettoyage, qui appelait à
+zéro le lancement du micro ; et ce lancement (`useSeanceEtape.lancer`, une suite d'attentes) ne
+s'arrêtait pas quand l'écran partait. Corrigé par classe, pas par écran :
+
+- **La garde du micro** (`services/gardeMicro.ts`, `hooks/usePorteMicro.ts`) : les trois
+  enregistreurs de l'application (`microJeu`, `enregistrement`, `debatAudio`) passent par
+  `tenirMicro` au moment où l'enregistreur natif démarre. Sans écran devant qui tient le micro, il
+  est refusé ; un écran qui part le coupe ; un écran couvert ou l'arrière-plan le met en pause
+  (le face-à-face reprend au retour, les autres s'arrêtent). Une règle ESLint interdit
+  `AudioRecorder` ailleurs que dans ces trois fichiers.
+- **Les minuteurs meurent avec l'écran** (`hooks/useMinuteries.ts`) : `apres`, `chaque`,
+  `attendre` (qui ne se résout plus une fois l'écran parti). 64 minuteurs bruts convertis dans
+  28 fichiers ; une règle ESLint interdit `setTimeout` et `setInterval` dans `src/app`,
+  `src/components` et `src/hooks`.
+- **Ce que l'audit a trouvé de la même famille, corrigé** : la voix d'un personnage dont la ligne
+  arrivait après la fermeture de la scène ou le passage à l'étape suivante (`VoixScene`,
+  `Plateau.dire`) ; une prise de l'Arène ou d'un duel qui démarrait sur un autre écran, ou
+  continuait sous un écran poussé (`lecteur.jouer` prend son tour avant l'adresse,
+  `useLectureDeLEcran`) ; le micro du face-à-face resté ouvert sur « terminé » et « interrompu »
+  (`fermerMicro`) ; un face-à-face qui mourait quand un écran le couvrait (pause et reprise) ; un
+  résultat de scène enregistré après que la personne est partie (`arreter` et `rejuger` ne rendent
+  rien une fois l'écran parti) ; une navigation après une attente qui ramenait la personne dans un
+  débat, une scène de rendez-vous ou un duel qu'elle avait quittés (`useEcranDevant`) ; la scène 3D
+  qui tournait sous un écran poussé ; la question du bruit restée sur un échec ; « Rejouer » d'En
+  direct qui fermait les sons du nouveau tour ; l'observation des interruptions coupée par une
+  session déjà rendue (`sessionAudio`).
+- **« Pas de réseau » quand le réseau allait bien** : une réponse dite d'une traite, sans pause
+  assez longue pour finir une phrase, partait au juge en un bloc de plus de 600 caractères, que le
+  serveur refusait (400) ; l'écran attendait « le réseau » pour toujours. Une phrase est coupée à
+  45 mots (`seance.ts`), un refus définitif (400, 403, 404) compte la phrase comme jugée sans
+  élément, et le serveur accepte 4 000 caractères (le build 61 aussi est couvert).
+- **Vérifié** : 277 tests mobiles (dont quatre fichiers neufs qui quittent une étape à chaque
+  moment de son lancement et échouent sur l'ancien code), 341 tests serveur. Sur le simulateur :
+  quitter « Parle-moi de toi » pendant la préparation n'ouvre plus rien (aucun journal de garde,
+  aucune activité audio) ; jouée jusqu'au bout avec une voix française, la scène ouvre le micro,
+  reconnaît les mots, juge, affiche le résultat et le retour écrit.
 
 ## Next
 
@@ -2286,14 +2325,12 @@ partiront de bonjour@liebeneloquence.com par Resend (gratuit jusqu'à 3 000 par 
 créé avec join.leq@gmail.com, sa clé API, puis trois enregistrements que Rebecca ajoute chez
 Hostinger. Remis à plus tard ; d'ici là le Gmail de test suffit pour essayer l'app.
 
-**Where the build stands (read against production on 2026-11-24).** Build 61 is on TestFlight (2026-11-26).
+**Where the build stands (read against production on 2026-11-24).** Build 61 is on TestFlight (2026-11-26); build 62 carries the microphone guard (2026-11-27).
 Live flags: `ville`, `face_a_face`, `duels` on; `arene` off. 23 places, 112 activities (half
 spoken), 529 scenes, all `provisoire`. No grid published (three drafts, none by Rebecca). The last
 play on the hosted project dates from 2026-11-14. What stands between this and the store, in order:
 
 1. **Roch, and only Roch.**
-   - Play three spoken scenes of build 61 on his phone: the simulator cannot recognise speech, so
-     the live voice of La Ville has never been confirmed by him on a device.
    - The RevenueCat account: without it Complet cannot be bought and the app launches free only.
    - A Sentry account and its DSN: crash reporting.
    - A lawyer reads the statement and the conditions published in `apps/web`.

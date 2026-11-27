@@ -33,6 +33,7 @@ import { Icone } from '@/components/ui/Icone'
 import { FicheLieu, titreDe } from '@/components/ville/FicheLieu'
 import { PageVille, type PageVilleRef } from '@/components/ville/PageVille'
 import { Patience } from '@/components/ville/Patience'
+import { useMinuteries } from '@/hooks/useMinuteries'
 import { t } from '@/i18n/fr'
 import { nombreEntier } from '@/services/nombres'
 import { useAvatarUrl } from '@/services/photo'
@@ -83,6 +84,7 @@ export default function Ville() {
   const serie = useSerie()
   const points = usePoints()
   const photo = useAvatarUrl()
+  const minuteries = useMinuteries()
 
   const page = useRef<PageVilleRef>(null)
   const focalise = useIsFocused()
@@ -118,9 +120,8 @@ export default function Ville() {
   // Warm-up: a little after launch, the page is mounted even if the tab has not been opened.
   useEffect(() => {
     if (monte) return
-    const id = setTimeout(() => setMonte(true), PRECHAUFFE_MS)
-    return () => clearTimeout(id)
-  }, [monte])
+    return minuteries.apres(PRECHAUFFE_MS, () => setMonte(true))
+  }, [monte, minuteries])
 
   const joueur = moi.data?.personnage ?? APPARENCE_PAR_DEFAUT
   const donnees = ville.data
@@ -159,9 +160,8 @@ export default function Ville() {
   // Shown and still not drawn after a while: the list of places takes over.
   useEffect(() => {
     if (visible || !focalise || !monte || carteKo) return
-    const id = setTimeout(() => setCarteKo(true), DELAI_CARTE_MS)
-    return () => clearTimeout(id)
-  }, [visible, focalise, monte, carteKo])
+    return minuteries.apres(DELAI_CARTE_MS, () => setCarteKo(true))
+  }, [visible, focalise, monte, carteKo, minuteries])
 
   const surEvenement = useCallback(
     (e: Evenement) => {

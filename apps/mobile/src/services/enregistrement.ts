@@ -14,6 +14,9 @@ import {
   type AudioEventSubscription,
 } from 'react-native-audio-api'
 
+import { File } from 'expo-file-system'
+
+import { prendreJetonMicro, tenirMicro, type JetonMicro } from './gardeMicro'
 import { lecteur } from './lecture'
 import { prendreSessionAudio, rendreSessionAudio, type ReclamationAudio } from './sessionAudio'
 
@@ -59,6 +62,8 @@ export class ServiceEnregistrement {
   private surInterruption: EcouteurInterruption | null = null
   private enCours = false
   private reclamation: ReclamationAudio | null = null
+  /** Releases the guard (services/gardeMicro.ts) once the take stops. */
+  private lacher: (() => void) | null = null
 
   private obtenirRecorder(): AudioRecorder {
     if (!this.recorder) {
@@ -81,6 +86,12 @@ export class ServiceEnregistrement {
     surNiveau: EcouteurNiveau,
     surInterruption: EcouteurInterruption,
   ): Promise<void> {
+    let jeton: JetonMicro
+    try {
+      jeton = prendreJetonMicro()
+    } catch (erreur) {
+      throw new ErreurEnregistrement(messageDe(erreur))
+    }
     // Whatever the take player still holds goes first: one audio session, one owner at a time.
     lecteur.arreter()
     if (this.enCours) throw new ErreurEnregistrement('Un enregistrement est déjà en cours.')
@@ -140,6 +151,32 @@ export class ServiceEnregistrement {
       }
     }
     this.enCours = true
+    // The screen may have gone while the recorder was opening: the guard refuses, and the take
+    // is thrown away before it holds anything.
+    try {
+      this.lacher = tenirMicro(jeton, { couper: () => void this.couper() })
+    } catch (erreur) {
+      await this.couper()
+      throw new ErreurEnregistrement(messageDe(erreur))
+    }
+  }
+
+  /**
+   * The guard took the microphone back (the screen left, the app went to the background): the
+   * take stops, its partial file goes, and the screen hears it as an interruption.
+   */
+  private async couper(): Promise<void> {
+    const surInterruption = this.surInterruption
+    const chemin = await this.annuler()
+    if (chemin) {
+      try {
+        const fichier = new File(chemin)
+        if (fichier.exists) fichier.delete()
+      } catch (erreur) {
+        console.warn('enregistrement: fichier partiel non supprimé', erreur)
+      }
+    }
+    surInterruption?.()
   }
 
   private async ouvrirSession(mode: 'measurement' | 'default'): Promise<void> {
@@ -179,6 +216,8 @@ export class ServiceEnregistrement {
   }
 
   private async liberer(): Promise<void> {
+    this.lacher?.()
+    this.lacher = null
     this.recorder?.clearOnAudioReady()
     this.recorder?.clearOnError()
     this.abonnementInterruption?.remove()

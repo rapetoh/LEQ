@@ -5,6 +5,8 @@ import { ScrollView, StyleSheet, Text } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { Titre } from '@/components/ui/Titre'
+import { useMinuteries } from '@/hooks/useMinuteries'
+import { usePorteMicro } from '@/hooks/usePorteMicro'
 import { AudioDebat } from '@/services/debatAudio'
 import { MicroJeu } from '@/services/microJeu'
 import { LeqEcoute } from '../../modules/leq-ecoute'
@@ -33,11 +35,16 @@ const SILENCE_BASE64 = btoa(String.fromCharCode(...new Uint8Array(4800)))
 
 export default function Diagnostic() {
   const theme = useTheme()
+  usePorteMicro()
+  const minuteries = useMinuteries()
   const insets = useSafeAreaInsets()
   const [lignes, setLignes] = useState<string[]>([])
 
   useEffect(() => {
     let actif = true
+    // What the sequence holds open, so leaving the screen hands it back: its waits stop for good.
+    let debat: AudioDebat | null = null
+    let micro: MicroJeu | null = null
     const dire = (texte: string) => {
       console.log(`[diagnostic] ${texte}`)
       if (actif) setLignes((courantes) => [...courantes, texte])
@@ -183,7 +190,7 @@ export default function Diagnostic() {
           () => dire('interruption reçue'),
         )
         dire('démarré')
-        await new Promise((r) => setTimeout(r, DUREE_TEST_MS))
+        await minuteries.attendre(DUREE_TEST_MS)
         dire(`durée vue : ${enregistrement.duree().toFixed(2)} s, ${niveaux} trames de niveau`)
 
         const prise = await enregistrement.arreter()
@@ -196,7 +203,7 @@ export default function Diagnostic() {
         // The face-à-face's own audio: session claim, voice context, queue source, microphone
         // frames, one chunk of silence queued as Rétor's voice, then everything handed back.
         // Added 2026-09-17 after the queue source's `start()` threw on every phone.
-        const debat = new AudioDebat()
+        debat = new AudioDebat()
         let trames = 0
         await debat.demarrer(
           () => {
@@ -207,7 +214,7 @@ export default function Diagnostic() {
         dire('face-à-face : audio démarré')
         debat.ecouter(true)
         debat.jouer(SILENCE_BASE64)
-        await new Promise((r) => setTimeout(r, 1500))
+        await minuteries.attendre(1500)
         await debat.arreter()
         dire(`face-à-face : ${trames} trames de micro en 1,5 s`)
         dire(
@@ -219,14 +226,14 @@ export default function Diagnostic() {
         dire(`jeu : module de mots ${LeqEcoute ? 'présent' : 'absent'}`)
         if (LeqEcoute) dire(`jeu : français disponible ${String(await LeqEcoute.disponible())}`)
         if (LeqEcoute) dire(`jeu : ${await LeqEcoute.etat()}`)
-        const micro = new MicroJeu()
+        micro = new MicroJeu()
         const suivi = new SuiviMots()
         micro.ecoute.surEvenement((e) => {
           if (e.type !== 'syllabe') dire(`jeu : ${e.type} à ${e.t.toFixed(2)} s`)
         })
         await micro.demarrer({ mots: true, surTexte: (texte) => suivi.recevoir(texte) })
         dire(`jeu : écoute démarrée, mots ${micro.motsDisponibles ? 'oui' : 'non'}`)
-        await new Promise((r) => setTimeout(r, DUREE_JEU_MS))
+        await minuteries.attendre(DUREE_JEU_MS)
         const voix = micro.ecoute.etat()
         await micro.arreter()
         dire(
@@ -240,8 +247,11 @@ export default function Diagnostic() {
     })()
     return () => {
       actif = false
+      void enregistrement.annuler().catch(() => undefined)
+      void debat?.arreter()
+      void micro?.arreter()
     }
-  }, [])
+  }, [minuteries])
 
   return (
     <ScrollView

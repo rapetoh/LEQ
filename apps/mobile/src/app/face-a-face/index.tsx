@@ -19,6 +19,7 @@ import { MarqueRetor } from '@/components/MarqueRetor'
 import { PorteCompte } from '@/components/PorteCompte'
 import { Bouton } from '@/components/ui/Bouton'
 import { Icone } from '@/components/ui/Icone'
+import { useEcranDevant } from '@/hooks/useEcranDevant'
 import { t } from '@/i18n/fr'
 import { useActualisation } from '@/services/actualisation'
 import { useEstAnonyme, versCompte } from '@/services/compte'
@@ -85,6 +86,7 @@ export default function PreparerDebat() {
   useBarreEtatClaire()
   const { enCours: actualisation, actualiser } = useActualisation()
   const router = useRouter()
+  const devant = useEcranDevant()
   const insets = useSafeAreaInsets()
   const clientRequetes = useQueryClient()
   const theses = useTheses(THESES_CHARGEES)
@@ -143,7 +145,9 @@ export default function PreparerDebat() {
       })
       invaliderDebats(clientRequetes)
       compter('debat_ouvert', { ton: tonEffectif, voix, these_personnelle: ecrireVraiment })
-      router.replace(`/face-a-face/${debat.id}`)
+      // Left meanwhile: the debate waits, offered to resume, and nobody is thrown into it.
+      if (devant()) router.replace(`/face-a-face/${debat.id}`)
+      else setEnvoi(false)
     } catch (erreur) {
       // A refusal used to be one orange line at the bottom of a long page, where it was missed.
       // It takes the screen now, and the one that has a way forward offers it.

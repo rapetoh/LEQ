@@ -5,6 +5,7 @@ import type { StatutTentative } from '@leq/domaine'
 import { useNetworkState } from 'expo-network'
 import { useEffect, useRef, useState } from 'react'
 
+import { useMinuteries } from '@/hooks/useMinuteries'
 import { file } from '@/services/prises'
 import type { EntreeFile } from '@/services/fileMachine'
 import { supabase } from '@/services/supabase'
@@ -30,6 +31,7 @@ export function useSuiviPrise(id: string | null): EtapeSuivi {
   const [statut, setStatut] = useState<StatutTentative | null>(null)
   const [fileChargee, setFileChargee] = useState(false)
   const statutRef = useRef<StatutTentative | null>(null)
+  const minuteries = useMinuteries()
 
   useEffect(() => {
     if (!id) return
@@ -56,7 +58,7 @@ export function useSuiviPrise(id: string | null): EtapeSuivi {
     }
 
     void lire()
-    const minuteur = setInterval(() => void lire(), INTERVALLE_SONDAGE_MS)
+    const arreterSondage = minuteries.chaque(INTERVALLE_SONDAGE_MS, () => void lire())
     // A name of its own each run: this effect runs again as soon as the local queue is read,
     // before the previous channel is gone, and the client would hand that subscribed channel back.
     const canal = supabase
@@ -76,10 +78,10 @@ export function useSuiviPrise(id: string | null): EtapeSuivi {
 
     return () => {
       actif = false
-      clearInterval(minuteur)
+      arreterSondage()
       void supabase.removeChannel(canal)
     }
-  }, [id, surTelephone, fileChargee])
+  }, [id, surTelephone, fileChargee, minuteries])
 
   if (!id) return { phase: 'inconnu' }
   if (entree && entree.etat !== 'envoyee') {

@@ -25,6 +25,8 @@ import { EcranChargement, EcranErreur } from '@/components/EcransEtat'
 import { TuilesMesures } from '@/components/TuilesMesures'
 import { Bouton } from '@/components/ui/Bouton'
 import { Icone } from '@/components/ui/Icone'
+import { useMinuteries } from '@/hooks/useMinuteries'
+import { useEcranDevant } from '@/hooks/useEcranDevant'
 import { t } from '@/i18n/fr'
 import { invaliderArene, messageRefus, publierPrise } from '@/services/arene'
 import { useDrapeaux } from '@/services/configuration'
@@ -91,6 +93,7 @@ export default function Retour() {
 function ContenuRetour({ retour }: { retour: DonneesRetour }) {
   const theme = useTheme()
   const router = useRouter()
+  const devant = useEcranDevant()
   const insets = useSafeAreaInsets()
   const clientRequetes = useQueryClient()
   const { evaluation, etape, resultat } = retour
@@ -107,9 +110,10 @@ function ContenuRetour({ retour }: { retour: DonneesRetour }) {
       await publierPrise(retour.id)
       compter('arene_prise_publiee', { contexte: retour.type })
       invaliderArene(clientRequetes)
-      router.replace(
-        retour.type === 'duel' && retour.duel_id ? `/duel/${retour.duel_id}` : '/(onglets)/arene',
-      )
+      if (devant())
+        router.replace(
+          retour.type === 'duel' && retour.duel_id ? `/duel/${retour.duel_id}` : '/(onglets)/arene',
+        )
     } catch (erreur) {
       setPublication({ enCours: false, erreur: messageRefus(erreur) })
     }
@@ -156,14 +160,9 @@ function ContenuRetour({ retour }: { retour: DonneesRetour }) {
   const defilement = useRef<ScrollView>(null)
   const hautDit = useRef(0)
   const hautParagraphes = useRef(new Map<number, number>())
-  const attente = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const minuteries = useMinuteries()
+  const attente = useRef<(() => void) | null>(null)
   const surlignage = useMemo(() => motsSurlignes(paragraphes, cible), [paragraphes, cible])
-  useEffect(
-    () => () => {
-      if (attente.current) clearTimeout(attente.current)
-    },
-    [],
-  )
 
   /** Opens what was said and brings the quoted words into view, once they are laid out. */
   const allerAuMoment = (moment: MomentRetour) => {
@@ -172,7 +171,7 @@ function ContenuRetour({ retour }: { retour: DonneesRetour }) {
     setCible(nouvelle)
     const paragraphe = motsSurlignes(paragraphes, nouvelle).paragraphe
     if (paragraphe === null) return
-    if (attente.current) clearTimeout(attente.current)
+    attente.current?.()
     const essayer = (restants: number) => {
       const y = hautParagraphes.current.get(paragraphe)
       if (y !== undefined) {
@@ -181,7 +180,7 @@ function ContenuRetour({ retour }: { retour: DonneesRetour }) {
           animated: true,
         })
       } else if (restants > 0) {
-        attente.current = setTimeout(() => essayer(restants - 1), 60)
+        attente.current = minuteries.apres(60, () => essayer(restants - 1))
       }
     }
     essayer(20)

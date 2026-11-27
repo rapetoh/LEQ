@@ -14,6 +14,10 @@ import { FournisseurTheme } from '@/theme/ThemeProvider'
 jest.mock('expo-router', () => ({
   useLocalSearchParams: () => ({ tentativeId: 't1' }),
   useRouter: () => ({ back: jest.fn(), push: jest.fn(), replace: jest.fn() }),
+  useFocusEffect: (effet: () => void | (() => void)) => {
+    const { useEffect } = jest.requireActual<typeof import('react')>('react')
+    useEffect(effet, [effet])
+  },
 }))
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),

@@ -58,7 +58,7 @@ export function EtapePlaider({ etape, index, ctx, surFin, surEchec }: PropsEtape
   const dureeBase = Math.round(etape.duree_s * reglage.duree)
   const obj = etape.objection
   const objectionA = obj ? Math.round(obj.apres_s * reglage.objection) : null
-  const { compte, lancer, arreter, liberer, jouer, seance } = useSeanceEtape()
+  const { compte, lancer, arreter, liberer, jouer, seance, minuteries } = useSeanceEtape()
 
   const [phase, setPhase] = useState<Phase>('brief')
   const [temps, setTemps] = useState(0)
@@ -113,11 +113,12 @@ export function EtapePlaider({ etape, index, ctx, surFin, surEchec }: PropsEtape
       setPhase('decision')
       cadrer(ctx, 'verdict', 'juge', 'large')
       ctx.plateau.agir(etape.juge, { nom: 'expression', valeur: v.gagnee ? 'joie' : 'neutre' })
-      await new Promise((r) => setTimeout(r, 700))
+      await minuteries.attendre(700)
       setDecision(texte)
       await ctx.plateau.dire(etape.juge, texte)
+      if (!minuteries.vivant()) return
       const ms = jouer(v.gagnee ? 'gagne' : 'perdu')
-      setTimeout(() => void liberer(), ms + 600)
+      minuteries.apres(ms + 600, () => void liberer())
 
       const parCle = new Map(etape.pieces.map((p) => [p.cle, p]))
       const lignes: LigneBilan[] = []
@@ -164,7 +165,7 @@ export function EtapePlaider({ etape, index, ctx, surFin, surEchec }: PropsEtape
         resultat: { balance: v.etat.balance, citees: v.etat.citees, objection: v.etat.objection },
       })
     },
-    [ctx, entree, etape, jouer, liberer, obj, reglage.blancMaxS, surFin],
+    [ctx, entree, etape, jouer, liberer, minuteries, obj, reglage.blancMaxS, surFin],
   )
 
   const finir = useCallback(async () => {
@@ -237,7 +238,7 @@ export function EtapePlaider({ etape, index, ctx, surFin, surEchec }: PropsEtape
       // The judge reacts to what moved the scales.
       if (nouvel.citees.length > vues.current.citees) {
         ctx.plateau.agir(etape.juge, { nom: 'hocher' })
-        setTimeout(() => ctx.plateau.agir(etape.juge, { nom: 'noter' }), 500)
+        minuteries.apres(500, () => ctx.plateau.agir(etape.juge, { nom: 'noter' }))
         vibrerLeger()
       }
       if (nouvel.objection !== vues.current.objection) {
@@ -260,7 +261,18 @@ export function EtapePlaider({ etape, index, ctx, surFin, surEchec }: PropsEtape
       vues.current = { citees: nouvel.citees.length, objection: nouvel.objection, ennui }
       if (maintenant >= finS.current) void finir()
     },
-    [ctx, entree, etape, finir, lever, obj, objectionA, objectionVisible, reglage.blancMaxS],
+    [
+      ctx,
+      entree,
+      etape,
+      finir,
+      lever,
+      minuteries,
+      obj,
+      objectionA,
+      objectionVisible,
+      reglage.blancMaxS,
+    ],
   )
 
   const commencer = async () => {
@@ -355,7 +367,12 @@ export function EtapePlaider({ etape, index, ctx, surFin, surEchec }: PropsEtape
 
       {phase === 'direct' || phase === 'fin' ? (
         <View style={[styles.bas, { paddingBottom: ctx.bas + espaces.s }]}>
-          <RetourVoix niveau={voix.niveau} parle={voix.parle} texte={enCours} invite={t('ville.scene.aToi')} />
+          <RetourVoix
+            niveau={voix.niveau}
+            parle={voix.parle}
+            texte={enCours}
+            invite={t('ville.scene.aToi')}
+          />
           <View style={styles.dossierLive}>
             <Dossier pieces={etape.pieces} citees={etat.citees} hauteur={hauteurDossier} compact />
           </View>

@@ -10,6 +10,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated'
 
+import { useMinuteries } from '@/hooks/useMinuteries'
 import { t } from '@/i18n/fr'
 import { melanger } from '@/services/jeux'
 import { vibrerErreur, vibrerLeger } from '@/services/vibrations'
@@ -39,6 +40,7 @@ export function BonOrdre({
   const [touches, setTouches] = useState<number[]>([])
   const [debut] = useState(() => Date.now())
   const fini = useRef(false)
+  const minuteries = useMinuteries()
 
   const places = useMemo(() => {
     let place = 0
@@ -56,9 +58,8 @@ export function BonOrdre({
       if (places + 1 === jeu.morceaux.length) {
         fini.current = true
         // A beat to see the speech whole before the result.
-        setTimeout(
-          () => onFin({ mecanique: 'bon_ordre', touches: suivantes }, (Date.now() - debut) / 1000),
-          700,
+        minuteries.apres(700, () =>
+          onFin({ mecanique: 'bon_ordre', touches: suivantes }, (Date.now() - debut) / 1000),
         )
       }
     } else {

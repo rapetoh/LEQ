@@ -15,6 +15,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { AnneauProgression } from '@/components/AnneauProgression'
 import { useBarreEtatClaire } from '@/components/BarreEtat'
+import { useMinuteries } from '@/hooks/useMinuteries'
+import { usePorteMicro } from '@/hooks/usePorteMicro'
 import { Bulle } from '@/components/Bulle'
 import { EcranChargement } from '@/components/EcransEtat'
 import { Onde } from '@/components/Onde'
@@ -62,6 +64,8 @@ function formater(secondes: number): string {
 export default function FaceAFace() {
   const theme = useTheme()
   useBarreEtatClaire()
+  usePorteMicro()
+  const minuteries = useMinuteries()
   const router = useRouter()
   const insets = useSafeAreaInsets()
   const { height } = useWindowDimensions()
@@ -95,13 +99,11 @@ export default function FaceAFace() {
   const client = useRef<ClientDebat | null>(null)
   const defilement = useRef<ScrollView | null>(null)
   /** Counts down the voice still to be heard, when the server hands the floor back early. */
-  const minuteurVoix = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const minuteurVoix = useRef<(() => void) | null>(null)
 
   const prendreLaParole = useCallback(() => {
-    if (minuteurVoix.current) {
-      clearTimeout(minuteurVoix.current)
-      minuteurVoix.current = null
-    }
+    minuteurVoix.current?.()
+    minuteurVoix.current = null
     setPhase('a_toi')
     setSilenceDepuis(null)
     setRaisonFin(null)
@@ -129,8 +131,8 @@ export default function FaceAFace() {
             prendreLaParole()
             return
           }
-          if (minuteurVoix.current) clearTimeout(minuteurVoix.current)
-          minuteurVoix.current = setTimeout(prendreLaParole, reste)
+          minuteurVoix.current?.()
+          minuteurVoix.current = minuteries.apres(reste, prendreLaParole)
           return
         }
         case 'parole':
@@ -181,8 +183,13 @@ export default function FaceAFace() {
           return
       }
     },
-    [prendreLaParole],
+    [minuteries, prendreLaParole],
   )
+
+  // Over or cut, the debate stops listening at once: the end screens never hold the microphone.
+  useEffect(() => {
+    if (phase === 'termine' || phase === 'interrompu') void audio.current.fermerMicro()
+  }, [phase])
 
   useEffect(() => {
     const sonore = audio.current
@@ -245,10 +252,8 @@ export default function FaceAFace() {
     void connecter()
     return () => {
       vivant = false
-      if (minuteurVoix.current) {
-        clearTimeout(minuteurVoix.current)
-        minuteurVoix.current = null
-      }
+      minuteurVoix.current?.()
+      minuteurVoix.current = null
       client.current?.fermer()
       client.current = null
       void sonore.arreter()
@@ -706,11 +711,11 @@ function PointsQuiRespirent({ parle = false }: { parle?: boolean }) {
 /** A clock that only ticks while something is moving on screen. */
 function useHorloge(actif: boolean): number {
   const [instant, setInstant] = useState(() => maintenant())
+  const minuteries = useMinuteries()
   useEffect(() => {
     if (!actif) return
-    const battement = setInterval(() => setInstant(maintenant()), 80)
-    return () => clearInterval(battement)
-  }, [actif])
+    return minuteries.chaque(80, () => setInstant(maintenant()))
+  }, [actif, minuteries])
   return instant
 }
 

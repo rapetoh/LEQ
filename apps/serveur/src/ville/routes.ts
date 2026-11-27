@@ -163,8 +163,11 @@ const CorpsPhrase = z.object({
   question: z.int().min(0).max(10).optional(),
   /** Only for a told story: the cards drawn on the phone. */
   cartes: z.array(CibleSchema).max(4).optional(),
-  contexte: z.array(z.string().max(600)).max(12).default([]),
-  phrase: z.string().min(1).max(600),
+  // A phrase is cut at 45 words by the phone since build 62; build 61 and earlier sent a whole
+  // breathless answer as one block, refused here at 600 characters (2026-11-27). The judge reads
+  // a long one as well as a short one.
+  contexte: z.array(z.string().max(4000)).max(12).default([]),
+  phrase: z.string().min(1).max(4000),
 })
 const CorpsReplique = z.object({
   scenario_id: z.uuid(),
@@ -197,7 +200,7 @@ const EtapeRetour = z.object({
     .array(
       z.object({
         t: Moment,
-        texte: z.string().trim().min(1).max(600),
+        texte: z.string().trim().min(1).max(4000),
         question: z.int().min(0).max(10).optional(),
       }),
     )

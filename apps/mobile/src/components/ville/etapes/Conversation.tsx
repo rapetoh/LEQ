@@ -73,7 +73,7 @@ function texteDuTour(s: Seance, depuis: number): string {
 
 export function EtapeDialoguer({ etape, index, ctx, surFin, surEchec }: PropsEtape<'dialoguer'>) {
   const reglage = REGLAGES_RANG[ctx.rang]
-  const { lancer, arreter, liberer, jouer, seance } = useSeanceEtape()
+  const { lancer, arreter, liberer, jouer, seance, minuteries } = useSeanceEtape()
   const [phase, setPhase] = useState<'brief' | 'direct'>('brief')
   const [qui, setQui] = useState<Qui>('personnage')
   const [ligne, setLigne] = useState(etape.ouverture)
@@ -112,7 +112,7 @@ export function EtapeDialoguer({ etape, index, ctx, surFin, surEchec }: PropsEta
       const b = (await arreter()) as BilanSeance | null
       if (!b) return
       const ms = jouer(gagnee ? 'gagne' : 'perdu')
-      setTimeout(() => void liberer(), ms + 600)
+      minuteries.apres(ms + 600, () => void liberer())
       const tours = tourRef.current
       const propre = { ...b, blancs: sansLesRepliques(b.blancs, plages.current) }
       const moments: Moment[] = historique.current
@@ -147,7 +147,7 @@ export function EtapeDialoguer({ etape, index, ctx, surFin, surEchec }: PropsEta
         },
       })
     },
-    [arreter, etape.conseil, jouer, liberer, reglage.blancMaxS, surFin],
+    [arreter, etape.conseil, jouer, liberer, minuteries, reglage.blancMaxS, surFin],
   )
 
   /** The line shows at once; the voice plays as soon as it arrives. */
@@ -336,7 +336,7 @@ export function EtapeDialoguer({ etape, index, ctx, surFin, surEchec }: PropsEta
 export function EtapeDebattre({ etape, index, ctx, surFin, surEchec }: PropsEtape<'debattre'>) {
   const reglage = REGLAGES_RANG[ctx.rang]
   const dureeTour = Math.round(etape.duree_tour_s * reglage.duree)
-  const { compte, lancer, arreter, liberer, jouer, seance } = useSeanceEtape()
+  const { compte, lancer, arreter, liberer, jouer, seance, minuteries } = useSeanceEtape()
   const [phase, setPhase] = useState<'brief' | 'direct'>('brief')
   const [qui, setQui] = useState<Qui>('personne')
   const [ligne, setLigne] = useState<string | null>(null)
@@ -399,7 +399,7 @@ export function EtapeDebattre({ etape, index, ctx, surFin, surEchec }: PropsEtap
         if (!b) return
         const gagnee = v.vainqueur === 'personne'
         const ms = jouer(gagnee ? 'gagne' : 'perdu')
-        setTimeout(() => void liberer(), ms + 600)
+        minuteries.apres(ms + 600, () => void liberer())
         const propre = { ...b, blancs: sansLesRepliques(b.blancs, plages.current) }
         const nom = ctx.nom(etape.adversaire)
         surFin({
@@ -445,7 +445,7 @@ export function EtapeDebattre({ etape, index, ctx, surFin, surEchec }: PropsEtap
         passer('erreur')
       }
     },
-    [arreter, ctx, etape, index, jouer, liberer, reglage.blancMaxS, surFin],
+    [arreter, ctx, etape, index, jouer, liberer, minuteries, reglage.blancMaxS, surFin],
   )
 
   const repliqueAdverse = useCallback(

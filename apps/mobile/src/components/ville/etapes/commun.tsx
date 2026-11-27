@@ -33,6 +33,7 @@ import { Sons } from '@/services/enDirect/sons'
 import { demanderMicro } from '@/services/micro'
 import type { PersonnageVu, TourConversation } from '@/services/ville/donnees'
 import type { MiseEnScene, Plateau } from '@/services/ville/scene'
+import { useMinuteries } from '@/hooks/useMinuteries'
 import { Seance, type BilanSeance, type OptionsSeance } from '@/services/ville/seance'
 import { vibrerLeger } from '@/services/vibrations'
 import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
@@ -386,17 +387,19 @@ function Points() {
 
 function Point({ delai }: { delai: number }) {
   const o = useSharedValue(0.25)
-  useEffect(() => {
-    const id = setTimeout(() => {
-      o.set(
-        withRepeat(
-          withSequence(withTiming(1, { duration: 320 }), withTiming(0.25, { duration: 320 })),
-          -1,
-        ),
-      )
-    }, delai)
-    return () => clearTimeout(id)
-  }, [o, delai])
+  const minuteries = useMinuteries()
+  useEffect(
+    () =>
+      minuteries.apres(delai, () => {
+        o.set(
+          withRepeat(
+            withSequence(withTiming(1, { duration: 320 }), withTiming(0.25, { duration: 320 })),
+            -1,
+          ),
+        )
+      }),
+    [o, delai, minuteries],
+  )
   const style = useAnimatedStyle(() => ({ opacity: o.get() }))
   return <Animated.View style={[styles.point, style]} />
 }
@@ -591,23 +594,27 @@ const SEUIL_BRUIT_DB = -38
 /**
  * The microphone's life for one spoken step: asked, opened with the recogniser, the countdown
  * on the open microphone, the step's ten ticks a second, the end. Leaving the screen gives the
- * microphone back whatever the moment.
+ * microphone back whatever the moment: the session is abandoned, every wait of the sequence
+ * stops for good (useMinuteries), and a sequence still between two steps checks it is alive.
  */
 export function useSeanceEtape() {
+  const minuteries = useMinuteries()
   const seance = useRef<Seance | null>(null)
   const sons = useRef<Sons | null>(null)
-  const boucle = useRef<ReturnType<typeof setInterval> | null>(null)
+  const boucle = useRef<(() => void) | null>(null)
   const [compte, setCompte] = useState(0)
 
   const arreterBoucle = useCallback(() => {
-    if (boucle.current) clearInterval(boucle.current)
+    boucle.current?.()
     boucle.current = null
   }, [])
 
   useEffect(
     () => () => {
       arreterBoucle()
-      void seance.current?.abandonner()
+      const s = seance.current
+      seance.current = null
+      void s?.abandonner()
       void sons.current?.fermer()
     },
     [arreterBoucle],
@@ -623,12 +630,21 @@ export function useSeanceEtape() {
       bruit,
       motsRequis = true,
     }: Lancement) => {
+      if (!minuteries.vivant()) return null
       if ((await demanderMicro()) !== 'accorde') {
-        surEchec('micro')
+        if (minuteries.vivant()) surEchec('micro')
         return null
       }
+      if (!minuteries.vivant()) return null
       const s = new Seance(options)
       seance.current = s
+      /** The screen is still there and this is still its session. */
+      const encore = () => minuteries.vivant() && seance.current === s
+      const lacher = async () => {
+        await s.abandonner()
+        if (seance.current === s) seance.current = null
+        return null
+      }
       try {
         let fini = false
         const arreterSur = (e: EchecEtape) => {
@@ -636,63 +652,82 @@ export function useSeanceEtape() {
           fini = true
           arreterBoucle()
           void s.abandonner()
-          surEchec(e)
+          if (minuteries.vivant()) surEchec(e)
         }
         await s.ouvrir(
           () => arreterSur('interrompu'),
           motsRequis ? () => arreterSur('mots') : undefined,
         )
       } catch {
+        if (!encore()) return lacher()
         surEchec('interrompu')
         return null
       }
+      if (!encore()) return lacher()
       if (motsRequis && !s.motsDisponibles) {
         await s.abandonner()
         surEchec('mots')
         return null
       }
       // Half a second of the room before anything: a loud one is said before the step starts.
-      await new Promise((r) => setTimeout(r, 500))
-      if (bruit && s.micro.ecoute.bruit() > SEUIL_BRUIT_DB && !(await bruit())) {
-        await s.abandonner()
-        seance.current = null
-        return null
-      }
+      await minuteries.attendre(500)
+      if (bruit && s.micro.ecoute.bruit() > SEUIL_BRUIT_DB && !(await bruit())) return lacher()
+      if (!encore()) return lacher()
       await plateau.renouveler()
+      if (!encore()) return lacher()
       const lesSons = sons.current ?? new Sons()
       sons.current = lesSons
       await lesSons.charger()
+      if (!minuteries.vivant()) {
+        // The screen went while the sounds loaded: its cleanup ran before they existed.
+        void lesSons.fermer()
+        return lacher()
+      }
+      if (!encore()) return lacher()
       if (avecCompte) {
         for (const n of [3, 2, 1]) {
-          await new Promise((r) => setTimeout(r, n === 3 ? 350 : 700))
-          if (seance.current !== s) return null
+          await minuteries.attendre(n === 3 ? 350 : 700)
+          if (!encore()) return lacher()
           setCompte(n)
           s.micro.assourdir(lesSons.jouer('tic', 0.7) + 60)
           vibrerLeger()
         }
-        await new Promise((r) => setTimeout(r, 700))
-        if (seance.current !== s) return null
+        await minuteries.attendre(700)
+        if (!encore()) return lacher()
         setCompte(0)
         s.micro.assourdir(lesSons.jouer('top', 0.8) + 80)
       }
       s.demarrer()
       arreterBoucle()
-      boucle.current = setInterval(() => {
+      boucle.current = minuteries.chaque(100, () => {
         s.avancer(0.1)
         surTic(s)
-      }, 100)
+      })
       return s
     },
-    [arreterBoucle],
+    [arreterBoucle, minuteries],
   )
 
-  /** Ends the step and answers its bilan; the session stays for the closing sound. */
+  /**
+   * Ends the step and answers its bilan; the session stays for the closing sound. Closing waits
+   * for the last phrases to be judged (seconds): a person who left meanwhile gets nothing, so no
+   * result is written for a scene they quit.
+   */
   const arreter = useCallback(async () => {
     arreterBoucle()
     const s = seance.current
     if (!s) return null
-    return s.fermer({ garderSession: true })
-  }, [arreterBoucle])
+    const bilan = await s.fermer({ garderSession: true })
+    return minuteries.vivant() ? bilan : null
+  }, [arreterBoucle, minuteries])
+
+  /** Judges again the phrases the network missed; nothing once the screen is gone. */
+  const rejuger = useCallback(async () => {
+    const s = seance.current
+    if (!s) return null
+    const bilan = await s.rejuger()
+    return minuteries.vivant() ? bilan : null
+  }, [minuteries])
 
   /** Gives the session back once the step's last sound has played. */
   const liberer = useCallback(async () => {
@@ -705,7 +740,7 @@ export function useSeanceEtape() {
     return sons.current?.jouer(nom, volume) ?? 0
   }, [])
 
-  return { compte, lancer, arreter, liberer, jouer, seance }
+  return { compte, lancer, arreter, rejuger, liberer, jouer, seance, minuteries }
 }
 
 const styles = StyleSheet.create({

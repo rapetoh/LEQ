@@ -10,6 +10,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated'
 
+import { useMinuteries } from '@/hooks/useMinuteries'
 import { useContexteTheme, useTheme } from '@/theme/ThemeProvider'
 import { espaces, rayons } from '@/theme/tokens'
 
@@ -20,10 +21,8 @@ import { espaces, rayons } from '@/theme/tokens'
 /** Waits a beat before showing anything: a load that answers in a blink shows nothing at all. */
 function useApparition(delaiMs = 140): boolean {
   const [visible, setVisible] = useState(false)
-  useEffect(() => {
-    const minuteur = setTimeout(() => setVisible(true), delaiMs)
-    return () => clearTimeout(minuteur)
-  }, [delaiMs])
+  const minuteries = useMinuteries()
+  useEffect(() => minuteries.apres(delaiMs, () => setVisible(true)), [delaiMs, minuteries])
   return visible
 }
 

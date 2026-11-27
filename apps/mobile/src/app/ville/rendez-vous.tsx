@@ -17,6 +17,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { Bouton } from '@/components/ui/Bouton'
 import { Icone } from '@/components/ui/Icone'
+import { useEcranDevant } from '@/hooks/useEcranDevant'
 import { t } from '@/i18n/fr'
 import { ErreurServeurVille, preparerRendezVous } from '@/services/ville/donnees'
 import { useTheme } from '@/theme/ThemeProvider'
@@ -28,6 +29,7 @@ const MAXIMUM = 800
 export default function EcranRendezVous() {
   const theme = useTheme()
   const router = useRouter()
+  const devant = useEcranDevant()
   const insets = useSafeAreaInsets()
   const [texte, setTexte] = useState('')
   const [etat, setEtat] = useState<'saisie' | 'en_cours' | 'court' | 'plafond' | 'echec'>('saisie')
@@ -41,7 +43,8 @@ export default function EcranRendezVous() {
     setEtat('en_cours')
     try {
       const { scenarioId } = await preparerRendezVous(description)
-      router.replace({ pathname: '/ville/scene/[id]', params: { id: scenarioId } })
+      // The scene stays in the city for later: someone who went elsewhere is not pulled into it.
+      if (devant()) router.replace({ pathname: '/ville/scene/[id]', params: { id: scenarioId } })
     } catch (e) {
       setEtat(e instanceof ErreurServeurVille && e.statut === 429 ? 'plafond' : 'echec')
     }

@@ -10,6 +10,7 @@ import { formaterDuree } from '@/components/EcranPrise'
 import { Bouton } from '@/components/ui/Bouton'
 import { Carte } from '@/components/ui/Carte'
 import { Titre } from '@/components/ui/Titre'
+import { useMinuteries } from '@/hooks/useMinuteries'
 import { t } from '@/i18n/fr'
 import { chargerExerciceParId } from '@/services/parcours'
 import { useTheme } from '@/theme/ThemeProvider'
@@ -28,6 +29,7 @@ export default function Exercice() {
   const theme = useTheme()
   const router = useRouter()
   const insets = useSafeAreaInsets()
+  const minuteries = useMinuteries()
   const exercice = useQuery({
     queryKey: ['exercice_par_id', exerciceId],
     queryFn: () => chargerExerciceParId(exerciceId ?? ''),
@@ -38,19 +40,19 @@ export default function Exercice() {
 
   useEffect(() => {
     if (phase !== 'en_cours') return
-    const compteur = setInterval(() => {
+    const annuler = minuteries.chaque(1000, () => {
       setRestant((valeur) => {
         if (valeur === null) return null
         if (valeur <= 1) {
-          clearInterval(compteur)
+          annuler()
           setPhase('fait')
           return 0
         }
         return valeur - 1
       })
-    }, 1000)
-    return () => clearInterval(compteur)
-  }, [phase])
+    })
+    return annuler
+  }, [phase, minuteries])
 
   if (exercice.isPending) return <EcranChargement />
   if (exercice.isError || !exercice.data) {

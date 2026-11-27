@@ -33,6 +33,21 @@ const FIN_DE_PHRASE_S = 0.8
 /** While a phrase goes on, what is said so far is read again every few new words. */
 const MOTS_PAR_LECTURE = 4
 const MS_ENTRE_LECTURES = 900
+/**
+ * A phrase never runs longer than this: someone who speaks for 45 s without a breath long enough
+ * to end a phrase gave the judge one block of 700 characters, which it refused, and the screen
+ * waited for « the network » forever (2026-11-27). About 280 characters, well under its limit.
+ */
+const MOTS_PAR_PHRASE_MAX = 45
+
+/**
+ * A refusal that comes back the same however often it is asked (the phrase, the scene): the
+ * phrase is counted as judged with nothing in it, never left waiting for a network that is fine.
+ */
+function refusDefinitif(erreur: unknown): boolean {
+  const statut = (erreur as { statut?: unknown } | null)?.statut
+  return statut === 400 || statut === 403 || statut === 404 || statut === 413 || statut === 422
+}
 
 export interface PhraseEntendue {
   t: number
@@ -221,7 +236,7 @@ export class Seance {
           this.options.surGuette?.(o.expression, this.versTemps(o.debut))
       }
     }
-    if (texte.definitif) this.couperPhrase()
+    if (texte.definitif || this.motsEnCours().length >= MOTS_PAR_PHRASE_MAX) this.couperPhrase()
     else this.lirePartiel()
   }
 
@@ -298,8 +313,10 @@ export class Seance {
         this.jugees.push(j)
         this.options.surJugee?.(j, phrase)
       })
-      .catch(() => {
-        this.enAttente.push(phrase)
+      .catch((erreur: unknown) => {
+        console.warn('ville: phrase non jugée', phrase.texte.length, messageDe(erreur))
+        if (refusDefinitif(erreur)) this.jugees.push({ t: phrase.t, cites: [] })
+        else this.enAttente.push(phrase)
       })
     this.encours.add(travail)
     void travail.finally(() => this.encours.delete(travail))
@@ -342,8 +359,9 @@ export class Seance {
           const j = { t: phrase.t, cites }
           this.jugees.push(j)
           this.options.surJugee?.(j, phrase)
-        } catch {
-          restantes.push(phrase)
+        } catch (erreur) {
+          if (refusDefinitif(erreur)) this.jugees.push({ t: phrase.t, cites: [] })
+          else restantes.push(phrase)
         }
       }
       this.enAttente.push(...restantes)
@@ -375,4 +393,8 @@ export class Seance {
     this.finie = true
     await this.micro.arreter()
   }
+}
+
+function messageDe(erreur: unknown): string {
+  return erreur instanceof Error ? erreur.message : String(erreur)
 }

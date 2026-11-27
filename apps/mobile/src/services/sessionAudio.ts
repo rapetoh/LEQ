@@ -40,6 +40,9 @@ export function prendreSessionAudio(options: OptionsSessionAudio): Promise<Recla
 export function rendreSessionAudio(reclamation: ReclamationAudio | null): Promise<void> {
   return enfiler(async () => {
     if (reclamation === null || reclamation !== derniere) return
+    // Interruptions stop being observed with the session, and only then: a recorder giving back
+    // an old claim must not deafen the one that holds the session now (« Rejouer », 2026-11-27).
+    AudioManager.observeAudioInterruptions(false)
     await AudioManager.setAudioSessionActivity(false)
   })
 }

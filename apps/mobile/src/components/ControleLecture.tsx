@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, type ViewStyle } from 'react-native'
 
 import { AnneauProgression } from '@/components/AnneauProgression'
 import { Icone } from '@/components/ui/Icone'
+import { useMinuteries } from '@/hooks/useMinuteries'
 import { t } from '@/i18n/fr'
 import { couleurs } from '@/theme/tokens'
 import { useTheme } from '@/theme/ThemeProvider'
@@ -90,11 +91,11 @@ export function ControleLecture({
 /** A clock that ticks only while something is playing; the ring reads the share from it. */
 function useHorloge(actif: boolean): number {
   const [instant, setInstant] = useState(() => Date.now())
+  const minuteries = useMinuteries()
   useEffect(() => {
     if (!actif) return
-    const battement = setInterval(() => setInstant(Date.now()), 120)
-    return () => clearInterval(battement)
-  }, [actif])
+    return minuteries.chaque(120, () => setInstant(Date.now()))
+  }, [actif, minuteries])
   return instant
 }
 
