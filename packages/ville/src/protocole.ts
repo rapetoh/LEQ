@@ -82,7 +82,11 @@ export interface Voisin {
   /** The sign on the house: the first name, or the address. Written by the host. */
   libelle: string
   apparence: Apparence
-  /** Its rank in the neighbourhood, 0 first: the page gives the lots nearest home first. */
+  /**
+   * Its rank in the neighbourhood, 0 first: the page gives the lots nearest home first, and draws
+   * the first 24 (two houses per free block of the outer ring). A house keeps its lot only while
+   * its rank stays the same.
+   */
   rang: number
 }
 
@@ -132,11 +136,17 @@ export type Commande =
       position: string | null
       moment: Moment
       ajoutes: LieuAjoute[]
-      /** The other players' houses; absent or empty, the outer ring keeps its calm houses. */
+      /**
+       * The other players' houses; absent or empty, the outer ring keeps its calm houses. Sent
+       * again to a city already built, an absent list keeps the houses it shows.
+       */
       voisins?: Voisin[]
     }
   | { type: 'reperes'; reperes: Repere[] }
-  /** The neighbourhood again, in place of the one shown (a house hidden, a block, a refresh). */
+  /**
+   * The neighbourhood again, in place of the one shown (a house hidden, a block, a refresh). The
+   * same list again changes nothing; only the blocks whose people changed are built again.
+   */
   | { type: 'voisins'; voisins: Voisin[] }
   | { type: 'aller'; lieu: string }
   | { type: 'vue'; vue: 'quartier' | 'ville'; lieu?: string }

@@ -4,7 +4,7 @@
 import * as THREE from 'three'
 
 import { regler } from '../monde/kit.js'
-import { VERSION_PROTOCOLE, type Commande, type Evenement } from '../protocole'
+import { VERSION_PROTOCOLE, type Commande, type Evenement, type Voisin } from '../protocole'
 import { Apercu } from './apercu'
 import { CarteVivante } from './carte'
 import { DecorVivant } from './decor'
@@ -45,6 +45,8 @@ let courante: Scene | null = null
 let margesDecor: { haut: number; bas: number } | null = null
 /** The city is costly to build: it is kept while a decor plays, and found again after. */
 let carte: CarteVivante | null = null
+/** A neighbourhood sent before the city: drawn with it. */
+let voisinsEnAttente: unknown = null
 let enPause = false
 /** Taps on the people of a decor go to the host while this is on (« Lis la salle »). */
 let touchable = false
@@ -84,12 +86,16 @@ function executer(c: Commande): void {
           position: c.position,
           moment: c.moment,
           ajoutes: c.ajoutes,
+          voisins: (c.voisins ?? voisinsEnAttente ?? []) as Voisin[],
           surLieu: (cle) => envoyer({ type: 'lieu', cle }),
           surArrivee: (cle) => envoyer({ type: 'arrive', cle }),
         })
+        voisinsEnAttente = null
       } else {
         carte.mettreAJourReperes(c.reperes)
         carte.habillerJoueur(c.joueur)
+        // A city sent again without its neighbours keeps the ones it has.
+        if (c.voisins) carte.poserVoisins(c.voisins)
         appliquerMoment(carte.scene, c.moment, true)
       }
       carte.activer(true)
@@ -100,6 +106,10 @@ function executer(c: Commande): void {
     }
     case 'reperes':
       carte?.mettreAJourReperes(c.reperes)
+      break
+    case 'voisins':
+      if (carte) carte.poserVoisins(c.voisins)
+      else voisinsEnAttente = c.voisins
       break
     case 'aller':
       carte?.aller(c.lieu)
