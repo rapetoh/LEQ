@@ -283,3 +283,18 @@ Not taken, with the reason:
 - **The face-à-face limits** stay as Rebecca set them: 4 a month on Gratuit, 10 on Complet (she
   said « par semaine » once; the admin says « par mois »). Complet's speaking time reads 10 min in
   the admin where she said 8: hers to set.
+
+## Le quartier: my decisions (2026-11-27)
+
+Roch, 2026-11-27: the people who play should be in the city, with homes that feel real, every
+person able to hide; he rejected friends by invitation only. His thoughts, my design.
+
+| Decision                                                                                                                                 | Why                                                                                                 | Overrules                                                                           |
+| ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Every player with a character and a finished play has a house in the outer ring, shown by default; « Apparaître dans la ville » hides it | A city of invitations stays empty; a person who does not want to be seen says so in one switch      | my 2026-11-24 « not before the launch » and my 2026-11-27 « friends by invitation » |
+| The door shows the first name only with « Publier sous mon prénom et ma photo », otherwise the address; never the photo                  | The rule the Arena already follows, kept the same everywhere; the character is the face in the city | none                                                                                |
+| A permanent address per player, given in order of arrival                                                                                | « Les maisons doivent être identifiées correctement »: an address that never moves is a home        | none                                                                                |
+| 24 houses at most per city: open duels first, then the most recent players                                                               | The map holds a neighbourhood, not a directory                                                      | none                                                                                |
+| No invented neighbours, ever                                                                                                             | The lesson of « En direct » (2026-11-01): fake life is slop                                         | none                                                                                |
+| Report and block on each house; reports reach the admin's « Signalements »                                                               | Required by the App Store for anything players see of each other                                    | none                                                                                |
+| A duel from a house goes straight to that person, with a push, no link                                                                   | The opponent is known; sending a link to someone already in the app is a detour                     | none                                                                                |

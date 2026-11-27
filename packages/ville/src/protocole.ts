@@ -71,6 +71,21 @@ export interface LieuAjoute {
   reglages: ReglagesLieu
 }
 
+/**
+ * A real player's house in the neighbourhood (docs/VILLE.md, « Le quartier », 2026-11-27). The
+ * page builds it on a lot of the outer ring and stands the player's character at its door. A tap
+ * on it, a walk to it and the arrival travel like a place's, under `cle`.
+ */
+export interface Voisin {
+  /** `voisin:` followed by the player's id. */
+  cle: string
+  /** The sign on the house: the first name, or the address. Written by the host. */
+  libelle: string
+  apparence: Apparence
+  /** Its rank in the neighbourhood, 0 first: the page gives the lots nearest home first. */
+  rang: number
+}
+
 /** Someone in a decor: which character, standing in which of the decor's places. */
 export interface Acteur {
   /** The name the host uses to move them (`retor`, `toi`, `pharmacienne`). */
@@ -117,8 +132,12 @@ export type Commande =
       position: string | null
       moment: Moment
       ajoutes: LieuAjoute[]
+      /** The other players' houses; absent or empty, the outer ring keeps its calm houses. */
+      voisins?: Voisin[]
     }
   | { type: 'reperes'; reperes: Repere[] }
+  /** The neighbourhood again, in place of the one shown (a house hidden, a block, a refresh). */
+  | { type: 'voisins'; voisins: Voisin[] }
   | { type: 'aller'; lieu: string }
   | { type: 'vue'; vue: 'quartier' | 'ville'; lieu?: string }
   /**

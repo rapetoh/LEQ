@@ -637,6 +637,58 @@ The games section rebuilt as a city (docs/VILLE.md). Places, characters, activit
 - Every version of an `ecouter_ton` round may carry `registre` (`vif`, `pose`, `plat`, `REGISTRES_TON`): the shape its spoken take is measured against. The 258 provisional versions got one in `20261124120000_ton_juste_registres`.
 - `supabase/contenu/ville/*.json` is the source of the provisional content (83 characters, 13 places, 45 activities, 214 scenarios); `generer.mjs` validates it (schemas, decor places, writing rules) and writes the content migration, which inserts only absent rows, so a row Rebecca edits is never overwritten.
 
+## Le quartier (migration `20261127100000_le_quartier`)
+
+The other players in La Ville (docs/VILLE.md, « Le quartier »). Shown only with the flags `ville`
+and `quartier` on.
+
+### profils, added columns
+
+- `visible_en_ville boolean not null default true`: the person's house appears in other people's
+  cities. Réglages « Apparaître dans la ville ».
+- `adresse integer unique`: given once from the sequence `adresses_seq` when `personnage` is first
+  set (trigger `donner_adresse`), backfilled in order of `cree_le` for the characters that exist.
+  Street and number are derived on the phone (`ville.quartier.rues`).
+
+### drapeaux
+
+- New key `quartier` in the check `drapeaux_cle_check`, inserted `actif = true`.
+
+### blocages
+
+- `bloqueur_id fk profils on delete cascade`, `bloque_id fk profils on delete cascade`,
+  `cree_le`; primary key `(bloqueur_id, bloque_id)`; check `bloqueur_id <> bloque_id`.
+- RLS: the blocker reads and deletes their own rows; writes through `bloquer_joueur(p_joueur)` and
+  `debloquer_joueur(p_joueur)` (security definer, authenticated, not anonymous, not suspended).
+
+### signalements
+
+- `id uuid pk`, `auteur_id fk profils`, `cible_id fk profils`, `motif in (nom, harcelement,
+autre)`, `detail text` (500 characters at most, nullable), `statut in (ouvert, traite)` default
+  `ouvert`, `traite_par fk profils`, `traite_le`, `cree_le`. One open report per author and target
+  (partial unique index).
+- RLS: admin reads and updates; the author writes only through `signaler_joueur(p_joueur, p_motif,
+p_detail)` (security definer, authenticated, not anonymous, not suspended, never oneself).
+
+### Functions
+
+- `voisins_ville()` (security definer, authenticated): up to 24 players, `[{id, prenom, adresse,
+apparence, accord, carriere {cle, rang} | null, victoires, competences [{competence, points}]
+(the three strongest), recentes [{scenario_id, titre, lieu, rang, joue_le}] (the last three
+scenes won), duel_en_cours uuid | null}]`. `prenom` is null unless the player has
+  `publier_sous_prenom`. Empty when `ville` or `quartier` is off, for an anonymous caller, and for a
+  suspended one. A player is listed when they have a character, an address, `visible_en_ville`, at
+  least one play that is not `interrompue`, no suspension under way, and no row of `blocages`
+  between them and the caller either way; never the caller. Order: an open duel with the caller
+  first, then the most recent play.
+- `defier_joueur(p_joueur uuid, p_sujet text) returns duels` (security definer, authenticated): the
+  checks of `creer_duel` (flag `duels`, not anonymous, not suspended, the subject's length), plus
+  the flag `quartier`, a target listed by the caller's `voisins_ville()` rule, and no open duel
+  between the two (`duel_en_cours`). Inserts the duel with `invite_id` and `invite_prenom` set,
+  then `notifier_duel(duel, 'defie', auth.uid())`.
+- `EVENEMENTS_DUEL` gains `defie`: the push goes to the opponent, « {prénom} te défie », and opens
+  the duel.
+
 ## Le journal (migration `20261112020000_mon_journal`)
 
 Everything the person has done, newest first, one row per performance, each with what it gave and where its feedback lives. Read on Progrès (the latest three) and on `/journal` (all of it, by day). Nothing is stored: the rows are replayed from the ledgers of each feature.

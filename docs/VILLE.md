@@ -282,6 +282,41 @@ read, three to seven seconds later. What answers the voice now, from fastest to 
 
 The simulator's recogniser does not run, so this is verified on a phone only.
 
+## Le quartier: the other players (2026-11-27)
+
+Roch, 2026-11-27: the city must hold the people who play in it, each with a home that feels real,
+not a list of invitations. Decided the same day (docs/OPEN-INPUTS.md, « Le quartier »).
+
+- **Who lives there.** Every account with a character (`profils.personnage`) and at least one
+  finished play in `parties`, not suspended, with `profils.visible_en_ville` true (the default),
+  and no block between them and the viewer, either way. Anonymous accounts never play the city, so
+  they are never there. Nobody is invented: an empty neighbourhood stays empty.
+- **Their home.** Each player gets a permanent address the day they make their character
+  (`profils.adresse`, a number given once, in order): the street is `rues[(adresse - 1) % 12]`
+  (twelve names in `fr.ts`, `ville.quartier.rues`), the number `2 + 2 × floor((adresse - 1) / 12)`.
+  The address is the same for everyone who sees it.
+- **Their name.** The first name when the person turned on « Publier sous mon prénom et ma photo »
+  (`publier_sous_prenom`, the Arena's rule), otherwise the address alone. The photo never shows in
+  the city: the character is the face.
+- **Where.** The outer ring of the map, the calm houses: up to 24 player houses, two per block,
+  on the lots of the outer ring nearest home first. A house is a `pavillon` in the player's colours
+  with the name (or the number) on a sign, and the player's character stands at the door. Which 24:
+  the people the viewer has a duel with first, then those who played most recently
+  (`voisins_ville()`).
+- **A visit.** A tap on a house (or its marker) walks the person's character there and opens the
+  house's sheet: the name, the address, the best career title, the scenes won, the three strongest
+  skills, the last three scenes won; « Défier » (the flag `duels` on) opens a new duel with that
+  person as the opponent; « Signaler » and « Bloquer » under the sheet's menu.
+- **A direct duel.** `defier_joueur(joueur, sujet)` creates the duel with its opponent known: no
+  link to send, the opponent gets a push « {prénom} te défie » and finds the duel in the Arena,
+  where they answer in the app like an invited person.
+- **Hiding.** « Apparaître dans la ville » in Réglages (on by default) takes the person's house out
+  of every city at the next refresh. Blocking someone takes each out of the other's city and stops
+  duels between them. A report goes to the admin's « Signalements », where Rebecca or Roch closes
+  it or suspends the account.
+- **The switch.** The flag `quartier` (on at creation) shows or hides the whole neighbourhood; with
+  `ville` off nothing of it exists.
+
 ## The 3D city
 
 `packages/ville` holds the whole world as code: the kit (rounded boxes, cylinders, materials), the
