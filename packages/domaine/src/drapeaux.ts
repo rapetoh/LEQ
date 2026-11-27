@@ -4,7 +4,8 @@
 import { z } from 'zod'
 import { IsoTimestampSchema, UuidSchema } from './primitives.js'
 
-export const CLES_DRAPEAUX = ['arene', 'duels', 'face_a_face', 'jeux', 'ville'] as const
+/** `quartier` (2026-11-27): the other players' houses in La Ville; nothing of it exists with `ville` off. */
+export const CLES_DRAPEAUX = ['arene', 'duels', 'face_a_face', 'jeux', 'ville', 'quartier'] as const
 export const CleDrapeauSchema = z.enum(CLES_DRAPEAUX)
 export type CleDrapeau = z.infer<typeof CleDrapeauSchema>
 
@@ -37,6 +38,7 @@ export const DRAPEAUX_PAR_DEFAUT: Drapeaux = {
   face_a_face: false,
   jeux: false,
   ville: false,
+  quartier: false,
 }
 
 const LigneLueSchema = z.object({

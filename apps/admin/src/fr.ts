@@ -356,6 +356,13 @@ export const fr = {
         confirmationRetrait:
           'Les onglets Défis et Jeux reviendront à la place de La Ville, pour tous les utilisateurs.',
       },
+      quartier: {
+        nom: 'Le quartier',
+        objet: 'le quartier',
+        description:
+          'Les maisons des joueurs dans La Ville, et les duels lancés depuis leur porte.',
+        confirmation: 'Le quartier deviendra visible par tous les utilisateurs.',
+      },
     },
     toasts: {
       succes: (nom: string, actif: boolean) =>

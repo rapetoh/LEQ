@@ -1,6 +1,7 @@
 // `notifier_duel`: what a duel tells its two sides (chapter 11, social events of chapter 12).
-// Queued by `rejoindre_duel()` (rejoint), `publier_prise()` (repondu) and `cloturer_duel()`
-// (verdict, expire), one job per event and actor, so a retry never tells the same thing twice.
+// Queued by `rejoindre_duel()` (rejoint), `defier_joueur()` (defie, a duel from a house of La
+// Ville), `publier_prise()` (repondu) and `cloturer_duel()` (verdict, expire), one job per event
+// and actor, so a retry never tells the same thing twice.
 // A person with the app is pushed when they keep the social switch on. An invitee who answered
 // by the link has no app: on the verdict and on an expiry they get the e-mail the page promised
 // when it asked for their address.
@@ -8,10 +9,12 @@ import {
   ChargeNotifierDuelSchema,
   courrielDuelTermine,
   lienInvitationDuel,
+  messageDuelDefie,
   messageDuelExpire,
   messageDuelRejoint,
   messageDuelRepondu,
   messageDuelVerdict,
+  type EvenementDuel,
   type IssueDuelPourMoi,
 } from '@leq/domaine'
 import { z } from 'zod'
@@ -45,6 +48,42 @@ export function issuePour(duel: DuelANotifier, cote: Cote): IssueDuelPourMoi {
   return duel.verdict === cote ? 'gagne' : 'perdu'
 }
 
+/**
+ * Who hears an event: the inviter when someone joins, the other side of the actor when one side
+ * challenges or answers, both at the end. The actor is never told about their own gesture.
+ */
+export function cotesAPrevenir(
+  evenement: EvenementDuel,
+  duel: Pick<DuelANotifier, 'inviteur_id'>,
+  acteurId: string | undefined,
+): Cote[] {
+  switch (evenement) {
+    case 'rejoint':
+      return ['inviteur']
+    case 'defie':
+    case 'repondu':
+      return acteurId === duel.inviteur_id ? ['invite'] : ['inviteur']
+    case 'verdict':
+    case 'expire':
+      return ['inviteur', 'invite']
+  }
+}
+
+function messagePour(evenement: EvenementDuel, autre: string | null, jaiParle: boolean) {
+  switch (evenement) {
+    case 'rejoint':
+      return messageDuelRejoint(autre)
+    case 'defie':
+      return messageDuelDefie(autre)
+    case 'repondu':
+      return messageDuelRepondu(autre)
+    case 'verdict':
+      return messageDuelVerdict(autre)
+    case 'expire':
+      return messageDuelExpire(autre, jaiParle)
+  }
+}
+
 export function creerHandlerNotifierDuel(deps: DependancesNotifierDuel): HandlerJob {
   return async (job, contexte) => {
     const charge = ChargeNotifierDuelSchema.safeParse(job.charge)
@@ -60,16 +99,7 @@ export function creerHandlerNotifierDuel(deps: DependancesNotifierDuel): Handler
       return
     }
 
-    // Who hears it: the inviter when someone joins, the other side when one side answers, both
-    // at the end. The actor of the gesture is never told about their own gesture.
-    const cotes: Cote[] =
-      evenement === 'rejoint'
-        ? ['inviteur']
-        : evenement === 'repondu'
-          ? acteurId === duel.inviteur_id
-            ? ['invite']
-            : ['inviteur']
-          : ['inviteur', 'invite']
+    const cotes = cotesAPrevenir(evenement, duel, acteurId)
 
     let pousses = 0
     let courriels = 0
@@ -77,17 +107,11 @@ export function creerHandlerNotifierDuel(deps: DependancesNotifierDuel): Handler
       const uid = cote === 'inviteur' ? duel.inviteur_id : duel.invite_id
       if (!uid) continue
       const autre = cote === 'inviteur' ? duel.invite_prenom : duel.inviteur_prenom
-      const message =
-        evenement === 'rejoint'
-          ? messageDuelRejoint(autre)
-          : evenement === 'repondu'
-            ? messageDuelRepondu(autre)
-            : evenement === 'verdict'
-              ? messageDuelVerdict(autre)
-              : messageDuelExpire(
-                  autre,
-                  cote === 'inviteur' ? duel.a_parle_inviteur : duel.a_parle_invite,
-                )
+      const message = messagePour(
+        evenement,
+        autre,
+        cote === 'inviteur' ? duel.a_parle_inviteur : duel.a_parle_invite,
+      )
 
       const jetons = await listerJetonsSociauxDe(deps.ex, uid)
       if (jetons.length > 0) {

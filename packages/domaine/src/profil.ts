@@ -78,17 +78,22 @@ export const ProfilSchema = z.object({
   /** Local time of the daily reminder, `HH:MM` or `HH:MM:SS` as Postgres returns it. */
   heure_rappel: z.string(),
   suppression_demandee_le: IsoTimestampSchema.nullable(),
+  /** The house appears in the other players' cities (Réglages « Apparaître dans la ville »). */
+  visible_en_ville: z.boolean().default(true),
+  /** Given once by the database with the first character, never written by anyone else. */
+  adresse: z.int().positive().nullable().default(null),
   cree_le: IsoTimestampSchema,
   modifie_le: IsoTimestampSchema,
 })
 export type Profil = z.output<typeof ProfilSchema>
 
-/** What a person may change on their own row: never `role`, never `suspendu_le`. */
+/** What a person may change on their own row: never `role`, `suspendu_le` or `adresse`. */
 export const MiseAJourProfilSchema = z.object({
   prenom: PrenomSchema.nullable().optional(),
   region: CodeRegionSchema.nullable().optional(),
   fuseau_horaire: IanaTimezoneSchema.nullable().optional(),
   publier_sous_prenom: z.boolean().optional(),
+  visible_en_ville: z.boolean().optional(),
   notif_rappel: z.boolean().optional(),
   notif_serie: z.boolean().optional(),
   notif_social: z.boolean().optional(),

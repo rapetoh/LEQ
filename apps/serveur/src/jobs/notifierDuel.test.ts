@@ -1,7 +1,7 @@
 import { pino } from 'pino'
 import { describe, expect, it } from 'vitest'
 import type { Executeur, Job } from '../db.js'
-import { creerHandlerNotifierDuel, issuePour } from './notifierDuel.js'
+import { cotesAPrevenir, creerHandlerNotifierDuel, issuePour } from './notifierDuel.js'
 
 const log = pino({ level: 'silent' })
 const DUEL = '3f7b7d2e-4c8a-4d7e-9a3f-1e2d3c4b5a69'
@@ -15,15 +15,20 @@ type LigneDuel = {
   invite_email: string | null
   a_parle_inviteur: boolean
   a_parle_invite: boolean
+  /** How each side is named to the other, when it is not the default « Roch » and « Rebecca ». */
+  inviteur_prenom?: string | null
+  invite_prenom?: string | null
 }
 
 /** A database with one duel, Roch inviting Rebecca; each side holds one token, social on. */
 function fausseBase(
   duel: LigneDuel | null,
   jetons: Record<string, string[]> = { [INVITEUR]: ['roch'], [INVITE]: ['rebecca'] },
+  requetes: string[] = [],
 ) {
   const ex: Executeur = {
     async query(text: string, values?: unknown[]) {
+      requetes.push(text)
       const ligne = (rows: unknown[]) =>
         ({ rows, rowCount: rows.length, command: 'SELECT', oid: 0, fields: [] }) as never
       if (text.includes('from public.duels d')) {
@@ -186,10 +191,75 @@ describe('notifier_duel', () => {
     expect(rebecca?.body).toBe("Tu n'as pas répondu à temps.")
   })
 
+  it("pushes the player challenged from a house, by the challenger's name, never the challenger", async () => {
+    const envoyes: Array<{ to: string; title: string; body: string }> = []
+    await handler(
+      fausseBase(OUVERT),
+      [],
+      envoyes,
+    )(job('defie', INVITEUR), {
+      log,
+      dernierEssai: false,
+    })
+    expect(envoyes).toEqual([
+      {
+        to: 'ExponentPushToken[rebecca]',
+        title: 'Roch te défie',
+        body: "Un duel t'attend dans LEQ.",
+      },
+    ])
+  })
+
+  it('says a challenger who keeps their first name private comes from the city', async () => {
+    const envoyes: Array<{ to: string; title: string; body: string }> = []
+    await handler(
+      fausseBase({ ...OUVERT, inviteur_prenom: null }),
+      [],
+      envoyes,
+    )(job('defie', INVITEUR), { log, dernierEssai: false })
+    expect(envoyes.map((e) => e.title)).toEqual(["Quelqu'un de la ville te défie"])
+  })
+
+  it('reaches only a player who keeps social events on and is not suspended', async () => {
+    const envoyes: Array<{ to: string; title: string; body: string }> = []
+    const requetes: string[] = []
+    await handler(
+      fausseBase(OUVERT, { [INVITEUR]: ['roch'] }, requetes),
+      [],
+      envoyes,
+    )(job('defie', INVITEUR), { log, dernierEssai: false })
+    expect(envoyes).toEqual([])
+    const jetons = requetes.find((r) => r.includes('from public.jetons_push j'))
+    expect(jetons).toContain('p.notif_social and p.suspendu_le is null')
+  })
+
+  it('names each side as the other reads it in the app', async () => {
+    const requetes: string[] = []
+    await handler(
+      fausseBase(OUVERT, undefined, requetes),
+      [],
+      [],
+    )(job('defie', INVITEUR), {
+      log,
+      dernierEssai: false,
+    })
+    const lecture = requetes.find((r) => r.includes('from public.duels d'))
+    expect(lecture).toContain('public.nom_adversaire(d, d.invite_id) as inviteur_prenom')
+    expect(lecture).toContain('public.nom_adversaire(d, d.inviteur_id) as invite_prenom')
+  })
+
   it('does nothing when the duel is gone', async () => {
     const envoyes: Array<{ to: string; title: string; body: string }> = []
     await handler(fausseBase(null), [], envoyes)(job('verdict'), { log, dernierEssai: false })
     expect(envoyes).toEqual([])
+  })
+
+  it('tells the other side of the actor, and both at the end', () => {
+    const duel = { inviteur_id: INVITEUR }
+    expect(cotesAPrevenir('defie', duel, INVITEUR)).toEqual(['invite'])
+    expect(cotesAPrevenir('repondu', duel, INVITE)).toEqual(['inviteur'])
+    expect(cotesAPrevenir('rejoint', duel, INVITE)).toEqual(['inviteur'])
+    expect(cotesAPrevenir('verdict', duel, undefined)).toEqual(['inviteur', 'invite'])
   })
 
   it('reads the outcome from each side', () => {
