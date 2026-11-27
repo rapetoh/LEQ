@@ -1,8 +1,9 @@
 // The city on the map: built once, its shadows drawn only when the view moves to a part they do
-// not cover, people walking the sidewalks, the hosts outside their places, and the person's own
-// character walking the streets to the place they tap. One finger moves the map, two zoom between
-// the neighbourhood and the whole city, a tap on a building or its marker tells the host which
-// place it is.
+// not cover, people walking the sidewalks, the hosts outside their places, the other players at
+// the doors of their houses on the outer ring (« Le quartier », redrawn alone when the host sends
+// them again), and the person's own character walking the streets to the place or the house they
+// tap. One finger moves the map, two zoom between the neighbourhood and the whole city, a tap on a
+// building or its marker tells the host which place or house it is.
 import * as THREE from 'three'
 
 import {
@@ -14,15 +15,18 @@ import {
   SORTIES_PLACE,
   cameraCarte,
   construireVille,
+  lotsDuQuartier,
   orienterCamera,
 } from '../monde/carte.js'
 import { CASTING, PASSANTS } from '../monde/casting.js'
-import { compacter, fusionner } from '../monde/fusion.js'
+import { fusionner } from '../monde/fusion.js'
 import { lumieres } from '../monde/kit.js'
 import { personnage } from '../monde/perso.js'
-import type { Apparence, LieuAjoute, Moment, Repere } from '../protocole'
+import type { Apparence, LieuAjoute, Moment, Repere, Voisin } from '../protocole'
 import { Acteur } from './acteurs'
 import { longueur, Rues, surLeChemin, type Point } from './chemins'
+import { alleger, COUCHE_DETAILS, ombreRonde } from './figures'
+import { estVoisin, lireVoisins, Quartier, type Lot } from './quartier'
 import { Reperes } from './reperes'
 import { appliquerMoment } from './rendu'
 
@@ -33,6 +37,10 @@ interface Lieu {
   porte: Point
   rue: Point
   boite: THREE.Box3
+  /** A house's garden path, from the street to the door. */
+  allee?: Point[]
+  /** The way the person faces on arriving, when it is not towards the viewer. */
+  cap?: number
 }
 
 interface Marcheur {
@@ -52,8 +60,11 @@ const LARGEUR_QUARTIER = 18.5
  */
 const LARGEUR_VILLE = 48
 const LARGEUR_MIN = 12
-/** How far the view's centre goes: the outer boulevard and a strip of fields come into view. */
-const LIMITE = BORD_VILLE - 7
+/**
+ * How far the view's centre goes: the outer boulevard and a strip of fields come into view, and a
+ * player's house on the outer ring can sit in the middle of the band the host leaves free.
+ */
+const LIMITE = BORD_VILLE + 1.5
 const ELEVATION = 48
 /** Wider than this, a face is a few pixels: its small parts (eyes, mouth, hands) are not drawn. */
 const LARGEUR_DETAILS = 26
@@ -61,8 +72,6 @@ const LARGEUR_DETAILS = 26
 const SOLEIL: [number, number, number] = [-14, 22, 9]
 /** The tallest thing in town (the office tower's roof), for what the shadows must cover. */
 const HAUTEUR_MAX = 9.5
-/** The layer of the characters' small parts. */
-const COUCHE_DETAILS = 1
 
 // Square loops on the sidewalks: centre x, centre z, half side, start (fraction), direction.
 const BOUCLES: [number, number, number, number, number][] = [
@@ -99,55 +108,14 @@ function surLaBoucle([cx, cz, s, depart, sens]: Marcheur['boucle'], distance: nu
   return { x: cx + x, z: cz + z, cap: Math.atan2(dx, dz) }
 }
 
-/**
- * A character made light for the map. Its small parts (eyes, brows, mouth, nose, ears, hands,
- * glasses) go on their own layer, which the camera leaves out when the whole town is on screen,
- * where a face is a few pixels. Then the parts that never move on their own are merged, group by
- * group: what blinks, talks, frowns and the arms (reached by index) stay as they are.
- */
-function alleger(figure: THREE.Object3D): void {
-  figure.updateMatrixWorld(true)
-  figure.traverse((o) => {
-    const m = o as THREE.Mesh
-    if (!m.isMesh) return
-    if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere()
-    const rayon = m.geometry.boundingSphere!.radius * m.matrixWorld.getMaxScaleOnAxis()
-    if (rayon < 0.07) m.layers.set(COUCHE_DETAILS)
-  })
-  const membres = figure.userData as {
-    yeux: THREE.Object3D[]
-    sourcils: THREE.Object3D[]
-    bouche: THREE.Object3D
-    bras: THREE.Object3D[]
-  }
-  compacter(figure, [...membres.yeux, ...membres.sourcils, membres.bouche, ...membres.bras])
-}
-
-/** A soft round shadow under someone who walks: the city's shadows are drawn only once. */
-function ombreRonde(figure: THREE.Object3D): void {
-  figure.traverse((o) => {
-    if ((o as THREE.Mesh).isMesh) o.castShadow = false
-  })
-  const tache = new THREE.Mesh(
-    new THREE.CircleGeometry(0.3, 16),
-    new THREE.MeshBasicMaterial({
-      color: '#001636',
-      transparent: true,
-      opacity: 0.22,
-      depthWrite: false,
-    }),
-  )
-  tache.rotation.x = -Math.PI / 2
-  tache.position.y = 0.012
-  figure.add(tache)
-}
-
 export interface OptionsCarte {
   reperes: Repere[]
   joueur: Apparence
   position: string | null
   moment: Moment
   ajoutes: LieuAjoute[]
+  /** The other players' houses (« Le quartier »); none, the outer ring keeps its calm houses. */
+  voisins?: Voisin[]
   hotes?: Record<string, Apparence>
   surLieu: (cle: string) => void
   surArrivee: (cle: string) => void
@@ -177,6 +145,9 @@ export class CarteVivante {
   readonly camera: THREE.OrthographicCamera
   private readonly lieux: Record<string, Lieu>
   private readonly rues: Rues
+  /** The same streets with a stop in front of each player's house, for the walks to and from one. */
+  private ruesQuartier: Rues
+  private readonly quartier: Quartier
   private readonly reperes: Reperes
   private joueur: THREE.Object3D
   private acteurJoueur: Acteur
@@ -206,14 +177,16 @@ export class CarteVivante {
   private readonly axes: { x: THREE.Vector3; y: THREE.Vector3; z: THREE.Vector3 }
   /** The part of the town the shadow map covers, in the sun's frame: centre and half-sizes. */
   private ombre = { x: 0, y: 0, dx: 0, dy: 0 }
+  /** Something that casts a shadow changed (the neighbourhood): the shadows are drawn again. */
+  private ombresAFaire = false
 
   constructor(
     private readonly toile: HTMLCanvasElement,
     private readonly options: OptionsCarte,
   ) {
-    const { lieux } = construireVille(this.scene, { ajoutes: options.ajoutes as never }) as {
-      lieux: Record<string, Lieu>
-    }
+    const { lieux, calmes } = construireVille(this.scene, {
+      ajoutes: options.ajoutes as never,
+    }) as { lieux: Record<string, Lieu>; calmes: Map<string, THREE.Object3D> }
     this.lieux = lieux
     this.soleil = lumieres(this.scene, {
       cible: new THREE.Vector3(0, 0, 0),
@@ -225,14 +198,27 @@ export class CarteVivante {
     const x = new THREE.Vector3(0, 1, 0).cross(z).normalize()
     this.axes = { x, y: new THREE.Vector3().crossVectors(z, x), z }
     this.scene.background = new THREE.Color('#cfe0f5')
-    fusionner(this.scene, [], { couleurs: true })
+    // The calm blocks a player's house may take are merged each on its own, so they can be hidden.
+    const lots = lotsDuQuartier(options.ajoutes as never) as Lot[]
+    const reserves = new Map<string, THREE.Object3D>()
+    for (const lot of lots) {
+      const k = lot.bloc.join(',')
+      const calme = calmes.get(k)
+      if (!calme || reserves.has(k)) continue
+      fusionner(calme, [], { couleurs: true, zones: false })
+      reserves.set(k, calme)
+    }
+    fusionner(this.scene, [...reserves.values()], { couleurs: true })
     this.scene.onBeforeRender = (rendu) => this.cadrerOmbres(rendu)
-    appliquerMoment(this.scene, options.moment, true)
 
     this.rues = new Rues(ANNEAUX, [
       ...Object.values(lieux).map((l) => l.rue),
       ...(SORTIES_PLACE as Point[]),
     ])
+    this.quartier = new Quartier(this.scene, reserves, lots)
+    this.quartier.poser(lireVoisins(options.voisins ?? []), { toutDeSuite: true })
+    this.ruesQuartier = this.ruesAvecMaisons()
+    appliquerMoment(this.scene, options.moment, true)
 
     // The hosts outside their places.
     const apparences: Record<string, Apparence> = {
@@ -272,8 +258,8 @@ export class CarteVivante {
     ombreRonde(this.joueur)
     this.scene.add(this.joueur)
     this.acteurJoueur = new Acteur(this.joueur)
-    this.position = options.position && lieux[options.position] ? options.position : null
-    const ici = this.position ? lieux[this.position]!.porte : DEPART
+    this.position = this.lieu(options.position) ? options.position : null
+    const ici = this.lieu(this.position)?.porte ?? DEPART
     this.joueur.position.set(ici.x, 0.17, ici.z)
     this.joueur.rotation.y = 0.75
     this.centrerSur(ici, true)
@@ -288,7 +274,57 @@ export class CarteVivante {
     for (const [cle, l] of Object.entries(lieux))
       this.reperes.ancrer(cle, new THREE.Vector3(l.x, l.y, l.z))
     this.reperes.mettreAJour(options.reperes)
+    this.reperes.poserVoisins(this.quartier.toutes)
     this.ecouterGestes()
+  }
+
+  /** A place or a player's house, by its key. */
+  private lieu(cle: string | null | undefined): Lieu | undefined {
+    if (!cle) return undefined
+    return this.lieux[cle] ?? this.quartier.maison(cle)
+  }
+
+  private ruesAvecMaisons(): Rues {
+    const maisons = this.quartier.toutes
+    if (maisons.length === 0) return this.rues
+    return new Rues(ANNEAUX, [
+      ...Object.values(this.lieux).map((l) => l.rue),
+      ...(SORTIES_PLACE as Point[]),
+      ...maisons.map((m) => m.rue),
+    ])
+  }
+
+  /**
+   * The neighbourhood again, in place of the one shown: only its blocks are rebuilt. Someone
+   * standing at a house that left or moved steps back out to the street; a walk to a house that
+   * moved follows it, a walk to one that left ends in the street.
+   */
+  poserVoisins(brut: unknown): void {
+    const avant = new Map(this.quartier.toutes.map((m) => [m.cle, m]))
+    if (!this.quartier.poser(lireVoisins(brut))) return
+    this.reperes.poserVoisins(this.quartier.toutes)
+    this.ruesQuartier = this.ruesAvecMaisons()
+    this.ombresAFaire = true
+    /** The house at `cle` as it was, when it left or moved; null when it stayed or was none. */
+    const partie = (cle: string | null) => {
+      const ancienne = cle ? avant.get(cle) : undefined
+      if (!ancienne) return null
+      const nouvelle = this.quartier.maison(cle)
+      const restee =
+        nouvelle && nouvelle.porte.x === ancienne.porte.x && nouvelle.porte.z === ancienne.porte.z
+      return restee ? null : { ancienne, encore: Boolean(nouvelle) }
+    }
+    const ici = { x: this.joueur.position.x, z: this.joueur.position.z }
+    const vers = this.chemin ? partie(this.destination) : partie(this.position)
+    if (!vers) return
+    if (this.chemin && vers.encore) {
+      this.aller(this.destination!)
+      return
+    }
+    this.chemin = [ici, ...[...vers.ancienne.allee].reverse(), vers.ancienne.rue]
+    this.parcouru = 0
+    this.destination = null
+    this.position = null
   }
 
   activer(active: boolean): void {
@@ -325,25 +361,28 @@ export class CarteVivante {
 
   /** Walks the character to a place, along the streets; the host hears `arrive` at the door. */
   aller(cle: string): void {
-    const cible = this.lieux[cle]
+    const cible = this.lieu(cle)
     if (!cible) return
     if (this.position === cle && !this.chemin) {
       this.options.surArrivee(cle)
       return
     }
+    // The walks between places keep their streets; the stops in front of the houses are only for
+    // the walks that start or end at one.
+    const rues = estVoisin(cle) || estVoisin(this.position) ? this.ruesQuartier : this.rues
     const ici = { x: this.joueur.position.x, z: this.joueur.position.z }
     const points: Point[] = [ici]
     let depuis: number
-    if (this.position && this.lieux[this.position] && !this.chemin) {
-      const l = this.lieux[this.position]!
-      points.push(l.rue)
-      depuis = this.rues.plusProche(l.rue)
+    const depart = this.chemin ? undefined : this.lieu(this.position)
+    if (depart) {
+      points.push(...[...(depart.allee ?? [])].reverse(), depart.rue)
+      depuis = rues.plusProche(depart.rue)
     } else {
       // From the square or mid-walk: to the nearest road stop first.
-      depuis = this.rues.plusProche(ici)
+      depuis = rues.plusProche(ici)
     }
-    const route = this.rues.chemin(depuis, this.rues.plusProche(cible.rue))
-    points.push(...route, cible.rue, cible.porte)
+    const route = rues.chemin(depuis, rues.plusProche(cible.rue))
+    points.push(...route, cible.rue, ...(cible.allee ?? []), cible.porte)
     this.chemin = points.filter(
       (p, i) => i === 0 || Math.hypot(p.x - points[i - 1]!.x, p.z - points[i - 1]!.z) > 1e-3,
     )
@@ -358,8 +397,8 @@ export class CarteVivante {
     if (vue === 'ville') {
       this.centre.copy(this.viseeSur(this.milieuDesLieux(LARGEUR_VILLE), LARGEUR_VILLE))
       this.suivre = false
-    } else if (lieu && this.lieux[lieu]) {
-      this.centrerSur(this.lieux[lieu]!, false)
+    } else if (this.lieu(lieu)) {
+      this.centrerSur(this.lieu(lieu)!, false)
       this.suivre = false
     } else {
       this.suivre = true
@@ -372,6 +411,8 @@ export class CarteVivante {
 
   avancer(t: number, dt: number): void {
     this.horloge = t
+    // The neighbourhood sent again lands one block per image; the shadows follow the last one.
+    if (this.quartier.avancer()) this.ombresAFaire = true
     // The person's character, on its way.
     if (this.chemin) {
       const total = longueur(this.chemin)
@@ -386,7 +427,7 @@ export class CarteVivante {
       if (this.parcouru >= total) {
         this.chemin = null
         this.acteurJoueur.membres.repos()
-        this.joueur.rotation.y = Math.PI * 0.25
+        this.joueur.rotation.y = this.lieu(this.destination)?.cap ?? Math.PI * 0.25
         this.position = this.destination
         const arrive = this.destination
         this.destination = null
@@ -411,7 +452,7 @@ export class CarteVivante {
     // While walking to a place, the camera goes to the place: its sheet is what the person reads,
     // and the character walks into view.
     if (this.suivre && t - this.derniereMain > 2) {
-      const but = this.chemin && this.destination ? this.lieux[this.destination]?.porte : null
+      const but = this.chemin && this.destination ? this.lieu(this.destination)?.porte : null
       const vise = this.viseeSur(but ?? { x: this.joueur.position.x, z: this.joueur.position.z })
       this.centre.lerp(vise, Math.min(1, dt * 2.2))
     }
@@ -421,7 +462,13 @@ export class CarteVivante {
 
   dessinerReperes(): void {
     const echelle = THREE.MathUtils.clamp(LARGEUR_QUARTIER / this.largeur, 0.72, 1.1)
-    this.reperes.placer(this.camera, window.innerWidth, window.innerHeight, echelle)
+    this.reperes.placer(
+      this.camera,
+      window.innerWidth,
+      window.innerHeight,
+      echelle,
+      this.largeur > LARGEUR_DETAILS,
+    )
   }
 
   detruire(): void {
@@ -474,6 +521,10 @@ export class CarteVivante {
    */
   private cadrerOmbres(rendu: THREE.WebGLRenderer): void {
     if (!this.camera) return
+    if (this.ombresAFaire) {
+      this.ombresAFaire = false
+      rendu.shadowMap.needsUpdate = true
+    }
     const { x: ax, y: ay, z: az } = this.axes
     const largeur = Math.max(this.largeur, this.largeurVisee)
     const hauteur = (largeur * window.innerHeight) / window.innerWidth
@@ -631,7 +682,7 @@ export class CarteVivante {
     this.centre.addScaledVector(haut, (dy * parPixel) / sinus)
   }
 
-  /** A tap: which place's building is under the finger. */
+  /** A tap: which place's building, or which player's house, is under the finger. */
   private toucher(x: number, y: number): void {
     const ndc = new THREE.Vector2(
       (x / window.innerWidth) * 2 - 1,
@@ -641,7 +692,11 @@ export class CarteVivante {
     rayon.setFromCamera(ndc, this.camera)
     let meilleur: { cle: string; d: number } | null = null
     const point = new THREE.Vector3()
-    for (const [cle, l] of Object.entries(this.lieux)) {
+    const cibles: [string, Lieu][] = [
+      ...Object.entries(this.lieux),
+      ...this.quartier.toutes.map((m): [string, Lieu] => [m.cle, m]),
+    ]
+    for (const [cle, l] of cibles) {
       if (rayon.ray.intersectBox(l.boite, point)) {
         const d = point.distanceTo(rayon.ray.origin)
         if (!meilleur || d < meilleur.d) meilleur = { cle, d }

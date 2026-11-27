@@ -2340,6 +2340,26 @@ s'arrêtait pas quand l'écran partait. Corrigé par classe, pas par écran :
 - **Build 62 envoyé** (2026-11-27, 13 h 32, archivé à `9a1351a` depuis une copie de travail
   propre, Organizer) : « Uploaded », `uploadedBuildNumber = 62`. Prochain : 63.
 
+## Le quartier sur la carte (2026-11-27)
+
+La moitié 3D du quartier (`packages/ville`, docs/VILLE.md « On the map ») : `carte.voisins` et la
+commande `voisins` dessinent jusqu'à 24 maisons de joueurs, deux par bloc, sur les blocs libres de
+l'anneau extérieur, les plus proches de chez toi d'abord ; chaque maison a ses couleurs tirées de
+la clé du joueur, son jardin, sa plaque, et le personnage du joueur à la porte ; un toucher envoie
+`lieu`, la marche jusqu'à la porte envoie `arrive`. Les noms se lisent dans le quartier et laissent
+place à une petite maison quand toute la ville est à l'écran.
+
+- **Vérifié** dans Chrome sans écran à la taille d'un téléphone (`outils/rendre.mjs`, qui sait
+  maintenant toucher, pincer et compter) : toute la ville avec 24 voisins (cadrage inchangé), le
+  quartier avec 3 et 24, le zoom au plus près, la marche jusqu'à une maison de chaque côté
+  (`arrive` reçu), un toucher sur une maison et sur son nom (`lieu` reçu), une liste envoyée trois
+  fois, une maison retirée pendant qu'on est devant (la personne ressort dans la rue), la liste
+  vide (les maisons calmes reviennent). 22 tests (`quartier.test.ts`, `chemins.test.ts`).
+- **Coût** : 765 appels au lieu de 736 pour toute la ville, 613 au lieu de 591 chez toi, 2,2 ms
+  par image au lieu de 2,0 ; une nouvelle liste se construit un bloc par image (16 ms au pire)
+  au lieu de 66 à 101 ms d'un coup.
+- **Reste** : le téléphone (mesure et toucher au doigt), une fois l'écran de l'app branché.
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites sont levées sur le projet hébergé pour

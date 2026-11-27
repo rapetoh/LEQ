@@ -615,7 +615,11 @@ that only render when there is data.
   `page.js` (the page as a string, which the app's web view loads). `node packages/ville/outils/rendre.mjs
 out.png 402 874 '<commands JSON>' 2500` opens it in headless Chrome at a phone's size, sends
   the commands an app would, and saves what it draws: the way to look at a decor's framing
-  without a phone. Rebuilding the page while the app runs on Metro reloads the web view.
+  without a phone. Rebuilding the page while the app runs on Metro reloads the web view. The list
+  also takes what a finger does: `{ "attendre": ms }`, `{ "toucher": [x, y] }` (a tap, whose
+  `lieu` event is printed with the others) and `{ "pincer": [x, y, facteur] }` (two fingers
+  spreading, above 1 to zoom in). With `MESURE=1` it prints the draw calls, triangles and script
+  time of the last 120 images (median, p95, max), counted from outside the page.
 - **Walking it on the simulator.** `idb ui tap` presses for longer than a finger by default;
   pass `--duration 0.05`, or the map takes the press for a drag. Spoken steps cannot be walked
   there: the simulator's recogniser fails to start (« Failed to initialize recognizer »), which
