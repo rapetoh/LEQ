@@ -89,14 +89,18 @@ export const ChargeNotifierModerationSchema = z.object({
 })
 export type ChargeNotifierModeration = z.infer<typeof ChargeNotifierModerationSchema>
 
-/** The moments a duel tells its two sides something (2026-09-18). */
-export const EVENEMENTS_DUEL = ['rejoint', 'repondu', 'verdict', 'expire'] as const
+/**
+ * The moments a duel tells its two sides something (2026-09-18). `defie` (2026-11-27): a duel
+ * opened from a house of La Ville, straight to that player.
+ */
+export const EVENEMENTS_DUEL = ['rejoint', 'repondu', 'verdict', 'expire', 'defie'] as const
 export const EvenementDuelSchema = z.enum(EVENEMENTS_DUEL)
 export type EvenementDuel = z.infer<typeof EvenementDuelSchema>
 /**
- * Queued by `rejoindre_duel()` (rejoint, to the inviter), by `publier_prise()` (repondu, to the
- * other side), and by `cloturer_duel()` (verdict or expire, to both). `acteur_id` is the person
- * whose gesture it was, when there is one; the recipients are everyone else on the duel.
+ * Queued by `rejoindre_duel()` (rejoint, to the inviter), by `defier_joueur()` (defie, to the
+ * player challenged), by `publier_prise()` (repondu, to the other side), and by
+ * `cloturer_duel()` (verdict or expire, to both). `acteur_id` is the person whose gesture it was,
+ * when there is one; the recipients are everyone else on the duel.
  */
 export const ChargeNotifierDuelSchema = z.object({
   duel_id: UuidSchema,

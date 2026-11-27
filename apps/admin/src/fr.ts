@@ -361,9 +361,8 @@ export const fr = {
         nom: 'Le quartier',
         objet: 'le quartier',
         description:
-          'Les maisons des autres joueurs dans La Ville, et les duels lancés depuis leur porte.',
-        confirmation:
-          'Les joueurs de La Ville verront les maisons des autres, et pourront se défier, se signaler et se bloquer.',
+          'Les maisons des joueurs dans La Ville, et les duels lancés depuis leur porte.',
+        confirmation: 'Le quartier deviendra visible par tous les utilisateurs.',
       },
     },
     toasts: {

@@ -52,6 +52,8 @@ const profil = (
   notif_annonces: false,
   heure_rappel: '21:30',
   suppression_demandee_le: null,
+  visible_en_ville: true,
+  adresse: null,
   cree_le: '2026-10-01T10:00:00Z',
   modifie_le: '2026-10-01T10:00:00Z',
 })

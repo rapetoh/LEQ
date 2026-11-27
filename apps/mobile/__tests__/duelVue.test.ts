@@ -37,9 +37,10 @@ function duel(extra: Partial<DuelVue> = {}): DuelVue {
     cree_le: '2026-09-18T03:30:00Z',
     clos_le: null,
     duree_max_s: 90,
+    origine: 'lien',
     role: 'inviteur',
     jeton: 'abc',
-    adversaire: { prenom: 'Rebecca', avatar: null },
+    adversaire: { prenom: 'Rebecca', avatar: null, id: null, adresse: null },
     moi: cote(false),
     lui: cote(false),
     ...extra,
@@ -64,9 +65,9 @@ describe('the time left', () => {
 describe('the line under a duel', () => {
   it('names the other side, or says nobody is in it', () => {
     expect(nomAdversaire(duel())).toBe('Rebecca')
-    expect(nomAdversaire(duel({ adversaire: { prenom: null, avatar: null } }))).toBe(
-      'Ton adversaire',
-    )
+    expect(
+      nomAdversaire(duel({ adversaire: { prenom: null, avatar: null, id: null, adresse: null } })),
+    ).toBe('Ton adversaire')
   })
 
   it('wears the end of a duel as a badge, so the line never says « Terminé » twice', () => {

@@ -290,7 +290,8 @@ not a list of invitations. Decided the same day (docs/OPEN-INPUTS.md, « Le quar
 - **Who lives there.** Every account with a character (`profils.personnage`) and at least one
   finished play in `parties`, not suspended, with `profils.visible_en_ville` true (the default),
   and no block between them and the viewer, either way. Anonymous accounts never play the city, so
-  they are never there. Nobody is invented: an empty neighbourhood stays empty.
+  they are never there (the database checks it too), nor does an account whose deletion is under
+  way. Nobody is invented: an empty neighbourhood stays empty.
 - **Their home.** Each player gets a permanent address the day they make their character
   (`profils.adresse`, a number given once, in order): the street is `rues[(adresse - 1) % 12]`
   (twelve names, `RUES_QUARTIER` in `packages/domaine/src/quartier.ts`, checked by
@@ -310,11 +311,16 @@ not a list of invitations. Decided the same day (docs/OPEN-INPUTS.md, « Le quar
   skills, the last three scenes won; « Défier » (the flag `duels` on) opens a new duel with that
   person as the opponent; « Signaler » and « Bloquer » under the sheet's menu.
 - **A direct duel.** `defier_joueur(joueur, sujet)` creates the duel with its opponent known: no
-  link to send, the opponent gets a push « {prénom} te défie » and finds the duel in the Arena,
-  where they answer in the app like an invited person.
+  link to send, the opponent gets a push « {prénom} te défie » (« Quelqu'un de la ville te défie »
+  when the challenger keeps their first name private; the subject stays out of the push, it is a
+  stranger's text) and finds the duel in the Arena, where they answer in the app like an invited
+  person. The challenger must have a house too, so the person challenged can always walk to it:
+  while the duel is open it is the first house of their city, with « Signaler » and « Bloquer ».
+  On both sides the duel names the other under the Arena's rule (`duels.origine = 'quartier'`).
 - **Hiding.** « Apparaître dans la ville » in Réglages (on by default) takes the person's house out
-  of every city at the next refresh. Blocking someone takes each out of the other's city and stops
-  duels between them. A report goes to the admin's « Signalements », where Rebecca or Roch closes
+  of every city at the next refresh. Blocking someone takes each out of the other's city, ends a
+  duel still open between them (nobody is told), and stops new ones, by a house or by a link.
+  Réglages lists the people blocked (`mes_blocages()`) to lift a block. A report goes to the admin's « Signalements », where Rebecca or Roch closes
   it or suspends the account.
 - **The switch.** The flag `quartier` (on at creation) shows or hides the whole neighbourhood; with
   `ville` off nothing of it exists.

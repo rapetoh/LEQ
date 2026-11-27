@@ -563,6 +563,7 @@ The Arena and duels of cahier chapter 11, shipped off: nothing is visible in the
 - `invite_prenom`, `invite_email`: who answered by the link. `rejoindre_duel(jeton, prenom, email)` requires both from an anonymous caller and writes the first name to their profile, so the duel names them. Without it the inviter was told they had been answered by an account with no name, and nobody could reach whoever had spoken. A signed-in invitee passes neither: they already have a profile.
 - `creer_duel(sujet)`, `lire_duel_par_jeton(jeton)` (readable by an anonymous principal: the invitee may not have the app, and never hears the inviter before recording; carries `inviteur_prenom` so the page says who is asking), `rejoindre_duel(jeton)`.
 - `mes_duels()` (authenticated, 2026-09-18): the caller's duels as the screens read them, newest first. Each row: the duel, `role` (inviteur or invite), `jeton` for the inviter only (to share the link again), `adversaire {prenom, avatar}` (null until someone joins; the invitee's name is what they gave by the link or their profile's), and two sides `moi` and `lui` from `cote_duel()`: `a_parle`, `prise_id`, `chemin_audio` **exactly where `audio_public_select` would allow it** (their own while it exists, the other's once the duel is closed and that take is `publiee`), `retenue` (the take exists and nobody may play it: withdrawn, held, or its audio already deleted, so the screen says so instead of offering a control that fails), `duree_s`, and `mesures {mots_par_minute, bequilles, silences_tenus}` only once the duel is closed, so nobody reads the other's analysis before having spoken.
+- `origine` (`lien` default, `quartier`; 2026-11-27, « Le quartier » below): a duel by link, or one opened from a house of La Ville by `defier_joueur()`. `mes_duels()` carries it, gives `jeton` only for a duel by link, and names the other side through `adversaire_duel()`: `adversaire {prenom, avatar, id, adresse}`, where a duel from a house follows the Arena's rule (first name and photo only under `publier_sous_prenom`) and adds the player's `id` and `adresse`; a duel by link keeps its names as before, with `id` and `adresse` null. `mon_journal()` and the duel pushes name the other side the same way (`nom_adversaire()`).
 - **The second answer closes the duel on the spot** (2026-09-18): `publier_prise()` on a duel take calls `cloturer_duel()` itself when the other take is already there, instead of waiting up to fifteen minutes for `fermer_duels`, which stays as the fallback and the expiry clock.
 - **Every event tells the other side**: `rejoindre_duel()` queues `notifier_duel {rejoint}` on the first join, `publier_prise()` queues `{repondu, acteur_id}` when the duel stays open, `cloturer_duel()` queues `{verdict}` or `{expire}`. Keys `duel:<evenement>:<id>[:<acteur>]`, so a retry never tells twice.
 - **The two voices stay audible the length of a duel after the verdict**: `cloturer_duel()` sets `date_suppression` to `now() + duree_duel_heures` on a closed duel (an expired one still deletes at once). Before, the audio was marked for deletion at closing and gone within the half hour, before the inviter had opened the app.
@@ -640,20 +641,30 @@ The games section rebuilt as a city (docs/VILLE.md). Places, characters, activit
 ## Le quartier (migration `20261127100000_le_quartier`)
 
 The other players in La Ville (docs/VILLE.md, « Le quartier »). Shown only with the flags `ville`
-and `quartier` on.
+and `quartier` on. Tested by `supabase/tests/quartier.sql` (pgTAP, also runs on PGlite).
 
 ### profils, added columns
 
 - `visible_en_ville boolean not null default true`: the person's house appears in other people's
-  cities. Réglages « Apparaître dans la ville ».
+  cities. Réglages « Apparaître dans la ville ». A person updates it on their own row.
 - `adresse integer unique`: given once from the sequence `adresses_seq` when `personnage` is first
-  set (trigger `donner_adresse`), backfilled in order of `cree_le` for the characters that exist.
-  Street and number are derived from it by `adresseDe` and the twelve streets of `RUES_QUARTIER`
-  (`packages/domaine/src/quartier.ts`), the same on the phone and in the admin's « Signalements ».
+  set (trigger `donner_adresse`, before insert or update of `personnage, adresse`), backfilled in
+  order of `cree_le` for the characters that exist. It never moves: a client writing `adresse`
+  keeps the one it had, and a character removed then remade keeps its number. Nobody but the
+  trigger draws on the sequence. Street and number are derived from it in `@leq/domaine`:
+  `rueEtNumero(adresse)` holds the arithmetic of docs/VILLE.md, `adresseDe(adresse)` names the
+  street from `RUES_QUARTIER`, so the phone and the admin's « Signalements » write the same house
+  the same way.
 
 ### drapeaux
 
 - New key `quartier` in the check `drapeaux_cle_check`, inserted `actif = true`.
+
+### duels, added column
+
+- `origine text not null default 'lien'` (`lien`, `quartier`): see « duels » above. A duel from a
+  house joins strangers, so its two sides are named under the Arena's rule; a duel by link joins
+  people who shared a link and keeps naming them as it always did.
 
 ### blocages
 
@@ -661,40 +672,92 @@ and `quartier` on.
   `cree_le`; primary key `(bloqueur_id, bloque_id)`; check `bloqueur_id <> bloque_id`.
 - RLS: the blocker reads and deletes their own rows; writes through `bloquer_joueur(p_joueur)` and
   `debloquer_joueur(p_joueur)` (security definer, authenticated, not anonymous, not suspended).
+  The person blocked never reads that they were.
 
 ### signalements
 
-- `id uuid pk`, `auteur_id fk profils`, `cible_id fk profils`, `motif in (nom, harcelement,
-autre)`, `detail text` (500 characters at most, nullable), `statut in (ouvert, traite)` default
-  `ouvert`, `traite_par fk profils`, `traite_le`, `cree_le`. One open report per author and target
-  (partial unique index).
+- `id uuid pk`, `auteur_id fk profils on delete set null` (the report stays for Rebecca when its
+  author leaves), `cible_id fk profils on delete cascade`, `motif in (nom, harcelement, autre)`,
+  `detail text` (500 characters at most, nullable), `statut in (ouvert, traite)` default `ouvert`,
+  `traite_par fk profils on delete set null`, `traite_le`, `cree_le`. One open report per author
+  and target (partial unique index `signalements_un_ouvert_idx`).
 - RLS: admin reads and updates; the author writes only through `signaler_joueur(p_joueur, p_motif,
-p_detail)` (security definer, authenticated, not anonymous, not suspended, never oneself).
+p_detail)` (security definer, authenticated, not anonymous, not suspended, never oneself) and
+  never reads a report back. The trigger `signalements_tracer` writes `traite_par` (the admin
+  making the change) and `traite_le` when `statut` becomes `traite`, whatever the update sent, and
+  clears both when a report is reopened. The admin's page embeds the two profiles through
+  `signalements_auteur_id_fkey` and `signalements_cible_id_fkey`, and suspends with
+  `suspendre_compte`.
 
-### Functions
+### Functions the phone calls
 
-- `voisins_ville()` (security definer, authenticated): up to 24 players, `[{id, prenom, adresse,
-apparence, accord, carriere {cle, rang} | null, victoires, competences [{competence, points}]
-(the three strongest), recentes [{scenario_id, titre, lieu, rang, joue_le}] (the last three
-scenes won), duel_en_cours uuid | null}]`. `prenom` is null unless the player has
-  `publier_sous_prenom`. Empty when `ville` or `quartier` is off, for an anonymous caller, and for a
-  suspended one. A player is listed when they have a character, an address, `visible_en_ville`, at
-  least one play that is not `interrompue`, no suspension under way, and no row of `blocages`
-  between them and the caller either way; never the caller. Order: an open duel with the caller
-  first, then the most recent play.
-- `defier_joueur(p_joueur uuid, p_sujet text) returns duels` (security definer, authenticated): the
-  checks of `creer_duel` (flag `duels`, not anonymous, not suspended, the subject's length), plus
-  the flag `quartier`, a target listed by the caller's `voisins_ville()` rule, and no open duel
-  between the two (`duel_en_cours`). Inserts the duel with `invite_id` and `invite_prenom` set,
-  then `notifier_duel(duel, 'defie', auth.uid())`. Its refusals, as the app reads them
-  (`REFUS_ARENE`): `duels_eteints`, `quartier_eteint`, `joueur_introuvable` (the target is not in
-  the caller's city), `duel_en_cours`, and those of `creer_duel` (`compte_requis`,
-  `compte_suspendu`, `sujet_requis`).
-- `mes_duels()` may give `adversaire.id` (the other side's profile, optional in `DuelVueSchema`):
-  the app then sends a rematch through `defier_joueur` when that person is in the caller's city,
-  instead of a new link.
-- `EVENEMENTS_DUEL` gains `defie`: the push goes to the opponent, « {prénom} te défie », and opens
-  the duel.
+Every one is security definer with `search_path = ''`, revoked from `public` and `anon`, granted
+to `authenticated`. A refusal is an exception whose message is the code (`REFUS_QUARTIER` and
+`lireRefusQuartier` in `@leq/domaine`, next to `REFUS_ARENE`).
+
+- `voisins_ville() returns jsonb`: up to 24 players, `[{id, prenom, adresse, apparence, accord,
+carriere {cle, rang} | null, victoires, competences [{competence, points}] (the three
+strongest), recentes [{scenario_id, titre, lieu, rang, joue_le}] (the last three scenes won),
+duel_en_cours uuid | null}]`. `prenom` is null unless the player has `publier_sous_prenom`;
+  there is never a photo. `apparence` is `profils.personnage`. `carriere` is the highest rank
+  reached in a career where the player has a reputation, null before any; `victoires` counts the
+  distinct scenes won, a private one included; `competences` are those of `ma_ville()`
+  (`competences_de`); `recentes` take the latest win of each distinct scene, live and public only,
+  so a private scene (« Ton vrai rendez-vous ») never shows its title. Empty when `ville` or
+  `quartier` is off, for an anonymous caller, and for a suspended one. A player is listed when they
+  have a character, an address, `visible_en_ville`, at least one play that is not `interrompue`,
+  no suspension, no deletion requested, a real account (`auth.users.is_anonymous` false), and no
+  row of `blocages` between them and the caller either way; never the caller. Order: an open duel
+  with the caller first, then the most recent play, then the address.
+- `defier_joueur(p_joueur uuid, p_sujet text) returns duels`: the checks of `creer_duel`
+  (`not signed in`, `duels_eteints`, `compte_requis`, `compte_suspendu`, `sujet_requis`, in that
+  order), then `quartier_eteint` (P0001, `ville` or `quartier` off), `duel_sur_soi` (42501),
+  `joueur_introuvable` (P0002: the target is not in the caller's city, for whichever reason,
+  said the same way), `hors_du_quartier` (P0001: the caller is not in the target's city, so the
+  person challenged could not reach their house to report or block them), `duel_en_cours` (P0001:
+  a duel is open between the two, either way, from either origin; two calls at once wait on an
+  advisory lock, so one duel opens). Inserts the duel with `invite_id`, `invite_prenom` (the
+  target's first name under the Arena's rule, else null) and `origine = 'quartier'`, the deadline
+  and the cap of `creer_duel`, then `notifier_duel(duel, 'defie', auth.uid())`. The subject is
+  trimmed; no length cap beyond « not empty », as for `creer_duel`.
+- `bloquer_joueur(p_joueur uuid) returns void`: `blocage_sur_soi` (42501), `joueur_introuvable`
+  (P0002, no such profile); twice changes nothing. A duel still open between the two ends at once
+  (`statut = 'expire'`, its audio marked for deletion) and nobody is told. `rejoindre_duel()`
+  answers `duel_introuvable` to a link from someone blocked either way.
+- `debloquer_joueur(p_joueur uuid) returns void`: lifting a block that does not exist changes
+  nothing.
+- `mes_blocages() returns jsonb`: the caller's blocks, newest first, `[{id, prenom, adresse,
+apparence, bloque_le}]`, named as the house names them, for the list in Réglages.
+- `signaler_joueur(p_joueur uuid, p_motif text, p_detail text default null) returns uuid` (the
+  report's id): `signalement_sur_soi` (42501), `joueur_introuvable` (P0002), `motif_inconnu`
+  (23514), `detail_trop_long` (23514, after trimming), `deja_signale` (P0001, one is open). The
+  detail is trimmed, empty reads as null.
+
+### Internal functions
+
+Revoked from `public`, `anon` and `authenticated`; called by the functions above.
+
+- `voisins_de(p_uid, p_joueur default null) returns table (id, adresse, derniere_partie)`: the
+  rule of who lives in p_uid's city, once; with `p_joueur`, that player or nobody.
+- `blocage_entre(a, b)`, `duel_ouvert_entre(a, b)` (the latest duel `ouvert` with its deadline
+  ahead, either way).
+- `carrieres_de(uid) returns table (carriere, reputation, rang)` and `competences_de(uid) returns
+table (competence, points, scenes)`: read by `ma_ville()` and by a visit, so a house shows what
+  its owner reads on their own screen.
+- `fiche_joueur(uid) returns jsonb`: `{carriere, victoires, competences, recentes}` of a visit.
+- `nom_adversaire(duel, uid) returns text` (also granted to `service_role`, the worker names each
+  side with it) and `adversaire_duel(duel, uid) returns jsonb`.
+- `exiger_createur_duel(sujet)` and `inserer_duel(inviteur, sujet, invite, invite_prenom,
+origine)`: the checks and the insert `creer_duel()` and `defier_joueur()` share.
+
+### Notifications
+
+- `EVENEMENTS_DUEL` gains `defie`: the push goes to the opponent (the side that is not the actor),
+  `messageDuelDefie`: « {prénom} te défie », or « Quelqu'un de la ville te défie » when the
+  challenger keeps their first name private, body « Un duel t'attend dans LEQ. », data
+  `{duel_id}`, so it opens the duel. Like every duel push it reaches only someone with
+  `notif_social` on and not suspended. The subject stays out of the push: it is a stranger's text,
+  read in the app where it can be reported.
 
 ## Le journal (migration `20261112020000_mon_journal`)
 
