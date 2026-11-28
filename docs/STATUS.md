@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-11-27, Le quartier live: its four migrations on the hosted project, the server and the admin deployed, the app walked on the simulator against production (section « Le quartier en ligne »); build 63 next. Build 62 on TestFlight. Update this file in the same commit as any change of state.
+Last updated: 2026-11-27, Le quartier live: its four migrations on the hosted project, the server and the admin deployed, the app walked on the simulator against production (section « Le quartier en ligne »); build 63 uploaded (section « Build 63 »). Update this file in the same commit as any change of state.
 
 How to read it: one line per phase, then the checklist of the phase in progress, then what has actually been verified on a machine versus what has only been written, then what is blocked and by whom, then the next actions in order.
 
@@ -2423,6 +2423,43 @@ ramène), signaler avec une raison libre (« Ton signalement est envoyé », la 
 puis effacée). Non vérifié au doigt : un duel lancé depuis une maison par un compte, couvert par
 `quartier.sql` de bout en bout.
 
+## Build 63 : « What to Test » (2026-11-27)
+
+Le texte de TestFlight, cumulé depuis les notes de réunion du 24 novembre :
+
+> Nouveautés depuis le 24 novembre
+>
+> La Ville
+>
+> - Le quartier : les autres joueurs ont leur maison dans la ville, à leur adresse. Touche une maison pour voir qui y vit, sa carrière, ses victoires, et le défier.
+> - Depuis une maison, le menu « … » signale ou bloque la personne. Les personnes bloquées se retrouvent dans Réglages.
+> - Sans compte, tu as aussi ta maison. Lancer un duel demande un compte.
+> - Apparaître dans la ville : dans Réglages, tu peux retirer ta maison de la ville des autres.
+> - Par où commencer : chez toi, le café, le téléphone et le lieu de ton contexte sont ouverts dès le début, puis chaque victoire ouvre un lieu. Pendant les tests, toute la ville reste ouverte.
+> - Tes compétences : neuf compétences grandissent avec les scènes gagnées. Le résultat d'une partie dit ce qu'elle t'a apporté, Progrès les montre toutes.
+> - L'accueil montre ta dernière scène, à rejouer ou au niveau suivant, et ton duel en cours.
+> - Facile se gagne du premier coup dans chaque jeu. Expert reste exigeant.
+> - Du tac au tac : plus de temps pour lire chaque carte, et la bonne réponse change de place.
+> - Le mot juste et Juger : les réponses changent d'ordre à chaque partie.
+> - Va à l'essentiel : chaque morceau est un bouton. Après Valider, chaque morceau dit s'il fallait le couper, et pourquoi.
+> - Le ton juste : les voix se distinguent bien mieux.
+> - Lis la salle : les visages et les gestes se voient mieux. En Facile, une icône t'aide à lire chaque personne.
+> - La fiche d'un lieu ne rebondit plus, et la description d'un jeu n'est plus coupée.
+>
+> Micro et navigation
+>
+> - Le micro ne s'ouvre que sur l'écran qui l'utilise. Quitter une scène pendant la préparation n'enregistre plus rien.
+> - Une longue phrase n'affiche plus « Pas de réseau » à tort.
+> - Le micro et la reconnaissance vocale sont demandés dès « Je commence », avant les secondes de préparation.
+> - Glisser sur la carte ne ramène plus à l'écran précédent.
+>
+> Dans l'admin
+>
+> - Créer et modifier un jeu, à la voix ou à la main.
+> - Offrir Complet à une personne.
+> - La porte de chaque lieu, et l'interrupteur de toute la ville.
+> - Les signalements des joueurs, et l'interrupteur du quartier.
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites sont levées sur le projet hébergé pour
@@ -2438,7 +2475,7 @@ partiront de bonjour@liebeneloquence.com par Resend (gratuit jusqu'à 3 000 par 
 créé avec join.leq@gmail.com, sa clé API, puis trois enregistrements que Rebecca ajoute chez
 Hostinger. Remis à plus tard ; d'ici là le Gmail de test suffit pour essayer l'app.
 
-**Where the build stands (read against production on 2026-11-24).** Build 61 is on TestFlight (2026-11-26); build 62 carries the microphone guard (2026-11-27).
+**Where the build stands (read against production on 2026-11-24).** Build 61 is on TestFlight (2026-11-26); build 62 carries the microphone guard (2026-11-27); build 63 (le quartier, les invités, les morceaux de « Va à l'essentiel », les autorisations avant la préparation, un seul jeu d'onglets) was uploaded on 2026-11-27, its « What to Test » below.
 Live flags: `ville`, `face_a_face`, `duels` on; `arene` off. 23 places, 112 activities (half
 spoken), 529 scenes, all `provisoire`. No grid published (three drafts, none by Rebecca). The last
 play on the hosted project dates from 2026-11-14. What stands between this and the store, in order:
