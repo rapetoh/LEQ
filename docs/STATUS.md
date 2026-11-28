@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-11-27, three fixes for build 63 (section « Un seul jeu d'onglets, des morceaux à toucher, les autorisations d'abord »), build 62 on TestFlight. Update this file in the same commit as any change of state.
+Last updated: 2026-11-27, Le quartier built and merged (sections « Le quartier … »), its migration `20261127100000_le_quartier` not yet on the hosted project (the push waits for Roch's go: it changes the production database), then the server deploy and build 63; three fixes for build 63 (« Un seul jeu d'onglets… »), build 62 on TestFlight. Update this file in the same commit as any change of state.
 
 How to read it: one line per phase, then the checklist of the phase in progress, then what has actually been verified on a machine versus what has only been written, then what is blocked and by whom, then the next actions in order.
 
