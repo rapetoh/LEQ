@@ -328,7 +328,11 @@ not a list of invitations. Decided the same day (docs/OPEN-INPUTS.md, « Le quar
 ### On the map (`packages/ville`, 2026-11-27)
 
 The host sends the houses in `carte.voisins` and again, whenever the list changes, in the
-`voisins` command (`protocole.ts`). What the page does with them:
+`voisins` command (`protocole.ts`). The phone gives `rang` by ascending address within the list
+`voisins_ville()` answers, never by that list's order, which changes whenever someone plays: a
+house keeps its lot while its owner stays in the list (`voisinsPourCarte`,
+`apps/mobile/src/services/ville/quartier.ts`). It opens a house's sheet on the tap (`lieu`), not on
+the arrival. What the page does with them:
 
 - **The lots.** `lotsDuQuartier(ajoutes)` (`monde/carte.js`) takes the outer ring's blocks no
   place uses (a place created in the admin keeps its block), orders them by the distance from

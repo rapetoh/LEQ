@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { adresseDePersonne, quiEst, signalementsAffiches, type Signalement } from './signalements'
+import { adresseDePersonne, quiEst, signalementsAffiches, type SignalementVu } from './signalements'
 
 // The reports of La Ville's houses: the open ones first, and each person named by their first
 // name and their house, written as the phone writes it.
@@ -10,8 +10,8 @@ const signalement = (
   id: string,
   statut: 'ouvert' | 'traite',
   cree_le: string,
-  extra: Partial<Signalement> = {},
-): Signalement => ({
+  extra: Partial<SignalementVu> = {},
+): SignalementVu => ({
   id,
   motif: 'harcelement',
   detail: null,

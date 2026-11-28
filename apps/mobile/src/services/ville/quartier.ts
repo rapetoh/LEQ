@@ -107,14 +107,21 @@ export function titreDefi(
   return nom ? t('duel.defierTitre', { nom }) : t('duel.nouveauTitre')
 }
 
-/** The neighbourhood as the map builds it: the lots nearest home go to the first houses. */
+/**
+ * The neighbourhood as the map builds it. A house keeps its lot only while its rank stays the
+ * same, and `voisins_ville()` reorders whenever someone plays (open duels, then the latest
+ * play): so the rank follows the address, which never moves, and a house stays where it stands
+ * while its owner stays in the list. Rank 0 gets the lot nearest home.
+ */
 export function voisinsPourCarte(voisins: readonly VoisinVu[]): Voisin[] {
-  return voisins.map((v, rang) => ({
-    cle: cleVoisin(v.id),
-    libelle: libelleVoisin(v),
-    apparence: versApparence(v.apparence),
-    rang,
-  }))
+  return [...voisins]
+    .sort((a, b) => a.adresse - b.adresse)
+    .map((v, rang) => ({
+      cle: cleVoisin(v.id),
+      libelle: libelleVoisin(v),
+      apparence: versApparence(v.apparence),
+      rang,
+    }))
 }
 
 /** A refusal of the database, kept with its code so `messageRefus` can say it. */

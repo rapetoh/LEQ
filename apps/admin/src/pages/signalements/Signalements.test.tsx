@@ -1,12 +1,10 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import type { Session } from '@supabase/supabase-js'
 import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { SessionContext } from '../../auth/sessionContext'
 import { ToastProvider } from '../../composants/Toasts'
-import type { Signalement } from '../../modele/signalements'
+import type { SignalementVu } from '../../modele/signalements'
 import * as services from '../../services/signalements'
 import * as utilisateurs from '../../services/utilisateurs'
 import { Signalements } from './Signalements'
@@ -29,10 +27,9 @@ vi.mock('../../services/utilisateurs', () => ({
 // Testing Library folds every space of the page, the no-break one included (the address's own
 // is checked in modele/signalements.test.ts).
 const NB = ' '
-const REBECCA = '00000000-0000-4000-8000-0000000000ad'
 const CAMILLE = '00000000-0000-4000-8000-00000000000c'
 
-const signalement = (id: string, extra: Partial<Signalement> = {}): Signalement => ({
+const signalement = (id: string, extra: Partial<SignalementVu> = {}): SignalementVu => ({
   id,
   motif: 'harcelement',
   detail: 'Des insultes dans le duel.',
@@ -44,19 +41,16 @@ const signalement = (id: string, extra: Partial<Signalement> = {}): Signalement 
   ...extra,
 })
 
-function rendre(lignes: Signalement[]) {
+function rendre(lignes: SignalementVu[]) {
   vi.mocked(services.chargerSignalements).mockResolvedValue(lignes)
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
-  const session = { user: { id: REBECCA } } as unknown as Session
   return render(
     <QueryClientProvider client={client}>
-      <SessionContext.Provider value={{ statut: 'pret', session, deconnecter: async () => {} }}>
-        <ToastProvider>
-          <MemoryRouter>
-            <Signalements />
-          </MemoryRouter>
-        </ToastProvider>
-      </SessionContext.Provider>
+      <ToastProvider>
+        <MemoryRouter>
+          <Signalements />
+        </MemoryRouter>
+      </ToastProvider>
     </QueryClientProvider>,
   )
 }
@@ -81,11 +75,12 @@ describe('Signalements', () => {
     )
   })
 
-  it('closes a report in the name of the admin', async () => {
+  it('closes a report, the database noting who and when', async () => {
     vi.mocked(services.traiterSignalement).mockResolvedValue()
     rendre([signalement('s1')])
     await userEvent.click(await screen.findByRole('button', { name: 'Marquer traité' }))
-    await waitFor(() => expect(services.traiterSignalement).toHaveBeenCalledWith('s1', REBECCA))
+    await waitFor(() => expect(services.traiterSignalement).toHaveBeenCalled())
+    expect(vi.mocked(services.traiterSignalement).mock.calls[0]?.[0]).toBe('s1')
     expect(await screen.findByText('Signalement traité.')).toBeInTheDocument()
   })
 
@@ -100,7 +95,7 @@ describe('Signalements', () => {
     await waitFor(() =>
       expect(utilisateurs.suspendreCompte).toHaveBeenCalledWith(CAMILLE, 'Harcèlement'),
     )
-    expect(services.traiterSignalementsDe).toHaveBeenCalledWith(CAMILLE, REBECCA)
+    expect(services.traiterSignalementsDe).toHaveBeenCalledWith(CAMILLE)
     expect(
       await screen.findByText('Compte suspendu. Ses signalements sont traités.'),
     ).toBeInTheDocument()
@@ -136,13 +131,9 @@ describe('Signalements', () => {
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
     render(
       <QueryClientProvider client={client}>
-        <SessionContext.Provider
-          value={{ statut: 'pret', session: null, deconnecter: async () => {} }}
-        >
-          <ToastProvider>
-            <Signalements />
-          </ToastProvider>
-        </SessionContext.Provider>
+        <ToastProvider>
+          <Signalements />
+        </ToastProvider>
       </QueryClientProvider>,
     )
     expect(await screen.findByText('Impossible de charger les signalements.')).toBeInTheDocument()

@@ -14,7 +14,7 @@ const PersonneSchema = z.object({
 })
 export type PersonneSignalement = z.infer<typeof PersonneSchema>
 
-export const SignalementSchema = z.object({
+export const SignalementVuSchema = z.object({
   id: z.string(),
   motif: MotifSignalementSchema,
   detail: z.string().nullable(),
@@ -25,15 +25,15 @@ export const SignalementSchema = z.object({
   auteur: PersonneSchema.nullable(),
   cible: PersonneSchema.nullable(),
 })
-export type Signalement = z.infer<typeof SignalementSchema>
+export type SignalementVu = z.infer<typeof SignalementVuSchema>
 
 export type FiltreSignalements = 'ouvert' | 'traite' | 'tous'
 
 /** The reports of a filter: the open ones first, the newest first within each. */
 export function signalementsAffiches(
-  lignes: readonly Signalement[],
+  lignes: readonly SignalementVu[],
   filtre: FiltreSignalements,
-): Signalement[] {
+): SignalementVu[] {
   return lignes
     .filter((s) => filtre === 'tous' || s.statut === filtre)
     .sort(

@@ -14,6 +14,7 @@ import {
   type LieuAjoute,
   type ReglagesLieu,
   type Repere,
+  type Voisin,
 } from '@leq/ville/protocole'
 import { useQueryClient } from '@tanstack/react-query'
 import { useFocusEffect, useIsFocused, useRouter } from 'expo-router'
@@ -114,13 +115,18 @@ export default function Ville() {
 
   // The neighbours' houses, as the map builds them. The city carries the ones of the moment; a
   // change afterwards (someone hidden, blocked, a refresh) goes alone, so the city is not rebuilt.
+  // While the list is still being read, a city sent leaves them out, and the page keeps the
+  // houses it shows.
   const voisins = voisinage.voisins
+  const voisinsConnus = !voisinage.actif || voisinage.requete.data !== undefined
   const voisinsCarte = useMemo(() => voisinsPourCarte(voisins), [voisins])
-  const voisinsCarteRef = useRef(voisinsCarte)
+  const voisinsCarteRef = useRef<Voisin[] | null>(voisinsConnus ? voisinsCarte : null)
   useEffect(() => {
-    voisinsCarteRef.current = voisinsCarte
+    voisinsCarteRef.current = voisinsConnus ? voisinsCarte : null
   })
-  /** What the page holds of the neighbourhood, null until the city is sent. */
+  /** The city is on the page: a change of the neighbourhood can go alone. */
+  const carteEnvoyee = useRef(false)
+  /** What the page holds of the neighbourhood, null for none. */
   const voisinsEnvoyes = useRef<string | null>(null)
 
   // The first visit: the person makes their character before walking the city. Only when the tab
@@ -143,7 +149,11 @@ export default function Ville() {
     if (!donnees) return
     const maisons = voisinsCarteRef.current
     // Standing at a house that is no longer there: the walk starts again from the square.
-    if (idDeCleVoisin(position.current) && !maisons.some((v) => v.cle === position.current)) {
+    if (
+      maisons &&
+      idDeCleVoisin(position.current) &&
+      !maisons.some((v) => v.cle === position.current)
+    ) {
       position.current = null
     }
     envoyer({
@@ -153,9 +163,10 @@ export default function Ville() {
       position: position.current,
       moment: lumiereDe(),
       ajoutes: ajoutesDe(donnees),
-      voisins: maisons,
+      ...(maisons ? { voisins: maisons } : {}),
     })
-    voisinsEnvoyes.current = JSON.stringify(maisons)
+    carteEnvoyee.current = true
+    if (maisons) voisinsEnvoyes.current = JSON.stringify(maisons)
     // Built while another tab has the screen: drawn once, then asleep until the tab is shown.
     if (!focaliseRef.current) envoyer({ type: 'pause' })
   }, [donnees, joueur, envoyer])
@@ -165,12 +176,12 @@ export default function Ville() {
 
   // The neighbourhood changed after the city was built: the houses alone are sent again.
   useEffect(() => {
-    if (!pret || voisinsEnvoyes.current === null) return
+    if (!pret || !carteEnvoyee.current || !voisinsConnus) return
     const signature = JSON.stringify(voisinsCarte)
-    if (signature === voisinsEnvoyes.current) return
+    if (signature === (voisinsEnvoyes.current ?? '[]')) return
     voisinsEnvoyes.current = signature
     envoyer({ type: 'voisins', voisins: voisinsCarte })
-  }, [pret, voisinsCarte, envoyer])
+  }, [pret, voisinsCarte, voisinsConnus, envoyer])
 
   // The walking character stays in the band the header and the bottom leave free.
   useEffect(() => {
@@ -205,11 +216,13 @@ export default function Ville() {
         setPret(true)
         setVisible(false)
         setCarteKo(false)
+        voisinsEnvoyes.current = null
         envoyerCarte()
       }
       if (e.type === 'visible') setVisible(true)
       if (e.type === 'erreur' && !visible) setCarteKo(true)
-      // A place or a neighbour's house: the character walks there and its sheet opens.
+      // A place or a neighbour's house: the character walks there and its sheet opens on the tap
+      // itself, never on the arrival (a house the page does not draw sends none).
       if (e.type === 'lieu') {
         position.current = e.cle
         envoyer({ type: 'aller', lieu: e.cle })

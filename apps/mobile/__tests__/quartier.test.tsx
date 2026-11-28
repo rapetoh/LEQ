@@ -105,17 +105,38 @@ describe('the address of a house', () => {
 })
 
 describe('the houses on the map', () => {
-  it('keys each house by the player, and gives the first lots to the first houses', () => {
+  it('keys each house by the player and names it as its sign reads', () => {
     const voisins = lireVoisins([ligne(), ligne({ id: V2, prenom: null, adresse: 1 })])
     const maisons = voisinsPourCarte(voisins)
-    expect(maisons.map((m) => [m.cle, m.libelle, m.rang])).toEqual([
-      [`voisin:${V1}`, 'Camille', 0],
-      [`voisin:${V2}`, `2${NB}rue des Tilleuls`, 1],
+    expect(maisons.map((m) => [m.cle, m.libelle])).toEqual([
+      [`voisin:${V2}`, `2${NB}rue des Tilleuls`],
+      [`voisin:${V1}`, 'Camille'],
     ])
-    expect(maisons[0]!.apparence).toEqual(APPARENCE)
+    expect(maisons[1]!.apparence).toEqual(APPARENCE)
     expect(idDeCleVoisin(cleVoisin(V2))).toBe(V2)
     expect(idDeCleVoisin('tribunal')).toBeNull()
     expect(idDeCleVoisin(null)).toBeNull()
+  })
+
+  it('ranks the houses by address, so one keeps its lot when the list reorders', () => {
+    const V3 = '00000000-0000-4000-8000-0000000000a3'
+    const a = ligne({ id: V1, adresse: 14 })
+    const b = ligne({ id: V2, adresse: 3 })
+    const c = ligne({ id: V3, adresse: 27 })
+    const rangs = (lignes: unknown[]) =>
+      Object.fromEntries(voisinsPourCarte(lireVoisins(lignes)).map((m) => [m.cle, m.rang]))
+    // An open duel first, then the latest players: someone plays, and the order changes.
+    const avant = rangs([a, b, c])
+    expect(rangs([c, a, b])).toEqual(avant)
+    expect(avant).toEqual({
+      [`voisin:${V2}`]: 0,
+      [`voisin:${V1}`]: 1,
+      [`voisin:${V3}`]: 2,
+    })
+    // The same houses send the same list, so the map has nothing to rebuild.
+    expect(voisinsPourCarte(lireVoisins([c, a, b]))).toEqual(
+      voisinsPourCarte(lireVoisins([a, b, c])),
+    )
   })
 
   it('leaves out a malformed row instead of emptying the neighbourhood', () => {

@@ -1,6 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
-import { useSession } from '../../auth/sessionContext'
 import { DialogueEdition } from '../../composants/DialogueEdition'
 import { Echec, Filtres, Squelette, Vide } from '../../composants/Etats'
 import { FeuilleDate } from '../../composants/Lignes'
@@ -12,7 +11,7 @@ import {
   quiEst,
   signalementsAffiches,
   type FiltreSignalements,
-  type Signalement,
+  type SignalementVu,
 } from '../../modele/signalements'
 import {
   chargerSignalements,
@@ -42,17 +41,16 @@ const formatDateHeure = new Intl.DateTimeFormat('fr-FR', {
  * suspends the account, which closes every open report about that person.
  */
 export function Signalements() {
-  const { session } = useSession()
   const notifier = useNotifier()
   const clientRequetes = useQueryClient()
   const requete = useQuery({ queryKey: cleRequeteSignalements, queryFn: chargerSignalements })
   const [filtre, setFiltre] = useState<FiltreSignalements>('ouvert')
-  const [aSuspendre, setASuspendre] = useState<Signalement | null>(null)
+  const [aSuspendre, setASuspendre] = useState<SignalementVu | null>(null)
 
   const invalider = () => clientRequetes.invalidateQueries({ queryKey: cleRequeteSignalements })
 
   const traitement = useMutation({
-    mutationFn: (id: string) => traiterSignalement(id, session!.user.id),
+    mutationFn: traiterSignalement,
     onSuccess: () => {
       notifier({ type: 'succes', message: s.traite })
       return invalider()
@@ -65,7 +63,7 @@ export function Signalements() {
     // even when the reports could not be closed: they stay in the list, still to handle.
     mutationFn: async ({ cible, motif }: { cible: string; motif: string }) => {
       await suspendreCompte(cible, motif)
-      return traiterSignalementsDe(cible, session!.user.id).then(
+      return traiterSignalementsDe(cible).then(
         () => true,
         () => false,
       )
@@ -166,7 +164,7 @@ export function Signalements() {
                       <button
                         type="button"
                         className="bouton bouton-secondaire"
-                        disabled={traitement.isPending || !session}
+                        disabled={traitement.isPending}
                         onClick={() => traitement.mutate(signalement.id)}
                       >
                         {s.marquerTraite}
@@ -175,7 +173,6 @@ export function Signalements() {
                         <button
                           type="button"
                           className="bouton bouton-discret"
-                          disabled={!session}
                           onClick={() => setASuspendre(signalement)}
                         >
                           {s.suspendre}
