@@ -294,8 +294,10 @@ not a list of invitations. Decided the same day (docs/OPEN-INPUTS.md, « Le quar
   way. Nobody is invented: an empty neighbourhood stays empty.
 - **Their home.** Each player gets a permanent address the day they make their character
   (`profils.adresse`, a number given once, in order): the street is `rues[(adresse - 1) % 12]`
-  (twelve names in `fr.ts`, `ville.quartier.rues`), the number `2 + 2 × floor((adresse - 1) / 12)`.
-  The address is the same for everyone who sees it.
+  (twelve names, `RUES_QUARTIER` in `packages/domaine/src/quartier.ts`, checked by
+  `npm run strings`), the number `2 + 2 × floor((adresse - 1) / 12)`. The address is the same for
+  everyone who sees it, the admin included: the names first lived in the phone's `fr.ts`, and the
+  admin's « Signalements » could not have written the same house the same way.
 - **Their name.** The first name when the person turned on « Publier sous mon prénom et ma photo »
   (`publier_sous_prenom`, the Arena's rule), otherwise the address alone. The photo never shows in
   the city: the character is the face.
@@ -326,7 +328,11 @@ not a list of invitations. Decided the same day (docs/OPEN-INPUTS.md, « Le quar
 ### On the map (`packages/ville`, 2026-11-27)
 
 The host sends the houses in `carte.voisins` and again, whenever the list changes, in the
-`voisins` command (`protocole.ts`). What the page does with them:
+`voisins` command (`protocole.ts`). The phone gives `rang` by ascending address within the list
+`voisins_ville()` answers, never by that list's order, which changes whenever someone plays: a
+house keeps its lot while its owner stays in the list (`voisinsPourCarte`,
+`apps/mobile/src/services/ville/quartier.ts`). It opens a house's sheet on the tap (`lieu`), not on
+the arrival. What the page does with them:
 
 - **The lots.** `lotsDuQuartier(ajoutes)` (`monde/carte.js`) takes the outer ring's blocks no
   place uses (a place created in the admin keeps its block), orders them by the distance from

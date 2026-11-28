@@ -22,6 +22,7 @@ import { Carte } from '@/components/ui/Carte'
 import { Icone } from '@/components/ui/Icone'
 import { t } from '@/i18n/fr'
 import { versCompte } from '@/services/compte'
+import { useDrapeaux } from '@/services/configuration'
 import { file } from '@/services/prises'
 import {
   ErreurRecuperation,
@@ -30,17 +31,26 @@ import {
   useSerie,
 } from '@/services/progres'
 import { supabase, useSession } from '@/services/supabase'
+import {
+  debloquerJoueur,
+  texteAdresse,
+  useBlocages,
+  type BlocageVu,
+} from '@/services/ville/quartier'
 import { useContexteTheme, type ModeNuit } from '@/theme/ThemeProvider'
 import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
 
 // G3 · Réglages et confidentialité, laid out as the mockup draws it: small section labels, one
 // white card per section, rows of fifteen points, blue switches, and deleting the account as the
-// last red row of the first card. The rule first, in plain words: the voice is not kept.
+// last red row of the first card. The rule first, in plain words: the voice is not kept. With
+// La Ville and its neighbourhood on, the same card holds whether the person's house shows.
 
 type Profil = {
   prenom: string | null
   region: CodeRegion | null
   publier_sous_prenom: boolean
+  /** Le quartier: the person's house in the other players' cities. */
+  visible_en_ville: boolean
   notif_rappel: boolean
   notif_serie: boolean
   notif_social: boolean
@@ -73,6 +83,31 @@ export default function Reglages() {
   const [suppression, setSuppression] = useState(false)
   const [heureSaisie, setHeureSaisie] = useState<string | null>(null)
   const serie = useSerie()
+  const drapeaux = useDrapeaux()
+  const quartier = drapeaux.data?.ville === true && drapeaux.data?.quartier === true
+  const blocages = useBlocages()
+  const deblocage = useMutation({
+    mutationFn: (joueur: string) => debloquerJoueur(joueur, clientRequetes),
+    onSuccess: () => setMessage(null),
+    onError: () => setMessage(t('reglages.erreur')),
+  })
+
+  /** A block as its house named it: the first name, else the address. */
+  const nomBloque = (b: BlocageVu): string =>
+    b.prenom?.trim() || (b.adresse ? texteAdresse(b.adresse) : t('reglages.voix.bloqueSansNom'))
+
+  const confirmerDeblocage = (b: BlocageVu) => {
+    const prenom = b.prenom?.trim()
+    const titre = prenom
+      ? t('reglages.voix.debloquerTitre', { nom: prenom })
+      : b.adresse
+        ? t('reglages.voix.debloquerAdresse', { adresse: texteAdresse(b.adresse) })
+        : t('reglages.voix.debloquerTitre', { nom: t('ville.quartier.cettePersonne') })
+    Alert.alert(titre, t('reglages.voix.debloquerCorps'), [
+      { text: t('commun.annuler'), style: 'cancel' },
+      { text: t('reglages.voix.debloquer'), onPress: () => deblocage.mutate(b.id) },
+    ])
+  }
 
   const recuperation = useMutation({
     mutationFn: activerRecuperation,
@@ -97,7 +132,7 @@ export default function Reglages() {
       const { data, error } = await supabase
         .from('profils')
         .select(
-          'prenom, region, publier_sous_prenom, notif_rappel, notif_serie, notif_social, notif_annonces, heure_rappel',
+          'prenom, region, publier_sous_prenom, visible_en_ville, notif_rappel, notif_serie, notif_social, notif_annonces, heure_rappel',
         )
         .eq('id', utilisateurId)
         .single()
@@ -195,12 +230,13 @@ export default function Reglages() {
     </View>
   )
 
-  const interrupteur = (cle: keyof Profil, valeur: boolean) => (
+  // VoiceOver reads the row's own label, never the column's name.
+  const interrupteur = (cle: keyof Profil, valeur: boolean, libelle: string) => (
     <Switch
       value={valeur}
       onValueChange={(v) => modifier.mutate({ [cle]: v })}
       trackColor={{ true: theme.lien }}
-      accessibilityLabel={String(cle)}
+      accessibilityLabel={libelle}
     />
   )
 
@@ -262,8 +298,54 @@ export default function Reglages() {
           {ligne(
             t('reglages.voix.publierPrenom'),
             t('reglages.voix.publierPrenomDetail'),
-            p ? interrupteur('publier_sous_prenom', p.publier_sous_prenom) : null,
+            p
+              ? interrupteur(
+                  'publier_sous_prenom',
+                  p.publier_sous_prenom,
+                  t('reglages.voix.publierPrenom'),
+                )
+              : null,
           )}
+          {quartier
+            ? ligne(
+                t('reglages.voix.ville'),
+                p?.publier_sous_prenom
+                  ? t('reglages.voix.villeDetailPrenom')
+                  : t('reglages.voix.villeDetailAdresse'),
+                p
+                  ? interrupteur('visible_en_ville', p.visible_en_ville, t('reglages.voix.ville'))
+                  : null,
+              )
+            : null}
+          {/* The people the person blocked, each with the way back. No block, no row. */}
+          {quartier && blocages.data && blocages.data.length > 0 ? (
+            <View
+              style={[
+                styles.ligne,
+                styles.colonne,
+                { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: theme.bordure },
+              ]}
+            >
+              <Text style={[styles.libelle, { color: theme.texte }]}>
+                {t('reglages.voix.bloques')}
+              </Text>
+              {blocages.data.map((b) => (
+                <View key={b.id} style={styles.bloque}>
+                  <Text
+                    style={[styles.detail, styles.bloqueNom, { color: theme.texteSecondaire }]}
+                    numberOfLines={1}
+                  >
+                    {nomBloque(b)}
+                  </Text>
+                  {lien(
+                    t('reglages.voix.debloquer'),
+                    () => confirmerDeblocage(b),
+                    deblocage.isPending && deblocage.variables === b.id,
+                  )}
+                </View>
+              ))}
+            </View>
+          ) : null}
           <Pressable
             accessibilityRole="button"
             onPress={() => void demanderExport()}
@@ -301,7 +383,7 @@ export default function Reglages() {
                 {lien(t('reglages.rituel.modifier'), () =>
                   setHeureSaisie(heureSaisie === null ? p.heure_rappel.slice(0, 5) : null),
                 )}
-                {interrupteur('notif_rappel', p.notif_rappel)}
+                {interrupteur('notif_rappel', p.notif_rappel, t('reglages.rituel.rappel'))}
               </View>
             ) : null,
             true,
@@ -340,17 +422,19 @@ export default function Reglages() {
           {ligne(
             t('reglages.rituel.serie'),
             t('reglages.rituel.serieDetail'),
-            p ? interrupteur('notif_serie', p.notif_serie) : null,
+            p ? interrupteur('notif_serie', p.notif_serie, t('reglages.rituel.serie')) : null,
           )}
           {ligne(
             t('reglages.rituel.social'),
             t('reglages.rituel.socialDetail'),
-            p ? interrupteur('notif_social', p.notif_social) : null,
+            p ? interrupteur('notif_social', p.notif_social, t('reglages.rituel.social')) : null,
           )}
           {ligne(
             t('reglages.rituel.annonces'),
             t('reglages.rituel.annoncesDetail'),
-            p ? interrupteur('notif_annonces', p.notif_annonces) : null,
+            p
+              ? interrupteur('notif_annonces', p.notif_annonces, t('reglages.rituel.annonces'))
+              : null,
           )}
           {ligne(
             t('serie.proteger'),
@@ -486,4 +570,7 @@ const styles = StyleSheet.create({
     paddingVertical: espaces.xs,
   },
   sousLigne: { paddingBottom: espaces.m },
+  colonne: { flexDirection: 'column', alignItems: 'stretch', gap: espaces.xs },
+  bloque: { flexDirection: 'row', alignItems: 'center', gap: espaces.s },
+  bloqueNom: { flex: 1, fontSize: 14 },
 })

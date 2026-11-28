@@ -21,6 +21,7 @@ export const fr = {
     reessayer: 'Réessayer',
     plusTard: 'Plus tard',
     fermer: 'Fermer',
+    annuler: 'Annuler',
     chargement: 'Chargement',
     pret: 'Je suis prêt·e',
     bulle: 'Bulle',
@@ -205,6 +206,17 @@ export const fr = {
       publierPrenom: 'Publier sous mon prénom et ma photo',
       publierPrenomDetail:
         'Sans cela, tes passages restent anonymes pendant les votes. Le podium nomme les trois premiers de la semaine.',
+      ville: 'Apparaître dans la ville',
+      villeDetailPrenom:
+        'Les autres joueurs voient ta maison, ton prénom, ton titre et tes victoires.',
+      bloques: 'Personnes bloquées',
+      bloqueSansNom: 'Une personne de la ville',
+      debloquer: 'Débloquer',
+      debloquerTitre: 'Débloquer {{nom}} ?',
+      debloquerAdresse: 'Débloquer le {{adresse}} ?',
+      debloquerCorps: 'Vous pourrez de nouveau vous voir dans la ville et vous défier.',
+      villeDetailAdresse:
+        'Les autres joueurs voient ta maison, son adresse, ton titre et tes victoires.',
       export: 'Recevoir une copie de mes données',
       exportEnvoye:
         'Ta demande est envoyée. Tu recevras une copie de tes données par e-mail, sous quelques jours.',
@@ -750,6 +762,12 @@ export const fr = {
     refusDuelSurSoi: 'On ne se défie pas soi-même.',
     refusDuelComplet: "Quelqu'un a déjà rejoint ce duel.",
     refusSujetFerme: 'Le sujet est fermé. Ton passage reste dans le classement.',
+    refusDuelsEteints: 'Les duels sont fermés pour le moment.',
+    refusQuartierEteint: "Ce duel n'est plus possible pour le moment.",
+    refusJoueurIntrouvable: "Cette personne n'est plus dans ta ville.",
+    refusDuelEnCours: 'Un duel est déjà en cours entre vous.',
+    refusHorsDuQuartier:
+      "Ta maison n'est pas encore dans la ville. Joue une scène jusqu'au bout et garde « Apparaître dans la ville » dans Réglages.",
     refusInconnu: "Ça n'a pas marché. Réessaie dans un instant.",
 
     // C8 · Le podium de fin de semaine.
@@ -805,8 +823,10 @@ export const fr = {
       sansVerdict: 'Sans verdict',
       expire: "Personne n'a répondu à temps",
     },
-    // C5 · Défier un ami.
+    // C5 · Défier un ami, or the player of a house (« Le quartier »).
     nouveauTitre: 'Défier un ami',
+    defierTitre: 'Défier {{nom}}',
+    defierAdresse: 'Défier le {{adresse}}',
     sujetTitre: 'Le sujet',
     sujetExemple: "Faut-il toujours dire ce qu'on pense ?",
     sujetAide:
@@ -1646,6 +1666,39 @@ export const fr = {
         chemise: 'Chemise',
         tailleur: 'Costume',
       },
+    },
+    // The other players' houses (« Le quartier »).
+    quartier: {
+      adresse: '{{numero}} {{rue}}',
+      debute: 'Débute dans la ville',
+      victoires: '{{n}} scènes gagnées',
+      victoire: '{{n}} scène gagnée',
+      competences: 'Ses compétences',
+      recentes: 'Ses dernières victoires',
+      recente: 'Sa dernière victoire',
+      defier: 'Défier',
+      voirDuel: 'Voir le duel',
+      options: 'Signaler ou bloquer',
+      signaler: 'Signaler',
+      bloquer: 'Bloquer',
+      cettePersonne: 'cette personne',
+      motifTitre: 'Pourquoi signales-tu {{nom}} ?',
+      motifs: {
+        nom: 'Prénom inapproprié',
+        harcelement: 'Harcèlement',
+        autre: 'Autre raison',
+      },
+      signalerTitre: 'Signaler {{nom}} ?',
+      signalerCorps: "La personne signalée ne saura pas que c'est toi.",
+      signalerDetail:
+        "Dis en quelques mots ce qui se passe. La personne signalée ne saura pas que c'est toi.",
+      signale: 'Ton signalement est envoyé. Rebecca va le relire.',
+      signalerErreur: "Ton signalement n'a pas pu partir. Vérifie ta connexion, puis réessaie.",
+      bloquerTitre: 'Bloquer {{nom}} ?',
+      bloquerCorps: 'Vous ne vous verrez plus dans la ville et ne pourrez plus vous défier.',
+      bloquerCorpsDuel:
+        "Vous ne vous verrez plus dans la ville et ne pourrez plus vous défier. Le duel en cours entre vous s'arrête.",
+      bloquerErreur: "Le blocage n'a pas été enregistré. Vérifie ta connexion, puis réessaie.",
     },
     rendezVous: {
       titre: 'Ton vrai rendez-vous',

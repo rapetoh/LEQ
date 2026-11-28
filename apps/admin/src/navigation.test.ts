@@ -33,6 +33,14 @@ describe('the pages of the space', () => {
     expect(chercherPages('defis', { ville: true })).toEqual([])
   })
 
+  it('keeps the reports beside the people, whatever the switches say', () => {
+    for (const drapeaux of [{}, { ville: true }, { ville: true, quartier: false }]) {
+      const personnes = groupesVisibles(drapeaux).find((g) => g.cle === 'personnes')
+      expect(personnes?.pages.map((p) => p.vers)).toContain('/signalements')
+    }
+    expect(pageDe('/signalements')?.libelle).toBe('Signalements')
+  })
+
   it('searches names and groups, accents and case aside', () => {
     expect(chercherPages('EXER').map((p) => p.vers)).toEqual(['/exercices'])
     expect(chercherPages('theses face').map((p) => p.vers)).toEqual(['/theses'])

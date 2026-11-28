@@ -2360,6 +2360,27 @@ place à une petite maison quand toute la ville est à l'écran.
   au lieu de 66 à 101 ms d'un coup.
 - **Reste** : le téléphone (mesure et toucher au doigt), une fois l'écran de l'app branché.
 
+## Le quartier : l'application et l'espace (2026-11-27)
+
+La moitié application et espace, fusionnée avec la base (`323beb4`) et la carte (`2309d23`).
+Rien n'est encore sur un téléphone ni sur Fly.
+
+- **Application.** Les maisons partent dans la commande `carte`, puis seules (`voisins`) quand la
+  liste change ; leur rang suit l'adresse, pas l'ordre de `voisins_ville()`, pour qu'une maison
+  garde son terrain. Un toucher sur une maison y mène le personnage et ouvre sa fiche aussitôt
+  (`FicheVoisin`, dans la feuille commune `FeuilleVille`) : le prénom ou l'adresse, le titre, les
+  scènes gagnées, trois compétences, trois dernières victoires, « Défier » ou « Voir le duel » ; le
+  menu signale (motifs, confirmation) ou bloque (confirmation, la maison quitte la carte). Un duel
+  venu d'une maison nomme la personne (son adresse si elle cache son prénom) et part par
+  `defier_joueur`, sans lien ; sa revanche aussi. Réglages : « Apparaître dans la ville » et la
+  liste des personnes bloquées, avec « Débloquer ».
+- **Espace.** Le drapeau « Le quartier » sous La Ville ; la page « Signalements » (à traiter
+  d'abord, marquer traité, suspendre avec le formulaire des Utilisateurs, ce qui traite tous les
+  signalements ouverts sur la personne).
+- **Vérifié** : tests mobiles (service, fiche, nouveau duel, écran du duel), tests de l'espace
+  (modèle et page), `npm run check`. Non vérifié : les écrans sur le simulateur contre la base
+  hébergée, après la migration.
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites sont levées sur le projet hébergé pour

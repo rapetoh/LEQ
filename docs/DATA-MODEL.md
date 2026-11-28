@@ -651,8 +651,10 @@ and `quartier` on. Tested by `supabase/tests/quartier.sql` (pgTAP, also runs on 
   set (trigger `donner_adresse`, before insert or update of `personnage, adresse`), backfilled in
   order of `cree_le` for the characters that exist. It never moves: a client writing `adresse`
   keeps the one it had, and a character removed then remade keeps its number. Nobody but the
-  trigger draws on the sequence. Street and number are derived on the phone (`ville.quartier.rues`;
-  `rueEtNumero(adresse)` in `@leq/domaine` holds the arithmetic of docs/VILLE.md).
+  trigger draws on the sequence. Street and number are derived from it in `@leq/domaine`:
+  `rueEtNumero(adresse)` holds the arithmetic of docs/VILLE.md, `adresseDe(adresse)` names the
+  street from `RUES_QUARTIER`, so the phone and the admin's « Signalements » write the same house
+  the same way.
 
 ### drapeaux
 

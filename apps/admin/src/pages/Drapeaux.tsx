@@ -21,7 +21,9 @@ type Bascule = { cle: CleDrapeau; actif: boolean }
 
 /**
  * The switches of the app. Turning one on asks first: it becomes visible to everyone. Turning
- * La Ville off asks too, because it puts the défis and the games back in everyone's app.
+ * La Ville off asks too, because it puts the défis and the games back in everyone's app. The
+ * neighbourhood lives inside La Ville: its switch sits under it and leaves the page while the
+ * city is off.
  */
 export function Drapeaux() {
   const { session } = useSession()
@@ -70,10 +72,13 @@ export function Drapeaux() {
   const villeActive = lignes.get('ville')?.actif === true
   // La Ville first: with it on, it is the app. The games live inside the défis, which La Ville
   // replaces, so their switch changes nothing anyone sees and leaves the page until it is off.
+  // The neighbourhood is part of the city: right under it, and only while it is on.
+  const rangDe = (cle: CleDrapeau) => (cle === 'ville' ? 0 : cle === 'quartier' ? 1 : 2)
   const cles = ordreClesDrapeaux
     .filter(estCleDrapeau)
     .filter((cle) => !(villeActive && cle === 'jeux'))
-    .sort((a, b) => Number(b === 'ville') - Number(a === 'ville'))
+    .filter((cle) => villeActive || cle !== 'quartier')
+    .sort((a, b) => rangDe(a) - rangDe(b))
 
   const message = (bascule: Bascule): string =>
     bascule.cle === 'ville' && !bascule.actif

@@ -77,6 +77,9 @@ export const GROUPES: readonly GroupeNavigation[] = [
     libelle: n.groupes.personnes,
     pages: [
       { vers: '/utilisateurs', libelle: n.utilisateurs, icone: 'utilisateurs' },
+      // Always listed, like Modération: an open report stays reachable when the neighbourhood
+      // is switched off.
+      { vers: '/signalements', libelle: n.signalements, icone: 'signalements' },
       { vers: '/abonnements', libelle: n.abonnements, icone: 'abonnements' },
       { vers: '/exports', libelle: n.exports, icone: 'exports' },
     ],

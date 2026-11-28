@@ -5,10 +5,12 @@ import { ChargeNotifierDuelSchema, EVENEMENTS_DUEL } from './jobs.js'
 import { messageDuelDefie } from './notifications.js'
 import { MiseAJourProfilSchema } from './profil.js'
 import {
+  adresseDe,
   DetailSignalementSchema,
   lireRefusQuartier,
   lireVoisinsVille,
   rueEtNumero,
+  RUES_QUARTIER,
   SignalementSchema,
   VOISINS_PAR_VILLE,
 } from './quartier.js'
@@ -48,6 +50,13 @@ describe('the address', () => {
     expect(rueEtNumero(12)).toEqual({ rue: 11, numero: 2 })
     expect(rueEtNumero(13)).toEqual({ rue: 0, numero: 4 })
     expect(rueEtNumero(26)).toEqual({ rue: 1, numero: 6 })
+  })
+
+  it('names the street the same way on the phone and in the admin', () => {
+    expect(adresseDe(1)).toEqual({ numero: 2, rue: 'rue des Tilleuls' })
+    expect(adresseDe(14)).toEqual({ numero: 4, rue: 'rue Victor-Hugo' })
+    expect(adresseDe(24)).toEqual({ numero: 4, rue: 'rue de la Gare' })
+    expect(new Set(RUES_QUARTIER).size).toBe(12)
   })
 
   it('is never chosen by the person', () => {

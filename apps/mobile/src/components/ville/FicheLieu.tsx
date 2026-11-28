@@ -100,12 +100,7 @@ export function FicheLieu({
 
   return (
     <View style={styles.fiche}>
-      <View style={styles.tete}>
-        <Text style={[styles.nom, { color: theme.texte }]}>{lieu.nom}</Text>
-        <Text style={[styles.description, { color: theme.texteSecondaire }]}>
-          {lieu.description}
-        </Text>
-      </View>
+      <EnteteFiche titre={lieu.nom} sousTitre={lieu.description} />
 
       {carriere && lieu.ouvert ? <Carriere carriere={carriere} accord={accord} /> : null}
 
@@ -144,6 +139,30 @@ export function FicheLieu({
           ))}
         </View>
       )}
+    </View>
+  )
+}
+
+/**
+ * The head of a sheet over the map: the name, and the line under it. `reserve` keeps the name
+ * clear of the buttons in the sheet's corner.
+ */
+export function EnteteFiche({
+  titre,
+  sousTitre,
+  reserve = 0,
+}: {
+  titre: string
+  sousTitre?: string | null
+  reserve?: number
+}) {
+  const theme = useTheme()
+  return (
+    <View style={[styles.tete, reserve > 0 && { paddingRight: reserve }]}>
+      <Text style={[styles.nom, { color: theme.texte }]}>{titre}</Text>
+      {sousTitre ? (
+        <Text style={[styles.description, { color: theme.texteSecondaire }]}>{sousTitre}</Text>
+      ) : null}
     </View>
   )
 }
@@ -240,7 +259,8 @@ function CarteActivite({ activite, onPress }: { activite: ActiviteVue; onPress: 
   )
 }
 
-const styles = StyleSheet.create({
+/** The sheet's shapes, shared by a house's sheet (FicheVoisin) so both read as one family. */
+export const stylesFiche = StyleSheet.create({
   fiche: { gap: espaces.m },
   tete: { gap: 4 },
   nom: { ...typographie.titreEcran, fontSize: 26, lineHeight: 32 },
@@ -307,3 +327,5 @@ const styles = StyleSheet.create({
   },
   rendezVousBoutonTexte: { fontFamily: polices.extraBold, fontSize: 14, color: couleurs.bleuNuit },
 })
+
+const styles = stylesFiche

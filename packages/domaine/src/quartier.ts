@@ -1,7 +1,9 @@
 /**
  * Le quartier (docs/VILLE.md, « Le quartier », 2026-11-27): the other players of La Ville. Their
  * houses as `voisins_ville()` answers them, the blocks and the reports, and what the database
- * refuses. Shown only with the flags `ville` and `quartier` on.
+ * refuses. Shown only with the flags `ville` and `quartier` on. The twelve street names are here
+ * too, French a person reads (`npm run strings` checks them): the phone and the admin's
+ * « Signalements » both write a house's address, and must write it the same way.
  */
 import { z } from 'zod'
 
@@ -11,8 +13,23 @@ import { ApparenceSchema } from './ville.js'
 /** Houses in one city at most: the people with a duel open first, then the latest players. */
 export const VOISINS_PAR_VILLE = 24
 
-/** The streets of the outer ring. Their names are in the phone's `fr.ts` (`ville.quartier.rues`). */
-export const NOMBRE_RUES_QUARTIER = 12
+/** The streets of the outer ring, in the order addresses are given along them. */
+export const RUES_QUARTIER = [
+  'rue des Tilleuls',
+  'rue Victor-Hugo',
+  'allée des Acacias',
+  'rue du Moulin',
+  'avenue Jean-Jaurès',
+  'rue des Écoles',
+  'impasse des Lilas',
+  'rue de la Fontaine',
+  'chemin des Vignes',
+  'rue Pasteur',
+  'rue du Lavoir',
+  'rue de la Gare',
+] as const
+
+export const NOMBRE_RUES_QUARTIER = RUES_QUARTIER.length
 
 /**
  * Where an address stands: the street, as an index into the twelve names, and the number on it,
@@ -25,6 +42,12 @@ export function rueEtNumero(adresse: number): { rue: number; numero: number } {
     rue: rang % NOMBRE_RUES_QUARTIER,
     numero: 2 + 2 * Math.floor(rang / NOMBRE_RUES_QUARTIER),
   }
+}
+
+/** The street by its name and the number on it: « 4 » and « rue Victor-Hugo » for 14. */
+export function adresseDe(adresse: number): { numero: number; rue: string } {
+  const { rue, numero } = rueEtNumero(adresse)
+  return { numero, rue: RUES_QUARTIER[rue]! }
 }
 
 export const AccordSchema = z.enum(['il', 'elle'])

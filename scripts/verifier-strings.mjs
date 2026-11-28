@@ -31,6 +31,8 @@ const SOURCES = [
   { fichier: 'packages/domaine/src/debatProtocole.ts', depuis: 'MESSAGES_ERREUR_DEBAT' },
   { fichier: 'packages/domaine/src/notifications.ts', depuis: 'MESSAGE_RETOUR_PRET' },
   { fichier: 'packages/domaine/src/messagesDictee.ts', depuis: 'QUESTIONS_BROUILLON_DEFI' },
+  // The streets of the neighbourhood, read by the phone and the admin alike.
+  { fichier: 'packages/domaine/src/quartier.ts', depuis: 'RUES_QUARTIER', jusqua: '] as const' },
   // French a person reads that lives outside the string modules: the iOS permission
   // prompts baked into the binary, and the e-mails Supabase sends for the login code.
   { fichier: 'apps/mobile/app.json' },
@@ -140,7 +142,11 @@ for (const { fichier, jusqua, depuis, html } of SOURCES) {
 }
 
 // La Ville's content (supabase/contenu/ville): the same rules, after its typography is applied.
-const ville = spawnSync(process.execPath, [join(RACINE, 'supabase/contenu/ville/generer.mjs'), '--verifier'], { encoding: 'utf8' })
+const ville = spawnSync(
+  process.execPath,
+  [join(RACINE, 'supabase/contenu/ville/generer.mjs'), '--verifier'],
+  { encoding: 'utf8' },
+)
 if (ville.status !== 0) {
   console.error(ville.stderr || ville.stdout)
   echecs += 1

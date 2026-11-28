@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { useRouter } from 'expo-router'
+import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useState } from 'react'
 import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -11,12 +11,14 @@ import { useEcranDevant } from '@/hooks/useEcranDevant'
 import { t } from '@/i18n/fr'
 import { creerDuel, invaliderArene, messageRefus } from '@/services/arene'
 import { compter } from '@/services/usage'
+import { defierJoueur, titreDefi, useVoisins } from '@/services/ville/quartier'
 import { useTheme } from '@/theme/ThemeProvider'
 import { espaces, rayons, typographie } from '@/theme/tokens'
 
 // C5 · Défier un ami. The subject, and the duel exists: its own screen then carries the
-// invitation to send, the seat that waits, and the person's own take. Rebecca's bank of
-// subjects arrives with her.
+// invitation to send, the seat that waits, and the person's own take. From a neighbour's house
+// (« Le quartier »), `adversaire` names the player: the duel goes straight to them, with no
+// link, and the title says who is challenged. Rebecca's bank of subjects arrives with her.
 
 export default function NouveauDuel() {
   const theme = useTheme()
@@ -24,6 +26,11 @@ export default function NouveauDuel() {
   const devant = useEcranDevant()
   const insets = useSafeAreaInsets()
   const clientRequetes = useQueryClient()
+  const params = useLocalSearchParams<{ adversaire?: string; nom?: string }>()
+  const adversaire = typeof params.adversaire === 'string' ? params.adversaire : null
+  const nom = typeof params.nom === 'string' && params.nom.trim() ? params.nom.trim() : null
+  const { voisins } = useVoisins()
+  const voisin = adversaire ? (voisins.find((v) => v.id === adversaire) ?? null) : null
   const [sujet, setSujet] = useState('')
   const [message, setMessage] = useState<string | null>(null)
   const [envoi, setEnvoi] = useState(false)
@@ -32,10 +39,12 @@ export default function NouveauDuel() {
     setEnvoi(true)
     setMessage(null)
     try {
-      const duel = await creerDuel(sujet.trim())
+      const id = adversaire
+        ? await defierJoueur(adversaire, sujet.trim(), clientRequetes)
+        : (await creerDuel(sujet.trim())).id
       compter('duel_cree')
       invaliderArene(clientRequetes)
-      if (devant()) router.replace(`/duel/${duel.id}`)
+      if (devant()) router.replace(`/duel/${id}`)
     } catch (erreur) {
       setMessage(messageRefus(erreur))
       setEnvoi(false)
@@ -54,7 +63,7 @@ export default function NouveauDuel() {
       <Text style={[typographie.etiquette, { color: theme.texteTertiaire }]}>
         {t('duel.surtitre')}
       </Text>
-      <Titre niveau="ecran">{t('duel.nouveauTitre')}</Titre>
+      <Titre niveau="ecran">{adversaire ? titreDefi(voisin, nom) : t('duel.nouveauTitre')}</Titre>
 
       <Carte style={styles.bloc}>
         <Text style={[typographie.corpsFort, { color: theme.texte }]}>{t('duel.sujetTitre')}</Text>

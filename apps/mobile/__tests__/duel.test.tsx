@@ -1,8 +1,9 @@
 import type { DuelVue } from '@leq/domaine'
-import { render } from '@testing-library/react-native'
+import { act, fireEvent, render } from '@testing-library/react-native'
 
 import EcranDuel from '@/app/duel/[id]/index'
-import { useMesDuels } from '@/services/arene'
+import { creerDuel, useMesDuels } from '@/services/arene'
+import { defierJoueur } from '@/services/ville/quartier'
 import { FournisseurTheme } from '@/theme/ThemeProvider'
 
 // C6 · What a person reads on a duel, state by state. The screen went wrong twice: it offered
@@ -10,9 +11,10 @@ import { FournisseurTheme } from '@/theme/ThemeProvider'
 // opens once yours is in. Both are read here.
 
 jest.mock('expo-clipboard', () => ({ setStringAsync: jest.fn() }))
+const mockRemplacer = jest.fn()
 jest.mock('expo-router', () => ({
   useLocalSearchParams: () => ({ id: 'd1' }),
-  useRouter: () => ({ back: jest.fn(), push: jest.fn(), replace: jest.fn() }),
+  useRouter: () => ({ back: jest.fn(), push: jest.fn(), replace: mockRemplacer }),
   useFocusEffect: (effet: () => void | (() => void)) => {
     const { useEffect } = jest.requireActual<typeof import('react')>('react')
     useEffect(effet, [effet])
@@ -42,8 +44,16 @@ jest.mock('@/services/arene', () => ({
   invaliderArene: jest.fn(),
   messageRefus: () => 'refus',
 }))
+jest.mock('@/services/ville/quartier', () => ({ defierJoueur: jest.fn() }))
+jest.mock('@/services/supabase', () => ({ supabase: {}, useSession: jest.fn() }))
+jest.mock('@/services/configuration', () => ({ useDrapeaux: jest.fn() }))
 
 const useMesDuelsMock = useMesDuels as unknown as jest.Mock
+const defierMock = defierJoueur as unknown as jest.Mock
+const creerMock = creerDuel as unknown as jest.Mock
+
+/** A player of the person's city, the other side of a duel from their house. */
+const VOISIN = '00000000-0000-4000-8000-0000000000aa'
 
 function cote(a_parle: boolean, extra: Partial<DuelVue['moi']> = {}): DuelVue['moi'] {
   return {
@@ -69,9 +79,10 @@ async function rendre(duel: Partial<DuelVue> = {}) {
         cree_le: new Date().toISOString(),
         clos_le: null,
         duree_max_s: 90,
+        origine: 'lien',
         role: 'inviteur',
         jeton: 'abc',
-        adversaire: { prenom: 'Rebecca', avatar: null },
+        adversaire: { prenom: 'Rebecca', avatar: null, id: null, adresse: null },
         moi: cote(false),
         lui: cote(false),
         ...duel,
@@ -181,5 +192,82 @@ describe('le duel, écran par état', () => {
     })
     expect(ecran.getByText('Le duel a expiré')).toBeTruthy()
     expect(ecran.getByText("Rebecca n'a pas répondu à temps.")).toBeTruthy()
+  })
+})
+
+// A duel from a neighbour's house: the opponent is known from the start, from both sides. There
+// is no link to send; the challenger waits for that person, the challenged person answers here.
+describe("le duel venu d'une maison du quartier", () => {
+  const NB = '\u00a0'
+
+  /** The duel from Camille's house, or from a house that keeps its first name private. */
+  const duQuartier = (prenom: string | null): Partial<DuelVue> => ({
+    origine: 'quartier',
+    jeton: null,
+    adversaire: { prenom, avatar: null, id: VOISIN, adresse: 14 },
+  })
+
+  beforeEach(() => {
+    defierMock.mockReset()
+    creerMock.mockReset()
+    mockRemplacer.mockReset()
+  })
+
+  it('waits for the challenged person by name, with no invitation to send', async () => {
+    const ecran = await rendre({
+      ...duQuartier('Camille'),
+      moi: cote(true, { chemin_audio: 'a/1.m4a' }),
+    })
+    expect(ecran.getByText('Le verdict arrive dès que Camille aura répondu.')).toBeTruthy()
+    expect(ecran.queryByText("Envoyer l'invitation")).toBeNull()
+    expect(ecran.queryByText('Copier le lien')).toBeNull()
+  })
+
+  it('lets the challenged person answer in the app', async () => {
+    const ecran = await rendre({ ...duQuartier('Camille'), role: 'invite' })
+    expect(ecran.getByText('À toi de répondre')).toBeTruthy()
+    expect(ecran.getByText('Je suis prêt·e')).toBeTruthy()
+    expect(ecran.queryByText("Envoyer l'invitation")).toBeNull()
+  })
+
+  it('names an opponent who shows no first name by their house', async () => {
+    const ecran = await rendre(duQuartier(null))
+    expect(ecran.getByText(`4${NB}rue Victor-Hugo n'a pas encore répondu.`)).toBeTruthy()
+    expect(ecran.queryByText('Ton adversaire')).toBeNull()
+  })
+
+  it('sends the rematch straight to a player of the city', async () => {
+    defierMock.mockResolvedValue('d2')
+    const ecran = await rendre({
+      ...duQuartier('Camille'),
+      statut: 'clos',
+      verdict: 'invite',
+      clos_le: new Date().toISOString(),
+      moi: cote(true),
+      lui: cote(true),
+    })
+    await act(async () => fireEvent.press(ecran.getByText('Revanche, même sujet')))
+    expect(defierMock).toHaveBeenCalledWith(
+      VOISIN,
+      'Est-ce que le silence est une réponse ?',
+      expect.anything(),
+    )
+    expect(creerMock).not.toHaveBeenCalled()
+    expect(mockRemplacer).toHaveBeenCalledWith('/duel/d2')
+  })
+
+  it('makes a new invitation for the rematch of a duel by link', async () => {
+    creerMock.mockResolvedValue({ id: 'd3' })
+    const ecran = await rendre({
+      statut: 'clos',
+      verdict: 'invite',
+      clos_le: new Date().toISOString(),
+      moi: cote(true),
+      lui: cote(true),
+    })
+    await act(async () => fireEvent.press(ecran.getByText('Revanche, même sujet')))
+    expect(creerMock).toHaveBeenCalledWith('Est-ce que le silence est une réponse ?')
+    expect(defierMock).not.toHaveBeenCalled()
+    expect(mockRemplacer).toHaveBeenCalledWith('/duel/d3')
   })
 })

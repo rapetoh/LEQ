@@ -38,6 +38,7 @@ export const fr = {
     parcours: 'Règles du parcours',
     moderation: 'Modération',
     utilisateurs: 'Utilisateurs',
+    signalements: 'Signalements',
     exports: 'Demandes de données',
     formules: 'Formules',
     abonnements: 'Abonnements',
@@ -1746,6 +1747,43 @@ export const fr = {
       arene: 'Arène',
       duel: 'Duel',
     },
+  },
+
+  // The reports a player sends from a house of La Ville (« Le quartier »).
+  signalements: {
+    titre: 'Les signalements',
+    filtrer: 'Afficher les signalements',
+    filtres: { ouvert: 'À traiter', traite: 'Traités', tous: 'Tous' },
+    vides: {
+      ouvert: 'Aucun signalement à traiter.',
+      traite: 'Aucun signalement traité.',
+      tous: 'Aucun signalement pour le moment.',
+    },
+    erreurChargement: 'Impossible de charger les signalements.',
+    erreur: "Le signalement n'a pas pu être mis à jour.",
+    motifs: {
+      nom: 'Prénom inapproprié',
+      harcelement: 'Harcèlement',
+      autre: 'Autre raison',
+    },
+    sansPrenom: 'Sans prénom',
+    adresse: (numero: number, rue: string) => `${numero}\u00a0${rue}`,
+    signalePar: (prenom: string | null, adresse: string | null) =>
+      prenom && adresse
+        ? `Signalé par ${prenom}, du ${adresse}`
+        : prenom
+          ? `Signalé par ${prenom}`
+          : adresse
+            ? `Signalé depuis le ${adresse}`
+            : 'Signalé par un compte sans prénom',
+    signaleLe: (date: string) => `Signalé le ${date}`,
+    traiteLe: (date: string) => `traité le ${date}`,
+    detail: (texte: string) => `«\u202f${texte}\u202f»`,
+    marquerTraite: 'Marquer traité',
+    traite: 'Signalement traité.',
+    suspendre: 'Suspendre le compte',
+    suspendu: 'Suspendu',
+    suspenduFait: 'Compte suspendu. Ses signalements sont traités.',
   },
 
   exports: {

@@ -291,6 +291,8 @@ export const REFUS_ARENE = [
   'prenom_requis',
   'email_requis',
   'sujet_ferme',
+  // `creer_duel` and `defier_joueur` with the duels switched off.
+  'duels_eteints',
 ] as const
 export type RefusArene = (typeof REFUS_ARENE)[number]
 

@@ -15,11 +15,14 @@ export function CarteCompetences({
   competences,
   limite,
   onVoirTout,
+  titre = t('ville.competences.titre'),
 }: {
   competences: readonly PointsCompetence[]
   /** The home screen shows the strongest few; Progrès shows them all. */
   limite?: number
   onVoirTout?: () => void
+  /** « Tes compétences », or another player's on their house's sheet. */
+  titre?: string
 }) {
   const theme = useTheme()
   const toutes = toutesLesCompetences(competences)
@@ -30,9 +33,7 @@ export function CarteCompetences({
   return (
     <Carte style={styles.carte}>
       <View style={styles.entete}>
-        <Text style={[styles.etiquette, { color: theme.texteSecondaire }]}>
-          {t('ville.competences.titre')}
-        </Text>
+        <Text style={[styles.etiquette, { color: theme.texteSecondaire }]}>{titre}</Text>
         {onVoirTout ? (
           <Pressable
             accessibilityRole="button"
