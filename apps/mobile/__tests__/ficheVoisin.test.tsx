@@ -18,6 +18,11 @@ jest.mock('react-native-safe-area-context', () => ({
 jest.mock('@tanstack/react-query', () => ({ useQueryClient: () => ({}) }))
 jest.mock('@/services/supabase', () => ({ supabase: {}, useSession: jest.fn() }))
 jest.mock('@/services/configuration', () => ({ useDrapeaux: jest.fn() }))
+let mockAnonyme = false
+jest.mock('@/services/compte', () => ({
+  useEstAnonyme: () => mockAnonyme,
+  versCompte: (raison: string) => ({ pathname: '/accueil/compte', params: { raison } }),
+}))
 jest.mock('@/services/ville/quartier', () => ({
   ...jest.requireActual('@/services/ville/quartier'),
   bloquerJoueur: jest.fn(),
@@ -101,6 +106,7 @@ function confirmerAlerte(libelle: string) {
 beforeEach(() => {
   jest.restoreAllMocks()
   mockPousser.mockReset()
+  mockAnonyme = false
   bloquerMock.mockReset()
   signalerMock.mockReset()
 })
@@ -152,6 +158,17 @@ describe('the duel from a house', () => {
       params: { adversaire: 'v1', nom: 'Camille' },
     })
     expect(ecran.queryByText('Voir le duel')).toBeNull()
+  })
+
+  it('tells a guest the duel needs an account, and leads there', async () => {
+    mockAnonyme = true
+    const { ecran } = await rendre()
+    expect(ecran.getByText('Avec un compte')).toBeTruthy()
+    await act(async () => fireEvent.press(ecran.getByText('Défier')))
+    expect(mockPousser).toHaveBeenCalledWith({
+      pathname: '/accueil/compte',
+      params: { raison: 'duel' },
+    })
   })
 
   it('goes to the duel already open instead of offering a second one', async () => {

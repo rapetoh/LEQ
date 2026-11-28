@@ -289,9 +289,13 @@ not a list of invitations. Decided the same day (docs/OPEN-INPUTS.md, « Le quar
 
 - **Who lives there.** Every account with a character (`profils.personnage`) and at least one
   finished play in `parties`, not suspended, with `profils.visible_en_ville` true (the default),
-  and no block between them and the viewer, either way. Anonymous accounts never play the city, so
-  they are never there (the database checks it too), nor does an account whose deletion is under
-  way. Nobody is invented: an empty neighbourhood stays empty.
+  and no block between them and the viewer, either way, nor an account whose deletion is under
+  way. A guest counts like everyone (the anonymous session of the first launch, kept by « Plus
+  tard » on the account screen, plays the whole city): a guest who plays has a house, sees the
+  others, is challenged and answers in the app, blocks and reports; only opening a duel needs an
+  account, as in the Arena, and « Défier » says « Avec un compte » under it (migration
+  `20261127110000_quartier_ouvert_aux_invites`). Nobody is invented: an empty neighbourhood stays
+  empty.
 - **Their home.** Each player gets a permanent address the day they make their character
   (`profils.adresse`, a number given once, in order): the street is `rues[(adresse - 1) % 12]`
   (twelve names, `RUES_QUARTIER` in `packages/domaine/src/quartier.ts`, checked by
@@ -302,7 +306,7 @@ not a list of invitations. Decided the same day (docs/OPEN-INPUTS.md, « Le quar
   (`publier_sous_prenom`, the Arena's rule), otherwise the address alone. The photo never shows in
   the city: the character is the face.
 - **Where.** The outer ring of the map, the calm houses: up to 24 player houses, two per block,
-  on the lots of the outer ring nearest home first. A house is a `pavillon` in the player's colours
+  on the lots of the outer ring « Toute la ville » shows first, nearest home first. A house is a `pavillon` in the player's colours
   with the name (or the number) on a sign, and the player's character stands at the door. Which 24:
   the people the viewer has a duel with first, then those who played most recently
   (`voisins_ville()`).
@@ -335,11 +339,15 @@ house keeps its lot while its owner stays in the list (`voisinsPourCarte`,
 the arrival. What the page does with them:
 
 - **The lots.** `lotsDuQuartier(ajoutes)` (`monde/carte.js`) takes the outer ring's blocks no
-  place uses (a place created in the admin keeps its block), orders them by the distance from
-  home's door to the block's middle, cuts each in two lots side by side facing +z, the one nearer
-  home first, and stops at 24 lots. With every block free, the houses fill [4,0], [4,1], [4,-1],
-  [4,2], [1,4], [4,-2], [2,4], [0,4], [4,3], [3,4], [-1,4] and [1,-4]: the east and the south of
-  the ring, the part « Toute la ville » shows. The neighbours are sorted by `rang` (the host's
+  place uses (a place created in the admin keeps its block), orders them by how far their middle
+  stands outside what « Toute la ville » shows on every phone (`horsDeVue`: 18 m across the
+  screen, 36 m up or down, a metre across counting ten since no phone shows more of the sides),
+  then by the distance from home's door to the block's middle, cuts each in two lots side by side
+  facing +z, the one nearer home first, and stops at 24 lots. With every block free, the houses
+  fill [4,1], [4,2], [1,4], [2,4], [-1,-4], [-4,-1], [-2,-4], [-4,-2], then [4,3], [3,4],
+  [-3,-4] and [-4,-3]: the first sixteen houses show in « Toute la ville » on any phone, the last
+  eight on a tall one. The first order (nearest home alone) put the first houses on the east of
+  the ring, off the right edge of « Toute la ville »: found on the simulator on 2026-11-27. The neighbours are sorted by `rang` (the host's
   order for equal ranks) and the i-th takes the i-th lot (`placerVoisins`), so rank 0 lives
   nearest home. A block of the ring without a player keeps its calm houses; a block with one
   player gives the other half to two trees. The calm blocks are still drawn from the seeded draws
@@ -355,15 +363,19 @@ the arrival. What the page does with them:
   the block), a door the person walks to (through the gate, then a step aside on the path so both
   characters show, turned towards the player), `lieu` on a tap and `arrive` at the door. The walks
   to and from a house use the streets with a stop in front of each house; every other walk keeps
-  the streets it had. The houses are not counted in the framing of « Toute la ville ». The view's
-  centre now goes 1.5 m past the outer boulevard (it stopped 7 m inside it) so a house on the far
-  side of the ring can sit in the middle of the band the host leaves free.
+  the streets it had. The houses are not counted in the framing of « Toute la ville ». The limit
+  of the view holds the middle of the band the host leaves free, not the point the camera aims at,
+  and goes 1.5 m past the outer boulevard (it stopped 7 m inside it): with a house's sheet open the
+  two points stand far apart, and a limit on the aim kept the house under its own sheet (seen on
+  the simulator on 2026-11-27).
 - **The names.** In the neighbourhood (the map up to 26 m wide, where faces are drawn) each house
   has a light marker, a blue house and the name, over the player's head. The two names of a block
   fly away from each other (left for the left lot, right for the right one), so neither covers the
   other player, and a name that would leave the screen slides back in while it still covers its
   tip. Wider than 26 m, the names go and a small house remains on each: 24 names would bury the
-  22 places, and the house still says someone lives there and still opens its sheet.
+  22 places, and the house still says someone lives there and still opens its sheet. The house the
+  person's character walks to or stands at keeps its name at every width: its sheet is open, and
+  the map says whose house it is.
 - **A new list.** The same list again changes nothing. Otherwise the houses are places at once
   (taps, markers, walks), and the blocks whose people changed are built again one per image, the
   old houses kept until the new ones stand. Someone standing at a house that leaves or moves steps

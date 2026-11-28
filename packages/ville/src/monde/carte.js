@@ -5,12 +5,50 @@
 import * as THREE from 'three'
 import { a, boite, maille } from './kit.js'
 import {
-  C, arbre, banc, cafe, fontaine, hasard, immeuble, incubateur, jardiniere, lampadaire,
-  passagePieton, plan, radio, remettreHasard, terrasse, tiretsRoute, tribunal, trottoir, velo, voiture,
+  C,
+  arbre,
+  banc,
+  cafe,
+  fontaine,
+  hasard,
+  immeuble,
+  incubateur,
+  jardiniere,
+  lampadaire,
+  passagePieton,
+  plan,
+  radio,
+  remettreHasard,
+  terrasse,
+  tiretsRoute,
+  tribunal,
+  trottoir,
+  velo,
+  voiture,
 } from './batiments.js'
-import { bureau, caisse, fac, kiosque, lieuKit, mairie, marche, salleDesFetes, theatre } from './batiments2.js'
 import {
-  auditorium, banque, bibliotheque, cabinet, ecole, gare, musee, quartierCalme, restaurant, stade, studioTv,
+  bureau,
+  caisse,
+  fac,
+  kiosque,
+  lieuKit,
+  mairie,
+  marche,
+  salleDesFetes,
+  theatre,
+} from './batiments2.js'
+import {
+  auditorium,
+  banque,
+  bibliotheque,
+  cabinet,
+  ecole,
+  gare,
+  musee,
+  quartierCalme,
+  restaurant,
+  stade,
+  studioTv,
 } from './batiments3.js'
 import { JARDIN_MAISON, PORTE_MAISON, PROFONDEUR_MAISON } from './voisins.js'
 
@@ -21,7 +59,10 @@ const B = 6
 const B1 = P0 + RL
 const RANGS = 4
 /** The road lines' distances from the centre, on both axes, both signs: the square's, then one past each ring. */
-export const ANNEAUX = [P0 + RL / 2, ...Array.from({ length: RANGS }, (_, k) => B1 + (k + 1) * B + k * RL + RL / 2)]
+export const ANNEAUX = [
+  P0 + RL / 2,
+  ...Array.from({ length: RANGS }, (_, k) => B1 + (k + 1) * B + k * RL + RL / 2),
+]
 const CB = [0, ...Array.from({ length: RANGS }, (_, k) => B1 + k * (B + RL) + B / 2)]
 /** Half the town's width, the outer boulevard included: the countryside starts there. */
 export const BORD_VILLE = ANNEAUX[RANGS] + RL / 2
@@ -77,7 +118,9 @@ function blocs() {
 export function lotsLibres(ajoutes = []) {
   const pris = new Set([...Object.values(LIEUX), ...ajoutes].map((l) => l.bloc.join(',')))
   const lots = blocs().filter((b) => !pris.has(b.join(',')))
-  return lots.sort((p, q) => Math.max(Math.abs(p[0]), Math.abs(p[1])) - Math.max(Math.abs(q[0]), Math.abs(q[1])))
+  return lots.sort(
+    (p, q) => Math.max(Math.abs(p[0]), Math.abs(p[1])) - Math.max(Math.abs(q[0]), Math.abs(q[1])),
+  )
 }
 
 /** At most this many players' houses in a city (« Le quartier », docs/VILLE.md): two per block. */
@@ -89,9 +132,33 @@ export function anneauExterieur([bx, bz]) {
 }
 
 /**
- * The lots of the players' houses: the outer ring's blocks that no place uses, nearest home first
- * (the distance from home's door to the block's middle), each cut in two lots side by side whose
- * houses face +z, the lot nearer home first. Two lots per block, `MAX_VOISINS` lots at most.
+ * The part of the outer ring « Toute la ville » shows on every phone. That view is 48 metres wide
+ * (page/carte.ts, LARGEUR_VILLE) around the town's middle, so a block more than 18 metres across
+ * the screen from it runs off a side, and one more than 36 metres up or down it slides under the
+ * header or the bottom of the screen on a short phone. The ring's four corners do one or the
+ * other: a house there is a house nobody finds.
+ */
+const VU_EN_TRAVERS = 18
+const VU_EN_LONG = 36
+
+/**
+ * How far a block's middle stands outside that part, in metres; 0 inside it. A metre across
+ * counts ten: the sides are cut on every phone, while a taller phone shows more of the length.
+ */
+function horsDeVue([bx, bz]) {
+  const x = centre(bx)
+  const z = centre(bz)
+  const travers = Math.max(0, Math.abs(x - z) * Math.SQRT1_2 - VU_EN_TRAVERS)
+  const long = Math.max(0, Math.abs(x + z) * Math.SQRT1_2 - VU_EN_LONG)
+  return Math.round((10 * travers + long) * 10) / 10
+}
+
+/**
+ * The lots of the players' houses: the outer ring's blocks that no place uses, those « Toute la
+ * ville » shows first, then those nearest to it (`horsDeVue`), and at equal distance from the view
+ * nearest home first (from home's door to the block's middle). Each block is cut in two lots side
+ * by side whose houses face +z, the lot nearer home first. Two lots per block, `MAX_VOISINS` lots
+ * at most.
  * Each lot says where its house stands, where its player waits at the door, the path a visitor
  * walks from the street, where the visitor stops and which way they turn there.
  */
@@ -101,8 +168,14 @@ export function lotsDuQuartier(ajoutes = []) {
   const distance = (x, z) => Math.hypot(x - chezToi.x, z - chezToi.z)
   const candidats = blocs()
     .filter((b) => anneauExterieur(b) && !pris.has(b.join(',')))
-    .map(([bx, bz]) => ({ bloc: [bx, bz], d: distance(centre(bx), centre(bz)) }))
-    .sort((p, q) => p.d - q.d || p.bloc[0] - q.bloc[0] || p.bloc[1] - q.bloc[1])
+    .map(([bx, bz]) => ({
+      bloc: [bx, bz],
+      dehors: horsDeVue([bx, bz]),
+      d: distance(centre(bx), centre(bz)),
+    }))
+    .sort(
+      (p, q) => p.dehors - q.dehors || p.d - q.d || p.bloc[0] - q.bloc[0] || p.bloc[1] - q.bloc[1],
+    )
   const lots = []
   for (const { bloc } of candidats) {
     const [bx, bz] = bloc
@@ -196,8 +269,14 @@ function dallage() {
   x.strokeStyle = 'rgba(150,120,80,0.16)'
   x.lineWidth = 3
   for (let i = 0; i <= 4; i++) {
-    x.beginPath(); x.moveTo(i * 64, 0); x.lineTo(i * 64, 256); x.stroke()
-    x.beginPath(); x.moveTo(0, i * 64); x.lineTo(256, i * 64); x.stroke()
+    x.beginPath()
+    x.moveTo(i * 64, 0)
+    x.lineTo(i * 64, 256)
+    x.stroke()
+    x.beginPath()
+    x.moveTo(0, i * 64)
+    x.lineTo(256, i * 64)
+    x.stroke()
   }
   const t = new THREE.CanvasTexture(c)
   t.colorSpace = THREE.SRGBColorSpace
@@ -217,7 +296,11 @@ export function construireVille(scene, { ajoutes = [] } = {}) {
   scene.add(plan(320, 320, '#a6cf84', 0))
   scene.add(plan(2 * BORD_VILLE, 2 * BORD_VILLE, C.route, 0.004))
   scene.add(a(boite(2 * P0, 0.16, 2 * P0, 0.08, C.bordure), 0, 0.08, 0))
-  const dalles = maille(new THREE.PlaneGeometry(2 * P0 - 0.2, 2 * P0 - 0.2), new THREE.MeshStandardMaterial({ map: dallage(), roughness: 0.9 }), { ombre: false })
+  const dalles = maille(
+    new THREE.PlaneGeometry(2 * P0 - 0.2, 2 * P0 - 0.2),
+    new THREE.MeshStandardMaterial({ map: dallage(), roughness: 0.9 }),
+    { ombre: false },
+  )
   dalles.rotation.x = -Math.PI / 2
   dalles.position.y = 0.165
   scene.add(dalles)
@@ -244,8 +327,20 @@ export function construireVille(scene, { ajoutes = [] } = {}) {
   const n = Math.round((2 * verge) / 4.6)
   for (let i = 0; i <= n; i++) {
     const t = -verge + (2 * verge * i) / n
-    const cotes = i === 0 || i === n ? [[t, -verge], [t, verge]] : [[t, -verge], [t, verge], [-verge, t], [verge, t]]
-    for (const [x, z] of cotes) scene.add(a(arbre(0, 0, 1.05 + hasard() * 0.2, Math.floor(hasard() * 3)), x, 0, z))
+    const cotes =
+      i === 0 || i === n
+        ? [
+            [t, -verge],
+            [t, verge],
+          ]
+        : [
+            [t, -verge],
+            [t, verge],
+            [-verge, t],
+            [verge, t],
+          ]
+    for (const [x, z] of cotes)
+      scene.add(a(arbre(0, 0, 1.05 + hasard() * 0.2, Math.floor(hasard() * 3)), x, 0, z))
   }
   for (let i = 0; i < 70; i++) {
     const angle = hasard() * Math.PI * 2
@@ -258,10 +353,22 @@ export function construireVille(scene, { ajoutes = [] } = {}) {
 
   // The square.
   scene.add(fontaine(0, 0))
-  for (const [x, z] of [[-2.5, -2.5], [2.5, -2.5], [-2.5, 2.5], [2.5, 2.5]]) scene.add(a(arbre(0, 0, 0.95, Math.abs(x + z) % 3), x, 0.17, z))
+  for (const [x, z] of [
+    [-2.5, -2.5],
+    [2.5, -2.5],
+    [-2.5, 2.5],
+    [2.5, 2.5],
+  ])
+    scene.add(a(arbre(0, 0, 0.95, Math.abs(x + z) % 3), x, 0.17, z))
   scene.add(banc(-2.65, 0, Math.PI / 2))
   scene.add(banc(0, -2.7, 0))
-  for (const [x, z] of [[-3.1, -3.1], [3.1, -3.1], [-3.1, 3.1], [3.1, 3.1]]) scene.add(a(lampadaire(0, 0), x, 0.17, z))
+  for (const [x, z] of [
+    [-3.1, -3.1],
+    [3.1, -3.1],
+    [-3.1, 3.1],
+    [3.1, 3.1],
+  ])
+    scene.add(a(lampadaire(0, 0), x, 0.17, z))
 
   const position = (cle) => [centre(LIEUX[cle].bloc[0]), centre(LIEUX[cle].bloc[1])]
   const poser = (cle, objet, { dx = 0, dz = 0, rot = 0, echelle = 1 } = {}) => {
@@ -304,7 +411,14 @@ export function construireVille(scene, { ajoutes = [] } = {}) {
   const [px, pz] = position('parc')
   scene.add(a(boite(B - 0.4, 0.06, B - 0.4, 0.3, C.herbe), px, 0.2, pz))
   scene.add(a(boite(0.9, 0.07, B - 0.4, 0.05, C.dalle), px - 1.4, 0.205, pz))
-  for (const [x, z] of [[-2.2, -2.1], [2.0, -2.0], [-2.1, 2.2], [2.1, 2.0], [1.9, 0.1]]) scene.add(a(arbre(0, 0, 0.95 + hasard() * 0.25, Math.floor(hasard() * 3)), px + x, 0.2, pz + z))
+  for (const [x, z] of [
+    [-2.2, -2.1],
+    [2.0, -2.0],
+    [-2.1, 2.2],
+    [2.1, 2.0],
+    [1.9, 0.1],
+  ])
+    scene.add(a(arbre(0, 0, 0.95 + hasard() * 0.25, Math.floor(hasard() * 3)), px + x, 0.2, pz + z))
   const k = kiosque()
   k.scale.setScalar(0.8)
   a(k, px + 0.4, 0.2, pz - 0.6)
@@ -322,10 +436,23 @@ export function construireVille(scene, { ajoutes = [] } = {}) {
   // Street life.
   scene.add(jardiniere(-B1 - 0.5, -2.6, 1.2))
   scene.add(jardiniere(-B1 - 0.5, 2.6, 1.2))
-  for (const [x, z] of [[-B1 - 0.6, -B1 - 0.8], [-3.0, B1 + 0.7], [3.0, B1 + 0.7], [B1 + 5.2, 2.6], [-3.0, -B1 - 0.6]]) {
+  for (const [x, z] of [
+    [-B1 - 0.6, -B1 - 0.8],
+    [-3.0, B1 + 0.7],
+    [3.0, B1 + 0.7],
+    [B1 + 5.2, 2.6],
+    [-3.0, -B1 - 0.6],
+  ]) {
     scene.add(a(arbre(0, 0, 0.85 + hasard() * 0.2, Math.floor(hasard() * 3)), x, 0.17, z))
   }
-  for (const [x, z] of [[-3.6, -B1 - 0.3], [3.6, -B1 - 0.3], [B1 + 0.3, -3.6], [B1 + 0.3, 3.6], [-B1 - 0.3, 3.6]]) scene.add(a(lampadaire(0, 0), x, 0.17, z))
+  for (const [x, z] of [
+    [-3.6, -B1 - 0.3],
+    [3.6, -B1 - 0.3],
+    [B1 + 0.3, -3.6],
+    [B1 + 0.3, 3.6],
+    [-B1 - 0.3, 3.6],
+  ])
+    scene.add(a(lampadaire(0, 0), x, 0.17, z))
   scene.add(velo(B1 + 0.9, 2.55, 0.1, C.orange))
   scene.add(velo(B1 + 1.5, 2.55, 0.1, C.bleu))
   scene.add(voiture(-ANNEAUX[0] + 0.55, -CB[1] - 1.5, Math.PI / 2, '#e8705a'))
@@ -345,7 +472,10 @@ export function construireVille(scene, { ajoutes = [] } = {}) {
   // place when the neighbourhood is drawn, and the seeded draws stay the same either way.
   const calmes = new Map()
   for (const [bx, bz] of libres) {
-    const cx = centre(bx), cz = centre(bz), lx = taille(bx), lz = taille(bz)
+    const cx = centre(bx),
+      cz = centre(bz),
+      lx = taille(bx),
+      lz = taille(bz)
     if (anneauExterieur([bx, bz])) {
       const calme = quartierCalme(cx, cz, lx, lz)
       scene.add(calme)
@@ -354,7 +484,15 @@ export function construireVille(scene, { ajoutes = [] } = {}) {
     }
     if (hasard() < 0.18) {
       scene.add(a(boite(lx - 0.4, 0.06, lz - 0.4, 0.3, C.herbe), cx, 0.2, cz))
-      for (let i = 0; i < 4; i++) scene.add(a(arbre(0, 0, 0.9 + hasard() * 0.3, Math.floor(hasard() * 3)), cx - lx / 3 + hasard() * (lx * 2 / 3), 0.2, cz - lz / 3 + hasard() * (lz * 2 / 3)))
+      for (let i = 0; i < 4; i++)
+        scene.add(
+          a(
+            arbre(0, 0, 0.9 + hasard() * 0.3, Math.floor(hasard() * 3)),
+            cx - lx / 3 + hasard() * ((lx * 2) / 3),
+            0.2,
+            cz - lz / 3 + hasard() * ((lz * 2) / 3),
+          ),
+        )
       continue
     }
     const nx = Math.max(1, Math.round(lx / 5))
@@ -382,14 +520,20 @@ export function construireVille(scene, { ajoutes = [] } = {}) {
   const lieux = {}
   const tous = [
     ...Object.entries(LIEUX).map(([cle, l]) => [cle, l]),
-    ...ajoutes.map((l) => [l.cle, { bloc: l.bloc, face: 'z', y: 1.5 + l.reglages.etages * 1.1 + 1.6 }]),
+    ...ajoutes.map((l) => [
+      l.cle,
+      { bloc: l.bloc, face: 'z', y: 1.5 + l.reglages.etages * 1.1 + 1.6 },
+    ]),
   ]
   for (const [cle, l] of tous) {
     const x = centre(l.bloc[0])
     const z = centre(l.bloc[1])
     const { porte, rue } = acces(l.bloc, l.face)
     const demi = Math.min(taille(l.bloc[0]), taille(l.bloc[1])) / 2
-    const boiteTap = new THREE.Box3(new THREE.Vector3(x - demi, 0, z - demi), new THREE.Vector3(x + demi, l.y, z + demi))
+    const boiteTap = new THREE.Box3(
+      new THREE.Vector3(x - demi, 0, z - demi),
+      new THREE.Vector3(x + demi, l.y, z + demi),
+    )
     lieux[cle] = { x, z, y: l.y, porte, rue, boite: boiteTap }
   }
   return { lieux, calmes }
@@ -398,7 +542,14 @@ export function construireVille(scene, { ajoutes = [] } = {}) {
 /** The map's orthographic camera, looking down at 48° from the south-east. */
 export function cameraCarte(l, h, { cx = -0.9, cz = -0.9, largeur = 18.5, elevation = 48 } = {}) {
   const hauteur = (largeur * h) / l
-  const cam = new THREE.OrthographicCamera(-largeur / 2, largeur / 2, hauteur / 2, -hauteur / 2, 0.1, 500)
+  const cam = new THREE.OrthographicCamera(
+    -largeur / 2,
+    largeur / 2,
+    hauteur / 2,
+    -hauteur / 2,
+    0.1,
+    500,
+  )
   orienterCamera(cam, cx, cz, elevation)
   return cam
 }
@@ -406,7 +557,11 @@ export function cameraCarte(l, h, { cx = -0.9, cz = -0.9, largeur = 18.5, elevat
 export function orienterCamera(cam, cx, cz, elevation = 48) {
   const el = THREE.MathUtils.degToRad(elevation)
   const az = THREE.MathUtils.degToRad(45)
-  cam.position.set(cx + 120 * Math.cos(el) * Math.sin(az), 120 * Math.sin(el), cz + 120 * Math.cos(el) * Math.cos(az))
+  cam.position.set(
+    cx + 120 * Math.cos(el) * Math.sin(az),
+    120 * Math.sin(el),
+    cz + 120 * Math.cos(el) * Math.cos(az),
+  )
   cam.lookAt(cx, 0, cz)
   cam.updateMatrixWorld()
 }

@@ -61,8 +61,8 @@ const LARGEUR_QUARTIER = 18.5
 const LARGEUR_VILLE = 48
 const LARGEUR_MIN = 12
 /**
- * How far the view's centre goes: the outer boulevard and a strip of fields come into view, and a
- * player's house on the outer ring can sit in the middle of the band the host leaves free.
+ * How far the middle of the band the host leaves free goes: the outer boulevard and a strip of
+ * fields come into view, and a player's house on the outer ring can sit in that middle.
  */
 const LIMITE = BORD_VILLE + 1.5
 const ELEVATION = 48
@@ -468,6 +468,7 @@ export class CarteVivante {
       window.innerHeight,
       echelle,
       this.largeur > LARGEUR_DETAILS,
+      this.destination ?? this.position,
     )
   }
 
@@ -577,12 +578,21 @@ export class CarteVivante {
     rendu.shadowMap.needsUpdate = true
   }
 
-  /** The point the camera aims at so `p` sits in the middle of the band the host leaves free. */
-  private viseeSur(p: Point, largeur = this.largeur): THREE.Vector3 {
+  /**
+   * How far, on the ground and along each axis, the point the camera aims at stands from the
+   * point in the middle of the band the host leaves free (the sheet covers the bottom).
+   */
+  private decalageBande(largeur = this.largeur): number {
     const hauteurVue = (largeur * window.innerHeight) / window.innerWidth
     const milieuLibre = (this.marges.haut + (1 - this.marges.bas)) / 2
     const k = (hauteurVue * (0.5 - milieuLibre)) / Math.sin(THREE.MathUtils.degToRad(ELEVATION))
-    return new THREE.Vector3(p.x + k * Math.SQRT1_2, 0, p.z + k * Math.SQRT1_2)
+    return k * Math.SQRT1_2
+  }
+
+  /** The point the camera aims at so `p` sits in the middle of the band the host leaves free. */
+  private viseeSur(p: Point, largeur = this.largeur): THREE.Vector3 {
+    const d = this.decalageBande(largeur)
+    return new THREE.Vector3(p.x + d, 0, p.z + d)
   }
 
   private centrerSur(p: Point, immediat: boolean): void {
@@ -593,8 +603,12 @@ export class CarteVivante {
 
   private appliquerCamera(): void {
     if (!this.camera) return
-    this.centre.x = THREE.MathUtils.clamp(this.centre.x, -LIMITE, LIMITE)
-    this.centre.z = THREE.MathUtils.clamp(this.centre.z, -LIMITE, LIMITE)
+    // The limit holds what the person sees, the middle of the free band, not the point the camera
+    // aims at: with a tall sheet open the two stand far apart, and a limit on the aim kept a house
+    // of the outer ring under the sheet that was talking about it (2026-11-27).
+    const d = this.decalageBande()
+    this.centre.x = THREE.MathUtils.clamp(this.centre.x, -LIMITE + d, LIMITE + d)
+    this.centre.z = THREE.MathUtils.clamp(this.centre.z, -LIMITE + d, LIMITE + d)
     const l = window.innerWidth
     const h = window.innerHeight
     const hauteur = (this.largeur * h) / l

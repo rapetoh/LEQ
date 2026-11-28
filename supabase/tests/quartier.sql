@@ -1,5 +1,6 @@
--- pgTAP tests for migration 20261127100000_le_quartier: the other players of La Ville. Who is
--- listed and who never is, the address, a duel from a house end to end, blocks, reports.
+-- pgTAP tests for migrations 20261127100000_le_quartier and 20261127110000_quartier_ouvert_aux_invites:
+-- the other players of La Ville. Who is listed and who never is, the address, a duel from a house
+-- end to end, blocks, reports, and a guest (an anonymous session that plays) among them.
 -- One rolled-back transaction. Runs on the hosted project (executer-distant.mjs) and without
 -- Docker (rejouer-pglite.mjs). Real players may exist next to the fixtures: every assertion is
 -- about the fixtures' own ids.
@@ -53,7 +54,7 @@ create function tests_leq.duel_vu(p_id uuid) returns jsonb language sql as $$
 grant usage on schema tests_leq to authenticated;
 grant execute on function tests_leq.voisins(), tests_leq.voisin(uuid), tests_leq.duel_vu(uuid) to authenticated;
 
--- A shows her name, B hides his, C will hide his house, D is suspended, E is anonymous, F only
+-- A shows her name, B hides his, C will hide his house, D is suspended, E plays as a guest, F only
 -- ever left a scene, G has no character, M is an admin.
 select tests_leq.creer_utilisateur('a0000000-0000-4000-8000-00000000000a', 'a@quartier.leq', false);
 select tests_leq.creer_utilisateur('b0000000-0000-4000-8000-00000000000b', 'b@quartier.leq', false);
@@ -138,7 +139,7 @@ select ok((select b from ctx) in (select tests_leq.voisins()), 'B lives in A''s 
 select ok((select c from ctx) in (select tests_leq.voisins()), 'a lost scene is a finished play: C lives there too');
 select ok((select a from ctx) not in (select tests_leq.voisins()), 'never the caller');
 select ok((select d from ctx) not in (select tests_leq.voisins()), 'never a suspended player');
-select ok((select e from ctx) not in (select tests_leq.voisins()), 'never an anonymous account');
+select ok((select e from ctx) in (select tests_leq.voisins()), 'a guest who plays lives there too');
 select ok((select f from ctx) not in (select tests_leq.voisins()), 'never someone with no finished play');
 select ok((select g from ctx) not in (select tests_leq.voisins()), 'never someone with no character');
 select is(tests_leq.voisin((select b from ctx)) ->> 'prenom', null, 'B hides his first name: his house shows the address');
@@ -161,9 +162,9 @@ select tests_leq.connecter((select b from ctx), false, 'utilisateur');
 select is(tests_leq.voisin((select a from ctx)) ->> 'prenom', 'Alice', 'A shows her first name: her house says it');
 reset role; select tests_leq.deconnecter();
 
--- Callers who see nobody ----------------------------------------------------------------------------
+-- A guest sees the city, a suspended caller sees nobody ----------------------------------------------------------------------------
 select tests_leq.connecter((select e from ctx), true, 'utilisateur');
-select is(public.voisins_ville(), '[]'::jsonb, 'an anonymous caller sees nobody');
+select ok((select a from ctx) in (select tests_leq.voisins()), 'a guest sees the houses of the city');
 reset role; select tests_leq.deconnecter();
 select tests_leq.connecter((select d from ctx), false, 'utilisateur');
 select is(public.voisins_ville(), '[]'::jsonb, 'a suspended caller sees nobody');
@@ -215,7 +216,7 @@ reset role; select tests_leq.deconnecter();
 -- defier_joueur refuses ---------------------------------------------------------------------------------
 select tests_leq.connecter((select e from ctx), true, 'utilisateur');
 select throws_ok($$ select public.defier_joueur((select a from ctx), 'Un sujet') $$, '42501', 'compte_requis',
-  'an anonymous account challenges nobody');
+  'a guest needs an account to challenge, as in the Arena');
 reset role; select tests_leq.deconnecter();
 select tests_leq.connecter((select d from ctx), false, 'utilisateur');
 select throws_ok($$ select public.defier_joueur((select a from ctx), 'Un sujet') $$, '42501', 'compte_suspendu',
@@ -226,7 +227,6 @@ select throws_ok($$ select public.defier_joueur((select b from ctx), '   ') $$, 
 select throws_ok($$ select public.defier_joueur((select a from ctx), 'Un sujet') $$, '42501', 'duel_sur_soi', 'nobody challenges themselves');
 select throws_ok($$ select public.defier_joueur((select d from ctx), 'Un sujet') $$, 'P0002', 'joueur_introuvable', 'nor a suspended player');
 select throws_ok($$ select public.defier_joueur((select f from ctx), 'Un sujet') $$, 'P0002', 'joueur_introuvable', 'nor someone with no finished play');
-select throws_ok($$ select public.defier_joueur((select e from ctx), 'Un sujet') $$, 'P0002', 'joueur_introuvable', 'nor an anonymous account');
 reset role; select tests_leq.deconnecter();
 update public.drapeaux set actif = false where cle = 'duels';
 select tests_leq.connecter((select a from ctx), false, 'utilisateur');
@@ -347,7 +347,7 @@ select throws_ok($$ insert into public.signalements (auteur_id, cible_id, motif)
   '42501', null, 'a report is written through signaler_joueur only');
 reset role; select tests_leq.deconnecter();
 select tests_leq.connecter((select e from ctx), true, 'utilisateur');
-select throws_ok($$ select public.signaler_joueur((select a from ctx), 'autre') $$, '42501', 'compte_requis', 'an anonymous account reports nobody');
+select lives_ok($$ select public.signaler_joueur((select a from ctx), 'harcelement') $$, 'a guest reports, with no account');
 reset role; select tests_leq.deconnecter();
 select tests_leq.connecter('80000000-0000-4000-8000-000000000008', false, 'admin');
 select is((select detail from public.signalements where cible_id = (select b from ctx)), 'Son prénom insulte quelqu''un.',
@@ -359,6 +359,34 @@ select isnt((select traite_le from public.signalements where cible_id = (select 
 reset role; select tests_leq.deconnecter();
 select tests_leq.connecter((select a from ctx), false, 'utilisateur');
 select lives_ok($$ select public.signaler_joueur((select b from ctx), 'harcelement') $$, 'once closed, A may report B again');
+reset role; select tests_leq.deconnecter();
+
+-- A guest challenged from a house ----------------------------------------------------------------------------
+delete from public.jobs where type = 'notifier_duel';
+select tests_leq.connecter((select a from ctx), false, 'utilisateur');
+create temp table duel_e as select * from public.defier_joueur((select e from ctx), 'Faut-il tout dire ?');
+grant select on duel_e to authenticated;
+select is((select invite_id from duel_e), (select e from ctx), 'A challenges the guest from the house');
+reset role; select tests_leq.deconnecter();
+select is((select count(*) from public.jobs where type = 'notifier_duel' and charge ->> 'evenement' = 'defie'
+            and (charge ->> 'duel_id')::uuid = (select id from duel_e)), 1::bigint, 'the guest is told');
+select tests_leq.connecter((select e from ctx), true, 'utilisateur');
+select is(tests_leq.duel_vu((select id from duel_e)) ->> 'role', 'invite', 'the guest finds the duel in the app');
+select lives_ok($$ insert into public.tentatives (id, utilisateur_id, type, duel_id, enregistre_le, fuseau_horaire, decalage_minutes, statut)
+                   values ('eeeeeeee-0000-4000-8000-000000000001', (select e from ctx), 'duel', (select id from duel_e),
+                           now(), 'Europe/Paris', 60, 'envoyee') $$,
+  'and records an answer');
+reset role; select tests_leq.deconnecter();
+select tests_leq.analyser('eeeeeeee-0000-4000-8000-000000000001', 18);
+select tests_leq.connecter((select e from ctx), true, 'utilisateur');
+select lives_ok($$ select public.publier_prise('eeeeeeee-0000-4000-8000-000000000001') $$, 'and sends it');
+select is((tests_leq.duel_vu((select id from duel_e)) -> 'moi' ->> 'a_parle')::boolean, true, 'the guest''s side has spoken');
+select lives_ok($$ select public.bloquer_joueur((select a from ctx)) $$, 'a guest blocks, with no account');
+select is(tests_leq.duel_vu((select id from duel_e)) ->> 'statut', 'expire', 'which ends the duel between them');
+select ok((select a from ctx) not in (select tests_leq.voisins()), 'and A leaves the guest''s city');
+select is(jsonb_array_length(public.mes_blocages()), 1, 'the guest reads the block in Réglages');
+select lives_ok($$ select public.debloquer_joueur((select a from ctx)) $$, 'and lifts it');
+select ok((select a from ctx) in (select tests_leq.voisins()), 'A is back');
 reset role; select tests_leq.deconnecter();
 
 -- An account that goes ------------------------------------------------------------------------------------

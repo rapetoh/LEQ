@@ -46,17 +46,36 @@ describe('les lots du quartier', () => {
     expect(new Set(lots.map((l) => l.bloc.join(','))).size).toBe(12)
   })
 
-  it('commence par le bloc le plus proche de chez toi, puis s’éloigne', () => {
-    expect(lots[0]!.bloc).toEqual([4, 0])
-    const distances = lots
-      .filter((_, i) => i % 2 === 0)
-      .map((l) => loin({ x: centre(l.bloc[0]), z: centre(l.bloc[1]) }))
-    for (let i = 1; i < distances.length; i++)
-      expect(distances[i]!).toBeGreaterThanOrEqual(distances[i - 1]!)
-    // Every block left out is at least as far as the last one taken.
-    const pris = new Set(lots.map((l) => l.bloc.join(',')))
-    for (const [bx, bz] of anneau.filter((b) => !pris.has(b.join(','))))
-      expect(loin({ x: centre(bx), z: centre(bz) })).toBeGreaterThanOrEqual(distances.at(-1)!)
+  it('commence par ce que « Toute la ville » montre, le plus près de chez toi d’abord', () => {
+    // A block's middle on the screen: across (left to right) and along (top to bottom).
+    const ecran = ([bx, bz]: [number, number]) => {
+      const x = centre(bx)
+      const z = centre(bz)
+      return { travers: Math.abs(x - z) * Math.SQRT1_2, long: Math.abs(x + z) * Math.SQRT1_2 }
+    }
+    const dehors = (b: [number, number]) => {
+      const { travers, long } = ecran(b)
+      return Math.round((10 * Math.max(0, travers - 18) + Math.max(0, long - 36)) * 10) / 10
+    }
+    const blocsPris = lots.filter((_, i) => i % 2 === 0).map((l) => l.bloc as [number, number])
+    expect(blocsPris[0]).toEqual([4, 1])
+    // The first eight blocks show on every phone; none of the 24 lots runs off a side.
+    for (const b of blocsPris.slice(0, 8)) expect(dehors(b)).toBe(0)
+    for (const b of blocsPris) expect(ecran(b).travers).toBeLessThanOrEqual(18)
+    // Out of view only as far as needed, and at the same distance from it, nearest home first.
+    for (let i = 1; i < blocsPris.length; i++) {
+      const avant = blocsPris[i - 1]!
+      const ici = blocsPris[i]!
+      expect(dehors(ici)).toBeGreaterThanOrEqual(dehors(avant))
+      if (dehors(ici) === dehors(avant))
+        expect(loin({ x: centre(ici[0]), z: centre(ici[1]) })).toBeGreaterThanOrEqual(
+          loin({ x: centre(avant[0]), z: centre(avant[1]) }),
+        )
+    }
+    // Every block left out stands at least as far outside the view as the last one taken.
+    const pris = new Set(blocsPris.map((b) => b.join(',')))
+    for (const b of anneau.filter((b) => !pris.has(b.join(','))))
+      expect(dehors(b)).toBeGreaterThanOrEqual(dehors(blocsPris.at(-1)!))
   })
 
   it('dans un bloc, le lot le plus proche de chez toi passe en premier', () => {
@@ -65,10 +84,10 @@ describe('les lots du quartier', () => {
   })
 
   it('saute les blocs pris par un lieu ajouté', () => {
-    const ajoutes = [{ bloc: [4, 0] }, { bloc: [4, 1] }]
+    const ajoutes = [{ bloc: [4, 1] }, { bloc: [4, 2] }]
     const restants = lotsDuQuartier(ajoutes as never) as Lot[]
     expect(restants).toHaveLength(MAX_VOISINS)
-    expect(restants.some((l) => ['4,0', '4,1'].includes(l.bloc.join(',')))).toBe(false)
+    expect(restants.some((l) => ['4,1', '4,2'].includes(l.bloc.join(',')))).toBe(false)
     // The order of the others is unchanged: the first is the third block of the full list.
     expect(restants[0]!.bloc).toEqual(lots[4]!.bloc)
   })

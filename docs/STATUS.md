@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-11-27, Le quartier built and merged (sections « Le quartier … »), its migration `20261127100000_le_quartier` not yet on the hosted project (the push waits for Roch's go: it changes the production database), then the server deploy and build 63; three fixes for build 63 (« Un seul jeu d'onglets… »), build 62 on TestFlight. Update this file in the same commit as any change of state.
+Last updated: 2026-11-27, Le quartier live: both migrations on the hosted project, the server and the admin deployed, the app walked on the simulator against production (section « Le quartier en ligne »); build 63 next. Build 62 on TestFlight. Update this file in the same commit as any change of state.
 
 How to read it: one line per phase, then the checklist of the phase in progress, then what has actually been verified on a machine versus what has only been written, then what is blocked and by whom, then the next actions in order.
 
@@ -2380,6 +2380,37 @@ Rien n'est encore sur un téléphone ni sur Fly.
 - **Vérifié** : tests mobiles (service, fiche, nouveau duel, écran du duel), tests de l'espace
   (modèle et page), `npm run check`. Non vérifié : les écrans sur le simulateur contre la base
   hébergée, après la migration.
+
+## Le quartier en ligne (2026-11-27)
+
+Les migrations `20261127100000_le_quartier` et `20261127110000_quartier_ouvert_aux_invites` sont
+sur le projet hébergé ; `quartier.sql` y passe 133 sur 133 (dans une transaction annulée). Le
+serveur et l'espace sont déployés (`/admin/signalements` répond et se lit après connexion ; « Le
+quartier » est « En ligne » sous La Ville).
+
+Ce que la marche sur le simulateur contre la base hébergée a trouvé, et ce qui part avec :
+
+- **Les invités étaient exclus.** Le compte du simulateur est un invité (la session anonyme du
+  premier lancement, gardée par « Plus tard ») et joue toute la ville ; le quartier lui renvoyait
+  une liste vide et sa maison n'était chez personne. La règle supposait qu'un invité ne joue pas
+  la ville, ce qui est faux. Désormais un invité qui joue a sa maison, voit celles des autres, est
+  défié et répond, bloque et signale ; lancer un duel demande un compte, comme dans l'Arène, et
+  « Défier » le dit (« Avec un compte ») avant d'être touché.
+- **La maison restait sous sa fiche.** La limite de la caméra portait sur le point visé ; avec la
+  fiche ouverte, il s'écarte beaucoup de ce que la personne voit. La limite porte maintenant sur le
+  milieu de la bande libre : la maison s'affiche au-dessus de sa fiche.
+- **Les premières maisons sortaient de « Toute la ville ».** Les lots allaient du plus proche de
+  chez toi ; les deux premiers tombaient au bord droit de l'écran. Les lots que « Toute la ville »
+  montre sur tout téléphone passent d'abord (seize), puis ceux qu'un grand téléphone montre (huit).
+- **On ne savait pas quelle maison la fiche montrait.** De loin, les maisons perdent leur nom ;
+  celle où va ou se tient le personnage le garde.
+
+Vérifié sur le simulateur (compte invité, base hébergée) : les deux maisons dans « Toute la
+ville », un toucher, la marche, la fiche (prénom, adresse, scènes gagnées, compétences, victoires,
+« Défier » avec « Avec un compte »), bloquer (la maison part, Réglages la liste, « Débloquer » la
+ramène), signaler avec une raison libre (« Ton signalement est envoyé », la ligne écrite en base,
+puis effacée). Non vérifié au doigt : un duel lancé depuis une maison par un compte, couvert par
+`quartier.sql` de bout en bout.
 
 ## Next
 

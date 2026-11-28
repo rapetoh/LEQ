@@ -165,7 +165,8 @@ export class Reperes {
 
   /**
    * Follows the camera: each marker over its building, hidden when off screen. `loin`: the whole
-   * town is on screen, the houses' markers lose their names.
+   * town is on screen, the houses' markers lose their names, but for `visite`, the house the
+   * person's character walks to or stands at: its sheet is open, and the map says whose it is.
    */
   placer(
     camera: THREE.Camera,
@@ -173,24 +174,26 @@ export class Reperes {
     hauteur: number,
     echelle: number,
     loin = false,
+    visite: string | null = null,
   ): void {
     for (const [cle, el] of this.elements) {
       // A place this page does not build yet (published before the next app build): no marker.
       this.suivre(el, this.ancres.get(cle), camera, largeur, hauteur, echelle, POINTE.centre)
     }
-    for (const v of this.voisins.values()) {
+    for (const [cle, v] of this.voisins) {
       const { el, etiquette, ancre } = v
-      if (el.classList.contains('loin') !== loin) {
-        el.classList.toggle('loin', loin)
+      const petit = loin && cle !== visite
+      if (el.classList.contains('loin') !== petit) {
+        el.classList.toggle('loin', petit)
         v.largeur = 0
       }
       const gauche = el.classList.contains('gauche')
-      const pointe = loin ? POINTE.centre : gauche ? POINTE.gauche : POINTE.droite
+      const pointe = petit ? POINTE.centre : gauche ? POINTE.gauche : POINTE.droite
       const x = this.suivre(el, ancre, camera, largeur, hauteur, echelle, pointe)
       // A name that would run off a side of the screen slides back in, as long as it still covers
       // its tip, which stays over the player.
       let decale = 0
-      if (x !== null && !loin) {
+      if (x !== null && !petit) {
         if (v.largeur === 0) v.largeur = el.offsetWidth
         const w = v.largeur * echelle
         const gaucheNom = gauche ? x + 16 * echelle - w : x - 16 * echelle

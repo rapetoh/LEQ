@@ -16,12 +16,14 @@ import {
   type LayoutChangeEvent,
 } from 'react-native'
 
+import { PorteCompte } from '@/components/PorteCompte'
 import { Bouton } from '@/components/ui/Bouton'
 import { Icone } from '@/components/ui/Icone'
 import { CarteCompetences } from '@/components/ville/CarteCompetences'
 import { BoutonCoin, FeuilleVille } from '@/components/ville/FeuilleVille'
 import { EnteteFiche, stylesFiche, titreDe } from '@/components/ville/FicheLieu'
 import { t, tNombre } from '@/i18n/fr'
+import { useEstAnonyme, versCompte } from '@/services/compte'
 import type { MaVille } from '@/services/ville/donnees'
 import { nomNiveau } from '@/services/ville/niveaux'
 import {
@@ -56,6 +58,9 @@ export function FicheVoisin({
   const theme = useTheme()
   const router = useRouter()
   const client = useQueryClient()
+  // A guest is challenged and answers like anyone, but opening a duel needs an account, as in
+  // the Arena: the button says so before it is tapped and leads to the account screen.
+  const anonyme = useEstAnonyme()
   const [enCours, setEnCours] = useState<'bloquer' | 'signaler' | null>(null)
   const [message, setMessage] = useState<Message | null>(null)
   const [signale, setSignale] = useState(false)
@@ -243,16 +248,23 @@ export function FicheVoisin({
             onPress={() => router.push(`/duel/${voisin.duel_en_cours}`)}
           />
         ) : duels ? (
-          <Bouton
-            libelle={t('ville.quartier.defier')}
-            desactive={enCours !== null}
-            onPress={() =>
-              router.push({
-                pathname: '/duel/nouveau',
-                params: { adversaire: voisin.id, nom: libelle },
-              })
-            }
-          />
+          <View style={styles.defier}>
+            <Bouton
+              libelle={t('ville.quartier.defier')}
+              desactive={enCours !== null}
+              onPress={() =>
+                router.push(
+                  anonyme
+                    ? versCompte('duel')
+                    : {
+                        pathname: '/duel/nouveau',
+                        params: { adversaire: voisin.id, nom: libelle },
+                      },
+                )
+              }
+            />
+            {anonyme ? <PorteCompte raison="duel" /> : null}
+          </View>
         ) : null}
       </View>
     </FeuilleVille>
@@ -361,4 +373,5 @@ const styles = StyleSheet.create({
   recenteCorps: { flex: 1, gap: 1 },
   recenteTitre: { fontFamily: polices.bold, fontSize: 15, lineHeight: 20 },
   message: { textAlign: 'center' },
+  defier: { gap: espaces.xs },
 })

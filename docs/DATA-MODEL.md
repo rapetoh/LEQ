@@ -638,10 +638,13 @@ The games section rebuilt as a city (docs/VILLE.md). Places, characters, activit
 - Every version of an `ecouter_ton` round may carry `registre` (`vif`, `pose`, `plat`, `REGISTRES_TON`): the shape its spoken take is measured against. The 258 provisional versions got one in `20261124120000_ton_juste_registres`.
 - `supabase/contenu/ville/*.json` is the source of the provisional content (83 characters, 13 places, 45 activities, 214 scenarios); `generer.mjs` validates it (schemas, decor places, writing rules) and writes the content migration, which inserts only absent rows, so a row Rebecca edits is never overwritten.
 
-## Le quartier (migration `20261127100000_le_quartier`)
+## Le quartier (migrations `20261127100000_le_quartier`, `20261127110000_quartier_ouvert_aux_invites`)
 
 The other players in La Ville (docs/VILLE.md, « Le quartier »). Shown only with the flags `ville`
-and `quartier` on. Tested by `supabase/tests/quartier.sql` (pgTAP, also runs on PGlite).
+and `quartier` on. Tested by `supabase/tests/quartier.sql` (pgTAP, also runs on PGlite). A guest
+(an anonymous session) counts like everyone in `voisins_de()`, `voisins_ville()`,
+`bloquer_joueur()`, `debloquer_joueur()` and `signaler_joueur()` since the second migration; only
+`defier_joueur()` asks for an account (`compte_requis`, through `exiger_createur_duel()`).
 
 ### profils, added columns
 
@@ -671,7 +674,7 @@ and `quartier` on. Tested by `supabase/tests/quartier.sql` (pgTAP, also runs on 
 - `bloqueur_id fk profils on delete cascade`, `bloque_id fk profils on delete cascade`,
   `cree_le`; primary key `(bloqueur_id, bloque_id)`; check `bloqueur_id <> bloque_id`.
 - RLS: the blocker reads and deletes their own rows; writes through `bloquer_joueur(p_joueur)` and
-  `debloquer_joueur(p_joueur)` (security definer, authenticated, not anonymous, not suspended).
+  `debloquer_joueur(p_joueur)` (security definer, authenticated, guests included, not suspended).
   The person blocked never reads that they were.
 
 ### signalements
@@ -682,7 +685,7 @@ and `quartier` on. Tested by `supabase/tests/quartier.sql` (pgTAP, also runs on 
   `traite_par fk profils on delete set null`, `traite_le`, `cree_le`. One open report per author
   and target (partial unique index `signalements_un_ouvert_idx`).
 - RLS: admin reads and updates; the author writes only through `signaler_joueur(p_joueur, p_motif,
-p_detail)` (security definer, authenticated, not anonymous, not suspended, never oneself) and
+p_detail)` (security definer, authenticated, guests included, not suspended, never oneself) and
   never reads a report back. The trigger `signalements_tracer` writes `traite_par` (the admin
   making the change) and `traite_le` when `statut` becomes `traite`, whatever the update sent, and
   clears both when a report is reopened. The admin's page embeds the two profiles through
@@ -704,9 +707,9 @@ duel_en_cours uuid | null}]`. `prenom` is null unless the player has `publier_so
   distinct scenes won, a private one included; `competences` are those of `ma_ville()`
   (`competences_de`); `recentes` take the latest win of each distinct scene, live and public only,
   so a private scene (« Ton vrai rendez-vous ») never shows its title. Empty when `ville` or
-  `quartier` is off, for an anonymous caller, and for a suspended one. A player is listed when they
+  `quartier` is off, and for a suspended caller. A player is listed when they
   have a character, an address, `visible_en_ville`, at least one play that is not `interrompue`,
-  no suspension, no deletion requested, a real account (`auth.users.is_anonymous` false), and no
+  no suspension, no deletion requested (a guest counts like everyone), and no
   row of `blocages` between them and the caller either way; never the caller. Order: an open duel
   with the caller first, then the most recent play, then the address.
 - `defier_joueur(p_joueur uuid, p_sujet text) returns duels`: the checks of `creer_duel`
