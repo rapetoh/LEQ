@@ -1696,6 +1696,8 @@ export const fr = {
       signalerErreur: "Ton signalement n'a pas pu partir. Vérifie ta connexion, puis réessaie.",
       bloquerTitre: 'Bloquer {{nom}} ?',
       bloquerCorps: 'Vous ne vous verrez plus dans la ville et ne pourrez plus vous défier.',
+      bloquerCorpsDuel:
+        "Vous ne vous verrez plus dans la ville et ne pourrez plus vous défier. Le duel en cours entre vous s'arrête.",
       bloquerErreur: "Le blocage n'a pas été enregistré. Vérifie ta connexion, puis réessaie.",
     },
     rendezVous: {

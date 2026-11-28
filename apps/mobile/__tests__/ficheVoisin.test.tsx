@@ -184,6 +184,19 @@ describe('the menu of a house', () => {
     expect(onFermer).toHaveBeenCalled()
   })
 
+  it('says before blocking that the duel open between them ends', async () => {
+    const { ecran } = await rendre(voisin({ duel_en_cours: 'd9' }))
+    choisirDansLaFeuille('Bloquer')
+    jest.spyOn(Alert, 'alert').mockImplementationOnce(() => undefined)
+    await act(async () => fireEvent.press(ecran.getByLabelText('Signaler ou bloquer')))
+    expect(Alert.alert).toHaveBeenCalledWith(
+      'Bloquer Camille\u202f?',
+      "Vous ne vous verrez plus dans la ville et ne pourrez plus vous défier. Le duel en cours entre vous s'arrête.",
+      expect.any(Array),
+    )
+    expect(bloquerMock).not.toHaveBeenCalled()
+  })
+
   it('keeps the sheet open and says so when the block failed', async () => {
     bloquerMock.mockRejectedValue(new Error('network'))
     jest.spyOn(console, 'warn').mockImplementation(() => undefined)

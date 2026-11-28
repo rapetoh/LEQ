@@ -156,7 +156,11 @@ export function FicheVoisin({
   }
 
   const confirmerBlocage = () => {
-    Alert.alert(t('ville.quartier.bloquerTitre', { nom }), t('ville.quartier.bloquerCorps'), [
+    // A block ends the duel open between the two: said before it happens.
+    const corps = voisin.duel_en_cours
+      ? t('ville.quartier.bloquerCorpsDuel')
+      : t('ville.quartier.bloquerCorps')
+    Alert.alert(t('ville.quartier.bloquerTitre', { nom }), corps, [
       { text: t('commun.annuler'), style: 'cancel' },
       { text: t('ville.quartier.bloquer'), style: 'destructive', onPress: () => void bloquer() },
     ])
