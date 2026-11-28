@@ -1,6 +1,7 @@
--- pgTAP tests for migrations 20261127100000_le_quartier and 20261127110000_quartier_ouvert_aux_invites:
--- the other players of La Ville. Who is listed and who never is, the address, a duel from a house
--- end to end, blocks, reports, and a guest (an anonymous session that plays) among them.
+-- pgTAP tests for migrations 20261127100000_le_quartier, 20261127110000_quartier_ouvert_aux_invites
+-- and 20261127120000_la_copie_avec_le_quartier: the other players of La Ville. Who is listed and
+-- who never is, the address, a duel from a house end to end, blocks, reports, a guest (an
+-- anonymous session that plays) among them, and what the copy of a person's data gives of it.
 -- One rolled-back transaction. Runs on the hosted project (executer-distant.mjs) and without
 -- Docker (rejouer-pglite.mjs). Real players may exist next to the fixtures: every assertion is
 -- about the fixtures' own ids.
@@ -388,6 +389,20 @@ select is(jsonb_array_length(public.mes_blocages()), 1, 'the guest reads the blo
 select lives_ok($$ select public.debloquer_joueur((select a from ctx)) $$, 'and lifts it');
 select ok((select a from ctx) in (select tests_leq.voisins()), 'A is back');
 reset role; select tests_leq.deconnecter();
+
+-- The copy of a person's data ------------------------------------------------------------------------------
+select tests_leq.connecter((select e from ctx), true, 'utilisateur');
+select lives_ok($$ select public.bloquer_joueur((select d from ctx)) $$, 'the guest blocks D');
+reset role; select tests_leq.deconnecter();
+insert into public.demandes_export (utilisateur_id, email) values ((select e from ctx), 'e@quartier.leq');
+select tests_leq.connecter('80000000-0000-4000-8000-000000000008', false, 'admin');
+create temp table copie_e as select public.copie_donnees((select e from ctx)) as c;
+reset role; select tests_leq.deconnecter();
+select is(jsonb_array_length((select c from copie_e) -> 'blocages'), 1, 'the copy gives the block the person made');
+select ok(not ((select c from copie_e) -> 'blocages' -> 0 ? 'bloque_id'), 'without the person blocked');
+select is(jsonb_array_length((select c from copie_e) -> 'signalements_ecrits'), 1, 'and the report they wrote');
+select is((select c from copie_e) -> 'signalements_ecrits' -> 0 ->> 'motif', 'harcelement', 'with its reason');
+select ok(not ((select c from copie_e) -> 'signalements_ecrits' -> 0 ? 'cible_id'), 'without the person reported');
 
 -- An account that goes ------------------------------------------------------------------------------------
 -- The admin who closed a report leaves: the report stays, closed by nobody we can name.

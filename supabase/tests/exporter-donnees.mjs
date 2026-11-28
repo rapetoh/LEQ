@@ -109,6 +109,13 @@ const SECTIONS = [
     'select * from public.demandes_export where utilisateur_id = $1 order by cree_le',
   ],
   ['suspensions', 'select * from public.suspensions where utilisateur_id = $1 order by cree_le'],
+  // Le quartier: what the person did, without the other account (copie_donnees, 2026-11-27).
+  ['blocages', 'select cree_le from public.blocages where bloqueur_id = $1 order by cree_le'],
+  [
+    'signalements_ecrits',
+    `select id, motif, detail, statut, traite_le, cree_le
+       from public.signalements where auteur_id = $1 order by cree_le`,
+  ],
 ]
 
 const client = new pg.Client({

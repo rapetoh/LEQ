@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-11-27, Le quartier live: both migrations on the hosted project, the server and the admin deployed, the app walked on the simulator against production (section « Le quartier en ligne »); build 63 next. Build 62 on TestFlight. Update this file in the same commit as any change of state.
+Last updated: 2026-11-27, Le quartier live: its three migrations on the hosted project, the server and the admin deployed, the app walked on the simulator against production (section « Le quartier en ligne »); build 63 next. Build 62 on TestFlight. Update this file in the same commit as any change of state.
 
 How to read it: one line per phase, then the checklist of the phase in progress, then what has actually been verified on a machine versus what has only been written, then what is blocked and by whom, then the next actions in order.
 
@@ -2404,6 +2404,11 @@ Ce que la marche sur le simulateur contre la base hébergée a trouvé, et ce qu
   montre sur tout téléphone passent d'abord (seize), puis ceux qu'un grand téléphone montre (huit).
 - **On ne savait pas quelle maison la fiche montrait.** De loin, les maisons perdent leur nom ;
   celle où va ou se tient le personnage le garde.
+
+La copie des données d'une personne (« Télécharger la copie » dans l'espace) donne aussi les
+blocages qu'elle a faits et les signalements qu'elle a écrits, sans nommer l'autre personne
+(migration `20261127120000_la_copie_avec_le_quartier`, en ligne ; `quartier.sql` 139 sur 139 sur
+le projet hébergé).
 
 Vérifié sur le simulateur (compte invité, base hébergée) : les deux maisons dans « Toute la
 ville », un toucher, la marche, la fiche (prénom, adresse, scènes gagnées, compétences, victoires,
