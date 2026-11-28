@@ -766,6 +766,8 @@ export const fr = {
     refusQuartierEteint: "Ce duel n'est plus possible pour le moment.",
     refusJoueurIntrouvable: "Cette personne n'est plus dans ta ville.",
     refusDuelEnCours: 'Un duel est déjà en cours entre vous.',
+    refusTropDeDefis:
+      "Tes défis attendent encore leurs réponses. Lance le suivant quand quelqu'un aura répondu.",
     refusHorsDuQuartier:
       "Ta maison n'est pas encore dans la ville. Joue une scène jusqu'au bout et garde « Apparaître dans la ville » dans Réglages.",
     refusInconnu: "Ça n'a pas marché. Réessaie dans un instant.",

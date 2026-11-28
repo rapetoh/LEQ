@@ -164,6 +164,7 @@ export const REFUS_QUARTIER = [
   'joueur_introuvable',
   'hors_du_quartier',
   'duel_en_cours',
+  'trop_de_defis',
   'blocage_sur_soi',
   'signalement_sur_soi',
   'motif_inconnu',

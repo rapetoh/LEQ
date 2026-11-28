@@ -1,7 +1,8 @@
--- pgTAP tests for migrations 20261127100000_le_quartier, 20261127110000_quartier_ouvert_aux_invites
--- and 20261127120000_la_copie_avec_le_quartier: the other players of La Ville. Who is listed and
--- who never is, the address, a duel from a house end to end, blocks, reports, a guest (an
--- anonymous session that plays) among them, and what the copy of a person's data gives of it.
+-- pgTAP tests for migrations 20261127100000_le_quartier, 20261127110000_quartier_ouvert_aux_invites,
+-- 20261127120000_la_copie_avec_le_quartier and 20261127130000_defis_quartier_en_attente: the other
+-- players of La Ville. Who is listed and who never is, the address, a duel from a house end to
+-- end, blocks, reports, a guest (an anonymous session that plays) among them, the cap on
+-- challenges waiting, and what the copy of a person's data gives of it.
 -- One rolled-back transaction. Runs on the hosted project (executer-distant.mjs) and without
 -- Docker (rejouer-pglite.mjs). Real players may exist next to the fixtures: every assertion is
 -- about the fixtures' own ids.
@@ -388,6 +389,32 @@ select ok((select a from ctx) not in (select tests_leq.voisins()), 'and A leaves
 select is(jsonb_array_length(public.mes_blocages()), 1, 'the guest reads the block in Réglages');
 select lives_ok($$ select public.debloquer_joueur((select a from ctx)) $$, 'and lifts it');
 select ok((select a from ctx) in (select tests_leq.voisins()), 'A is back');
+reset role; select tests_leq.deconnecter();
+
+-- A few challenges waiting at a time ------------------------------------------------------------------------
+select tests_leq.creer_utilisateur('70000000-0000-4000-8000-000000000007', 'h@quartier.leq', false);
+select tests_leq.creer_utilisateur('60000000-0000-4000-8000-000000000006', 'i@quartier.leq', false);
+update public.profils set personnage = (select perso from ctx)
+ where id in ('70000000-0000-4000-8000-000000000007', '60000000-0000-4000-8000-000000000006');
+select tests_leq.jouer('70000000-0000-4000-8000-000000000007', 'coq', 1, 'gagnee');
+select tests_leq.jouer('60000000-0000-4000-8000-000000000006', 'coq', 1, 'gagnee');
+-- The cap is one more than A's challenges still waiting, whatever the sections above left open.
+update public.configuration set valeur = to_jsonb(1 + (select count(*) from public.duels d
+   where d.inviteur_id = (select a from ctx) and d.origine = 'quartier' and d.statut = 'ouvert'
+     and d.echeance > now()
+     and not exists (select 1 from public.prises_publiques pp where pp.duel_id = d.id and pp.utilisateur_id = d.invite_id)))
+ where cle = 'defis_quartier_en_attente_max';
+select is((select type from public.configuration where cle = 'defis_quartier_en_attente_max'), 'nombre',
+  'the cap is a number of the admin''s Configuration');
+select tests_leq.connecter((select a from ctx), false, 'utilisateur');
+create temp table duel_h as select * from public.defier_joueur('70000000-0000-4000-8000-000000000007', 'Premier');
+select throws_ok($$ select public.defier_joueur('60000000-0000-4000-8000-000000000006', 'Second') $$, 'P0001', 'trop_de_defis',
+  'past the cap, the next challenge waits');
+reset role; select tests_leq.deconnecter();
+update public.duels set echeance = now() - interval '1 minute' where id = (select id from duel_h);
+select tests_leq.connecter((select a from ctx), false, 'utilisateur');
+select lives_ok($$ select public.defier_joueur('60000000-0000-4000-8000-000000000006', 'Second') $$,
+  'a challenge past its deadline no longer counts');
 reset role; select tests_leq.deconnecter();
 
 -- The copy of a person's data ------------------------------------------------------------------------------

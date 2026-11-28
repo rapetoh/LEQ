@@ -85,6 +85,7 @@ const MESSAGES_REFUS_QUARTIER: Readonly<Record<RefusQuartier, CleTexte>> = {
   joueur_introuvable: 'arene.refusJoueurIntrouvable',
   hors_du_quartier: 'arene.refusHorsDuQuartier',
   duel_en_cours: 'arene.refusDuelEnCours',
+  trop_de_defis: 'arene.refusTropDeDefis',
   blocage_sur_soi: 'arene.refusInconnu',
   signalement_sur_soi: 'arene.refusInconnu',
   motif_inconnu: 'arene.refusInconnu',

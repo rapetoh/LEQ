@@ -320,7 +320,9 @@ not a list of invitations. Decided the same day (docs/OPEN-INPUTS.md, « Le quar
   stranger's text) and finds the duel in the Arena, where they answer in the app like an invited
   person. The challenger must have a house too, so the person challenged can always walk to it:
   while the duel is open it is the first house of their city, with « Signaler » and « Bloquer ».
-  On both sides the duel names the other under the Arena's rule (`duels.origine = 'quartier'`).
+  On both sides the duel names the other under the Arena's rule (`duels.origine = 'quartier'`). A person has at most five challenges from houses waiting for an answer
+  (`defis_quartier_en_attente_max` in the admin's Configuration); the next one waits until someone
+  answers or a deadline passes, and the app says so.
 - **Hiding.** « Apparaître dans la ville » in Réglages (on by default) takes the person's house out
   of every city at the next refresh. Blocking someone takes each out of the other's city, ends a
   duel still open between them (nobody is told), and stops new ones, by a house or by a link.

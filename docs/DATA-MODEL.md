@@ -40,39 +40,40 @@ Typed key/value edited by Rebecca, read by the app at startup.
 - RLS: any authenticated user (including anonymous) selects; only admin updates; no client insert/delete (seeded by migration).
 - Seed keys and defaults (all decided by me, all changeable by Rebecca):
 
-| cle                          | type    | valeur                       | description                                                                                                            |
-| ---------------------------- | ------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| points_par_defi              | nombre  | 25                           | Points gagnés pour un défi réussi                                                                                      |
-| points_par_vote              | nombre  | 5                            | Points gagnés pour un vote dans l'Arène                                                                                |
-| points_par_partie_ville      | nombre  | 25                           | Points gagnés pour la première victoire sur une scène de la ville, à un rang donné                                     |
-| ville_tout_ouvert            | booleen | false (true en essai)        | Tous les lieux de la ville ouverts pour tout le monde, pour essayer (`activer-essai.mjs`)                              |
-| points_podium_arene_1        | nombre  | 100                          | Points gagnés en finissant premier d'une semaine de l'Arène                                                            |
-| points_podium_arene_2        | nombre  | 50                           | Points gagnés en finissant deuxième d'une semaine de l'Arène                                                           |
-| points_podium_arene_3        | nombre  | 25                           | Points gagnés en finissant troisième d'une semaine de l'Arène                                                          |
-| duree_diagnostic_min_s       | nombre  | 60                           | Durée minimale de la prise de diagnostic                                                                               |
-| duree_diagnostic_max_s       | nombre  | 90                           | Durée maximale de la prise de diagnostic                                                                               |
-| etapes_par_jour_gratuit      | nombre  | 1                            | Étapes validables par jour en formule Gratuit                                                                          |
-| etapes_par_jour_complet      | nombre  | 0                            | Étapes validables par jour en formule Complet (0 = sans limite)                                                        |
-| essais_max_etape_par_jour    | nombre  | 3                            | Essais sur une même étape par jour                                                                                     |
-| duree_etape_min_s            | nombre  | 20                           | Durée minimale d'une prise de défi                                                                                     |
-| heure_alerte_serie           | nombre  | 20                           | Heure locale de l'alerte quand la série est en danger                                                                  |
-| mots_bequilles               | json    | liste v1                     | Mots béquilles repérés par l'analyse (liste, minuscules)                                                               |
-| quota_face_a_face_complet    | nombre  | 8                            | Face-à-face par mois en formule Complet                                                                                |
-| plafond_annonces_par_mois    | nombre  | 2                            | Annonces de Rebecca envoyées par mois, maximum                                                                         |
-| purge_anonymes_heures        | nombre  | 720                          | Hours without a take or a sign-in before an anonymous account is deleted (thirty days, from the last take, 2026-09-17) |
-| expiration_file_locale_jours | nombre  | 7                            | Délai avant suppression d'une prise jamais envoyée                                                                     |
-| balayage_audio_heures        | nombre  | 6                            | Âge à partir duquel un audio non public est supprimé par sécurité                                                      |
-| recuperations_serie_par_mois | nombre  | 1                            | Récupérations de série par mois                                                                                        |
-| duree_duel_heures            | nombre  | 48                           | Délai pour répondre à un duel                                                                                          |
-| duree_sujet_arene_jours      | nombre  | 7                            | Durée d'un sujet dans l'Arène                                                                                          |
-| plafond_duree_duel_gratuit_s | nombre  | 90                           | Durée maximale d'une prise de duel (Gratuit)                                                                           |
-| plafond_duree_duel_complet_s | nombre  | 180                          | Durée maximale d'une prise de duel (Complet)                                                                           |
-| duree_face_a_face_gratuit_s  | nombre  | 180                          | Durée maximale d'un face-à-face (Gratuit)                                                                              |
-| duree_face_a_face_complet_s  | nombre  | 480                          | Durée maximale d'un face-à-face (Complet)                                                                              |
-| silence_fin_tour_debat_ms    | nombre  | 2200                         | Silence qui donne la parole à Rétor dans un face-à-face, en millisecondes                                              |
-| reprise_debat_minutes        | nombre  | 30                           | Fenêtre de reprise d'un débat interrompu                                                                               |
-| lien_reservation_rebecca     | texte   | https://liebeneloquence.com/ | Adresse où l'on réserve une heure en tête-à-tête avec Rebecca ; vide, la carte disparaît de l'application (2026-10-10) |
-| reglement_concours           | texte   | (vide)                       | Le règlement des semaines de l'Arène qui ont un prix ; vide, aucun prix n'est affiché (2026-10-11)                     |
+| cle                           | type    | valeur                       | description                                                                                                            |
+| ----------------------------- | ------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| points_par_defi               | nombre  | 25                           | Points gagnés pour un défi réussi                                                                                      |
+| points_par_vote               | nombre  | 5                            | Points gagnés pour un vote dans l'Arène                                                                                |
+| points_par_partie_ville       | nombre  | 25                           | Points gagnés pour la première victoire sur une scène de la ville, à un rang donné                                     |
+| ville_tout_ouvert             | booleen | false (true en essai)        | Tous les lieux de la ville ouverts pour tout le monde, pour essayer (`activer-essai.mjs`)                              |
+| points_podium_arene_1         | nombre  | 100                          | Points gagnés en finissant premier d'une semaine de l'Arène                                                            |
+| points_podium_arene_2         | nombre  | 50                           | Points gagnés en finissant deuxième d'une semaine de l'Arène                                                           |
+| points_podium_arene_3         | nombre  | 25                           | Points gagnés en finissant troisième d'une semaine de l'Arène                                                          |
+| duree_diagnostic_min_s        | nombre  | 60                           | Durée minimale de la prise de diagnostic                                                                               |
+| duree_diagnostic_max_s        | nombre  | 90                           | Durée maximale de la prise de diagnostic                                                                               |
+| etapes_par_jour_gratuit       | nombre  | 1                            | Étapes validables par jour en formule Gratuit                                                                          |
+| etapes_par_jour_complet       | nombre  | 0                            | Étapes validables par jour en formule Complet (0 = sans limite)                                                        |
+| essais_max_etape_par_jour     | nombre  | 3                            | Essais sur une même étape par jour                                                                                     |
+| duree_etape_min_s             | nombre  | 20                           | Durée minimale d'une prise de défi                                                                                     |
+| heure_alerte_serie            | nombre  | 20                           | Heure locale de l'alerte quand la série est en danger                                                                  |
+| mots_bequilles                | json    | liste v1                     | Mots béquilles repérés par l'analyse (liste, minuscules)                                                               |
+| quota_face_a_face_complet     | nombre  | 8                            | Face-à-face par mois en formule Complet                                                                                |
+| plafond_annonces_par_mois     | nombre  | 2                            | Annonces de Rebecca envoyées par mois, maximum                                                                         |
+| purge_anonymes_heures         | nombre  | 720                          | Hours without a take or a sign-in before an anonymous account is deleted (thirty days, from the last take, 2026-09-17) |
+| expiration_file_locale_jours  | nombre  | 7                            | Délai avant suppression d'une prise jamais envoyée                                                                     |
+| balayage_audio_heures         | nombre  | 6                            | Âge à partir duquel un audio non public est supprimé par sécurité                                                      |
+| recuperations_serie_par_mois  | nombre  | 1                            | Récupérations de série par mois                                                                                        |
+| duree_duel_heures             | nombre  | 48                           | Délai pour répondre à un duel                                                                                          |
+| defis_quartier_en_attente_max | nombre  | 5                            | Défis lancés depuis une maison qui attendent une réponse en même temps, par personne (2026-11-27)                      |
+| duree_sujet_arene_jours       | nombre  | 7                            | Durée d'un sujet dans l'Arène                                                                                          |
+| plafond_duree_duel_gratuit_s  | nombre  | 90                           | Durée maximale d'une prise de duel (Gratuit)                                                                           |
+| plafond_duree_duel_complet_s  | nombre  | 180                          | Durée maximale d'une prise de duel (Complet)                                                                           |
+| duree_face_a_face_gratuit_s   | nombre  | 180                          | Durée maximale d'un face-à-face (Gratuit)                                                                              |
+| duree_face_a_face_complet_s   | nombre  | 480                          | Durée maximale d'un face-à-face (Complet)                                                                              |
+| silence_fin_tour_debat_ms     | nombre  | 2200                         | Silence qui donne la parole à Rétor dans un face-à-face, en millisecondes                                              |
+| reprise_debat_minutes         | nombre  | 30                           | Fenêtre de reprise d'un débat interrompu                                                                               |
+| lien_reservation_rebecca      | texte   | https://liebeneloquence.com/ | Adresse où l'on réserve une heure en tête-à-tête avec Rebecca ; vide, la carte disparaît de l'application (2026-10-10) |
+| reglement_concours            | texte   | (vide)                       | Le règlement des semaines de l'Arène qui ont un prix ; vide, aucun prix n'est affiché (2026-10-11)                     |
 
 ### drapeaux
 
@@ -719,7 +720,11 @@ duel_en_cours uuid | null}]`. `prenom` is null unless the player has `publier_so
   said the same way), `hors_du_quartier` (P0001: the caller is not in the target's city, so the
   person challenged could not reach their house to report or block them), `duel_en_cours` (P0001:
   a duel is open between the two, either way, from either origin; two calls at once wait on an
-  advisory lock, so one duel opens). Inserts the duel with `invite_id`, `invite_prenom` (the
+  advisory lock, so one duel opens), `trop_de_defis` (P0001, migration
+  `20261127130000_defis_quartier_en_attente`: the caller already has
+  `defis_quartier_en_attente_max` duels from houses waiting, that is open, before their deadline,
+  and with no passage from the person challenged; counted under a lock of the caller's own; duels
+  by link are not counted). Inserts the duel with `invite_id`, `invite_prenom` (the
   target's first name under the Arena's rule, else null) and `origine = 'quartier'`, the deadline
   and the cap of `creer_duel`, then `notifier_duel(duel, 'defie', auth.uid())`. The subject is
   trimmed; no length cap beyond « not empty », as for `creer_duel`.
