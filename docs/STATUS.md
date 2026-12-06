@@ -2637,7 +2637,6 @@ Le texte de TestFlight, cumulé depuis les notes de réunion du 24 novembre :
 > - L'espace s'ouvre aussi sur app.liebeneloquence.com/admin.
 > - Plus d'erreur technique à l'écran ; chaque confirmation nomme l'action.
 
-
 ## La première minute redessinée (2026-12-06)
 
 Après l'accueil (noté 6 à 7 sur 10 par Roch), les écrans que voit une personne qui vient de
