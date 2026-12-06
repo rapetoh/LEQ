@@ -11,7 +11,10 @@ import { FournisseurTheme } from '@/theme/ThemeProvider'
 
 const mockPush = jest.fn()
 
-jest.mock('expo-router', () => ({ useRouter: () => ({ push: mockPush }) }))
+jest.mock('expo-router', () => ({
+  useRouter: () => ({ push: mockPush }),
+  useIsFocused: () => true,
+}))
 jest.mock('@/services/compte', () => ({
   useEstAnonyme: () => false,
   versCompte: (raison: string) => ({ pathname: '/accueil/compte', params: { raison } }),

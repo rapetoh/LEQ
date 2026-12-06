@@ -1,8 +1,9 @@
-// Draws the pictures of the phone's welcome screens from the city itself: the city at night for
-// the first screen, then the rooms where a person speaks (a hearing at the tribunal, a talk in
-// the auditorium). The card writes over the lower part of each picture.
+// Draws the phone's large pictures from the city itself: the welcome screens (a full room, a
+// hearing at the tribunal, a talk in the auditorium) and Rétor for the Arena. The card writes
+// over the lower part of each picture.
 //   node outils/affiches.mjs <dossier> [largeur=402] [hauteur=560] [nom…]
-// Built city first (`npm run build`). The pictures are committed in apps/mobile/assets/accueil.
+// Built city first (`npm run build`). The welcome pictures are in apps/mobile/assets/accueil
+// (402 × 560), Rétor in apps/mobile/assets/arene (362 × 250).
 import fs from 'node:fs'
 import path from 'node:path'
 import { chromium } from 'playwright-core'
@@ -88,6 +89,20 @@ const AFFICHES = {
         acteur('toi', 'orateur', 'toi'),
         acteur('moderatrice', 'moderatrice', 'diallo'),
         ...rangs(),
+      ],
+    },
+  ],
+  // L'Arène, the face-à-face: Rétor, who defends the thesis, as the city knows him.
+  retor: [
+    {
+      type: 'decor',
+      decor: 'tribunal',
+      moment: 'jour',
+      vue: 'adverse',
+      acteurs: [
+        acteur('president', 'president', 'juge'),
+        acteur('retor', 'adverse', 'retor'),
+        acteur('greffiere', 'greffiere', 'greffiere'),
       ],
     },
   ],

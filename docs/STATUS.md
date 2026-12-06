@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-11-27, Le quartier live: its four migrations on the hosted project, the server and the admin deployed, the app walked on the simulator against production (section « Le quartier en ligne »); build 63 uploaded (section « Build 63 »). 2026-12-06: app.liebeneloquence.com live, build 64 (section « Le domaine de Rebecca, build 64 »); the home redrawn, build 65 uploaded (section « L'accueil redessiné »). The text reread on every surface, live on the server and the hosted project, build 66 (section « Le texte relu partout, build 66 »). The onboarding redrawn (section « La première minute redessinée »). Update this file in the same commit as any change of state.
+Last updated: 2026-11-27, Le quartier live: its four migrations on the hosted project, the server and the admin deployed, the app walked on the simulator against production (section « Le quartier en ligne »); build 63 uploaded (section « Build 63 »). 2026-12-06: app.liebeneloquence.com live, build 64 (section « Le domaine de Rebecca, build 64 »); the home redrawn, build 65 uploaded (section « L'accueil redessiné »). The text reread on every surface, live on the server and the hosted project, build 66 (section « Le texte relu partout, build 66 »). The onboarding redrawn, build 67 uploaded (section « La première minute redessinée »). The Arena redrawn (section « L'Arène redessinée »). Update this file in the same commit as any change of state.
 
 How to read it: one line per phase, then the checklist of the phase in progress, then what has actually been verified on a machine versus what has only been written, then what is blocked and by whom, then the next actions in order.
 
@@ -2662,7 +2662,22 @@ dans `docs/DESIGN-PASS.md` (« A1, A1b, A2, A3, A4 et B4, A6 », 2026-12-06).
   « par e-mail » insécable dans le titre. Vérifié de bout en bout sur le simulateur contre le
   projet hébergé : une prise de 63 secondes, l'anneau passé au vert à 1:00, l'analyse étape par
   étape, puis le profil avec ses vraies mesures (109 mots par minute, sous la zone), puis le compte.
-- **Build 67** archivé depuis une copie de travail propre au commit qui porte ce paragraphe.
+- **Build 67** archivé depuis une copie de travail propre au commit qui porte ce paragraphe,
+  envoyé à App Store Connect par l'Organizer (« Upload completed », `uploadedBuildNumber` 67).
+
+## L'Arène redessinée (2026-12-06)
+
+- **Deux portes, plus de bascule** tant que le sujet du jour est éteint : Rétor puis le duel, l'un
+  sous l'autre ; la bascule revient avec le sujet. La pastille de l'en-tête compte les duels en
+  cours. Détail et maquette écartée : `docs/DESIGN-PASS.md` (« C1, C3 », 2026-12-06).
+- **Rétor a son image**, tirée du tribunal de la ville par `packages/ville/outils/affiches.mjs`
+  (`apps/mobile/assets/arene/retor.jpg`, 1086 × 750). Le duel devient une carte : la photo, « VS »,
+  la place de l'adversaire. La boîte vide « Aucun duel en cours » et son bouton sont retirés.
+- **`components/ui/VerreStatut.tsx`** : le verre sous l'heure, sorti de l'accueil pour servir à
+  chaque onglet qui défile ; l'accueil et l'Arène l'utilisent.
+- **Le texte** : `duel.sujetAide` prend une espace insécable entre « en » et « 48 h ».
+- **Vérifié** sur le simulateur (iPhone 18 Pro) contre le projet hébergé, sans compte.
+  `npm run check` vert.
 
 ## Next
 

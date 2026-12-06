@@ -11,14 +11,7 @@ import {
   View,
   type ImageSourcePropType,
 } from 'react-native'
-import Animated, {
-  Extrapolation,
-  FadeInDown,
-  interpolate,
-  useAnimatedScrollHandler,
-  useAnimatedStyle,
-  useSharedValue,
-} from 'react-native-reanimated'
+import Animated, { FadeInDown } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { nombreEntier as formaterEntier } from '@/services/nombres'
@@ -31,6 +24,7 @@ import { Carte } from '@/components/ui/Carte'
 import { Os, Squelette } from '@/components/ui/Squelette'
 import { Appui } from '@/components/ui/Appui'
 import { Fondu, PhotoVivante } from '@/components/ui/Photo'
+import { useDefilement, VerreStatut } from '@/components/ui/VerreStatut'
 import { Degrade } from '@/components/ui/Degrade'
 import { Icone } from '@/components/ui/Icone'
 import { PorteCompte } from '@/components/PorteCompte'
@@ -139,15 +133,7 @@ export default function Aujourdhui() {
     .filter((nom): nom is string => nom !== null)
     .slice(0, 2)
 
-  // Under the clock, a bar of frosted glass fades in as soon as the page moves, so the cards
-  // never slide under the time and the battery.
-  const defilement = useSharedValue(0)
-  const surDefilement = useAnimatedScrollHandler((e) => {
-    defilement.set(e.contentOffset.y)
-  })
-  const verre = useAnimatedStyle(() => ({
-    opacity: interpolate(defilement.value, [0, 28], [0, 1], Extrapolation.CLAMP),
-  }))
+  const { defilement, surDefilement } = useDefilement()
   // Each block rises into place once, one after the other; never with reduced motion.
   const entree = (rang: number) =>
     reduites ? {} : { entering: FadeInDown.duration(420).delay(40 + rang * 70) }
@@ -398,14 +384,7 @@ export default function Aujourdhui() {
         ) : null}
       </Animated.ScrollView>
 
-      <Animated.View pointerEvents="none" style={[styles.verre, { height: insets.top }, verre]}>
-        <BlurView
-          intensity={90}
-          tint={theme.sombre ? 'systemChromeMaterialDark' : 'systemChromeMaterialLight'}
-          style={StyleSheet.absoluteFill}
-        />
-        <View style={[styles.filet, { backgroundColor: theme.barreOngletsBordure }]} />
-      </Animated.View>
+      <VerreStatut defilement={defilement} />
     </View>
   )
 }
@@ -1217,8 +1196,6 @@ const styles = StyleSheet.create({
   },
 
   // The glass under the clock.
-  verre: { position: 'absolute', top: 0, left: 0, right: 0, overflow: 'hidden' },
-  filet: { position: 'absolute', left: 0, right: 0, bottom: 0, height: StyleSheet.hairlineWidth },
 
   // The card of the path, without La Ville (CarteDuJour).
   hero: {

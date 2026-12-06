@@ -2,21 +2,23 @@ import type { DuelVue, LigneClassement } from '@leq/domaine'
 import { useQueryClient } from '@tanstack/react-query'
 import { useRouter } from 'expo-router'
 import { useState } from 'react'
-import { Alert, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native'
+import Animated from 'react-native-reanimated'
+import { Alert, Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native'
 
 import { Avatar, AvatarsDuel } from '@/components/Avatar'
 import { PorteCompte } from '@/components/PorteCompte'
 import { useEspaceBarreOnglets } from '@/components/BarreOnglets'
-import { CarteVide } from '@/components/CarteVide'
 import { ControleLecture } from '@/components/ControleLecture'
 import { Couronne } from '@/components/Couronne'
-import { MarqueRetor } from '@/components/MarqueRetor'
 import { EnteteEcran } from '@/components/EnteteEcran'
+import { Appui } from '@/components/ui/Appui'
 import { Bouton } from '@/components/ui/Bouton'
 import { Carte } from '@/components/ui/Carte'
 import { CarteSquelette, Os, Squelette } from '@/components/ui/Squelette'
 import { Degrade } from '@/components/ui/Degrade'
 import { Icone } from '@/components/ui/Icone'
+import { Fondu, PhotoVivante, type ArretFondu } from '@/components/ui/Photo'
+import { useDefilement, VerreStatut } from '@/components/ui/VerreStatut'
 import { Titre } from '@/components/ui/Titre'
 import { useLectureDeLEcran } from '@/hooks/useLectureDeLEcran'
 import { t } from '@/i18n/fr'
@@ -52,10 +54,22 @@ import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
 
 type Onglet = 'sujet' | 'duels' | 'face'
 
+const IMAGE_RETOR = require('../../../assets/arene/retor.jpg')
+const RAYON_HEROS = 26
+/** Rétor clear in the middle, night under the words. */
+const FONDU_RETOR: readonly ArretFondu[] = [
+  [0, 0.15],
+  [0.25, 0],
+  [0.6, 0.15],
+  [0.85, 0.85],
+  [1, 1],
+]
+
 export default function Arene() {
   const theme = useTheme()
   const { enCours: actualisation, actualiser } = useActualisation()
   const espaceBarre = useEspaceBarreOnglets()
+  const { defilement, surDefilement } = useDefilement()
   const drapeaux = useDrapeaux()
   const sujetActif = drapeaux.data?.arene === true
   const duelsActifs = drapeaux.data?.duels === true
@@ -77,80 +91,99 @@ export default function Arene() {
       ? orateurs === 1
         ? t('arene.orateurUn')
         : t('arene.orateurs', { nombre: orateurs })
-      : onglet === 'duels' && duelsEnCours > 0
+      : (onglet === 'duels' || !sujetActif) && duelsEnCours > 0
         ? duelsEnCours === 1
           ? t('duel.enCoursUn')
           : t('duel.enCours', { n: duelsEnCours })
         : null
 
   return (
-    <ScrollView
-      refreshControl={
-        <RefreshControl
-          refreshing={actualisation}
-          onRefresh={() => void actualiser()}
-          tintColor={theme.lien}
-        />
-      }
-      style={{ backgroundColor: theme.fond }}
-      contentContainerStyle={[styles.contenu, { paddingBottom: espaceBarre }]}
-    >
-      <EnteteEcran
-        titre={t('arene.titre')}
-        droite={
-          pastille ? (
-            <View style={[styles.pastille, { backgroundColor: theme.accentDoux }]}>
-              <View style={[styles.point, { backgroundColor: couleurs.orange }]} />
-              <Text style={[styles.pastilleTexte, { color: couleurs.rouge }]}>{pastille}</Text>
-            </View>
-          ) : undefined
+    <View style={[styles.racine, { backgroundColor: theme.fond }]}>
+      <Animated.ScrollView
+        onScroll={surDefilement}
+        scrollEventThrottle={16}
+        refreshControl={
+          <RefreshControl
+            refreshing={actualisation}
+            onRefresh={() => void actualiser()}
+            tintColor={theme.lien}
+          />
         }
-      />
-      <View style={styles.sections}>
-        {onglets.length > 1 ? (
-          <View
-            style={[
-              styles.bascule,
-              { backgroundColor: theme.carte },
-              !theme.sombre && styles.basculeOmbre,
-            ]}
-          >
-            {onglets.map((cle) => {
-              const actif = onglet === cle
-              return (
-                <Pressable
-                  key={cle}
-                  accessibilityRole="tab"
-                  accessibilityState={{ selected: actif }}
-                  onPress={() => setOnglet(cle)}
-                  style={[
-                    styles.onglet,
-                    actif && {
-                      backgroundColor: theme.sombre ? theme.carteDouce : couleurs.bleuNuit,
-                    },
-                  ]}
-                >
-                  <Text
-                    numberOfLines={1}
+        contentContainerStyle={[styles.contenu, { paddingBottom: espaceBarre }]}
+      >
+        <EnteteEcran
+          titre={t('arene.titre')}
+          droite={
+            pastille ? (
+              <View style={[styles.pastille, { backgroundColor: theme.accentDoux }]}>
+                <View style={[styles.point, { backgroundColor: couleurs.orange }]} />
+                <Text style={[styles.pastilleTexte, { color: couleurs.rouge }]}>{pastille}</Text>
+              </View>
+            ) : undefined
+          }
+        />
+        <View style={styles.sections}>
+          {sujetActif && onglets.length > 1 ? (
+            <View
+              style={[
+                styles.bascule,
+                { backgroundColor: theme.carte },
+                !theme.sombre && styles.basculeOmbre,
+              ]}
+            >
+              {onglets.map((cle) => {
+                const actif = onglet === cle
+                return (
+                  <Pressable
+                    key={cle}
+                    accessibilityRole="tab"
+                    accessibilityState={{ selected: actif }}
+                    onPress={() => setOnglet(cle)}
                     style={[
-                      styles.libelleOnglet,
-                      { color: actif ? couleurs.blanc : theme.texteSecondaire },
+                      styles.onglet,
+                      actif && {
+                        backgroundColor: theme.sombre ? theme.carteDouce : couleurs.bleuNuit,
+                      },
                     ]}
                   >
-                    {cle === 'sujet'
-                      ? t('arene.ongletSujet')
-                      : cle === 'duels'
-                        ? t('arene.ongletDuels')
-                        : t('arene.ongletFace')}
-                  </Text>
-                </Pressable>
-              )
-            })}
-          </View>
-        ) : null}
-        {onglet === 'sujet' ? <Sujet /> : onglet === 'duels' ? <Duels /> : <PorteFaceAFace />}
-      </View>
-    </ScrollView>
+                    <Text
+                      numberOfLines={1}
+                      style={[
+                        styles.libelleOnglet,
+                        { color: actif ? couleurs.blanc : theme.texteSecondaire },
+                      ]}
+                    >
+                      {cle === 'sujet'
+                        ? t('arene.ongletSujet')
+                        : cle === 'duels'
+                          ? t('arene.ongletDuels')
+                          : t('arene.ongletFace')}
+                    </Text>
+                  </Pressable>
+                )
+              })}
+            </View>
+          ) : null}
+          {sujetActif ? (
+            onglet === 'sujet' ? (
+              <Sujet />
+            ) : onglet === 'duels' ? (
+              <Duels />
+            ) : (
+              <PorteFaceAFace />
+            )
+          ) : (
+            // Without the week's subject the Arena is two doors, both in view: Rétor, who is always
+            // there to answer, then the duel with a friend.
+            <>
+              {faceActif ? <PorteFaceAFace /> : null}
+              {duelsActifs ? <Duels /> : null}
+            </>
+          )}
+        </View>
+      </Animated.ScrollView>
+      <VerreStatut defilement={defilement} />
+    </View>
   )
 }
 
@@ -563,47 +596,49 @@ export function PorteFaceAFace() {
 
   return (
     <>
-      <Carte teinte="sombre" style={styles.retorCarte}>
-        <View style={styles.retorHaut}>
-          <MarqueRetor taille={46} />
-          <View style={styles.retorNoms}>
-            <Text style={[styles.etiquetteOr, { color: couleurs.or }]}>
-              {t('debat.contradicteur')}
-            </Text>
-            <Text style={[styles.retorNom, { color: couleurs.blanc }]}>{t('debat.retor')}</Text>
-          </View>
+      <View style={[styles.heros, { backgroundColor: theme.hero }]}>
+        <View style={styles.retorImage}>
+          <PhotoVivante source={IMAGE_RETOR} amplitude={0.04} />
+          <Fondu couleur={couleurs.bleuNuit} arrets={FONDU_RETOR} />
         </View>
-        <Text style={[typographie.corps, { color: theme.heroTexteSecondaire }]}>
-          {t('debat.porteDetail')}
-        </Text>
-        <Bouton
-          libelle={aReprendre ? t('debat.reprendre') : t('debat.commencer')}
-          onPress={() =>
-            router.push(
-              anonyme
-                ? versCompte('debat')
-                : aReprendre
-                  ? `/face-a-face/${aReprendre.id}`
-                  : '/face-a-face',
-            )
-          }
-          desactive={!anonyme && restantes === 0 && aReprendre === null}
-        />
-        {restantes !== null ? (
-          <Text
-            style={[typographie.petit, styles.texteCentre, { color: theme.heroTexteSecondaire }]}
-          >
-            {restantes === 0
-              ? t('debat.aucuneSession')
-              : restantes === 1
-                ? t('debat.sessionRestante')
-                : t('debat.sessionsRestantes', { restantes: String(restantes) })}
+        <View style={styles.herosContenu}>
+          <Text style={[styles.etiquetteOr, { color: couleurs.or }]}>
+            {t('debat.contradicteur')}
           </Text>
-        ) : null}
-      </Carte>
-
-      {anonyme ? <PorteCompte raison="debat" /> : null}
-
+          <Text style={[styles.herosTitre, { color: couleurs.blanc }]}>{t('debat.retor')}</Text>
+          <Text style={[typographie.corps, { color: theme.heroTexteSecondaire }]}>
+            {t('debat.porteDetail')}
+          </Text>
+          <Bouton
+            libelle={aReprendre ? t('debat.reprendre') : t('debat.commencer')}
+            relief
+            onPress={() =>
+              router.push(
+                anonyme
+                  ? versCompte('debat')
+                  : aReprendre
+                    ? `/face-a-face/${aReprendre.id}`
+                    : '/face-a-face',
+              )
+            }
+            desactive={!anonyme && restantes === 0 && aReprendre === null}
+            style={styles.herosBouton}
+          />
+          {anonyme ? (
+            <PorteCompte raison="debat" surFondSombre />
+          ) : restantes !== null ? (
+            <Text
+              style={[typographie.petit, styles.texteCentre, { color: theme.heroTexteSecondaire }]}
+            >
+              {restantes === 0
+                ? t('debat.aucuneSession')
+                : restantes === 1
+                  ? t('debat.sessionRestante')
+                  : t('debat.sessionsRestantes', { restantes: String(restantes) })}
+            </Text>
+          ) : null}
+        </View>
+      </View>
 
       {passes.length > 0 ? (
         <>
@@ -671,7 +706,6 @@ function dateCourte(iso: string): string {
 
 /** C4: the duels in progress and the finished ones, each with the person on the other side. */
 function Duels() {
-  const theme = useTheme()
   const anonyme = useEstAnonyme()
   const router = useRouter()
   const duels = useMesDuels()
@@ -691,22 +725,68 @@ function Duels() {
 
   return (
     <>
-      <Bouton
-        libelle={t('duel.defier')}
+      <CarteDefi
+        anonyme={anonyme}
         onPress={() => router.push(anonyme ? versCompte('duel') : '/duel/nouveau')}
       />
-      {anonyme ? <PorteCompte raison="duel" /> : null}
-      {liste.length === 0 ? (
-        <CarteVide phrase={t('duel.aucun')} />
-      ) : (
-        <>
-          {enCours.length > 0 ? (
-            <ListeDuels titre={t('duel.enCoursSection')} duels={enCours} />
-          ) : null}
-          {passes.length > 0 ? <ListeDuels titre={t('duel.passesSection')} duels={passes} /> : null}
-        </>
-      )}
+      {enCours.length > 0 ? <ListeDuels titre={t('duel.enCoursSection')} duels={enCours} /> : null}
+      {passes.length > 0 ? <ListeDuels titre={t('duel.passesSection')} duels={passes} /> : null}
     </>
+  )
+}
+
+/**
+ * The duel's door, drawn as a versus: the person on the left, the friend still to invite on the
+ * right, the orange « VS » between them. The whole card opens the challenge.
+ */
+function CarteDefi({ anonyme, onPress }: { anonyme: boolean; onPress: () => void }) {
+  const theme = useTheme()
+  const profil = useProfil()
+  return (
+    <Appui
+      vibre
+      echelle={0.98}
+      accessibilityRole="button"
+      accessibilityLabel={t('duel.nouveauTitre')}
+      onPress={onPress}
+      style={[styles.heros, styles.defi, { backgroundColor: theme.hero }]}
+    >
+      <Degrade de={couleurs.bleu} a={couleurs.bleuNuit} rayon={RAYON_HEROS} id="defi" />
+      <View style={styles.versus}>
+        <View style={[styles.cadreAvatar, { borderColor: couleurs.or }]}>
+          <Avatar
+            prenom={profil.data?.prenom ?? null}
+            uri={urlAvatar(profil.data?.avatar_chemin)}
+            taille={76}
+          />
+        </View>
+        <View style={styles.vs}>
+          <Text style={styles.vsTexte}>{t('duel.vsSigle')}</Text>
+        </View>
+        <View style={[styles.cadreAvatar, styles.place, { borderColor: theme.heroBordure }]}>
+          <Icone
+            sf="person.fill.badge.plus"
+            material="person-add"
+            taille={30}
+            couleur={couleurs.encre3}
+          />
+        </View>
+      </View>
+      <View style={styles.defiBas}>
+        <View style={styles.defiTextes}>
+          <Text style={[styles.herosTitre, styles.defiTitre, { color: couleurs.blanc }]}>
+            {t('duel.nouveauTitre')}
+          </Text>
+          <Text style={[typographie.corps, { color: theme.heroTexteSecondaire }]}>
+            {t('duel.sujetAide')}
+          </Text>
+        </View>
+        <View style={[styles.fleche, { backgroundColor: theme.accent }]}>
+          <Icone sf="arrow.right" material="arrow-forward" taille={20} couleur={couleurs.blanc} />
+        </View>
+      </View>
+      {anonyme ? <PorteCompte raison="duel" surFondSombre /> : null}
+    </Appui>
   )
 }
 
@@ -822,6 +902,7 @@ function LigneDuel({ duel, premiere }: { duel: DuelVue; premiere: boolean }) {
 }
 
 const styles = StyleSheet.create({
+  racine: { flex: 1 },
   prix: {
     flexDirection: 'row',
     alignItems: 'flex-start',
@@ -984,11 +1065,63 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   libelleEtat: { fontFamily: polices.bold, fontSize: 15, lineHeight: 20 },
-  retorCarte: { gap: espaces.s },
+  heros: { borderRadius: RAYON_HEROS, overflow: 'hidden' },
+  retorImage: { width: '100%', height: 220, overflow: 'hidden' },
+  herosContenu: {
+    paddingHorizontal: espaces.xl,
+    paddingBottom: espaces.xl,
+    gap: espaces.xs,
+    marginTop: -36,
+  },
+  herosTitre: { fontFamily: polices.extraBold, fontSize: 30, lineHeight: 34, letterSpacing: -0.8 },
+  herosBouton: { marginTop: espaces.s },
   texteCentre: { textAlign: 'center' },
-  retorHaut: { flexDirection: 'row', alignItems: 'center', gap: espaces.s },
-  retorNoms: { gap: 1 },
-  retorNom: { fontFamily: polices.extraBold, fontSize: 19, lineHeight: 24 },
+  defi: { padding: espaces.xl, gap: espaces.l },
+  versus: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: espaces.m,
+    paddingTop: espaces.xs,
+  },
+  cadreAvatar: {
+    width: 88,
+    height: 88,
+    borderRadius: 44,
+    borderWidth: 2.5,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  place: { borderStyle: 'dashed' },
+  vs: {
+    width: 46,
+    height: 46,
+    borderRadius: 23,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: couleurs.orange,
+    shadowColor: couleurs.orange,
+    shadowOpacity: 0.6,
+    shadowRadius: 14,
+    shadowOffset: { width: 0, height: 0 },
+  },
+  vsTexte: {
+    fontFamily: polices.extraBold,
+    fontSize: 16,
+    lineHeight: 20,
+    color: couleurs.blanc,
+    letterSpacing: 0.5,
+  },
+  defiBas: { flexDirection: 'row', alignItems: 'center', gap: espaces.m },
+  defiTextes: { flex: 1, gap: espaces.xxs },
+  defiTitre: { fontSize: 24, lineHeight: 28 },
+  fleche: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   etiquetteOr: {
     fontFamily: polices.bold,
     fontSize: 10,

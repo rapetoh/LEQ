@@ -814,7 +814,7 @@ export const fr = {
     defierAdresse: 'Défier le {{adresse}}',
     sujetTitre: 'Le sujet',
     sujetExemple: "Faut-il toujours dire ce qu'on pense ?",
-    sujetAide: 'Chacun répond de son côté, en 48 h.',
+    sujetAide: 'Chacun répond de son côté, en 48 h.',
     creer: 'Créer le duel',
     erreurCreation: "Le duel n'a pas pu être créé. Réessaie dans un instant.",
     // C6 · Le duel.
