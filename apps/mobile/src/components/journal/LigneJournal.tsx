@@ -1,6 +1,6 @@
 import type { GenreJournal, LigneJournal as Ligne } from '@leq/domaine'
 import { useRouter } from 'expo-router'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native'
 
 import { Os } from '@/components/ui/Squelette'
 import { Icone, type NomMaterial, type NomSF } from '@/components/ui/Icone'
@@ -12,12 +12,15 @@ import {
   titreLigne,
   type TonIssue,
 } from '@/services/journalVue'
+import { useMaVille } from '@/services/ville/donnees'
+import { vignetteDuLieu } from '@/services/ville/vignettes'
 import { useTheme } from '@/theme/ThemeProvider'
 import { couleurs, espaces, polices, rayons, type Theme } from '@/theme/tokens'
 
 // One performance in the journal, the same row on Progrès and on /journal: the mark of its kind,
 // what it was, its line (the place, the difficulty, one measure), and what it gave as a chip.
-// Tapping it opens its feedback.
+// Tapping it opens its feedback. A scene of La Ville shows its place as the city draws it, the same
+// picture as on the home, rather than the mark of its kind.
 
 type Famille = 'voix' | 'jeu' | 'ville' | 'nuit'
 
@@ -76,6 +79,11 @@ export function LigneJournal({ ligne, premiere }: { ligne: Ligne; premiere: bool
   const puce = puceIssue(ligne.issue)
   const couleurPuce = puce ? couleursPuce(puce.ton, theme) : null
   const sousTitre = sousTitreLigne(ligne)
+  const ville = useMaVille(ligne.genre === 'partie')
+  const lieu =
+    ligne.genre === 'partie' && ligne.sous_titre
+      ? (ville.data?.lieux.find((l) => l.nom === ligne.sous_titre) ?? null)
+      : null
   return (
     <Pressable
       accessibilityRole="button"
@@ -87,9 +95,13 @@ export function LigneJournal({ ligne, premiere }: { ligne: Ligne; premiere: bool
         pressed && styles.presse,
       ]}
     >
-      <View style={[styles.pastille, { backgroundColor: teinte.fond }]}>
-        <Icone sf={icone.sf} material={icone.material} taille={18} couleur={teinte.icone} />
-      </View>
+      {lieu ? (
+        <Image source={vignetteDuLieu(lieu.cle)} style={styles.vignette} resizeMode="cover" />
+      ) : (
+        <View style={[styles.pastille, { backgroundColor: teinte.fond }]}>
+          <Icone sf={icone.sf} material={icone.material} taille={18} couleur={teinte.icone} />
+        </View>
+      )}
       <View style={styles.textes}>
         <Text style={[styles.titre, { color: theme.texte }]} numberOfLines={1}>
           {titreLigne(ligne)}
@@ -161,6 +173,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  vignette: { width: 40, height: 40, borderRadius: rayons.s },
   textes: { flex: 1, gap: 3 },
   titre: { fontFamily: polices.bold, fontSize: 15, lineHeight: 20 },
   sousTitre: { fontFamily: polices.medium, fontSize: 12.5, lineHeight: 17 },

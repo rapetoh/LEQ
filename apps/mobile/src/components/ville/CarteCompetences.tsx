@@ -1,5 +1,5 @@
 // The skills La Ville makes grow, read from the scenes won (`ma_ville().competences`): on Progrès
-// all nine, the ones not worked yet named once under the list; on the home screen the three
+// all nine, the ones not worked yet as quiet chips under the list; on the home screen the three
 // strongest, with the door to Progrès. A skill's level comes from `niveauCompetence`, the same rule
 // the result sheet uses.
 import { niveauCompetence, toutesLesCompetences, type PointsCompetence } from '@leq/domaine'
@@ -89,11 +89,20 @@ export function CarteCompetences({
       )}
 
       {limite === undefined && affichees.length > 0 && restantes.length > 0 ? (
-        <Text style={[typographie.petit, { color: theme.texteTertiaire }]}>
-          {t('ville.competences.aDecouvrir', {
-            liste: restantes.map((c) => c.competence).join(', '),
-          })}
-        </Text>
+        <View style={[styles.restantes, { borderTopColor: theme.bordure }]}>
+          <Text style={[styles.restantesTitre, { color: theme.texteTertiaire }]}>
+            {t('ville.competences.aDecouvrir')}
+          </Text>
+          <View style={styles.puces}>
+            {restantes.map((c) => (
+              <View key={c.competence} style={[styles.puce, { borderColor: theme.bordure }]}>
+                <Text style={[styles.puceTexte, { color: theme.texteSecondaire }]}>
+                  {c.competence}
+                </Text>
+              </View>
+            ))}
+          </View>
+        </View>
       ) : null}
     </Carte>
   )
@@ -118,4 +127,19 @@ const styles = StyleSheet.create({
   niveau: { fontFamily: polices.bold, fontSize: 13 },
   piste: { height: 8, borderRadius: rayons.pilule, overflow: 'hidden' },
   remplie: { height: 8, borderRadius: rayons.pilule },
+  restantes: {
+    gap: espaces.xs,
+    marginTop: espaces.xxs,
+    paddingTop: espaces.s,
+    borderTopWidth: StyleSheet.hairlineWidth,
+  },
+  restantesTitre: { fontFamily: polices.bold, fontSize: 12.5, lineHeight: 16 },
+  puces: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  puce: {
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: rayons.pilule,
+    borderWidth: StyleSheet.hairlineWidth,
+  },
+  puceTexte: { fontFamily: polices.semiBold, fontSize: 12.5, lineHeight: 16 },
 })

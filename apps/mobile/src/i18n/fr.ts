@@ -1581,7 +1581,7 @@ export const fr = {
       vide: 'Gagne une scène de La Ville pour faire grandir tes compétences.',
       niveau: 'Niveau {{n}}',
       lecture: '{{competence}}, niveau {{niveau}}',
-      aDecouvrir: 'Pas encore travaillées : {{liste}}',
+      aDecouvrir: 'Pas encore travaillées',
     },
     partie: {
       meta: '{{date}} · {{niveau}}',

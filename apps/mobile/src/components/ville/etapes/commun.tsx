@@ -18,6 +18,7 @@ import Animated, {
   FadeIn,
   FadeInUp,
   FadeOut,
+  LinearTransition,
   useAnimatedStyle,
   useSharedValue,
   withRepeat,
@@ -257,6 +258,9 @@ export function Feuille({
     <Animated.View
       entering={FadeInUp.duration(300)}
       exiting={FadeOut.duration(160)}
+      // A sheet whose content grows (the result once the play is saved, an answer's explanation)
+      // rises to its new height instead of jumping.
+      layout={LinearTransition.duration(280)}
       onLayout={(e) => surHauteur?.(e.nativeEvent.layout.height)}
       style={[styles.feuille, { paddingBottom: bas + espaces.m }, style]}
     >

@@ -14,9 +14,11 @@ import { CarteCompetences } from '@/components/ville/CarteCompetences'
 import { Bouton } from '@/components/ui/Bouton'
 import { Carte } from '@/components/ui/Carte'
 import { Degrade } from '@/components/ui/Degrade'
+import { Halo } from '@/components/ui/Halo'
 import { Icone, type NomMaterial, type NomSF } from '@/components/ui/Icone'
 import { CarteSquelette, Os, Squelette } from '@/components/ui/Squelette'
 import { Titre } from '@/components/ui/Titre'
+import { useDefilement, VerreStatut } from '@/components/ui/VerreStatut'
 import { useAnimationsReduites } from '@/hooks/useAnimationsReduites'
 import { t } from '@/i18n/fr'
 import { useActualisation } from '@/services/actualisation'
@@ -78,6 +80,7 @@ function Progression({ resume }: { resume: ResumeProgres }) {
   const ville = drapeaux.data?.ville === true
   const maVille = useMaVille(ville)
   const entree = useEntree()
+  const { defilement, surDefilement } = useDefilement()
 
   // The tab stays mounted: coming back to it reads again what went stale while away.
   useFocusEffect(
@@ -100,263 +103,229 @@ function Progression({ resume }: { resume: ResumeProgres }) {
   const recents = journal.data ?? []
 
   return (
-    <ScrollView
-      refreshControl={
-        <RefreshControl
-          refreshing={actualisation}
-          onRefresh={() => void actualiser()}
-          tintColor={theme.lien}
-        />
-      }
-      style={{ backgroundColor: theme.fond }}
-      contentContainerStyle={[
-        styles.contenu,
-        { paddingTop: insets.top + espaces.m, paddingBottom: espaceBarre },
-      ]}
-    >
-      <View style={styles.entete}>
-        <Titre niveau="ecran" style={styles.titre}>
-          {t('progres.titre')}
-        </Titre>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t('progres.points', { points: nombreEntier(resume.points.solde) })}
-          accessibilityHint={t('progres.recompenses')}
-          onPress={() => router.push('/recompenses')}
-          style={({ pressed }) => [
-            styles.pastillePoints,
-            { backgroundColor: theme.sombre ? theme.carteDouce : couleurs.bleuDoux },
-            pressed && styles.presse,
-          ]}
-        >
-          <Icone sf="bolt.fill" material="bolt" taille={15} couleur={theme.lien} />
-          <Text style={[styles.pastilleTexte, { color: theme.lien }]}>
-            {nombreEntier(resume.points.solde)}
-          </Text>
-        </Pressable>
-      </View>
+    <View style={[styles.racine, { backgroundColor: theme.fond }]}>
+      <Animated.ScrollView
+        onScroll={surDefilement}
+        scrollEventThrottle={16}
+        refreshControl={
+          <RefreshControl
+            refreshing={actualisation}
+            onRefresh={() => void actualiser()}
+            tintColor={theme.lien}
+          />
+        }
+        contentContainerStyle={[
+          styles.contenu,
+          { paddingTop: insets.top + espaces.m, paddingBottom: espaceBarre },
+        ]}
+      >
+        <View style={styles.entete}>
+          <Titre niveau="ecran" style={styles.titre}>
+            {t('progres.titre')}
+          </Titre>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('progres.points', { points: nombreEntier(resume.points.solde) })}
+            accessibilityHint={t('progres.recompenses')}
+            onPress={() => router.push('/recompenses')}
+            style={({ pressed }) => [
+              styles.pastillePoints,
+              { backgroundColor: theme.sombre ? theme.carteDouce : couleurs.bleuDoux },
+              pressed && styles.presse,
+            ]}
+          >
+            <Icone sf="bolt.fill" material="bolt" taille={15} couleur={theme.lien} />
+            <Text style={[styles.pastilleTexte, { color: theme.lien }]}>
+              {nombreEntier(resume.points.solde)}
+            </Text>
+          </Pressable>
+        </View>
 
-      <Animated.View {...entree(0)}>
-        <HeroSerie serie={serie} />
-      </Animated.View>
-
-      <Animated.View {...entree(1)}>
-        <Carte style={styles.carte}>
-          <Etiquette>{t('progres.mois.titre')}</Etiquette>
-          <View style={styles.chiffres}>
-            <Chiffre
-              valeur={formaterDureeLongue(mois.duree_parole_s)}
-              libelle={t('progres.mois.parole')}
-            />
-            <View style={[styles.filetVertical, { backgroundColor: theme.bordure }]} />
-            {ville ? (
-              <>
-                <Chiffre
-                  valeur={nombreEntier(mois.parties)}
-                  libelle={t(mois.parties <= 1 ? 'progres.mois.scene' : 'progres.mois.scenes')}
-                />
-                <View style={[styles.filetVertical, { backgroundColor: theme.bordure }]} />
-                <Chiffre
-                  valeur={nombreEntier(mois.scenes_gagnees)}
-                  libelle={t(
-                    mois.scenes_gagnees <= 1 ? 'progres.mois.gagnee' : 'progres.mois.gagnees',
-                  )}
-                />
-              </>
-            ) : (
-              <>
-                <Chiffre
-                  valeur={nombreEntier(mois.prises)}
-                  libelle={t(mois.prises <= 1 ? 'progres.mois.prise' : 'progres.mois.prises')}
-                />
-                <View style={[styles.filetVertical, { backgroundColor: theme.bordure }]} />
-                <Chiffre
-                  valeur={nombreEntier(mois.defis_releves)}
-                  libelle={t(mois.defis_releves <= 1 ? 'progres.mois.defi' : 'progres.mois.defis')}
-                />
-              </>
-            )}
-          </View>
-        </Carte>
-      </Animated.View>
-
-      {ville && maVille.data ? (
-        <Animated.View {...entree(2)}>
-          <CarteCompetences competences={maVille.data.competences} />
+        <Animated.View {...entree(0)}>
+          <HeroSerie serie={serie} />
         </Animated.View>
-      ) : null}
 
-      {recents.length > 0 ? (
-        <Animated.View {...entree(2)}>
-          <Carte style={styleCarteJournal}>
-            <View style={styles.enteteJournal}>
-              <Etiquette>{t('journal.titre')}</Etiquette>
-              <Pressable
-                accessibilityRole="button"
-                onPress={() => router.push('/journal')}
-                hitSlop={10}
-                style={({ pressed }) => [styles.toutVoir, pressed && styles.presse]}
-              >
-                <Text style={[styles.lien, { color: theme.lien }]}>{t('journal.toutVoir')}</Text>
-                <Icone
-                  sf="chevron.right"
-                  material="chevron-right"
-                  taille={13}
-                  couleur={theme.lien}
-                />
-              </Pressable>
-            </View>
-            {recents.map((ligne, index) => (
-              <LigneJournal
-                key={`${ligne.genre}:${ligne.id}`}
-                ligne={ligne}
-                premiere={index === 0}
+        <Animated.View {...entree(1)}>
+          <Carte style={styles.carte}>
+            <Etiquette>{t('progres.mois.titre')}</Etiquette>
+            <View style={styles.chiffres}>
+              <Chiffre
+                valeur={formaterDureeLongue(mois.duree_parole_s)}
+                libelle={t('progres.mois.parole')}
               />
-            ))}
+              <View style={[styles.filetVertical, { backgroundColor: theme.bordure }]} />
+              {ville ? (
+                <>
+                  <Chiffre
+                    valeur={nombreEntier(mois.parties)}
+                    libelle={t(mois.parties <= 1 ? 'progres.mois.scene' : 'progres.mois.scenes')}
+                  />
+                  <View style={[styles.filetVertical, { backgroundColor: theme.bordure }]} />
+                  <Chiffre
+                    valeur={nombreEntier(mois.scenes_gagnees)}
+                    libelle={t(
+                      mois.scenes_gagnees <= 1 ? 'progres.mois.gagnee' : 'progres.mois.gagnees',
+                    )}
+                  />
+                </>
+              ) : (
+                <>
+                  <Chiffre
+                    valeur={nombreEntier(mois.prises)}
+                    libelle={t(mois.prises <= 1 ? 'progres.mois.prise' : 'progres.mois.prises')}
+                  />
+                  <View style={[styles.filetVertical, { backgroundColor: theme.bordure }]} />
+                  <Chiffre
+                    valeur={nombreEntier(mois.defis_releves)}
+                    libelle={t(
+                      mois.defis_releves <= 1 ? 'progres.mois.defi' : 'progres.mois.defis',
+                    )}
+                  />
+                </>
+              )}
+            </View>
           </Carte>
         </Animated.View>
-      ) : null}
 
-      {grille ? (
-        <Animated.View {...entree(3)}>
-          <CarteGrille grille={grille} />
-        </Animated.View>
-      ) : null}
+        {ville && maVille.data ? (
+          <Animated.View {...entree(2)}>
+            <CarteCompetences competences={maVille.data.competences} />
+          </Animated.View>
+        ) : null}
 
-      {debit ? (
-        <Animated.View {...entree(4)}>
-          <Carte teinte="voix" style={styles.carte}>
-            <Etiquette>{t('progres.debit.titre')}</Etiquette>
-            <Text style={[typographie.chiffre, { color: theme.texte }]}>
-              {t('progres.debit.valeur', { debit: arrondir(debit.valeur) })}
-            </Text>
-            <View style={[styles.barre, { backgroundColor: theme.carte }]}>
-              <View
-                style={[
-                  styles.zone,
-                  {
-                    backgroundColor: theme.voix,
-                    left: `${positionDebit(DEBIT_ZONE_MIN) * 100}%`,
-                    width: `${(positionDebit(DEBIT_ZONE_MAX) - positionDebit(DEBIT_ZONE_MIN)) * 100}%`,
-                  },
-                ]}
-              />
-              <View
-                style={[
-                  styles.curseur,
-                  { backgroundColor: theme.texte, left: `${positionDebit(debit.valeur) * 100}%` },
-                ]}
-              />
-            </View>
-            <View style={styles.ligne}>
-              {(['pose', 'zone', 'presse'] as const).map((zone) => (
-                <Text
-                  key={zone}
-                  style={[
-                    styles.sousEtiquette,
-                    {
-                      flex: 1,
-                      textAlign: zone === 'pose' ? 'left' : zone === 'zone' ? 'center' : 'right',
-                      color: zoneDebit(debit.valeur) === zone ? theme.texte : theme.texteTertiaire,
-                    },
-                  ]}
+        {recents.length > 0 ? (
+          <Animated.View {...entree(2)}>
+            <Carte style={styleCarteJournal}>
+              <View style={styles.enteteJournal}>
+                <Etiquette>{t('journal.titre')}</Etiquette>
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() => router.push('/journal')}
+                  hitSlop={10}
+                  style={({ pressed }) => [styles.toutVoir, pressed && styles.presse]}
                 >
-                  {t(`progres.debit.${zone}`)}
-                </Text>
-              ))}
-            </View>
-            {premiere && premiere.debit !== null && premiere.enregistre_le !== debit.quand ? (
-              <View style={styles.depuis}>
-                <Icone
-                  sf="clock.arrow.circlepath"
-                  material="history"
-                  taille={14}
-                  couleur={theme.texteTertiaire}
+                  <Text style={[styles.lien, { color: theme.lien }]}>{t('journal.toutVoir')}</Text>
+                  <Icone
+                    sf="chevron.right"
+                    material="chevron-right"
+                    taille={13}
+                    couleur={theme.lien}
+                  />
+                </Pressable>
+              </View>
+              {recents.map((ligne, index) => (
+                <LigneJournal
+                  key={`${ligne.genre}:${ligne.id}`}
+                  ligne={ligne}
+                  premiere={index === 0}
                 />
-                <Text style={[styles.note, { color: theme.texteSecondaire }]}>
-                  {t('progres.debit.premiere', { debit: arrondir(premiere.debit) })}
+              ))}
+            </Carte>
+          </Animated.View>
+        ) : null}
+
+        {grille ? (
+          <Animated.View {...entree(3)}>
+            <CarteGrille grille={grille} />
+          </Animated.View>
+        ) : null}
+
+        {debit ? (
+          <Animated.View {...entree(4)}>
+            <CarteDebit
+              valeur={debit.valeur}
+              premiere={
+                premiere && premiere.debit !== null && premiere.enregistre_le !== debit.quand
+                  ? premiere.debit
+                  : null
+              }
+            />
+          </Animated.View>
+        ) : null}
+
+        {appuis ? (
+          <Animated.View {...entree(5)}>
+            <Carte style={styles.carte}>
+              <View style={styles.enteteCarte}>
+                <Etiquette>{t('progres.appuis.titre')}</Etiquette>
+                <Text style={[styles.sousEtiquette, { color: theme.texteTertiaire }]}>
+                  {t('progres.appuis.sousTitre')}
                 </Text>
               </View>
-            ) : null}
-          </Carte>
-        </Animated.View>
-      ) : null}
-
-      {appuis ? (
-        <Animated.View {...entree(5)}>
-          <Carte style={styles.carte}>
-            <View style={styles.enteteCarte}>
-              <Etiquette>{t('progres.appuis.titre')}</Etiquette>
-              <Text style={[styles.sousEtiquette, { color: theme.texteTertiaire }]}>
-                {t('progres.appuis.sousTitre')}
-              </Text>
-            </View>
-            {appuis.length === 0 ? (
-              <Text style={[typographie.corps, { color: theme.texteSecondaire }]}>
-                {t('progres.appuis.aucun')}
-              </Text>
-            ) : (
-              appuis.map((appui) => (
-                <View key={appui.mot} style={styles.ligne}>
-                  <Text style={[styles.mot, { color: theme.texte, flex: 1 }]}>« {appui.mot} »</Text>
-                  <Text style={[styles.mot, { color: theme.texte }]}>
-                    {appui.avant === null
-                      ? String(appui.apres)
-                      : t('progres.appuis.evolution', { avant: appui.avant, apres: appui.apres })}
+              {appuis.length === 0 ? (
+                <Text style={[typographie.corps, { color: theme.texteSecondaire }]}>
+                  {t('progres.appuis.aucun')}
+                </Text>
+              ) : (
+                appuis.map((appui) => (
+                  <View key={appui.mot} style={styles.ligne}>
+                    <Text style={[styles.mot, { color: theme.texte, flex: 1 }]}>
+                      « {appui.mot} »
+                    </Text>
+                    <Text style={[styles.mot, { color: theme.texte }]}>
+                      {appui.avant === null
+                        ? String(appui.apres)
+                        : t('progres.appuis.evolution', { avant: appui.avant, apres: appui.apres })}
+                    </Text>
+                  </View>
+                ))
+              )}
+              {moinsDAppuis(appuis) ? (
+                <View style={styles.depuis}>
+                  <Icone
+                    sf="checkmark.circle.fill"
+                    material="check-circle"
+                    taille={15}
+                    couleur={theme.succes}
+                  />
+                  <Text style={[styles.note, { color: theme.succes }]}>
+                    {t('progres.appuis.moins')}
                   </Text>
                 </View>
-              ))
-            )}
-            {moinsDAppuis(appuis) ? (
-              <View style={styles.depuis}>
-                <Icone
-                  sf="checkmark.circle.fill"
-                  material="check-circle"
-                  taille={15}
-                  couleur={theme.succes}
-                />
-                <Text style={[styles.note, { color: theme.succes }]}>
-                  {t('progres.appuis.moins')}
+              ) : null}
+            </Carte>
+          </Animated.View>
+        ) : null}
+
+        {comparaison ? (
+          <Animated.View {...entree(6)}>
+            <Carte style={styles.carte}>
+              <Etiquette>{t('progres.mesures.titre')}</Etiquette>
+              <View style={styles.ligne}>
+                <View style={{ flex: 1 }} />
+                <Text
+                  style={[styles.sousEtiquette, styles.colonne, { color: theme.texteTertiaire }]}
+                >
+                  {dateCourte(comparaison.premiere.enregistre_le)}
+                </Text>
+                <Text
+                  style={[styles.sousEtiquette, styles.colonne, { color: theme.texteTertiaire }]}
+                >
+                  {ilYA(comparaison.derniere.enregistre_le)}
                 </Text>
               </View>
-            ) : null}
-          </Carte>
-        </Animated.View>
-      ) : null}
-
-      {comparaison ? (
-        <Animated.View {...entree(6)}>
-          <Carte style={styles.carte}>
-            <Etiquette>{t('progres.mesures.titre')}</Etiquette>
-            <View style={styles.ligne}>
-              <View style={{ flex: 1 }} />
-              <Text style={[styles.sousEtiquette, styles.colonne, { color: theme.texteTertiaire }]}>
-                {dateCourte(comparaison.premiere.enregistre_le)}
-              </Text>
-              <Text style={[styles.sousEtiquette, styles.colonne, { color: theme.texteTertiaire }]}>
-                {ilYA(comparaison.derniere.enregistre_le)}
-              </Text>
-            </View>
-            {comparaison.premiere.bequilles_par_minute !== null &&
-            comparaison.derniere.bequilles_par_minute !== null ? (
-              <Mesure
-                libelle={t('progres.mesures.bequilles')}
-                avant={arrondir(comparaison.premiere.bequilles_par_minute, 1)}
-                apres={arrondir(comparaison.derniere.bequilles_par_minute, 1)}
-              />
-            ) : null}
-            {comparaison.premiere.silences_tenus !== null &&
-            comparaison.derniere.silences_tenus !== null ? (
-              <Mesure
-                libelle={t('progres.mesures.silences')}
-                avant={arrondir(comparaison.premiere.silences_tenus)}
-                apres={arrondir(comparaison.derniere.silences_tenus)}
-              />
-            ) : null}
-          </Carte>
-        </Animated.View>
-      ) : null}
-    </ScrollView>
+              {comparaison.premiere.bequilles_par_minute !== null &&
+              comparaison.derniere.bequilles_par_minute !== null ? (
+                <Mesure
+                  libelle={t('progres.mesures.bequilles')}
+                  avant={arrondir(comparaison.premiere.bequilles_par_minute, 1)}
+                  apres={arrondir(comparaison.derniere.bequilles_par_minute, 1)}
+                />
+              ) : null}
+              {comparaison.premiere.silences_tenus !== null &&
+              comparaison.derniere.silences_tenus !== null ? (
+                <Mesure
+                  libelle={t('progres.mesures.silences')}
+                  avant={arrondir(comparaison.premiere.silences_tenus)}
+                  apres={arrondir(comparaison.derniere.silences_tenus)}
+                />
+              ) : null}
+            </Carte>
+          </Animated.View>
+        ) : null}
+      </Animated.ScrollView>
+      <VerreStatut defilement={defilement} />
+    </View>
   )
 }
 
@@ -423,6 +392,69 @@ function HeroSerie({ serie }: { serie: ResumeProgres['serie'] }) {
           })}
         </View>
       </View>
+    </View>
+  )
+}
+
+/**
+ * The pace on the night, as the profile of the first minute showed it: the number in large, then
+ * a line from posed to pressed with the comfortable zone lit in green and the pace as a gold knob.
+ */
+function CarteDebit({ valeur, premiere }: { valeur: number; premiere: number | null }) {
+  const zone = zoneDebit(valeur)
+  const debutZone = positionDebit(DEBIT_ZONE_MIN)
+  const finZone = positionDebit(DEBIT_ZONE_MAX)
+  return (
+    <View style={styles.carteDebit}>
+      <Halo couleur={couleurs.or} intensite={0.16} style={styles.haloDebit} />
+      <Text style={[styles.etiquette, { color: couleurs.encre3 }]}>{t('progres.debit.titre')}</Text>
+      <View style={styles.debitValeur}>
+        <Text style={styles.debitChiffre}>{arrondir(valeur)}</Text>
+        <Text style={styles.debitUnite}>{t('profil.debit')}</Text>
+      </View>
+      <View style={styles.jaugeDebit} accessible={false}>
+        <View style={styles.piste}>
+          <View
+            style={[
+              styles.zone,
+              { left: `${debutZone * 100}%`, width: `${(finZone - debutZone) * 100}%` },
+            ]}
+          />
+        </View>
+        <View style={[styles.repere, { left: `${positionDebit(valeur) * 100}%` }]} />
+        <Text style={[styles.borne, { left: `${debutZone * 100}%` }]}>{DEBIT_ZONE_MIN}</Text>
+        <Text style={[styles.borne, { left: `${finZone * 100}%` }]}>{DEBIT_ZONE_MAX}</Text>
+      </View>
+      <View style={styles.ligne}>
+        {(['pose', 'zone', 'presse'] as const).map((z) => (
+          <Text
+            key={z}
+            style={[
+              styles.sousEtiquette,
+              {
+                flex: 1,
+                textAlign: z === 'pose' ? 'left' : z === 'zone' ? 'center' : 'right',
+                color: zone === z ? couleurs.blanc : couleurs.encre2,
+              },
+            ]}
+          >
+            {t(`progres.debit.${z}`)}
+          </Text>
+        ))}
+      </View>
+      {premiere !== null ? (
+        <View style={[styles.depuis, styles.depuisNuit]}>
+          <Icone
+            sf="clock.arrow.circlepath"
+            material="history"
+            taille={14}
+            couleur={couleurs.encre2}
+          />
+          <Text style={[styles.note, { color: couleurs.encre3 }]}>
+            {t('progres.debit.premiere', { debit: arrondir(premiere) })}
+          </Text>
+        </View>
+      ) : null}
     </View>
   )
 }
@@ -638,6 +670,7 @@ function Apercu({
 }
 
 const styles = StyleSheet.create({
+  racine: { flex: 1 },
   contenu: { paddingHorizontal: espaces.xl, gap: 14 },
   pile: { gap: 14 },
   presse: { opacity: 0.8 },
@@ -741,9 +774,62 @@ const styles = StyleSheet.create({
   jaugePleine: { height: 7, borderRadius: rayons.pilule },
   depuis: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 2 },
   note: { fontFamily: polices.semiBold, fontSize: 12.5, lineHeight: 18 },
-  barre: { height: 10, borderRadius: rayons.pilule, overflow: 'visible', marginTop: espaces.xs },
-  zone: { position: 'absolute', top: 0, bottom: 0, borderRadius: rayons.pilule },
-  curseur: { position: 'absolute', top: -4, width: 4, height: 18, borderRadius: 2, marginLeft: -2 },
+  carteDebit: {
+    borderRadius: rayons.hero,
+    padding: espaces.xl,
+    gap: espaces.xs,
+    overflow: 'hidden',
+    backgroundColor: couleurs.bleuNuit,
+  },
+  haloDebit: { top: -140, right: -140, left: '35%', bottom: '25%' },
+  debitValeur: { flexDirection: 'row', alignItems: 'baseline', gap: espaces.s, flexWrap: 'wrap' },
+  debitChiffre: {
+    fontFamily: polices.extraBold,
+    fontSize: 56,
+    lineHeight: 62,
+    letterSpacing: -2,
+    color: couleurs.blanc,
+    fontVariant: ['tabular-nums'],
+  },
+  debitUnite: { fontFamily: polices.bold, fontSize: 16, color: couleurs.encre3, flexShrink: 1 },
+  jaugeDebit: { height: 44, justifyContent: 'center', marginTop: -espaces.xs },
+  piste: {
+    height: 8,
+    borderRadius: 4,
+    overflow: 'hidden',
+    backgroundColor: 'rgba(255, 255, 255, 0.12)',
+  },
+  zone: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    opacity: 0.9,
+    backgroundColor: couleurs.vertSurNuit,
+  },
+  repere: {
+    position: 'absolute',
+    top: 8,
+    width: 20,
+    height: 20,
+    marginLeft: -10,
+    borderRadius: 10,
+    borderWidth: 3,
+    borderColor: couleurs.bleuNuit,
+    backgroundColor: couleurs.or,
+  },
+  borne: {
+    position: 'absolute',
+    bottom: -4,
+    width: 40,
+    marginLeft: -20,
+    textAlign: 'center',
+    fontFamily: polices.bold,
+    fontSize: 11,
+    lineHeight: 14,
+    color: couleurs.encre2,
+    fontVariant: ['tabular-nums'],
+  },
+  depuisNuit: { marginTop: espaces.xs },
   colonne: { width: 72, textAlign: 'right' },
   vide: { flexGrow: 1, paddingHorizontal: espaces.xl, alignItems: 'center', gap: espaces.m },
   bulle: { marginBottom: espaces.s },

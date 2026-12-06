@@ -12,6 +12,7 @@ import {
 } from '@leq/domaine'
 import type { Commande, Evenement } from '@leq/ville/protocole'
 import { useQueryClient } from '@tanstack/react-query'
+import { BlurView } from 'expo-blur'
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
@@ -28,7 +29,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { useBarreEtatClaire } from '@/components/BarreEtat'
 import { Bouton } from '@/components/ui/Bouton'
+import { Eclats } from '@/components/ui/Eclats'
+import { Halo } from '@/components/ui/Halo'
 import { Icone } from '@/components/ui/Icone'
+import { BarresNiveau } from '@/components/ville/BarresNiveau'
 import { BlocRetour, LignesPartie } from '@/components/ville/BilanPartie'
 import { useMinuteries } from '@/hooks/useMinuteries'
 import { usePorteMicro } from '@/hooks/usePorteMicro'
@@ -55,6 +59,7 @@ import { nombreEntier } from '@/services/nombres'
 import { useSerie } from '@/services/progres'
 import { allerAOnglet } from '@/services/onglets'
 import { useSession } from '@/services/supabase'
+import { vibrerLeger, vibrerSucces } from '@/services/vibrations'
 import {
   completerPartie,
   demanderRetour,
@@ -85,7 +90,7 @@ import {
 } from '@/services/ville/scene'
 import { scenesRestantes } from '@/services/ville/voixHaute'
 import { FondSombre } from '@/theme/FondSombre'
-import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
+import { couleurs, espaces, polices, rayons } from '@/theme/tokens'
 
 type Phase = 'intro' | 'etape' | 'echec' | 'resultat'
 
@@ -465,7 +470,8 @@ function Scene({
               accessibilityRole="button"
               accessibilityLabel={t('commun.fermer')}
             >
-              <Icone sf="xmark" material="close" taille={18} couleur={couleurs.blanc} />
+              <BlurView intensity={40} tint="dark" style={StyleSheet.absoluteFill} />
+              <Icone sf="xmark" material="close" taille={16} couleur={couleurs.blanc} />
             </Pressable>
             {phase === 'etape' && contenu.etapes.length > 1 ? (
               <View style={styles.pastille}>
@@ -491,37 +497,19 @@ function Scene({
                     <Text style={styles.etiquette}>
                       {t('ville.scene.difficulte').toUpperCase()}
                     </Text>
-                    <View style={styles.puces}>
-                      {RANGS.map((r) => {
-                        const ouvert = r <= plafond
-                        const choisi = r === rang
-                        return (
-                          <Pressable
-                            key={r}
-                            disabled={!ouvert}
-                            onPress={() => setRang(r)}
-                            accessibilityRole="button"
-                            accessibilityState={{ selected: choisi, disabled: !ouvert }}
-                            style={[
-                              styles.niveau,
-                              choisi && styles.niveauChoisi,
-                              !ouvert && styles.niveauFerme,
-                            ]}
-                          >
-                            {!ouvert ? (
-                              <Icone
-                                sf="lock.fill"
-                                material="lock"
-                                taille={11}
-                                couleur={couleurs.encre2}
-                              />
-                            ) : null}
-                            <Text style={[styles.niveauTexte, choisi && styles.niveauTexteChoisi]}>
-                              {nomNiveau(r)}
-                            </Text>
-                          </Pressable>
-                        )
-                      })}
+                    <View style={styles.echelle}>
+                      {RANGS.map((r) => (
+                        <Niveau
+                          key={r}
+                          rang={r}
+                          ouvert={r <= plafond}
+                          choisi={r === rang}
+                          onChoisir={() => {
+                            if (r !== rang) vibrerLeger()
+                            setRang(r)
+                          }}
+                        />
+                      ))}
                     </View>
                     {plafond < 4 ? (
                       <Texte faible>
@@ -603,6 +591,49 @@ function Scene({
         </View>
       </FondSombre>
     </HauteurFeuille.Provider>
+  )
+}
+
+/** One difficulty on the ladder: its bars rise with it; a closed one shows its lock. */
+function Niveau({
+  rang,
+  ouvert,
+  choisi,
+  onChoisir,
+}: {
+  rang: Rang
+  ouvert: boolean
+  choisi: boolean
+  onChoisir: () => void
+}) {
+  const encre = choisi ? couleurs.bleuNuit : couleurs.blanc
+  return (
+    <Pressable
+      disabled={!ouvert}
+      onPress={onChoisir}
+      accessibilityRole="button"
+      accessibilityLabel={nomNiveau(rang)}
+      accessibilityState={{ selected: choisi, disabled: !ouvert }}
+      style={({ pressed }) => [
+        styles.niveau,
+        choisi && styles.niveauChoisi,
+        pressed && !choisi && styles.niveauAppuye,
+      ]}
+    >
+      <View style={styles.marque}>
+        {ouvert ? (
+          <BarresNiveau rang={rang} couleur={encre} />
+        ) : (
+          <Icone sf="lock.fill" material="lock" taille={12} couleur={couleurs.encre2} />
+        )}
+      </View>
+      <Text
+        numberOfLines={1}
+        style={[styles.niveauTexte, { color: ouvert ? encre : couleurs.encre2 }]}
+      >
+        {nomNiveau(rang)}
+      </Text>
+    </Pressable>
   )
 }
 
@@ -714,7 +745,7 @@ function Resultat({
   onQuitter: () => void
   onReessayer: () => void
 }) {
-  const { gagnee, decision, conseil, lignes, parle } = resumer(resultats, nom)
+  const { gagnee, decision, conseil, lignes } = resumer(resultats, nom)
   const affichees = lignesAffichees(
     lignes,
     resultats.flatMap((r) => r.moments),
@@ -729,16 +760,28 @@ function Resultat({
   })
   // A win at a difficulty already won: the next one up is what makes the skills grow.
   const niveauAGagner = Math.max(rang, avant.meilleur ?? 0) + 1
+  useEffect(() => {
+    if (gagnee) vibrerSucces()
+  }, [gagnee])
 
   return (
     <Feuille bas={bas} style={{ maxHeight: hauteur }}>
       <ScrollView contentContainerStyle={styles.defile} showsVerticalScrollIndicator={false}>
-        <Animated.Text
-          entering={ZoomIn.delay(100).springify(500).dampingRatio(0.55)}
-          style={[styles.verdict, !gagnee && styles.verdictPerdu]}
-        >
-          {gagnee ? t('ville.resultat.gagne') : t('ville.resultat.perdu')}
-        </Animated.Text>
+        <View style={styles.tete}>
+          {gagnee ? <Halo couleur={couleurs.or} intensite={0.3} style={styles.halo} /> : null}
+          <Animated.Text
+            entering={ZoomIn.delay(100).springify(500).dampingRatio(0.55)}
+            style={[styles.verdict, !gagnee && styles.verdictPerdu]}
+          >
+            {gagnee ? t('ville.resultat.gagne') : t('ville.resultat.perdu')}
+          </Animated.Text>
+          <Animated.View entering={FadeIn.delay(350)} style={styles.niveauJoue}>
+            <BarresNiveau rang={rang} couleur={gagnee ? couleurs.or : couleurs.encre2} />
+            <Text style={[styles.niveauJoueTexte, !gagnee && styles.niveauJoueTextePerdu]}>
+              {nomNiveau(rang).toUpperCase()}
+            </Text>
+          </Animated.View>
+        </View>
         <View style={styles.recompenses}>
           {enregistrement.etat === 'fait' && enregistrement.points > 0 ? (
             <Animated.View
@@ -787,6 +830,11 @@ function Resultat({
         ) : null}
         <BlocRetour etat={retour} conseil={conseil} />
       </ScrollView>
+      {gagnee ? (
+        <View pointerEvents="none" style={styles.eclats}>
+          <Eclats />
+        </View>
+      ) : null}
       {voixHauteFinie !== null ? (
         <>
           <VoixHauteFinie parJour={voixHauteFinie} />
@@ -829,9 +877,10 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
+    overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(2, 8, 23, 0.55)',
+    backgroundColor: 'rgba(2, 8, 23, 0.3)',
   },
   pastille: {
     paddingHorizontal: 12,
@@ -848,36 +897,52 @@ const styles = StyleSheet.create({
     letterSpacing: 1.2,
     color: couleurs.or,
   },
-  puces: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  niveau: {
+  echelle: {
     flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    paddingHorizontal: 14,
-    paddingVertical: 9,
-    borderRadius: rayons.pilule,
-    borderWidth: 1.5,
-    borderColor: 'rgba(255, 255, 255, 0.22)',
+    gap: 4,
+    padding: 4,
+    borderRadius: 18,
+    backgroundColor: 'rgba(255, 255, 255, 0.07)',
   },
-  niveauChoisi: { backgroundColor: couleurs.or, borderColor: couleurs.or },
-  niveauFerme: { opacity: 0.45 },
+  niveau: {
+    flex: 1,
+    alignItems: 'center',
+    gap: 6,
+    paddingTop: 10,
+    paddingBottom: 9,
+    borderRadius: 14,
+  },
+  niveauChoisi: { backgroundColor: couleurs.or },
+  niveauAppuye: { backgroundColor: 'rgba(255, 255, 255, 0.06)' },
+  marque: { height: 16, justifyContent: 'flex-end' },
   voile: {
     backgroundColor: couleurs.bleuNuit,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  niveauTexte: { fontFamily: polices.bold, fontSize: 14, color: couleurs.blanc },
-  niveauTexteChoisi: { color: couleurs.bleuNuit },
+  niveauTexte: { fontFamily: polices.bold, fontSize: 13 },
   meta: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingTop: 4 },
   metaTexte: { fontFamily: polices.bold, fontSize: 13, color: couleurs.encre3 },
+  tete: { alignItems: 'center', gap: 6, paddingTop: espaces.xs, paddingBottom: espaces.xs },
+  halo: { top: 0, bottom: -espaces.xs, left: espaces.xl, right: espaces.xl },
   verdict: {
     fontFamily: polices.extraBold,
-    fontSize: 44,
-    lineHeight: 50,
+    fontSize: 48,
+    lineHeight: 54,
     textAlign: 'center',
     color: couleurs.or,
-    letterSpacing: -0.8,
+    letterSpacing: -1,
   },
+  niveauJoue: { flexDirection: 'row', alignItems: 'flex-end', gap: 7 },
+  niveauJoueTexte: {
+    fontFamily: polices.extraBold,
+    fontSize: 12,
+    lineHeight: 14,
+    letterSpacing: 1.4,
+    color: couleurs.or,
+  },
+  niveauJoueTextePerdu: { color: couleurs.encre2 },
+  eclats: { position: 'absolute', top: espaces.xl + 30, left: 0, right: 0, alignItems: 'center' },
   verdictPerdu: { color: couleurs.roseSurNuit },
   recompenses: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8 },
   pilule: {

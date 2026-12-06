@@ -265,7 +265,11 @@ export const LignePartieSchema = z.object({
   joue_le: z.string(),
   scenario: z.object({ titre: z.string(), contenu: z.unknown().optional() }).nullable(),
   activite: z
-    .object({ titre: z.string(), lieu: z.object({ nom: z.string() }).nullable() })
+    .object({
+      titre: z.string(),
+      cle_lieu: z.string().nullable().optional(),
+      lieu: z.object({ nom: z.string() }).nullable(),
+    })
     .nullable(),
 })
 
@@ -283,6 +287,8 @@ export interface PartieVue {
   titreScene: string | null
   activite: string | null
   lieu: string | null
+  /** The place's key, for its picture. */
+  cleLieu: string | null
   rang: Rang
   issue: 'gagnee' | 'perdue' | 'interrompue'
   joueLe: string
@@ -334,6 +340,7 @@ export function lirePartie(brut: unknown): PartieVue {
     titreScene: ligne.scenario?.titre ?? null,
     activite: ligne.activite?.titre ?? null,
     lieu: ligne.activite?.lieu?.nom ?? null,
+    cleLieu: ligne.activite?.cle_lieu ?? null,
     rang: rangDe(ligne.rang),
     issue,
     joueLe: ligne.joue_le,

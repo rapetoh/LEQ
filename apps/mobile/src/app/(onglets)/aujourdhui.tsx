@@ -689,7 +689,7 @@ function CarteDerniereScene() {
         <Text style={[styles.surtitre, { color: theme.texteTertiaire }]} numberOfLines={1}>
           {lieu ?? t('aujourdhui.derniereScene')}
         </Text>
-        <Text style={[styles.ligneTitre, { color: theme.texte }]} numberOfLines={1}>
+        <Text style={[styles.ligneTitre, { color: theme.texte }]} numberOfLines={2}>
           {r.titre}
         </Text>
         <Text style={[styles.ligneDetail, { color: theme.texteSecondaire }]} numberOfLines={1}>

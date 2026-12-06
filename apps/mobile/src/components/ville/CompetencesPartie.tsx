@@ -2,10 +2,19 @@
 // gave it and how far it is from its next level. A win at a new difficulty makes them grow; a
 // loss, or a difficulty already won, says what makes them grow. Drawn on bleu nuit.
 import type { GainCompetence } from '@leq/domaine'
+import { useEffect } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
-import Animated, { FadeIn } from 'react-native-reanimated'
+import Animated, {
+  Easing,
+  FadeIn,
+  useAnimatedStyle,
+  useSharedValue,
+  withDelay,
+  withTiming,
+} from 'react-native-reanimated'
 
-import { Jauge, Surtitre } from '@/components/ville/etapes/commun'
+import { Surtitre } from '@/components/ville/etapes/commun'
+import { useAnimationsReduites } from '@/hooks/useAnimationsReduites'
 import { t } from '@/i18n/fr'
 import { couleurs, espaces, polices } from '@/theme/tokens'
 
@@ -39,7 +48,11 @@ export function CompetencesPartie({
                   : t('ville.resultat.niveau', { n: g.apres.niveau })}
               </Text>
             </View>
-            <Jauge valeur={g.apres.part} couleur={atteint ? couleurs.or : couleurs.vertSurNuit} />
+            <JaugeCroissante
+              de={atteint ? 0 : g.avant.part}
+              a={g.apres.part}
+              couleur={atteint ? couleurs.or : couleurs.vertSurNuit}
+            />
           </View>
         )
       })}
@@ -56,7 +69,32 @@ export function CompetencesPartie({
   )
 }
 
+/** The skill's bar, growing from where it stood to where this play takes it. */
+function JaugeCroissante({ de, a, couleur }: { de: number; a: number; couleur: string }) {
+  const reduites = useAnimationsReduites()
+  const valeur = useSharedValue(reduites ? a : de)
+  useEffect(() => {
+    if (reduites) return
+    valeur.set(withDelay(650, withTiming(a, { duration: 900, easing: Easing.out(Easing.cubic) })))
+  }, [a, reduites, valeur])
+  const largeur = useAnimatedStyle(() => ({
+    width: `${Math.round(Math.max(0, Math.min(1, valeur.get())) * 100)}%`,
+  }))
+  return (
+    <View style={styles.jauge}>
+      <Animated.View style={[styles.jaugeRemplie, { backgroundColor: couleur }, largeur]} />
+    </View>
+  )
+}
+
 const styles = StyleSheet.create({
+  jauge: {
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: 'rgba(255, 255, 255, 0.14)',
+    overflow: 'hidden',
+  },
+  jaugeRemplie: { height: 8, borderRadius: 4 },
   bloc: { gap: espaces.xs, paddingTop: espaces.xs },
   ligne: { gap: 6 },
   tete: { flexDirection: 'row', alignItems: 'baseline', gap: espaces.xs },
