@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-11-27, Le quartier live: its four migrations on the hosted project, the server and the admin deployed, the app walked on the simulator against production (section « Le quartier en ligne »); build 63 uploaded (section « Build 63 »). 2026-12-06: app.liebeneloquence.com live, build 64 (section « Le domaine de Rebecca, build 64 »); the home redrawn, build 65 uploaded (section « L'accueil redessiné »). The text reread on every surface, live on the server and the hosted project, build 66 (section « Le texte relu partout, build 66 »). The onboarding redrawn, build 67 uploaded (section « La première minute redessinée »). The Arena redrawn (section « L'Arène redessinée »). Update this file in the same commit as any change of state.
+Last updated: 2026-11-27, Le quartier live: its four migrations on the hosted project, the server and the admin deployed, the app walked on the simulator against production (section « Le quartier en ligne »); build 63 uploaded (section « Build 63 »). 2026-12-06: app.liebeneloquence.com live, build 64 (section « Le domaine de Rebecca, build 64 »); the home redrawn, build 65 uploaded (section « L'accueil redessiné »). The text reread on every surface, live on the server and the hosted project, build 66 (section « Le texte relu partout, build 66 »). The onboarding redrawn, build 67 uploaded (section « La première minute redessinée »). The Arena redrawn (section « L'Arène redessinée »). The admin, the duel page and the app read again page by page, build 68 (section « Les pages qui se présentaient »). Update this file in the same commit as any change of state.
 
 How to read it: one line per phase, then the checklist of the phase in progress, then what has actually been verified on a machine versus what has only been written, then what is blocked and by whom, then the next actions in order.
 
@@ -2678,6 +2678,37 @@ dans `docs/DESIGN-PASS.md` (« A1, A1b, A2, A3, A4 et B4, A6 », 2026-12-06).
 - **Le texte** : `duel.sujetAide` prend une espace insécable entre « en » et « 48 h ».
 - **Vérifié** sur le simulateur (iPhone 18 Pro) contre le projet hébergé, sans compte.
   `npm run check` vert.
+
+## Les pages qui se présentaient, build 68 (2026-12-06)
+
+Roch a ouvert la page de la grille dans l'admin, au hasard, après que la passe du texte avait été
+annoncée finie, et y a lu « Ta grille note les prises de l'Arène… » sous le titre et « Tu reçois
+une grille complète, à corriger avant de la publier. » sur le brouillon vide. Relu ensuite moi-même,
+page par page, l'admin entier (57 écrans), les six pages publiques, l'app entière (`fr.ts` ligne à
+ligne, y compris les listes que l'outil d'écrans ne montre pas) et le texte venu de la base.
+
+- **Admin** : environ 130 phrases retirées ou raccourcies. Plus de phrase sous un titre de page
+  (sauf une consigne de travail), des aides de champ réduites au format, plus de ligne sous les
+  interrupteurs, plus de « Le reste est gardé » ni de « comme tu l'expliquerais à une collègue »,
+  des confirmations à une seule conséquence ou sans message. Les réglages sans libellé dans `fr.ts`
+  sont tous masqués de la page Configuration (vérifié contre la base).
+- **Page du duel** : sept phrases (« Chacun répond au même sujet de son côté », l'aide du prénom,
+  le duel clos en deux phrases…).
+- **App** : « Ton retour arrive ici » écrit deux fois sur l'écran d'attente, « Tes réponses
+  construisent ton parcours », « Comment ça se passe » en trois étapes sous Rétor, l'aide du prénom,
+  le vide de Progrès en deux phrases, « Avec Rebecca · ce mois-ci ». Réglages ne parle plus de
+  votes ni de podium quand l'Arène est éteinte : l'interrupteur devient « Montrer mon prénom et ma
+  photo / Sinon, ta maison dans la ville porte son adresse. ».
+- **La règle** : point 7 de « How the text must not sound » (`docs/STRINGS.md`), « The page that
+  introduces itself ». L'entrée de `docs/DESIGN-PASS.md` note la maquette écartée (X2, « Ton retour
+  arrive ici » devient « Ton retour »).
+- **En ligne** : serveur, admin et pages publiques déployés depuis une copie propre ; les sept
+  routes en 200 sur les deux noms ; les anciennes phrases absentes des fichiers servis, les
+  nouvelles présentes. Aucune migration : rien n'a changé dans la base.
+- **Vérifié** : tests admin (184), web (37), app (325), `npm run strings` ; sur le simulateur contre
+  la production, sans compte : l'accueil, l'Arène, Progrès, Moi, Réglages et la suppression du
+  compte, le nouveau duel, la bienvenue, les questions.
+- **Build 68**, archivé depuis `/Users/roch/Desktop/LEQ-build68`.
 
 ## Next
 
