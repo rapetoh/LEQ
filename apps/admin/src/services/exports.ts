@@ -45,7 +45,7 @@ export async function marquerDemandesTraitees(
     .select('id')
   if (error) throw new Error(error.message)
   if (!Array.isArray(data) || data.length === 0)
-    throw new Error('Aucune ligne modifiée pour cette demande.')
+    throw new Error('No row updated for this data request.')
 }
 
 /**

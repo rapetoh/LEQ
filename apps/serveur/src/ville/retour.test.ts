@@ -218,6 +218,25 @@ describe('assemblerRetour', () => {
     expect(r.forces).toEqual([])
   })
 
+  it('drops a moment that talks about itself, the transcript or the app', () => {
+    const r = assemblerRetour(
+      brut({
+        forces: [moment({ explication: "J'ai noté que tu cites la date au bon moment." })],
+        a_reprendre: [
+          moment({
+            titre: 'Tu as appuyé sur les signatures',
+            phrase: 4,
+            citation: 'quatorze voisins ont signé',
+            explication: 'La transcription montre une hésitation.',
+          }),
+        ],
+      }),
+      phrases,
+    )
+    expect(r.forces).toEqual([])
+    expect(r.a_reprendre).toEqual([])
+  })
+
   it('sets dashes and exclamation marks in the app typography instead of dropping', () => {
     const r = assemblerRetour(brut({ bilan: 'Tu as gagné \u2014 sur la date !' }), phrases)
     expect(r.bilan).toBe('Tu as gagné, sur la date.')

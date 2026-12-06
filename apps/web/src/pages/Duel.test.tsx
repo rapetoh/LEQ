@@ -93,7 +93,7 @@ describe('the duel invitation page', () => {
     afficher()
 
     expect(await screen.findByText(fr.duel.gagne)).toBeInTheDocument()
-    expect(screen.getByText('Duel contre Roch')).toBeInTheDocument()
+    expect(screen.getByText(fr.duel.verdictTitre)).toBeInTheDocument()
     expect(await screen.findByLabelText('La réponse de Roch')).toBeInTheDocument()
     expect(screen.getByLabelText(fr.duel.maReponse)).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: fr.duel.commencer })).not.toBeInTheDocument()
@@ -124,7 +124,7 @@ describe('the duel invitation page', () => {
     afficher()
 
     // The sentence carries a no-break space, which the matcher's normaliser would flatten.
-    expect(await screen.findByText(/n'a pas de verdict/)).toBeInTheDocument()
+    expect(await screen.findByText(fr.duel.sansVerdict)).toBeInTheDocument()
     expect(document.querySelector('audio')).toBeNull()
   })
 
@@ -149,11 +149,12 @@ describe('the duel invitation page', () => {
     expect(document.querySelector('audio')).toBeNull()
   })
 
-  it('says the verdict is rendered by the analysis, not by Rebecca herself', async () => {
+  it('does not explain how the verdict is made on the invitation', async () => {
     lireInvitation.mockResolvedValue(INVITATION)
     afficher()
 
-    expect(await screen.findByText(fr.duel.automatique)).toBeInTheDocument()
+    expect(await screen.findByRole('button', { name: fr.duel.commencer })).toBeInTheDocument()
+    expect(screen.queryByText(/grille|critères/i)).not.toBeInTheDocument()
   })
 
   it('closes the door on a duel that is over, without offering to record', async () => {
@@ -202,7 +203,7 @@ describe('the duel invitation page', () => {
     afficher()
 
     expect(await screen.findByText(fr.duel.closTitre)).toBeInTheDocument()
-    expect(screen.getByText(/le résultat est parti par e-mail/)).toBeInTheDocument()
+    expect(screen.getByText(/le verdict t'a été envoyé par e-mail/)).toBeInTheDocument()
   })
 
   it('takes the person who already answered straight back to the wait', async () => {

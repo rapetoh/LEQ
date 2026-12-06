@@ -22,7 +22,12 @@ import type { Mesures, Transcription } from '../contrat.js'
 import type { LigneSujetPrise, TypeTentative } from '../db.js'
 import type { ConsommationTexte } from '../debat/consommation.js'
 import { nettoyerCitation, normaliser } from '../debat/debrief.js'
-import { contientFormuleInterdite, redresserApostrophes, typographier } from '../openai/client.js'
+import {
+  contientFormuleInterdite,
+  contientVocabulaireInterne,
+  redresserApostrophes,
+  typographier,
+} from '../openai/client.js'
 
 /** Below this many words there is nothing to quote and nothing to say: no call is made. */
 export const MOTS_MIN_RETOUR_ECRIT = 15
@@ -247,13 +252,6 @@ export function retrouverCitation(
 // ------------------------------------------------------------------------------------------
 
 /**
- * Words that only make sense to us. The person never asked for a transcript or a model: the
- * feedback talks about what they did, and the screen already says it comes from the analysis.
- */
-const VOCABULAIRE_INTERNE =
-  /\b(?:la transcription|transcrit|le modèle|l'IA|intelligence artificielle|l'application)\b|(?:^|[.?!]\s+)(?:Je|J'ai)\b/iu
-
-/**
  * The French a person reads, set the way the app sets it: typography first (dashes, exclamation
  * marks, the spaces before « : » and around guillemets), then a no-break space between a number
  * and its unit.
@@ -266,7 +264,7 @@ export function phrase(valeur: unknown): string {
 }
 
 function propre(valeur: string): boolean {
-  return valeur !== '' && !contientFormuleInterdite(valeur) && !VOCABULAIRE_INTERNE.test(valeur)
+  return valeur !== '' && !contientFormuleInterdite(valeur) && !contientVocabulaireInterne(valeur)
 }
 
 /** Every sentence of the answer the model wrote itself, quotes left out. */

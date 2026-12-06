@@ -133,7 +133,8 @@ describe('a turn', () => {
       {
         numero: 2,
         locuteur: 'retor',
-        texte: 'Contre-argument 1 sur « Le télétravail a tué la vie de bureau. », ton ferme.',
+        texte:
+          'Je maintiens la thèse\u00a0: «\u202fLe télétravail a tué la vie de bureau\u202f». Donne-moi un exemple précis qui prouve le contraire.',
       },
     ])
   })

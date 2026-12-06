@@ -88,7 +88,7 @@ describe('assemblerRetour', () => {
     expect(retour).not.toBeNull()
     // The dash and the exclamation mark are set right rather than costing the sentence.
     expect(retour?.bilan).toBe(
-      "Tu t'es présentée en trois phrases claires, du prénom jusqu'à la raison de ta venue, sans te perdre en route.",
+      "Tu as dit qui tu es en trois phrases claires, du prénom jusqu'à la raison de ta venue, sans te perdre en route.",
     )
     expect(retour?.forces.map((f) => f.citation)).toEqual([
       "Bonjour, je m'appelle Camille, j'ai trente-deux ans",

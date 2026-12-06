@@ -86,10 +86,10 @@
   {
     "cle": "mi_temps_basket_u15",
     "activite": "mi_temps",
-    "titre": "Moins dix-huit à la pause",
+    "titre": "Dix-huit points de retard",
     "contenu": {
       "version": 1,
-      "accroche": "Tes moins de 15 ans ont dix-huit points de retard et ne se regardent plus.",
+      "accroche": "Tes moins de 15 ans se renvoient la faute et ne se regardent plus.",
       "situation": "Tu entraînes l'équipe de basket des moins de 15 ans. À la mi-temps, vous perdez 38 à 20. Deux joueurs se renvoient la faute, les autres fixent leurs chaussures. Ils ont quatorze ans et attendent une raison de retourner sur le terrain.",
       "decor": {
         "cle": "vestiaire",
@@ -130,7 +130,7 @@
       "etapes": [
         {
           "mecanique": "raconter",
-          "consigne": "Raconte un moment de la saison avec les deux cartes. Marque une pause avant ta dernière phrase.",
+          "consigne": "Raconte un moment de la saison.",
           "cartes": [
             {
               "genre": "Le moment",
@@ -180,7 +180,7 @@
       "etapes": [
         {
           "mecanique": "raconter",
-          "consigne": "Raconte ce qui a fait cette équipe avec les deux cartes. Marque une pause avant ta dernière phrase.",
+          "consigne": "Raconte ce qui a fait cette équipe.",
           "cartes": [
             {
               "genre": "Un souvenir",
@@ -205,7 +205,7 @@
           ],
           "duree_s": 75,
           "pause_finale": true,
-          "conseil": "Commence par une image précise : un lieu, un bruit, un geste. Le reste suit."
+          "conseil": "Commence par une image précise : un lieu, un bruit, un geste."
         }
       ]
     }
@@ -230,7 +230,7 @@
       "etapes": [
         {
           "mecanique": "raconter",
-          "consigne": "Raconte la saison avec les trois cartes. Marque une pause avant ta dernière phrase.",
+          "consigne": "Raconte la saison.",
           "cartes": [
             {
               "genre": "Le moment",
@@ -253,7 +253,7 @@
               ]
             },
             {
-              "genre": "Qui",
+              "genre": "Quelqu'un",
               "options": [
                 "La passeuse arrivée en janvier",
                 "Le libéro qui ne parle jamais",
@@ -290,7 +290,7 @@
       "etapes": [
         {
           "mecanique": "raconter",
-          "consigne": "Raconte ce tournoi avec les deux cartes. Marque une pause avant ta dernière phrase.",
+          "consigne": "Raconte ce tournoi.",
           "cartes": [
             {
               "genre": "Un moment du tournoi",
@@ -580,10 +580,10 @@
       "etapes": [
         {
           "mecanique": "tri",
-          "consigne": "Range chaque phrase : elle relève l'équipe, ou elle l'enfonce.",
+          "consigne": "Range chaque phrase à sa place.",
           "categories": [
             { "cle": "releve", "nom": "Relève l'équipe" },
-            { "cle": "enfonce", "nom": "L'enfonce" }
+            { "cle": "enfonce", "nom": "Enfonce l'équipe" }
           ],
           "elements": [
             { "texte": "On a eu trois occasions franches. La prochaine, on la met.", "categorie": "releve", "explication": "Un fait réel montre que le but est à portée." },
@@ -618,7 +618,7 @@
       "etapes": [
         {
           "mecanique": "tri",
-          "consigne": "Range chaque phrase : un fait du match, un reproche, ou une consigne.",
+          "consigne": "Range chaque phrase à sa place.",
           "categories": [
             { "cle": "fait", "nom": "Un fait du match" },
             { "cle": "reproche", "nom": "Un reproche" },
@@ -657,7 +657,7 @@
       "etapes": [
         {
           "mecanique": "tri",
-          "consigne": "Range chaque phrase : à dire devant l'équipe, ou en tête-à-tête.",
+          "consigne": "Range chaque phrase à sa place.",
           "categories": [
             { "cle": "equipe", "nom": "Devant l'équipe" },
             { "cle": "seul", "nom": "En tête-à-tête" }
@@ -698,7 +698,7 @@
       "etapes": [
         {
           "mecanique": "tri",
-          "consigne": "Range chaque consigne : précise, ou trop vague.",
+          "consigne": "Range chaque consigne à sa place.",
           "categories": [
             { "cle": "precise", "nom": "Précise" },
             { "cle": "vague", "nom": "Trop vague" }
@@ -736,7 +736,7 @@
       "etapes": [
         {
           "mecanique": "tri",
-          "consigne": "Range chaque phrase : elle parle de ce que l'enfant a fait, ou elle lui colle une étiquette.",
+          "consigne": "Range chaque phrase à sa place.",
           "categories": [
             { "cle": "fait", "nom": "Ce qu'il a fait" },
             { "cle": "etiquette", "nom": "Une étiquette" }
@@ -899,7 +899,7 @@
     "titre": "Les rencontres associatives",
     "contenu": {
       "version": 1,
-      "accroche": "Cent cinquante habitants, trois minutes, et l'envie de s'engager à leur donner.",
+      "accroche": "Cent cinquante habitants, et trois minutes pour leur donner envie de s'engager.",
       "situation": "Samedi, l'auditorium accueille les rencontres de la vie associative. Hélène Vasseur, journaliste au quotidien local, anime l'après-midi. Chaque intervenant tire un sujet au sort et a trois minutes pour parler à cent cinquante habitants.",
       "decor": {
         "cle": "auditorium",
@@ -1434,7 +1434,7 @@
     "titre": "Trop technique",
     "contenu": {
       "version": 1,
-      "accroche": "Ta dernière diapositive était trop technique. Qui est perdu, et qui est avec toi ?",
+      "accroche": "Des parents décrochent depuis ta dernière diapositive. Qui est perdu, qui te suit ?",
       "situation": "Tu expliques à des parents d'élèves comment fonctionne la nouvelle application de réservation de la cantine. Ta dernière diapositive était pleine de termes techniques. Regarde la salle avant de continuer, puis une seconde fois quelques minutes plus tard.",
       "decor": {
         "cle": "auditorium",
@@ -1651,7 +1651,7 @@
             "Ton parcours jusqu'au diplôme",
             "Ce qui est dur : le rythme et les familles inquiètes",
             "Ce qui te fait rester : un patient qui t'a marqué·e",
-            "Comment savoir si c'est fait pour toi : un stage"
+            "Comment savoir si c'est fait pour eux : un stage"
           ],
           "leurres": [
             "Le salaire en début de carrière",
@@ -1762,7 +1762,7 @@
   {
     "cle": "pauses_auditorium_mains_levees",
     "activite": "pauses_auditorium",
-    "titre": "Levez la main",
+    "titre": "« Levez la main »",
     "contenu": {
       "version": 1,
       "accroche": "Ton ouverture fait lever la main à deux cents collègues. Laisse-leur le temps.",

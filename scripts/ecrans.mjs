@@ -18,7 +18,7 @@
  *   3. a shared key sitting under two different titles, where number or gender stops agreeing.
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { dirname, join, relative, sep } from 'node:path'
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -41,69 +41,80 @@ const APPLICATIONS = [
   { nom: 'web', strings: 'apps/web/src/fr.ts', ecrans: ['apps/web/src'], motif: /\bfr\.([\w.]+)/g },
 ]
 
-/** Flattens a `fr.ts` object literal to "cle.pointee" -> the string a person reads. */
-function lireStrings(chemin) {
-  const source = readFileSync(join(RACINE, chemin), 'utf8').split('} as const')[0]
+/**
+ * Every quoted string of a source file, keyed by the text it stands for, so a string is shown as
+ * it is written: « e‑mail » stays visibly not a plain hyphen.
+ */
+function ecritures(source) {
+  const decoder = (brut) =>
+    brut.replace(/\\u([0-9a-fA-F]{4})|\\(.)/g, (_, hex, car) =>
+      hex ? String.fromCharCode(parseInt(hex, 16)) : car,
+    )
+  const parTexte = new Map()
+  for (const m of source.matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"/g)) {
+    const brut = m[1] ?? m[2]
+    const texte = decoder(brut)
+    if (!parTexte.has(texte)) parTexte.set(texte, brut)
+  }
+  return parTexte
+}
+
+/**
+ * What a key shows: a string as written; a string with values as its template, the values left
+ * as written (`${n} défis`); a function that picks between sentences as its source, on one line;
+ * a list (the legal pages) as each of its strings, in order.
+ */
+function texteDe(valeur, parTexte) {
+  if (typeof valeur === 'string') return parTexte.get(valeur) ?? valeur
+  if (typeof valeur === 'function') {
+    // Node strips the types to blanks: « (n        ) » reads « (n) ». Only line breaks and
+    // indentation are folded, so a no-break space inside a sentence stays one.
+    const source = valeur.toString().replace(
+      /^\(([^)]*)\)/,
+      (_, p) =>
+        `(${p
+          .split(',')
+          .map((x) => x.trim())
+          .join(', ')})`,
+    )
+    const gabarit = /^\([^)]*\)\s*=>\s*`([^`]*)`$/s.exec(source)
+    return gabarit ? gabarit[1] : source.replace(/[ \t\r\n]+/g, ' ')
+  }
+  if (Array.isArray(valeur)) {
+    const lignes = []
+    const parcourir = (v) => {
+      if (typeof v === 'string') lignes.push(parTexte.get(v) ?? v)
+      else if (v && typeof v === 'object') Object.values(v).forEach(parcourir)
+    }
+    valeur.forEach(parcourir)
+    return lignes.join('\n   ')
+  }
+  return undefined
+}
+
+/**
+ * Flattens a `fr.ts` to "cle.pointee" -> what it shows, by importing the module. Read line by
+ * line, the file lost every function that picks between sentences and every string with values
+ * that Prettier wraps onto two lines: on the admin, nineteen screens did not appear at all.
+ */
+async function lireStrings(chemin) {
+  // Each fr.ts sits in a package with no "type": "module", and Node warns about it on import.
+  process.removeAllListeners('warning')
+  const { fr } = await import(pathToFileURL(join(RACINE, chemin)).href)
+  const parTexte = ecritures(readFileSync(join(RACINE, chemin), 'utf8'))
   const valeurs = new Map()
-  const pile = []
-  let attendu = null
-  // A multi-line function body opens a brace that is not a group. Counting braces keeps the
-  // path right: without this every key after the first such function resolved to the wrong
-  // name, or to nothing, and the screen that used it looked empty.
-  let opaque = 0
-  const delta = (l) => (l.match(/\{/g) ?? []).length - (l.match(/\}/g) ?? []).length
-  for (const ligne of source.split('\n')) {
-    if (opaque > 0) {
-      opaque += delta(ligne)
-      attendu = null
-      continue
-    }
-    // The object's own opening line ("export const fr = {") is neither a group nor a function.
-    if (/=\s*\{\s*$/.test(ligne)) {
-      attendu = null
-      continue
-    }
-    let m = /^\s*(\w+):\s*\{\s*$/.exec(ligne)
-    if (m) {
-      pile.push(m[1])
-      attendu = null
-      continue
-    }
-    if (/^\s*\},?\s*$/.test(ligne)) {
-      pile.pop()
-      attendu = null
-      continue
-    }
-    if (delta(ligne) > 0) {
-      opaque += delta(ligne)
-      attendu = null
-      continue
-    }
-    m = /^\s*(\w+):\s*(['"])(.*)\2,?\s*$/.exec(ligne)
-    if (m) {
-      valeurs.set([...pile, m[1]].join('.'), m[3])
-      attendu = null
-      continue
-    }
-    // A string with values: `(n: number) => `${n} défis``
-    m = /^\s*(\w+):\s*\(.*\)\s*=>\s*`(.*)`,?\s*$/.exec(ligne)
-    if (m) {
-      valeurs.set([...pile, m[1]].join('.'), m[2])
-      attendu = null
-      continue
-    }
-    // Prettier puts a long string on the line below its key.
-    m = /^\s*(\w+):\s*$/.exec(ligne)
-    if (m) {
-      attendu = m[1]
-      continue
-    }
-    m = /^\s*(['"])(.*)\1,?\s*$/.exec(ligne)
-    if (m && attendu) {
-      valeurs.set([...pile, attendu].join('.'), m[2])
-      attendu = null
+  const parcourir = (groupe, prefixe) => {
+    for (const [cle, valeur] of Object.entries(groupe)) {
+      const complete = prefixe ? `${prefixe}.${cle}` : cle
+      if (valeur && typeof valeur === 'object' && !Array.isArray(valeur)) {
+        parcourir(valeur, complete)
+        continue
+      }
+      const texte = texteDe(valeur, parTexte)
+      if (texte !== undefined) valeurs.set(complete, texte)
     }
   }
+  parcourir(fr, '')
   return valeurs
 }
 
@@ -131,7 +142,7 @@ const filtre = process.argv[2] ?? ''
 let nbEcrans = 0
 
 for (const app of APPLICATIONS) {
-  const valeurs = lireStrings(app.strings)
+  const valeurs = await lireStrings(app.strings)
   const sorties = []
   for (const dossier of app.ecrans) {
     for (const chemin of fichiers(dossier)) {
@@ -161,7 +172,8 @@ for (const app of APPLICATIONS) {
         const cle = found.cle
         if (vues.has(cle)) continue
         vues.add(cle)
-        const valeur = valeurs.get(cle)
+        // « fr.legal.conditions.map(…) » reads the list itself.
+        const valeur = valeurs.get(cle) ?? valeurs.get(cle.replace(/\.\w+$/, ''))
         // A key that resolves to a group rather than a string renders nothing by itself.
         if (valeur !== undefined) lignes.push('   ' + valeur)
       }

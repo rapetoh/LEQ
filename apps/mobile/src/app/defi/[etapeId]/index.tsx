@@ -163,7 +163,7 @@ function ContenuBrief({ brief }: { brief: DonneesBrief }) {
               { color: defi.provisoire ? theme.texteTertiaire : theme.lien },
             ]}
           >
-            {defi.provisoire ? t('defi.provisoire') : t('defi.rebeccaDit')}
+            {defi.provisoire ? t('defi.consigneLibelle') : t('defi.rebeccaDit')}
           </Text>
           <Text style={[styles.consigne, { color: theme.texte }]}>« {defi.consigne} »</Text>
         </View>
@@ -173,7 +173,7 @@ function ContenuBrief({ brief }: { brief: DonneesBrief }) {
         <View style={[styles.carte, styles.bloc, { backgroundColor: theme.voixDoux }]}>
           <View style={styles.ligne}>
             <Text style={[styles.etiquetteBleue, { color: theme.texteSecondaire, flex: 1 }]}>
-              {defi.provisoire ? t('defi.texteProvisoire') : t('defi.texteChoisi')}
+              {defi.provisoire ? t('defi.texteALire') : t('defi.texteChoisi')}
             </Text>
             {defi.duree_lecture_s ? (
               <Text style={[styles.etiquetteBleue, { color: theme.texteTertiaire }]}>
@@ -182,7 +182,6 @@ function ContenuBrief({ brief }: { brief: DonneesBrief }) {
             ) : null}
           </View>
           <Text style={[styles.consigne, { color: theme.texte }]}>« {defi.texte_a_lire} »</Text>
-          <Text style={[styles.detail, { color: theme.texteSecondaire }]}>{t('defi.lisLe')}</Text>
         </View>
       ) : null}
 

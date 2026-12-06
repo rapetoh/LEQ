@@ -21,14 +21,13 @@ export const fr = {
     titre: 'Tu as été défié·e.',
     titreDe: (prenom: string) => `${prenom} te défie.`,
     intro:
-      "Vous répondez au même sujet, chacun de votre côté. Tu ne verras sa réponse qu'après avoir enregistré la tienne.",
+      'Chacun répond au même sujet de son côté. Tu découvriras sa réponse après avoir envoyé la tienne.',
     sujetTitre: 'Le sujet',
     delai: (heures: string) => `Il te reste ${heures} pour répondre.`,
     delaiCourt: "Il te reste moins d'une heure pour répondre.",
     plafond: (duree: string) => `${duree} au maximum`,
     surDuree: (duree: string) => `sur ${duree}`,
     tempsEcoule: 'Temps enregistré',
-    automatique: "Le verdict est rendu par l'analyse, sur les critères de Rebecca.",
 
     // The three gestures.
     commencer: 'Enregistrer ma réponse',
@@ -44,87 +43,150 @@ export const fr = {
     preparation: 'Ouverture du micro',
     enCours: 'Enregistrement en cours',
     prete: 'Ta réponse est prête.',
-    preteDetail: "Tu peux l'envoyer, ou la refaire si elle ne te convient pas.",
     conservation:
-      'Ta prise reste en ligne le temps du duel, puis elle est supprimée. Seul le résultat est conservé.',
+      'Ta réponse reste en ligne le temps du duel, puis elle est supprimée. Seul le résultat est conservé.',
     envoi: 'Envoi en cours',
     analyse: 'Analyse en cours',
-    analyseDetail: "L'analyse prend moins d'une minute. Tu peux laisser la page ouverte.",
+    analyseDetail: "Ça prend moins d'une minute.",
     attenteTitre: 'Ta réponse est envoyée.',
-    attenteDetail:
-      'Le verdict arrive quand vous aurez parlé tou·te·s les deux, ou à la fin des 48 h.',
+    attenteDetail: 'Tu recevras le verdict par e-mail dès que les deux réponses seront envoyées.',
 
     // Verdict, for the invitee.
     // Qui répond.
     prenomChamp: 'Ton prénom',
-    prenomAide: "Il s'affiche à la personne qui t'a défié·e.",
+    prenomAide: "La personne qui t'a défié·e le verra.",
     emailChamp: 'Ton adresse e-mail',
-    emailAide: 'Elle sert à te dire qui a gagné.',
+    emailAide: 'Pour recevoir le verdict.',
     prenomManquant: 'Écris ton prénom.',
     emailManquant: 'Écris une adresse e-mail valable.',
 
-    verdictTitre: 'Le verdict',
-    verdictContre: (prenom: string) => `Duel contre ${prenom}`,
+    verdictTitre: "Verdict de l'analyse",
     gagne: 'Tu gagnes.',
     perdu: "L'autre personne gagne.",
     perduContre: (prenom: string) => `${prenom} gagne.`,
     egalite: 'Égalité.',
-    sansVerdict: "La grille de Rebecca n'est pas encore en place, donc ce duel n'a pas de verdict.",
+    sansVerdict: 'Pas de vainqueur.',
     expireSansReponse: "L'autre personne n'a pas répondu à temps.",
     expireSansReponseDe: (prenom: string) => `${prenom} n'a pas répondu à temps.`,
     expireSansMaReponse: "Tu n'as pas répondu à temps.",
-    verdictDetail: "Rendu par l'analyse, sur les critères de Rebecca.",
     maReponse: 'Ta réponse',
     saReponse: 'Sa réponse',
     saReponseDe: (prenom: string) => `La réponse de ${prenom}`,
-    ecoutes: 'Vous pouvez réécouter vos deux réponses ici pendant deux jours.',
+    ecoutes: 'Vos deux réponses restent disponibles ici pendant deux jours.',
 
     // Refusals and failures, in the person's words.
     introuvable: 'Ce lien ne mène à aucun duel.',
     introuvableDetail: "Demande un nouveau lien à la personne qui t'a défié·e.",
     closTitre: 'Ce duel est terminé.',
     closDetail:
-      "Si tu as répondu, le résultat est parti par e-mail. Les deux réponses s'écoutent en rouvrant ce lien sur l'appareil où tu as enregistré.",
+      "Si tu as répondu, le verdict t'a été envoyé par e-mail. Pour écouter les deux réponses, ouvre ce lien sur l'appareil où tu as enregistré.",
     expireTitre: 'Le délai est passé.',
-    expireDetail: "Les 48 h sont écoulées, ce duel s'est fermé sans vainqueur.",
+    expireDetail: "Ce duel s'est fermé sans vainqueur.",
     completTitre: 'Ce duel a déjà sa réponse.',
     completDetail:
       "Si c'est toi qui as répondu, rouvre ce lien sur l'appareil où tu as enregistré.",
     surSoiTitre: "C'est ton propre duel.",
-    surSoiDetail: 'Ouvre LEQ pour suivre les réponses de la personne que tu as défiée.',
+    surSoiDetail: 'Ouvre LEQ pour suivre les réponses de la personne que tu as défié·e.',
     erreur: "Ça n'a pas marché. L'erreur vient de chez nous.",
 
     // Microphone.
     microTitre: 'Le micro est nécessaire.',
-    microDetail:
-      "Autorise le micro dans ton navigateur, puis recharge la page. L'enregistrement ne démarre qu'au moment où tu appuies.",
+    microDetail: 'Autorise le micro dans ton navigateur, puis recharge la page.',
     navigateurTitre: "Ce navigateur ne gère pas l'enregistrement.",
     navigateurDetail: 'Ouvre le lien dans Safari, Chrome ou Firefox, ou installe LEQ.',
 
     // The app.
     quEstCeQueLeq: "LEQ, c'est quoi",
     presentation:
-      "Une application pour s'entraîner à parler en public. Tu enregistres, LEQ mesure ta voix, et le retour t'indique quoi travailler, sur les critères de Rebecca.",
+      "Une application pour s'entraîner à parler en public. Tu parles, LEQ mesure ton débit, tes silences et tes mots béquilles, et te dit quoi travailler.",
     installer: 'Installer LEQ',
   },
 
   legal: {
-    confidentialiteTitre: 'Confidentialité',
-    conditionsTitre: 'Conditions',
-    relecture:
-      'Ce texte est en cours de rédaction. Il sera relu par un juriste avant la publication de LEQ.',
-    voixTitre: 'Ta voix',
-    voixTexte:
-      "Ta voix est analysée puis supprimée. Seuls tes résultats sont conservés, c'est-à-dire du texte et des chiffres.",
-    voixException:
-      "Il y a une exception. Quand tu envoies une prise dans l'Arène ou dans un duel, elle reste en ligne le temps que les autres écoutent et votent, puis elle est supprimée.",
-    compteTitre: 'Ton compte',
-    compteTexte:
-      'Répondre à un duel ne demande pas de compte. Une identité anonyme, sans nom ni adresse, est créée le temps du duel.',
+    confidentialiteTitre: 'Politique de confidentialité',
+    conditionsTitre: "Conditions d'utilisation",
+    miseAJour: 'Mise à jour le 6 décembre 2026',
+    confidentialite: [
+      {
+        titre: 'Ta voix',
+        paragraphes: [
+          'Chaque prise est analysée puis supprimée. Seuls tes résultats sont conservés : tes mesures, le texte de ce que tu as dit et le retour écrit.',
+          "Une prise envoyée dans l'Arène ou en duel reste en ligne jusqu'à la fin du sujet ou du duel, puis elle est supprimée.",
+          "Pendant un face-à-face, le son n'est pas enregistré. Seul le texte du débat est conservé, pour ton débrief.",
+        ],
+      },
+      {
+        titre: 'Ce que LEQ conserve',
+        paragraphes: [
+          "Ton adresse e-mail, ton prénom et ta photo si tu en ajoutes une, la région que tu choisis, tes réponses aux questions d'accueil, tes résultats, ta série et tes points.",
+          "LEQ mesure aussi l'usage de l'application, comme les écrans ouverts, pour l'améliorer. Ces mesures ne contiennent ni ta voix ni ce que tu dis.",
+        ],
+      },
+      {
+        titre: 'Qui traite tes données',
+        paragraphes: [
+          "Des prestataires techniques, pour le seul fonctionnement de LEQ : l'hébergement des comptes et de la base de données en Irlande, l'analyse des prises en France, la transcription de la parole et le face-à-face aux États-Unis, la mesure d'usage aux États-Unis, l'envoi des notifications.",
+          'Tes données ne sont jamais vendues et ne servent à aucune publicité.',
+        ],
+      },
+      {
+        titre: 'Tes droits',
+        paragraphes: [
+          "Tu peux supprimer ton compte à tout moment dans les Réglages de l'application. Ton profil, tes résultats et tes prises sont alors supprimés.",
+          'Tu peux aussi y demander une copie de tes données. Tu la reçois par e-mail.',
+        ],
+      },
+      {
+        titre: 'Répondre à un duel sans compte',
+        paragraphes: [
+          "Répondre à un duel ne demande pas de compte. Ton prénom et ton adresse e-mail servent à t'envoyer le verdict, puis ils sont supprimés.",
+        ],
+      },
+    ],
+    conditions: [
+      {
+        titre: 'Le service',
+        paragraphes: [
+          "LEQ t'entraîne à parler en public : défis, scènes, jeux, duels et débats, avec un retour sur chaque prise.",
+          "Les retours et les verdicts sont produits par une analyse automatique. Ils servent à t'entraîner et ne valent pas une évaluation professionnelle.",
+        ],
+      },
+      {
+        titre: 'Ton compte',
+        paragraphes: [
+          "Tu peux découvrir LEQ sans compte. Il en faut un pour garder ta progression, défier quelqu'un ou échanger tes points.",
+          'Ton compte est personnel. Garde un accès sûr à ton adresse e-mail : elle sert à te connecter.',
+        ],
+      },
+      {
+        titre: 'Les formules',
+        paragraphes: [
+          "LEQ propose une formule Gratuit et une formule Complet. L'abonnement Complet se souscrit, se paie et se résilie dans l'App Store ou Google Play, selon ton téléphone.",
+        ],
+      },
+      {
+        titre: 'Les points et les récompenses',
+        paragraphes: [
+          "Les points se gagnent dans l'application. Ils n'ont pas de valeur en argent et ne se vendent pas.",
+          'Les récompenses sont proposées dans la limite des places disponibles. Rebecca te contacte pour les organiser.',
+        ],
+      },
+      {
+        titre: 'Ce que tu publies',
+        paragraphes: [
+          "Une prise envoyée dans l'Arène ou en duel peut être écoutée par les autres participants jusqu'à la fin du sujet ou du duel.",
+          "Respecte les autres joueurs : aucun propos injurieux, haineux ou illégal. Une prise signalée peut être retirée, et un compte suspendu en cas d'abus.",
+        ],
+      },
+      {
+        titre: 'Arrêter',
+        paragraphes: [
+          "Tu peux supprimer ton compte à tout moment dans les Réglages. Pense à résilier ton abonnement dans l'App Store ou Google Play.",
+        ],
+      },
+    ],
     contactTitre: 'Nous écrire',
-    contactTexte: 'Une question sur tes données : join.leq@gmail.com',
-    conditionsTexte:
-      "Les conditions générales d'utilisation de LEQ seront publiées ici avant la mise en ligne de l'application.",
+    contactTexte: 'Une question ? join.leq@gmail.com',
     retour: 'Revenir',
   },
 } as const

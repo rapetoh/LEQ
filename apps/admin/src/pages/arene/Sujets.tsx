@@ -359,7 +359,7 @@ function FormulaireSujet({
         />
       </Champ>
       <div className={styles.grilleChamps}>
-        <Champ id={`${id}-ordre`} libelle={s.ordre} aide={s.ordreAide} erreur={erreur('ordre')}>
+        <Champ id={`${id}-ordre`} libelle={s.ordre} erreur={erreur('ordre')}>
           <Nombre
             id={`${id}-ordre`}
             valeur={saisie.ordre}

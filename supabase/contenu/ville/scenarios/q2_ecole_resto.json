@@ -222,9 +222,9 @@
       "etapes": [
         {
           "mecanique": "dialoguer",
-          "consigne": "Reconnais d'abord les bavardages, puis cherche avec Mme Roussel ce qui occuperait Zoé.",
+          "consigne": "Reconnais d'abord les bavardages, puis parle de son ennui.",
           "avec": "maitresse",
-          "objectif": "Trouve avec Mme Roussel ce que fera Zoé quand elle a fini avant les autres.",
+          "objectif": "Trouve avec Mme Roussel ce que fera Zoé quand elle aura fini avant les autres.",
           "ouverture": "Bonjour. Zoé m'a dit que vous vouliez me voir. C'est pour les mots dans le cahier ?",
           "coulisses": "Tu es Mme Roussel. Zoé est une bonne élève, mais elle bavarde dès qu'elle a fini et entraîne ses voisines. Tu as vingt-sept élèves et tu ne peux pas lui préparer un travail à part chaque jour. Tu acceptes une solution qui ne te donne pas de travail en plus, comme la boîte de défis de maths qui existe déjà dans la classe, un livre à elle dans son casier, ou aider un camarade, à condition que le parent reconnaisse d'abord le bavardage. Tu te fermes si on dit que Zoé est surdouée, qu'elle s'ennuie à cause de toi, ou si on minimise les mots dans le cahier.",
           "reussite": "Le parent a reconnu les bavardages de Zoé. L'enseignante et le parent conviennent de ce que Zoé fait quand elle a fini : la boîte de défis, un livre, ou aider un camarade. Le parent n'a pas accusé l'enseignante.",
@@ -315,7 +315,7 @@
       "etapes": [
         {
           "mecanique": "choisir",
-          "consigne": "Pour chaque étape, choisis la phrase qu'un enfant de neuf ans suit sans aide.",
+          "consigne": "Dis la recette pour qu'un enfant de neuf ans la suive sans aide.",
           "manches": [
             {
               "question": "La recette dit « Préchauffer le four ». Que dis-tu à la classe ?",
@@ -340,8 +340,8 @@
               "nombre": 1,
               "options": [
                 { "texte": "Frotte le moule avec un peu de beurre, puis verse une cuillère de farine et secoue-le.", "juste": true, "explication": "Chaque geste a un verbe que l'enfant connaît : frotter, verser, secouer." },
-                { "texte": "Beurre et farine le moule.", "juste": false, "explication": "Les mots sont plus courts, et ils ne disent toujours pas comment s'y prendre." },
-                { "texte": "Prépare le moule pour la cuisson.", "juste": false, "explication": "La phrase est simple, et elle ne dit aucun geste : l'enfant ne saura pas quoi faire." }
+                { "texte": "Beurre et farine le moule.", "juste": false, "explication": "Les mots sont plus courts, mais ils ne disent toujours pas comment s'y prendre." },
+                { "texte": "Prépare le moule pour la cuisson.", "juste": false, "explication": "La phrase est simple, mais elle ne dit aucun geste : l'enfant ne saura pas quoi faire." }
               ]
             }
           ],
@@ -368,7 +368,7 @@
       "etapes": [
         {
           "mecanique": "choisir",
-          "consigne": "Choisis les mots que la classe comprend et retient du premier coup.",
+          "consigne": "Dis les consignes pour que la classe les retienne du premier coup.",
           "manches": [
             {
               "question": "La fiche dit « Au signal, évacuez dans le calme ». Que dis-tu ?",
@@ -422,7 +422,7 @@
       "etapes": [
         {
           "mecanique": "choisir",
-          "consigne": "Choisis la réponse qu'un enfant de neuf ans comprend, et qui reste juste.",
+          "consigne": "Réponds comme à des enfants de neuf ans, sans dire faux.",
           "manches": [
             {
               "question": "Comment dis-tu ce qu'est le conseil municipal ?",
@@ -439,7 +439,7 @@
               "options": [
                 { "texte": "C'est la liste de tout l'argent que la ville va recevoir, et de ce qu'elle va en faire dans l'année.", "juste": true, "explication": "Recevoir, dépenser, sur une année : l'enfant a tout le budget en une phrase." },
                 { "texte": "C'est l'argent de la mairie.", "juste": false, "explication": "L'enfant imagine une tirelire, alors qu'un budget prévoit à l'avance ce qui sera dépensé." },
-                { "texte": "C'est l'acte qui prévoit et autorise les recettes et les dépenses.", "juste": false, "explication": "La définition est juste, et « recettes » fera penser l'enfant à la cuisine." }
+                { "texte": "C'est l'acte qui prévoit et autorise les recettes et les dépenses.", "juste": false, "explication": "La définition est juste, mais « recettes » fera penser l'enfant à la cuisine." }
               ]
             },
             {
@@ -476,14 +476,14 @@
       "etapes": [
         {
           "mecanique": "choisir",
-          "consigne": "Choisis la réponse qui fait comprendre la forêt à un enfant de neuf ans.",
+          "consigne": "Fais comprendre la forêt à des enfants de neuf ans.",
           "manches": [
             {
               "question": "Devant une souche couverte de champignons, une élève demande à quoi ils servent.",
               "nombre": 1,
               "options": [
                 { "texte": "Ils mangent le bois mort, tout doucement, et le changent en terre pour les plantes.", "juste": true, "explication": "L'enfant voit le bois mort devenir de la terre : il comprend leur rôle sans le mot « décomposer »." },
-                { "texte": "Ce sont des décomposeurs.", "juste": false, "explication": "Le mot est juste, et il ne dit rien à un enfant de neuf ans." },
+                { "texte": "Ce sont des décomposeurs.", "juste": false, "explication": "Le mot est juste, mais il ne dit rien à un enfant de neuf ans." },
                 { "texte": "Ils poussent là parce que c'est humide.", "juste": false, "explication": "C'est vrai, mais l'élève voulait savoir à quoi ils servent." }
               ]
             },
@@ -501,7 +501,7 @@
               "nombre": 1,
               "options": [
                 { "texte": "Elles pourrissent doucement et deviennent de la nourriture pour les arbres.", "juste": true, "explication": "Le mot « nourriture » relie les feuilles aux arbres : l'enfant comprend pourquoi on les laisse." },
-                { "texte": "Elles font partie de l'écosystème.", "juste": false, "explication": "C'est le mot du dépliant, et il n'explique rien à un enfant." },
+                { "texte": "Elles font partie de l'écosystème.", "juste": false, "explication": "C'est le mot du dépliant, mais il n'explique rien à un enfant." },
                 { "texte": "Parce que personne ne passe le balai en forêt.", "juste": false, "explication": "La classe rira, et elle n'aura rien appris sur ce que deviennent les feuilles." }
               ]
             }
@@ -530,7 +530,7 @@
       "etapes": [
         {
           "mecanique": "choisir",
-          "consigne": "Choisis les mots qu'un enfant de neuf ans comprend et qui l'aident à agir.",
+          "consigne": "Parle à la classe avec des mots qui aident à agir.",
           "manches": [
             {
               "question": "Comment dis-tu ce qu'est le harcèlement ?",
@@ -555,7 +555,7 @@
               "nombre": 1,
               "options": [
                 { "texte": "Parce que ceux qui regardent et qui rient comptent aussi. Quand plus personne ne rit, ça s'arrête souvent.", "juste": true, "explication": "Chaque enfant comprend qu'il a un rôle, même s'il n'a rien fait." },
-                { "texte": "Parce que tout le monde doit connaître le règlement.", "juste": false, "explication": "C'est vrai, et l'enfant n'y voit pas ce qu'il peut faire, lui." },
+                { "texte": "Parce que tout le monde doit connaître le règlement.", "juste": false, "explication": "C'est vrai, mais l'enfant n'y voit pas ce qu'il peut faire, lui." },
                 { "texte": "Parce qu'on ne sait pas qui a commencé.", "juste": false, "explication": "La phrase rend tout le monde suspect, et la classe se ferme." }
               ]
             }
@@ -670,7 +670,7 @@
               "versions": [
                 { "ton": "Voix forte et pressante, accent appuyé sur « cinq », débit qui accélère.", "registre": "vif", "juste": false, "explication": "Appuyer sur le chiffre en fait une alarme, et les élèves bâclent leur fin." },
                 { "ton": "Voix chuchotée, très lente, presque inaudible.", "registre": "plat", "juste": false, "explication": "Trop bas, la moitié de la classe n'entend pas, et l'autre moitié lève la tête pour demander." },
-                { "ton": "Voix calme, volume moyen, débit normal, ton neutre et informatif, une pause après « cinq minutes ».", "registre": "pose", "juste": true, "explication": "Une information donnée calmement reste une information : la classe s'organise au lieu de s'affoler." }
+                { "ton": "Voix calme, volume moyen, débit normal, ton neutre et informatif, une pause après « cinq minutes ».", "registre": "pose", "juste": true, "explication": "Dite calmement, l'annonce laisse la classe s'organiser au lieu de s'affoler." }
               ]
             }
           ],
@@ -706,7 +706,7 @@
               "question": "Laquelle annonce la nouvelle sans faire monter la déception ?",
               "versions": [
                 { "ton": "Voix très triste et théâtrale, longs soupirs, débit lent, la voix qui monte et se brise, comme pour une catastrophe.", "registre": "vif", "juste": false, "explication": "Ton chagrin donne l'ampleur de la nouvelle : la classe en fait un drame avec toi." },
-                { "ton": "Voix claire et calme, débit posé, franche, sans aucune dramatisation, une courte pause après « nouvelle ».", "registre": "pose", "juste": true, "explication": "Dite simplement, la nouvelle reste une nouvelle : la classe est déçue, mais elle écoute la suite." },
+                { "ton": "Voix claire et calme, débit posé, franche, sans aucune dramatisation, une courte pause après « nouvelle ».", "registre": "pose", "juste": true, "explication": "Dite simplement, la nouvelle déçoit sans affoler : la classe écoute la suite." },
                 { "ton": "Voix rapide et basse, marmonnée, la fin des mots avalée, comme pressée d'en finir.", "registre": "plat", "juste": false, "explication": "Marmonnée, la nouvelle sonne comme une faute qu'on cache, et les questions fusent." }
               ]
             },
@@ -857,7 +857,7 @@
     "contenu": {
       "version": 1,
       "accroche": "Tu as demandé ton entrecôte saignante. Elle arrive cuite à cœur.",
-      "situation": "Tu déjeunes chez Rossi avec une amie qui n'a qu'une heure de pause. Tu as commandé l'entrecôte saignante, et la serveuse l'a noté. Elle arrive grise jusqu'au centre. M. Rossi passe entre les tables.",
+      "situation": "Tu déjeunes chez Rossi avec une amie qui n'a qu'une heure de pause. Tu as commandé l'entrecôte saignante, et la serveuse l'a noté. L'entrecôte arrive grise jusqu'au centre. M. Rossi passe entre les tables.",
       "decor": {
         "cle": "restaurant",
         "distribution": [
@@ -901,7 +901,7 @@
       "etapes": [
         {
           "mecanique": "dialoguer",
-          "consigne": "Explique pourquoi les retirer ne suffit pas, sans accabler Bilal.",
+          "consigne": "Explique pourquoi retirer les lardons ne suffit pas, sans accabler Bilal.",
           "avec": "q2e_bilal",
           "objectif": "Obtiens une nouvelle salade, préparée sans viande.",
           "ouverture": "Oh, désolé, je n'avais pas vu les lardons. Je vous les enlève en cuisine, ça prend deux minutes ?",
@@ -932,7 +932,7 @@
       "etapes": [
         {
           "mecanique": "dialoguer",
-          "consigne": "Appuie-toi sur l'heure de ta commande pour faire corriger l'addition, calmement.",
+          "consigne": "Appuie-toi calmement sur l'heure de ta commande.",
           "avec": "patron_resto",
           "objectif": "Obtiens que l'addition soit corrigée à 19 €.",
           "ouverture": "C'est pour régler ? La formule s'arrête à 14 h, c'est écrit sur l'ardoise, alors je vous ai compté la carte.",
@@ -963,7 +963,7 @@
       "etapes": [
         {
           "mecanique": "dialoguer",
-          "consigne": "Reste calme devant la table. Propose une réparation juste et obtiens-la.",
+          "consigne": "Reste calme devant la table, et propose toi-même la réparation.",
           "avec": "patron_resto",
           "objectif": "Obtiens que ton plat oublié ne soit pas sur l'addition.",
           "ouverture": "Alors, ce dessert ? Je vous offre les cafés pour fêter l'anniversaire !",
@@ -1385,7 +1385,7 @@
             { "situation": "Patrick a les larmes aux yeux. Silence.", "bonne": "Tu nous racontes ton premier jour ici ?", "mauvaise": "Allez, ne pleure pas, c'est une fête.", "pourquoi": "Une question douce lui laisse son émotion et lui donne la parole ; lui dire de ne pas pleurer la lui retire." },
             { "situation": "Une collègue : « Tu es au courant, pour les licenciements ? »", "bonne": "Je ne sais rien de sûr. Aujourd'hui, c'est la journée de Patrick.", "mauvaise": "Il paraît qu'il y en aurait cinq, à la compta.", "pourquoi": "Relayer une rumeur à table la rend vraie pour tous ; dire que tu ne sais pas l'arrête." },
             { "situation": "On te demande de lever ton verre à Patrick.", "bonne": "À Patrick, qui a formé la moitié de cette table.", "mauvaise": "Je ne sais pas faire ça, moi. Quelqu'un d'autre ?", "pourquoi": "Une phrase vraie et précise suffit pour un toast ; refuser laisse un blanc au pire moment." },
-            { "situation": "Ta cheffe parle de ton dossier en retard devant tout le monde.", "bonne": "Il part vendredi. On en parle lundi, si vous voulez bien.", "mauvaise": "Ce n'est pas ma faute, le service juridique ne répond jamais.", "pourquoi": "Une date et un rendez-vous ferment le sujet ; te justifier devant tous ouvre un procès à table." },
+            { "situation": "Ta cheffe parle de ton dossier en retard devant tout le monde.", "bonne": "Le dossier part vendredi. On en parle lundi, si vous voulez bien.", "mauvaise": "Ce n'est pas ma faute, le service juridique ne répond jamais.", "pourquoi": "Une date et un rendez-vous ferment le sujet ; te justifier devant tous ouvre un procès à table." },
             { "situation": "Ton voisin raconte la même anecdote pour la troisième fois.", "bonne": "Patrick, c'est vrai que tu as connu l'entreprise à six salariés ?", "mauvaise": "Tu nous l'as déjà racontée deux fois.", "pourquoi": "Relancer quelqu'un d'autre change de sujet sans humilier ton voisin devant l'équipe." },
             { "situation": "Patrick : « Et toi, tu comptes rester longtemps ici ? »", "bonne": "Assez longtemps pour avoir un pot de départ aussi réussi que le tien.", "mauvaise": "Franchement, je regarde ailleurs en ce moment.", "pourquoi": "Une réponse aimable garde tes projets pour toi ; une confidence à table fait vite le tour de l'étage." }
           ],
@@ -1493,7 +1493,7 @@
               "ensuite": {
                 "question": "Que fais-tu ?",
                 "options": [
-                  { "texte": "Tu leur demandes ce qui les inquiète, et tu proposes d'en reparler lundi.", "juste": true, "explication": "Faire parler les sceptiques montre que tu les as vus, et lundi laisse le dîner rester une fête." },
+                  { "texte": "Tu leur demandes ce qui les inquiète, et tu proposes d'en reparler lundi.", "juste": true, "explication": "Faire parler les sceptiques montre que tu les as vus, et renvoyer la suite à lundi garde le dîner pour la fête." },
                   { "texte": "Tu ajoutes trois arguments pour les convaincre tout de suite.", "juste": false, "explication": "Des arguments en plus, à table, durcissent les bras croisés : ces collègues ont d'abord besoin d'être écoutés." },
                   { "texte": "Tu fais comme si de rien n'était.", "juste": false, "explication": "Les doutes laissés de côté reviennent lundi, plus forts, devant toute l'équipe." }
                 ]

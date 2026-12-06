@@ -228,12 +228,6 @@ export default function EcranDuel() {
         />
       ) : null}
 
-      {duel.statut === 'ouvert' ? (
-        <Text style={[typographie.petit, { color: theme.texteTertiaire }]}>
-          {t('duel.automatique')}
-        </Text>
-      ) : null}
-
       <View style={styles.actions}>
         <Bouton libelle={t('commun.retour')} variante="texte" onPress={() => router.back()} />
       </View>

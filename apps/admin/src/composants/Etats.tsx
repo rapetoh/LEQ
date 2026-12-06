@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 
 /**
  * What a page shows when it has nothing, when it is waiting, and when it failed. Written once:
@@ -39,7 +39,10 @@ export function Squelette({ lignes = 4 }: { lignes?: number }) {
   )
 }
 
-/** A failure says what failed and, when the page passes one, offers the way out (« Réessayer »). */
+/**
+ * A failure says what failed and, when the page passes one, offers the way out (« Réessayer »).
+ * The technical cause (`detail`) goes to the console, never under the sentence Rebecca reads.
+ */
 export function Echec({
   titre,
   detail,
@@ -49,10 +52,12 @@ export function Echec({
   detail?: string | undefined
   action?: ReactNode
 }) {
+  useEffect(() => {
+    if (detail) console.error(titre, detail)
+  }, [titre, detail])
   return (
     <div className="etat etat-erreur" role="alert">
       <p>{titre}</p>
-      {detail ? <p className="mono">{detail}</p> : null}
       {action ? <div>{action}</div> : null}
     </div>
   )

@@ -55,7 +55,6 @@ export default function Profil() {
         <Bulle taille="petite" />
         <Titre niveau="ecran">{t('profil.titre')}</Titre>
       </View>
-      <Text style={[typographie.corps, { color: theme.texteSecondaire }]}>{t('profil.intro')}</Text>
 
       {mesures ? (
         <View style={styles.cartes}>

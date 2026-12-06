@@ -38,7 +38,7 @@ describe('validerSaisie', () => {
 
   it('parses JSON and reports a broken document', () => {
     expect(validerSaisie('x', 'json', '{"a": 1}')).toEqual({ ok: true, valeur: { a: 1 } })
-    expect(validerSaisie('x', 'json', '{')).toEqual({ ok: false, erreur: 'JSON invalide.' })
+    expect(validerSaisie('x', 'json', '{')).toEqual({ ok: false, erreur: 'Format invalide.' })
   })
 
   it('keeps booleans and text, and lets the booking link be emptied', () => {

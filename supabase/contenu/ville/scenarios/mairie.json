@@ -26,7 +26,7 @@
       "etapes": [
         {
           "mecanique": "choisir",
-          "consigne": "Prends les deux faits qui feront voter la piste.",
+          "consigne": "Prépare ta défense avant la séance.",
           "manches": [
             {
               "question": "Le maire hésite. Quels faits le décideront ?",
@@ -35,7 +35,7 @@
                 { "texte": "Quatre cyclistes blessés en deux ans sur la Grand-Rue, dont trois collégiens.", "juste": true, "explication": "La sécurité des élèves est la raison du projet : c'est ce que le maire pèse en premier." },
                 { "texte": "Le parking de la halle, à 150 m, n'est rempli qu'à 60 % le samedi.", "juste": true, "explication": "Les trente places perdues se retrouvent au parking de la halle, à deux minutes à pied." },
                 { "texte": "800 personnes ont signé la pétition en ligne.", "juste": false, "explication": "Une pétition montre une attente. Elle ne dit rien de la sécurité ni du stationnement." },
-                { "texte": "Le vélo est bon pour la santé et pour la planète.", "juste": false, "explication": "Tout le conseil en convient, et ça ne règle pas la question des trente places." }
+                { "texte": "Le vélo est bon pour la santé et pour la planète.", "juste": false, "explication": "Ça ne règle pas la question des trente places." }
               ]
             }
           ],
@@ -257,10 +257,10 @@
       "etapes": [
         {
           "mecanique": "choisir",
-          "consigne": "Mme Roux attaquera sur le coût. Prends les deux faits qui lui répondent.",
+          "consigne": "Mme Roux attaquera sur le coût. Prépare ta réponse.",
           "manches": [
             {
-              "question": "Quels faits répondent au coût ?",
+              "question": "Quels faits lui répondent ?",
               "nombre": 2,
               "options": [
                 { "texte": "Le département paie la moitié du poste d'animateur pendant trois ans.", "juste": true, "explication": "Le coût pour la ville est divisé par deux, et l'engagement est écrit." },
@@ -335,7 +335,7 @@
             { "cle": "heures", "titre": "Mêmes heures, même équipe", "fait": "Le nouvel horaire garde le même nombre d'heures d'ouverture, avec la même équipe.", "poids": "decisive", "explication": "Le projet ne coûte rien de plus : c'est la réponse au budget." },
             { "cle": "enquete", "titre": "61 % pour le samedi", "fait": "Sur 420 lecteurs interrogés, 61 % demandent le samedi après-midi.", "poids": "utile", "explication": "La demande est mesurée, et elle vient des lecteurs eux-mêmes." },
             { "cle": "equipe", "titre": "L'accord des agents", "fait": "Les cinq agents ont accepté de travailler un samedi après-midi sur deux.", "poids": "utile", "explication": "Ceux qui assureront le nouvel horaire l'ont déjà accepté." },
-            { "cle": "lecture", "titre": "L'importance de lire", "fait": "La lecture compte pour la réussite des enfants à l'école.", "poids": "faible", "explication": "Personne au conseil n'en doute, et ça ne dit rien des horaires." },
+            { "cle": "lecture", "titre": "L'importance de lire", "fait": "La lecture compte pour la réussite des enfants à l'école.", "poids": "faible", "explication": "Ça ne dit rien des horaires." },
             { "cle": "budget", "titre": "Un budget en baisse", "fait": "Le budget de la médiathèque baisse de 5 % cette année.", "poids": "adverse", "explication": "Raison de plus pour déplacer les heures sans en ajouter, et c'est ce que fait le projet." }
           ],
           "objection": {
@@ -360,7 +360,7 @@
     "titre": "Ton premier meeting",
     "contenu": {
       "version": 1,
-      "accroche": "Samedi, jour de marché. Les passants ont leurs paniers et une minute à te donner.",
+      "accroche": "Samedi, jour de marché. Les passants ont leurs paniers et peu de temps à te donner.",
       "situation": "Ta liste tient son premier meeting sur la place de la mairie, un samedi de marché. Les gens passent avec leurs paniers et ne s'arrêtent pas. Personne ne te connaît encore.",
       "decor": {
         "cle": "meeting",
@@ -371,7 +371,7 @@
       "etapes": [
         {
           "mecanique": "tenir",
-          "consigne": "Dis pourquoi tu te présentes, et garde les passants jusqu'au bout.",
+          "consigne": "Accroche les passants dès ta première phrase.",
           "sujet": "Pourquoi tu te présentes aux municipales",
           "duree_s": 60,
           "objectif": 0.4,
@@ -398,7 +398,7 @@
       "etapes": [
         {
           "mecanique": "tenir",
-          "consigne": "Défends la réouverture de la piscine, et place les trois mots.",
+          "consigne": "Dis comment ta liste rouvrira la piscine, et avec quel argent.",
           "sujet": "Rouvrir la piscine municipale",
           "duree_s": 75,
           "objectif": 0.5,
@@ -425,7 +425,7 @@
       "etapes": [
         {
           "mecanique": "tenir",
-          "consigne": "Donne envie de revenir en centre-ville, et place les deux mots.",
+          "consigne": "Donne envie de revenir en centre-ville.",
           "sujet": "Redonner vie au centre-ville",
           "duree_s": 75,
           "objectif": 0.55,
@@ -452,7 +452,7 @@
       "etapes": [
         {
           "mecanique": "tenir",
-          "consigne": "Présente le bus du soir, et place les trois mots.",
+          "consigne": "Présente le bus du soir à ceux qui finissent tard.",
           "sujet": "Un bus jusqu'à minuit",
           "duree_s": 90,
           "objectif": 0.6,
@@ -469,7 +469,7 @@
     "contenu": {
       "version": 1,
       "accroche": "Vendredi soir, dernier meeting. Dimanche, il faut que la place aille voter.",
-      "situation": "Vendredi soir, dernier meeting avant le vote de dimanche. Aux dernières municipales, un électeur sur deux est resté chez lui. Ce soir, tu demandes une seule chose à la place : aller voter.",
+      "situation": "Vendredi soir, dernier meeting avant le vote de dimanche. Aux dernières municipales, un électeur sur deux est resté chez lui. Ce soir, tu ne demandes qu'une chose aux gens sur la place : aller voter.",
       "decor": {
         "cle": "meeting",
         "options": {},
@@ -479,7 +479,7 @@
       "etapes": [
         {
           "mecanique": "tenir",
-          "consigne": "Donne à la place une raison d'aller voter dimanche, et place les trois mots.",
+          "consigne": "Donne à la foule une raison d'aller voter dimanche.",
           "sujet": "Pourquoi aller voter dimanche",
           "duree_s": 90,
           "objectif": 0.7,

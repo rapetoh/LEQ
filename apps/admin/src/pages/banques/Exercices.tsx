@@ -103,7 +103,6 @@ export function Exercices() {
         <div>
           <h1>{fr.exercices.titre}</h1>
           <p>{fr.exercices.intro}</p>
-          <p className={styles.aide}>{fr.exercices.introDeroule}</p>
         </div>
         <div className={local.boutons}>
           <button

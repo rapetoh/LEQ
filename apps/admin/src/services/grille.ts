@@ -26,7 +26,7 @@ export type GrilleAvecCriteres = Grille & { criteres: CritereGrille[] }
 function exigerLigne(data: unknown, quoi: string): void {
   if (!Array.isArray(data) || data.length === 0) {
     throw new Error(
-      `Aucune ligne modifiée pour ${quoi}. Vérifie le rôle admin dans le jeton et les règles RLS.`,
+      `No row updated for ${quoi}: check the admin role in the token and the RLS policies.`,
     )
   }
 }
@@ -105,13 +105,13 @@ export async function modifierCritere(id: string, valeur: CritereEditable): Prom
     .eq('id', id)
     .select('id')
   if (error) throw new Error(error.message)
-  exigerLigne(data, 'ce critère')
+  exigerLigne(data, 'criterion')
 }
 
 export async function supprimerCritere(id: string): Promise<void> {
   const { data, error } = await supabase.from('criteres_grille').delete().eq('id', id).select('id')
   if (error) throw new Error(error.message)
-  exigerLigne(data, 'ce critère')
+  exigerLigne(data, 'criterion')
 }
 
 /**
@@ -137,7 +137,7 @@ export async function supprimerVersion(id: string): Promise<void> {
     .is('publiee_le', null)
     .select('id')
   if (error) throw new Error(error.message)
-  exigerLigne(data, 'ce brouillon')
+  exigerLigne(data, 'draft grid')
 }
 
 /** A criterion as the drafted grid proposes it (apps/serveur/src/grille/proposer.ts). */
@@ -203,5 +203,5 @@ export async function remplacerCriteres(
 export async function modifierNotesGrille(id: string, notes: string | null): Promise<void> {
   const { data, error } = await supabase.from('grilles').update({ notes }).eq('id', id).select('id')
   if (error) throw new Error(error.message)
-  exigerLigne(data, 'cette grille')
+  exigerLigne(data, 'grid')
 }

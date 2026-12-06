@@ -140,7 +140,7 @@ export function FormulaireDefi({
             aria-invalid={erreurs.ordre ? 'true' : undefined}
           />
         </Champ>
-        <Champ id={`${id}-format`} libelle={t.format} aide={t.formatAide}>
+        <Champ id={`${id}-format`} libelle={t.format}>
           <select
             id={`${id}-format`}
             className="champ"
@@ -166,12 +166,7 @@ export function FormulaireDefi({
         />
       </Champ>
 
-      <Champ
-        id={`${id}-consigne`}
-        libelle={c.consigne}
-        aide={c.consigneAide}
-        erreur={erreur('consigne')}
-      >
+      <Champ id={`${id}-consigne`} libelle={c.consigne} erreur={erreur('consigne')}>
         <textarea
           id={`${id}-consigne`}
           className="champ"
@@ -247,7 +242,7 @@ export function FormulaireDefi({
                   <span className={styles.appuiNumero}>{index + 1}</span>
                   <input
                     className="champ"
-                    aria-label={`${t.appuiTitre} ${index + 1}`}
+                    aria-label={t.appuiTitreNumero(index + 1)}
                     placeholder={t.appuiTitre}
                     value={appui.titre}
                     onChange={(e) =>
@@ -261,7 +256,7 @@ export function FormulaireDefi({
                   />
                   <input
                     className="champ"
-                    aria-label={`${t.appuiDetail} ${index + 1}`}
+                    aria-label={t.appuiDetailNumero(index + 1)}
                     placeholder={t.appuiDetail}
                     value={appui.detail}
                     onChange={(e) =>

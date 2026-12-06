@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { DialogueConfirmation } from '../../composants/Dialogue'
 import { DialogueEdition } from '../../composants/DialogueEdition'
-import { Squelette } from '../../composants/Etats'
+import { Echec, Squelette } from '../../composants/Etats'
 import { useNotifier } from '../../composants/toastContext'
 import { fr } from '../../fr'
 import {
@@ -136,8 +136,7 @@ export function Defis() {
       <header className={styles.entete}>
         <div>
           <h1>{fr.defis.titre}</h1>
-          <p>{fr.defis.intro}</p>
-          <p className={styles.aide}>{fr.defis.introChangements}</p>
+          <p>{fr.defis.introChangements}</p>
         </div>
         <div className={local.enteteBoutons}>
           {(actes.data ?? []).length > 0 ? (
@@ -165,20 +164,22 @@ export function Defis() {
       {chargement ? (
         <Squelette lignes={6} />
       ) : erreur ? (
-        <div className="etat etat-erreur" role="alert">
-          <p>{fr.defis.erreurChargement}</p>
-          <p className="mono">{erreur.message}</p>
-          <button
-            type="button"
-            className="bouton bouton-secondaire"
-            onClick={() => {
-              void actes.refetch()
-              void defis.refetch()
-            }}
-          >
-            {fr.commun.reessayer}
-          </button>
-        </div>
+        <Echec
+          titre={fr.defis.erreurChargement}
+          detail={erreur.message}
+          action={
+            <button
+              type="button"
+              className="bouton bouton-secondaire"
+              onClick={() => {
+                void actes.refetch()
+                void defis.refetch()
+              }}
+            >
+              {fr.commun.reessayer}
+            </button>
+          }
+        />
       ) : (
         <>
           {groupes.length === 0 ? <p className="etat">{fr.defis.vide}</p> : null}
@@ -508,7 +509,7 @@ function Acte({
                     type="button"
                     className={local.icone}
                     title={fr.defis.dupliquer}
-                    aria-label={`${fr.defis.dupliquer} ${defi.titre}`}
+                    aria-label={fr.defis.dupliquerDefi(defi.titre)}
                     onClick={() => onDupliquer(defi)}
                   >
                     <Picto nom="copie" />

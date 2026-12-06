@@ -26,7 +26,7 @@
               "texte": "Bonsoir. Une ressourcerie, c'est quoi, en une phrase ?",
               "attendu": [{ "cle": "definition", "description": "La personne dit qu'on y dépose des objets dont on ne veut plus, réparés puis revendus à petit prix." }],
               "duree_max_s": 25,
-              "conseil": "Une phrase : ce qu'on vous apporte, ce que vous en faites, à qui vous le revendez."
+              "conseil": "Une phrase : ce qu'on dépose au Grenier, ce que l'équipe en fait, à qui elle le revend."
             },
             {
               "texte": "62 tonnes, ça représente quoi, concrètement ?",
@@ -41,7 +41,7 @@
                 { "cle": "lien", "description": "Elle cite un lien avec eux : ils achètent au Grenier, ou vous leur envoyez les objets de valeur." }
               ],
               "duree_max_s": 35,
-              "conseil": "Reste calme et ramène la réponse à ce que vous faites : sauver ce qui partait à la benne."
+              "conseil": "Reste calme et ramène la réponse à ce que fait le Grenier : sauver ce qui partait à la benne."
             },
             {
               "texte": "Qui travaille au Grenier ?",
@@ -67,8 +67,8 @@
     "titre": "Pompier volontaire",
     "contenu": {
       "version": 1,
-      "accroche": "Ton centre de secours manque de volontaires. Donne envie de vous rejoindre.",
-      "situation": "Tu travailles à la fruitière de ton village du Jura, où l'on fait le comté, et tu es sapeur-pompier volontaire. Quand le bip sonne, la fruitière te laisse partir. Votre centre compte 14 volontaires, il en faudrait 25. Samedi, il ouvre ses portes. Clara Delmas t'a invité·e.",
+      "accroche": "Ton centre de secours manque de volontaires. Donne envie de le rejoindre.",
+      "situation": "Tu travailles à la fruitière de ton village du Jura, où l'on fait le comté, et tu es sapeur-pompier volontaire. Quand le bip sonne, la fruitière te laisse partir. Ton centre compte 14 volontaires, il en faudrait 25. Samedi, il ouvre ses portes. Clara Delmas t'a invité·e.",
       "decor": {
         "cle": "studio_tv",
         "distribution": [
@@ -374,7 +374,7 @@
       "etapes": [
         {
           "mecanique": "reflexe",
-          "consigne": "Choisis la réponse qui tient face à la caméra. Tu as quelques secondes.",
+          "consigne": "Choisis vite la réponse qui tient face à la caméra.",
           "secondes": 7,
           "minimum": 5,
           "cartes": [
@@ -451,7 +451,7 @@
       "etapes": [
         {
           "mecanique": "reflexe",
-          "consigne": "Choisis la réponse qu'un électeur retiendra. Tu as quelques secondes.",
+          "consigne": "Choisis vite la réponse qu'un électeur retiendra.",
           "secondes": 7,
           "minimum": 5,
           "cartes": [
@@ -528,7 +528,7 @@
       "etapes": [
         {
           "mecanique": "reflexe",
-          "consigne": "Choisis la réponse qui protège ton équipe et dit la vérité. Tu as quelques secondes.",
+          "consigne": "Choisis vite la réponse qui protège ton équipe et dit la vérité.",
           "secondes": 7,
           "minimum": 5,
           "cartes": [
@@ -604,7 +604,7 @@
       "etapes": [
         {
           "mecanique": "reflexe",
-          "consigne": "Choisis la réponse exacte qu'on comprend du premier coup. Tu as quelques secondes.",
+          "consigne": "Choisis vite la réponse exacte qu'on comprend du premier coup.",
           "secondes": 7,
           "minimum": 5,
           "cartes": [
@@ -681,7 +681,7 @@
       "etapes": [
         {
           "mecanique": "reflexe",
-          "consigne": "Choisis la réponse qui donne envie d'ouvrir le livre. Tu as quelques secondes.",
+          "consigne": "Choisis vite la réponse qui donne envie d'ouvrir le livre.",
           "secondes": 7,
           "minimum": 5,
           "cartes": [
@@ -757,7 +757,7 @@
       "etapes": [
         {
           "mecanique": "lire_salle",
-          "consigne": "Regarde le public, puis touche les personnes concernées.",
+          "consigne": "Regarde le public, touche les bonnes personnes, puis choisis quoi faire.",
           "minimum": 1,
           "manches": [
             {
@@ -830,7 +830,7 @@
       "etapes": [
         {
           "mecanique": "lire_salle",
-          "consigne": "Regarde le public, puis touche les personnes concernées.",
+          "consigne": "Regarde le public, touche les bonnes personnes, puis choisis quoi faire.",
           "minimum": 1,
           "manches": [
             {
@@ -901,7 +901,7 @@
       "etapes": [
         {
           "mecanique": "lire_salle",
-          "consigne": "Regarde les lycéens, puis touche ceux qui sont concernés.",
+          "consigne": "Regarde les lycéens, touche les bonnes personnes, puis choisis quoi faire.",
           "minimum": 2,
           "manches": [
             {
@@ -998,7 +998,7 @@
       "etapes": [
         {
           "mecanique": "lire_salle",
-          "consigne": "Regarde le public, puis touche les personnes concernées.",
+          "consigne": "Regarde le public, touche les bonnes personnes, puis choisis quoi faire.",
           "minimum": 1,
           "manches": [
             {
@@ -1069,7 +1069,7 @@
       "etapes": [
         {
           "mecanique": "lire_salle",
-          "consigne": "Regarde le public, puis touche les personnes concernées.",
+          "consigne": "Regarde le public, touche les bonnes personnes, puis choisis quoi faire.",
           "minimum": 1,
           "manches": [
             {
@@ -1130,7 +1130,7 @@
     "contenu": {
       "version": 1,
       "accroche": "Le libraire part à la retraite. Tu veux reprendre sa boutique.",
-      "situation": "Tu travailles depuis trois ans à La Page, la librairie de ton quartier. M. Arnaud, son propriétaire, part à la retraite et te la cède pour 90 000 €. Tu apportes 25 000 € et demandes 65 000 € sur sept ans. La directrice de l'agence assiste au rendez-vous.",
+      "situation": "Tu travailles depuis trois ans à La Page, la librairie de ton quartier. M. Arnaud, son propriétaire, part à la retraite et te la cède pour 90 000 €. Tu apportes 25 000 € et demandes 65 000 € sur sept ans. Mme Carvalho, ta conseillère, te reçoit avec la directrice de l'agence.",
       "decor": {
         "cle": "banque",
         "distribution": [
@@ -1427,7 +1427,7 @@
           "coulisses": "Conseillère bienveillante, qui suit la personne depuis six ans. Elle peut rembourser la moitié des frais, 37 €, et proposer une formule pour les clients en difficulté qui plafonne les frais d'incident. Elle le fait si la personne explique sa situation simplement (la fermeture de l'entreprise, l'allocation qui arrive le mois prochain), montre qu'elle a un plan (l'entretien de mardi, un budget serré) et demande clairement. Elle ne propose rien d'elle-même si la personne reste évasive ou se justifie longtemps sans rien demander ; elle se ferme si on l'accuse de profiter de la situation.",
           "reussite": "Mme Carvalho rembourse au moins 37 € de frais et propose une solution pour les mois suivants : un plafonnement des frais, une formule adaptée ou un découvert encadré.",
           "tours_max": 6,
-          "conseil": "Demande-le clairement : la moitié des frais, et une formule qui plafonne les suivants."
+          "conseil": "Demande clairement la moitié des frais et une formule qui plafonne les suivants."
         }
       ]
     }
@@ -1462,10 +1462,10 @@
             { "texte": "Tu apportes 30 000 €, un quart du prix.", "categorie": "solide", "explication": "Ton apport montre que tu prends ta part du risque." },
             { "texte": "Le garage entretient les 40 véhicules de la mairie, par contrat.", "categorie": "solide", "explication": "Un contrat signé, c'est du chiffre d'affaires assuré." },
             { "texte": "Ton patron reste six mois à mi-temps pour te présenter aux clients.", "categorie": "solide", "explication": "La clientèle suit plus facilement quand l'ancien patron fait le lien." },
-            { "texte": "Les clients disent que tu es le meilleur mécanicien du coin.", "categorie": "faible", "explication": "Un compliment rapporté ne se vérifie pas : la banque ne peut pas s'appuyer dessus." },
+            { "texte": "Les clients disent que personne ne répare mieux que toi dans le coin.", "categorie": "faible", "explication": "Un compliment rapporté ne se vérifie pas : la banque ne peut pas s'appuyer dessus." },
             { "texte": "Les voitures électriques vont donner beaucoup de travail aux garages.", "categorie": "faible", "explication": "Une tendance générale, sans chiffre pour ton garage." },
             { "texte": "Le local est le plus grand de la zone artisanale.", "categorie": "faible", "explication": "La taille du local ne dit pas combien il rapporte." },
-            { "texte": "Tu rêves d'avoir ton propre garage depuis l'apprentissage.", "categorie": "faible", "explication": "Ta motivation compte, et elle ne rembourse rien." },
+            { "texte": "Tu rêves d'avoir ton propre garage depuis l'apprentissage.", "categorie": "faible", "explication": "Ta motivation compte, mais elle ne rembourse rien." },
             { "texte": "Tu as restauré une Peugeot 204 pendant tes week-ends.", "categorie": "hors_sujet", "explication": "Une belle passion, sans rapport avec la reprise." },
             { "texte": "Ta fille entre en sixième en septembre.", "categorie": "hors_sujet", "explication": "Ta vie de famille ne change rien aux comptes du garage." }
           ],
@@ -1493,7 +1493,7 @@
       "etapes": [
         {
           "mecanique": "tri",
-          "consigne": "Trie ce que tu sais : ce qui rassure la banque, ce qui l'inquiète, ce qui n'a rien à voir.",
+          "consigne": "Trie ce que tu sais, du point de vue de la banque.",
           "categories": [
             { "cle": "rassure", "nom": "Rassurant" },
             { "cle": "inquiete", "nom": "Inquiétant" },
@@ -1533,7 +1533,7 @@
       "etapes": [
         {
           "mecanique": "tri",
-          "consigne": "Trie tes phrases : un fait, un ressenti ou une menace.",
+          "consigne": "Range chaque phrase à sa place.",
           "categories": [
             { "cle": "fait", "nom": "Un fait" },
             { "cle": "ressenti", "nom": "Un ressenti" },
@@ -1544,7 +1544,7 @@
             { "texte": "« Je n'ai reçu aucun courrier annonçant cette hausse. »", "categorie": "fait", "explication": "La banque peut vérifier ce qu'elle t'a envoyé." },
             { "texte": "« J'ai mon compte chez vous depuis quinze ans. »", "categorie": "fait", "explication": "Ton ancienneté se vérifie dans ton dossier." },
             { "texte": "« Sur un an, ça fait 24 € de plus. »", "categorie": "fait", "explication": "Un calcul exact, que la conseillère peut refaire." },
-            { "texte": "« Je trouve ça scandaleux. »", "categorie": "ressenti", "explication": "C'est ton avis : il se dit, il ne se vérifie pas." },
+            { "texte": "« Je trouve ça scandaleux. »", "categorie": "ressenti", "explication": "C'est ton avis : il ne se vérifie pas." },
             { "texte": "« J'ai l'impression qu'on me prend pour un pigeon. »", "categorie": "ressenti", "explication": "Une impression, que la conseillère ne peut ni vérifier ni corriger." },
             { "texte": "« Ça m'a gâché la journée. »", "categorie": "ressenti", "explication": "Ce que tu as ressenti, sans fait à vérifier." },
             { "texte": "« Si rien ne bouge, je ferme mon compte demain. »", "categorie": "menace", "explication": "Tu poses une condition pour faire pression : c'est une menace." },
@@ -1585,7 +1585,7 @@
             { "texte": "112 patients sont déjà inscrits sur ta liste d'attente.", "categorie": "solide", "explication": "Des patients comptés, avant même l'ouverture." },
             { "texte": "La mairie te loue le local 300 € par mois pendant trois ans.", "categorie": "solide", "explication": "Un loyer bas et fixé par écrit : tes charges sont connues." },
             { "texte": "« La région manque de kinés, tout le monde le dit. »", "categorie": "faible", "explication": "« Tout le monde le dit » ne se vérifie pas. Ta liste d'attente, elle, se compte." },
-            { "texte": "Tu as adoré tes stages à la campagne.", "categorie": "faible", "explication": "Ton envie est sincère, et elle ne dit rien de tes recettes." },
+            { "texte": "Tu as adoré tes stages à la campagne.", "categorie": "faible", "explication": "Ton envie est sincère, mais elle ne dit rien de tes recettes." },
             { "texte": "Les kinés gagnent bien leur vie.", "categorie": "faible", "explication": "Une idée générale, quand la banque attend tes chiffres à toi." },
             { "texte": "Tu cours un semi-marathon chaque année.", "categorie": "hors_sujet", "explication": "Ton sport n'a aucun lien avec le prêt." },
             { "texte": "Une amie graphiste a dessiné ton logo.", "categorie": "hors_sujet", "explication": "Le logo ne change rien au remboursement." }
@@ -1625,7 +1625,7 @@
             { "texte": "Les comptes du club sont à l'équilibre depuis cinq ans.", "categorie": "solide", "explication": "Cinq ans de comptes tenus : le club sait gérer son argent." },
             { "texte": "Les cotisations rapportent 21 000 € par an, en hausse depuis trois ans.", "categorie": "solide", "explication": "Des recettes régulières et qui augmentent." },
             { "texte": "La mairie verse 8 000 € de subvention par an, votée pour trois ans.", "categorie": "solide", "explication": "Une recette garantie par écrit sur trois ans." },
-            { "texte": "Les parents sont fatigués de faire les trajets.", "categorie": "faible", "explication": "C'est la raison du projet, et ça ne prouve pas que le club peut rembourser." },
+            { "texte": "Les parents sont fatigués de faire les trajets.", "categorie": "faible", "explication": "C'est la raison du projet, mais ça ne prouve pas que le club peut rembourser." },
             { "texte": "Les moins de 15 ans ont gagné le championnat départemental.", "categorie": "faible", "explication": "Une belle victoire, qui ne paie pas le minibus." },
             { "texte": "Un sponsor pourrait mettre son logo sur le minibus.", "categorie": "faible", "explication": "Un sponsor qui n'a rien signé ne compte pas dans un plan de remboursement." },
             { "texte": "Le club a été fondé en 1962 par des cheminots.", "categorie": "hors_sujet", "explication": "Son histoire est belle, sans rapport avec le prêt." },
@@ -1656,7 +1656,7 @@
       "etapes": [
         {
           "mecanique": "choisir",
-          "consigne": "À chaque question, choisis la réponse la plus précise.",
+          "consigne": "Réponds à chaque question avec précision.",
           "manches": [
             {
               "question": "« Combien gagnez-vous ? »",
@@ -1670,7 +1670,7 @@
               "question": "« Ces travaux vous feront économiser combien ? »",
               "options": [
                 { "texte": "« L'artisan estime 1 100 € de chauffage en moins par an. »", "juste": true, "explication": "L'estimation d'un professionnel, qu'elle peut comparer à la mensualité." },
-                { "texte": "« Beaucoup, la maison est une vraie passoire. »", "juste": false, "explication": "L'image frappe, et elle ne se compare à rien." },
+                { "texte": "« Beaucoup, la maison est une vraie passoire. »", "juste": false, "explication": "L'image frappe, mais elle ne se compare à rien." },
                 { "texte": "« Autour de 40 %, d'après ce que j'ai lu. »", "juste": false, "explication": "Un pourcentage lu ailleurs ne dit rien de ta maison." }
               ]
             },
@@ -1707,7 +1707,7 @@
       "etapes": [
         {
           "mecanique": "choisir",
-          "consigne": "Choisis la formulation qui rassure Mme Carvalho.",
+          "consigne": "Rassure Mme Carvalho.",
           "manches": [
             {
               "question": "« Vos revenus sont irréguliers, non ? »",
@@ -1758,7 +1758,7 @@
       "etapes": [
         {
           "mecanique": "choisir",
-          "consigne": "À chaque moment, choisis la phrase qui te fera rembourser.",
+          "consigne": "Obtiens ton remboursement.",
           "manches": [
             {
               "question": "Ta première phrase à Mme Carvalho :",
@@ -1809,7 +1809,7 @@
       "etapes": [
         {
           "mecanique": "choisir",
-          "consigne": "Choisis les formulations que la banque peut vérifier.",
+          "consigne": "Donne à la banque des faits qu'elle peut vérifier.",
           "manches": [
             {
               "question": "Choisis les deux phrases qui ouvrent le mieux ton rendez-vous.",
@@ -1817,7 +1817,7 @@
               "options": [
                 { "texte": "« Je demande 60 000 € sur sept ans pour reprendre la crêperie de la place. »", "juste": true, "explication": "La demande, le montant, l'objet : elle sait ce qu'elle examine." },
                 { "texte": "« J'ai tenu la salle de cette crêperie pendant cinq ans. »", "juste": true, "explication": "Ton expérience dans ce lieu précis répond à sa première inquiétude." },
-                { "texte": "« Depuis l'enfance, je rêve d'avoir ma crêperie. »", "juste": false, "explication": "Ton rêve explique ton envie, et ne dit rien du remboursement." },
+                { "texte": "« Depuis l'enfance, je rêve d'avoir ma crêperie. »", "juste": false, "explication": "Ton rêve explique ton envie, mais ne dit rien du remboursement." },
                 { "texte": "« Je pense sincèrement que c'est un très bon projet. »", "juste": false, "explication": "Ton avis sur ton projet, elle se le fera elle-même." },
                 { "texte": "« Je ne vais pas vous prendre beaucoup de temps. »", "juste": false, "explication": "Tu t'excuses d'être là. Commence par ce que tu demandes." }
               ]
@@ -1863,7 +1863,7 @@
       "etapes": [
         {
           "mecanique": "choisir",
-          "consigne": "À chaque question, choisis la réponse la plus précise.",
+          "consigne": "Réponds à chaque question avec précision.",
           "manches": [
             {
               "question": "« Pourquoi avez-vous besoin d'un découvert ? »",

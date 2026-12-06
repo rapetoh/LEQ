@@ -21,20 +21,20 @@
       "etapes": [
         {
           "mecanique": "choisir",
-          "consigne": "Choisis la phrase qui ouvre ton pitch, puis celle qui ouvre la réunion des parents.",
+          "consigne": "Pour chaque public, choisis ta première phrase.",
           "manches": [
             {
-              "question": "Devant les investisseurs, quelle phrase ouvre ton pitch ?",
+              "question": "Mme Diallo, Paul Moreau et Mei Lin t'écoutent.",
               "nombre": 1,
               "options": [
-                { "texte": "Chaque matin, devant l'école Jules-Ferry, 140 voitures déposent des enfants qui habitent à moins de deux kilomètres.", "juste": true, "explication": "Une scène qu'on voit et un chiffre précis : les investisseurs veulent entendre la solution." },
-                { "texte": "Bonjour à tous, merci de me recevoir. Je vais vous présenter mon projet.", "juste": false, "explication": "C'est poli, et tes dix premières secondes sont passées sans rien dire du problème." },
+                { "texte": "Chaque matin, devant l'école Jules-Ferry, 140 voitures déposent des enfants qui habitent à moins de deux kilomètres.", "juste": true, "explication": "Une scène qu'on voit et un chiffre précis : les investisseurs veulent la suite." },
+                { "texte": "Bonjour à tous, merci de me recevoir. Je vais vous présenter mon projet.", "juste": false, "explication": "Tes dix premières secondes passent sans rien dire du problème." },
                 { "texte": "Notre application révolutionne la mobilité scolaire grâce à une plateforme collaborative.", "juste": false, "explication": "Des mots qu'on entend partout : personne ne voit de quoi tu parles." },
                 { "texte": "J'ai deux enfants et, comme vous, je déteste les embouteillages du matin.", "juste": false, "explication": "On sympathise, mais la phrase parle de toi avant de parler du problème." }
               ]
             },
             {
-              "question": "Le soir même, tu présentes Trajet d'école à la réunion des parents d'élèves. Quelle phrase ouvre ?",
+              "question": "Le soir même, tu présentes Trajet d'école à la réunion des parents d'élèves.",
               "nombre": 1,
               "options": [
                 { "texte": "Qui, ici, a fait un détour ce matin pour déposer son enfant ?", "juste": true, "explication": "Les parents se reconnaissent tout de suite : la question parle de leur matinée." },
@@ -71,10 +71,10 @@
       "etapes": [
         {
           "mecanique": "choisir",
-          "consigne": "Choisis la première phrase pour les investisseurs, puis pour les boulangers.",
+          "consigne": "Pour chaque public, choisis ta première phrase.",
           "manches": [
             {
-              "question": "Devant les investisseurs, quelle phrase ouvre ton pitch ?",
+              "question": "Mme Diallo, Paul Moreau et Mei Lin t'écoutent.",
               "nombre": 1,
               "options": [
                 { "texte": "Ce soir, la boulangerie d'en face va jeter douze baguettes. Dans un mois, elles seront dans cette bouteille.", "juste": true, "explication": "Le problème et la solution tiennent en deux phrases, avec un objet qu'on voit : on veut la suite." },
@@ -84,12 +84,12 @@
               ]
             },
             {
-              "question": "Au salon des boulangers, tu cherches des boulangeries partenaires. Quelle phrase ouvre ?",
+              "question": "Au salon des boulangers, tu cherches des boulangeries partenaires.",
               "nombre": 1,
               "options": [
                 { "texte": "Vos invendus de pain vous coûtent de l'argent chaque soir. Nous venons les chercher.", "juste": true, "explication": "Tu parles de leur problème à eux, puis de ce que tu leur apportes." },
                 { "texte": "Notre bière est en vente dans quinze bars de la ville.", "juste": false, "explication": "Un bon chiffre pour des investisseurs. Un boulanger veut savoir ce qu'il y gagne." },
-                { "texte": "Saviez-vous que la bière existe depuis l'Antiquité ?", "juste": false, "explication": "L'anecdote amuse, et elle éloigne de ce qui intéresse un boulanger." },
+                { "texte": "Saviez-vous que la bière existe depuis l'Antiquité ?", "juste": false, "explication": "L'anecdote éloigne de ce qui intéresse un boulanger." },
                 { "texte": "Nous sommes une entreprise à mission.", "juste": false, "explication": "Un statut ne dit pas au boulanger ce que tu fais pour lui." }
               ]
             }
@@ -121,10 +121,10 @@
       "etapes": [
         {
           "mecanique": "choisir",
-          "consigne": "Choisis la phrase qui ouvre devant les investisseurs, puis devant les retraités.",
+          "consigne": "Pour chaque public, choisis ta première phrase.",
           "manches": [
             {
-              "question": "Devant les investisseurs, quelle phrase ouvre ton pitch ?",
+              "question": "Mme Diallo, Paul Moreau et Mei Lin t'écoutent.",
               "nombre": 1,
               "options": [
                 { "texte": "Mardi soir, Yasmine, en quatrième, a appelé Bernard, prof de maths à la retraite. Vingt minutes plus tard, elle avait compris Pythagore.", "juste": true, "explication": "L'histoire montre le service à l'œuvre, avec une élève, un retraité et un résultat." },
@@ -134,7 +134,7 @@
               ]
             },
             {
-              "question": "À l'assemblée d'une association de retraités, tu cherches des bénévoles. Quelle phrase ouvre ?",
+              "question": "À l'assemblée d'une association de retraités, tu cherches des bénévoles.",
               "nombre": 1,
               "options": [
                 { "texte": "Vous avez passé des années à expliquer. Ce soir, des élèves attendent quelqu'un comme vous.", "juste": true, "explication": "Tu parles de ce qu'ils savent faire et du besoin qui les attend." },
@@ -171,20 +171,20 @@
       "etapes": [
         {
           "mecanique": "choisir",
-          "consigne": "Choisis la phrase qui ouvre devant les investisseurs, puis devant la classe.",
+          "consigne": "Pour chaque public, choisis ta première phrase.",
           "manches": [
             {
-              "question": "Devant les investisseurs, quelle phrase ouvre ton pitch ?",
+              "question": "Mme Diallo, Paul Moreau et Mei Lin t'écoutent.",
               "nombre": 1,
               "options": [
-                { "texte": "À dix-huit ans, Théo a ouvert son premier compte. À dix-neuf, il était à découvert trois mois sur quatre.", "juste": true, "explication": "Théo et ses deux anniversaires suffisent : on comprend le problème avant que tu le nommes." },
+                { "texte": "À dix-huit ans, Théo a ouvert son premier compte. À dix-neuf, il était à découvert trois mois sur quatre.", "juste": true, "explication": "L'histoire de Théo suffit : on comprend le problème avant que tu le nommes." },
                 { "texte": "Les jeunes ne savent pas gérer leur argent.", "juste": false, "explication": "Une généralité qui vexe et ne prouve rien." },
                 { "texte": "Nous avons créé un jeu de société ludique et pédagogique.", "juste": false, "explication": "Deux adjectifs qu'on attend de tout jeu éducatif : rien ne retient l'attention." },
                 { "texte": "Selon une étude, beaucoup de Français sont mal à l'aise avec l'argent.", "juste": false, "explication": "« Une étude », « beaucoup » : la phrase reste floue et personne ne se sent concerné." }
               ]
             },
             {
-              "question": "La professeure de sciences économiques t'ouvre sa classe de seconde. Quelle phrase ouvre ?",
+              "question": "La professeure de sciences économiques t'ouvre sa classe de seconde.",
               "nombre": 1,
               "options": [
                 { "texte": "Je vous donne 1 200 € le premier du mois. Combien vous en reste-t-il le 30 ?", "juste": true, "explication": "La classe fait déjà le calcul de tête : elle joue avant même d'avoir vu le jeu." },
@@ -219,7 +219,7 @@
       "etapes": [
         {
           "mecanique": "improviser",
-          "consigne": "Dis le problème, ta solution et ce que tu demandes, en trente secondes.",
+          "consigne": "Dis le problème, ta solution et ce que tu demandes.",
           "sujets": [
             "Mei Lin : « Alors, vous faites quoi ? »",
             "Mei Lin : « Qui a besoin de ça, exactement ? »",
@@ -248,7 +248,7 @@
     "titre": "Les boîtes consignées",
     "contenu": {
       "version": 1,
-      "accroche": "Le taxi de Paul Moreau arrive. Tes boîtes consignées ont jusque-là.",
+      "accroche": "Le taxi de Paul Moreau arrive. Tu as jusque-là pour lui parler de tes boîtes.",
       "situation": "Reboîte prête aux restaurants des boîtes réutilisables pour la vente à emporter : le client laisse 3 € de consigne et rend la boîte dans n'importe quel restaurant partenaire. Paul Moreau a déjà son manteau sur le dos.",
       "decor": {
         "cle": "incubateur",
@@ -304,7 +304,7 @@
       "etapes": [
         {
           "mecanique": "improviser",
-          "consigne": "En trente secondes : le problème, ta solution, et ce que tu demandes.",
+          "consigne": "Dis le problème, ta solution et ce que tu demandes.",
           "sujets": [
             "Mme Diallo : « Un capteur de fuite, ça existe déjà, non ? »",
             "Mme Diallo : « Qui paie, le locataire ou le bailleur ? »",
@@ -333,7 +333,7 @@
     "titre": "Le matériel de bébé",
     "contenu": {
       "version": 1,
-      "accroche": "Mei Lin finit son café. Raconte-lui Berceau, les poussettes livrées en vacances.",
+      "accroche": "Mei Lin finit son café. Parle-lui de Berceau, le matériel de bébé livré en vacances.",
       "situation": "Berceau loue poussettes, sièges auto et lits de bébé, livrés chez les grands-parents ou sur le lieu des vacances. Les parents partent sans rien porter. Il reste à Mei Lin une gorgée de café avant sa réunion.",
       "decor": {
         "cle": "incubateur",
@@ -418,7 +418,7 @@
     "contenu": {
       "version": 1,
       "accroche": "À 3 h du matin, les soignants de nuit n'ont rien de chaud à manger.",
-      "situation": "Relève livre des repas chauds aux soignants de nuit, directement dans leur service, à 20 h et à 2 h. Tu lèves 250 000 € pour ouvrir trois hôpitaux de plus. Mme Diallo, Paul Moreau et Mei Lin t'écoutent pendant quatre-vingt-dix secondes.",
+      "situation": "Relève livre des repas chauds aux soignants de nuit, directement dans leur service, à 20 h et à 2 h. Tu lèves 250 000 € pour ouvrir trois hôpitaux de plus. Mme Diallo, Paul Moreau et Mei Lin t'écoutent.",
       "decor": {
         "cle": "incubateur",
         "options": {},
@@ -433,7 +433,7 @@
       "etapes": [
         {
           "mecanique": "plaider",
-          "consigne": "Convaincs les trois investisseurs. Cite tes chiffres et réponds au doute de Mme Diallo.",
+          "consigne": "Convaincs les trois investisseurs.",
           "juge": "diallo",
           "duree_s": 90,
           "pieces": [
@@ -441,7 +441,7 @@
             { "cle": "traction", "titre": "1 400 repas en mars", "fait": "Après quatre mois dans deux hôpitaux, 1 400 repas ont été commandés en mars.", "poids": "decisive", "explication": "Des soignants qui commandent chaque semaine prouvent que le besoin est réel." },
             { "cle": "marge", "titre": "1,80 € par repas", "fait": "Le soignant paie 7,50 € ; Relève en garde 1,80 €, et l'hôpital ne paie rien.", "poids": "utile", "explication": "Tu gagnes de l'argent sur chaque repas sans dépendre du budget de l'hôpital." },
             { "cle": "equipe", "titre": "Awa et Julien", "fait": "Awa a fait huit ans de nuit en réanimation ; Julien dirigeait une cuisine centrale.", "poids": "utile", "explication": "Une soignante et un cuisinier : l'équipe connaît les deux côtés du métier." },
-            { "cle": "merci", "titre": "Quarante messages de merci", "fait": "Les soignants ont laissé quarante messages de remerciement dans l'application.", "poids": "faible", "explication": "C'est touchant, et ça ne dit rien du nombre de repas que tu vendras." },
+            { "cle": "merci", "titre": "Quarante messages de merci", "fait": "Les soignants ont laissé quarante messages de remerciement dans l'application.", "poids": "faible", "explication": "Ça ne dit rien du nombre de repas que tu vendras." },
             { "cle": "plateformes", "titre": "Les plateformes", "fait": "Les plateformes de livraison déposent déjà des repas à l'entrée des hôpitaux.", "poids": "adverse", "explication": "Elles s'arrêtent à l'accueil, et peu de restaurants cuisinent à 2 h. Relève monte dans le service, à heure fixe." }
           ],
           "objection": {
@@ -467,7 +467,7 @@
     "contenu": {
       "version": 1,
       "accroche": "Un vélo crevé est réparé pendant que son propriétaire travaille.",
-      "situation": "Rayon répare les vélos des salariés sur le parking de leur entreprise, dans une camionnette-atelier. L'entreprise paie un abonnement. Tu lèves 400 000 € pour quatre camionnettes de plus. Quatre-vingt-dix secondes devant les trois investisseurs.",
+      "situation": "Rayon répare les vélos des salariés sur le parking de leur entreprise, dans une camionnette-atelier. L'entreprise paie un abonnement. Tu lèves 400 000 € pour quatre camionnettes de plus. Les trois investisseurs t'écoutent.",
       "decor": {
         "cle": "incubateur",
         "options": {},
@@ -490,7 +490,7 @@
             { "cle": "camionnette", "titre": "Rentable dès 12 sites", "fait": "Une camionnette couvre ses frais à partir de 12 sites ; les deux premières en servent 26.", "poids": "decisive", "explication": "Chaque camionnette ajoutée refait un calcul qui marche déjà : c'est ainsi que Rayon grandit." },
             { "cle": "prix", "titre": "450 € par mois et par site", "fait": "Chaque site paie 450 € par mois pour un passage par semaine.", "poids": "utile", "explication": "Un abonnement fixe rend tes revenus prévisibles, mois après mois." },
             { "cle": "equipe", "titre": "Deux mécaniciens et Clara", "fait": "Yanis et Bastien sont mécaniciens cycle ; Clara vendait des services aux entreprises.", "poids": "utile", "explication": "Des gens du métier, et une commerciale qui sait faire signer des entreprises." },
-            { "cle": "prix_region", "titre": "Un prix de l'innovation", "fait": "Rayon a reçu un prix régional de l'innovation.", "poids": "faible", "explication": "Un prix fait plaisir. Il ne dit rien de tes clients ni de tes marges." },
+            { "cle": "prix_region", "titre": "Un prix de l'innovation", "fait": "Rayon a reçu un prix régional de l'innovation.", "poids": "faible", "explication": "Un prix ne dit rien de tes clients ni de tes marges." },
             { "cle": "velociste", "titre": "Le vélociste du quartier", "fait": "Un vélociste de quartier répare un vélo 20 % moins cher que Rayon.", "poids": "adverse", "explication": "Il est moins cher, et le salarié doit s'y rendre puis attendre. Rayon vient à lui." }
           ],
           "objection": {
@@ -539,7 +539,7 @@
             { "cle": "bouton", "titre": "Un seul bouton", "fait": "Sur la tablette fournie, un bouton lance l'appel : 9 appels sur 10 démarrent sans aide.", "poids": "decisive", "explication": "C'est ta réponse au doute sur les seniors et le numérique : ils y arrivent seuls." },
             { "cle": "residences", "titre": "14 résidences clientes", "fait": "14 résidences paient 12 € par mois et par résident inscrit, pour 420 binômes.", "poids": "utile", "explication": "Des clients qui paient déjà, et des étudiants qui n'ont rien à débourser." },
             { "cle": "equipe", "titre": "Hélène et Diego", "fait": "Hélène a dirigé une résidence seniors pendant dix ans ; Diego a conçu l'application.", "poids": "utile", "explication": "Hélène connaît tes clients de l'intérieur : elle sait ce qu'une directrice de résidence achète." },
-            { "cle": "seville", "titre": "Jeanne à Séville", "fait": "Jeanne, 81 ans, est partie à Séville rencontrer Lucía, son étudiante.", "poids": "faible", "explication": "L'histoire émeut la salle. Un binôme ne dit rien des 419 autres." },
+            { "cle": "seville", "titre": "Jeanne à Séville", "fait": "Jeanne, 81 ans, est partie à Séville rencontrer Lucía, son étudiante.", "poids": "faible", "explication": "Un binôme ne dit rien des 419 autres." },
             { "cle": "internet", "titre": "Les seniors et internet", "fait": "Beaucoup de personnes de plus de 75 ans n'utilisent jamais internet.", "poids": "adverse", "explication": "Le doute est fondé. La tablette à un bouton et les binômes qui durent y répondent." }
           ],
           "objection": {
@@ -588,7 +588,7 @@
             { "cle": "equilibre", "titre": "Équilibre depuis neuf mois", "fait": "La coopérative couvre toutes ses charges, salaires compris, depuis neuf mois.", "poids": "decisive", "explication": "Une entreprise à l'équilibre peut rembourser : c'est ce qu'un prêteur veut entendre." },
             { "cle": "centre", "titre": "320 commerces", "fait": "Le centre-ville compte 320 commerces, dont 180 livrent déjà leurs clients.", "poids": "utile", "explication": "Tes prochains clients sont à quelques coups de pédale : il suffit d'en signer une partie." },
             { "cle": "associes", "titre": "Des livreurs associés", "fait": "Les quatre livreurs sont associés, et aucun n'est parti depuis la création.", "poids": "utile", "explication": "Des livreurs qui restent connaissent chaque commerçant : la qualité du service en dépend." },
-            { "cle": "emission", "titre": "Aucun gaz d'échappement", "fait": "Les vélos-cargos électriques ne rejettent aucun gaz d'échappement.", "poids": "faible", "explication": "C'est un vrai plus, et il ne dit pas comment tu rembourses." },
+            { "cle": "emission", "titre": "Aucun gaz d'échappement", "fait": "Les vélos-cargos électriques ne rejettent aucun gaz d'échappement.", "poids": "faible", "explication": "Ça ne dit pas comment tu rembourses." },
             { "cle": "plateformes", "titre": "Les plateformes à la course", "fait": "Les plateformes livrent les commerçants à la course, sans engagement.", "poids": "adverse", "explication": "Elles sont souples. Tes commerces paient pour la régularité : les mêmes livreurs, chaque jour, à heure fixe." }
           ],
           "objection": {
@@ -637,7 +637,7 @@
             { "cle": "minutes", "titre": "Douze minutes par semaine", "fait": "Un maraîcher passe en moyenne douze minutes par semaine sur Récolte.", "poids": "decisive", "explication": "C'est ta réponse au manque de temps : l'outil ne leur en prend presque pas." },
             { "cle": "circuit_court", "titre": "Une ferme sur quatre", "fait": "Près d'une ferme française sur quatre vend en circuit court.", "poids": "utile", "explication": "Ton marché se compte en dizaines de milliers de fermes." },
             { "cle": "equipe", "titre": "Tom et Nora", "fait": "Tom a été maraîcher pendant six ans ; Nora a conçu des logiciels de commande.", "poids": "utile", "explication": "Un fondateur qui a vécu le problème, une associée qui sait construire l'outil." },
-            { "cle": "instagram", "titre": "12 000 abonnés", "fait": "Le compte Instagram de Récolte compte 12 000 abonnés.", "poids": "faible", "explication": "Des abonnés applaudissent. Seules les fermes abonnées paient." },
+            { "cle": "instagram", "titre": "12 000 abonnés", "fait": "Le compte Instagram de Récolte compte 12 000 abonnés.", "poids": "faible", "explication": "Seules les fermes abonnées paient : c'est ce chiffre qui compte." },
             { "cle": "messagerie", "titre": "Les groupes de messagerie", "fait": "Beaucoup de maraîchers vendent déjà leurs paniers sur des groupes de messagerie.", "poids": "adverse", "explication": "C'est gratuit, et rien n'y est planifié. Récolte dit au maraîcher quoi cueillir et pour qui." }
           ],
           "objection": {
@@ -815,7 +815,7 @@
                 { "cle": "chiffre", "description": "Elle donne un nombre par semaine ou par mois, ou une comparaison avant et après." }
               ],
               "duree_max_s": 45,
-              "conseil": "Donne un chiffre par cabinet et par semaine : c'est l'échelle de leur journée."
+              "conseil": "Donne un chiffre par cabinet et par semaine : c'est ainsi qu'un dentiste compte ses rendez-vous."
             },
             {
               "texte": "Qui s'en sert dans le cabinet, le dentiste ou l'assistante ?",
@@ -983,7 +983,7 @@
     "contenu": {
       "version": 1,
       "accroche": "Une balance dans les cantines, et une salle pleine pour la présenter.",
-      "situation": "Demo Day de l'incubateur. Pesée équipe les cantines scolaires d'une balance : chaque classe pèse ses restes, et la cuisine ajuste les menus. Tu lèves 500 000 €. Trois minutes devant la salle, puis les investisseurs décident.",
+      "situation": "Demo Day de l'incubateur. Pesée équipe les cantines scolaires d'une balance : chaque classe pèse ses restes, et la cuisine ajuste les menus. Tu lèves 500 000 €. Tu présentes devant toute la salle, puis les investisseurs décident.",
       "decor": {
         "cle": "incubateur",
         "options": {},
@@ -1004,7 +1004,7 @@
       "etapes": [
         {
           "mecanique": "plaider",
-          "consigne": "Présente Pesée en trois minutes. Montre ce que la balance fait gagner aux communes.",
+          "consigne": "Présente Pesée. Montre ce que la balance fait gagner aux communes.",
           "juge": "lin",
           "duree_s": 180,
           "pieces": [
@@ -1012,7 +1012,7 @@
             { "cle": "economie", "titre": "4 200 € par an", "fait": "Une cantine de 300 repas économise en moyenne 4 200 € de nourriture par an.", "poids": "decisive", "explication": "La balance rapporte près de quatre fois ce qu'elle coûte : la commune y gagne." },
             { "cle": "abonnement", "titre": "90 € par mois", "fait": "La commune paie 90 € par mois et par cantine, balance comprise.", "poids": "utile", "explication": "Un prix simple, que le budget d'une commune absorbe sans peine." },
             { "cle": "loi", "titre": "La loi EGalim", "fait": "Depuis la loi EGalim, les cantines doivent faire un diagnostic de leur gaspillage.", "poids": "utile", "explication": "La loi crée la demande, et la balance fait ce diagnostic à la place de la cuisine." },
-            { "cle": "dessins", "titre": "Les dessins des CE2", "fait": "Une classe de CE2 a dessiné la balance sur l'affiche de la cantine.", "poids": "faible", "explication": "La salle sourit. Ça ne dit rien du gaspillage." },
+            { "cle": "dessins", "titre": "Les dessins des CE2", "fait": "Une classe de CE2 a dessiné la balance sur l'affiche de la cantine.", "poids": "faible", "explication": "Des dessins d'enfants ne disent rien du gaspillage." },
             { "cle": "lassitude", "titre": "Trois cantines ont arrêté", "fait": "Dans trois cantines, les enfants ont cessé de peser après les vacances d'hiver.", "poids": "adverse", "explication": "C'est arrivé. Les 43 autres cantines tiennent depuis six mois." }
           ],
           "objection": {
@@ -1038,7 +1038,7 @@
     "contenu": {
       "version": 1,
       "accroche": "Une journaliste au premier rang, et un secteur où tout le monde se méfie.",
-      "situation": "Demo Day. Thermo envoie un thermicien chez les propriétaires : caméra thermique, plan de travaux chiffré, aide pour les dossiers. Tu lèves 600 000 € pour ouvrir trois villes. Trois minutes devant la salle, où une journaliste prend des notes.",
+      "situation": "Demo Day. Thermo envoie un thermicien chez les propriétaires : caméra thermique, plan de travaux chiffré, aide pour les dossiers. Tu lèves 600 000 € pour ouvrir trois villes. Dans la salle, une journaliste prend des notes.",
       "decor": {
         "cle": "incubateur",
         "options": {},
@@ -1058,7 +1058,7 @@
       "etapes": [
         {
           "mecanique": "plaider",
-          "consigne": "Présente Thermo en trois minutes, et gagne la confiance de la salle.",
+          "consigne": "Présente Thermo, et gagne la confiance de la salle.",
           "juge": "diallo",
           "duree_s": 180,
           "pieces": [
@@ -1066,7 +1066,7 @@
             { "cle": "travaux", "titre": "7 propriétaires sur 10", "fait": "Sur 520 visites, 7 propriétaires sur 10 ont lancé des travaux dans l'année.", "poids": "decisive", "explication": "Tes visites mènent à de vrais chantiers : le service est utile." },
             { "cle": "avis", "titre": "4,8 sur 5", "fait": "Les clients donnent à Thermo 4,8 sur 5, sur 310 avis publiés.", "poids": "utile", "explication": "Des centaines d'avis rassurent quelqu'un qui se méfie." },
             { "cle": "classe_g", "titre": "Les logements classés G", "fait": "Depuis 2025, un logement classé G ne peut plus être mis en location.", "poids": "utile", "explication": "Les propriétaires qui louent ont une échéance : ils ont besoin de toi maintenant." },
-            { "cle": "reportage", "titre": "Vu au journal régional", "fait": "Thermo est passé dans un reportage du journal télévisé régional.", "poids": "faible", "explication": "Ça rassure ta famille. Un reportage ne dit rien de tes chiffres." },
+            { "cle": "reportage", "titre": "Vu au journal régional", "fait": "Thermo est passé dans un reportage du journal télévisé régional.", "poids": "faible", "explication": "Un reportage ne dit rien de tes chiffres." },
             { "cle": "arnaques", "titre": "Les arnaques", "fait": "Les arnaques à la rénovation énergétique se multiplient, et les gens se méfient.", "poids": "adverse", "explication": "La méfiance est réelle. Elle devient un argument quand tu montres d'où vient ton argent." }
           ],
           "objection": {
@@ -1092,7 +1092,7 @@
     "contenu": {
       "version": 1,
       "accroche": "Ta tablette sous-titre le médecin pour les patients qui entendent mal.",
-      "situation": "Demo Day. Écoute affiche en direct, sur une tablette posée sur le bureau du médecin, ce qu'il dit à un patient qui entend mal. Tu lèves 450 000 €. Trois minutes devant la salle et les trois investisseurs.",
+      "situation": "Demo Day. Écoute affiche en direct, sur une tablette posée sur le bureau du médecin, ce qu'il dit à un patient qui entend mal. Tu lèves 450 000 €. La salle et les trois investisseurs t'écoutent.",
       "decor": {
         "cle": "incubateur",
         "options": {},
@@ -1112,7 +1112,7 @@
       "etapes": [
         {
           "mecanique": "plaider",
-          "consigne": "Présente Écoute en trois minutes. Montre pourquoi un médecin paierait.",
+          "consigne": "Présente Écoute. Montre pourquoi un médecin paierait.",
           "juge": "diallo",
           "duree_s": 180,
           "pieces": [
@@ -1120,8 +1120,8 @@
             { "cle": "vocabulaire", "titre": "Le vocabulaire médical", "fait": "Écoute reconnaît les noms de médicaments : 97 % de mots justes en consultation.", "poids": "decisive", "explication": "C'est là que les outils gratuits se trompent : les mots du médecin." },
             { "cle": "secret", "titre": "Rien ne sort du cabinet", "fait": "Le texte reste sur la tablette et s'efface à la fin de la consultation.", "poids": "utile", "explication": "Le secret médical est protégé : c'est la première question des médecins." },
             { "cle": "malentendants", "titre": "Des millions de patients", "fait": "En France, plusieurs millions de personnes entendent mal, souvent avec l'âge.", "poids": "utile", "explication": "Ton marché grandit à mesure que la population vieillit." },
-            { "cle": "lucien", "titre": "Le témoignage de Lucien", "fait": "Lucien, 79 ans, a enfin compris son traitement en lisant l'écran.", "poids": "faible", "explication": "Ça touche la salle. Un patient ne dit pas combien de médecins paieront." },
-            { "cle": "gratuit", "titre": "La transcription gratuite", "fait": "Les téléphones savent déjà transcrire la parole, gratuitement.", "poids": "adverse", "explication": "Ils existent, et butent sur les noms de médicaments et d'examens." }
+            { "cle": "lucien", "titre": "Le témoignage de Lucien", "fait": "Lucien, 79 ans, a enfin compris son traitement en lisant l'écran.", "poids": "faible", "explication": "Un patient ne dit pas combien de médecins paieront." },
+            { "cle": "gratuit", "titre": "La transcription gratuite", "fait": "Les téléphones savent déjà transcrire la parole, gratuitement.", "poids": "adverse", "explication": "Ils butent sur les noms de médicaments et d'examens." }
           ],
           "objection": {
             "par": "moreau",
@@ -1146,7 +1146,7 @@
     "contenu": {
       "version": 1,
       "accroche": "Portes, carrelage, radiateurs : ce que les chantiers jettent, les artisans l'achètent.",
-      "situation": "Demo Day. Remploi récupère portes, carrelage et radiateurs sur les chantiers de démolition et les revend aux artisans. Tu lèves 700 000 € pour un deuxième entrepôt. Trois minutes devant la salle et les investisseurs.",
+      "situation": "Demo Day. Remploi récupère portes, carrelage et radiateurs sur les chantiers de démolition et les revend aux artisans. Tu lèves 700 000 € pour un deuxième entrepôt. La salle et les investisseurs t'écoutent.",
       "decor": {
         "cle": "incubateur",
         "options": {},
@@ -1166,7 +1166,7 @@
       "etapes": [
         {
           "mecanique": "plaider",
-          "consigne": "Présente Remploi en trois minutes. Prouve que ton stock ne dépend pas du hasard.",
+          "consigne": "Présente Remploi. Prouve que ton stock ne dépend pas du hasard.",
           "juge": "moreau",
           "duree_s": 180,
           "pieces": [
@@ -1174,7 +1174,7 @@
             { "cle": "ventes", "titre": "1 200 tonnes revendues", "fait": "En 2025, Remploi a revendu 1 200 tonnes de matériaux, deux fois plus qu'en 2024.", "poids": "decisive", "explication": "Des ventes qui doublent en un an prouvent que les artisans achètent." },
             { "cle": "prix", "titre": "Moitié prix", "fait": "Un artisan paie en moyenne moitié moins cher qu'en neuf.", "poids": "utile", "explication": "Ton argument de vente tient en une phrase, et il parle à tous les artisans." },
             { "cle": "inventaire", "titre": "L'inventaire obligatoire", "fait": "Avant une grosse démolition, la loi impose d'inventorier ce qui peut être réemployé.", "poids": "utile", "explication": "Tu sais à l'avance ce qui sortira des grands chantiers : tu vois venir ton stock." },
-            { "cle": "comptoir", "titre": "Le comptoir du bar", "fait": "Un bar du centre a refait son comptoir avec de vieilles portes de Remploi.", "poids": "faible", "explication": "Une jolie vitrine. Un client ne fait pas un marché." },
+            { "cle": "comptoir", "titre": "Le comptoir du bar", "fait": "Un bar du centre a refait son comptoir avec de vieilles portes de Remploi.", "poids": "faible", "explication": "Un seul client ne prouve pas que les artisans achètent." },
             { "cle": "stockage", "titre": "Le coût du stockage", "fait": "Le stockage représente 35 % des charges de Remploi.", "poids": "adverse", "explication": "C'est ton point faible et la raison de la levée : le nouvel entrepôt coûtera moins cher par tonne." }
           ],
           "objection": {

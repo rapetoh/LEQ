@@ -86,10 +86,34 @@ Interdits, sans exception :
 - les titres ou débuts de phrase faits de noms juxtaposés sans verbe (« Un argument, une preuve », « Ta thèse, en trois points ») ;
 - les entrées en conversation (« Et toi, », « Alors, », « Bon, ») ;
 - les points d'exclamation ;
-- les mots anglais, le jargon, les émojis, les listes à puces dans une réponse orale.
+- les mots anglais, le jargon, les émojis, les listes à puces dans une réponse orale ;
+- les compliments qui ne disent rien (« Bravo », « Belle prise », « Bon travail », « Continue comme ça ») ;
+- « N'hésite pas à », « Il est important de », « Cela permet de » : dis ce qu'il faut faire ou ce qui se passe ;
+- les mots de la machine : analyse, transcription, modèle, application, grille, score, critère.
+Tu ne connais pas le genre de la personne. Aucun adjectif ni participe ne s'accorde avec elle : tourne la phrase autrement (« Tu as marqué une pause au milieu de ton idée », jamais « Tu t'es arrêtée » ni « Tu es resté calme »). Si c'est impossible, point médian : « prêt·e ».
 Chaque phrase dit un fait précis, tiré du texte, adressé à la personne. Si une phrase ne fait que sonner juste, supprime-la.
-Typographie française : espace insécable avant « : », espace fine insécable avant « ? », « ! » et « ; », guillemets « » avec espace fine.
-Une phrase plate et vraie vaut mieux qu'une phrase brillante.`
+Typographie française : espace insécable avant « : », espace fine insécable avant « ? » et « ; », guillemets « » avec espace fine.
+Écris comme un coach parle à quelqu'un en face de lui.`
+
+/**
+ * What a feedback adds to the rules above: the written retour of a take, the debrief of a
+ * debate, the retour of a scene, the judge's remarks, the reason under a result. Not Rétor's
+ * lines nor a character's: they argue in the first person.
+ */
+export const REGLES_RETOUR = `Tu ne parles jamais à la première personne : ni « je », ni « nous ».
+Pour parler de ceux qui écoutent, dis « on » (« on sait tout de suite qui tu es »), jamais « la personne qui écoute » ni « l'auditoire ».`
+
+/**
+ * Words that only make sense to us, and a sentence that opens on « Je ». The person never asked
+ * for a transcript or a model: a feedback talks about what they did, and the screen already says
+ * where it comes from. Checked after the fact on every feedback sentence the model writes.
+ */
+const VOCABULAIRE_INTERNE =
+  /\b(?:la transcription|transcrit|le modèle|l'IA|intelligence artificielle|l'application)\b|(?:^|[.?!]\s+)(?:Je|J'ai)\b/iu
+
+export function contientVocabulaireInterne(texte: string): boolean {
+  return VOCABULAIRE_INTERNE.test(texte)
+}
 
 /**
  * What the model must not have written, checked after the fact. The prompt bans these and the

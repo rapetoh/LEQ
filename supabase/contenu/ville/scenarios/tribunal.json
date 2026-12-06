@@ -23,17 +23,17 @@
       "etapes": [
         {
           "mecanique": "choisir",
-          "consigne": "Prends les deux pièces qui gagnent ce procès.",
+          "consigne": "Prépare ton dossier avant l'audience.",
           "manches": [
             {
-              "question": "Ton dossier tient en deux pièces. Lesquelles ?",
+              "question": "Quelles pièces gagnent ce procès ?",
               "nombre": 2,
               "options": [
                 { "texte": "Fernand chante chaque matin depuis 2015.", "juste": true, "explication": "Le coq était là avant les voisins : la loi protège ce qui existait avant leur arrivée." },
                 { "texte": "M. Garnier a acheté la maison voisine en 2023.", "juste": true, "explication": "Sans cette date, rien ne montre que Fernand était là avant lui." },
                 { "texte": "Quatorze voisins ont signé une lettre de soutien.", "juste": false, "explication": "Elles touchent le président, mais un soutien ne compte pas en droit." },
                 { "texte": "Un vétérinaire atteste que Fernand est en bonne santé.", "juste": false, "explication": "La santé du coq ne dit rien du bruit ni de son ancienneté." },
-                { "texte": "Mme Fontaine aime beaucoup son coq.", "juste": false, "explication": "C'est vrai, et c'est sans effet sur le droit." }
+                { "texte": "Mme Fontaine aime beaucoup son coq.", "juste": false, "explication": "Son attachement à Fernand ne compte pas en droit." }
               ]
             }
           ],
@@ -53,7 +53,7 @@
           ],
           "objection": {
             "par": "retor",
-            "texte": "Objection ! Monsieur le président, 62 décibels à 6 h 30, c'est une tondeuse sous la fenêtre de mon client.",
+            "texte": "Monsieur le président, 62 décibels à 6 h 30, c'est une tondeuse sous la fenêtre de mon client.",
             "apres_s": 35,
             "repond_avec": ["depuis_2015", "arrivee_2023", "poulailler"],
             "delai_s": 20
@@ -99,7 +99,7 @@
             { "cle": "peinture_2016", "titre": "Peinture de 2016", "fait": "La dernière peinture date de 2016, sept ans avant son départ.", "poids": "decisive", "explication": "Une peinture de sept ans est usée par le temps, et l'usure normale n'est pas à la charge du locataire." },
             { "cle": "delai", "titre": "Trois mois de retard", "fait": "Le dépôt n'est toujours pas rendu, trois mois après la sortie.", "poids": "utile", "explication": "Passé le délai légal, chaque mois de retard ajoute 10 % du loyer à ce qui est dû." },
             { "cle": "photos", "titre": "Les photos du départ", "fait": "Léo a pris des photos datées du studio le jour de son départ.", "poids": "utile", "explication": "Les photos montrent un studio propre et rangé." },
-            { "cle": "loyers", "titre": "Loyers payés à l'heure", "fait": "Léo a toujours payé son loyer à la date prévue.", "poids": "faible", "explication": "C'est vrai et ça plaît. Ça ne dit rien de l'état des murs." },
+            { "cle": "loyers", "titre": "Loyers payés à l'heure", "fait": "Léo a toujours payé son loyer à la date prévue.", "poids": "faible", "explication": "Ça ne dit rien de l'état des murs." },
             { "cle": "facture", "titre": "La facture de 900 €", "fait": "Mme Vidal produit une facture de peinture de 900 €.", "poids": "adverse", "explication": "La facture prouve que Mme Vidal a repeint. Elle ne dit pas qui a usé les murs." }
           ],
           "objection": {
@@ -193,7 +193,7 @@
       "etapes": [
         {
           "mecanique": "choisir",
-          "consigne": "Choisis ce qui convaincra le juge que M. Diop peut payer.",
+          "consigne": "Prépare ton dossier avant l'audience.",
           "manches": [
             {
               "question": "Quelles pièces montrent qu'il peut rembourser ?",

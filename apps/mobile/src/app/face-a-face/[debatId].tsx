@@ -228,13 +228,8 @@ export default function FaceAFace() {
         // audio session, the recorder, the context) is said as what it is, with the detail,
         // so the person can tell us what failed instead of looking for a switch that is on.
         const etatMicro = await lireEtatMicro().catch(() => 'indetermine' as const)
-        const detail = erreurAudio instanceof Error ? erreurAudio.message : String(erreurAudio)
         if (vivant) {
-          setErreur(
-            etatMicro === 'refuse'
-              ? t('debat.microRefuse')
-              : `${t('debat.audioIndisponible')}\n${t('prise.detail', { detail })}`,
-          )
+          setErreur(etatMicro === 'refuse' ? t('debat.microRefuse') : t('debat.audioIndisponible'))
           setPhase('interrompu')
         }
         console.warn('debat: audio indisponible', erreurAudio)

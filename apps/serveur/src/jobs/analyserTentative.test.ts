@@ -440,7 +440,7 @@ describe('la note à deux mains', () => {
 describe('le retour écrit', () => {
   const RETOUR: RetourEcrit = {
     version: 1,
-    bilan: "Tu t'es présentée en trois phrases claires.",
+    bilan: 'Tu as dit qui tu es en trois phrases claires.',
     forces: [
       {
         titre: 'Tu as tout posé dès la première phrase',

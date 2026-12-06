@@ -137,7 +137,7 @@ describe('Utilisateurs, the plans offered', () => {
 
     await userEvent.click(within(dialogue).getByLabelText('3 mois'))
     expect(within(dialogue).getByRole('status')).toHaveTextContent(/^Chloé aura Complet jusqu'au /)
-    await userEvent.click(within(dialogue).getByLabelText('Sans fin'))
+    await userEvent.click(within(dialogue).getByLabelText('Sans date de fin'))
     expect(within(dialogue).getByRole('status')).toHaveTextContent(
       'Chloé aura Complet sans date de fin.',
     )
@@ -160,7 +160,7 @@ describe('Utilisateurs, the plans offered', () => {
     await screen.findByText('Complet offert')
     await userEvent.click(within(ligneDe('Bea')).getByRole('button', { name: "Retirer l'offre" }))
     expect(screen.getByRole('dialog')).toHaveTextContent(
-      'Bea garde la formule Complet par son abonnement.',
+      'Bea garde la formule Complet grâce à son abonnement.',
     )
     await userEvent.click(
       within(screen.getByRole('dialog')).getByRole('button', { name: 'Annuler' }),

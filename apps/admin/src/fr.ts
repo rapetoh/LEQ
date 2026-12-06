@@ -14,9 +14,7 @@ export const fr = {
     reessayer: 'Réessayer',
     enregistrer: 'Enregistrer',
     annuler: 'Annuler',
-    continuer: 'Continuer',
     fermer: 'Fermer',
-    modifieLe: (date: string) => `Modifié le ${date}`,
     oui: 'Oui',
     non: 'Non',
   },
@@ -144,12 +142,6 @@ export const fr = {
     intro: "Tes changements s'appliquent dès que tu les enregistres.",
     caracteres: (n: number, max: number) =>
       `${new Intl.NumberFormat('fr-FR').format(n)} sur ${new Intl.NumberFormat('fr-FR').format(max)} caractères`,
-    colonnes: {
-      cle: 'Clé',
-      description: 'Description',
-      valeur: 'Valeur',
-      actions: 'Actions',
-    },
     sections: {
       points: 'Points gagnés',
       ville: 'La Ville',
@@ -196,7 +188,7 @@ export const fr = {
       },
       ville_tout_ouvert: {
         libelle: 'Ouvrir toute la ville à tout le monde',
-        aide: 'Éteint, chacun commence avec trois lieux et en ouvre un par victoire.',
+        aide: 'Désactivé, chacun commence avec trois lieux et en ouvre un par victoire.',
       },
       validation_sans_grille: {
         libelle: "Valider les défis tant que ta grille de notation n'est pas publiée",
@@ -243,6 +235,10 @@ export const fr = {
         libelle: "Durée d'une réponse de duel, formule Complet",
         unite: 'secondes',
       },
+      defis_quartier_en_attente_max: {
+        libelle: 'Défis lancés depuis une maison, en attente de réponse',
+        unite: 'au plus, par personne',
+      },
       reprise_debat_minutes: {
         libelle: 'Délai pour reprendre un face-à-face coupé',
         aide: "Si l'application se ferme ou que le réseau tombe. Passé ce délai, il compte dans les face-à-face du mois.",
@@ -254,10 +250,6 @@ export const fr = {
         unite: 'secondes',
       },
       plafond_annonces_par_mois: { libelle: 'Annonces au maximum', unite: 'par mois' },
-      reglement_concours: {
-        libelle: 'Règlement des semaines avec un prix',
-        aide: "Vide, aucun prix ne s'affiche dans l'application. Rempli, il s'ouvre depuis le lien \u00ab\u202fRèglement\u202f\u00bb sous le prix de la semaine.",
-      },
       lien_reservation_rebecca: {
         libelle: 'Page de réservation',
         aide: "Vide, la carte \u00ab\u202fUne heure en tête-à-tête\u202f\u00bb disparaît de l'application.",
@@ -280,30 +272,32 @@ export const fr = {
     erreurs: {
       nombre: 'Saisis un nombre.',
       vide: 'Saisis une valeur.',
-      json: 'JSON invalide.',
+      json: 'Format invalide.',
       liste: 'Écris au moins un mot.',
     },
     etats: {
-      modifie: 'Modifié, pas encore enregistré.',
       enregistrement: 'Enregistrement',
     },
     rechercher: 'Rechercher un réglage',
     surNote: (max: number) => `sur ${max}`,
     aEnregistrer: (n: number) => (n === 1 ? '1 valeur modifiée' : `${n} valeurs modifiées`),
     toasts: {
-      succes: (cle: string) => `Valeur enregistrée : ${cle}.`,
       enregistrees: (n: number) => (n === 1 ? 'Valeur enregistrée.' : `${n} valeurs enregistrées.`),
       erreur: "Enregistrement impossible. Rien n'a été changé.",
+      // What failed stays on screen, still modified: the sentence says so, the console says why.
       partiel: (ecrites: number, echouees: number) => {
-        const sauvees =
-          ecrites > 1 ? `${ecrites} valeurs enregistrées` : `${ecrites} valeur enregistrée`
-        return `${sauvees}, ${echouees} en échec. Les valeurs en échec sont restées à l'écran.`
+        if (ecrites === 0)
+          return echouees === 1
+            ? "La valeur n'a pas pu être enregistrée. Elle est restée à l'écran."
+            : `Les ${echouees} valeurs n'ont pas pu être enregistrées. Elles sont restées à l'écran.`
+        const sauvees = ecrites === 1 ? '1 valeur enregistrée.' : `${ecrites} valeurs enregistrées.`
+        return echouees === 1
+          ? `${sauvees} Une autre n'a pas pu l'être\u00a0: elle est restée à l'écran.`
+          : `${sauvees} ${echouees} autres n'ont pas pu l'être\u00a0: elles sont restées à l'écran.`
       },
-      detailEchec: (libelle: string, raison: string) => `${libelle} : ${raison}`,
     },
     champ: {
       annulerPour: (libelle: string) => `Revenir à la valeur enregistrée\u00a0: ${libelle}`,
-      enregistrerPour: (cle: string) => `Enregistrer ${cle}`,
     },
   },
 
@@ -332,7 +326,7 @@ export const fr = {
       duels: {
         nom: 'Les duels',
         objet: 'les duels',
-        description: "Deux personnes répondent au même sujet, l'analyse rend le verdict.",
+        description: 'Deux personnes répondent au même sujet.',
         confirmation: 'Les duels deviendront visibles par tous les utilisateurs.',
       },
       face_a_face: {
@@ -431,6 +425,8 @@ export const fr = {
       role: 'Son rôle',
       roleExemple: "L'accroche",
       texte: 'Le texte',
+      roleMorceau: (n: number) => `Rôle du morceau ${n}`,
+      texteMorceau: (n: number) => `Texte du morceau ${n}`,
       ajouterMorceau: 'Ajouter un morceau',
       retirerMorceau: (n: number) => `Retirer le morceau ${n}`,
       monter: (n: number) => `Monter le morceau ${n}`,
@@ -489,20 +485,17 @@ export const fr = {
       entier: 'Saisis un nombre entier.',
       positif: 'Saisis un nombre positif.',
       cle: 'Lettres minuscules, chiffres et tirets bas seulement.',
-      texteRequis: 'Un défi texte a besoin de son texte à lire.',
-      preparationRequise: 'Un grand format a besoin de sa durée de préparation.',
-      bande: 'Le max doit être supérieur ou égal au min.',
+      texteRequis: 'Écris le texte à lire.',
+      preparationRequise: 'Indique la durée de préparation.',
+      bande: 'Le « max » doit être au moins égal au « min ».',
       date: 'Choisis une date.',
-      contrat: 'Cette valeur ne respecte pas le contrat.',
+      contrat: "Cette valeur n'est pas valide.",
       jeu: "Le jeu n'est pas complet.",
       longueur: 'Quatre-vingts caractères au plus.',
     },
     champs: {
-      cle: 'Clé technique',
-      cleAide: 'Écrite à partir du titre. Tu peux la changer ici. Elle ne bouge plus ensuite.',
       titre: 'Titre',
       consigne: 'Consigne',
-      consigneAide: 'Ce que la personne lit avant de parler, dans tes mots.',
       competence: 'Compétence',
       competenceAide: "L'exercice de la même compétence est proposé après deux échecs sur ce défi.",
       competenceAideExercice: 'Proposé après deux échecs sur un défi de cette compétence.',
@@ -510,22 +503,18 @@ export const fr = {
       nouvelleCompetence: 'Nouvelle compétence…',
       nomCompetence: 'Nom de la nouvelle compétence',
       provisoire: 'Provisoire',
-      provisoireAide:
-        "Coché, l'application signale que la consigne attend ta version. Décoche quand le texte est le tien.",
+      provisoireAide: 'Désactive-le quand la consigne est la tienne.',
       actif: 'Actif',
-      actifAide:
-        "Un défi actif entre aussi dans les parcours en cours, après l'étape où chacun en est. Inactif, il n'entre plus dans aucun parcours.",
+      actifAide: "Il entre aussi dans les parcours en cours, après l'étape où chacun en est.",
       actifAideExercice: "Un exercice inactif n'est plus proposé.",
       obligatoire: 'Pour tout le monde',
       obligatoireAide:
-        "Décoché, le défi n'entre dans un parcours que si une de tes règles l'ajoute.",
+        "Désactivé, le défi n'entre dans un parcours que si une de tes règles l'ajoute.",
     },
   },
 
   defis: {
     titre: 'Les défis',
-    intro:
-      "Le parcours avance acte par acte. Dans chaque acte, la personne fait les défis dans l'ordre de la liste.",
     introChangements:
       'Un titre ou une consigne modifiés changent tout de suite. Un nouvel ordre ou un nouveau seuil valent pour les parcours qui commencent ensuite.',
     creer: 'Créer un défi',
@@ -542,7 +531,6 @@ export const fr = {
     nombreProvisoires: (n: number) => (n === 1 ? '1 provisoire' : `${n} provisoires`),
     minutes: (n: number) => `${n}\u00a0min`,
     points: (n: number) => `${n}\u00a0points`,
-    renommer: 'Renommer',
     modifierActe: "Modifier l'acte",
     supprimerActe: (titre: string) => `Supprimer l'acte \u00ab\u202f${titre}\u202f\u00bb`,
     supprimerActeImpossible: (n: number) =>
@@ -552,7 +540,7 @@ export const fr = {
     supprimerActeTitre: (titre: string) =>
       `Supprimer l'acte \u00ab\u202f${titre}\u202f\u00bb\u202f?`,
     supprimerActeMessage:
-      'Il disparaît de la banque et des parcours. Une personne qui y a déjà des étapes les garde.',
+      'Il disparaît des défis et des parcours. Les personnes qui y ont déjà des étapes les gardent.',
     supprimer: 'Supprimer',
     acteSupprime: 'Acte supprimé.',
     erreurSuppressionActe: "L'acte n'a pas pu être supprimé.",
@@ -560,7 +548,7 @@ export const fr = {
     dictee: {
       titre: 'Dicter un défi',
       intro:
-        "Décris le défi ou le jeu comme tu l'expliquerais à une collègue\u00a0: ce que la personne fait, dans quel acte, ce que ça travaille. Tu le vois ensuite tel qu'il apparaîtra dans l'application, avant de le créer.",
+        "Décris le défi ou le jeu comme tu l'expliquerais à une collègue\u00a0: ce que la personne fait, dans quel acte, ce que ça travaille.",
       exemple:
         "Un jeu pour l'acte 2\u00a0: remettre dans l'ordre un petit discours pour demander une augmentation.",
       proposer: 'Préparer le défi',
@@ -568,7 +556,7 @@ export const fr = {
       contenu: 'Le contenu du jeu',
       aVerifier: 'À vérifier',
       corrige: (raison: string) =>
-        raison === '' ? 'Corrigé à la relecture.' : `Corrigé à la relecture\u00a0: ${raison}.`,
+        raison === '' ? 'Différent de ta dictée.' : `Différent de ta dictée\u00a0: ${raison}.`,
       aPreciser: 'À préciser',
       avantDeCreer: 'Avant de créer',
       reponseIntro: 'Réponds à voix haute ou par écrit. Le défi se met à jour.',
@@ -604,7 +592,7 @@ export const fr = {
         competence: 'Choisis la compétence.',
         texte_a_lire: 'Écris le texte à lire.',
         jeu: 'Choisis le jeu.',
-        autre: 'Un des champs ne passe pas les vérifications du formulaire.',
+        autre: 'Un champ est à corriger dans le formulaire.',
       },
       deroule: {
         standard: (duree: string) => `La personne lit la consigne, puis parle jusqu'à ${duree}.`,
@@ -649,7 +637,7 @@ export const fr = {
         pourGagner: 'Pour gagner',
         regles: {
           mots_tombants:
-            'Touche les mots qui font avancer une phrase. Laisse tomber les mots béquilles\u00a0: chacun que tu touches te coûte une vie.',
+            'Touche les mots qui font avancer une phrase. Laisse tomber les mots béquilles\u00a0: en toucher un te coûte une vie.',
           phrase_a_trou: 'Choisis le mot qui complète chaque phrase.',
           bon_ordre: 'Touche les morceaux du discours dans le bon ordre, du premier au dernier.',
           sans_euh:
@@ -670,11 +658,11 @@ export const fr = {
     ajouterActe: 'Ajouter un acte',
     ajouterDefiIci: 'Ajouter un défi',
     dupliquer: 'Dupliquer',
+    dupliquerDefi: (titre: string) => `Dupliquer ${titre}`,
     dupliquerTitre: 'Dupliquer le défi',
     dupliquerIntro: (titre: string) =>
       `Dans quel acte copier \u00ab\u202f${titre}\u202f\u00bb\u202f?`,
-    duplique: (titre: string) =>
-      `\u00ab\u202f${titre}\u202f\u00bb est copié. Modifie la copie à ta main.`,
+    duplique: (titre: string) => `\u00ab\u202f${titre}\u202f\u00bb est copié.`,
     erreurDuplication: "La copie n'a pas pu être créée.",
     acteTitre: "Titre de l'acte",
     acteSousTitre: 'Sous-titre',
@@ -698,10 +686,8 @@ export const fr = {
       acte: 'Acte',
       ordre: "Ordre dans l'acte",
       format: 'Format',
-      formatAide:
-        'Classique\u00a0: deux minutes de parole. Avec un texte à lire\u00a0: lire un texte, puis le défendre. Grand format\u00a0: préparer, puis parler cinq minutes. Jeu\u00a0: un des cinq jeux, réglé plus bas.',
       focus: 'Ce que le retour regardera',
-      focusAide: 'La personne le lit avant de parler. Un seul point à la fois.',
+      focusAide: 'Un seul point à la fois.',
       dureeMax: 'Durée maximale de parole',
       points: 'Points',
       seuil: 'Seuil de réussite',
@@ -716,20 +702,21 @@ export const fr = {
       appuiDetail: 'Détail',
       ajouterAppui: 'Ajouter un appui',
       retirerAppui: (n: number) => `Retirer l'appui ${n}`,
+      appuiTitreNumero: (n: number) => `Titre de l'appui ${n}`,
+      appuiDetailNumero: (n: number) => `Détail de l'appui ${n}`,
       secondes: 's',
       marquerValide: 'Marquer comme validé',
-      marquerValideTitre: 'Marquer ce défi comme validé',
-      marquerValideMessage:
-        "L'application cessera de signaler la consigne comme provisoire. Continuer ?",
+      marquerValideTitre: 'Marquer ce défi comme validé ?',
+      marquerValideMessage: "L'application cessera de signaler la consigne comme provisoire.",
       desactiver: 'Désactiver',
-      desactiverTitre: 'Désactiver ce défi',
+      desactiverTitre: 'Désactiver ce défi ?',
       desactiverMessage:
-        "Il n'entrera plus dans les nouveaux parcours. Les personnes qui l'ont déjà le gardent. Continuer ?",
+        "Il n'entrera plus dans aucun parcours. Les personnes qui l'ont déjà le gardent.",
       reactiver: 'Réactiver',
       cree: 'Défi créé.',
       enregistre: 'Défi enregistré.',
       erreur: 'Enregistrement impossible.',
-      erreurDoublon: 'Un défi porte déjà cette clé, ou cet ordre dans cet acte.',
+      erreurDoublon: "Un autre défi occupe déjà cette place dans l'acte.",
     },
   },
 
@@ -737,7 +724,6 @@ export const fr = {
     titre: 'Les exercices',
     intro:
       "Après deux échecs sur un défi, la personne fait l'exercice de la même compétence, puis retente le défi.",
-    introDeroule: "L'exercice se fait à voix haute pendant sa durée, sans enregistrement.",
     creer: 'Créer un exercice',
     dicter: 'Dicter des exercices',
     vide: "Aucun défi ni exercice pour l'instant.",
@@ -770,7 +756,7 @@ export const fr = {
     dictee: {
       titre: 'Dicter des exercices',
       intro:
-        "Décris tes exercices comme tu les donnes en séance : ce que la personne fait, et sur quelle compétence. Tu relis chaque proposition avant de l'enregistrer.",
+        'Décris tes exercices comme tu les donnes en séance : ce que la personne fait, et sur quelle compétence.',
       exemple:
         'Pour ceux qui mangent leurs fins de phrase, je fais lire cinq phrases en appuyant la dernière syllabe.',
       proposer: 'Proposer des exercices',
@@ -804,7 +790,7 @@ export const fr = {
     pret: (duree: string) => `Enregistrement de ${duree}`,
     effacer: "Effacer l'enregistrement",
     ouEcrire: 'Ou écris-le',
-    analyse: 'Analyse de ta dictée',
+    analyse: 'Préparation en cours',
     attente: "Jusqu'à une minute d'attente.",
     micRefuse: "Le navigateur n'a pas accès au micro. Autorise-le, ou écris ton texte.",
     erreur: "Les propositions n'ont pas pu être préparées. Réessaie dans un instant.",
@@ -900,7 +886,7 @@ export const fr = {
   },
   recompenses: {
     titre: 'Les récompenses',
-    intro: "Mets un plafond par mois sur celles qui te coûtent de l'argent réel.",
+    intro: "Plafonne par mois les récompenses qui te coûtent de l'argent.",
     // La Ville on: what a person earns, so that a price reads against it. The number is the
     // setting `points_par_partie_ville`, never written here.
     gainVille: (points: number) =>
@@ -921,8 +907,7 @@ export const fr = {
       ouvrir: 'Dicter la récompense',
       modifier: 'Dicter une modification',
       fermer: 'Remplir moi-même',
-      intro:
-        "Décris la récompense : ce qu'elle offre, son prix en points, combien par mois. Tu relis la fiche avant de l'enregistrer.",
+      intro: "Décris la récompense : ce qu'elle offre, son prix en points, combien par mois.",
       introModifier: 'Dis ce qui change. Le reste est gardé.',
       exemple: 'Ma vidéo de quarante minutes sur la voix, à mille points.',
       proposer: 'Préparer la récompense',
@@ -937,7 +922,7 @@ export const fr = {
       ordre: 'Position dans la boutique',
       sousTitre: 'Sous-titre',
       image: 'Image',
-      imageAide: 'Optionnel. Montrée dans la boutique, sur la carte de la récompense.',
+      imageAide: 'Optionnelle. Montrée dans la boutique, sur la carte de la récompense.',
       description: 'Description',
       cout: 'Coût en points',
       plafond: 'Plafond par mois',
@@ -1033,19 +1018,18 @@ export const fr = {
     ajouterALaMain: 'Ajouter un critère à la main',
     modifier: 'Modifier',
     supprimer: 'Supprimer',
-    supprimerTitre: (nom: string) => `Supprimer le critère « ${nom} »`,
-    supprimerMessage:
-      'Il disparaît de ce brouillon. Les versions publiées ne changent pas. Continuer ?',
+    supprimerTitre: (nom: string) => `Supprimer le critère « ${nom} » ?`,
+    supprimerMessage: 'Il disparaît de ce brouillon. Les versions publiées ne changent pas.',
     supprimerBrouillon: 'Supprimer ce brouillon',
-    supprimerBrouillonTitre: (v: number) => `Supprimer la version ${v}`,
-    supprimerBrouillonMessage: 'Le brouillon et ses critères disparaissent. Continuer ?',
+    supprimerBrouillonTitre: (v: number) => `Supprimer la version ${v} ?`,
+    supprimerBrouillonMessage: 'Le brouillon et ses critères disparaissent.',
     brouillonSupprime: 'Brouillon supprimé.',
     publier: 'Publier cette version',
-    publierTitre: (v: number) => `Publier la version ${v}`,
+    publierTitre: (v: number) => `Publier la version ${v} ?`,
     publierMessage: (ville: boolean) =>
       ville
-        ? 'Chaque nouvelle prise sera notée avec cette version, et les duels départagés sur sa note. Une version publiée ne se dépublie pas. Continuer ?'
-        : 'Chaque nouvelle prise sera notée avec cette version : le défi du jour se validera sur sa note et les duels seront départagés dessus. Une version publiée ne se dépublie pas. Continuer ?',
+        ? 'Les nouvelles prises seront notées avec cette version, et les duels départagés sur sa note. Une version publiée ne se retire pas.'
+        : 'Les nouvelles prises seront notées avec cette version : le défi du jour se validera sur sa note, et les duels seront départagés dessus. Une version publiée ne se retire pas.',
     publiee: 'Version publiée. Elle note les prochaines prises.',
     critereEnregistre: 'Critère enregistré.',
     critereSupprime: 'Critère supprimé.',
@@ -1055,15 +1039,14 @@ export const fr = {
       ouvrir: 'Dicter la grille',
       titre: 'Dicter la grille',
       intro:
-        "Dis ce qui compte pour toi dans une prise, comme tu l'expliquerais à une collègue. Sans consigne, la grille part de ce que tu as décidé en septembre : six axes notés sur 5.",
+        "Dis ce qui compte pour toi dans une prise, comme tu l'expliquerais à une collègue. Si tu ne précises rien, la grille part de tes six axes notés sur 5.",
       introCorriger: 'Dis ce qui doit changer dans cette version. Le reste est gardé.',
       exemple:
         "Au-dessus de 170 mots par minute, c'est trop rapide. Les silences au milieu des phrases me gênent plus que les euh.",
       proposer: 'Proposer une grille',
       attente: "Jusqu'à deux minutes d'attente.",
       erreur: "La grille n'a pas pu être préparée. Réessaie dans un instant.",
-      echec:
-        "Aucune grille cohérente n'a pu être préparée. Réessaie en précisant ce qui compte pour toi.",
+      echec: "Pas assez d'éléments pour préparer une grille. Précise ce qui compte pour toi.",
       calibrage: 'Avec cette grille',
       profils: {
         debutant: 'Un débutant',
@@ -1183,35 +1166,34 @@ export const fr = {
     },
     mesureMot: (mot: string) => `« ${mot} », sur toute la prise`,
     champs: {
-      nom: 'Nom montré',
+      nom: 'Nom',
       scoreMax: 'Note maximale',
-      scoreMaxAide: 'La somme des notes maximales des critères fait la note totale de la grille.',
       source: 'Comment ce critère est noté',
       sourceMesure: "Mesuré sur l'enregistrement",
-      sourceJugement: 'Jugé contre tes exemples',
+      sourceJugement: "Jugé d'après tes exemples",
       exemples: 'Tes deux exemples',
-      exemplesAide:
-        'Deux prises sur le même sujet, écrites comme on parle : la première vaut cinq sur ce critère, la seconde deux.',
-      exempleCinq: 'Une prestation qui vaut cinq',
-      exempleDeux: 'Une prestation qui vaut deux',
+      exemplesAide: 'Deux prises sur le même sujet, écrites comme on parle.',
+      exempleCinq: 'Une prise qui vaut cinq',
+      exempleDeux: 'Une prise qui vaut deux',
       definition: 'Définition',
       definitionAide: 'En une phrase, montrée à côté du nom.',
-      elements: 'Les mesures écoutées',
-      elementsAide:
-        'La note du critère est la moyenne pondérée des bandes, ramenée à la note maximale.',
+      elements: 'Les mesures prises en compte',
       mesure: 'Mesure',
       parType: 'Un mot béquille précis…',
       mot: 'Le mot',
       poids: 'Poids',
       poidsAide: "Une mesure de poids 2 compte deux fois plus qu'une mesure de poids 1.",
-      bandes: 'Les bandes',
+      bandes: 'Les paliers',
       bandesAide:
-        'De min inclus à max exclu. Laisse min ou max vide pour une bande ouverte ; une valeur hors de toute bande vaut 0.',
+        "Le « max » n'est pas compris dans le palier. Laisse « min » ou « max » vide pour un palier sans limite. Une valeur hors de tous les paliers vaut 0.",
       min: 'min',
       max: 'max',
       score: 'note',
-      ajouterBande: 'Ajouter une bande',
-      retirerBande: (n: number) => `Retirer la bande ${n}`,
+      minPalier: (n: number) => `Minimum du palier ${n}`,
+      maxPalier: (n: number) => `Maximum du palier ${n}`,
+      notePalier: (n: number) => `Note du palier ${n}`,
+      ajouterBande: 'Ajouter un palier',
+      retirerBande: (n: number) => `Retirer le palier ${n}`,
       ajouterElement: 'Ajouter une mesure',
       retirerElement: 'Retirer cette mesure',
     },
@@ -1222,7 +1204,7 @@ export const fr = {
     // The cap is the setting `plafond_annonces_par_mois`: what is left of it, said as a sentence.
     restantes: (n: number) =>
       n === 0
-        ? 'Tu as envoyé toutes tes annonces du mois. La prochaine pourra partir le mois prochain.'
+        ? 'Plus aucune annonce possible ce mois-ci.'
         : n === 1
           ? 'Encore 1 annonce possible ce mois-ci.'
           : `Encore ${n} annonces possibles ce mois-ci.`,
@@ -1239,13 +1221,13 @@ export const fr = {
       modifier: 'Dicter une modification',
       fermer: 'Écrire moi-même',
       intro:
-        "Dis ce que tu veux annoncer, comme à quelqu'un en face de toi : l'atelier, la date, les places. Tu relis l'annonce avant de l'envoyer.",
+        "Dis ce que tu veux annoncer, comme à quelqu'un en face de toi : l'atelier, la date, les places.",
       introModifier: 'Dis ce qui change. Le reste est gardé.',
-      exemple: "Annonce l'atelier de Lyon du 4 décembre, il reste quatre places.",
+      exemple: "Annonce l'atelier de Lyon de jeudi prochain, il reste quatre places.",
       proposer: "Préparer l'annonce",
       erreur: "L'annonce n'a pas pu être préparée. Réessaie dans un instant.",
     },
-    envoyee: 'Annonce envoyée. Elle arrivera sur les téléphones dans les prochaines minutes.',
+    envoyee: 'Annonce envoyée.',
     plafondAtteint:
       'Le plafond du mois est atteint. La prochaine annonce attendra le mois prochain.',
     erreur: "L'annonce n'a pas été envoyée.",
@@ -1270,7 +1252,7 @@ export const fr = {
       corps: 'Message',
       corpsAide: "L'atelier, la date et les places, sur le ton d'une invitation.",
       image: 'Image',
-      imageAide: "Optionnel. Elle accompagne l'annonce dans l'application.",
+      imageAide: "Optionnelle. Elle accompagne l'annonce dans l'application.",
     },
   },
 
@@ -1293,16 +1275,16 @@ export const fr = {
     publie: 'Publié',
     brouillon: 'Brouillon',
     passe: 'Passé',
-    enLigne: 'En ligne',
+    enLigne: 'À distance',
     places: (n: number) => (n === 1 ? '1 place' : `${n} places`),
     dictee: {
       ouvrir: "Dicter l'atelier",
       modifier: 'Dicter une modification',
       fermer: 'Remplir moi-même',
       intro:
-        "Décris l'atelier comme tu le présenterais : quand, où, combien de places, ce qu'on y fait. Tu relis la fiche avant de l'enregistrer.",
+        "Décris l'atelier comme tu le présenterais : quand, où, combien de places, ce qu'on y fait.",
       introModifier: 'Dis ce qui change. Le reste est gardé.',
-      exemple: 'Un atelier pitch à Lyon, le jeudi 4 décembre à 19 h, douze places.',
+      exemple: 'Un atelier pitch à Lyon, jeudi prochain à 19 h, douze places.',
       proposer: "Préparer l'atelier",
       erreur: "L'atelier n'a pas pu être préparé. Réessaie dans un instant.",
     },
@@ -1313,8 +1295,8 @@ export const fr = {
       description: 'Description',
       descriptionAide: 'Deux phrases : le format, et ce que la personne en retire.',
       image: 'Image',
-      imageAide: "Optionnel. Montrée dans l'application, sur la carte de l'atelier.",
-      enLigne: 'En ligne',
+      imageAide: "Optionnelle. Montrée dans l'application, sur la carte de l'atelier.",
+      enLigne: 'À distance',
       lieu: 'Lieu',
       lieuAide: 'La ville, par exemple : Lyon.',
       places: 'Places',
@@ -1322,7 +1304,8 @@ export const fr = {
       lien: 'Lien de réservation',
       lienAide: "La réservation se fait chez toi, hors de l'application.",
       recompense: 'Récompense qui donne une place',
-      recompenseAide: "Optionnel. La récompense de la boutique qui s'échange contre une place ici.",
+      recompenseAide:
+        "Optionnelle. La récompense de la boutique qui s'échange contre une place à cet atelier.",
       sansRecompense: 'Aucune',
       publie: 'Publié',
       publieAide: "Visible dans l'application dès l'enregistrement.",
@@ -1373,7 +1356,7 @@ export const fr = {
         trois_mois: '3 mois',
         six_mois: '6 mois',
         un_an: '1 an',
-        sans_fin: 'Sans fin',
+        sans_fin: 'Sans date de fin',
       },
       resume: (qui: string, formule: string, fin: string | null) =>
         fin === null
@@ -1386,7 +1369,7 @@ export const fr = {
       retirerTitre: "Retirer l'offre ?",
       retirerMessage: (qui: string, formule: string) => `${qui} repasse à la formule ${formule}.`,
       retirerGarde: (qui: string, formule: string) =>
-        `${qui} garde la formule ${formule} par son abonnement.`,
+        `${qui} garde la formule ${formule} grâce à son abonnement.`,
       retire: 'Offre retirée.',
       erreurRetrait: "L'offre n'a pas pu être retirée. Réessaie dans un instant.",
       erreurChargement: 'Impossible de charger les formules des comptes.',
@@ -1424,8 +1407,6 @@ export const fr = {
     reprise: 'Reprise',
     actifDepuis: (date: string) => `depuis le ${date}`,
     semaineDu: (date: string) => `semaine du ${date}`,
-    prevu: 'Jour de passage',
-    prevuAide: "Le sujet passe en premier à partir de ce jour. Vide\u00a0: il suit l'ordre.",
     prevuLe: (jour: string) => `prévu le ${jour}`,
     // Weeks worth a prize (2026-10-11): the rules once for all of them, a prize per week, and
     // who won. The wording of the preview mirrors apps/mobile/src/i18n/fr.ts (arene.titre,
@@ -1502,15 +1483,14 @@ export const fr = {
       texte: 'Le sujet',
       texteAide: 'La question, en une phrase, telle que les gens la liront.',
       consigne: 'Consigne',
-      consigneAide: 'Optionnel. Ce que tu attends du passage, en une ligne.',
+      consigneAide: 'Optionnelle. Ce que tu attends du passage, en une ligne.',
       ordre: 'Ordre de passage',
-      ordreAide: 'Le prochain sujet activé sera le plus petit ordre pas encore passé.',
       duree: 'Durée maximale',
       provisoireAide: "Laisse-le activé tant que le texte n'est pas le tien.",
       actifAide: "Désactivé, le sujet ne passe jamais dans l'Arène.",
       prix: 'À gagner cette semaine',
       prixAide:
-        "Optionnel. Ce que gagne la première place, par exemple «\u202f2 heures avec Rebecca\u202f». Il s'affiche si le règlement est écrit.",
+        'Optionnel. Ce que gagne la première place, par exemple «\u202f2 heures avec Rebecca\u202f».',
     },
   },
 
@@ -1536,7 +1516,7 @@ export const fr = {
 
   theses: {
     titre: 'Les thèses du face-à-face',
-    intro: "L'application propose les thèses actives dans l'ordre de la liste, douze au plus.",
+    intro: 'Les douze premières thèses actives de la liste sont proposées.',
     horsLigne: 'Le face-à-face est hors ligne. Personne ne voit ces thèses en ce moment.',
     creer: 'Créer une thèse',
     modifierTitre: 'Modifier la thèse',
@@ -1563,7 +1543,6 @@ export const fr = {
       ton: 'Ton de Rétor',
       tonAide: 'Le ton proposé par défaut. La personne peut en choisir un autre.',
       ordre: 'Ordre',
-      ordreAide: "La place de la thèse dans ce que l'application propose.",
       provisoireAide: "Laisse-le activé tant que la thèse n'est pas la tienne.",
       active: 'Active',
       actifAide: "Désactivée, la thèse n'est plus proposée.",
@@ -1573,9 +1552,9 @@ export const fr = {
   parcours: {
     titre: 'Les règles du parcours',
     intro:
-      "Chaque personne reçoit les défis pour tout le monde. Tes règles lui en ajoutent d'autres, selon ses réponses à l'accueil et son diagnostic. Une règle vaut pour les parcours créés ensuite.",
+      "Tes règles ajoutent des défis selon les réponses à l'accueil et la prise de départ. Une nouvelle règle atteint aussi les parcours en cours, après l'étape où chacun en est.",
     reserver:
-      'Pour réserver un défi aux règles, décoche \u00ab\u202fPour tout le monde\u202f\u00bb dans sa fiche.',
+      'Pour réserver un défi aux règles, désactive \u00ab\u202fPour tout le monde\u202f\u00bb dans sa fiche.',
     versDefis: 'Ouvrir les défis',
     creer: 'Ajouter une règle',
     creerTitre: 'Nouvelle règle',
@@ -1585,14 +1564,13 @@ export const fr = {
     supprimerTitre: 'Supprimer cette règle\u202f?',
     supprimerMessage: 'Les parcours déjà créés ne changent pas.',
     vide: 'Aucune règle pour le moment.',
-    videTexte: "Tout le monde reçoit les mêmes défis, dans l'ordre de la banque.",
+    videTexte: "Tout le monde reçoit les mêmes défis, dans l'ordre de la page Défis.",
     erreurChargement: 'Impossible de charger les règles.',
     erreur: 'Enregistrement impossible.',
     cree: 'Règle ajoutée.',
     enregistre: 'Règle enregistrée.',
     supprime: 'Règle supprimée.',
     erreurSuppression: "La règle n'a pas pu être supprimée.",
-    nombreRegles: (n: number) => (n === 1 ? '1 règle' : `${n} règles`),
     acte: (ordre: number, titre: string) => `Acte ${ordre} · ${titre}`,
     questions: {
       contexte: 'Où la personne parle',
@@ -1625,18 +1603,18 @@ export const fr = {
     conditionReponse: (question: string, reponse: string) =>
       `${question}\u00a0: \u00ab\u202f${reponse}\u202f\u00bb`,
     conditionMesure: (mesure: string, comparaison: string, valeur: string) =>
-      `Diagnostic\u00a0: ${mesure.toLowerCase()} ${comparaison} ${valeur}`,
+      `Prise de départ\u00a0: ${mesure.toLowerCase()} ${comparaison} ${valeur}`,
     valeur: (seuil: string, unite: string) => (unite === '' ? seuil : `${seuil}\u00a0${unite}`),
     jamaisAjoute: (titre: string) =>
       `\u00ab\u202f${titre}\u202f\u00bb est réservé aux règles et aucune règle active ne l'ajoute. Personne ne le recevra.`,
     acteSansCommun: (acte: string) =>
-      `\u00ab\u202f${acte}\u202f\u00bb n'a aucun défi pour tout le monde. Une personne qu'aucune règle n'y envoie reçoit l'acte entier.`,
+      `Tous les défis de \u00ab\u202f${acte}\u202f\u00bb sont réservés aux règles. Sans règle qui s'applique, une personne reçoit l'acte entier.`,
     champs: {
       defi: 'Le défi',
       choisirDefi: 'Choisis un défi',
       source: 'Selon',
       sourceReponse: "Une réponse de l'accueil",
-      sourceMesure: 'Une mesure du diagnostic',
+      sourceMesure: 'Une mesure de la prise de départ',
       question: 'Question',
       reponse: 'Réponse',
       mesure: 'Mesure',
@@ -1648,13 +1626,12 @@ export const fr = {
       dejaCommun:
         'Ce défi est déjà pour tout le monde. Pour que la règle compte, place-le en tête de son acte.',
       actif: 'Active',
-      actifAide: "Une règle inactive ne s'applique plus aux nouveaux parcours.",
+      actifAide: "Une règle inactive n'ajoute plus aucun défi.",
     },
     dictee: {
       ouvrir: 'Dicter des règles',
       titre: 'Dicter des règles',
-      intro:
-        "Dis à qui donner quels défis, comme tu l'expliquerais à une collègue. Tu choisis ensuite les règles à garder.",
+      intro: "Dis à qui donner quels défis, comme tu l'expliquerais à une collègue.",
       exemple: "Quelqu'un qui a le trac commence par la respiration basse.",
       proposer: 'Proposer des règles',
       aucune: 'Aucune règle trouvée dans ce que tu as dit. Précise le défi et à qui le donner.',
@@ -1680,20 +1657,20 @@ export const fr = {
     apercu: {
       titre: 'Aperçu',
       intro: "Choisis des réponses pour voir le parcours qu'elles donnent.",
-      diagnostic: 'Au diagnostic',
-      diagnosticAide: 'Laisse vide pour un parcours construit sans diagnostic.',
+      diagnostic: 'À la prise de départ',
+      diagnosticAide: 'Laisse vide pour un parcours sans prise de départ.',
       nombreDefis: (n: number) => (n === 1 ? '1 défi' : `${n} défis`),
       ajoute: 'Ajouté par une règle',
       avance: 'Placé en tête par une règle',
       erreur: "L'aperçu n'a pas pu être calculé.",
-      vide: 'Aucun défi actif dans la banque.',
+      vide: 'Aucun défi actif.',
     },
   },
 
   moderation: {
     titre: 'La modération',
     intro:
-      "Le contrôle automatique retient une prise, tu décides. La politique, la religion et l'éthique ne sont pas des motifs de retrait.",
+      "Relis les prises retenues par le contrôle automatique. La politique, la religion et l'éthique ne sont pas des motifs de retrait.",
     filtres: {
       libelle: 'Afficher les prises',
       signalee: 'À relire',
@@ -1723,7 +1700,7 @@ export const fr = {
     transcriptionVide: 'Aucun mot transcrit.',
     transcriptionErreur: "La transcription n'a pas pu être chargée.",
     filtre: 'Le contrôle automatique',
-    filtreRas: 'Aucun signalement',
+    filtreRas: 'Rien de retenu',
     nonFiltree: 'Non contrôlée',
     motifs: {
       sexuel: 'Contenu sexuel',
@@ -1739,7 +1716,7 @@ export const fr = {
     retirerAideSansAudio: 'La prise est retirée. La personne en est prévenue, sans le motif.',
     motif: 'Motif',
     statuts: {
-      signalee: 'Signalée',
+      signalee: 'À relire',
       publiee: 'Publiée',
       retiree: 'Retirée',
     },
@@ -1813,9 +1790,9 @@ export const fr = {
     // Read by the person in the file they receive, at the top.
     copie: {
       audio:
-        "Aucun enregistrement n'est joint. Chaque prise est effacée dès qu'elle est mesurée, seuls les résultats sont conservés.",
+        "Aucun enregistrement n'est joint. Chaque prise est analysée puis effacée. Seuls tes résultats sont conservés. Une prise envoyée dans l'Arène ou en duel reste en ligne jusqu'à la fin du sujet ou du duel.",
       autresPersonnes:
-        "Rien qui appartienne à quelqu'un d'autre n'est joint. Un duel donne les deux passages sans le compte de l'autre, et les votes émis sont donnés sans dire pour quelle voix.",
+        "Aucune donnée du compte d'une autre personne n'est jointe. Pour un duel, la réponse de l'autre personne figure sans son compte. Tes votes figurent sans le passage pour lequel tu as voté.",
     },
   },
 
@@ -2121,7 +2098,7 @@ export const fr = {
       explicationElement: (n: number) => `Pourquoi, idée ${n}`,
       enregistre: 'Scène enregistrée.',
       erreur: "La scène n'a pas pu être enregistrée. Réessaie dans un instant.",
-      invalide: "La scène ne passe pas les vérifications. Rien n'a été changé.",
+      invalide: "La scène ne peut pas être enregistrée ainsi. Rien n'a été changé.",
     },
 
     jeux: {
@@ -2240,7 +2217,6 @@ export const fr = {
         role: 'Rôle',
         roleAide: 'Qui il est dans la ville, en une ligne.',
         caractere: 'Caractère',
-        caractereAide: 'Ses répliques suivent ce portrait dans les conversations et les débats.',
         voix: 'Voix',
       },
       dictee: {

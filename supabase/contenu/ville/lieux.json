@@ -178,7 +178,7 @@
   {
     "cle": "restaurant",
     "nom": "Restaurant",
-    "description": "Réclame poliment, tiens la conversation d'un dîner d'affaires, lis ta table.",
+    "description": "Réclame poliment, tiens la conversation d'un dîner d'affaires, repère qui décroche à table.",
     "contexte": "quotidien",
     "carriere": null,
     "hote": "patron_resto",
@@ -269,7 +269,7 @@
   {
     "cle": "studio_tv",
     "nom": "Studio télé",
-    "description": "Réponds en direct, débats face caméra, lis le public du plateau.",
+    "description": "Réponds en direct, débats face caméra, sens le public du plateau.",
     "contexte": "public",
     "carriere": null,
     "hote": "presentatrice",

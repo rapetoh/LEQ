@@ -535,7 +535,7 @@
   "cle": "debat",
   "lieu": "mairie",
   "titre": "Le débat",
-  "description": "Face à Mme Roux, réponse après réponse.",
+  "description": "Débats avec Mme Roux et réponds à chacune de ses attaques.",
   "mecanique": "debattre",
   "competences": [
    "Structure",
@@ -944,7 +944,7 @@
   "cle": "plateau_direct",
   "lieu": "studio_tv",
   "titre": "Le plateau",
-  "description": "Tu es l'invité du direct : des questions courtes, des réponses nettes.",
+  "description": "Tu es l'invité·e du direct : des questions courtes, des réponses nettes.",
   "mecanique": "repondre",
   "competences": [
    "Démarrage",
@@ -1025,7 +1025,7 @@
   "cle": "mot_juste_banque",
   "lieu": "banque",
   "titre": "Le mot juste",
-  "description": "Le chiffre précis plutôt que le flou : choisis la bonne formulation.",
+  "description": "Choisis la formulation qui donne le chiffre précis.",
   "mecanique": "choisir",
   "competences": [
    "Clarté"
@@ -1048,7 +1048,7 @@
   "cle": "parents_profs",
   "lieu": "ecole",
   "titre": "La réunion parents-profs",
-  "description": "Un parent inquiet face à l'enseignante : trouvez une solution ensemble.",
+  "description": "Parent ou enseignante, trouve une solution avec la personne en face.",
   "mecanique": "dialoguer",
   "competences": [
    "Tenue",
@@ -1071,7 +1071,7 @@
   "cle": "ton_ecole",
   "lieu": "ecole",
   "titre": "Le ton juste",
-  "description": "La même consigne, trois tons : laquelle la classe écoute ?",
+  "description": "La même consigne sur trois tons : lequel la classe écoute ?",
   "mecanique": "ecouter_ton",
   "competences": [
    "Voix"
@@ -1127,7 +1127,7 @@
   "cle": "mi_temps",
   "lieu": "stade",
   "titre": "La mi-temps",
-  "description": "Menés au score, l'équipe baisse la tête : remobilise-la.",
+  "description": "Ton équipe est menée et baisse la tête : remobilise-la.",
   "mecanique": "tenir",
   "competences": [
    "Voix",

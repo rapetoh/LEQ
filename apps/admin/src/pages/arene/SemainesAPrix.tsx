@@ -65,7 +65,7 @@ function EditionReglement({ initial, onFermer }: { initial: string; onFermer: ()
   const clientRequetes = useQueryClient()
   const enregistrement = useMutation({
     mutationFn: async () => {
-      if (!session) throw new Error('Session absente')
+      if (!session) throw new Error('No session')
       await enregistrerReglement(texte.trim(), session.user.id)
     },
     onSuccess: () => {

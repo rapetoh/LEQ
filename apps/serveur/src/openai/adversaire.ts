@@ -17,6 +17,8 @@ import {
   CORRECTION_FORMULE,
   redresserApostrophes,
   REGLES_ECRITURE,
+  REGLES_RETOUR,
+  typographier,
   type ConfigOpenAI,
 } from './client.js'
 
@@ -73,29 +75,27 @@ ${REGLES_ECRITURE}`
       30_000,
     )
     contexte.surConsommation?.(lireUsageChat(lu.usage))
-    let texte = redresserApostrophes(lu.choices?.[0]?.message?.content?.trim() ?? '')
-    if (texte === '') throw new Error('Rétor a répondu vide')
-    if (contientFormuleInterdite(texte)) {
-      const relu = await appelerJson<ReponseChat>(
-        this.config,
-        '/v1/chat/completions',
-        {
-          model: MODELE,
-          temperature: 0.5,
-          max_tokens: 120,
-          messages: [
-            ...messages,
-            { role: 'assistant', content: texte },
-            { role: 'user', content: CORRECTION_FORMULE },
-          ],
-        },
-        20_000,
-      )
-      contexte.surConsommation?.(lireUsageChat(relu.usage))
-      const corrige = redresserApostrophes(relu.choices?.[0]?.message?.content?.trim() ?? '')
-      if (corrige !== '') texte = corrige
-    }
-    return texte
+    const premier = redresserApostrophes(lu.choices?.[0]?.message?.content?.trim() ?? '')
+    if (premier === '') throw new Error('Rétor a répondu vide')
+    if (!contientFormuleInterdite(premier)) return typographier(premier)
+    const relu = await appelerJson<ReponseChat>(
+      this.config,
+      '/v1/chat/completions',
+      {
+        model: MODELE,
+        temperature: 0.5,
+        max_tokens: 120,
+        messages: [
+          ...messages,
+          { role: 'assistant', content: premier },
+          { role: 'user', content: CORRECTION_FORMULE },
+        ],
+      },
+      20_000,
+    )
+    contexte.surConsommation?.(lireUsageChat(relu.usage))
+    const corrige = redresserApostrophes(relu.choices?.[0]?.message?.content?.trim() ?? '')
+    return choisirReplique(premier, corrige)
   }
 
   async debriefer(contexte: ContexteDebrief): Promise<Debrief> {
@@ -172,11 +172,23 @@ raison : une phrase qui nomme le point qui a fait la différence.
 - titre : trois à six mots, qui commencent par un verbe à l'infinitif, par exemple « Répondre avant de relancer ».
 - conseil : une ou deux phrases concrètes, que la personne peut appliquer dès le prochain débat.
 
-${REGLES_ECRITURE}`
+${REGLES_ECRITURE}
+${REGLES_RETOUR}`
+}
+
+/**
+ * Rétor's line as the person reads and hears it, once his first answer carried a banned shape and
+ * was sent back. The rewrite wins when, set in the app's typography (which already takes out a
+ * dash and an exclamation mark), it carries none; then the first answer, on the same test. When
+ * both still carry one, the rewrite ships, set the same way: Rétor has to answer something.
+ */
+export function choisirReplique(premier: string, corrige: string): string {
+  const candidats = [corrige, premier].filter((texte) => texte !== '').map(typographier)
+  return candidats.find((texte) => !contientFormuleInterdite(texte)) ?? candidats[0] ?? ''
 }
 
 const CORRECTION_DEBRIEF =
-  "Une ou plusieurs phrases que tu as écrites contiennent une construction interdite : une phrase qui nie le contraire de ce qu'elle affirme (« X, pas Y », « ce n'est pas X, c'est Y »), un « Voici », une entrée en conversation, un tiret ou un point d'exclamation. Réécris ces phrases-là sans cela, en phrases plates, et renvoie tout le débrief. Ne touche pas aux citations."
+  "Une ou plusieurs phrases que tu as écrites contiennent une construction interdite : une phrase qui nie le contraire de ce qu'elle affirme (« X, pas Y », « ce n'est pas X, c'est Y »), un « Voici », une entrée en conversation, un tiret, un point d'exclamation, une phrase où tu parles de toi, de la transcription ou de l'application. Réécris ces phrases-là sans cela, en phrases plates, et renvoie tout le débrief. Ne touche pas aux citations."
 
 const SCHEMA_DEBRIEF = {
   name: 'debrief',

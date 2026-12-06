@@ -602,9 +602,7 @@ function PremierJour() {
       <Bouton
         libelle={t(ville ? 'progres.vide.actionVille' : 'progres.vide.action')}
         style={styles.action}
-        onPress={() =>
-          ville ? allerAOnglet('ville') : router.push('/accueil/micro')
-        }
+        onPress={() => (ville ? allerAOnglet('ville') : router.push('/accueil/micro'))}
       />
     </ScrollView>
   )

@@ -4,6 +4,7 @@ import { useRouter } from 'expo-router'
 import { useState } from 'react'
 import {
   Alert,
+  Linking,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -20,7 +21,7 @@ import type { CodeRegion } from '@leq/domaine'
 import { Bouton } from '@/components/ui/Bouton'
 import { Carte } from '@/components/ui/Carte'
 import { Icone } from '@/components/ui/Icone'
-import { t } from '@/i18n/fr'
+import { t, tNombre } from '@/i18n/fr'
 import { versCompte } from '@/services/compte'
 import { useDrapeaux } from '@/services/configuration'
 import { file } from '@/services/prises'
@@ -452,10 +453,14 @@ export default function Reglages() {
           {serie.data && !serie.data.recuperation.jour_a_couvrir ? (
             <Text style={[styles.detail, styles.sousLigne, { color: theme.texteTertiaire }]}>
               {serie.data.recuperation.jour_reparable && serie.data.recuperation.restantes === 0
-                ? t('serie.quotaUtilise', { record: serie.data.record })
+                ? t('serie.quotaUtilise', {
+                    record: tNombre(serie.data.record, 'serie.recordUn', 'serie.record'),
+                  })
                 : serie.data.courante > 0
                   ? t('serie.rienACouvrir')
-                  : t('serie.tropTard', { record: serie.data.record })}
+                  : t('serie.tropTard', {
+                      record: tNombre(serie.data.record, 'serie.recordUn', 'serie.record'),
+                    })}
             </Text>
           ) : null}
         </Carte>
@@ -513,6 +518,23 @@ export default function Reglages() {
         </Carte>
       </View>
 
+      <Carte style={styles.liste}>
+        <Pressable
+          accessibilityRole="link"
+          onPress={() => void Linking.openURL(`${BASE_WEB}/confidentialite`)}
+          style={({ pressed }) => [pressed && styles.presse]}
+        >
+          {ligne(t('reglages.legal.confidentialite'), null, chevron(), true)}
+        </Pressable>
+        <Pressable
+          accessibilityRole="link"
+          onPress={() => void Linking.openURL(`${BASE_WEB}/conditions`)}
+          style={({ pressed }) => [pressed && styles.presse]}
+        >
+          {ligne(t('reglages.legal.conditions'), null, chevron())}
+        </Pressable>
+      </Carte>
+
       {message ? (
         <Text style={[typographie.petit, styles.message, { color: theme.texteSecondaire }]}>
           {message}
@@ -521,6 +543,9 @@ export default function Reglages() {
     </ScrollView>
   )
 }
+
+// The public pages are served by the same host as the duel links.
+const BASE_WEB = process.env.EXPO_PUBLIC_LIEN_DUEL ?? 'https://leq-serveur.fly.dev'
 
 const styles = StyleSheet.create({
   contenu: { paddingHorizontal: espaces.xl, gap: espaces.l },

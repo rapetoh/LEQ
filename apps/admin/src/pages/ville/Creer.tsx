@@ -64,7 +64,7 @@ export function Creer() {
   const publication = useMutation({
     mutationFn: (brouillon: ReponseDicteeScene['brouillon']) => {
       const act = listeActivites.find((a) => a.cle === brouillon.activite)
-      if (!act) throw new Error('activité inconnue')
+      if (!act) throw new Error('Unknown activity')
       return publierScene({ brouillon, activiteId: act.id, creePar: session?.user.id ?? null })
     },
     onSuccess: (scene, brouillon) => {

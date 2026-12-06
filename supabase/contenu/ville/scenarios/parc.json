@@ -16,7 +16,7 @@
       "etapes": [
         {
           "mecanique": "tenir",
-          "consigne": "Réclame des bancs pendant une minute, avec des exemples que les passants reconnaissent.",
+          "consigne": "Réclame des bancs, avec des exemples que les passants reconnaissent.",
           "sujet": "Il faut plus de bancs dans ce parc",
           "duree_s": 60,
           "objectif": 0.55,
@@ -70,7 +70,7 @@
       "etapes": [
         {
           "mecanique": "tenir",
-          "consigne": "Défends les pigeons pendant une minute. Fais sourire les passants et garde-les autour de toi.",
+          "consigne": "Défends les pigeons, et fais sourire les passants.",
           "sujet": "Les pigeons méritent mieux que leur réputation",
           "duree_s": 60,
           "objectif": 0.5,
@@ -124,7 +124,7 @@
       "etapes": [
         {
           "mecanique": "tenir",
-          "consigne": "Choisis ta saison et défends-la pendant une minute, avec des images précises.",
+          "consigne": "Choisis ta saison et défends-la avec des images précises.",
           "sujet": "La meilleure saison de l'année",
           "duree_s": 60,
           "objectif": 0.55,

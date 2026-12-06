@@ -27,7 +27,7 @@ const CLES_PAR_SECTION: Record<Exclude<Section, 'autres'>, readonly string[]> = 
     'points_podium_arene_2',
     'points_podium_arene_3',
   ],
-  ville: ['ville_tout_ouvert'],
+  ville: ['ville_tout_ouvert', 'defis_quartier_en_attente_max'],
   parcours: [
     'essais_max_etape_par_jour',
     'duree_etape_min_s',

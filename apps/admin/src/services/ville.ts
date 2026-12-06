@@ -51,7 +51,7 @@ export const clesVille = {
 function exigerLigne(data: unknown, quoi: string): void {
   if (!Array.isArray(data) || data.length === 0) {
     throw new Error(
-      `Aucune ligne modifiée pour ${quoi}. Vérifie le rôle admin dans le jeton et les règles RLS.`,
+      `No row updated for ${quoi}: check the admin role in the token and the RLS policies.`,
     )
   }
 }
@@ -244,7 +244,7 @@ export async function modifierScene(modification: ModificationScene): Promise<vo
     .eq('id', modification.id)
     .select('id')
   if (error) throw new Error(error.message)
-  exigerLigne(data, 'cette scène')
+  exigerLigne(data, 'scene')
 }
 
 export type ModificationLieu = {
@@ -267,7 +267,7 @@ export async function modifierLieu(modification: ModificationLieu): Promise<void
     .eq('cle', modification.cle)
     .select('cle')
   if (error) throw new Error(error.message)
-  exigerLigne(data, 'ce lieu')
+  exigerLigne(data, 'place')
 }
 
 /**
@@ -310,7 +310,7 @@ export async function modifierActivite(modification: ModificationActivite): Prom
     .eq('id', modification.id)
     .select('id')
   if (error) throw new Error(error.message)
-  exigerLigne(data, 'ce jeu')
+  exigerLigne(data, 'activity')
 }
 
 export type ModificationPersonnage = {
@@ -325,5 +325,5 @@ export async function modifierPersonnage(modification: ModificationPersonnage): 
     .eq('cle', modification.cle)
     .select('cle')
   if (error) throw new Error(error.message)
-  exigerLigne(data, 'ce personnage')
+  exigerLigne(data, 'character')
 }

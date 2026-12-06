@@ -20,7 +20,13 @@ import {
   type Redacteur,
   type RetourBrut,
 } from '../retour/redaction.js'
-import { appelerJson, ErreurOpenAI, REGLES_ECRITURE, type ConfigOpenAI } from './client.js'
+import {
+  appelerJson,
+  ErreurOpenAI,
+  REGLES_ECRITURE,
+  REGLES_RETOUR,
+  type ConfigOpenAI,
+} from './client.js'
 
 /** The debrief's model: it reads a transcript and judges it far better than the mini one. */
 export const MODELE_RETOUR = 'gpt-4.1'
@@ -122,10 +128,10 @@ export function consigneRetour(focus: string | null): string {
     : ''
   return `Tu relis une prise de parole enregistrée par une personne qui s'entraîne à parler en public. Tu as ce qu'on lui demandait, ce que l'analyse a mesuré sur sa prise, et la transcription de ce qu'elle a dit, avec l'instant en secondes au début de chaque ligne.
 
-Tu écris le retour qu'elle lit juste après avoir parlé. Un bon retour cite ses propres mots, dit à quel moment, explique ce que ce moment produit sur quelqu'un qui l'écoute, et lui donne une seule chose concrète à essayer à sa prochaine prise. Une phrase qui pourrait s'appliquer à n'importe quelle prise ne sert à rien : supprime-la.
+Tu écris le retour qu'elle lit juste après avoir parlé. Un bon retour cite ses propres mots, dit à quel moment, explique ce que ce moment produit quand on l'écoute, et lui donne une seule chose concrète à essayer à sa prochaine prise. Une phrase qui pourrait s'appliquer à n'importe quelle prise ne sert à rien : supprime-la.
 
 Tout ce que tu affirmes doit être vrai au regard de toute la transcription et des mesures. Les seuls chiffres que tu peux citer sont ceux des mesures. Tu ne donnes jamais de note ni de score, tu ne dis jamais si le défi est réussi, et tu ne juges jamais la voix elle-même, son timbre ou son accent : tu parles de ce qu'elle a fait, ses mots, l'ordre de ses idées, son rythme, ses silences, ses mots béquilles.
-Un silence n'existe que là où une ligne « [silence de … s] » l'indique ; un retour à la ligne n'en est pas un. Un silence entre deux phrases est une force : il laisse à la personne qui écoute le temps de recevoir l'idée, et tu ne conseilles jamais de le raccourcir. Un silence n'est à reprendre que s'il tombe au milieu d'une phrase.
+Un silence n'existe que là où une ligne « [silence de … s] » l'indique ; un retour à la ligne n'en est pas un. Un silence entre deux phrases est une force : on a le temps de recevoir l'idée, et tu ne conseilles jamais de le raccourcir. Un silence n'est à reprendre que s'il tombe au milieu d'une phrase.
 La transcription est automatique : la ponctuation et quelques mots peuvent être faux. Ne relève jamais une faute d'orthographe, une ponctuation ou un mot qui semble mal entendu.
 
 Elle voit déjà, à côté de ton retour, son débit moyen, son nombre de mots béquilles et son nombre de silences : ne répète pas ces trois chiffres tels quels, appuie-toi sur ce qui se passe à un moment précis. Une même idée n'apparaît qu'une fois dans tout le retour.
@@ -136,9 +142,9 @@ Elle voit déjà, à côté de ton retour, son débit moyen, son nombre de mots 
 - titre : quatre à huit mots, une phrase avec un verbe, adressée à elle, par exemple « Tu as annoncé ton idée dès la première phrase ».
 - citation : ses mots, recopiés exactement depuis la transcription, vingt mots au plus, sans guillemets et sans les repères entre crochets.
 - t : l'instant où commence la citation, en secondes, lu sur le repère de sa ligne.
-- explication : une ou deux phrases qui disent pourquoi ce moment marche pour quelqu'un qui écoute.
+- explication : une ou deux phrases qui disent pourquoi ce moment marche quand on l'écoute.
 
-3. a_reprendre : un ou deux moments qu'elle gagnerait à refaire autrement, sous la même forme. L'explication dit ce qui s'est passé à cet endroit et ce que ça produit sur quelqu'un qui écoute. Appuie-toi sur les mesures quand elles montrent quelque chose à cet endroit : un silence au milieu d'une phrase, des mots béquilles rapprochés, un débit qui s'emballe, un mot répété. Choisis ce qui gênerait le plus quelqu'un qui écoute.
+3. a_reprendre : un ou deux moments qu'elle gagnerait à refaire autrement, sous la même forme. L'explication dit ce qui s'est passé à cet endroit et ce que ça produit quand on l'écoute. Appuie-toi sur les mesures quand elles montrent quelque chose à cet endroit : un silence au milieu d'une phrase, des mots béquilles rapprochés, un débit qui s'emballe, un mot répété. Choisis ce qui gêne le plus quand on l'écoute.
 
 4. levier : la seule chose à essayer à la prochaine prise, tirée de celle-ci. Quand il y a un moment à reprendre, le levier dit comment corriger le premier.
 - titre : trois à six mots qui commencent par un verbe à l'infinitif, par exemple « Finir tes phrases avant de respirer ».
@@ -146,7 +152,8 @@ Elle voit déjà, à côté de ton retour, son débit moyen, son nombre de mots 
 ${partieFocus}
 Tu ne parles jamais de toi, de la transcription ni de l'application. Tu n'écris aucun instant ni minutage dans tes phrases : l'instant de chaque citation est donné à part.
 
-${REGLES_ECRITURE}`
+${REGLES_ECRITURE}
+${REGLES_RETOUR}`
 }
 
 /** What the model reads second: the take itself. */

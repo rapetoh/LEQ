@@ -55,14 +55,14 @@ export const MESURES_PRISE: Mesures = mesurerPrise()
  */
 export const REPONSE_MODELE = {
   bilan:
-    "Tu t'es présentée en trois phrases claires, du prénom jusqu'à la raison de ta venue \u2014 sans te perdre en route !",
+    "Tu as dit qui tu es en trois phrases claires, du prénom jusqu'à la raison de ta venue \u2014 sans te perdre en route !",
   forces: [
     {
       titre: 'Tu as tout posé dès la première phrase',
       citation: "Bonjour, je m'appelle Camille, j'ai trente-deux ans",
       t: 1.8,
       explication:
-        "En une phrase, on sait qui tu es et d'où tu parles : la personne qui écoute peut se concentrer sur la suite.",
+        "En une phrase, on sait qui tu es et d'où tu parles : on peut se concentrer sur la suite.",
     },
     {
       titre: 'Tu as donné un exemple concret',
@@ -73,7 +73,7 @@ export const REPONSE_MODELE = {
   ],
   a_reprendre: [
     {
-      titre: "Tu t'es arrêtée au milieu de ton idée",
+      titre: 'Tu as coupé ton idée en plein milieu',
       citation: "c'est, euh, c'est le moment où",
       t: 10.5,
       explication:

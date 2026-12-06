@@ -393,8 +393,6 @@ export function Duel() {
             ) : null}
           </section>
 
-          <p className="petit">{fr.duel.automatique}</p>
-
           <div className="pousse actions">
             <Bouton libelle={fr.duel.commencer} onClick={() => void commencer(etat.invitation)} />
             <PiedLegal />
@@ -435,7 +433,6 @@ export function Duel() {
               enCours={false}
             />
             <h3>{fr.duel.prete}</h3>
-            <p className="corps centre">{fr.duel.preteDetail}</p>
             {etat.echec ? <p className="message message-erreur">{etat.echec}</p> : null}
           </div>
           <div className="pousse actions">
@@ -468,7 +465,6 @@ export function Duel() {
           <Bulle taille={96} visage="sourit" calme />
           <h1>{fr.duel.attenteTitre}</h1>
           <p className="corps">{fr.duel.attenteDetail}</p>
-          <p className="petit">{fr.duel.automatique}</p>
           <PiedApplication />
         </Centre>
       ) : null}
@@ -476,11 +472,7 @@ export function Duel() {
       {etat.phase === 'verdict' ? (
         <Centre>
           <Bulle taille={96} visage={etat.issue.verdict === 'invite' ? 'parle' : 'sourit'} calme />
-          <p className="surtitre">
-            {etat.duel?.adversaire?.prenom
-              ? fr.duel.verdictContre(etat.duel.adversaire.prenom)
-              : fr.duel.verdictTitre}
-          </p>
+          <p className="surtitre">{fr.duel.verdictTitre}</p>
           <div className="verdict">
             <h1 className={etat.issue.verdict === 'invite' ? 'verdict-gagne' : undefined}>
               {texteVerdict(etat.issue, {
@@ -488,7 +480,6 @@ export function Duel() {
                 jaiParle: etat.duel ? etat.duel.moi.a_parle : null,
               })}
             </h1>
-            <p className="petit">{fr.duel.verdictDetail}</p>
           </div>
           {etat.duel && (etat.duel.moi.chemin_audio || etat.duel.lui.chemin_audio) ? (
             <section className="carte ecoutes">

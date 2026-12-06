@@ -232,9 +232,9 @@ export class AdversaireStub implements Adversaire {
   readonly nom = 'stub'
 
   async repondre(contexte: ContexteAdversaire): Promise<string> {
-    const tour = contexte.tours.filter((t) => t.locuteur === 'utilisateur').length
     contexte.surConsommation?.({ jetons_entree: 0, jetons_caches: 0, jetons_sortie: 0, appels: 1 })
-    return `Contre-argument ${tour} sur « ${contexte.these} », ton ${contexte.ton}.`
+    const these = contexte.these.trim().replace(/\.$/, '')
+    return `Je maintiens la thèse\u00a0: «\u202f${these}\u202f». Donne-moi un exemple précis qui prouve le contraire.`
   }
 
   async debriefer(_contexte: ContexteDebrief): Promise<Debrief> {

@@ -445,9 +445,6 @@ export default function PreparerDebat() {
             }
           />
           {anonyme ? <PorteCompte raison="debat" /> : null}
-          <Text style={[typographie.petit, styles.centre, { color: theme.heroTexteSecondaire }]}>
-            {t('debat.conservation')}
-          </Text>
         </View>
       </View>
     </FondSombre>

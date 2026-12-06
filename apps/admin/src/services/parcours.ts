@@ -37,7 +37,7 @@ export async function modifierRegle(modification: {
     .eq('id', modification.id)
     .select('id')
   if (error) throw new Error(error.message)
-  if (!data || data.length === 0) throw new Error('Aucune ligne modifiée pour cette règle.')
+  if (!data || data.length === 0) throw new Error('No row updated for this rule.')
 }
 
 export async function supprimerRegle(id: string): Promise<void> {

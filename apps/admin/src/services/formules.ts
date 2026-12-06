@@ -30,7 +30,7 @@ export async function modifierFormule(modification: ModificationFormule): Promis
   if (error) throw new Error(error.message)
   if (!Array.isArray(data) || data.length === 0) {
     throw new Error(
-      'Aucune ligne modifiée pour cette formule. Vérifie le rôle admin dans le jeton et les règles RLS.',
+      'No row updated for this plan: check the admin role in the token and the RLS policies.',
     )
   }
 }

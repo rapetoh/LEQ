@@ -9,6 +9,7 @@ import { PropositionExerciceSchema, type PropositionExercice } from '@leq/domain
 import {
   appelerJson,
   redresserApostrophes,
+  REGLES_ECRITURE,
   typographier,
   type ConfigOpenAI,
 } from '../openai/client.js'
@@ -70,7 +71,9 @@ Comment faire :
 - Tout ce qui n'est pas un exercice va dans « incompris », avec ses mots exacts.
 - « citation » et chaque entrée de « incompris » reprennent ses mots exacts, sans les reformuler.
 
-Écriture : français simple, tutoiement. Pas de tiret cadratin ni demi-cadratin, pas de point d'exclamation, pas de phrase qui affirme une chose puis nie son contraire (« X, pas Y »). Typographie française : espace avant « : », guillemets « » avec espaces.`
+Pour le titre et la consigne :
+${REGLES_ECRITURE}
+« citation » et « incompris » gardent ses mots exacts, même quand ils enfreignent ces règles.`
 }
 
 export const SCHEMA_EXERCICES = {

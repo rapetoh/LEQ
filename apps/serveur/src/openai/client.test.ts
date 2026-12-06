@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { contientContraste, contientFormuleInterdite, redresserApostrophes } from './client.js'
+import {
+  contientContraste,
+  contientFormuleInterdite,
+  contientVocabulaireInterne,
+  redresserApostrophes,
+  typographier,
+} from './client.js'
 
 // docs/STRINGS.md, « How the text must not sound », applied to the only French the codebase does
 // not write itself. The prompt bans these and the model produces them about one turn in three.
@@ -44,6 +50,30 @@ describe('ce que Bulle ne doit pas avoir écrit', () => {
     )
     expect(contientFormuleInterdite('Tu ne cites aucune source pour le chiffre de 40 %.')).toBe(
       false,
+    )
+  })
+})
+
+// A feedback talks about what the person did: never about itself, the transcript or the app.
+describe('ce que Bulle ne dit jamais d’elle-même', () => {
+  it('reconnaît nos mots et une phrase qui commence par « Je »', () => {
+    expect(contientVocabulaireInterne('La transcription montre trois « euh ».')).toBe(true)
+    expect(contientVocabulaireInterne("Tu as tenu. J'ai relevé deux béquilles.")).toBe(true)
+    expect(contientVocabulaireInterne('Je te conseille de finir ta phrase.')).toBe(true)
+    expect(contientVocabulaireInterne("L'application a mesuré ton débit.")).toBe(true)
+  })
+
+  it('laisse passer une phrase sur ce que la personne a fait, même quand elle cite un « je »', () => {
+    expect(contientVocabulaireInterne('Tu as dit « je pense » trois fois de suite.')).toBe(false)
+    expect(contientVocabulaireInterne('On sait tout de suite qui tu es.')).toBe(false)
+  })
+})
+
+describe('la typographie de ce que la personne lit', () => {
+  it('remplace le tiret et le point d’exclamation, et pose les espaces', () => {
+    expect(typographier('Tu as tenu \u2014 jusqu’au bout !')).toBe("Tu as tenu, jusqu'au bout.")
+    expect(typographier('Une idée: une phrase? Oui.')).toBe(
+      'Une idée\u00a0: une phrase\u202f? Oui.',
     )
   })
 })

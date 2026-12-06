@@ -283,9 +283,6 @@ export default function Debrief() {
         ) : null}
 
         <View style={styles.actions}>
-          <Text style={[typographie.petit, styles.centre, { color: theme.heroTexteSecondaire }]}>
-            {t('debat.debriefSource')}
-          </Text>
           <Bouton
             libelle={t('debat.debriefAutre')}
             onPress={() => router.replace('/face-a-face')}

@@ -5,7 +5,7 @@
     "titre": "Le mot dans le chapeau",
     "contenu": {
       "version": 1,
-      "accroche": "Léa tire un objet de son chapeau. Tu en parles une minute.",
+      "accroche": "Léa tire un objet de son chapeau. À toi d'en parler.",
       "situation": "Jeudi soir, atelier d'impro. Léa a glissé des noms d'objets dans un chapeau. Elle en tire un, tu prends quelques secondes pour trouver ton idée, puis tu montes sur scène devant le groupe.",
       "decor": {
         "cle": "theatre",
@@ -22,7 +22,7 @@
       "etapes": [
         {
           "mecanique": "improviser",
-          "consigne": "Parle de l'objet tiré. Annonce ton plan, puis suis-le jusqu'au bout.",
+          "consigne": "Parle de l'objet tiré.",
           "sujets": ["La clé", "Le parapluie", "La cafetière", "Les chaussettes", "Le réveil", "La valise", "Le stylo", "La télécommande", "Le vélo", "La lampe de poche"],
           "preparation_s": 10,
           "duree_s": 60,
@@ -42,7 +42,7 @@
     "titre": "Les questions de Léa",
     "contenu": {
       "version": 1,
-      "accroche": "Léa pose une question toute simple. Tu as une minute pour y répondre.",
+      "accroche": "Léa pose une question toute simple. À toi d'y répondre.",
       "situation": "Ce soir, l'atelier travaille l'argumentation. Léa pioche une question du quotidien, de celles qu'on ne se pose jamais. Tu choisis ta réponse pendant la préparation, puis tu la défends devant le groupe.",
       "decor": {
         "cle": "theatre",
@@ -188,10 +188,10 @@
   {
     "cle": "sujet_surprise_sans_bequille",
     "activite": "sujet_surprise",
-    "titre": "La minute propre",
+    "titre": "Sans « du coup » ni « en fait »",
     "contenu": {
       "version": 1,
-      "accroche": "Léa t'interdit « du coup » et « en fait » pour toute la minute.",
+      "accroche": "Léa t'interdit « du coup » et « en fait », du premier au dernier mot.",
       "situation": "À la dernière répétition, Léa a compté tes « du coup » et tes « en fait ». Ce soir, elle te les interdit. Elle tire un mot, tu prends quelques secondes pour réfléchir, et tu montes sur scène.",
       "decor": {
         "cle": "theatre",
@@ -207,7 +207,7 @@
       "etapes": [
         {
           "mecanique": "improviser",
-          "consigne": "Parle du mot tiré sans dire « du coup » ni « en fait ».",
+          "consigne": "Parle du mot tiré.",
           "sujets": ["Le marché", "La pluie", "Le bus", "Les voisins", "La cuisine", "Le silence", "Le lundi", "La musique", "Le sport", "Les vacances"],
           "preparation_s": 10,
           "duree_s": 60,
@@ -245,7 +245,7 @@
       "etapes": [
         {
           "mecanique": "raconter",
-          "consigne": "Raconte une histoire avec les trois mots tirés. Marque une pause avant ta dernière phrase.",
+          "consigne": "Raconte une histoire.",
           "cartes": [
             { "genre": "Une personne", "options": ["La voisine", "Le facteur", "La grand-mère", "Le boulanger", "La fleuriste"] },
             { "genre": "Un lieu", "options": ["La gare", "L'ascenseur", "Le marché", "La plage", "La cuisine"] },
@@ -280,7 +280,7 @@
       "etapes": [
         {
           "mecanique": "raconter",
-          "consigne": "Raconte un conte avec les trois cartes. Marque une pause avant la dernière phrase.",
+          "consigne": "Raconte un conte aux enfants.",
           "cartes": [
             { "genre": "Un animal", "options": ["Le hérisson", "La girafe", "Le loup", "La chouette", "Le poisson rouge"] },
             { "genre": "Un lieu", "options": ["La forêt", "La bibliothèque", "La piscine", "La montagne", "La boulangerie"] },
@@ -315,7 +315,7 @@
       "etapes": [
         {
           "mecanique": "raconter",
-          "consigne": "Raconte l'enquête avec les trois cartes. Garde le coupable pour la dernière phrase, après une pause.",
+          "consigne": "Raconte l'enquête, et garde le coupable pour ta dernière phrase.",
           "cartes": [
             { "genre": "Un suspect", "options": ["Le jardinier", "La pâtissière", "Le chauffeur", "La concierge", "Le pianiste"] },
             { "genre": "Un indice", "options": ["Un gant", "Une plume", "Un ticket", "Une empreinte", "Un parfum"] },
@@ -351,7 +351,7 @@
       "etapes": [
         {
           "mecanique": "raconter",
-          "consigne": "Raconte ce souvenir à la première personne, avec les trois cartes. Pause avant la dernière phrase.",
+          "consigne": "Raconte ce souvenir à la première personne.",
           "cartes": [
             { "genre": "Une saison", "options": ["L'hiver", "Le printemps", "L'été", "L'automne", "La rentrée"] },
             { "genre": "Une personne", "options": ["Le grand-père", "La cousine", "Le voisin", "La maîtresse", "Un inconnu"] },
@@ -386,7 +386,7 @@
       "etapes": [
         {
           "mecanique": "raconter",
-          "consigne": "Raconte une histoire courte avec le nom, le verbe et l'adjectif tirés.",
+          "consigne": "Raconte une histoire courte.",
           "cartes": [
             { "genre": "Un nom", "options": ["Le chapeau", "Le train", "Le chien", "L'orage", "Le piano"] },
             { "genre": "Un verbe", "options": ["Perdre", "Attendre", "Promettre", "Glisser", "Retrouver"] },
@@ -406,7 +406,7 @@
     "contenu": {
       "version": 1,
       "accroche": "Répétition générale : tu dis la fable en entier, jusqu'à la morale.",
-      "situation": "Léa monte un spectacle La Fontaine pour les écoles du quartier. Ce soir, répétition générale devant quelques parents. La fable du Corbeau et le Renard est pour toi, du premier vers à la morale.",
+      "situation": "Léa monte un spectacle La Fontaine pour les écoles du quartier. Ce soir, répétition générale devant quelques parents. La fable du Corbeau et du Renard est pour toi, du premier vers à la morale.",
       "decor": {
         "cle": "theatre",
         "distribution": [
@@ -421,7 +421,7 @@
       "etapes": [
         {
           "mecanique": "dire",
-          "consigne": "Dis la fable en entier, morale comprise. Respire à chaque « / ».",
+          "consigne": "Dis la fable en entier, morale comprise.",
           "texte": "Maître Corbeau, sur un arbre perché, / Tenait en son bec un fromage. / Maître Renard, par l'odeur alléché, / Lui tint à peu près ce langage : / « Hé ! bonjour, Monsieur du Corbeau. / Que vous êtes joli ! que vous me semblez beau ! / Sans mentir, si votre ramage / Se rapporte à votre plumage, / Vous êtes le Phénix des hôtes de ces bois. » / À ces mots le Corbeau ne se sent pas de joie ; / Et pour montrer sa belle voix, / Il ouvre un large bec, laisse tomber sa proie. / Le Renard s'en saisit, et dit : « Mon bon Monsieur, / Apprenez que tout flatteur / Vit aux dépens de celui qui l'écoute. / Cette leçon vaut bien un fromage, sans doute. » / Le Corbeau, honteux et confus, / Jura, mais un peu tard, qu'on ne l'y prendrait plus.",
           "duree_cible_s": 57,
           "conseil": "Change de voix quand le Renard parle, puis reprends la tienne pour les deux derniers vers."
@@ -450,7 +450,7 @@
       "etapes": [
         {
           "mecanique": "dire",
-          "consigne": "Dis la fable en entier. Respire à chaque « / ».",
+          "consigne": "Dis la fable en entier.",
           "texte": "La Cigale, ayant chanté / Tout l'été, / Se trouva fort dépourvue / Quand la bise fut venue : / Pas un seul petit morceau / De mouche ou de vermisseau. / Elle alla crier famine / Chez la Fourmi sa voisine, / La priant de lui prêter / Quelque grain pour subsister / Jusqu'à la saison nouvelle. / « Je vous paierai, lui dit-elle, / Avant l'août, foi d'animal, / Intérêt et principal. » / La Fourmi n'est pas prêteuse : / C'est là son moindre défaut. / « Que faisiez-vous au temps chaud ? / Dit-elle à cette emprunteuse. » / « Nuit et jour à tout venant / Je chantais, ne vous déplaise. » / « Vous chantiez ? j'en suis fort aise. / Eh bien ! dansez maintenant. »",
           "duree_cible_s": 45,
           "conseil": "Laisse un vrai silence avant « La Fourmi n'est pas prêteuse » : c'est là que la fable tourne."
@@ -465,7 +465,7 @@
     "contenu": {
       "version": 1,
       "accroche": "Scène ouverte : le Loup accuse, l'Agneau se défend. Tu fais les deux voix.",
-      "situation": "Scène ouverte du vendredi soir. Chacun vient dire le texte de son choix, et tu as choisi le début du Loup et l'Agneau.",
+      "situation": "Scène ouverte du vendredi soir. Chacun vient dire le texte de son choix, et tu as choisi le début du Loup et de l'Agneau.",
       "decor": {
         "cle": "theatre",
         "distribution": [
@@ -482,7 +482,7 @@
       "etapes": [
         {
           "mecanique": "dire",
-          "consigne": "Dis le début de la fable. Respire à chaque « / ».",
+          "consigne": "Dis le début de la fable, avec une voix pour le Loup et une pour l'Agneau.",
           "texte": "La raison du plus fort est toujours la meilleure : / Nous l'allons montrer tout à l'heure. / Un Agneau se désaltérait / Dans le courant d'une onde pure. / Un Loup survient à jeun, qui cherchait aventure, / Et que la faim en ces lieux attirait. / « Qui te rend si hardi de troubler mon breuvage ? / Dit cet animal plein de rage : / Tu seras châtié de ta témérité. » / « Sire, répond l'Agneau, que Votre Majesté / Ne se mette pas en colère ; / Mais plutôt qu'elle considère / Que je me vas désaltérant / Dans le courant, / Plus de vingt pas au-dessous d'Elle, / Et que par conséquent, en aucune façon, / Je ne puis troubler sa boisson. »",
           "duree_cible_s": 48,
           "conseil": "Donne au Loup une voix basse et brusque, et à l'Agneau une voix calme qui ne tremble pas."
@@ -497,7 +497,7 @@
     "contenu": {
       "version": 1,
       "accroche": "Tu ouvres le spectacle de fin d'année avec le début de la fable.",
-      "situation": "Spectacle de fin d'année de l'atelier théâtre. Léa t'a confié l'ouverture de la soirée : le début du Lièvre et la Tortue, devant les familles et les amis de la troupe.",
+      "situation": "Spectacle de fin d'année de l'atelier théâtre. Léa t'a confié l'ouverture de la soirée : le début du Lièvre et de la Tortue, devant les familles et les amis de la troupe.",
       "decor": {
         "cle": "theatre",
         "distribution": [
@@ -517,7 +517,7 @@
       "etapes": [
         {
           "mecanique": "dire",
-          "consigne": "Dis le début de la fable devant la salle. Respire à chaque « / ».",
+          "consigne": "Dis le début de la fable devant la salle.",
           "texte": "Rien ne sert de courir ; il faut partir à point. / Le Lièvre et la Tortue en sont un témoignage. / « Gageons, dit celle-ci, que vous n'atteindrez point / Sitôt que moi ce but. » « Sitôt ? Êtes-vous sage ? / Repartit l'animal léger. / Ma commère, il vous faut purger / Avec quatre grains d'ellébore. » / « Sage ou non, je parie encore. » / Ainsi fut fait : et de tous deux / On mit près du but les enjeux : / Savoir quoi, ce n'est pas l'affaire, / Ni de quel juge l'on convint.",
           "duree_cible_s": 35,
           "conseil": "Dis le premier vers lentement, puis laisse un silence avant de raconter le pari."
@@ -548,7 +548,7 @@
       "etapes": [
         {
           "mecanique": "dire",
-          "consigne": "Dis le discours du Chêne. Respire à chaque « / ».",
+          "consigne": "Dis le discours du Chêne.",
           "texte": "Le Chêne un jour dit au Roseau : / « Vous avez bien sujet d'accuser la Nature ; / Un Roitelet pour vous est un pesant fardeau. / Le moindre vent, qui d'aventure / Fait rider la face de l'eau, / Vous oblige à baisser la tête : / Cependant que mon front, au Caucase pareil, / Non content d'arrêter les rayons du soleil, / Brave l'effort de la tempête. / Tout vous est Aquilon, tout me semble Zéphyr. / Encor si vous naissiez à l'abri du feuillage / Dont je couvre le voisinage, / Vous n'auriez pas tant à souffrir : / Je vous défendrais de l'orage ; / Mais vous naissez le plus souvent / Sur les humides bords des Royaumes du vent. / La Nature envers vous me semble bien injuste. »",
           "duree_cible_s": 51,
           "conseil": "Le Chêne est sûr de lui : garde une voix ample et pose chaque vers sans te presser."
@@ -576,7 +576,7 @@
       "etapes": [
         {
           "mecanique": "reperer",
-          "consigne": "Touche l'écran à chaque « euh » et à chaque « du coup ».",
+          "consigne": "Touche l'écran à chaque tic de Thomas.",
           "voix": "thomas",
           "texte": "Bonsoir à tous, euh, bienvenue au théâtre. Du coup, ce soir, la troupe joue Le Malade imaginaire, de Molière. Euh, le spectacle dure une heure et demie, du coup il y a un entracte au milieu. Pensez, euh, à éteindre vos téléphones. Et du coup, à la fin, on vous attend au bar pour, euh, discuter avec les comédiens. Du coup, euh, bonne soirée.",
           "cibles": ["euh", "du coup"],
@@ -605,7 +605,7 @@
       "etapes": [
         {
           "mecanique": "reperer",
-          "consigne": "Touche l'écran à chaque « en fait » et à chaque « genre ».",
+          "consigne": "Touche l'écran à chaque tic de Léo.",
           "voix": "leo",
           "texte": "Bonsoir. Alors en fait, je m'appelle Léo, et en fait c'est la première fois que je monte sur une scène. J'ai écrit un texte sur, genre, mon premier appartement. Genre le studio de douze mètres carrés avec la douche dans la cuisine. En fait, c'est une histoire vraie. Et, genre, la propriétaire était un peu spéciale. Bon, en fait, je vous laisse juger.",
           "cibles": ["en fait", "genre"],
@@ -634,7 +634,7 @@
       "etapes": [
         {
           "mecanique": "reperer",
-          "consigne": "Touche l'écran à chaque « euh », « en fait » et « du coup ».",
+          "consigne": "Touche l'écran à chaque tic d'Inès.",
           "voix": "ines",
           "texte": "Euh, merci à tous d'être venus. En fait, on répète depuis septembre, tous les mardis soir. Du coup, ce soir, c'est un peu, euh, notre récompense. Je voudrais remercier Léa, en fait, sans qui rien de tout ça n'existerait. Et du coup, merci aussi à Mamadou, qui nous a prêté les cagettes du décor. Euh, voilà. Du coup, à l'année prochaine.",
           "cibles": ["euh", "en fait", "du coup"],
@@ -663,7 +663,7 @@
       "etapes": [
         {
           "mecanique": "reperer",
-          "consigne": "Touche l'écran à chaque « euh », « du coup », « en fait » et « genre ».",
+          "consigne": "Touche l'écran à chaque tic de Sarah.",
           "voix": "sarah",
           "texte": "Alors, euh, la saison prochaine. En fait, on a six spectacles, du coup un par mois jusqu'en mars. Il y a, genre, une comédie, deux pièces pour enfants et, euh, un seul-en-scène. En fait, le plus attendu, c'est la soirée impro de décembre. Du coup, les abonnements ouvrent lundi, et, genre, ils partent vite. Euh, des questions ?",
           "cibles": ["euh", "du coup", "en fait", "genre"],

@@ -92,11 +92,6 @@ export default function Rattrapage() {
           </Text>
           <Text style={[typographie.corpsFort, { color: theme.texte }]}>{ex.titre}</Text>
           <Text style={[typographie.corps, { color: theme.texteSecondaire }]}>{ex.consigne}</Text>
-          {ex.provisoire ? (
-            <Text style={[typographie.petit, { color: theme.texteTertiaire }]}>
-              {t('defi.provisoire')}
-            </Text>
-          ) : null}
         </Carte>
       ) : (
         <Carte teinte="douce" style={styles.bloc}>

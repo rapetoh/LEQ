@@ -17,7 +17,7 @@ export const cleRequeteEchanges = ['echanges_recompenses'] as const
 function exigerLigne(data: unknown, quoi: string): void {
   if (!Array.isArray(data) || data.length === 0) {
     throw new Error(
-      `Aucune ligne modifiée pour ${quoi}. Vérifie le rôle admin dans le jeton et les règles RLS.`,
+      `No row updated for ${quoi}: check the admin role in the token and the RLS policies.`,
     )
   }
 }
@@ -43,7 +43,7 @@ export async function modifierRecompense(modification: ModificationRecompense): 
     .eq('id', modification.id)
     .select('id')
   if (error) throw new Error(error.message)
-  exigerLigne(data, 'cette récompense')
+  exigerLigne(data, 'reward')
 }
 
 /**

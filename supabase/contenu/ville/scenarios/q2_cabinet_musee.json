@@ -524,7 +524,7 @@
           "passages": [
             {
               "segments": [
-                { "texte": "Bon, alors, écoutez, je vais essayer de faire simple.", "superflu": true, "pourquoi": "Promettre de faire simple prend du temps. Le médecin peut commencer par le patch." },
+                { "texte": "Bon, alors, écoutez, je vais essayer de faire simple.", "superflu": true, "pourquoi": "Promettre de faire simple prend du temps. Tu peux commencer par le patch." },
                 { "texte": "Ce patch vous donne de la nicotine, sans la fumée.", "superflu": false },
                 { "texte": "C'est la fumée qui rend malade, bien plus que la nicotine.", "superflu": false },
                 { "texte": "La nicotine agit sur des récepteurs du cerveau, qui libèrent de la dopamine.", "superflu": true, "pourquoi": "M. Wojcik a besoin du geste. Le détour par la dopamine le lui fait attendre." },
@@ -569,7 +569,7 @@
             {
               "segments": [
                 { "texte": "Le test le confirme : c'est une infection de la vessie.", "superflu": false },
-                { "texte": "On appelle ça une cystite, du grec kustis, qui veut dire vessie.", "superflu": true, "pourquoi": "L'étymologie ne soigne rien. Nadège a déjà entendu « infection de la vessie »." },
+                { "texte": "On appelle ça une cystite, du grec kustis, qui veut dire vessie.", "superflu": true, "pourquoi": "Nadège a déjà entendu « infection de la vessie » : l'origine du mot ne l'aide pas." },
                 { "texte": "C'est très fréquent et ça se soigne bien.", "superflu": false },
                 { "texte": "Prenez ce sachet ce soir, en une seule fois, après avoir uriné.", "superflu": false },
                 { "texte": "Un seul sachet, je dis bien un seul, une seule prise.", "superflu": true, "pourquoi": "« En une seule fois » le disait. Trois redites font croire à un piège." },
@@ -660,7 +660,7 @@
       "etapes": [
         {
           "mecanique": "choisir",
-          "consigne": "Choisis chaque fois la phrase qui rassure Olivier et reste exacte.",
+          "consigne": "Rassure Olivier sans lui mentir.",
           "manches": [
             {
               "question": "Olivier : « Ça va faire mal ? »",
@@ -668,7 +668,7 @@
               "options": [
                 { "texte": "Vous allez sentir une petite piqûre, et le bras peut rester sensible un jour ou deux.", "juste": true, "explication": "C'est vrai, et ça le prépare : il sait ce qu'il va sentir, et pour combien de temps." },
                 { "texte": "Vous ne sentirez rien du tout.", "juste": false, "explication": "Il sentira la piqûre dans dix secondes, et la prochaine fois, il ne te croira plus." },
-                { "texte": "C'est une injection dans le muscle de l'épaule, le deltoïde.", "juste": false, "explication": "C'est exact, et ça ne répond pas à sa question : il voulait savoir s'il aurait mal." },
+                { "texte": "C'est une injection dans le muscle de l'épaule, le deltoïde.", "juste": false, "explication": "C'est exact, mais ça ne répond pas à sa question : il voulait savoir s'il aurait mal." },
                 { "texte": "Allons, à votre âge, ce n'est qu'une piqûre.", "juste": false, "explication": "Tu te moques de sa peur : il se sent jugé, et elle grandit." }
               ]
             },
@@ -717,7 +717,7 @@
       "etapes": [
         {
           "mecanique": "choisir",
-          "consigne": "Choisis chaque fois la phrase qui informe M. Bertin sans l'affoler.",
+          "consigne": "Informe M. Bertin sans l'affoler.",
           "manches": [
             {
               "question": "M. Bertin s'assoit : « Alors, docteur ? » Ta première phrase ?",
@@ -773,7 +773,7 @@
       "etapes": [
         {
           "mecanique": "choisir",
-          "consigne": "Choisis chaque fois la phrase la plus claire pour Giulia.",
+          "consigne": "Sois clair·e avec Giulia.",
           "manches": [
             {
               "question": "Giulia s'assoit sans te quitter des yeux. Ta première phrase ?",
@@ -791,7 +791,7 @@
               "options": [
                 { "texte": "Regardez-les de temps en temps. Si l'un change de taille, de forme ou de couleur, venez me le montrer.", "juste": true, "explication": "Elle sait quoi regarder et quand revenir, sans vivre dans la peur." },
                 { "texte": "Non, vous êtes tranquille maintenant.", "juste": false, "explication": "Ce résultat ne dit rien des autres grains de beauté, et elle ne les regardera plus." },
-                { "texte": "Surveillez-les selon la règle ABCDE.", "juste": false, "explication": "C'est la bonne règle, et elle ne sait pas ce que veut dire ABCDE." }
+                { "texte": "Surveillez-les selon la règle ABCDE.", "juste": false, "explication": "C'est la bonne règle, mais elle ne sait pas ce que veut dire ABCDE." }
               ]
             },
             {
@@ -829,7 +829,7 @@
       "etapes": [
         {
           "mecanique": "choisir",
-          "consigne": "Choisis chaque fois la phrase qui rassure Malik et lui dit quoi faire.",
+          "consigne": "Rassure Malik et dis-lui quoi faire.",
           "manches": [
             {
               "question": "Malik : « 39, c'est énorme, non ? »",
@@ -885,7 +885,7 @@
       "etapes": [
         {
           "mecanique": "choisir",
-          "consigne": "Choisis chaque fois la phrase qui rassure Mme Kowalski sans rien lui cacher.",
+          "consigne": "Rassure Mme Kowalski sans rien lui cacher.",
           "manches": [
             {
               "question": "Mme Kowalski : « Alors, cette radio ? »",
@@ -946,7 +946,7 @@
       "etapes": [
         {
           "mecanique": "raconter",
-          "consigne": "Présente l'œuvre tirée à ton groupe et fais face à l'imprévu. Marque une pause avant ta dernière phrase.",
+          "consigne": "Présente l'œuvre tirée à ton groupe et fais face à l'imprévu.",
           "cartes": [
             {
               "genre": "L'œuvre",
@@ -1012,7 +1012,7 @@
       "etapes": [
         {
           "mecanique": "raconter",
-          "consigne": "Fais vivre la sculpture tirée à ton groupe, malgré l'imprévu. Marque une pause avant ta dernière phrase.",
+          "consigne": "Fais vivre la sculpture tirée à ton groupe, malgré l'imprévu.",
           "cartes": [
             {
               "genre": "La sculpture",
@@ -1077,7 +1077,7 @@
       "etapes": [
         {
           "mecanique": "raconter",
-          "consigne": "Fais découvrir le portrait tiré à ton groupe, imprévu compris. Marque une pause avant ta dernière phrase.",
+          "consigne": "Fais découvrir le portrait tiré à ton groupe, imprévu compris.",
           "cartes": [
             {
               "genre": "Le portrait",
@@ -1142,7 +1142,7 @@
       "etapes": [
         {
           "mecanique": "raconter",
-          "consigne": "Raconte au groupe l'histoire du tableau tiré, malgré l'imprévu. Marque une pause avant ta dernière phrase.",
+          "consigne": "Raconte au groupe l'histoire du tableau tiré, malgré l'imprévu.",
           "cartes": [
             {
               "genre": "Le tableau",
@@ -1254,7 +1254,7 @@
       "etapes": [
         {
           "mecanique": "improviser",
-          "consigne": "Fais aimer l'œuvre tirée sans dire « magnifique », « chef-d'œuvre », « incroyable » ni « génie ».",
+          "consigne": "Fais aimer l'œuvre tirée au groupe du matin.",
           "sujets": [
             "Les Coquelicots, de Monet, 1873",
             "La Petite Danseuse de quatorze ans, de Degas",
@@ -1345,7 +1345,7 @@
       "etapes": [
         {
           "mecanique": "improviser",
-          "consigne": "Annonce ton plan en une phrase, puis suis-le jusqu'à la dernière seconde.",
+          "consigne": "Présente l'œuvre tirée pour la vidéo du dimanche.",
           "sujets": [
             "Les Raboteurs de parquet, de Caillebotte, 1875",
             "Le Sacre de Napoléon, de David",
@@ -1573,7 +1573,7 @@
       "etapes": [
         {
           "mecanique": "tri",
-          "consigne": "Range chaque note : aide-t-elle le groupe à comprendre le tableau, ou l'encombre-t-elle ?",
+          "consigne": "Range chaque note dans son tas.",
           "categories": [
             { "cle": "eclaire", "nom": "Aide à comprendre" },
             { "cle": "encombre", "nom": "Encombre" }
@@ -1581,9 +1581,9 @@
           "elements": [
             { "texte": "Le tableau montre les survivants d'un vrai naufrage, en 1816.", "categorie": "eclaire" },
             { "texte": "Au loin, un minuscule bateau : celui qui finira par les sauver.", "categorie": "eclaire", "explication": "Ce point à l'horizon explique l'homme qui agite un tissu, au sommet du radeau." },
-            { "texte": "Géricault a interrogé des survivants pour peindre la scène.", "categorie": "eclaire", "explication": "Le groupe comprend que la scène est fidèle à ce qu'ils ont vécu." },
+            { "texte": "Géricault a interrogé des survivants pour peindre la scène.", "categorie": "eclaire", "explication": "Le groupe comprend que la scène est fidèle à ce que les naufragés ont vécu." },
             { "texte": "Les corps forment une pyramide qui monte vers l'homme au tissu.", "categorie": "eclaire" },
-            { "texte": "Géricault est né à Rouen, en 1791.", "categorie": "encombre", "explication": "C'est vrai, et ça ne dit rien de ce que montre le tableau." },
+            { "texte": "Géricault est né à Rouen, en 1791.", "categorie": "encombre", "explication": "C'est vrai, mais ça ne dit rien de ce que montre le tableau." },
             { "texte": "Le tableau a été exposé au Salon de 1819.", "categorie": "encombre", "explication": "Une date de plus, qui n'aide pas à regarder la toile." },
             { "texte": "Tu préfères les tableaux de Delacroix.", "categorie": "encombre", "explication": "Ton goût ne dit rien de ce tableau-ci." },
             { "texte": "La boutique vend des cartes postales du tableau.", "categorie": "encombre" }
@@ -1613,7 +1613,7 @@
       "etapes": [
         {
           "mecanique": "tri",
-          "consigne": "Range chaque note : le groupe peut-il le voir, ou faut-il le lui apprendre ?",
+          "consigne": "Range chaque note dans son tas.",
           "categories": [
             { "cle": "voit", "nom": "Ça se voit" },
             { "cle": "sait", "nom": "Ça s'apprend" }
@@ -1653,7 +1653,7 @@
       "etapes": [
         {
           "mecanique": "tri",
-          "consigne": "Range chaque note : aide-t-elle les élèves à comprendre le tableau, ou les encombre-t-elle ?",
+          "consigne": "Range chaque note dans son tas.",
           "categories": [
             { "cle": "eclaire", "nom": "Aide à comprendre" },
             { "cle": "encombre", "nom": "Encombre" }
@@ -1751,7 +1751,7 @@
             { "texte": "Il exige que six notables lui apportent les clés, prêts à mourir.", "categorie": "histoire" },
             { "texte": "La reine d'Angleterre obtient leur grâce.", "categorie": "histoire" },
             { "texte": "Rodin est mort en 1917.", "categorie": "cote" },
-            { "texte": "Il en existe douze exemplaires en bronze dans le monde.", "categorie": "cote", "explication": "C'est vrai, et ça ne change rien à ce que le groupe regarde." }
+            { "texte": "Il en existe douze exemplaires en bronze dans le monde.", "categorie": "cote", "explication": "C'est vrai, mais ça ne change rien à ce que le groupe regarde." }
           ],
           "max_erreurs": 1
         }

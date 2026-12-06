@@ -32,7 +32,7 @@ export async function traiterSignalement(id: string): Promise<void> {
     .select('id')
   if (error) throw new Error(error.message)
   if (!Array.isArray(data) || data.length === 0) {
-    // The admin role is missing from the token, or the row is gone: shown as the technical detail.
+    // The admin role is missing from the token, or the row is gone: logged to the console.
     throw new Error(`no row updated for report ${id}`)
   }
 }

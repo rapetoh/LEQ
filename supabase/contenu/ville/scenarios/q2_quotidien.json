@@ -72,7 +72,7 @@
                   "ton": "Voix calme et chaleureuse, débit posé, ton complice, une courte pause après « Goûtez, madame ».",
                   "registre": "pose",
                   "juste": true,
-                  "explication": "Le calme lui laisse le temps de décider, et la pause lui tend vraiment la fraise."
+                  "explication": "Le calme lui laisse le temps de décider, et la pause l'invite à goûter."
                 }
               ]
             },
@@ -460,7 +460,7 @@
       "etapes": [
         {
           "mecanique": "couper",
-          "consigne": "Touche ce que ton boniment peut perdre, puis valide.",
+          "consigne": "Retire ce que ton boniment peut perdre.",
           "passages": [
             {
               "segments": [
@@ -513,7 +513,7 @@
                   "superflu": false
                 }
               ],
-              "explication": "« Je pense », « si ça vous intéresse » : chaque précaution fait douter de ton miel avant même qu'on le goûte."
+              "explication": "Il reste d'où vient le miel, son goût et son prix : assez pour donner envie de goûter."
             },
             {
               "segments": [
@@ -582,7 +582,7 @@
       "etapes": [
         {
           "mecanique": "couper",
-          "consigne": "Touche les morceaux à couper, puis valide.",
+          "consigne": "Ramène le boniment à une minute.",
           "passages": [
             {
               "segments": [
@@ -665,7 +665,7 @@
                   "pourquoi": "« Carte et espèces » invitait à payer. Cette phrase ferme la vente avant qu'elle se fasse."
                 }
               ],
-              "explication": "Te défendre de forcer la main, annoncer que tu as fini : deux phrases qui retardent le moment de payer."
+              "explication": "Il reste le prix, l'offre à deux et les moyens de payer : le passant peut acheter tout de suite."
             }
           ],
           "max_erreurs": 2
@@ -694,7 +694,7 @@
       "etapes": [
         {
           "mecanique": "couper",
-          "consigne": "Touche ce que tu peux retirer sans rien perdre, puis valide.",
+          "consigne": "Raccourcis sans rien perdre.",
           "passages": [
             {
               "segments": [
@@ -734,7 +734,7 @@
                   "pourquoi": "Ton offre tenait en trois phrases claires. Dire que tu expliques mal la brouille après coup."
                 }
               ],
-              "explication": "Les nuances et l'excuse finale font croire que l'offre est compliquée. Elle tient en trois phrases."
+              "explication": "Ton offre tient en trois phrases : ce qu'il y a dans le panier, son prix, où le prendre."
             },
             {
               "segments": [
@@ -807,7 +807,7 @@
       "etapes": [
         {
           "mecanique": "couper",
-          "consigne": "Touche ce que les parents n'ont pas besoin d'entendre, puis valide.",
+          "consigne": "Retire ce que les parents n'ont pas besoin d'entendre.",
           "passages": [
             {
               "segments": [
@@ -886,7 +886,7 @@
                   "superflu": false
                 }
               ],
-              "explication": "Redire « complet » et ajouter « c'est vous qui voyez » repousse la décision. La question du sac la provoque."
+              "explication": "Il reste le garage complet, son prix et la question du sac, qui fait décider."
             }
           ],
           "max_erreurs": 2
@@ -915,7 +915,7 @@
       "etapes": [
         {
           "mecanique": "couper",
-          "consigne": "Touche ce qui affaiblit ta demande, puis valide.",
+          "consigne": "Retire ce qui affaiblit ta demande.",
           "passages": [
             {
               "segments": [
@@ -995,7 +995,7 @@
                   "pourquoi": "L'adresse de l'épicerie était une invitation. « Vous n'êtes pas obligée » la retire."
                 }
               ],
-              "explication": "Un merci suffit. Dire où va son huile, c'est ce que la cliente retient en partant."
+              "explication": "La cliente repart en sachant où va son huile et quand l'épicerie est ouverte."
             }
           ],
           "max_erreurs": 2
@@ -1974,7 +1974,7 @@
   {
     "cle": "memoire_chez_toi_entretien",
     "activite": "memoire_chez_toi",
-    "titre": "Parlez-moi de vous",
+    "titre": "« Parlez-moi de vous »",
     "contenu": {
       "version": 1,
       "accroche": "Ton entretien est à 10 h. La première question, tu la connais déjà.",
@@ -2072,7 +2072,7 @@
       "etapes": [
         {
           "mecanique": "memoire",
-          "consigne": "Retiens ton plan, puis retrouve-le dans l'ordre.",
+          "consigne": "Retiens ton plan, puis retrouve ses points dans l'ordre.",
           "titre_plan": "Ce que tu dis à la maîtresse",
           "points": [
             "Ce que je vois : Lina pleure le matin depuis la rentrée",
@@ -2193,7 +2193,7 @@
       "etapes": [
         {
           "mecanique": "choisir",
-          "consigne": "Pour chaque phrase, choisis la version qui porte.",
+          "consigne": "Dis chaque réponse sans hésiter.",
           "manches": [
             {
               "question": "« Je pense que je suis quelqu'un d'un peu organisé. »",
@@ -2231,7 +2231,7 @@
                 {
                   "texte": "« J'ai complètement révolutionné le suivi des factures. »",
                   "juste": false,
-                  "explication": "Le mot est fort, et le recruteur ne sait toujours pas ce que tu as fait."
+                  "explication": "Le mot est fort, mais le recruteur ne sait toujours pas ce que tu as fait."
                 }
               ]
             },
@@ -2282,7 +2282,7 @@
       "etapes": [
         {
           "mecanique": "choisir",
-          "consigne": "Pour chaque phrase, choisis celle qui dit la même chose avec des mots qui portent.",
+          "consigne": "Dis la même chose, avec des mots qui portent.",
           "manches": [
             {
               "question": "« Je voulais un peu vous parler de mon salaire, si vous avez le temps. »",
@@ -2371,7 +2371,7 @@
       "etapes": [
         {
           "mecanique": "choisir",
-          "consigne": "Pour chaque phrase, choisis celle qui fera agir les élus.",
+          "consigne": "Parle pour faire agir les élus.",
           "manches": [
             {
               "question": "« On pourrait peut-être essayer de voir pour un passage piéton. »",
@@ -2460,7 +2460,7 @@
       "etapes": [
         {
           "mecanique": "choisir",
-          "consigne": "Pour chaque phrase, choisis celle que ton équipe suivra.",
+          "consigne": "Annonce le planning pour que ton équipe le suive.",
           "manches": [
             {
               "question": "« Je vais essayer de vous présenter un peu le nouveau planning. »",
@@ -2569,7 +2569,7 @@
       "etapes": [
         {
           "mecanique": "choisir",
-          "consigne": "Pour chaque phrase, choisis celle qui rassurera tes parents.",
+          "consigne": "Rassure tes parents.",
           "manches": [
             {
               "question": "« Je pense que je vais peut-être reprendre des études. »",
@@ -3053,7 +3053,7 @@
       "etapes": [
         {
           "mecanique": "couper",
-          "consigne": "Touche ce que ton message peut perdre, puis valide.",
+          "consigne": "Retire ce que ton message peut perdre.",
           "passages": [
             {
               "segments": [
@@ -3112,7 +3112,7 @@
                 {
                   "texte": "Voilà, voilà, je pense que j'ai tout dit.",
                   "superflu": true,
-                  "pourquoi": "« Je suis là après 18 h » était la phrase à retenir. Celle-ci passe devant."
+                  "pourquoi": "« Je suis là après 18 h » était la phrase à retenir. Celle-ci la fait oublier."
                 },
                 {
                   "texte": "Merci, à bientôt.",
@@ -3148,7 +3148,7 @@
       "etapes": [
         {
           "mecanique": "couper",
-          "consigne": "Touche ce que ton message peut perdre, puis valide.",
+          "consigne": "Retire ce que ton message peut perdre.",
           "passages": [
             {
               "segments": [
@@ -3243,7 +3243,7 @@
       "etapes": [
         {
           "mecanique": "couper",
-          "consigne": "Touche ce que ton message peut perdre, puis valide.",
+          "consigne": "Retire ce que ton message peut perdre.",
           "passages": [
             {
               "segments": [
@@ -3338,7 +3338,7 @@
       "etapes": [
         {
           "mecanique": "couper",
-          "consigne": "Touche ce que le message de Léo peut perdre, puis valide.",
+          "consigne": "Retire ce que le message de Léo peut perdre.",
           "passages": [
             {
               "segments": [
@@ -3433,7 +3433,7 @@
       "etapes": [
         {
           "mecanique": "couper",
-          "consigne": "Touche ce que ton message peut perdre, puis valide.",
+          "consigne": "Retire ce que ton message peut perdre.",
           "passages": [
             {
               "segments": [

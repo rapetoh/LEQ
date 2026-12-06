@@ -22,8 +22,10 @@ import { nettoyerCitation, normaliser } from '../debat/debrief.js'
 import {
   appelerJson,
   contientFormuleInterdite,
+  contientVocabulaireInterne,
   redresserApostrophes,
   REGLES_ECRITURE,
+  REGLES_RETOUR,
   typographier,
   type ConfigOpenAI,
 } from '../openai/client.js'
@@ -325,10 +327,11 @@ Pour chaque moment :
 
 Tu ne parles jamais d'application, de jeu, d'exercice, de transcription, de reconnaissance vocale, d'analyse, de note ni de score.
 
-${REGLES_ECRITURE}`
+${REGLES_ECRITURE}
+${REGLES_RETOUR}`
 
 export const CORRECTION_RETOUR =
-  "Une ou plusieurs phrases que tu as écrites contiennent une construction interdite : une phrase qui nie le contraire de ce qu'elle affirme (« X, pas Y », « ce n'est pas X, c'est Y »), un « Voici », une entrée en conversation, un tiret ou un point d'exclamation. Réécris ces phrases-là sans cela, en phrases plates, et renvoie tout le retour. Ne touche pas aux citations ni aux numéros de phrase."
+  "Une ou plusieurs phrases que tu as écrites contiennent une construction interdite : une phrase qui nie le contraire de ce qu'elle affirme (« X, pas Y », « ce n'est pas X, c'est Y »), un « Voici », une entrée en conversation, un tiret, un point d'exclamation, une phrase où tu parles de toi, de la transcription ou de l'application. Réécris ces phrases-là sans cela, en phrases plates, et renvoie tout le retour. Ne touche pas aux citations ni aux numéros de phrase."
 
 const MOMENT = {
   type: 'object',
@@ -393,9 +396,11 @@ function phrasesEcrites(brut: RetourBrut): string[] {
   return phrases.filter((p) => p !== '')
 }
 
-/** True when one of the model's own sentences carries a shape that must be rewritten. */
+/** True when one of the model's own sentences carries a shape or a word that must be rewritten. */
 export function aReecrireRetour(brut: RetourBrut): boolean {
-  return phrasesEcrites(brut).some(contientFormuleInterdite)
+  return phrasesEcrites(brut).some(
+    (p) => contientFormuleInterdite(p) || contientVocabulaireInterne(p),
+  )
 }
 
 function contientMorceaux(texteDit: string, citation: string): boolean {
@@ -433,10 +438,13 @@ export function retrouverPhrase(
   return null
 }
 
-/** A sentence the model wrote, set in the app's typography, or '' when it carries a banned shape. */
+/**
+ * A sentence the model wrote, set in the app's typography, or '' when it carries a banned shape,
+ * a word of ours or a « Je ».
+ */
 function propre(valeur: unknown): string {
   const t = typographier(texte(valeur))
-  return t !== '' && !contientFormuleInterdite(t) ? t : ''
+  return t !== '' && !contientFormuleInterdite(t) && !contientVocabulaireInterne(t) ? t : ''
 }
 
 /**

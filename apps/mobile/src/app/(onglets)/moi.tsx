@@ -197,9 +197,7 @@ export default function Moi() {
             </Text>
             <Pressable
               accessibilityRole="button"
-              onPress={() =>
-                ville ? router.push('/accueil/micro') : allerAOnglet('aujourdhui')
-              }
+              onPress={() => (ville ? router.push('/accueil/micro') : allerAOnglet('aujourdhui'))}
               hitSlop={8}
             >
               <Text style={[styles.lien, { color: theme.lien }]}>

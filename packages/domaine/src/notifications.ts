@@ -51,7 +51,7 @@ export const HeureRappelSchema = z
 /** The transactional message sent when an analysis is ready. Always on. */
 export const MESSAGE_RETOUR_PRET = {
   titre: 'Ton retour est prêt',
-  corps: 'Ta prise a été analysée. Ouvre LEQ pour lire ce que Bulle a entendu.',
+  corps: 'Découvre ce que Bulle a mesuré sur ta prise.',
 } as const
 
 /**
@@ -60,7 +60,7 @@ export const MESSAGE_RETOUR_PRET = {
  */
 export const MESSAGE_RESULTAT_ARENE = {
   titre: "La semaine de l'Arène est finie",
-  corps: 'Les votes sont comptés. Tu peux voir ton classement.',
+  corps: 'Découvre ton classement.',
 } as const
 
 /**
@@ -80,7 +80,7 @@ export const MESSAGE_PRISE_PUBLIEE = {
 
 export const MESSAGE_PRISE_RETIREE = {
   titre: 'Ton passage a été retiré',
-  corps: "Il ne figure plus dans l'Arène. Rebecca peut t'en dire la raison par e-mail.",
+  corps: 'Pour en connaître la raison, écris à join.leq@gmail.com.',
 } as const
 
 /** To every admin with the app, the moment the screening holds a take. */
@@ -117,16 +117,14 @@ export function messageDuelDefie(prenom: string | null) {
 export function messageDuelRepondu(prenom: string | null) {
   return {
     titre: prenom ? `${prenom} a répondu` : 'Ton adversaire a répondu',
-    corps: 'À toi de parler. Tu entendras sa réponse après la tienne.',
+    corps: 'À toi de répondre. Tu entendras sa réponse après la tienne.',
   } as const
 }
 
 export function messageDuelVerdict(prenom: string | null) {
   return {
-    titre: 'Le duel est terminé',
-    corps: prenom
-      ? `${prenom} et toi avez parlé. Le verdict t'attend dans LEQ.`
-      : "Vous avez parlé tou·te·s les deux. Le verdict t'attend dans LEQ.",
+    titre: 'Le verdict de ton duel est prêt',
+    corps: prenom ? `Ton duel contre ${prenom} est terminé.` : 'Ton duel est terminé.',
   } as const
 }
 
@@ -168,22 +166,22 @@ export function courrielDuelTermine(duel: {
   const salut = duel.prenom ? `Bonjour ${duel.prenom},` : 'Bonjour,'
   const issue =
     duel.issue === 'gagne'
-      ? 'Tu gagnes.'
+      ? `Verdict de l'analyse : tu gagnes.`
       : duel.issue === 'perdu'
-        ? `${autre} gagne.`
+        ? `Verdict de l'analyse : ${autre} gagne.`
         : duel.issue === 'egalite'
-          ? 'Égalité.'
+          ? `Verdict de l'analyse : égalité.`
           : duel.issue === 'sans_verdict'
-            ? "La grille de Rebecca n'est pas encore en place, donc ce duel n'a pas de verdict."
+            ? "Il n'y a pas de vainqueur."
             : duel.issue === 'expire_sans_reponse'
-              ? `${autre} n'a pas répondu à temps.`
+              ? `${autre.charAt(0).toUpperCase()}${autre.slice(1)} n'a pas répondu à temps.`
               : "Tu n'as pas répondu à temps."
   const suite =
     duel.issue === 'gagne' ||
     duel.issue === 'perdu' ||
     duel.issue === 'egalite' ||
     duel.issue === 'sans_verdict'
-      ? `Vous pouvez réécouter vos deux réponses en ouvrant le lien sur le même appareil : ${duel.lien}`
+      ? `Pour réécouter vos deux réponses, ouvre ce lien sur l'appareil où tu as enregistré : ${duel.lien}`
       : null
   return {
     sujet: `Ton duel avec ${autre} est terminé`,
@@ -192,8 +190,6 @@ export function courrielDuelTermine(duel: {
       '',
       `Le duel « ${duel.sujet} » est terminé. ${issue}`,
       ...(suite ? ['', suite] : []),
-      '',
-      "Le verdict est rendu par l'analyse, sur les critères de Rebecca.",
       '',
       'LEQ',
     ].join('\n'),

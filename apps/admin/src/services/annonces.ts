@@ -24,7 +24,7 @@ export const cleRequeteAnnoncesDuMois = ['annonces_du_mois'] as const
 function exigerLigne(data: unknown, quoi: string): void {
   if (!Array.isArray(data) || data.length === 0) {
     throw new Error(
-      `Aucune ligne modifiée pour ${quoi}. Vérifie le rôle admin dans le jeton et les règles RLS.`,
+      `No row updated for ${quoi}: check the admin role in the token and the RLS policies.`,
     )
   }
 }
@@ -51,7 +51,7 @@ export async function creerAtelier(valeur: AtelierEditable, creePar: string): Pr
 export async function modifierAtelier(id: string, valeur: Partial<AtelierEditable>): Promise<void> {
   const { data, error } = await supabase.from('ateliers').update(valeur).eq('id', id).select('id')
   if (error) throw new Error(error.message)
-  exigerLigne(data, 'cet atelier')
+  exigerLigne(data, 'workshop')
 }
 
 export async function chargerAnnonces(): Promise<Annonce[]> {

@@ -5,7 +5,10 @@ import type { Cible, EtapeDe } from '@leq/domaine'
 
 import {
   appelerJson,
+  contientFormuleInterdite,
+  contientVocabulaireInterne,
   REGLES_ECRITURE,
+  REGLES_RETOUR,
   redresserApostrophes,
   typographier,
   type ConfigOpenAI,
@@ -59,6 +62,16 @@ export function typographierReplique(texte: string): string {
     .replace(/[   ]*»/g, ' »')
     .replace(/[ \t]{2,}/g, ' ')
     .trim()
+}
+
+/**
+ * The sentence under a result (what worked or what was missing, who carried the debate), set in
+ * the app's typography. One that still carries a shape docs/STRINGS.md bans, a word of ours or a
+ * « Je » is dropped: the result line stands on its own and an empty detail is not shown.
+ */
+export function raisonLisible(brut: string): string {
+  const texte = typographier(brut)
+  return contientFormuleInterdite(texte) || contientVocabulaireInterne(texte) ? '' : texte
 }
 
 // ── The judge of phrases ──────────────────────────────────────────────────────────────────
@@ -136,7 +149,9 @@ Tu réponds comme ce personnage parle, à l'oral : une ou deux phrases, quarante
 ${entree.dernierTour ? "C'est ton dernier tour : conclus la conversation, dans un sens ou dans l'autre." : ''}
 
 Après ta réplique, tu dis si l'objectif est atteint, ton expression (neutre, joie, doute, ennui, colere), où en est la personne de 0 à 100, et en une phrase adressée à la personne en tutoiement, ce qui a marché ou manqué jusqu'ici.
-${REGLES_ECRITURE}`
+${REGLES_ECRITURE}
+Exception : ce qui précède vaut pour ce que la personne lit ; une réplique de personnage garde la voix du personnage, vouvoiement et exclamation compris. Seuls les tirets restent interdits.
+Dans « raison », tu ne parles jamais à la première personne et tu dis « on » pour parler de ceux qui écoutent.`
   const fil = entree.historique
     .map((t) => `${t.qui === 'personne' ? 'La personne' : personnage.nom} : ${t.texte}`)
     .join('\n')
@@ -165,7 +180,7 @@ ${REGLES_ECRITURE}`
       : 'neutre',
     atteint: r.atteint === true,
     avancee: Math.max(0, Math.min(100, Math.round(Number(r.avancee ?? 0)))),
-    raison: typographier(String(r.raison ?? '')),
+    raison: raisonLisible(String(r.raison ?? '')),
   }
 }
 
@@ -193,7 +208,9 @@ export async function tourDebat(
   const systeme = `Tu es ${entree.adversaire.nom} dans un débat local. ${entree.adversaire.caractere}
 La thèse : ${etape.these}. La personne est ${etape.camp}, tu es ${campAdverse}.
 Tu réponds à l'oral, deux ou trois phrases, soixante mots au plus : tu attaques précisément le dernier argument de la personne, puis tu avances un point à toi. Pas de didascalie, pas de tiret cadratin.
-Ensuite tu dis si le dernier tour de la personne répondait à ton point précédent (vrai au premier tour), et tu résumes ton nouveau point en douze mots au plus.`
+Ensuite tu dis si le dernier tour de la personne répondait à ton point précédent (vrai au premier tour), et tu résumes ton nouveau point dans « point ». La personne le lit pendant qu'elle répond : une phrase affirmative de douze mots au plus, sans guillemets, sans point d'exclamation, qui énonce ton argument (« Fermer la rue coûtera des clients aux commerçants »).
+${REGLES_ECRITURE}
+Exception : ce qui précède vaut pour ce que la personne lit ; ta réplique garde la voix de ton personnage, vouvoiement et exclamation compris. Seuls les tirets restent interdits.`
   const fil = entree.historique
     .map((t) => `${t.qui === 'personne' ? 'La personne' : entree.adversaire.nom} : ${t.texte}`)
     .join('\n')
@@ -216,7 +233,7 @@ Ensuite tu dis si le dernier tour de la personne répondait à ton point précé
   return {
     texte: typographierReplique(String(r.texte ?? '')),
     aRepondu: r.a_repondu !== false,
-    point: typographierReplique(String(r.point ?? '')),
+    point: typographier(String(r.point ?? '')),
   }
 }
 
@@ -234,7 +251,8 @@ export async function verdictDebat(
     .map((t) => `${t.qui === 'personne' ? 'La personne' : entree.adversaire} : ${t.texte}`)
     .join('\n')
   const systeme = `Tu arbitres un débat d'entraînement sur la thèse « ${entree.etape.these} » (la personne est ${entree.etape.camp}). Tu juges sur le texte seul : qui a répondu aux arguments de l'autre, qui a appuyé ses affirmations sur des faits, qui a tenu son fil. Tu donnes le vainqueur et, en une phrase adressée à la personne en tutoiement, la raison principale.
-${REGLES_ECRITURE}`
+${REGLES_ECRITURE}
+${REGLES_RETOUR}`
   const r = await json<{ vainqueur?: string; raison?: string }>(
     config,
     MODELE_PERSONNAGE,
@@ -251,5 +269,5 @@ ${REGLES_ECRITURE}`
     },
   )
   const v = r.vainqueur === 'personne' || r.vainqueur === 'adversaire' ? r.vainqueur : 'egalite'
-  return { vainqueur: v, raison: typographier(String(r.raison ?? '')) }
+  return { vainqueur: v, raison: raisonLisible(String(r.raison ?? '')) }
 }

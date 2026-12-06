@@ -104,7 +104,7 @@ export function Configuration() {
     // exactly the edits that did not land. Saying "the previous value is restored" while two of
     // five were already live was worse than the failure itself.
     mutationFn: async () => {
-      if (!session) throw new Error('Session absente')
+      if (!session) throw new Error('No session')
       const ecrites: string[] = []
       const echouees: Array<{ cle: string; raison: string }> = []
       for (const cle of clesModifiees) {
@@ -142,12 +142,8 @@ export function Configuration() {
         notifier({
           type: 'erreur',
           message: fr.configuration.toasts.partiel(ecrites.length, echouees.length),
-          details: echouees
-            .map((e) => {
-              const ligne = parCle.get(e.cle)
-              return fr.configuration.toasts.detailEchec(ligne ? libelleDe(ligne) : e.cle, e.raison)
-            })
-            .join('\n'),
+          // Which key failed and why, for the console; the failed values stay on screen.
+          details: echouees.map((e) => `${e.cle}: ${e.raison}`).join('\n'),
         })
       }
       void clientRequetes.invalidateQueries({ queryKey: cleRequeteConfiguration })

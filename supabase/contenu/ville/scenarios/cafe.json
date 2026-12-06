@@ -191,7 +191,7 @@
     "titre": "La journée catastrophe",
     "contenu": {
       "version": 1,
-      "accroche": "Ta pire journée en une minute, avec trois cartes tirées.",
+      "accroche": "Ta pire journée, avec trois cartes tirées au hasard.",
       "situation": "Inès a fini son service et s'est assise avec Léa, la metteuse en scène du théâtre. Léa sort un paquet de cartes et te met au défi : raconte ta pire journée, vraie ou inventée, avec les trois cartes qu'elle tire.",
       "decor": {
         "cle": "cafe",
@@ -205,7 +205,7 @@
       "etapes": [
         {
           "mecanique": "raconter",
-          "consigne": "Raconte ta pire journée avec les trois cartes. Marque une pause avant ta dernière phrase.",
+          "consigne": "Raconte ta pire journée.",
           "cartes": [
             { "genre": "Le lieu", "options": ["Une gare un jour de grève", "Un mariage où tu ne connais personne", "Le premier jour d'un nouveau travail", "Un ascenseur en panne", "La file d'attente de la préfecture"] },
             { "genre": "L'objet", "options": ["Un parapluie retourné par le vent", "Un téléphone à 2 % de batterie", "Une valise qui ne ferme plus", "Un café renversé sur ta chemise", "Des clés oubliées à l'intérieur"] },
@@ -224,7 +224,7 @@
     "titre": "La rencontre",
     "contenu": {
       "version": 1,
-      "accroche": "Comment tu as rencontré quelqu'un qui compte, en une minute.",
+      "accroche": "Comment tu as rencontré quelqu'un qui compte pour toi.",
       "situation": "Inès veut savoir comment tu as rencontré quelqu'un qui compte pour toi. Léa tire trois cartes et pose sa règle : ton histoire doit les contenir toutes les trois.",
       "decor": {
         "cle": "cafe",
@@ -238,7 +238,7 @@
       "etapes": [
         {
           "mecanique": "raconter",
-          "consigne": "Raconte cette rencontre avec les trois cartes. Marque une pause avant ta dernière phrase.",
+          "consigne": "Raconte cette rencontre.",
           "cartes": [
             { "genre": "Où", "options": ["Dans un train de nuit", "À un mariage", "Dans la file d'un concert", "Au guichet d'une banque", "Dans un cours du soir"] },
             { "genre": "Qui", "options": ["Ton meilleur ami ou ta meilleure amie", "Ton premier amour", "La personne qui t'a appris ton métier", "Un voisin devenu un proche", "Quelqu'un que tu n'as jamais revu"] },
@@ -258,7 +258,7 @@
     "contenu": {
       "version": 1,
       "accroche": "Léa cherche des souvenirs d'enfance. Inès dit que tu en as plein.",
-      "situation": "Léa prépare un spectacle sur les souvenirs d'enfance et cherche de vraies histoires. Inès te désigne tout de suite. Léa tire trois cartes : raconte une bêtise que tu as faite petit·e, en une minute.",
+      "situation": "Léa prépare un spectacle sur les souvenirs d'enfance et cherche de vraies histoires. Inès te désigne tout de suite. Léa tire trois cartes : raconte une bêtise que tu as faite petit·e.",
       "decor": {
         "cle": "cafe",
         "distribution": [
@@ -271,7 +271,7 @@
       "etapes": [
         {
           "mecanique": "raconter",
-          "consigne": "Raconte ta bêtise avec les trois cartes. Marque une pause avant ta dernière phrase.",
+          "consigne": "Raconte ta bêtise.",
           "cartes": [
             { "genre": "Ton âge", "options": ["6 ans", "8 ans", "10 ans", "12 ans", "15 ans"] },
             { "genre": "Le lieu", "options": ["Chez tes grands-parents", "Dans la cour de récréation", "En colonie de vacances", "Dans la voiture, sur la route des vacances", "À la plage, en août"] },
@@ -290,7 +290,7 @@
     "titre": "Le voyage imprévu",
     "contenu": {
       "version": 1,
-      "accroche": "Un voyage où rien ne s'est passé comme prévu, en une minute.",
+      "accroche": "Un voyage où rien ne s'est passé comme prévu.",
       "situation": "Inès prépare ses vacances et te demande ton souvenir de voyage le plus fou. Léa tire trois cartes pour corser l'affaire : ton histoire doit toutes les contenir.",
       "decor": {
         "cle": "cafe",
@@ -304,7 +304,7 @@
       "etapes": [
         {
           "mecanique": "raconter",
-          "consigne": "Raconte ce voyage avec les trois cartes. Marque une pause avant ta dernière phrase.",
+          "consigne": "Raconte ce voyage.",
           "cartes": [
             { "genre": "La destination", "options": ["Marseille", "Dakar", "Montréal", "Naples", "Un village des Vosges"] },
             { "genre": "L'imprévu", "options": ["Un train annulé", "Une valise perdue", "Une tempête", "Un portefeuille oublié", "Une adresse qui n'existe pas"] },
@@ -324,7 +324,7 @@
     "contenu": {
       "version": 1,
       "accroche": "Ton premier jour quelque part, avec une gaffe et quelqu'un qui te sauve.",
-      "situation": "Léa fait passer des auditions demain et cherche une histoire drôle de premier jour. Inès parie que tu en as une. Léa tire trois cartes : à toi de raconter, en une minute.",
+      "situation": "Léa fait passer des auditions demain et cherche une histoire drôle de premier jour. Inès parie que tu en as une. Léa tire trois cartes : à toi de raconter.",
       "decor": {
         "cle": "cafe",
         "distribution": [
@@ -337,7 +337,7 @@
       "etapes": [
         {
           "mecanique": "raconter",
-          "consigne": "Raconte ton premier jour avec les trois cartes. Marque une pause avant ta dernière phrase.",
+          "consigne": "Raconte ton premier jour.",
           "cartes": [
             { "genre": "Le lieu", "options": ["Un restaurant", "Un lycée", "Un hôpital", "Une banque", "Un chantier"] },
             { "genre": "La gaffe", "options": ["Tu tutoies la directrice", "Tu te trompes d'étage", "Tu renverses un café sur quelqu'un", "Tu oublies le prénom de ton chef", "Tu arrives une heure en avance"] },

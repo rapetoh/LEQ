@@ -19,7 +19,7 @@ export const cleRequeteModeration = ['moderation'] as const
 function exigerLigne(data: unknown, quoi: string): void {
   if (!Array.isArray(data) || data.length === 0) {
     throw new Error(
-      `Aucune ligne modifiée pour ${quoi}. Vérifie le rôle admin dans le jeton et les règles RLS.`,
+      `No row updated for ${quoi}: check the admin role in the token and the RLS policies.`,
     )
   }
 }
@@ -63,7 +63,7 @@ export async function modifierSujet(modification: ModificationSujet): Promise<vo
     .eq('id', modification.id)
     .select('id')
   if (error) throw new Error(error.message)
-  exigerLigne(data, 'ce sujet')
+  exigerLigne(data, 'subject')
 }
 
 /** A public take as the moderation queue shows it, with its subject or duel. */
@@ -111,7 +111,7 @@ export async function urlAudioPrise(chemin: string): Promise<string> {
   const { data, error } = await supabase.storage
     .from(BUCKET_AUDIO_PUBLIC)
     .createSignedUrl(chemin, DUREE_SIGNATURE_S)
-  if (error || !data?.signedUrl) throw new Error(error?.message ?? 'URL indisponible')
+  if (error || !data?.signedUrl) throw new Error(error?.message ?? 'No signed URL')
   return data.signedUrl
 }
 
@@ -155,7 +155,7 @@ export async function modifierThese(modification: ModificationThese): Promise<vo
     .eq('id', modification.id)
     .select('id')
   if (error) throw new Error(error.message)
-  exigerLigne(data, 'cette thèse')
+  exigerLigne(data, 'thesis')
 }
 
 /** The rules of the weeks worth a prize, kept in `configuration` (`reglement_concours`). */
@@ -179,7 +179,7 @@ export async function enregistrerReglement(texte: string, modifiePar: string): P
     .eq('cle', 'reglement_concours')
     .select('cle')
   if (error) throw new Error(error.message)
-  exigerLigne(data, 'le règlement')
+  exigerLigne(data, 'contest rules')
 }
 
 export interface GagnantSemaine {

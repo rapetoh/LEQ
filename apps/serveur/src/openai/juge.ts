@@ -13,8 +13,10 @@ import type { Juge, Jugement } from '../jobs/analyserTentative.js'
 import {
   appelerJson,
   contientFormuleInterdite,
-  redresserApostrophes,
+  contientVocabulaireInterne,
   REGLES_ECRITURE,
+  REGLES_RETOUR,
+  typographier,
   type ConfigOpenAI,
 } from './client.js'
 
@@ -55,7 +57,8 @@ ${axes}
 
 Ensuite tu relèves, en une phrase chacune et au plus trois, les choses que tu as remarquées dans le texte et qu'aucun de ces axes ne couvre : ${contexte.criteresCouverts.join(', ')}. Chaque remarque est adressée à la personne, en tutoiement, et dit un fait précis tiré du texte. Si tu n'as rien remarqué, la liste est vide.
 
-${REGLES_ECRITURE}`
+${REGLES_ECRITURE}
+${REGLES_RETOUR}`
 
     const proprietes: Record<string, unknown> = {}
     for (const c of contexte.criteres) {
@@ -129,11 +132,14 @@ ${REGLES_ECRITURE}`
       )
       .map((o) => ({
         sujet: normaliserSujet(o.sujet),
-        remarque: redresserApostrophes(o.remarque.trim()),
+        remarque: typographier(o.remarque.trim()),
       }))
-      // These sentences reach the feedback screen in Bulle's own card. One that carries a shape
-      // docs/STRINGS.md bans is dropped rather than shown: the list is optional, at most three.
-      .filter((o) => !contientFormuleInterdite(o.remarque))
+      // These sentences reach the feedback screen in Bulle's own card, set in the app's
+      // typography. One that still carries a shape docs/STRINGS.md bans, a word of ours or a
+      // « Je » is dropped rather than shown: the list is optional, at most three.
+      .filter(
+        (o) => !contientFormuleInterdite(o.remarque) && !contientVocabulaireInterne(o.remarque),
+      )
     return { sous_notes, hors_grille }
   }
 }

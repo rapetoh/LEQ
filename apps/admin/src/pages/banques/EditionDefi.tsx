@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
 import { DialogueConfirmation } from '../../composants/Dialogue'
+import { Echec } from '../../composants/Etats'
 import { useNotifier } from '../../composants/toastContext'
 import { fr } from '../../fr'
 import {
@@ -85,12 +86,7 @@ export function EditionDefi() {
   }
   const erreur = actes.error ?? defis.error
   if (erreur) {
-    return (
-      <div className="etat etat-erreur" role="alert">
-        <p>{fr.defis.erreurChargement}</p>
-        <p className="mono">{erreur.message}</p>
-      </div>
-    )
+    return <Echec titre={fr.defis.erreurChargement} detail={erreur.message} />
   }
 
   const listeActes = actes.data ?? []
@@ -188,7 +184,9 @@ export function EditionDefi() {
             ? fr.defis.edition.marquerValideMessage
             : fr.defis.edition.desactiverMessage
         }
-        libelleConfirmer={fr.commun.continuer}
+        libelleConfirmer={
+          confirmation === 'valider' ? fr.defis.edition.marquerValide : fr.defis.edition.desactiver
+        }
         libelleAnnuler={fr.commun.annuler}
         onConfirmer={() => {
           if (defi && confirmation === 'valider')

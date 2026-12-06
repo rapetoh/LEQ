@@ -180,10 +180,10 @@
       "etapes": [
         {
           "mecanique": "improviser",
-          "consigne": "Présente-toi en 45 secondes : qui tu es, un fait précis, ce que tu cherches ce soir.",
+          "consigne": "Présente-toi : qui tu es, un fait précis, ce que tu cherches ce soir.",
           "sujets": [
             "Au buffet, une inconnue te demande ce que tu fais dans la vie.",
-            "L'organisatrice lance un tour de table : chacun se présente en 45 secondes.",
+            "L'organisatrice lance un tour de table, et c'est à toi.",
             "Un chef d'entreprise te serre la main et demande : « Et vous, vous êtes ? »",
             "Une personne qui recrute dans ton domaine te demande ton parcours.",
             "On te présente à trois personnes qui se connaissent déjà. Elles se tournent vers toi.",
@@ -211,7 +211,7 @@
     "contenu": {
       "version": 1,
       "accroche": "Demain, tu commences ta formation. Le tour de table t'attend.",
-      "situation": "Demain, tu commences une formation d'un an avec une vingtaine de personnes que tu ne connais pas. Le premier cours commencera par un tour de table. Prépare tes 45 secondes devant le miroir.",
+      "situation": "Demain, tu commences une formation d'un an avec une vingtaine de personnes que tu ne connais pas. Le premier cours commencera par un tour de table. Prépare ta présentation devant le miroir.",
       "decor": {
         "cle": "chez_toi",
         "distribution": [{ "personnage": "toi", "place": "miroir" }],
@@ -220,7 +220,7 @@
       "etapes": [
         {
           "mecanique": "improviser",
-          "consigne": "Présente-toi en 45 secondes : qui tu es, d'où tu viens, ce que tu attends de l'année.",
+          "consigne": "Présente-toi : qui tu es, d'où tu viens, ce que tu attends de l'année.",
           "sujets": [
             "Le formateur demande à chacun son prénom, son parcours et ce qu'il attend de l'année.",
             "Tour de table du premier cours : tu passes en premier.",
@@ -259,7 +259,7 @@
       "etapes": [
         {
           "mecanique": "improviser",
-          "consigne": "Présente-toi en 45 secondes : ton rôle, ton parcours, ce que tu apportes à l'équipe.",
+          "consigne": "Présente-toi : ton rôle, ton parcours, ce que tu apportes à l'équipe.",
           "sujets": [
             "Ta manager te présente à l'équipe et te laisse la parole.",
             "Réunion du lundi : présente-toi aux douze personnes du service.",
@@ -289,7 +289,7 @@
     "contenu": {
       "version": 1,
       "accroche": "Tu rejoins une association. Les membres veulent savoir qui tu es.",
-      "situation": "Tu as décidé de donner de ton temps à une association. À ta première réunion, chaque nouveau membre se présente. Prépare tes 45 secondes devant le miroir.",
+      "situation": "Tu as décidé de donner de ton temps à une association. À ta première réunion, chaque nouveau membre se présente. Prépare ta présentation devant le miroir.",
       "decor": {
         "cle": "chez_toi",
         "distribution": [{ "personnage": "toi", "place": "miroir" }],
@@ -298,7 +298,7 @@
       "etapes": [
         {
           "mecanique": "improviser",
-          "consigne": "Présente-toi en 45 secondes : qui tu es, pourquoi cette association, ce que tu peux donner.",
+          "consigne": "Présente-toi : qui tu es, pourquoi cette association, ce que tu peux donner.",
           "sujets": [
             "Première réunion de l'association d'aide aux devoirs : chaque bénévole se présente.",
             "Le président du club de randonnée te présente aux membres et te passe la parole.",

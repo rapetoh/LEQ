@@ -305,11 +305,7 @@ function Sujet() {
                 libelle={t('arene.enregistrer', { minutes: minutesDe(sujet.data.duree_max_s) })}
                 onPress={() => router.push(anonyme ? versCompte('arene') : '/arene/prise')}
               />
-              {anonyme ? (
-                <PorteCompte raison="arene" surFondSombre />
-              ) : (
-                <Text style={styles.heroNote}>{t('arene.conservation')}</Text>
-              )}
+              {anonyme ? <PorteCompte raison="arene" surFondSombre /> : null}
             </>
           ) : (
             <>
@@ -608,11 +604,6 @@ export function PorteFaceAFace() {
 
       {anonyme ? <PorteCompte raison="debat" /> : null}
 
-      {aReprendre ? (
-        <Text style={[typographie.petit, { color: theme.texteSecondaire }]}>
-          {t('debat.repriseCorps')}
-        </Text>
-      ) : null}
 
       {passes.length > 0 ? (
         <>
@@ -715,9 +706,6 @@ function Duels() {
           {passes.length > 0 ? <ListeDuels titre={t('duel.passesSection')} duels={passes} /> : null}
         </>
       )}
-      <Text style={[typographie.petit, { color: theme.texteTertiaire }]}>
-        {t('duel.automatique')}
-      </Text>
     </>
   )
 }

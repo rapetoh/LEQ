@@ -6,7 +6,7 @@
     "contenu": {
       "version": 1,
       "accroche": "Premier exposé du semestre, sur le travail, et sans tes notes.",
-      "situation": "Lundi, 8 h, TD de sociologie. Le professeur Okafor tire au sort le sujet de ton exposé. Tu as une minute pour bâtir ton plan, puis trois minutes devant le groupe, sans notes.",
+      "situation": "Lundi, 8 h, TD de sociologie. Le professeur Okafor tire au sort le sujet de ton exposé. Tu as une minute pour bâtir ton plan, puis tu parles devant le groupe, sans notes.",
       "decor": {
         "cle": "fac",
         "options": {},
@@ -22,7 +22,7 @@
       "etapes": [
         {
           "mecanique": "improviser",
-          "consigne": "Annonce ton plan dès ta première phrase, puis suis-le jusqu'à ta conclusion.",
+          "consigne": "Conclus en répondant à la question posée.",
           "sujets": [
             "Faut-il travailler pendant ses études ?",
             "Le télétravail rend-il plus libre ?",
@@ -40,7 +40,7 @@
             { "cle": "exemple", "description": "Elle appuie une partie sur un exemple concret : un métier, une personne, une situation vécue." },
             { "cle": "reponse", "description": "Sa conclusion répond clairement à la question du sujet." }
           ],
-          "conseil": "Deux parties suffisent. Annonce-les, puis dis « deuxième partie » au moment où tu y passes."
+          "conseil": "Quand tu passes à la partie suivante, dis-le à voix haute."
         }
       ]
     }
@@ -52,7 +52,7 @@
     "contenu": {
       "version": 1,
       "accroche": "Téléphone, réseaux, intelligence artificielle : à toi de tirer ton sujet.",
-      "situation": "Cours de méthodologie de l'oral, en première année. Chaque semaine, un étudiant tire un sujet sur le numérique et le traite devant la promo. Aujourd'hui, c'est ton tour : quarante-cinq secondes pour préparer, deux minutes et demie pour parler.",
+      "situation": "Cours de méthodologie de l'oral, en première année. Chaque semaine, un étudiant tire un sujet sur le numérique et le traite devant la promo. Aujourd'hui, c'est ton tour, et tu as quarante-cinq secondes pour préparer.",
       "decor": {
         "cle": "fac",
         "options": {},
@@ -68,7 +68,7 @@
       "etapes": [
         {
           "mecanique": "improviser",
-          "consigne": "Annonce tes parties d'entrée, puis donne un exemple dans chacune.",
+          "consigne": "Donne un exemple dans chacune de tes parties.",
           "sujets": [
             "Faut-il interdire le téléphone au lycée ?",
             "Les réseaux sociaux rapprochent-ils les gens ?",
@@ -97,8 +97,8 @@
     "titre": "L'écologie au quotidien",
     "contenu": {
       "version": 1,
-      "accroche": "Avion, cantine, vélo : deux minutes pour défendre une idée sur l'écologie.",
-      "situation": "Semaine du développement durable à la fac : des étudiants volontaires font chacun un exposé éclair dans l'amphi. Le professeur Okafor tire ton sujet. Quarante-cinq secondes pour préparer, deux minutes pour parler.",
+      "accroche": "Avion, cantine, vélo : défends une idée sur l'écologie devant l'amphi.",
+      "situation": "Semaine du développement durable à la fac : des étudiants volontaires font chacun un exposé éclair dans l'amphi. Le professeur Okafor tire ton sujet, et tu as quarante-cinq secondes pour préparer.",
       "decor": {
         "cle": "fac",
         "options": {},
@@ -115,7 +115,7 @@
       "etapes": [
         {
           "mecanique": "improviser",
-          "consigne": "Dis ta position et ton plan dès le début, puis tiens les deux minutes.",
+          "consigne": "Prends position sur la question, puis défends-la jusqu'au bout.",
           "sujets": [
             "Faut-il renoncer à l'avion pour les vacances ?",
             "Les petits gestes suffisent-ils ?",
@@ -144,8 +144,8 @@
     "titre": "Apprendre autrement",
     "contenu": {
       "version": 1,
-      "accroche": "L'oral noté de fin de semestre. Un sujet sur l'école, trois minutes.",
-      "situation": "Fin de semestre, oral noté de l'option prise de parole. Le sujet porte sur l'école et les études, et il est tiré devant toi. Une minute de préparation, trois minutes d'exposé. Le professeur Okafor note d'abord le plan.",
+      "accroche": "L'oral noté de fin de semestre, sur un sujet tiré au sort.",
+      "situation": "Fin de semestre, oral noté de l'option prise de parole. Le sujet porte sur l'école et les études, et il est tiré devant toi. Tu as une minute pour préparer. Le professeur Okafor note d'abord le plan.",
       "decor": {
         "cle": "fac",
         "options": {},
@@ -160,7 +160,7 @@
       "etapes": [
         {
           "mecanique": "improviser",
-          "consigne": "Annonce ton plan, fais vivre chaque partie avec un exemple, et conclus sur la question.",
+          "consigne": "Fais vivre chaque partie avec un exemple, et conclus sur la question.",
           "sujets": [
             "Faut-il supprimer les notes ?",
             "Une année de césure, bonne ou mauvaise idée ?",
@@ -190,7 +190,7 @@
     "contenu": {
       "version": 1,
       "accroche": "Un exposé improvisé devant tout l'amphi. Tu t'es porté·e volontaire.",
-      "situation": "Cours de science politique, l'amphi est plein. Le professeur Okafor demande un volontaire pour un exposé improvisé sur la vie en société. Tu lèves la main. Trente secondes pour préparer, deux minutes face à la salle.",
+      "situation": "Cours de science politique, l'amphi est plein. Le professeur Okafor demande un volontaire pour un exposé improvisé sur la vie en société. Tu lèves la main. Trente secondes pour préparer, puis tu fais face à la salle.",
       "decor": {
         "cle": "fac",
         "options": {},
@@ -208,7 +208,7 @@
       "etapes": [
         {
           "mecanique": "improviser",
-          "consigne": "Annonce ton plan en une phrase, puis tiens deux minutes sans perdre le fil.",
+          "consigne": "Tiens jusqu'au bout sans perdre le fil.",
           "sujets": [
             "Faut-il rendre le vote obligatoire ?",
             "Faut-il connaître ses voisins ?",
@@ -324,8 +324,8 @@
     "titre": "Comment naît une loi",
     "contenu": {
       "version": 1,
-      "accroche": "Une conseillère municipale de dix ans veut comprendre qui fait les lois.",
-      "situation": "Tu es étudiant·e en droit et tu fais visiter la fac au conseil municipal des enfants. Une conseillère de CM2 te demande comment une idée devient une loi. Le professeur Okafor écoute ta réponse.",
+      "accroche": "Le conseil municipal des enfants veut comprendre qui fait les lois.",
+      "situation": "Tu es étudiant·e en droit et tu fais visiter la fac au conseil municipal des enfants, des élèves de CM2. L'un d'eux te pose une question sur les lois. Le professeur Okafor écoute ta réponse.",
       "decor": {
         "cle": "fac",
         "options": {},
@@ -367,7 +367,7 @@
     "titre": "La photosynthèse",
     "contenu": {
       "version": 1,
-      "accroche": "Comment une plante se nourrit ? Une vidéo d'une minute pour les écoles.",
+      "accroche": "Comment une plante se nourrit ? Une vidéo courte pour les écoles.",
       "situation": "La fac de sciences tourne de courtes vidéos pour les écoles primaires. Tu enregistres celle sur la photosynthèse, pour des enfants de dix ans. Le professeur Okafor lance l'enregistrement.",
       "decor": {
         "cle": "fac",
@@ -411,7 +411,7 @@
     "contenu": {
       "version": 1,
       "accroche": "Une question d'élève de CM2 a laissé tout le labo de physique sans réponse.",
-      "situation": "Pendant la visite du labo de physique, un élève de CM2 a demandé pourquoi le ciel est bleu. Personne n'a su répondre simplement. Le professeur Okafor te donne une minute pour essayer.",
+      "situation": "Pendant la visite du labo de physique, des élèves de CM2 ont posé des questions sur la couleur du ciel. Personne n'a su répondre simplement. Le professeur Okafor te passe la parole.",
       "decor": {
         "cle": "fac",
         "options": {},
@@ -918,8 +918,8 @@
     "titre": "Les cours enregistrés",
     "contenu": {
       "version": 1,
-      "accroche": "Lina rate l'amphi du mardi. Ton intervention pour elle est à remettre en ordre.",
-      "situation": "Élu·e étudiant·e, tu demandes au conseil de la formation que les cours magistraux soient enregistrés et mis en ligne. Tu as écrit ton intervention d'un trait, dans le tram, sans ordre. Remets-la d'aplomb avant la séance.",
+      "accroche": "Lina rate l'amphi du mardi pour travailler. Ton intervention est dans le désordre.",
+      "situation": "Élu·e étudiant·e, tu demandes au conseil de la formation que les cours magistraux soient enregistrés et mis en ligne. Tu as écrit ton intervention d'un trait, dans le tram, sans ordre. La séance commence dans dix minutes.",
       "decor": {
         "cle": "fac",
         "options": {},
@@ -972,17 +972,17 @@
           "consigne": "Pour chaque idée, choisis le passage qui la prouve.",
           "manches": [
             {
-              "question": "« Dans Le Petit Prince, les grandes personnes ne comprennent rien toutes seules. » Quel passage le prouve ?",
+              "question": "« Dans Le Petit Prince, les grandes personnes ne comprennent rien toutes seules. »",
               "nombre": 1,
               "options": [
                 { "texte": "Les grandes personnes voient un chapeau dans le dessin du serpent boa qui digère un éléphant.", "juste": true, "explication": "Les adultes ne voient pas ce que l'enfant a dessiné : le passage prouve l'idée." },
                 { "texte": "Le renard dit qu'on ne voit bien qu'avec le cœur.", "juste": false, "explication": "La phrase est célèbre, mais elle parle d'amitié et ne dit rien des adultes." },
-                { "texte": "Le Petit Prince est l'un des livres les plus traduits au monde.", "juste": false, "explication": "C'est vrai, et ça ne dit rien de ce que raconte le livre." },
+                { "texte": "Le Petit Prince est l'un des livres les plus traduits au monde.", "juste": false, "explication": "Ça ne dit rien de ce que raconte le livre." },
                 { "texte": "Enfant, moi non plus, je ne comprenais pas les adultes.", "juste": false, "explication": "Ton souvenir touche la salle, mais il parle de toi et laisse le livre de côté." }
               ]
             },
             {
-              "question": "« Dans Les Misérables, la loi peut être injuste. » Quel passage le prouve ?",
+              "question": "« Dans Les Misérables, la loi peut être injuste. »",
               "nombre": 1,
               "options": [
                 { "texte": "Jean Valjean passe dix-neuf ans au bagne : cinq pour un pain volé, le reste pour ses tentatives d'évasion.", "juste": true, "explication": "La peine est sans commune mesure avec le vol : le passage montre une loi injuste." },
@@ -1020,7 +1020,7 @@
           "consigne": "Pour chaque affirmation, garde l'exemple qui la prouve.",
           "manches": [
             {
-              "question": "« En France, les femmes ont obtenu le droit de vote tard. » Quel exemple le prouve ?",
+              "question": "« En France, les femmes ont obtenu le droit de vote tard. »",
               "nombre": 1,
               "options": [
                 { "texte": "Les Françaises votent pour la première fois en 1945, près d'un siècle après les hommes, en 1848.", "juste": true, "explication": "Les deux dates côte à côte montrent l'écart : l'exemple prouve le retard." },
@@ -1030,7 +1030,7 @@
               ]
             },
             {
-              "question": "« Le Tour de France est né pour vendre un journal. » Quel exemple le prouve ?",
+              "question": "« Le Tour de France est né pour vendre un journal. »",
               "nombre": 1,
               "options": [
                 { "texte": "En 1903, le journal L'Auto crée le Tour pour gagner des lecteurs face à un journal concurrent.", "juste": true, "explication": "Il donne la date, le journal et son but : tout y est." },
@@ -1070,7 +1070,7 @@
           "consigne": "Pour chaque idée, choisis l'exemple qui la prouve.",
           "manches": [
             {
-              "question": "« Un prix bas peut coûter cher. » Quel exemple le prouve ?",
+              "question": "« Un prix bas peut coûter cher. »",
               "nombre": 1,
               "options": [
                 { "texte": "Une imprimante vendue 49 €, dont chaque jeu de cartouches coûte 60 €.", "juste": true, "explication": "Le prix d'achat est bas et l'usage coûte plus cher que l'achat : l'exemple montre le mécanisme." },
@@ -1080,11 +1080,11 @@
               ]
             },
             {
-              "question": "« Un service gratuit sur internet se paie autrement. » Quel exemple le prouve ?",
+              "question": "« Un service gratuit sur internet se paie autrement. »",
               "nombre": 1,
               "options": [
                 { "texte": "Un réseau social gratuit vend aux annonceurs de la publicité ciblée grâce à ce que tu y fais.", "juste": true, "explication": "Tu n'y paies rien, et ce que tu y fais est vendu aux annonceurs : l'exemple prouve l'idée." },
-                { "texte": "Les grandes entreprises du numérique sont parmi les plus riches du monde.", "juste": false, "explication": "Leur richesse est réelle, et l'exemple ne dit pas d'où elle vient." },
+                { "texte": "Les grandes entreprises du numérique sont parmi les plus riches du monde.", "juste": false, "explication": "L'exemple ne dit pas d'où vient leur richesse." },
                 { "texte": "Ma petite sœur passe trois heures par jour sur des applications gratuites.", "juste": false, "explication": "Il montre un usage, sans dire qui paie le service." },
                 { "texte": "Une application de musique propose un abonnement payant sans publicité.", "juste": false, "explication": "Il parle d'un service payant, et ton idée porte sur ce qui est gratuit." }
               ]
@@ -1120,17 +1120,17 @@
           "consigne": "Pour chaque idée, choisis l'exemple qui la prouve.",
           "manches": [
             {
-              "question": "« Une piste cyclable fait venir de nouveaux cyclistes. » Quel exemple le prouve ?",
+              "question": "« Une piste cyclable fait venir de nouveaux cyclistes. »",
               "nombre": 1,
               "options": [
                 { "texte": "Sur l'avenue Jean-Jaurès, le compteur est passé de 900 à 2 300 vélos par jour l'année où la piste a ouvert.", "juste": true, "explication": "Un avant et un après, au même endroit : l'exemple montre l'effet de la piste." },
-                { "texte": "Amsterdam est la ville du vélo.", "juste": false, "explication": "C'est connu, et l'exemple ne dit pas ce qu'une piste y a changé." },
+                { "texte": "Amsterdam est la ville du vélo.", "juste": false, "explication": "L'exemple ne dit pas ce qu'une piste y a changé." },
                 { "texte": "Ma cousine s'est mise au vélo l'an dernier.", "juste": false, "explication": "Une seule personne, sans lien prouvé avec une piste." },
-                { "texte": "Le vélo est bon pour la santé et pour la planète.", "juste": false, "explication": "C'est vrai, et c'est une autre idée que la tienne." }
+                { "texte": "Le vélo est bon pour la santé et pour la planète.", "juste": false, "explication": "C'est une autre idée que la tienne." }
               ]
             },
             {
-              "question": "« Une rue sans voitures ne fait pas forcément fuir les clients des commerces. » Quel exemple le prouve ?",
+              "question": "« Une rue sans voitures ne fait pas forcément fuir les clients des commerces. »",
               "nombre": 1,
               "options": [
                 { "texte": "Rue de la République, devenue piétonne, la fréquentation des boutiques a augmenté de 12 % en un an, selon la chambre de commerce.", "juste": true, "explication": "Une mesure avant et après, faite par un organisme neutre : l'exemple tient." },

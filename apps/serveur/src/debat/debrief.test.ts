@@ -147,12 +147,31 @@ describe('assemblerDebrief', () => {
     const note = assemblerDebrief({ bilan: 'Voici ton débat.' }, TOURS)
     expect(note.bilan).toBe('')
   })
+
+  it('empties a summary that talks about itself or the transcript', () => {
+    expect(assemblerDebrief({ bilan: "J'ai relu ton débat en entier." }, TOURS).bilan).toBe('')
+    expect(
+      assemblerDebrief({ bilan: 'La transcription montre que tu as tenu.' }, TOURS).bilan,
+    ).toBe('')
+  })
+
+  it('sets the levier in the app typography, since it ships even after a failed rewrite', () => {
+    const note = assemblerDebrief(
+      { levier: { titre: 'Répondre avant de relancer', conseil: 'Réponds \u2014 puis relance!' } },
+      TOURS,
+    )
+    expect(note.levier?.conseil).toBe('Réponds, puis relance.')
+  })
 })
 
 describe('aReecrire', () => {
   it('asks for a rewrite when a sentence the model wrote carries a banned shape', () => {
     expect(aReecrire({ bilan: 'Tu as tenu — bravo.' })).toBe(true)
     expect(aReecrire({ levier: { titre: 'Écouter', conseil: 'Écoute, pas parle.' } })).toBe(true)
+  })
+
+  it('asks for one when a sentence talks about itself', () => {
+    expect(aReecrire({ bilan: 'Je note que tu as tenu ta position.' })).toBe(true)
   })
 
   it('does not ask for one because of a quote', () => {

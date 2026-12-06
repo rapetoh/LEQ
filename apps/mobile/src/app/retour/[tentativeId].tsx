@@ -213,9 +213,8 @@ function ContenuRetour({ retour }: { retour: DonneesRetour }) {
     // The first take answers no défi: nothing waits for a grid.
     titre = t('prise.surtitre')
   } else {
+    // No verdict on this défi: the title and the feedback below say everything there is.
     titre = etape.defi.titre
-    // « voici tes mesures » announced the tiles when they were all there was.
-    corps = t(redaction ? 'retour.grilleAttend' : 'defi.resultat.grilleAttend')
   }
 
   const actions: { libelle: string; cible: Destination; variante?: 'secondaire' | 'texte' }[] = []
@@ -269,7 +268,9 @@ function ContenuRetour({ retour }: { retour: DonneesRetour }) {
     }
   }
 
-  const remarques = evaluation?.hors_grille ?? []
+  // The judge's remarks read the same take from the text alone. Under a written feedback they
+  // repeat it in other words, or disagree with it, in the same card: the written feedback wins.
+  const remarques = redaction ? [] : (evaluation?.hors_grille ?? [])
   // The grid's own lists, once a grid is published. The written feedback says the same things
   // with the person's words, so a list shows only where the feedback has nothing of its kind.
   const axes = redaction?.levier ? [] : (evaluation?.axes_travail ?? [])

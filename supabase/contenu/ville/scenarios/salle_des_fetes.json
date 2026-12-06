@@ -24,7 +24,7 @@
       "etapes": [
         {
           "mecanique": "raconter",
-          "consigne": "Raconte le souvenir et dis sa qualité. Marque une pause, puis fais ton vœu, verre levé.",
+          "consigne": "Raconte le souvenir, dis sa qualité, puis fais ton vœu, verre levé.",
           "cartes": [
             { "genre": "Un souvenir avec Yasmine", "options": ["Votre rencontre en amphi, le premier jour", "Le road trip où la voiture est tombée en panne", "Son premier appartement, sans un meuble", "La nuit blanche à réviser avant un partiel", "Le karaoké de ses vingt ans"] },
             { "genre": "Sa qualité", "options": ["Sa franchise", "Sa générosité", "Son courage", "Sa fidélité", "Son rire"] },
@@ -62,7 +62,7 @@
       "etapes": [
         {
           "mecanique": "raconter",
-          "consigne": "Raconte le souvenir et dis ce qu'il vous laisse. Marque une pause, puis fais ton vœu, verre levé.",
+          "consigne": "Raconte le souvenir, dis ce qu'il vous laisse, puis fais ton vœu, verre levé.",
           "cartes": [
             { "genre": "Un souvenir avec Alain", "options": ["Ton premier jour, quand il t'a tout montré", "La grande panne de la veille de Noël", "Son café de 7 h, toujours trop fort", "Le jour où il a pris ta défense", "Ses histoires de pêche du lundi matin"] },
             { "genre": "Ce qu'il vous laisse", "options": ["Sa patience", "Son calme dans les coups durs", "Son carnet de réglages", "Son humour", "Son exigence"] },
@@ -100,7 +100,7 @@
       "etapes": [
         {
           "mecanique": "raconter",
-          "consigne": "Raconte le souvenir et dis ce qu'il t'a appris. Marque une pause, puis fais ton vœu, verre levé.",
+          "consigne": "Raconte le souvenir, dis ce qu'il t'a appris, puis fais ton vœu, verre levé.",
           "cartes": [
             { "genre": "Un souvenir avec lui", "options": ["Les parties de dominos du dimanche", "Le jour où il t'a appris à faire du vélo", "Ses histoires de la Martinique", "Le jardin que vous avez planté ensemble", "Ses chansons pendant les trajets en voiture"] },
             { "genre": "Ce qu'il t'a appris", "options": ["À ne jamais arriver les mains vides", "À finir ce que tu commences", "À rire de toi-même", "À écouter avant de répondre", "À dire merci"] },
@@ -139,7 +139,7 @@
       "etapes": [
         {
           "mecanique": "raconter",
-          "consigne": "Raconte le moment et salue la personne. Marque une pause, puis fais ton vœu, verre levé.",
+          "consigne": "Raconte le moment, salue la personne, puis fais ton vœu, verre levé.",
           "cartes": [
             { "genre": "Un moment de la saison", "options": ["Le premier match, perdu 3 sets à 0", "Les entraînements dans un gymnase glacé", "La balle de match de la finale, à 24 partout", "Le match gagné sans votre passeuse, blessée", "Le trajet de nuit pour un match à l'extérieur"] },
             { "genre": "Une personne à saluer", "options": ["Bakary et son carnet", "La plus jeune de l'équipe, 19 ans", "Le doyen, 58 ans", "Celle qui n'a manqué aucun entraînement", "Le remplaçant qui a marqué le dernier point"] },
@@ -177,7 +177,7 @@
       "etapes": [
         {
           "mecanique": "raconter",
-          "consigne": "Raconte le souvenir et dis ce qu'il lui a fallu. Marque une pause, puis fais ton vœu, verre levé.",
+          "consigne": "Raconte le souvenir, dis ce qu'il lui a fallu, puis fais ton vœu, verre levé.",
           "cartes": [
             { "genre": "Un souvenir avec Clément", "options": ["Ses premières baguettes, toutes ratées", "Le soir où il t'a annoncé sa démission", "Ses réveils à 4 h pour s'entraîner", "Le gâteau qu'il a fait pour ton anniversaire", "Ses soirées à réviser le CAP"] },
             { "genre": "Ce qu'il lui a fallu", "options": ["Du courage", "De la patience", "De l'humilité", "De l'obstination", "Le soutien de ses proches"] },
@@ -196,7 +196,7 @@
     "titre": "Le mariage de Chloé et Awa",
     "contenu": {
       "version": 1,
-      "accroche": "Chloé épouse Awa, et tu es son témoin. Deux minutes, verre en main.",
+      "accroche": "Chloé épouse Awa, et tu es son témoin. À toi de parler, verre en main.",
       "situation": "Tu connais Chloé depuis la seconde. Aujourd'hui, elle épouse Awa, et c'est toi, son témoin, qui fais le discours. Le dessert est servi, quelqu'un baisse la musique, et la salle se tourne vers toi.",
       "decor": {
         "cle": "salle_des_fetes",
@@ -218,7 +218,7 @@
       "etapes": [
         {
           "mecanique": "raconter",
-          "consigne": "Raconte leur rencontre et ton anecdote sur Chloé. Marque une pause avant ton vœu.",
+          "consigne": "Raconte leur rencontre et ton anecdote sur Chloé, puis fais ton vœu.",
           "cartes": [
             { "genre": "Leur rencontre", "options": ["Dans un cours de salsa où aucune ne savait danser", "Pendant une panne de RER, sur le quai", "À l'anniversaire d'un ami commun", "Sur une application, après deux rendez-vous annulés", "Dans un refuge de montagne, un soir d'orage"] },
             { "genre": "Une anecdote sur Chloé", "options": ["Le soir où elle t'a appelé·e pour te dire « c'est elle »", "Sa première rencontre avec la famille d'Awa", "Sa demande en mariage, qui a mal tourné", "Le jour où elle a perdu son passeport", "Sa liste de questions avant le premier rendez-vous"] },
@@ -259,7 +259,7 @@
       "etapes": [
         {
           "mecanique": "raconter",
-          "consigne": "Raconte leur rencontre, un souvenir de Lucas et ce que Manon a changé, puis ton vœu après une pause.",
+          "consigne": "Raconte leur rencontre, un souvenir de Lucas et ce que Manon a changé, puis fais ton vœu.",
           "cartes": [
             { "genre": "Leur rencontre", "options": ["Au travail, le jour de l'arrivée de Manon", "Au mariage d'une cousine", "Dans une colocation à Lyon", "Au club d'escalade", "Dans un TGV, assis à la mauvaise place"] },
             { "genre": "Un souvenir d'enfance avec Lucas", "options": ["La cabane construite au fond du jardin", "Le jour où il a vendu ton vélo", "Ses imitations des profs à table", "Sa peur des chiens", "Le Noël où il a ouvert tous les cadeaux"] },
@@ -300,7 +300,7 @@
       "etapes": [
         {
           "mecanique": "raconter",
-          "consigne": "Raconte leur rencontre et ton anecdote sur Kenji. Marque une pause avant ton vœu.",
+          "consigne": "Raconte leur rencontre et ton anecdote sur Kenji, puis fais ton vœu.",
           "cartes": [
             { "genre": "Leur rencontre", "options": ["À une fête où Kenji ne voulait pas aller", "Dans une librairie, devant le même livre", "En aidant un ami à déménager", "Sur la ligne d'arrivée d'une course de dix kilomètres", "Au mariage de quelqu'un d'autre"] },
             { "genre": "Une anecdote sur Kenji", "options": ["Ses tableaux pour tout organiser", "Le dîner qu'il a cuisiné pour vingt personnes", "Sa passion pour les vieux trains", "Votre premier jour au travail, ensemble", "Sa demande en mariage, préparée pendant un an"] },
@@ -340,7 +340,7 @@
       "etapes": [
         {
           "mecanique": "raconter",
-          "consigne": "Raconte ton souvenir de Monique et ce que Gérard a changé. Marque une pause avant ton vœu.",
+          "consigne": "Raconte ton souvenir de Monique et ce que Gérard a changé, puis fais ton vœu.",
           "cartes": [
             { "genre": "Un souvenir avec Monique", "options": ["Les étés chez elle quand tu étais petit·e", "Son permis moto, passé à 60 ans", "Ses gâteaux du mercredi", "La lettre qu'elle t'a écrite pour tes 18 ans", "Le jour où elle t'a présenté Gérard"] },
             { "genre": "Ce que Gérard a changé", "options": ["Elle chante de nouveau en cuisinant", "Elle est repartie en voyage", "Elle marche 15 km le dimanche", "Elle rit au téléphone", "Elle fait des projets pour dans dix ans"] },

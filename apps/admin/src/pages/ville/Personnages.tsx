@@ -257,7 +257,6 @@ function FormulairePersonnage({
         <ChampTexte
           id={`${id}-caractere`}
           libelle={c.caractere}
-          aide={c.caractereAide}
           valeur={saisie.caractere}
           lignes={4}
           erreur={erreur('caractere')}

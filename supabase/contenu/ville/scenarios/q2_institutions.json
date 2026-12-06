@@ -37,7 +37,7 @@
       "etapes": [
         {
           "mecanique": "reflexe",
-          "consigne": "Rétor attaque à chaque phrase. Choisis ta réplique avant la fin du temps.",
+          "consigne": "Rétor attaque à chaque phrase. Choisis vite ta réplique.",
           "secondes": 7,
           "minimum": 5,
           "cartes": [
@@ -63,7 +63,7 @@
               "situation": "Rétor : « Ces freins étaient dangereux. Mon client lui a peut-être sauvé la vie. »",
               "bonne": "Alors il devait l'appeler avant de les réparer. Il ne l'a pas fait.",
               "mauvaise": "Rien ne prouve que ces freins étaient dangereux.",
-              "pourquoi": "Concède ce qui ne te coûte rien, puis reviens à la faute : personne n'a demandé l'accord de Mme Lefèvre."
+              "pourquoi": "Concède ce qui ne te coûte rien, puis reviens à la faute : personne n'a obtenu l'accord de Mme Lefèvre."
             },
             {
               "situation": "Rétor te coupe la parole au milieu d'une phrase.",
@@ -128,7 +128,7 @@
       "etapes": [
         {
           "mecanique": "reflexe",
-          "consigne": "Rétor compte sur ton trac. Choisis ta réplique avant la fin du temps.",
+          "consigne": "Rétor compte sur ton trac. Choisis vite ta réplique.",
           "secondes": 7,
           "minimum": 5,
           "cartes": [
@@ -233,7 +233,7 @@
               "situation": "Rétor : « La cycliste n'avait pas de lumière, n'est-ce pas ? »",
               "bonne": "Je n'ai pas regardé son vélo. Je regardais le feu.",
               "mauvaise": "Je ne crois pas qu'elle en avait une.",
-              "pourquoi": "Ce que tu n'as pas vu, dis-le. Une supposition devient une déclaration contre elle."
+              "pourquoi": "Si tu ne l'as pas vu, dis-le. Une supposition devient une déclaration contre elle."
             },
             {
               "situation": "Le président : « Parlez plus fort, le tribunal ne vous entend pas. »",
@@ -314,7 +314,7 @@
       "etapes": [
         {
           "mecanique": "reflexe",
-          "consigne": "Tiens l'audience. Choisis ta réaction avant la fin du temps.",
+          "consigne": "Tiens l'audience. Choisis vite ta réaction.",
           "secondes": 7,
           "minimum": 5,
           "cartes": [
@@ -409,7 +409,7 @@
       "etapes": [
         {
           "mecanique": "reflexe",
-          "consigne": "Défends M. Rocha sous le feu de Rétor. Choisis ta réplique avant la fin du temps.",
+          "consigne": "Défends M. Rocha sous le feu de Rétor. Choisis vite ta réplique.",
           "secondes": 7,
           "minimum": 5,
           "cartes": [
@@ -548,7 +548,7 @@
                   {
                     "texte": "T'interrompre et laisser le président lui donner la parole.",
                     "juste": true,
-                    "explication": "Un juré pose ses questions en demandant la parole au président. La sienne te dira ce qui le fait encore hésiter."
+                    "explication": "Un juré pose ses questions en demandant la parole au président. Sa question te dira ce qui le fait encore hésiter."
                   },
                   {
                     "texte": "Finir tes questions d'abord, il attendra.",
@@ -775,7 +775,7 @@
                     "explication": "Les jurés ont vu une femme de bonne foi. Une erreur sincère, ils peuvent l'admettre. Un mensonge, ils le refusent."
                   },
                   {
-                    "texte": "Insister : ses deux dépositions se contredisent.",
+                    "texte": "Insister : ses dépositions se contredisent.",
                     "juste": false,
                     "explication": "Le fait est juste, mais les jurés sont déjà braqués. Change d'abord le mot qui les a fâchés."
                   },
@@ -842,7 +842,7 @@
                   {
                     "texte": "Répéter que c'est impossible.",
                     "juste": false,
-                    "explication": "Une affirmation répétée reste une affirmation. Le doute demande un fait."
+                    "explication": "Répéter ne prouve rien. Le doute demande un fait."
                   }
                 ]
               },
@@ -1606,7 +1606,7 @@
       "etapes": [
         {
           "mecanique": "couper",
-          "consigne": "Touche les morceaux qui ne servent à rien, puis valide.",
+          "consigne": "Ramène ton discours à trois minutes.",
           "max_erreurs": 2,
           "passages": [
             {
@@ -1656,7 +1656,7 @@
                   "pourquoi": "Ta promesse de 19 h 30 s'annule quand tu ajoutes « on verra »."
                 }
               ],
-              "explication": "Les phrases qui annoncent, hésitent ou résument n'apportent rien. Et une promesse suivie de « on verra » n'en est plus une."
+              "explication": "Les phrases qui annoncent, hésitent ou résument n'apportent rien."
             },
             {
               "segments": [
@@ -1758,7 +1758,7 @@
       "etapes": [
         {
           "mecanique": "couper",
-          "consigne": "Touche ce qui affaiblit ta demande, puis valide.",
+          "consigne": "Retire ce qui affaiblit ta demande.",
           "max_erreurs": 2,
           "passages": [
             {
@@ -1879,7 +1879,7 @@
       "etapes": [
         {
           "mecanique": "couper",
-          "consigne": "Touche ce qui pourrait se retourner contre toi dans le journal, puis valide.",
+          "consigne": "Retire ce qui pourrait se retourner contre toi dans le journal.",
           "max_erreurs": 2,
           "passages": [
             {
@@ -1925,7 +1925,7 @@
                   "superflu": false
                 }
               ],
-              "explication": "« Je vais être honnête » laisse croire que tu ne l'étais pas avant. Face à la presse, chaque phrase de trop peut faire le titre."
+              "explication": "Face à la presse, chaque phrase de trop peut faire le titre."
             },
             {
               "segments": [
@@ -2010,7 +2010,7 @@
       "etapes": [
         {
           "mecanique": "couper",
-          "consigne": "Touche ce que les riverains n'ont pas besoin d'entendre, puis valide.",
+          "consigne": "Retire ce que les riverains n'ont pas besoin d'entendre.",
           "max_erreurs": 2,
           "passages": [
             {
@@ -2092,7 +2092,7 @@
                   "pourquoi": "« Un peu » rabaisse une réponse complète : le parking, les soirs, les ambulances."
                 }
               ],
-              "explication": "Résumer ce que tu viens de dire deux phrases plus tôt, c'est le dire deux fois. La réponse tient dans les trois phrases utiles."
+              "explication": "La réponse tient dans les trois phrases utiles."
             }
           ]
         }
@@ -2145,7 +2145,7 @@
       "etapes": [
         {
           "mecanique": "couper",
-          "consigne": "Touche ce qui allonge tes vœux sans rien dire, puis valide.",
+          "consigne": "Retire ce qui allonge tes vœux sans rien dire.",
           "max_erreurs": 2,
           "passages": [
             {
@@ -2191,7 +2191,7 @@
                   "pourquoi": "« Elle rouvrira avant l'été » était une promesse. « On fera au mieux » la reprend."
                 }
               ],
-              "explication": "Un merci précis touche. Un merci à ceux qui ont aidé « de près ou de loin » ne touche personne : garde ceux qui nomment."
+              "explication": "Garde les mercis qui nomment quelqu'un."
             },
             {
               "segments": [
@@ -2210,7 +2210,7 @@
                   "pourquoi": "La salle a entendu. Un temps de silence après « quatre médecins » marque plus que la redite."
                 },
                 {
-                  "texte": "Depuis le départ du docteur Morin, il n'en reste qu'un.",
+                  "texte": "Depuis le départ du docteur Bertrand, il n'en reste qu'un.",
                   "superflu": false
                 },
                 {
@@ -2227,7 +2227,7 @@
                   "pourquoi": "Tes vœux étaient la bonne dernière phrase. « Je crois que j'ai fini » les recouvre."
                 }
               ],
-              "explication": "Annoncer qu'on sera bref, puis qu'on a fini, encadre le discours de mots vides. Laisse les vœux être ta dernière phrase."
+              "explication": "Annoncer qu'on sera bref, puis qu'on a fini, encadre le discours de mots vides."
             }
           ]
         }
@@ -3707,7 +3707,7 @@
               "explication": "Comment on se sert du service fait partie de la solution."
             },
             {
-              "texte": "Un camion qui dort dehors 200 nuits par an, c'est 5 000 € par an pour nous.",
+              "texte": "Un camion sur la route 200 nuits par an, c'est 5 000 € par an pour nous.",
               "categorie": "marche",
               "explication": "Ce que rapporte un client sur un an aide à mesurer le marché."
             },
@@ -3776,7 +3776,7 @@
             {
               "texte": "À Saint-Aubry, le cinéma le plus proche est à quarante minutes de route.",
               "categorie": "probleme",
-              "explication": "La distance que vivent les habitants, c'est le problème."
+              "explication": "Quarante minutes de route pour voir un film, c'est le problème."
             },
             {
               "texte": "Les communes paient 400 € la séance, et les spectateurs 5 € la place.",
@@ -3916,12 +3916,12 @@
                   {
                     "texte": "Ajouter que ce chiffre est prudent.",
                     "juste": false,
-                    "explication": "Dire qu'un chiffre est prudent ne le prouve pas. Mme Diallo attend d'où il vient."
+                    "explication": "Dire qu'un chiffre est prudent ne le prouve pas. Mme Diallo veut savoir d'où il vient."
                   },
                   {
                     "texte": "Passer vite, tu y reviendras aux questions.",
                     "juste": false,
-                    "explication": "Un doute laissé pendant le pitch colore tout le reste. Réponds-y tant que tu as la parole."
+                    "explication": "Un doute laissé en suspens pèse sur tout le reste du pitch. Réponds-y tant que tu as la parole."
                   }
                 ]
               },
@@ -4233,7 +4233,7 @@
                   "geste": "aucun"
                 }
               ],
-              "question": "Mme Diallo t'a demandé ta marge, et tu as parlé de la planète. Qui s'agace ?",
+              "question": "On t'a demandé ta marge, et tu as parlé de la planète. Qui s'agace ?",
               "cibles": [
                 "investisseur1"
               ],
@@ -4243,7 +4243,7 @@
                   {
                     "texte": "Revenir à sa question : 380 € de marge par cuve posée.",
                     "juste": true,
-                    "explication": "Une question esquivée revient toujours, et plus fâchée. Le chiffre la règle en une phrase."
+                    "explication": "Elle reposera sa question, plus agacée. Le chiffre la règle en une phrase."
                   },
                   {
                     "texte": "Dire que la marge viendra avec le volume.",
@@ -4716,7 +4716,7 @@
                 "question": "Que fais-tu ?",
                 "options": [
                   {
-                    "texte": "Citer la preuve : les trois régions ont recommandé dans l'année.",
+                    "texte": "Citer la preuve : les trois régions ont commandé à nouveau dans l'année.",
                     "juste": true,
                     "explication": "« Ils adorent » est un avis. Une deuxième commande dans l'année est un fait."
                   },

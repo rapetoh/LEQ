@@ -44,7 +44,7 @@
         {
           "mecanique": "tenir",
           "consigne": "Fais s'arrêter les passants : dis ce qu'on trouve dans tes cartons, et à quel prix.",
-          "sujet": "Des livres à 1 € : romans, polars, livres de cuisine",
+          "sujet": "Des livres dès 1 € : romans, polars, livres de cuisine",
           "duree_s": 30,
           "objectif": 0.5,
           "mots_imposes": ["polar", "vacances"],
@@ -472,7 +472,7 @@
               "question": "Un collectionneur retourne une tasse pour lire la marque dessous.",
               "options": [
                 { "texte": "« Porcelaine de Limoges, le tampon date des années 30. »", "juste": true, "explication": "Il cherche l'origine et l'époque : tu lui donnes les deux." },
-                { "texte": "« Elle est jolie, non ? »", "juste": false, "explication": "Un collectionneur décide sur des faits, et un avis ne lui apprend rien." },
+                { "texte": "« Elle est jolie, non ? »", "juste": false, "explication": "Un collectionneur veut des faits : un avis ne lui apprend rien." },
                 { "texte": "« Je vous fais les six tasses pour 20 €. »", "juste": false, "explication": "Il examine une pièce, et un prix de lot ne répond pas à ce qu'il cherche." }
               ]
             },

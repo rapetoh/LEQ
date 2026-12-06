@@ -24,7 +24,7 @@ export async function demanderAssistant<S extends z.ZodType>(
 ): Promise<z.output<S>> {
   const { data } = await supabase.auth.getSession()
   const jeton = data.session?.access_token
-  if (!jeton) throw new Error('Session expirée.')
+  if (!jeton) throw new Error('No session.')
   const corps = new FormData()
   if (entree.audio) corps.append('audio', entree.audio, 'dictee')
   if (entree.texte.trim() !== '') corps.append('texte', entree.texte.trim())

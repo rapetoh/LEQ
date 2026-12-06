@@ -95,7 +95,7 @@ export function EcranAnalyse({ id, suite }: { id: string | null; suite: 'profil'
   }
 
   let titre = t('analyse.enCours')
-  let corps: string | null = t('analyse.effacement')
+  let corps: string | null = null
   let echec: 'telephone' | 'serveur' | null = null
   let etape = 0
   if (suivi.phase === 'telephone') {

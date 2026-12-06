@@ -33,7 +33,7 @@ const PROPRE = {
   ...REPONSE_MODELE,
   a_reprendre: [
     {
-      titre: "Tu t'es arrêtée au milieu de ton idée",
+      titre: 'Tu as coupé ton idée en plein milieu',
       citation: "c'est, euh, c'est le moment où",
       t: 13,
       explication:

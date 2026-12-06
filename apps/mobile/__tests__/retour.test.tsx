@@ -109,7 +109,7 @@ const MESURES = {
 
 const REDACTION: RetourEcrit = {
   version: 1,
-  bilan: "Tu as dit qui tu es dès la première seconde, puis tu t'es relancée avec deux béquilles.",
+  bilan: "Tu as dit qui tu es dès la première seconde, puis tu as relancé ton idée avec deux béquilles.",
   forces: [
     {
       titre: 'Tu as tout posé dès la première phrase',
@@ -200,9 +200,8 @@ describe('le retour écrit', () => {
     for (const texte of textes) expect(ecran.getByText(texte)).toBeTruthy()
     expect(ecran.getByText('0:01')).toBeTruthy()
     expect(ecran.getByText('0:04')).toBeTruthy()
-    // The tiles follow the feedback; « voici tes mesures » no longer announces them.
-    expect(ecran.getByText(t('retour.grilleAttend'))).toBeTruthy()
-    expect(ecran.queryByText(t('defi.resultat.grilleAttend'))).toBeNull()
+    // Without a verdict the card says nothing about a grid the person has never heard of.
+    expect(ecran.queryByText(/grille/i)).toBeNull()
   })
 
   it('ouvre ce que la personne a dit sur le moment touché', async () => {
@@ -224,7 +223,7 @@ describe('le retour écrit', () => {
     expect(ecran.queryByText(t('retour.aReprendre'))).toBeNull()
     expect(ecran.queryByText(t('retour.prochainePrise'))).toBeNull()
     expect(ecran.queryByText('Ton débit')).toBeNull()
-    expect(ecran.getByText(t('defi.resultat.grilleAttend'))).toBeTruthy()
+    expect(ecran.queryByText(/grille/i)).toBeNull()
     expect(ecran.getByText(t('retour.dit'))).toBeTruthy()
   })
 
@@ -236,7 +235,7 @@ describe('le retour écrit', () => {
   it('ne parle pas de défi sur la prise de départ', async () => {
     const ecran = await rendre({ ...donnees(), type: 'diagnostic', etape: null })
     expect(ecran.getByText(t('prise.surtitre'))).toBeTruthy()
-    expect(ecran.queryByText(t('retour.grilleAttend'))).toBeNull()
+    expect(ecran.queryByText(/grille/i)).toBeNull()
     expect(ecran.queryByText('Ton débit')).toBeNull()
     expect(ecran.getByText(t('defi.resultat.carte'))).toBeTruthy()
   })

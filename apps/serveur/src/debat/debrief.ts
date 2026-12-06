@@ -6,7 +6,12 @@
 // writes goes through the shapes docs/STRINGS.md bans; the quotes are exempt, being the
 // person's own words or Rétor's.
 import type { Debrief, MomentDebrief, TourDebrief } from './fournisseurs.js'
-import { contientFormuleInterdite, redresserApostrophes } from '../openai/client.js'
+import {
+  contientFormuleInterdite,
+  contientVocabulaireInterne,
+  redresserApostrophes,
+  typographier,
+} from '../openai/client.js'
 
 /** Below this many turns of the person, there is not enough said to name a winner. */
 export const TOURS_MIN_VERDICT = 2
@@ -79,8 +84,14 @@ function texte(valeur: unknown): string {
   return typeof valeur === 'string' ? redresserApostrophes(valeur.trim()) : ''
 }
 
+/** A sentence the model wrote, set in the app's typography: no dash, no « ! », French spaces. */
+function phrase(valeur: unknown): string {
+  return typographier(texte(valeur))
+}
+
+/** Free of the shapes docs/STRINGS.md bans, of our own vocabulary and of « Je ». */
 function propre(valeur: string): boolean {
-  return valeur !== '' && !contientFormuleInterdite(valeur)
+  return valeur !== '' && !contientFormuleInterdite(valeur) && !contientVocabulaireInterne(valeur)
 }
 
 /** Every sentence of the answer the model wrote itself, quotes left out. */
@@ -93,9 +104,14 @@ function phrasesEcrites(brut: DebriefBrut): string[] {
   return phrases.filter((phrase) => phrase !== '')
 }
 
-/** True when one of the model's own sentences carries a shape that must be rewritten. */
+/**
+ * True when one of the model's own sentences, as written, carries a shape that must be rewritten
+ * or a word of ours. A dash counts here: it is often where a contrastive pair hides.
+ */
 export function aReecrire(brut: DebriefBrut): boolean {
-  return phrasesEcrites(brut).some(contientFormuleInterdite)
+  return phrasesEcrites(brut).some(
+    (p) => contientFormuleInterdite(p) || contientVocabulaireInterne(p),
+  )
 }
 
 /**
@@ -109,8 +125,9 @@ export function assemblerDebrief(brut: DebriefBrut, tours: readonly TourDebrief[
   for (const moment of brut.moments ?? []) {
     if (moments.length >= MOMENTS_MAX) break
     const genre = typeof moment.genre === 'string' && GENRES.has(moment.genre) ? moment.genre : null
-    const titre = texte(moment.titre)
-    const explication = texte(moment.explication)
+    const titre = phrase(moment.titre)
+    const explication = phrase(moment.explication)
+    // The quote stays as it was said: only its apostrophes are straightened.
     const citation = nettoyerCitation(texte(moment.citation))
     if (genre === null || !propre(titre) || !propre(explication) || citation === '') continue
     const tourPropose = typeof moment.tour === 'number' ? moment.tour : null
@@ -123,7 +140,7 @@ export function assemblerDebrief(brut: DebriefBrut, tours: readonly TourDebrief[
     (tour) => tour.locuteur === 'utilisateur' && tour.texte.trim() !== '',
   ).length
   const vainqueur = brut.verdict?.vainqueur
-  const raison = texte(brut.verdict?.raison)
+  const raison = phrase(brut.verdict?.raison)
   const verdict =
     toursPersonne >= TOURS_MIN_VERDICT &&
     typeof vainqueur === 'string' &&
@@ -132,13 +149,14 @@ export function assemblerDebrief(brut: DebriefBrut, tours: readonly TourDebrief[
       ? { vainqueur: vainqueur as NonNullable<Debrief['verdict']>['vainqueur'], raison }
       : null
 
-  const titreLevier = texte(brut.levier?.titre)
-  const conseil = texte(brut.levier?.conseil)
+  const titreLevier = phrase(brut.levier?.titre)
+  const conseil = phrase(brut.levier?.conseil)
   // The thing to work on is what the person keeps from the note. It ships even when its
-  // rewrite failed, as before: a missing levier costs more than an imperfect one.
+  // rewrite failed, as before: a missing levier costs more than an imperfect one. The
+  // typography has already taken out a dash or an exclamation mark the rewrite left.
   const levier = titreLevier !== '' && conseil !== '' ? { titre: titreLevier, conseil } : null
 
-  const bilan = texte(brut.bilan)
+  const bilan = phrase(brut.bilan)
   return {
     bilan: propre(bilan) ? bilan : '',
     verdict,

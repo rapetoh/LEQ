@@ -28,7 +28,7 @@
                 { "cle": "contact", "description": "Cite une expérience concrète de contact avec le public : job d'été, caisse, accueil, association." }
               ],
               "duree_max_s": 60,
-              "conseil": "Dis qui tu es en trois étapes, et finis sur ce qui te mène à ce stage."
+              "conseil": "Résume ton parcours, cite une expérience face au public, puis dis ce qui te mène à ce stage."
             },
             {
               "texte": "Un client arrive furieux : on lui a prélevé des frais qu'il ne comprend pas. Que faites-vous ?",
@@ -552,7 +552,7 @@
             { "cle": "planning", "titre": "Trois lundis réservés", "fait": "Les trois magasins seront équipés les trois prochains lundis, leur jour de fermeture.", "poids": "decisive", "explication": "Une date par magasin, un jour sans clients : la nouvelle échéance est concrète." },
             { "cle": "neuf", "titre": "Neuf magasins sans panne", "fait": "Les neuf magasins équipés n'ont eu aucune panne de caisse depuis l'installation.", "poids": "utile", "explication": "Ce qui est fait marche : les trois suivants se feront de la même façon." },
             { "cle": "budget", "titre": "Budget tenu", "fait": "Le projet reste dans son budget de 180 000 €, sans dépense en plus.", "poids": "utile", "explication": "Le retard ne coûte rien de plus : c'est la question que Karim pose juste après celle du délai." },
-            { "cle": "heures", "titre": "L'équipe mobilisée", "fait": "L'équipe a fait beaucoup d'heures en plus pour limiter le retard.", "poids": "faible", "explication": "Ça compte pour l'équipe. Ça ne dit pas quand le projet sera fini." },
+            { "cle": "heures", "titre": "L'équipe mobilisée", "fait": "L'équipe a fait beaucoup d'heures en plus pour limiter le retard.", "poids": "faible", "explication": "Ça ne dit pas quand le projet sera fini." },
             { "cle": "retard", "titre": "Trois semaines de retard", "fait": "Le projet devait être terminé il y a trois semaines.", "poids": "adverse", "explication": "Le retard est réel. Ce que Karim veut savoir, c'est quand il s'arrête." }
           ],
           "objection": {
@@ -642,17 +642,17 @@
       "etapes": [
         {
           "mecanique": "choisir",
-          "consigne": "Prends les deux faits qui décideront Karim.",
+          "consigne": "Prépare ta demande avant de voir Karim.",
           "manches": [
             {
-              "question": "Ta demande tient en deux faits. Lesquels ?",
+              "question": "Quels faits décideront Karim ?",
               "nombre": 2,
               "options": [
                 { "texte": "Le stand de l'an dernier a rapporté quatre contrats, 62 000 €.", "juste": true, "explication": "Le salon a rapporté quatre fois ce qu'il a coûté : c'est ce qui décide un budget." },
                 { "texte": "Arrêter le catalogue papier libère 6 000 €.", "juste": true, "explication": "Tu dis où trouver une partie de l'argent avant qu'on te pose la question." },
                 { "texte": "C'est le salon le plus connu du métier.", "juste": false, "explication": "Sa réputation ne dit pas ce que le stand rapportera." },
-                { "texte": "L'équipe commerciale attend ce salon toute l'année.", "juste": false, "explication": "L'envie de l'équipe compte, et Karim décide sur ce que le salon rapporte." },
-                { "texte": "Les boulangers adorent goûter le pain cuit sur le stand.", "juste": false, "explication": "C'est un bon souvenir de salon, et ça ne chiffre rien." }
+                { "texte": "L'équipe commerciale attend ce salon toute l'année.", "juste": false, "explication": "Karim, lui, veut savoir ce que le salon rapporte." },
+                { "texte": "Les boulangers adorent goûter le pain cuit sur le stand.", "juste": false, "explication": "Ça ne dit rien de ce que le stand rapporte." }
               ]
             }
           ],
@@ -813,7 +813,7 @@
             { "cle": "economies", "titre": "11 000 € économisés", "fait": "Tu as renégocié l'aluminium avec le principal fournisseur : 11 000 € d'économies par an.", "poids": "decisive", "explication": "La mission rapporte déjà : 11 000 € par an, bien plus que l'augmentation que tu demandes." },
             { "cle": "fiche", "titre": "La fiche de poste", "fait": "Ta fiche de poste date de 2022 et ne parle pas des achats.", "poids": "utile", "explication": "La fiche n'a pas suivi ton poste réel : c'est le moment de mettre les deux à jour." },
             { "cle": "derniere", "titre": "Trois ans sans hausse", "fait": "Ta dernière augmentation date d'il y a trois ans.", "poids": "utile", "explication": "Trois ans au même salaire, avec un poste qui grandit : le décalage est net." },
-            { "cle": "loyer", "titre": "Ton loyer a augmenté", "fait": "Ton loyer a pris 60 € par mois en septembre.", "poids": "faible", "explication": "Ton loyer est réel. Karim, lui, paie un travail : c'est du tien qu'il faut parler." },
+            { "cle": "loyer", "titre": "Ton loyer a augmenté", "fait": "Ton loyer a pris 60 € par mois en septembre.", "poids": "faible", "explication": "Karim paie un travail : parle du tien." },
             { "cle": "journee", "titre": "Une journée par semaine", "fait": "Les achats te prennent environ une journée par semaine.", "poids": "adverse", "explication": "Une journée par semaine, c'est un cinquième de ton temps sur une mission qui engage 380 000 €." }
           ],
           "objection": {
@@ -859,7 +859,7 @@
             { "cle": "perimetre", "titre": "Ce que tu fais déjà", "fait": "Tu maintiens seul·e l'espace adhérents et tu formes le développeur arrivé en mars.", "poids": "decisive", "explication": "Tu fais déjà le travail d'un profil confirmé : la fourchette te concerne." },
             { "cle": "etude", "titre": "L'étude de salaires", "fait": "L'étude annuelle d'un cabinet de recrutement place ton profil à 44 000 € à Lille.", "poids": "utile", "explication": "Une deuxième source confirme les annonces." },
             { "cle": "recruteurs", "titre": "Deux recruteurs", "fait": "Deux cabinets de recrutement t'ont contacté·e ce mois-ci.", "poids": "utile", "explication": "Karim comprend ce que coûterait ton départ, sans que tu aies à menacer." },
-            { "cle": "voiture", "titre": "La voiture à changer", "fait": "Ta voiture est à bout, et le crédit de la prochaine va peser.", "poids": "faible", "explication": "Ta dépense est réelle et privée. Karim décide sur ton travail et sur le marché." },
+            { "cle": "voiture", "titre": "La voiture à changer", "fait": "Ta voiture est à bout, et le crédit de la prochaine va peser.", "poids": "faible", "explication": "C'est une dépense privée. Karim regarde ton travail et le marché." },
             { "cle": "equipe", "titre": "Au-dessus de l'équipe", "fait": "Tu es déjà payé·e au-dessus de la moyenne de ton équipe.", "poids": "adverse", "explication": "La comparaison interne compte. Le marché dit ce que coûterait de te remplacer." }
           ],
           "objection": {
@@ -897,15 +897,15 @@
       "etapes": [
         {
           "mecanique": "choisir",
-          "consigne": "Prends les deux arguments qui décideront Karim.",
+          "consigne": "Prépare ta demande avant l'entretien.",
           "manches": [
             {
-              "question": "Ta demande tient en deux arguments. Lesquels ?",
+              "question": "Quels arguments décideront Karim ?",
               "nombre": 2,
               "options": [
                 { "texte": "Ta boutique a progressé de 14 % en un an.", "juste": true, "explication": "C'est ton résultat, chiffré : la base de ta demande." },
                 { "texte": "Le réseau a progressé de 3 % en moyenne.", "juste": true, "explication": "La comparaison montre que la hausse vient de ta boutique." },
-                { "texte": "La crèche de ta fille coûte 400 € par mois.", "juste": false, "explication": "Ta dépense est réelle. Karim décide sur ce que ta boutique rapporte." },
+                { "texte": "La crèche de ta fille coûte 400 € par mois.", "juste": false, "explication": "Karim regarde ce que ta boutique rapporte." },
                 { "texte": "Tu es dans l'entreprise depuis six ans.", "juste": false, "explication": "L'ancienneté pèse peu face à des résultats chiffrés." },
                 { "texte": "Une collègue d'une autre boutique a été augmentée l'an dernier.", "juste": false, "explication": "Comparer ton salaire à celui d'une collègue braque Karim et ne dit rien de toi." }
               ]
@@ -922,7 +922,7 @@
             { "cle": "progression", "titre": "+14 % en un an", "fait": "Le chiffre de ta boutique a progressé de 14 % en un an, la meilleure hausse des 22.", "poids": "decisive", "explication": "Ton résultat est mesuré, classé, et dépasse celui de tous les autres magasins." },
             { "cle": "reseau", "titre": "Le réseau à +3 %", "fait": "Sur la même année, le réseau a progressé de 3 % en moyenne.", "poids": "decisive", "explication": "L'écart avec le réseau montre que la hausse vient de ta boutique." },
             { "cle": "equipe", "titre": "Aucun départ", "fait": "Aucun vendeur n'a quitté ta boutique cette année, contre quatre l'an dernier.", "poids": "utile", "explication": "Une équipe stable coûte moins cher et vend mieux : c'est aussi ton travail." },
-            { "cle": "creche", "titre": "La crèche à payer", "fait": "La crèche de ta fille te coûte 400 € par mois depuis la rentrée.", "poids": "faible", "explication": "Ta dépense est réelle. Elle ne dit rien de ce que ta boutique rapporte." },
+            { "cle": "creche", "titre": "La crèche à payer", "fait": "La crèche de ta fille te coûte 400 € par mois depuis la rentrée.", "poids": "faible", "explication": "La crèche ne dit rien de ce que ta boutique rapporte." },
             { "cle": "enveloppe", "titre": "L'enveloppe de 2 %", "fait": "Les augmentations sont fixées à 2 % pour tout le monde cette année.", "poids": "adverse", "explication": "L'enveloppe générale vaut pour des résultats dans la moyenne. Les tiens en sortent." }
           ],
           "objection": {
@@ -967,7 +967,7 @@
             { "cle": "dcg", "titre": "Le DCG obtenu", "fait": "Tu viens d'obtenir le diplôme de comptabilité et de gestion, niveau bac+3.", "poids": "decisive", "explication": "Ta qualification a changé, officiellement." },
             { "cle": "bilans", "titre": "Douze bilans en six mois", "fait": "Depuis six mois, tu fais seul·e les bilans de douze dossiers clients.", "poids": "decisive", "explication": "Tu fais déjà le travail du poste au-dessus : le diplôme le confirme sur le papier." },
             { "cle": "grille", "titre": "Le poste au-dessus", "fait": "Au cabinet, le poste de collaborateur comptable commence à 2 300 € brut. Tu es à 2 000 €.", "poids": "utile", "explication": "L'écart avec le poste que tu occupes déjà donne le montant à demander." },
-            { "cle": "credit", "titre": "Le crédit de l'appartement", "fait": "Tu viens d'acheter un appartement et les mensualités pèsent sur ton budget.", "poids": "faible", "explication": "Ton crédit est réel. Il ne dit rien de ce que tu apportes au cabinet." },
+            { "cle": "credit", "titre": "Le crédit de l'appartement", "fait": "Tu viens d'acheter un appartement et les mensualités pèsent sur ton budget.", "poids": "faible", "explication": "Ton crédit ne dit rien de ce que tu apportes au cabinet." },
             { "cle": "formation", "titre": "La formation financée", "fait": "Le cabinet a payé la moitié de ta formation.", "poids": "adverse", "explication": "Le cabinet a investi, et il en profite déjà : douze bilans faits par toi depuis six mois." }
           ],
           "objection": {
@@ -1113,7 +1113,7 @@
       "etapes": [
         {
           "mecanique": "dialoguer",
-          "consigne": "Montre-lui le mail en cause, écoute sa version, puis convenez ensemble de ce qui change.",
+          "consigne": "Montre-lui le mail en cause, écoute sa version, puis décide avec elle de ce qui change.",
           "avec": "lefort",
           "objectif": "Obtiens que Martine change le ton de ses mails aux clients.",
           "ouverture": "Si c'est pour la pharmacie Leblanc, elle m'appelle quatre fois par semaine pour la même question. À un moment, ça suffit.",

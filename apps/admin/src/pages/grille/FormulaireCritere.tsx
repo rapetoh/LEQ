@@ -87,12 +87,7 @@ export function FormulaireCritere({
             aria-invalid={erreurs.nom ? 'true' : undefined}
           />
         </Champ>
-        <Champ
-          id={`${id}-max`}
-          libelle={g.scoreMax}
-          aide={g.scoreMaxAide}
-          erreur={erreur('score_max')}
-        >
+        <Champ id={`${id}-max`} libelle={g.scoreMax} erreur={erreur('score_max')}>
           <Nombre
             id={`${id}-max`}
             valeur={saisie.score_max}
@@ -164,7 +159,6 @@ export function FormulaireCritere({
       ) : (
         <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
           <legend className="etiquette">{g.elements}</legend>
-          <p className={styles.aide}>{g.elementsAide}</p>
           {erreur('elements') ? <p className="erreur-champ">{erreur('elements')}</p> : null}
           <div className={styles.appuis}>
             {saisie.elements.map((element, i) => (
@@ -243,7 +237,7 @@ export function FormulaireCritere({
                         <span className={styles.appuiNumero}>{j + 1}</span>
                         <input
                           className="champ"
-                          aria-label={`${g.min} ${j + 1}`}
+                          aria-label={g.minPalier(j + 1)}
                           placeholder={g.min}
                           value={bande.min}
                           aria-invalid={
@@ -260,7 +254,7 @@ export function FormulaireCritere({
                         />
                         <input
                           className="champ"
-                          aria-label={`${g.max} ${j + 1}`}
+                          aria-label={g.maxPalier(j + 1)}
                           placeholder={g.max}
                           value={bande.max}
                           aria-invalid={
@@ -279,7 +273,7 @@ export function FormulaireCritere({
                           <input
                             className="champ"
                             style={{ maxWidth: 90 }}
-                            aria-label={`${g.score} ${j + 1}`}
+                            aria-label={g.notePalier(j + 1)}
                             placeholder={g.score}
                             value={bande.score}
                             aria-invalid={

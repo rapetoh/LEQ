@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { useSession } from '../auth/sessionContext'
 import { DialogueConfirmation } from '../composants/Dialogue'
-import { Squelette } from '../composants/Etats'
+import { Echec, Squelette } from '../composants/Etats'
 import { Interrupteur } from '../composants/Interrupteur'
 import { useNotifier } from '../composants/toastContext'
 import { ordreClesDrapeaux } from '../domaine'
@@ -95,17 +95,19 @@ export function Drapeaux() {
       {requete.isPending ? (
         <Squelette lignes={4} />
       ) : requete.isError ? (
-        <div className="etat etat-erreur" role="alert">
-          <p>{fr.drapeaux.erreurChargement}</p>
-          <p className="mono">{requete.error.message}</p>
-          <button
-            type="button"
-            className="bouton bouton-secondaire"
-            onClick={() => void requete.refetch()}
-          >
-            {fr.commun.reessayer}
-          </button>
-        </div>
+        <Echec
+          titre={fr.drapeaux.erreurChargement}
+          detail={requete.error.message}
+          action={
+            <button
+              type="button"
+              className="bouton bouton-secondaire"
+              onClick={() => void requete.refetch()}
+            >
+              {fr.commun.reessayer}
+            </button>
+          }
+        />
       ) : lignes.size === 0 ? (
         <p className="etat">{fr.drapeaux.vide}</p>
       ) : (

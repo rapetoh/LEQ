@@ -21,7 +21,7 @@
       "etapes": [
         {
           "mecanique": "dire",
-          "consigne": "Annonce le changement de voie. Respire à chaque « / » et appuie sur la voie 5.",
+          "consigne": "Annonce le changement de voie, et appuie sur la voie 5.",
           "texte": "Votre attention, s'il vous plaît. / Changement de voie pour le train de 17 h 52 à destination de Bordeaux Saint-Jean. / Ce train, annoncé voie 2, arrivera voie 5. / Je répète : le train pour Bordeaux arrivera voie 5. / Pour rejoindre la voie 5, empruntez le passage souterrain, puis le premier escalier à droite. / Les personnes à mobilité réduite peuvent prendre l'ascenseur, au bout du quai. / Le départ reste prévu à 17 h 52. / Merci de votre attention.",
           "duree_cible_s": 32,
           "conseil": "Ralentis sur « voie 5 » : c'est la seule information que tout le quai doit retenir."
@@ -51,7 +51,7 @@
       "etapes": [
         {
           "mecanique": "dire",
-          "consigne": "Annonce le retard d'une voix posée. Marque une pause à chaque « / ».",
+          "consigne": "Annonce le retard d'une voix posée.",
           "texte": "Mesdames et messieurs, / le train de 7 h 15 à destination de Lille Flandres partira avec un retard estimé à quarante minutes. / Ce retard est dû à la chute d'un arbre sur la voie, pendant la tempête de cette nuit. / Nos équipes sont sur place pour dégager la voie. / Nous vous donnerons de nouvelles informations à 7 h 30. / Les voyageurs en correspondance peuvent se présenter à l'accueil, dans le hall principal. / Nous vous prions de nous excuser pour la gêne occasionnée.",
           "duree_cible_s": 34,
           "conseil": "Pose ta voix sur « quarante minutes » et sur « 7 h 30 » : ce sont les deux chiffres que le quai attend."
@@ -81,7 +81,7 @@
       "etapes": [
         {
           "mecanique": "dire",
-          "consigne": "Annonce la suppression et le car. Respire à chaque « / » et détache bien l'heure du car.",
+          "consigne": "Annonce la suppression et le car, et détache bien l'heure du car.",
           "texte": "Information aux voyageurs du train de 9 h 05 à destination de Nantes. / Ce train est supprimé, à la suite d'une panne. / Un car de remplacement partira à 9 h 25 de la gare routière. / Pour la rejoindre, prenez la sortie nord : la gare routière est juste en face. / Vos billets sont valables dans ce car. / Le trajet durera environ une heure et demie. / Pour toute question, nos agents sont à votre disposition dans le hall. / Merci de votre compréhension.",
           "duree_cible_s": 33,
           "conseil": "Donne l'heure et le lieu du car lentement : c'est ce que les voyageurs vont se répéter entre eux."
@@ -111,7 +111,7 @@
       "etapes": [
         {
           "mecanique": "dire",
-          "consigne": "Annonce les deux destinations. Respire à chaque « / », surtout avant chaque rame.",
+          "consigne": "Annonce les deux destinations, avec une vraie pause avant chaque rame.",
           "texte": "Mesdames et messieurs, votre attention, s'il vous plaît. / Le train de 14 h 10 à destination de Quimper et de Brest va entrer en gare voie 1. / Attention : ce train est composé de deux rames. / La rame de tête, voitures 1 à 8, va à Quimper. / La rame de queue, voitures 11 à 18, va à Brest. / Vérifiez le numéro de voiture inscrit sur votre billet avant de monter. / Éloignez-vous de la bordure du quai, s'il vous plaît.",
           "duree_cible_s": 33,
           "conseil": "Fais une vraie pause entre les deux rames : chaque groupe de voyageurs doit entendre sa destination."
@@ -172,7 +172,7 @@
       "etapes": [
         {
           "mecanique": "dialoguer",
-          "consigne": "Donne-lui les deux solutions clairement, puis aide-la à choisir.",
+          "consigne": "Donne-lui les deux solutions, clairement et sans te presser.",
           "avec": "q2g_camara",
           "objectif": "Aide Mme Camara à choisir une solution et dis-lui où aller.",
           "ouverture": "Supprimé. Et on fait quoi, nous ? J'ai deux enfants qui n'en peuvent plus, et personne ne sait rien.",
@@ -206,7 +206,7 @@
           "mecanique": "dialoguer",
           "consigne": "Dis-lui ce qui est possible et ce qui ne l'est pas, sans le sermonner.",
           "avec": "q2g_theo",
-          "objectif": "Aide Théo à partir ce soir sans lui promettre ce que tu ne peux pas.",
+          "objectif": "Aide Théo à partir ce soir sans lui promettre ce que tu ne peux pas tenir.",
           "ouverture": "J'ai raté le train de deux minutes. Deux. Vous pouvez bien me mettre dans le suivant, c'est la même chose.",
           "coulisses": "Tu es Théo Marchetti, 20 ans, étudiant en BTS à Toulouse. Tu passes un oral demain à 9 h. Ton tram a eu du retard et tu as raté ton train de deux minutes. Ton billet à 19 € n'est ni échangeable ni remboursable, et il te reste 40 € sur ton compte. Tu insistes pour avoir une place gratuite. Tu acceptes d'acheter une place à 32 € dans le train de 20 h 45 si l'agent te dit clairement ce qui est possible, sans te faire la morale. Tu te braques si on te reproche ton retard, si on te promet une place gratuite puis qu'on recule, ou si on te cite le règlement sans rien proposer.",
           "reussite": "Théo accepte de prendre le train de 20 h 45 avec une nouvelle place. La personne a dit clairement que son billet ne pouvait pas être échangé, ne lui a pas promis de place gratuite et ne lui a pas reproché son retard.",
@@ -309,7 +309,7 @@
       "etapes": [
         {
           "mecanique": "couper",
-          "consigne": "Coupe tout ce qui n'aide pas le quai à savoir quand il part.",
+          "consigne": "Coupe tout ce qui n'aide pas le quai à savoir quand le train part.",
           "passages": [
             {
               "segments": [
@@ -335,7 +335,7 @@
                 { "texte": "Éloignez-vous de la bordure du quai à l'arrivée du train.", "superflu": false },
                 { "texte": "Voilà, merci, et bon courage à tous.", "superflu": true, "pourquoi": "« Bon courage » après la consigne de sécurité la fait oublier. Elle doit rester la dernière." }
               ],
-              "explication": "Une mise à jour donne l'heure, la voie et le départ. Commenter le retard n'aide personne à monter."
+              "explication": "Une mise à jour donne l'heure, la voie et le départ."
             }
           ],
           "max_erreurs": 2
@@ -495,7 +495,7 @@
               "versions": [
                 { "ton": "Débit très rapide, voix basse et monocorde, aucune pause, comme une liste lue à la chaîne.", "registre": "plat", "juste": false, "explication": "Trop vite et sans relief : le quai entend « retard » et rate le chiffre." },
                 { "ton": "Voix posée et chaleureuse, débit lent, une courte pause avant « quarante minutes » et avant « 18 h 30 ».", "registre": "pose", "juste": true, "explication": "Le calme s'entend : le débit lent et la pause avant chaque chiffre laissent le temps de comprendre." },
-                { "ton": "Voix tendue et aiguë, débit saccadé, un soupir audible avant le chiffre, ton d'excuse inquiète.", "registre": "vif", "juste": false, "explication": "Une voix inquiète inquiète le quai : chacun se demande ce qu'on ne lui dit pas." }
+                { "ton": "Voix tendue et aiguë, débit saccadé, un soupir audible avant le chiffre, ton d'excuse inquiète.", "registre": "vif", "juste": false, "explication": "Une voix tendue inquiète le quai : chacun se demande ce qu'on ne lui dit pas." }
               ]
             },
             {
@@ -710,7 +710,7 @@
       "etapes": [
         {
           "mecanique": "raconter",
-          "consigne": "Raconte une histoire avec les trois cartes. Marque une pause avant ta dernière phrase.",
+          "consigne": "Raconte une histoire aux enfants.",
           "cartes": [
             {
               "genre": "Le héros",
@@ -757,7 +757,7 @@
     "contenu": {
       "version": 1,
       "accroche": "Les enfants sont venus en pyjama, doudou sous le bras. Raconte l'histoire du soir.",
-      "situation": "Vendredi soir, la bibliothèque reste ouverte pour une lecture en pyjama. Les enfants ont apporté leur doudou et un coussin, les parents sont assis au fond. Tire tes trois cartes : c'est la dernière histoire avant de rentrer dormir.",
+      "situation": "Vendredi soir, la bibliothèque reste ouverte pour une lecture en pyjama. Les enfants ont apporté leur doudou et un coussin, les parents sont assis au fond. C'est la dernière histoire avant de rentrer dormir.",
       "decor": {
         "cle": "bibliotheque",
         "distribution": [
@@ -774,7 +774,7 @@
       "etapes": [
         {
           "mecanique": "raconter",
-          "consigne": "Raconte l'histoire du soir avec les trois cartes. Ralentis, puis marque une pause avant la dernière phrase.",
+          "consigne": "Raconte l'histoire du soir, en ralentissant vers la fin.",
           "cartes": [
             {
               "genre": "Qui n'arrive pas à dormir",
@@ -821,7 +821,7 @@
     "contenu": {
       "version": 1,
       "accroche": "Les enfants veulent frissonner, et bien dormir quand même ce soir.",
-      "situation": "M. Morin a éteint la moitié des lumières et posé une petite lampe près de toi. Les grands de 8 ans réclament une histoire qui fait peur, les petits de 5 ans se serrent les uns contre les autres. Tire tes trois cartes.",
+      "situation": "M. Morin a éteint la moitié des lumières et posé une petite lampe près de toi. Les grands de 8 ans réclament une histoire qui fait peur, les petits de 5 ans se serrent les uns contre les autres.",
       "decor": {
         "cle": "bibliotheque",
         "distribution": [
@@ -837,7 +837,7 @@
       "etapes": [
         {
           "mecanique": "raconter",
-          "consigne": "Fais monter le suspense avec les trois cartes, puis marque une pause avant de dire ce que c'était.",
+          "consigne": "Fais monter le suspense jusqu'à dire ce que c'était.",
           "cartes": [
             {
               "genre": "Le bruit",
@@ -884,7 +884,7 @@
     "contenu": {
       "version": 1,
       "accroche": "Ton héros fait trois rencontres. À chaque fois, les enfants répètent la phrase avec toi.",
-      "situation": "Samedi matin, une classe de CP est venue à la bibliothèque. M. Morin propose un conte en randonnée : ton héros cherche quelque chose, rencontre trois personnages et leur pose chaque fois la même question. Tire tes cartes.",
+      "situation": "Samedi matin, une classe de CP est venue à la bibliothèque. M. Morin propose un conte en randonnée : ton héros cherche quelque chose, rencontre trois personnages et leur pose chaque fois la même question.",
       "decor": {
         "cle": "bibliotheque",
         "distribution": [
@@ -901,7 +901,7 @@
       "etapes": [
         {
           "mecanique": "raconter",
-          "consigne": "Raconte avec les trois cartes. Répète la même question à chaque rencontre, et marque une pause avant la fin.",
+          "consigne": "Répète la même question à chaque rencontre.",
           "cartes": [
             {
               "genre": "Le héros",
@@ -963,7 +963,7 @@
       "etapes": [
         {
           "mecanique": "improviser",
-          "consigne": "Donne envie de lire ce classique en une minute. Annonce ton plan, puis suis-le.",
+          "consigne": "Donne envie à ces lycéens de lire ce classique.",
           "sujets": [
             "Le Comte de Monte-Cristo, d'Alexandre Dumas",
             "Les Trois Mousquetaires, d'Alexandre Dumas",
@@ -1059,7 +1059,7 @@
       "etapes": [
         {
           "mecanique": "improviser",
-          "consigne": "Défends ce roman en une minute, sans « génial », « incroyable », « trop bien » ni « super ».",
+          "consigne": "Défends ce roman devant le club.",
           "sujets": [
             "Au revoir là-haut, de Pierre Lemaitre",
             "Petit Pays, de Gaël Faye",
@@ -1407,7 +1407,7 @@
         {
           "mecanique": "pauses",
           "consigne": "Touche les endroits où tu respireras en lisant la fable.",
-          "texte": "La raison du plus fort est toujours la meilleure : / Nous l'allons montrer tout à l'heure. / Un Agneau se désaltérait Dans le courant d'une onde pure. / Un Loup survient à jeun, qui cherchait aventure, / Et que la faim en ces lieux attirait. / Qu'est-ce qui te rend si hardi de troubler mon breuvage ? / Dit cet animal plein de rage : / Tu seras châtié de ta témérité.",
+          "texte": "La raison du plus fort est toujours la meilleure : / Nous l'allons montrer tout à l'heure. / Un Agneau se désaltérait dans le courant d'une onde pure. / Un Loup survient à jeun, qui cherchait aventure, / Et que la faim en ces lieux attirait. / Qui te rend si hardi de troubler mon breuvage ? / Dit cet animal plein de rage : / Tu seras châtié de ta témérité.",
           "tolerance": 1,
           "max_erreurs": 2
         }
@@ -1489,7 +1489,7 @@
       "etapes": [
         {
           "mecanique": "tri",
-          "consigne": "Range chaque idée : elle fait avancer l'histoire, ou elle peut attendre.",
+          "consigne": "Range chaque idée à sa place.",
           "categories": [
             { "cle": "histoire", "nom": "Fait avancer l'histoire" },
             { "cle": "decor", "nom": "Peut attendre" }
@@ -1529,7 +1529,7 @@
       "etapes": [
         {
           "mecanique": "tri",
-          "consigne": "Range chaque idée : tu la dis, ou tu la gardes pour sa lecture.",
+          "consigne": "Range chaque idée à sa place.",
           "categories": [
             { "cle": "a_dire", "nom": "Je le dis" },
             { "cle": "a_garder", "nom": "Je le garde pour sa lecture" }
@@ -1570,7 +1570,7 @@
       "etapes": [
         {
           "mecanique": "tri",
-          "consigne": "Range chaque note : ce que dit le livre, ou ce que tu en penses.",
+          "consigne": "Range chaque note à sa place.",
           "categories": [
             { "cle": "fait", "nom": "Ce que dit le livre" },
             { "cle": "avis", "nom": "Ce que j'en pense" }
@@ -1610,7 +1610,7 @@
       "etapes": [
         {
           "mecanique": "tri",
-          "consigne": "Range chaque phrase : pour ouvrir, pour raconter, ou pour finir.",
+          "consigne": "Range chaque phrase à sa place.",
           "categories": [
             { "cle": "ouvrir", "nom": "Pour ouvrir" },
             { "cle": "raconter", "nom": "Pour raconter" },
@@ -1653,7 +1653,7 @@
       "etapes": [
         {
           "mecanique": "tri",
-          "consigne": "Range chaque phrase : elle parle aux enfants, ou elle est trop compliquée pour eux.",
+          "consigne": "Range chaque phrase à sa place.",
           "categories": [
             { "cle": "enfants", "nom": "Pour les 5 à 8 ans" },
             { "cle": "adultes", "nom": "Trop compliqué pour eux" }

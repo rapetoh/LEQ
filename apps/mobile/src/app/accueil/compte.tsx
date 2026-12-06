@@ -195,7 +195,7 @@ export default function Compte() {
   const enregistrerPrenom = async () => {
     const valide = PrenomSchema.safeParse(prenom)
     if (!valide.success) {
-      setErreur(t('compte.prenomAide'))
+      setErreur(t('compte.prenomManquant'))
       return
     }
     setEnCours(true)

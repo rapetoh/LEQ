@@ -64,7 +64,9 @@ export function ChampImage({
       // The one it replaces is nobody's now.
       await supprimerFichier(remplace)
     } catch (cause) {
-      setErreur(cause instanceof Error ? cause.message : fr.media.erreur)
+      // The storage error is for the console; Rebecca reads that the image did not go.
+      console.error(fr.media.erreur, cause)
+      setErreur(fr.media.erreur)
     } finally {
       setEnvoi(false)
       if (entree.current) entree.current.value = ''

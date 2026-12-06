@@ -148,7 +148,9 @@ describe('Parcours', () => {
     rendre()
     expect(await screen.findByText(/« Ralentir » est réservé aux règles/)).toBeInTheDocument()
     expect(
-      screen.getByText(/Acte 2 · Les crêtes du rythme » n'a aucun défi pour tout le monde/),
+      screen.getByText(
+        /Tous les défis de « Acte 2 · Les crêtes du rythme » sont réservés aux règles/,
+      ),
     ).toBeInTheDocument()
   })
 
@@ -156,7 +158,7 @@ describe('Parcours', () => {
     rendre([])
     expect(await screen.findByText('Aucune règle pour le moment.')).toBeInTheDocument()
     expect(
-      screen.getByText("Tout le monde reçoit les mêmes défis, dans l'ordre de la banque."),
+      screen.getByText("Tout le monde reçoit les mêmes défis, dans l'ordre de la page Défis."),
     ).toBeInTheDocument()
   })
 
@@ -245,7 +247,7 @@ describe('Parcours', () => {
     expect(await within(dialogue).findByText('3 propositions')).toBeInTheDocument()
     expect(within(dialogue).getByText('Déjà dans tes règles')).toBeInTheDocument()
     expect(
-      within(dialogue).getByText('Diagnostic : débit au-dessus de 170 mots/min'),
+      within(dialogue).getByText('Prise de départ : débit au-dessus de 170 mots/min'),
     ).toBeInTheDocument()
     expect(
       within(dialogue).getByText('« Le premier bonjour » devient réservé aux règles'),

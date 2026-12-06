@@ -191,6 +191,8 @@ const REGLES_SCENE = `Ce qui fait une bonne scène :
 5. Courte à l'écran : la personne la lit sur un téléphone avant de parler.
 
 Ce que la personne lit (situation, consigne, objectif, conseil, explication) s'adresse à elle en tutoiement. La consigne est une instruction, jamais une description : « Défends Mme Fontaine. Cite ce qui prouve que Fernand était là avant. », jamais « Dans cette scène, tu vas… ».
+La consigne ne répète rien de ce que l'écran affiche déjà sous elle : les cartes à placer, la pause avant la dernière phrase, les mots à placer, les mots interdits, les mots à attraper, l'annonce du plan, le nombre de réponses à choisir, les boutons de tri, le temps de parole. Aucun texte ne donne de durée : le temps change avec la difficulté.
+Une explication dit tout de suite pourquoi le choix est bon ou mauvais, sans concession d'abord : « Ça ne dit rien des horaires. », jamais « C'est vrai, et ça ne dit rien des horaires. ».
 Les personnages parlent comme des personnages : leurs répliques (ouverture, texte d'une objection, d'une question, d'une plaidoirie) sont de la fiction ; un juge vouvoie un avocat, un ami tutoie, Rétor peut dire « Objection ! ». Ils restent dans leur voix et n'expliquent jamais le jeu. Le point d'exclamation n'est permis que dans ces répliques et dans un texte cité.
 Aucun tiret cadratin ni demi-cadratin, nulle part. Jamais de vocabulaire technique : ni jeu, ni mécanique, ni étape, ni score dans ce que la personne lit.`
 
@@ -650,7 +652,8 @@ Ne renvoie que ce qui est faux, corrigé :
 - dans « alertes », une phrase courte par point que tu n'as pas pu corriger sans changer l'idée de la scène.
 Un texte juste ne figure pas dans « corrections ». Ne touche jamais une clé, un nombre, un booléen ni un choix : seulement des textes. Garde l'idée, le ton et la voix de chaque texte corrigé ; un personnage garde sa façon de parler.
 
-${REGLES_ECRITURE}`
+${REGLES_ECRITURE}
+Exception : ce qui précède vaut pour ce que la personne lit ; une réplique de personnage garde la voix du personnage, vouvoiement et exclamation compris. Seuls les tirets restent interdits.`
 }
 
 export const SCHEMA_RELECTURE_SCENE = {

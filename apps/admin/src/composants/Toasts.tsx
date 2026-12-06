@@ -15,7 +15,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const notifier = useCallback<Notifier>(
-    (toast) => {
+    ({ details, ...toast }) => {
+      // The technical cause goes to the console for whoever debugs; Rebecca reads the sentence.
+      if (details) console.error(toast.message, details)
       compteur.current += 1
       const id = compteur.current
       setToasts((liste) => [...liste, { ...toast, id }])
@@ -38,7 +40,6 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           >
             <div className={styles.corps}>
               <p className={styles.message}>{toast.message}</p>
-              {toast.details ? <p className={styles.details}>{toast.details}</p> : null}
             </div>
             <button
               type="button"

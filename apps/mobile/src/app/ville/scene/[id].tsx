@@ -786,7 +786,6 @@ function Resultat({
           />
         ) : null}
         <BlocRetour etat={retour} conseil={conseil} />
-        {parle ? <Text style={styles.automatique}>{t('ville.resultat.automatique')}</Text> : null}
       </ScrollView>
       {voixHauteFinie !== null ? (
         <>
@@ -894,5 +893,4 @@ const styles = StyleSheet.create({
   piluleTexte: { fontFamily: polices.bold, fontSize: 13, color: couleurs.blanc },
   piluleTexteSombre: { fontFamily: polices.extraBold, fontSize: 13, color: couleurs.bleuNuit },
   erreur: { gap: espaces.s },
-  automatique: { ...typographie.petit, color: couleurs.encre2, textAlign: 'center' },
 })

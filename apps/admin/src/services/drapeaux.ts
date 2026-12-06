@@ -37,7 +37,7 @@ export async function enregistrerDrapeau(modification: ModificationDrapeau): Pro
   if (error) throw new Error(error.message)
   if (!Array.isArray(data) || data.length === 0) {
     throw new Error(
-      `Aucune ligne modifiée pour ${modification.cle}. Vérifie le rôle admin dans le jeton et les règles RLS.`,
+      `No row updated for ${modification.cle}: check the admin role in the token and the RLS policies.`,
     )
   }
 }

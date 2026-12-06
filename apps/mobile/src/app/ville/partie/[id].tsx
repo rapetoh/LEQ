@@ -122,9 +122,6 @@ function Partie({ partie, onRejouer }: { partie: PartieVue; onRejouer: () => voi
         conseil={partie.conseil}
       />
       <RevuePartie blocs={partie.revue} />
-      {partie.parlee ? (
-        <Text style={styles.automatique}>{t('ville.resultat.automatique')}</Text>
-      ) : null}
       {partie.titreScene ? (
         <Animated.View entering={FadeInDown.delay(200).duration(260)} style={styles.actions}>
           <Bouton libelle={t('ville.partie.rejouer')} onPress={onRejouer} relief />
@@ -174,12 +171,6 @@ const styles = StyleSheet.create({
   },
   verdictPerdu: { color: couleurs.roseSurNuit },
   verdictInterrompu: { color: couleurs.encre3 },
-  automatique: {
-    ...typographie.petit,
-    color: couleurs.encre2,
-    textAlign: 'center',
-    paddingTop: espaces.xs,
-  },
   actions: { paddingTop: espaces.m },
   attente: { gap: espaces.s, paddingTop: espaces.s },
   os: { borderRadius: 8, backgroundColor: couleurs.voileClair },

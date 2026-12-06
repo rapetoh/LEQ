@@ -50,8 +50,7 @@ describe('the wording rules of decision 17', () => {
   })
 
   it('says plainly that the verdict is automatic (cahier chapter 11)', () => {
-    expect(fr.duel.automatique).toContain("l'analyse")
-    expect(fr.duel.verdictDetail).toContain("l'analyse")
+    expect(fr.duel.verdictTitre).toContain("l'analyse")
   })
 
   it('tells what becomes of the voice at the moment it is sent (chapter 2)', () => {
@@ -60,8 +59,8 @@ describe('the wording rules of decision 17', () => {
 
   it('never promises a delay in figures for the deletion (chapter 2)', () => {
     expect(fr.duel.conservation).not.toMatch(/\d/)
-    expect(fr.legal.voixTexte).not.toMatch(/\d/)
-    expect(fr.legal.voixException).not.toMatch(/\d/)
+    for (const section of fr.legal.confidentialite)
+      for (const paragraphe of section.paragraphes) expect(paragraphe).not.toMatch(/\d/)
   })
 })
 

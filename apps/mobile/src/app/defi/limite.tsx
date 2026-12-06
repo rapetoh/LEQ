@@ -54,15 +54,9 @@ export default function Limite() {
 
       <View style={styles.actions}>
         {areneActive ? (
-          <Bouton
-            libelle={t('defi.termine.voirArene')}
-            onPress={() => allerAOnglet('arene')}
-          />
+          <Bouton libelle={t('defi.termine.voirArene')} onPress={() => allerAOnglet('arene')} />
         ) : (
-          <Bouton
-            libelle={t('defi.termine.voirProgres')}
-            onPress={() => allerAOnglet('progres')}
-          />
+          <Bouton libelle={t('defi.termine.voirProgres')} onPress={() => allerAOnglet('progres')} />
         )}
         <Bouton libelle={t('commun.retour')} variante="texte" onPress={() => router.back()} />
       </View>

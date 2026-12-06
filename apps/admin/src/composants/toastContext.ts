@@ -4,7 +4,7 @@ export type Toast = {
   id: number
   type: 'succes' | 'erreur'
   message: string
-  /** Technical detail shown smaller, for example the database error message. */
+  /** The technical cause, for example the database error message: logged, never shown. */
   details?: string
 }
 

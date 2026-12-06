@@ -100,9 +100,6 @@ export default function EcranRendezVous() {
             { color: theme.texte, backgroundColor: theme.carte, borderColor: theme.bordure },
           ]}
         />
-        <Text style={[styles.prive, { color: theme.texteTertiaire }]}>
-          {t('ville.rendezVous.prive')}
-        </Text>
         {message ? <Text style={[styles.message, { color: theme.erreur }]}>{message}</Text> : null}
       </ScrollView>
       <View style={[styles.pied, { paddingBottom: insets.bottom + espaces.s }]}>
@@ -142,7 +139,6 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 23,
   },
-  prive: { ...typographie.petit, paddingHorizontal: espaces.xxs },
   message: { ...typographie.corpsFort, paddingHorizontal: espaces.xxs },
   pied: { paddingHorizontal: espaces.m, paddingTop: espaces.s },
 })

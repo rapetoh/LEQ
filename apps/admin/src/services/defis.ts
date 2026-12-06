@@ -27,7 +27,7 @@ export const cleRequeteExercices = ['exercices'] as const
 function exigerLigne(data: unknown, quoi: string): void {
   if (!Array.isArray(data) || data.length === 0) {
     throw new Error(
-      `Aucune ligne modifiée pour ${quoi}. Vérifie le rôle admin dans le jeton et les règles RLS.`,
+      `No row updated for ${quoi}: check the admin role in the token and the RLS policies.`,
     )
   }
 }
@@ -52,7 +52,7 @@ export async function enregistrerModeleActe(acte: ModeleActeEditable): Promise<v
     .upsert(acte, { onConflict: 'ordre' })
     .select('ordre')
   if (error) throw new Error(error.message)
-  exigerLigne(data, `l'acte ${acte.ordre}`)
+  exigerLigne(data, `act ${acte.ordre}`)
 }
 
 /** Deletes an act with no défi left in it; the database refuses one that still has some. */
@@ -121,7 +121,7 @@ export async function modifierDefi(modification: ModificationDefi): Promise<void
     .eq('id', modification.id)
     .select('id')
   if (error) throw new Error(error.message)
-  exigerLigne(data, 'ce défi')
+  exigerLigne(data, 'challenge')
 }
 
 /** Swaps the order of two défis of the same act, atomically, through the database function. */
@@ -155,7 +155,7 @@ export async function modifierExercice(modification: ModificationExercice): Prom
     .eq('id', modification.id)
     .select('id')
   if (error) throw new Error(error.message)
-  exigerLigne(data, 'cet exercice')
+  exigerLigne(data, 'exercise')
 }
 
 /** Her description of exercises, turned into drafts she corrects before anything is saved. */

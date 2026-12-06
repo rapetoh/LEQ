@@ -294,7 +294,7 @@ function BonOrdre({ id, jeu, onChange }: PropsMecanique<'bon_ordre'>) {
             <span className={styles.numero}>{index + 1}</span>
             <input
               className="champ"
-              aria-label={`${c.role} ${index + 1}`}
+              aria-label={c.roleMorceau(index + 1)}
               placeholder={c.roleExemple}
               value={morceau.role}
               onChange={(e) =>
@@ -308,7 +308,7 @@ function BonOrdre({ id, jeu, onChange }: PropsMecanique<'bon_ordre'>) {
             />
             <input
               className="champ"
-              aria-label={`${c.texte} ${index + 1}`}
+              aria-label={c.texteMorceau(index + 1)}
               placeholder={c.texte}
               value={morceau.texte}
               onChange={(e) =>

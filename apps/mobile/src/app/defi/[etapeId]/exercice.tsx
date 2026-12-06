@@ -65,8 +65,7 @@ export default function Exercice() {
     )
   }
   const ex = exercice.data
-  const revenir = () =>
-    etapeId ? router.replace(`/defi/${etapeId}`) : allerAOnglet('aujourdhui')
+  const revenir = () => (etapeId ? router.replace(`/defi/${etapeId}`) : allerAOnglet('aujourdhui'))
 
   return (
     <ScrollView
@@ -99,14 +98,6 @@ export default function Exercice() {
           </>
         ) : null}
       </View>
-
-      {ex.provisoire && phase !== 'fait' ? (
-        <Carte teinte="douce">
-          <Text style={[typographie.petit, { color: theme.texteSecondaire }]}>
-            {t('defi.provisoire')}
-          </Text>
-        </Carte>
-      ) : null}
 
       <View style={styles.actions}>
         {phase === 'pret' ? (

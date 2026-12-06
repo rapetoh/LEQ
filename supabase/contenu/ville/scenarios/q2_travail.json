@@ -25,7 +25,7 @@
           "passages": [
             {
               "segments": [
-                { "texte": "Bon, alors, euh, je vais essayer de faire court.", "superflu": true, "pourquoi": "Annoncer que tu seras court retarde les 212 véhicules. Ouvre sur le chiffre." },
+                { "texte": "Bon, alors, euh, je vais essayer de faire court.", "superflu": true, "pourquoi": "Annoncer que tu vas faire court retarde les 212 véhicules. Ouvre sur le chiffre." },
                 { "texte": "La semaine dernière, nous avons loué 212 véhicules.", "superflu": false },
                 { "texte": "C'est, euh, globalement plutôt pas mal, je trouve.", "superflu": true, "pourquoi": "« Meilleure semaine depuis mars » le dit mieux. Ton jugement hésitant affaiblit le chiffre." },
                 { "texte": "C'est notre meilleure semaine depuis mars.", "superflu": false },
@@ -46,11 +46,11 @@
                 { "texte": "Rania tient l'accueil le samedi matin.", "superflu": false },
                 { "texte": "Enfin, si ça lui va, bien sûr, je ne veux rien imposer.", "superflu": true, "pourquoi": "Le planning est une décision. « Si ça lui va » la rend négociable devant toute l'équipe." },
                 { "texte": "L'inventaire a lieu le samedi 22, à 8 h.", "superflu": false },
-                { "texte": "Pardon, je sais que c'est tôt, ce n'est pas moi qui ai choisi.", "superflu": true, "pourquoi": "T'excuser de l'horaire et dire que tu ne l'as pas choisi affaiblit la date de l'inventaire." },
+                { "texte": "Pardon, je sais que c'est tôt, ce n'est pas moi qui ai choisi.", "superflu": true, "pourquoi": "T'excuser de l'horaire et dire que tu ne l'as pas choisi affaiblissent la date de l'inventaire." },
                 { "texte": "Les volontaires s'inscrivent auprès de Karim avant jeudi.", "superflu": false },
                 { "texte": "Voilà, voilà, je crois que j'ai fait le tour.", "superflu": true, "pourquoi": "L'inscription avant jeudi était la dernière consigne. Cette phrase la fait oublier." }
               ],
-              "explication": "Répéter l'absence de Thomas, ajouter « si ça lui va », t'excuser de l'horaire : chaque décision devient discutable."
+              "explication": "Il reste le planning et l'inventaire, annoncés comme des décisions."
             }
           ],
           "max_erreurs": 2
@@ -106,7 +106,7 @@
                 { "texte": "Le devis est dans le dossier que je vous ai envoyé lundi.", "superflu": false },
                 { "texte": "Voilà, merci pour votre écoute, j'espère que c'était clair.", "superflu": true, "pourquoi": "Le devis dans le dossier était la bonne fin. Espérer avoir été clair la recouvre." }
               ],
-              "explication": "Une panne redite, « c'est vous qui voyez » et l'espoir d'avoir été clair diluent ta demande. Finis sur le devis."
+              "explication": "Il reste la panne chiffrée, ce qu'elle coûte et ta demande, avec son montant et sa date."
             }
           ],
           "max_erreurs": 2
@@ -160,7 +160,7 @@
                 { "texte": "Voilà, c'est à peu près tout, je crois, si je n'ai rien oublié.", "superflu": true, "pourquoi": "L'heure où l'on te trouve était une bonne fin. Douter d'avoir tout dit la fait oublier." },
                 { "texte": "Pardon, c'était un peu long.", "superflu": true, "pourquoi": "L'excuse finale est ce que l'équipe retient en dernier. Finis sur l'agenda." }
               ],
-              "explication": "« Ce n'est pas un contrôle » fait penser à un contrôle, et l'excuse finale efface ta demande. Finis sur l'agenda."
+              "explication": "Il reste ton rendez-vous avec chacun, son but et où le réserver : l'équipe sait quoi faire."
             }
           ],
           "max_erreurs": 2
@@ -214,7 +214,7 @@
                 { "texte": "Si un client vous en parle, proposez-lui le code de réduction de 10 %.", "superflu": false },
                 { "texte": "Après, chacun fait comme il le sent, hein.", "superflu": true, "pourquoi": "Le code de 10 % était une consigne. « Chacun fait comme il le sent » l'annule." }
               ],
-              "explication": "L'excuse de trop, « normalement » et « chacun fait comme il le sent » affaiblissent les deux mesures et la consigne aux commerciaux."
+              "explication": "Il reste la réparation, les deux mesures et la consigne aux commerciaux, dites sans réserve."
             }
           ],
           "max_erreurs": 2
@@ -295,7 +295,7 @@
       "etapes": [
         {
           "mecanique": "reflexe",
-          "consigne": "Choisis la meilleure réponse avant la fin du compte à rebours.",
+          "consigne": "Choisis vite la meilleure réponse.",
           "cartes": [
             {
               "situation": "« Parlez-moi de vous. »",
@@ -371,7 +371,7 @@
       "etapes": [
         {
           "mecanique": "reflexe",
-          "consigne": "Choisis la meilleure réponse avant la fin du compte à rebours.",
+          "consigne": "Choisis vite la meilleure réponse.",
           "cartes": [
             {
               "situation": "« Pourquoi quitter la banque après douze ans ? »",
@@ -447,7 +447,7 @@
       "etapes": [
         {
           "mecanique": "reflexe",
-          "consigne": "Choisis la réponse qui garde ton calme et ta position, avant la fin du temps.",
+          "consigne": "Choisis vite la réponse qui garde ton calme et ta position.",
           "cartes": [
             {
               "situation": "« Votre CV ne m'a pas impressionné. »",
@@ -599,7 +599,7 @@
       "etapes": [
         {
           "mecanique": "reflexe",
-          "consigne": "Choisis la meilleure réponse avant la fin du compte à rebours.",
+          "consigne": "Choisis vite la meilleure réponse.",
           "cartes": [
             {
               "situation": "« Vous parlez anglais ? »",
@@ -611,7 +611,7 @@
               "situation": "« Un client arrive à minuit, et sa réservation n'existe pas. »",
               "bonne": "Je cherche à un autre nom, puis je lui trouve une chambre, ici ou ailleurs.",
               "mauvaise": "Je lui explique que l'erreur ne vient pas de nous.",
-              "pourquoi": "Il veut dormir. Trouver une solution passe avant savoir qui a raison."
+              "pourquoi": "Il veut dormir. Lui trouver une chambre passe avant de savoir qui a raison."
             },
             {
               "situation": "« Pourquoi Biarritz ? »",
@@ -736,7 +736,7 @@
     "contenu": {
       "version": 1,
       "accroche": "Ton exposé de droit : récupérer sa caution, en cinq étapes, sans tes fiches.",
-      "situation": "En TD de droit, chacun présente une règle de la vie courante. Toi, c'est le dépôt de garantie d'un studio. Pr. Okafor interdit les notes : il veut un exposé qu'on suit comme une histoire, de l'entrée dans les lieux à la sortie.",
+      "situation": "En TD de droit, chacun présente une règle de la vie courante. Toi, c'est le dépôt de garantie d'un studio. Le professeur Okafor interdit les notes : il veut un exposé qu'on suit comme une histoire, de l'entrée dans les lieux à la sortie.",
       "decor": {
         "cle": "fac",
         "distribution": [
@@ -809,7 +809,7 @@
     "contenu": {
       "version": 1,
       "accroche": "Ton oral de lettres sur un poème de Hugo. Tu veux le faire en regardant le jury.",
-      "situation": "Oral de lettres : dix minutes pour commenter « Demain, dès l'aube » de Victor Hugo. Tu as préparé ton plan pendant trente minutes. Pour regarder le jury plutôt que ta feuille, tu le relis une dernière fois avant de te lever.",
+      "situation": "Oral de lettres : dix minutes pour commenter « Demain, dès l'aube » de Victor Hugo. Tu as préparé ton plan pendant trente minutes. Pour regarder le jury plutôt que ta feuille, tu relis ton plan une dernière fois avant de te lever.",
       "decor": {
         "cle": "fac",
         "distribution": [
@@ -843,7 +843,7 @@
     "titre": "Le gaspillage au resto U",
     "contenu": {
       "version": 1,
-      "accroche": "Ton exposé sur le gaspillage au restaurant universitaire est noté en vrac.",
+      "accroche": "Tes phrases sur le gaspillage au resto U sont en vrac. Range-les avant de répéter.",
       "situation": "Avec Baptiste, tu présentes demain un exposé sur le gaspillage au restaurant universitaire. Vous avez noté vos phrases au fil de la semaine, sans ordre. Avant de répéter, chacune doit trouver sa partie.",
       "decor": {
         "cle": "fac",
@@ -867,7 +867,7 @@
             { "texte": "Combien d'assiettes reviennent pleines, chaque midi, dans ce restaurant ?", "categorie": "intro", "explication": "Une question qui éveille la curiosité ouvre l'exposé." },
             { "texte": "Le gaspillage, c'est ce qu'on cuisine ou sert sans que personne le mange.", "categorie": "intro", "explication": "On définit le sujet d'entrée, pour que tout le monde parle de la même chose." },
             { "texte": "Nous verrons d'abord les causes, puis ce que d'autres cantines ont essayé.", "categorie": "intro", "explication": "L'annonce du plan se fait à la fin de l'introduction." },
-            { "texte": "Sur cinq jours, nous avons pesé 38 kg de pain jeté.", "categorie": "dev", "explication": "Un chiffre de votre enquête appuie un argument : il va dans le développement." },
+            { "texte": "Sur cinq jours, nous avons pesé 38 kg de pain jeté.", "categorie": "dev", "explication": "Un chiffre de l'enquête appuie un argument : il va dans le développement." },
             { "texte": "Les portions sont les mêmes pour tout le monde, quel que soit l'appétit.", "categorie": "dev", "explication": "C'est une cause, et les causes forment le développement." },
             { "texte": "Une cantine d'entreprise voisine sert le pain à la demande et en jette moitié moins.", "categorie": "dev", "explication": "Un exemple venu d'ailleurs nourrit le développement." },
             { "texte": "En résumé, on jette surtout du pain, faute de choix sur les portions.", "categorie": "conclusion", "explication": "« En résumé » rassemble ce qui a été montré : c'est la conclusion." },
@@ -899,7 +899,7 @@
       "etapes": [
         {
           "mecanique": "tri",
-          "consigne": "Range chaque phrase dans l'introduction, l'une des deux parties ou la conclusion.",
+          "consigne": "Range chaque phrase à sa place dans l'exposé.",
           "categories": [
             { "cle": "intro", "nom": "Introduction" },
             { "cle": "causes", "nom": "Partie 1 : les causes" },
@@ -929,7 +929,7 @@
     "contenu": {
       "version": 1,
       "accroche": "Débat en TD : l'amphi doit-il être obligatoire ? Trie les arguments des deux camps.",
-      "situation": "Jeudi, Pr. Okafor organise un débat : faut-il rendre la présence obligatoire en amphi ? Ton camp sera tiré au sort au début du TD. Tu prépares donc les deux côtés, et tu écartes ce qui ne répond pas à la question.",
+      "situation": "Jeudi, le professeur Okafor organise un débat : faut-il rendre la présence obligatoire en amphi ? Ton camp sera tiré au sort au début du TD. Tu prépares donc les deux côtés, et tu écartes ce qui ne répond pas à la question.",
       "decor": {
         "cle": "fac",
         "distribution": [
@@ -943,7 +943,7 @@
       "etapes": [
         {
           "mecanique": "tri",
-          "consigne": "Range chaque argument : pour l'obligation, contre, ou hors sujet.",
+          "consigne": "Range chaque argument sur la présence obligatoire.",
           "categories": [
             { "cle": "pour", "nom": "Pour" },
             { "cle": "contre", "nom": "Contre" },
@@ -985,7 +985,7 @@
       "etapes": [
         {
           "mecanique": "tri",
-          "consigne": "Range chaque phrase : fait vérifiable ou opinion.",
+          "consigne": "Range chaque phrase à sa place.",
           "categories": [
             { "cle": "fait", "nom": "Fait vérifiable" },
             { "cle": "opinion", "nom": "Opinion" }
@@ -1013,7 +1013,7 @@
     "contenu": {
       "version": 1,
       "accroche": "Ton exposé sur les arbres en ville mélange les idées et leurs exemples.",
-      "situation": "En géographie urbaine, tu présentes pourquoi les villes plantent des arbres. Pr. Okafor veut, pour chaque idée, un exemple précis. Ton brouillon les a mélangés : avant d'écrire tes fiches, tu les sépares.",
+      "situation": "En géographie urbaine, tu présentes pourquoi les villes plantent des arbres. Le professeur Okafor veut un exemple précis pour chaque idée. Ton brouillon les a mélangés : avant d'écrire tes fiches, tu les sépares.",
       "decor": {
         "cle": "fac",
         "distribution": [
@@ -1026,7 +1026,7 @@
       "etapes": [
         {
           "mecanique": "tri",
-          "consigne": "Range chaque phrase : une idée générale, ou un exemple qui la montre.",
+          "consigne": "Range chaque phrase à sa place.",
           "categories": [
             { "cle": "idee", "nom": "Idée" },
             { "cle": "exemple", "nom": "Exemple" }
@@ -1314,7 +1314,7 @@
       "etapes": [
         {
           "mecanique": "lire_salle",
-          "consigne": "Touche les spectateurs qui portent le signal, puis choisis ce que tu fais.",
+          "consigne": "Regarde la salle, touche les bons spectateurs, puis choisis ce que tu fais.",
           "manches": [
             {
               "public": [
@@ -1391,7 +1391,7 @@
       "etapes": [
         {
           "mecanique": "lire_salle",
-          "consigne": "Touche les spectateurs qui portent le signal, puis choisis ta réponse.",
+          "consigne": "Regarde la salle, touche les bons spectateurs, puis choisis ta réponse.",
           "manches": [
             {
               "public": [
@@ -1472,7 +1472,7 @@
       "etapes": [
         {
           "mecanique": "lire_salle",
-          "consigne": "Touche les spectateurs qui portent le signal, puis choisis ce que tu fais.",
+          "consigne": "Regarde la salle, touche les bons spectateurs, puis choisis ce que tu fais.",
           "manches": [
             {
               "public": [
@@ -1551,7 +1551,7 @@
       "etapes": [
         {
           "mecanique": "lire_salle",
-          "consigne": "Touche les spectateurs qui portent le signal, puis choisis ce que tu fais.",
+          "consigne": "Regarde la salle, touche les bons spectateurs, puis choisis ce que tu fais.",
           "manches": [
             {
               "public": [
@@ -1632,7 +1632,7 @@
       "etapes": [
         {
           "mecanique": "lire_salle",
-          "consigne": "Touche les spectateurs qui portent le signal, puis choisis ce que tu fais.",
+          "consigne": "Regarde la salle, touche les bons spectateurs, puis choisis ce que tu fais.",
           "manches": [
             {
               "public": [
@@ -1713,7 +1713,7 @@
       "etapes": [
         {
           "mecanique": "reflexe",
-          "consigne": "Choisis la meilleure relance avant la fin du compte à rebours.",
+          "consigne": "Choisis vite la meilleure relance.",
           "cartes": [
             {
               "situation": "« On a un nouveau patron depuis lundi. »",
@@ -1790,7 +1790,7 @@
       "etapes": [
         {
           "mecanique": "reflexe",
-          "consigne": "Choisis la meilleure relance avant la fin du compte à rebours.",
+          "consigne": "Choisis vite la meilleure relance.",
           "cartes": [
             {
               "situation": "« Je me lève à 3 h du matin, maintenant. »",
@@ -1867,7 +1867,7 @@
       "etapes": [
         {
           "mecanique": "reflexe",
-          "consigne": "Choisis la meilleure relance avant la fin du compte à rebours.",
+          "consigne": "Choisis vite la meilleure relance.",
           "cartes": [
             {
               "situation": "« Quand je suis arrivé de Martinique, je n'avais jamais vu la neige. »",
@@ -1944,13 +1944,13 @@
       "etapes": [
         {
           "mecanique": "reflexe",
-          "consigne": "Choisis la meilleure relance avant la fin du compte à rebours.",
+          "consigne": "Choisis vite la meilleure relance.",
           "cartes": [
             {
               "situation": "« J'ai une nouvelle : je pars vivre à Montréal. »",
               "bonne": "Montréal ? Raconte, comment c'est arrivé ?",
               "mauvaise": "Quoi ? Et moi, alors ?",
-              "pourquoi": "Sa nouvelle passe avant ce qu'elle change pour toi. Laisse-la la raconter d'abord."
+              "pourquoi": "Sa nouvelle passe avant ce qu'elle change pour toi. Laisse-la d'abord raconter."
             },
             {
               "situation": "« On m'a proposé un poste d'ingénieure là-bas. »",
@@ -2021,7 +2021,7 @@
       "etapes": [
         {
           "mecanique": "reflexe",
-          "consigne": "Choisis la meilleure relance avant la fin du compte à rebours.",
+          "consigne": "Choisis vite la meilleure relance.",
           "cartes": [
             {
               "situation": "« Je suis arrivé de Papeete il y a trois semaines. »",
@@ -2097,7 +2097,7 @@
       "etapes": [
         {
           "mecanique": "choisir",
-          "consigne": "Choisis à chaque fois les mots qui disent exactement ce que tu penses.",
+          "consigne": "Dis exactement ce que tu penses.",
           "manches": [
             {
               "question": "« Tu viens samedi ? » Tu as promis ce soir-là à ta sœur. Que réponds-tu ?",
@@ -2141,7 +2141,7 @@
       "etapes": [
         {
           "mecanique": "choisir",
-          "consigne": "Choisis à chaque fois les mots qui disent exactement ce que tu penses.",
+          "consigne": "Dis exactement ce que tu penses.",
           "manches": [
             {
               "question": "« Alors, tu en penses quoi ? » Tu trouves la carte trop chargée. Que dis-tu ?",
@@ -2181,7 +2181,7 @@
     "contenu": {
       "version": 1,
       "accroche": "Tu as avancé 60 € pour le cadeau de Léa. Inès n'en a plus reparlé.",
-      "situation": "Il y a trois semaines, tu as payé seul·e le cadeau d'anniversaire de Léa : 60 €, que vous deviez partager avec Inès. Elle n'en a plus parlé depuis. Tu ne veux pas te fâcher, et tu veux tes 30 €.",
+      "situation": "Il y a trois semaines, tu as payé seul·e le cadeau d'anniversaire de Léa : 60 €, que tu devais partager avec Inès. Elle n'en a plus parlé depuis. Tu ne veux pas te fâcher, et tu veux tes 30 €.",
       "decor": {
         "cle": "cafe",
         "distribution": [
@@ -2193,7 +2193,7 @@
       "etapes": [
         {
           "mecanique": "choisir",
-          "consigne": "Choisis à chaque fois les mots qui disent exactement ce que tu veux.",
+          "consigne": "Dis exactement ce que tu veux.",
           "manches": [
             {
               "question": "Comment amènes-tu le sujet ?",
@@ -2237,7 +2237,7 @@
       "etapes": [
         {
           "mecanique": "choisir",
-          "consigne": "Choisis à chaque fois les mots qui disent exactement ce que tu ressens.",
+          "consigne": "Dis exactement ce que tu ressens.",
           "manches": [
             {
               "question": "« Alors, ce permis ? » Que réponds-tu ?",
@@ -2288,7 +2288,7 @@
       "etapes": [
         {
           "mecanique": "choisir",
-          "consigne": "Choisis à chaque fois les mots qui disent exactement ce que tu penses.",
+          "consigne": "Dis exactement ce que tu penses.",
           "manches": [
             {
               "question": "« Le Comptoir des Halles, c'était bien ? » Que réponds-tu ?",
