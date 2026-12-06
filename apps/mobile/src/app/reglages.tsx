@@ -86,6 +86,9 @@ export default function Reglages() {
   const serie = useSerie()
   const drapeaux = useDrapeaux()
   const quartier = drapeaux.data?.ville === true && drapeaux.data?.quartier === true
+  // The name and photo show on Arena takes and, in the city, on the person's house. With the
+  // subject of the week off, the row speaks of the house; with neither, it changes nothing seen.
+  const arene = drapeaux.data?.arene === true
   const blocages = useBlocages()
   const deblocage = useMutation({
     mutationFn: (joueur: string) => debloquerJoueur(joueur, clientRequetes),
@@ -296,17 +299,21 @@ export default function Reglages() {
               {t('reglages.voix.texte')}
             </Text>
           </View>
-          {ligne(
-            t('reglages.voix.publierPrenom'),
-            t('reglages.voix.publierPrenomDetail'),
-            p
-              ? interrupteur(
-                  'publier_sous_prenom',
-                  p.publier_sous_prenom,
-                  t('reglages.voix.publierPrenom'),
-                )
-              : null,
-          )}
+          {arene || quartier
+            ? ligne(
+                t(arene ? 'reglages.voix.publierPrenom' : 'reglages.voix.montrerPrenom'),
+                t(
+                  arene ? 'reglages.voix.publierPrenomDetail' : 'reglages.voix.montrerPrenomDetail',
+                ),
+                p
+                  ? interrupteur(
+                      'publier_sous_prenom',
+                      p.publier_sous_prenom,
+                      t(arene ? 'reglages.voix.publierPrenom' : 'reglages.voix.montrerPrenom'),
+                    )
+                  : null,
+              )
+            : null}
           {quartier
             ? ligne(
                 t('reglages.voix.ville'),

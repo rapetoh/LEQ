@@ -198,6 +198,8 @@ export const fr = {
       publierPrenom: 'Publier sous mon prénom et ma photo',
       publierPrenomDetail:
         'Sinon, tes passages restent anonymes pendant les votes. Le podium affiche quand même le prénom des trois premiers.',
+      montrerPrenom: 'Montrer mon prénom et ma photo',
+      montrerPrenomDetail: 'Sinon, ta maison dans la ville porte son adresse.',
       ville: 'Apparaître dans la ville',
       villeDetailPrenom:
         'Les autres joueurs voient ta maison, ton prénom, ton titre et tes victoires.',
