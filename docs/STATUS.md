@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-11-27, Le quartier live: its four migrations on the hosted project, the server and the admin deployed, the app walked on the simulator against production (section « Le quartier en ligne »); build 63 uploaded (section « Build 63 »). 2026-12-06: app.liebeneloquence.com live, build 64 (section « Le domaine de Rebecca, build 64 »); the home redrawn, build 65 uploaded (section « L'accueil redessiné »). Update this file in the same commit as any change of state.
+Last updated: 2026-11-27, Le quartier live: its four migrations on the hosted project, the server and the admin deployed, the app walked on the simulator against production (section « Le quartier en ligne »); build 63 uploaded (section « Build 63 »). 2026-12-06: app.liebeneloquence.com live, build 64 (section « Le domaine de Rebecca, build 64 »); the home redrawn, build 65 uploaded (section « L'accueil redessiné »). The text reread on every surface, live on the server and the hosted project, build 66 (section « Le texte relu partout, build 66 »). Update this file in the same commit as any change of state.
 
 How to read it: one line per phase, then the checklist of the phase in progress, then what has actually been verified on a machine versus what has only been written, then what is blocked and by whom, then the next actions in order.
 
@@ -2549,6 +2549,94 @@ dans `docs/DESIGN-PASS.md` (« B1 », 2026-12-06).
 - **Build 65 envoyé** (2026-12-06, archivé à `1d77d08` depuis une copie de travail propre,
   Organizer) : « Upload completed with warnings », `uploadedBuildNumber = 65`. Prochain : 66.
 
+## Le texte relu partout, build 66 (2026-12-06)
+
+Roch, 2026-12-06 : aucun texte de LEQ ne doit sonner écrit par une machine, sur aucune surface,
+et rien de ce qu'une personne lit ne doit avoir l'air inachevé au lancement. Il citait le pied du
+duel : « Le duel est privé : le verdict est rendu par l'analyse, sur la grille de Rebecca. »
+
+- **Relu écran par écran** : l'app, les pages publiques, l'admin, les e-mails et les
+  notifications, les consignes des prompts, le contenu provisoire, et les 529 scènes de La Ville
+  contre l'écran qui les affiche (environ 335 lignes changées). Les règles nouvelles sont dans
+  `docs/STRINGS.md` (« How the text must not sound », points 5 et 6, et la concession « C'est
+  vrai, et… ») ; les décisions de produit dans `docs/OPEN-INPUTS.md` (« The text pass before the
+  launch »).
+- **Documents remplacés** : la règle 9 et la ligne C5 de STRINGS.md (le verdict est titré
+  « Verdict de l'analyse », sans phrase), la ligne B3/H6 (« La consigne » au lieu de « Consigne
+  provisoire, en attente de Rebecca »), « Ton rituel » devenu « Notifications », la fiche du store
+  (`docs/STORE.md`, réécrite pour La Ville ; les étiquettes de confidentialité disent maintenant la
+  photo de profil et PostHog), les brouillons des pages légales (écrites en entier, liées depuis
+  Réglages).
+- **En ligne** : serveur, pages publiques et admin déployés depuis une copie propre à `afb8744`,
+  les six routes en 200 sur les deux noms, le nouveau texte servi. Migrations
+  `20261206100000_textes_provisoires_relus` (33 lignes), `20261206110000_la_ville_textes_relus`
+  (266 lignes, écrite par le nouvel outil `supabase/contenu/ville/mettre-a-jour.mjs`) et
+  `20261206120000_heure_avec_rebecca` appliquées ; les scènes hébergées égalent les sources.
+- **Vérifié** : `npm run check` vert (1 135 tests) ; sur le simulateur contre la production, compte
+  invité qui a joué : Réglages, la boutique, l'Arène, l'accueil, une plaidoirie et un récit de La
+  Ville. Le verdict d'un duel n'a pas été vu à l'écran (ce compte n'a pas de duel) : ses états
+  sont couverts par `duel.test.tsx`.
+- **Reste à Roch** : l'annonce de test « Roch est hyper belle!!! » s'affiche toujours sous « Avec
+  Rebecca » sur l'accueil de tout le monde (il a dit « pas encore » ; l'admin n'a pas de bouton pour
+  supprimer une annonce).
+- **Build 66 envoyé** (2026-12-06, archivé à `a3454fc` depuis une copie de travail propre,
+  ligne de commande) : « EXPORT SUCCEEDED », « Uploaded LEQ ». Prochain : 67.
+
+Le texte de TestFlight, cumulé depuis les notes de réunion du 24 novembre :
+
+> Nouveautés depuis le 24 novembre
+>
+> L'accueil
+>
+> - La scène du jour montre l'image de son lieu.
+> - Ta semaine s'affiche sous le bonjour, jour par jour.
+>
+> Les textes
+>
+> - Tous les textes de l'app, des pages web et de l'admin ont été relus et simplifiés.
+> - Le duel n'explique plus comment le verdict est rendu : le verdict s'appelle « Verdict de l'analyse ».
+> - Plus aucun texte « provisoire » ou « en attente » à l'écran.
+> - La Ville : les consignes ne répètent plus ce qui est écrit dessous, et aucune ne promet une durée que le minuteur contredit.
+> - Réglages : « Confidentialité », « Notifications », et les liens vers la politique de confidentialité et les conditions d'utilisation.
+>
+> La Ville
+>
+> - Le quartier : les autres joueurs ont leur maison dans la ville, à leur adresse. Touche une maison pour voir qui y vit, sa carrière, ses victoires, et le défier.
+> - Depuis une maison, le menu « … » signale ou bloque la personne. Les personnes bloquées se retrouvent dans Réglages.
+> - Sans compte, tu as aussi ta maison. Lancer un duel demande un compte.
+> - Cinq défis lancés depuis les maisons attendent une réponse au plus. Au sixième, l'app te demande d'attendre.
+> - Apparaître dans la ville : dans Réglages, tu peux retirer ta maison de la ville des autres.
+> - Par où commencer : chez toi, le café, le téléphone et le lieu de ton contexte sont ouverts dès le début, puis chaque victoire ouvre un lieu. Pendant les tests, toute la ville reste ouverte.
+> - Tes compétences : neuf compétences grandissent avec les scènes gagnées. Le résultat d'une partie dit ce qu'elle t'a apporté, Progrès les montre toutes.
+> - L'accueil montre ta dernière scène, à rejouer ou au niveau suivant, et ton duel en cours.
+> - Facile se gagne du premier coup dans chaque jeu. Expert reste exigeant.
+> - Du tac au tac : plus de temps pour lire chaque carte, et la bonne réponse change de place.
+> - Le mot juste et Juger : les réponses changent d'ordre à chaque partie.
+> - Va à l'essentiel : chaque morceau est un bouton. Après Valider, chaque morceau dit s'il fallait le couper, et pourquoi.
+> - Le ton juste : les voix se distinguent bien mieux.
+> - Lis la salle : les visages et les gestes se voient mieux. En Facile, une icône t'aide à lire chaque personne.
+> - La fiche d'un lieu ne rebondit plus, et la description d'un jeu n'est plus coupée.
+>
+> Les duels
+>
+> - Le lien d'invitation à un duel est maintenant app.liebeneloquence.com.
+>
+> Micro et navigation
+>
+> - Le micro ne s'ouvre que sur l'écran qui l'utilise. Quitter une scène pendant la préparation n'enregistre plus rien.
+> - Une longue phrase n'affiche plus « Pas de réseau » à tort.
+> - Le micro et la reconnaissance vocale sont demandés dès « Je commence », avant les secondes de préparation.
+> - Glisser sur la carte ne ramène plus à l'écran précédent.
+>
+> Dans l'admin
+>
+> - Créer et modifier un jeu, à la voix ou à la main.
+> - Offrir Complet à une personne.
+> - La porte de chaque lieu, et l'interrupteur de toute la ville.
+> - Les signalements des joueurs, et l'interrupteur du quartier.
+> - L'espace s'ouvre aussi sur app.liebeneloquence.com/admin.
+> - Plus d'erreur technique à l'écran ; chaque confirmation nomme l'action.
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites sont levées sur le projet hébergé pour
@@ -2579,7 +2667,7 @@ play on the hosted project dates from 2026-11-14. What stands between this and t
 2. **Rebecca, through Roch.** Publish a grid (it scores the duels, the Arena and the first take)
    and read the 529 provisional scenes, or correct them in her admin.
 3. **Me, at the store.** `activer-essai.mjs --eteindre` (the plan limits mean what they sell, and a new person starts La Ville with three places);
-   `docs/STORE.md` rewritten for La Ville (it dates from 2026-09-12) and the screenshots; the
+   the screenshots (`docs/STORE.md` was rewritten for La Ville on 2026-12-06); the
    first Android build, never run on a device.
 
 ## Acceptance lists of later phases (from the plan, expanded before each phase starts)
