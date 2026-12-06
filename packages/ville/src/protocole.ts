@@ -149,7 +149,11 @@ export type Commande =
    */
   | { type: 'voisins'; voisins: Voisin[] }
   | { type: 'aller'; lieu: string }
-  | { type: 'vue'; vue: 'quartier' | 'ville'; lieu?: string }
+  /**
+   * `largeur`, in world units across the screen, frames closer than the map's own zoom, at once:
+   * the pictures of the places on the phone's home are drawn with it (outils/vignettes.mjs).
+   */
+  | { type: 'vue'; vue: 'quartier' | 'ville'; lieu?: string; largeur?: number }
   /**
    * How much of the screen the host covers, top and bottom, as fractions of its height (a header,
    * a sheet): the map keeps the walking character in the band left free.

@@ -115,7 +115,7 @@ function executer(c: Commande): void {
       carte?.aller(c.lieu)
       break
     case 'vue':
-      carte?.vue(c.vue, c.lieu)
+      carte?.vue(c.vue, c.lieu, c.largeur)
       break
     case 'marges':
       if (courante?.genre === 'decor') {

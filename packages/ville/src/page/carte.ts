@@ -392,8 +392,12 @@ export class CarteVivante {
     this.suivre = true
   }
 
-  vue(vue: 'quartier' | 'ville', lieu?: string): void {
+  vue(vue: 'quartier' | 'ville', lieu?: string, largeur?: number): void {
     this.largeurVisee = vue === 'ville' ? LARGEUR_VILLE : LARGEUR_QUARTIER
+    if (largeur !== undefined) {
+      this.largeurVisee = THREE.MathUtils.clamp(largeur, 6, LARGEUR_VILLE)
+      this.largeur = this.largeurVisee
+    }
     if (vue === 'ville') {
       this.centre.copy(this.viseeSur(this.milieuDesLieux(LARGEUR_VILLE), LARGEUR_VILLE))
       this.suivre = false

@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-11-27, Le quartier live: its four migrations on the hosted project, the server and the admin deployed, the app walked on the simulator against production (section « Le quartier en ligne »); build 63 uploaded (section « Build 63 »). 2026-12-06: app.liebeneloquence.com live, build 64 (section « Le domaine de Rebecca, build 64 »). Update this file in the same commit as any change of state.
+Last updated: 2026-11-27, Le quartier live: its four migrations on the hosted project, the server and the admin deployed, the app walked on the simulator against production (section « Le quartier en ligne »); build 63 uploaded (section « Build 63 »). 2026-12-06: app.liebeneloquence.com live, build 64 (section « Le domaine de Rebecca, build 64 »); the home redrawn, on the simulator, for build 65 (section « L'accueil redessiné »). Update this file in the same commit as any change of state.
 
 How to read it: one line per phase, then the checklist of the phase in progress, then what has actually been verified on a machine versus what has only been written, then what is blocked and by whom, then the next actions in order.
 
@@ -2521,6 +2521,31 @@ Le texte de TestFlight, cumulé depuis les notes de réunion du 24 novembre :
 > - La porte de chaque lieu, et l'interrupteur de toute la ville.
 > - Les signalements des joueurs, et l'interrupteur du quartier.
 > - L'espace s'ouvre aussi sur app.liebeneloquence.com/admin.
+
+## L'accueil redessiné (2026-12-06)
+
+Roch a noté chaque écran de l'application 3 sur 10 en UI et UX et demandé de commencer par
+l'accueil, puis de passer aux autres pages une fois l'accueil validé. Le détail écran par écran est
+dans `docs/DESIGN-PASS.md` (« B1 », 2026-12-06).
+
+- **La scène du jour montre son lieu.** `packages/ville/outils/vignettes.mjs` dessine chaque lieu
+  depuis la ville 3D elle-même, de jour, cadré de près (`vue` accepte maintenant `largeur`, la
+  largeur du monde à l'écran, utilisée seulement par cet outil), plus le téléphone par son décor
+  d'appel et la ville entière pour un lieu créé par Rebecca et pour « toutes les scènes gagnées ».
+  24 images JPEG de 1062 × 900, 2 Mo en tout, dans `apps/mobile/assets/lieux`, lues par
+  `services/ville/vignettes.ts`. Un lieu ajouté à la ville se dessine en relançant l'outil.
+- **La semaine sous le bonjour**, sept jours de `ma_serie().semaine`, aujourd'hui en attente dans
+  un anneau orange ; la série en pastille seulement au-dessus de zéro. La tuile de points et ses
+  phrases sont retirées de l'écran et de `fr.ts` (dix clés mortes du bloc `aujourdhui`).
+- **Le toucher** : `components/ui/Appui.tsx`, un ressort à l'appui (une opacité avec les animations
+  réduites) et un retour haptique sur ce qui lance une scène. Le verre sous l'heure, l'entrée des
+  blocs l'un après l'autre.
+- **Vérifié** sur le simulateur (iPhone 18 Pro, Metro de développement, projet hébergé), compte
+  invité qui a joué : la scène du jour au Tribunal, « Ta dernière scène » après une partie du
+  « Ton juste » au téléphone, le verre au défilement, le mode nuit. `npm run check` vert (323 tests
+  mobiles, dont `sceneDuJour.test.tsx` : la scène, les scènes à voix haute épuisées, tout gagné,
+  une image par lieu). Pas encore vu : un duel en attente et le sujet de l'Arène sur cet accueil
+  (logique inchangée, cartes redessinées). Part dans le build 65.
 
 ## Next
 
