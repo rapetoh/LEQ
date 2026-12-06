@@ -18,6 +18,7 @@ jest.mock('expo-router', () => ({
   useRouter: () => ({ replace: mockReplace, back: mockBack, push: jest.fn() }),
   useLocalSearchParams: () => mockParams,
 }))
+jest.mock('@/components/BarreEtat', () => ({ useBarreEtatClaire: () => undefined }))
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
 }))

@@ -11,7 +11,9 @@ import { Bulle } from '@/components/Bulle'
 import { Bouton } from '@/components/ui/Bouton'
 import { Carte } from '@/components/ui/Carte'
 import { Titre } from '@/components/ui/Titre'
+import { Halo } from '@/components/ui/Halo'
 import { Icone } from '@/components/ui/Icone'
+import { Pulsation } from '@/components/ui/Pulsation'
 import { useSuiviPrise } from '@/hooks/useSuiviPrise'
 import { t } from '@/i18n/fr'
 import { useDemarrage, useDrapeaux } from '@/services/configuration'
@@ -22,7 +24,7 @@ import { file } from '@/services/prises'
 import { ecrireProfilLocal } from '@/services/profilLocal'
 import { supabase } from '@/services/supabase'
 import { useContexteTheme, useTheme } from '@/theme/ThemeProvider'
-import { espaces, typographie } from '@/theme/tokens'
+import { couleurs, espaces, typographie } from '@/theme/tokens'
 import { allerAOnglet } from '@/services/onglets'
 
 // A5 · L'analyse, X2 · L'envoi, X3 · L'analyse a échoué: one screen, several states.
@@ -137,7 +139,11 @@ export function EcranAnalyse({ id, suite }: { id: string | null; suite: 'profil'
       ]}
     >
       <View style={styles.centre}>
-        <Bulle taille="moyenne" calme={echec !== null} visage={echec ? 'sourit' : 'attend'} />
+        <View style={styles.bulle}>
+          <Halo couleur={couleurs.or} intensite={echec ? 0.12 : 0.2} />
+          {echec === null ? <Pulsation diametre={100} couleur={couleurs.or} portee={2.1} /> : null}
+          <Bulle taille="moyenne" calme={echec !== null} visage={echec ? 'sourit' : 'attend'} />
+        </View>
         <Titre niveau="ecran" surFondSombre centre>
           {titre}
         </Titre>
@@ -149,7 +155,7 @@ export function EcranAnalyse({ id, suite }: { id: string | null; suite: 'profil'
       </View>
 
       {echec === null ? (
-        <View style={styles.etapes}>
+        <View style={[styles.etapes, { backgroundColor: theme.heroCarte }]}>
           {(suivi.phase === 'serveur'
             ? (suite === 'retour' ? ETAPES_RETOUR : ETAPES).map((cle, index) => ({
                 libelle: t(`analyse.${cle}`),
@@ -169,35 +175,47 @@ export function EcranAnalyse({ id, suite }: { id: string | null; suite: 'profil'
                 { libelle: t('analyse.enCours'), etat: 'a_venir' },
                 { libelle: t('analyse.retourIci'), etat: 'a_venir' },
               ]
-          ).map((ligne) => (
-            <Carte key={ligne.libelle} teinte="sombre" style={styles.etape}>
-              <View style={styles.ligne}>
-                {/* The step being worked on turns. Three still dots and a colour change did not
-                    read as anything happening: people expect the thing that spins. */}
-                {ligne.etat === 'courant' && !mouvementReduit ? (
-                  <ActivityIndicator size="small" color={theme.voix} style={styles.point} />
-                ) : (
-                  <View
-                    style={[
-                      styles.point,
-                      {
-                        backgroundColor: ligne.etat === 'a_venir' ? theme.heroBordure : theme.voix,
-                      },
-                    ]}
-                  />
-                )}
-                <Text
+          ).map((ligne, index) => (
+            <View
+              key={ligne.libelle}
+              style={[
+                styles.ligne,
+                styles.etape,
+                index > 0 && {
+                  borderTopWidth: StyleSheet.hairlineWidth,
+                  borderColor: theme.heroBordure,
+                },
+              ]}
+            >
+              {/* The step being worked on turns. Three still dots and a colour change did not
+                  read as anything happening: people expect the thing that spins. */}
+              {ligne.etat === 'courant' && !mouvementReduit ? (
+                <ActivityIndicator size="small" color={theme.voix} style={styles.point} />
+              ) : ligne.etat === 'fait' ? (
+                <View style={[styles.point, { backgroundColor: theme.voix }]}>
+                  <Icone sf="checkmark" material="check" taille={12} couleur={theme.hero} />
+                </View>
+              ) : (
+                <View
                   style={[
-                    typographie.corpsFort,
-                    {
-                      color: ligne.etat === 'a_venir' ? theme.heroTexteSecondaire : theme.heroTexte,
-                    },
+                    styles.point,
+                    styles.pointVide,
+                    { borderColor: ligne.etat === 'courant' ? theme.voix : theme.heroBordure },
                   ]}
-                >
-                  {ligne.libelle}
-                </Text>
-              </View>
-            </Carte>
+                />
+              )}
+              <Text
+                style={[
+                  typographie.corpsFort,
+                  styles.libelle,
+                  {
+                    color: ligne.etat === 'a_venir' ? theme.heroTexteSecondaire : theme.heroTexte,
+                  },
+                ]}
+              >
+                {ligne.libelle}
+              </Text>
+            </View>
           ))}
         </View>
       ) : null}
@@ -251,11 +269,20 @@ export function EcranAnalyse({ id, suite }: { id: string | null; suite: 'profil'
 
 const styles = StyleSheet.create({
   contenu: { flexGrow: 1, paddingHorizontal: espaces.xl, gap: espaces.l },
-  centre: { alignItems: 'center', gap: espaces.m },
+  centre: { alignItems: 'center', gap: espaces.m, marginTop: 'auto' },
+  bulle: { width: 220, height: 170, alignItems: 'center', justifyContent: 'center' },
   corps: { textAlign: 'center' },
-  etapes: { gap: espaces.s },
+  etapes: { borderRadius: 22, paddingHorizontal: espaces.l },
   etape: { paddingVertical: espaces.m },
-  ligne: { flexDirection: 'row', alignItems: 'center', gap: espaces.s },
-  point: { width: 10, height: 10, borderRadius: 5 },
+  ligne: { flexDirection: 'row', alignItems: 'center', gap: espaces.m },
+  point: {
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  pointVide: { borderWidth: 1.5 },
+  libelle: { flex: 1 },
   actions: { marginTop: 'auto', gap: espaces.s, paddingTop: espaces.l },
 })

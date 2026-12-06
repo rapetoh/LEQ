@@ -13,6 +13,7 @@ import {
 } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
+import { useBarreEtatClaire } from '@/components/BarreEtat'
 import { Bulle } from '@/components/Bulle'
 import { Bouton } from '@/components/ui/Bouton'
 import { Degrade } from '@/components/ui/Degrade'
@@ -30,11 +31,12 @@ import { lireProfilLocal } from '@/services/profilLocal'
 import { supabase } from '@/services/supabase'
 import { compter } from '@/services/usage'
 import { useTheme } from '@/theme/ThemeProvider'
-import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
+import { couleurs, espaces, polices, rayons, themeSombre, typographie } from '@/theme/tokens'
 import { allerAOnglet } from '@/services/onglets'
 
-// A7 · Garder son profil, as the mockup draws it: the profile the person just earned, held in a
-// bleu nuit card, one line, and the doors. Apple and Google through the system sheet, e-mail
+// A7 · Garder son profil: the profile the person just earned, held in a blue card, one line, and
+// the doors, on the night of the rest of the onboarding (the mockup drew it on the light ground,
+// which broke the first minute in two right before the last step). Apple and Google through the system sheet, e-mail
 // through a six-digit code. Refusing keeps everything on the phone.
 
 type Etape = 'choix' | 'email' | 'code' | 'prenom'
@@ -55,6 +57,7 @@ export default function Compte() {
   // Sent by a door that needs an account: the intro says which, and the screen returns there.
   const raison = estRaisonCompte(params.raison) ? params.raison : null
   const theme = useTheme()
+  useBarreEtatClaire()
   const router = useRouter()
   const insets = useSafeAreaInsets()
   const { marquerAccueilTermine } = useDemarrage()
@@ -208,7 +211,7 @@ export default function Compte() {
 
   const champ = [
     styles.champ,
-    { borderColor: theme.bordure, color: theme.texte, backgroundColor: theme.carte },
+    { borderColor: theme.heroBordure, color: theme.heroTexte, backgroundColor: theme.heroCarte },
   ]
   const debit = mesures?.debit.mots_par_minute ?? null
 
@@ -217,8 +220,8 @@ export default function Compte() {
       {fournisseurDisponible('apple') ? (
         <Bouton
           libelle={t('compte.apple')}
-          variante="nuit"
-          icone={<LogoApple couleur={couleurs.blanc} />}
+          variante="blanc"
+          icone={<LogoApple couleur={couleurs.bleuNuit} />}
           chargement={fournisseurEnCours === 'apple'}
           desactive={fournisseurEnCours !== null}
           onPress={() => void continuerAvec('apple')}
@@ -227,7 +230,8 @@ export default function Compte() {
       {fournisseurDisponible('google') ? (
         <Bouton
           libelle={t('compte.google')}
-          variante="blanc"
+          variante="secondaire"
+          surFondSombre
           icone={<LogoGoogle />}
           chargement={fournisseurEnCours === 'google'}
           desactive={fournisseurEnCours !== null}
@@ -237,6 +241,7 @@ export default function Compte() {
       <Bouton
         libelle={t('compte.email')}
         variante="texte"
+        surFondSombre
         desactive={fournisseurEnCours !== null}
         onPress={() => setEtape('email')}
       />
@@ -245,7 +250,7 @@ export default function Compte() {
 
   return (
     <KeyboardAvoidingView
-      style={{ flex: 1, backgroundColor: theme.fond }}
+      style={{ flex: 1, backgroundColor: theme.hero }}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <ScrollView
@@ -271,10 +276,10 @@ export default function Compte() {
                 <Bulle taille="moyenne" style={styles.bulle} />
               )}
               <View style={styles.titres}>
-                <Text style={[styles.titre, { color: theme.texte }]}>
+                <Text style={[styles.titre, { color: theme.heroTexte }]}>
                   {connexion ? t('compte.titreConnexion') : t('compte.titre')}
                 </Text>
-                <Text style={[styles.sousTitre, { color: theme.texteSecondaire }]}>
+                <Text style={[styles.sousTitre, { color: theme.heroTexteSecondaire }]}>
                   {raison
                     ? t(`compte.raisons.${raison}`)
                     : connexion
@@ -290,16 +295,19 @@ export default function Compte() {
             <>
               <Bulle taille="petite" style={styles.bulle} />
               <View style={styles.titres}>
-                <Text style={[styles.titre, { color: theme.texte }]}>{t('compte.emailTitre')}</Text>
-                <Text style={[styles.sousTitre, { color: theme.texteSecondaire }]}>
+                <Text style={[styles.titre, { color: theme.heroTexte }]}>
+                  {t('compte.emailTitre')}
+                </Text>
+                <Text style={[styles.sousTitre, { color: theme.heroTexteSecondaire }]}>
                   {t('compte.emailIntro')}
                 </Text>
               </View>
               <View style={styles.formulaire}>
-                <Text style={[typographie.etiquette, { color: theme.texteSecondaire }]}>
+                <Text style={[typographie.etiquette, { color: theme.heroTexteSecondaire }]}>
                   {t('compte.emailChamp')}
                 </Text>
                 <TextInput
+                  keyboardAppearance="dark"
                   accessibilityLabel={t('compte.emailChamp')}
                   style={champ}
                   value={email}
@@ -318,6 +326,7 @@ export default function Compte() {
                 <Bouton
                   libelle={t('commun.retour')}
                   variante="texte"
+                  surFondSombre
                   onPress={() => {
                     setErreur(null)
                     setEtape('choix')
@@ -331,16 +340,19 @@ export default function Compte() {
             <>
               <Bulle taille="petite" style={styles.bulle} />
               <View style={styles.titres}>
-                <Text style={[styles.titre, { color: theme.texte }]}>{t('compte.codeTitre')}</Text>
-                <Text style={[styles.sousTitre, { color: theme.texteSecondaire }]}>
+                <Text style={[styles.titre, { color: theme.heroTexte }]}>
+                  {t('compte.codeTitre')}
+                </Text>
+                <Text style={[styles.sousTitre, { color: theme.heroTexteSecondaire }]}>
                   {t('compte.codeEnvoye', { email: email.trim() })}
                 </Text>
               </View>
               <View style={styles.formulaire}>
-                <Text style={[typographie.etiquette, { color: theme.texteSecondaire }]}>
+                <Text style={[typographie.etiquette, { color: theme.heroTexteSecondaire }]}>
                   {t('compte.codeChamp')}
                 </Text>
                 <TextInput
+                  keyboardAppearance="dark"
                   accessibilityLabel={t('compte.codeChamp')}
                   style={[champ, styles.champCode]}
                   value={code}
@@ -359,6 +371,7 @@ export default function Compte() {
                 <Bouton
                   libelle={t('compte.autreAdresse')}
                   variante="texte"
+                  surFondSombre
                   onPress={() => {
                     setErreur(null)
                     setCode('')
@@ -373,22 +386,23 @@ export default function Compte() {
             <>
               <Bulle taille="petite" style={styles.bulle} />
               <View style={styles.titres}>
-                <Text style={[styles.titre, { color: theme.texte }]}>
+                <Text style={[styles.titre, { color: theme.heroTexte }]}>
                   {t('compte.prenomTitre')}
                 </Text>
-                <Text style={[styles.sousTitre, { color: theme.texteSecondaire }]}>
+                <Text style={[styles.sousTitre, { color: theme.heroTexteSecondaire }]}>
                   {t('compte.prenomAide')}
                 </Text>
               </View>
               <View style={styles.formulaire}>
                 <TextInput
+                  keyboardAppearance="dark"
                   style={champ}
                   value={prenom}
                   onChangeText={setPrenom}
                   autoComplete="given-name"
                   textContentType="givenName"
                   placeholder={t('compte.prenomChamp')}
-                  placeholderTextColor={theme.texteTertiaire}
+                  placeholderTextColor={theme.heroTexteSecondaire}
                   autoFocus
                 />
                 <Bouton
@@ -401,7 +415,7 @@ export default function Compte() {
           ) : null}
 
           {erreur ? (
-            <Text style={[typographie.petit, styles.erreur, { color: theme.erreur }]}>
+            <Text style={[typographie.petit, styles.erreur, { color: themeSombre.erreur }]}>
               {erreur}
             </Text>
           ) : null}
@@ -410,15 +424,15 @@ export default function Compte() {
         {etape === 'choix' && connexion ? (
           <View style={styles.pied}>
             <Pressable accessibilityRole="button" onPress={() => router.back()} hitSlop={8}>
-              <Text style={[styles.plusTard, { color: theme.lien }]}>{t('commun.retour')}</Text>
+              <Text style={[styles.plusTard, { color: theme.voix }]}>{t('commun.retour')}</Text>
             </Pressable>
           </View>
         ) : etape === 'choix' ? (
           <View style={styles.pied}>
             <Pressable accessibilityRole="button" onPress={terminer} hitSlop={8}>
-              <Text style={[styles.plusTard, { color: theme.lien }]}>{t('compte.plusTard')}</Text>
+              <Text style={[styles.plusTard, { color: theme.voix }]}>{t('compte.plusTard')}</Text>
             </Pressable>
-            <Text style={[styles.note, { color: theme.texteTertiaire }]}>
+            <Text style={[styles.note, { color: theme.heroTexteSecondaire }]}>
               {t('compte.resteIci')}
             </Text>
           </View>

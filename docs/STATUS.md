@@ -2655,8 +2655,14 @@ dans `docs/DESIGN-PASS.md` (« A1, A1b, A2, A3, A4 et B4, A6 », 2026-12-06).
 - **Vérifié** sur le simulateur (iPhone 18 Pro, Metro de développement) de A1 à la prise, l'écran
   de prise avant et pendant l'enregistrement, A6 avec un profil local écrit pour l'essai (la route
   d'essai n'est pas versée). `npm run check` vert, dont `questionsAccueil.test.tsx` (trois
-  touchers mènent à la prise, le retour garde la réponse). Reste : A5 (l'analyse) et A7 (le
-  compte), puis les onglets.
+  touchers mènent à la prise, le retour garde la réponse).
+- **A5 et A7 ensuite.** L'analyse : Bulle réfléchit dans ses anneaux, les étapes en une liste
+  (faite cochée en or, en cours qui tourne, à venir en cercle vide). Le compte passe sur la nuit
+  comme le reste de la première minute : Apple en blanc, Google en contour, le clavier sombre,
+  « par e-mail » insécable dans le titre. Vérifié de bout en bout sur le simulateur contre le
+  projet hébergé : une prise de 63 secondes, l'anneau passé au vert à 1:00, l'analyse étape par
+  étape, puis le profil avec ses vraies mesures (109 mots par minute, sous la zone), puis le compte.
+- **Build 67** archivé depuis une copie de travail propre au commit qui porte ce paragraphe.
 
 ## Next
 

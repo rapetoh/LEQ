@@ -167,7 +167,7 @@ export const fr = {
     apple: 'Continuer avec Apple',
     google: 'Continuer avec Google',
     email: 'Continuer avec mon e-mail',
-    emailTitre: 'Reçois ton code par e\u2011mail',
+    emailTitre: 'Reçois ton code par\u00a0e\u2011mail',
     emailIntro: 'Il arrive en quelques secondes.',
     emailChamp: 'Ton adresse e-mail',
     emailEnvoyer: 'Recevoir un code',
