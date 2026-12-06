@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-11-27, Le quartier live: its four migrations on the hosted project, the server and the admin deployed, the app walked on the simulator against production (section « Le quartier en ligne »); build 63 uploaded (section « Build 63 »). 2026-12-06: app.liebeneloquence.com live, build 64 (section « Le domaine de Rebecca, build 64 »); the home redrawn, build 65 uploaded (section « L'accueil redessiné »). The text reread on every surface, live on the server and the hosted project, build 66 (section « Le texte relu partout, build 66 »). Update this file in the same commit as any change of state.
+Last updated: 2026-11-27, Le quartier live: its four migrations on the hosted project, the server and the admin deployed, the app walked on the simulator against production (section « Le quartier en ligne »); build 63 uploaded (section « Build 63 »). 2026-12-06: app.liebeneloquence.com live, build 64 (section « Le domaine de Rebecca, build 64 »); the home redrawn, build 65 uploaded (section « L'accueil redessiné »). The text reread on every surface, live on the server and the hosted project, build 66 (section « Le texte relu partout, build 66 »). The onboarding redrawn (section « La première minute redessinée »). Update this file in the same commit as any change of state.
 
 How to read it: one line per phase, then the checklist of the phase in progress, then what has actually been verified on a machine versus what has only been written, then what is blocked and by whom, then the next actions in order.
 
@@ -2636,6 +2636,28 @@ Le texte de TestFlight, cumulé depuis les notes de réunion du 24 novembre :
 > - Les signalements des joueurs, et l'interrupteur du quartier.
 > - L'espace s'ouvre aussi sur app.liebeneloquence.com/admin.
 > - Plus d'erreur technique à l'écran ; chaque confirmation nomme l'action.
+
+
+## La première minute redessinée (2026-12-06)
+
+Après l'accueil (noté 6 à 7 sur 10 par Roch), les écrans que voit une personne qui vient de
+télécharger l'application, dans l'ordre où elle les voit. Le détail et la maquette écartée sont
+dans `docs/DESIGN-PASS.md` (« A1, A1b, A2, A3, A4 et B4, A6 », 2026-12-06).
+
+- **Les images de la ville sur l'accueil.** `packages/ville/outils/affiches.mjs` dessine trois
+  scènes depuis les décors 3D, avec les personnages du casting : la salle pleine de l'auditorium
+  (A1), une audience au tribunal (A1b, La Ville), l'orateur au pupitre (A1b, L'Arène).
+  `apps/mobile/assets/accueil`, trois JPEG de 1206 × 1680, 315 Ko en tout.
+- **Les pièces partagées** : `components/ui/Photo.tsx` (l'image qui respire, le fondu par arrêts,
+  repris par l'accueil), `components/ui/Halo.tsx`, `components/ui/Pulsation.tsx`.
+- **Le texte** : aucune phrase nouvelle. `decouverte.ville` et `retour.silencesDetail` prennent des
+  espaces insécables (« prends la parole », « 3 tenus » ne se coupent plus) ;
+  `questions.continuer` est retirée avec son bouton.
+- **Vérifié** sur le simulateur (iPhone 18 Pro, Metro de développement) de A1 à la prise, l'écran
+  de prise avant et pendant l'enregistrement, A6 avec un profil local écrit pour l'essai (la route
+  d'essai n'est pas versée). `npm run check` vert, dont `questionsAccueil.test.tsx` (trois
+  touchers mènent à la prise, le retour garde la réponse). Reste : A5 (l'analyse) et A7 (le
+  compte), puis les onglets.
 
 ## Next
 

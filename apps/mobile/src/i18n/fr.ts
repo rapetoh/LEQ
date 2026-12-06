@@ -71,7 +71,7 @@ export const fr = {
     commencer: "C'est parti",
     defi: 'Un défi par jour',
     defiCorps: 'Chaque jour, tu enregistres une prise de deux minutes.',
-    ville: 'Une ville où tu prends la parole',
+    ville: 'Une ville où tu prends la parole',
     villeCorps:
       'Tu plaides au tribunal, tu négocies au marché, tu passes un entretien. Les personnages réagissent à ce que tu dis.',
     retour: 'Un retour sur ta voix',
@@ -86,7 +86,6 @@ export const fr = {
 
   questions: {
     compteur: 'Question {{numero}} sur {{total}}',
-    continuer: 'Continuer',
     note: 'Tes réponses construisent ton parcours',
   },
   prise: {
@@ -593,7 +592,7 @@ export const fr = {
     bequilles: 'mots béquilles',
     bequilleMot: '« {{mot}} »',
     silencesTenus: 'silences tenus',
-    silencesDetail: 'silences, {{tenus}} tenus',
+    silencesDetail: 'silences, {{tenus}} tenus',
     pointsForts: 'Ce qui a marché',
     axes: 'À travailler ensuite',
     // The written feedback (2026-11-12): moments quoted from the take, then one thing to try.

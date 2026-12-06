@@ -5,14 +5,17 @@ import { useMinuteries } from '@/hooks/useMinuteries'
 import { usePorteMicro } from '@/hooks/usePorteMicro'
 import { useNetworkState } from 'expo-network'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { AnneauProgression } from '@/components/AnneauProgression'
 import { Bulle } from '@/components/Bulle'
 import { Onde } from '@/components/Onde'
+import { Appui } from '@/components/ui/Appui'
 import { Bouton } from '@/components/ui/Bouton'
 import { Carte } from '@/components/ui/Carte'
+import { Icone } from '@/components/ui/Icone'
+import { Pulsation } from '@/components/ui/Pulsation'
 import { t } from '@/i18n/fr'
 import { enregistrement } from '@/services/enregistrement'
 import { demanderMicro } from '@/services/micro'
@@ -20,7 +23,7 @@ import { file, horodatageLocal } from '@/services/prises'
 import { compter } from '@/services/usage'
 import { useBarreEtatClaire } from '@/components/BarreEtat'
 import { useTheme } from '@/theme/ThemeProvider'
-import { espaces, polices, rayons, typographie } from '@/theme/tokens'
+import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
 
 // The recording screen shared by A4 (diagnostic) and B4 (a step, an Arena or duel take).
 // The room goes quiet: Bulle listens without moving, nothing judges. X4 is the offline
@@ -31,6 +34,9 @@ import { espaces, polices, rayons, typographie } from '@/theme/tokens'
 // listening line under it and the timer inside a ring that fills from zero to the maximum;
 // every other take shows its title small at the top, the timer alone at 56 points, the
 // waveform across the screen over a faint gold baseline, and the listening line under it.
+// One round button in the thumb's reach starts the take, the way a recorder does, and the stop
+// button takes its place, the rings of a voice going out from it while it records; ring, rings
+// and stop square turn green once the take is long enough to be sent.
 
 const NB_BARRES = 40
 type Phase = 'lecture' | 'preparation' | 'pret' | 'en_cours' | 'terminee' | 'erreur'
@@ -228,6 +234,8 @@ export function EcranPrise(props: ProprietesPrise) {
   }
 
   const anneau = type === 'diagnostic'
+  // Long enough to be sent: the ring and the stop button turn green, the take may end.
+  const assez = phase === 'en_cours' && secondes >= dureeMin
   const enregistre = phase !== 'lecture' && phase !== 'preparation'
   const ligneEcoute = (
     <View style={styles.ecoute}>
@@ -335,6 +343,7 @@ export function EcranPrise(props: ProprietesPrise) {
             progression={dureeMax > 0 ? secondes / dureeMax : 0}
             diametre={190}
             piste={theme.heroCarte}
+            couleur={assez ? theme.succes : theme.voix}
           >
             <Text style={[styles.chronoAnneau, { color: theme.heroTexte }]}>
               {formaterDuree(secondes)}
@@ -343,7 +352,7 @@ export function EcranPrise(props: ProprietesPrise) {
               {t('prise.plage', { min: formaterDuree(dureeMin), max: formaterDuree(dureeMax) })}
             </Text>
           </AnneauProgression>
-          <View style={styles.ondeEtroite}>
+          <View style={[styles.ondeEtroite, phase !== 'en_cours' && styles.attente]}>
             <Onde niveaux={niveaux} hauteur={44} />
           </View>
         </View>
@@ -359,7 +368,9 @@ export function EcranPrise(props: ProprietesPrise) {
               {t('prise.plage', { min: formaterDuree(dureeMin), max: formaterDuree(dureeMax) })}
             </Text>
           </View>
-          <Onde niveaux={niveaux} hauteur={132} ligneDeBase />
+          <View style={[styles.ondeLarge, phase !== 'en_cours' && styles.attente]}>
+            <Onde niveaux={niveaux} hauteur={132} ligneDeBase />
+          </View>
           {ligneEcoute}
         </View>
       ) : null}
@@ -399,11 +410,41 @@ export function EcranPrise(props: ProprietesPrise) {
           />
         ) : null}
         {phase === 'pret' || phase === 'erreur' ? (
-          <Bouton
-            libelle={t('prise.demarrer')}
-            chargement={demarrageEnCours}
-            onPress={() => void demarrer()}
-          />
+          <View style={styles.commandes}>
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => {
+                void abandonner().then(onAnnuler)
+              }}
+              style={({ pressed }) => [styles.commande, pressed && styles.presse]}
+            >
+              <Text style={[styles.commandeTexte, { color: theme.heroTexteSecondaire }]}>
+                {t('prise.annuler')}
+              </Text>
+            </Pressable>
+            <View style={styles.boutonRond}>
+              <Appui
+                echelle={0.92}
+                vibre
+                accessibilityRole="button"
+                accessibilityLabel={t('prise.demarrer')}
+                accessibilityState={{ busy: demarrageEnCours }}
+                disabled={demarrageEnCours}
+                onPress={() => void demarrer()}
+                style={[styles.rond, styles.enregistrer, { backgroundColor: theme.accent }]}
+              >
+                {demarrageEnCours ? (
+                  <ActivityIndicator color={theme.accentTexte} />
+                ) : (
+                  <Icone sf="mic.fill" material="mic" taille={34} couleur={theme.accentTexte} />
+                )}
+              </Appui>
+              <Text style={[styles.legende, { color: theme.heroTexte }]}>
+                {t('prise.demarrer')}
+              </Text>
+            </View>
+            <View style={styles.commande} />
+          </View>
         ) : null}
         {phase === 'en_cours' ? (
           <View style={styles.commandes}>
@@ -416,32 +457,33 @@ export function EcranPrise(props: ProprietesPrise) {
                 {t('prise.refaire')}
               </Text>
             </Pressable>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t('prise.terminer')}
-              onPress={() => void terminer()}
-              style={({ pressed }) => [
-                styles.stop,
-                { backgroundColor: theme.heroCarte, borderColor: theme.heroBordure },
-                pressed && styles.presse,
-              ]}
-            >
-              <View style={[styles.carre, { backgroundColor: theme.voix }]} />
-            </Pressable>
-            <Pressable
-              accessibilityRole="button"
-              onPress={() => void terminer()}
-              style={({ pressed }) => [styles.commande, pressed && styles.presse]}
-            >
-              <Text
-                style={[styles.commandeTexte, styles.droite, { color: theme.heroTexteSecondaire }]}
-              >
+            <View style={styles.boutonRond}>
+              <View style={styles.rond}>
+                <Pulsation diametre={92} couleur={assez ? theme.succes : theme.voix} portee={1.32} />
+                <Appui
+                  echelle={0.92}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('prise.terminer')}
+                  onPress={() => void terminer()}
+                  style={[
+                    styles.rond,
+                    styles.stop,
+                    { backgroundColor: theme.heroCarte, borderColor: theme.heroBordure },
+                  ]}
+                >
+                  <View
+                    style={[styles.carre, { backgroundColor: assez ? theme.succes : theme.voix }]}
+                  />
+                </Appui>
+              </View>
+              <Text style={[styles.legende, { color: theme.heroTexte }]}>
                 {t('prise.terminer')}
               </Text>
-            </Pressable>
+            </View>
+            <View style={styles.commande} />
           </View>
         ) : null}
-        {phase !== 'en_cours' ? (
+        {phase === 'lecture' || phase === 'preparation' ? (
           <Bouton
             libelle={t('prise.annuler')}
             variante="texte"
@@ -512,15 +554,24 @@ const styles = StyleSheet.create({
   commandes: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   commande: { width: 92, minHeight: 44, justifyContent: 'center' },
   commandeTexte: { fontFamily: polices.semiBold, fontSize: 15, lineHeight: 20 },
-  droite: { textAlign: 'right' },
-  stop: {
+  boutonRond: { alignItems: 'center', gap: espaces.l },
+  rond: {
     width: 92,
     height: 92,
     borderRadius: 46,
-    borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },
+  enregistrer: {
+    shadowColor: couleurs.orange,
+    shadowOpacity: 0.45,
+    shadowRadius: 18,
+    shadowOffset: { width: 0, height: 6 },
+  },
+  stop: { borderWidth: 1 },
+  legende: { fontFamily: polices.bold, fontSize: 14, lineHeight: 18 },
+  attente: { opacity: 0.3 },
+  ondeLarge: { alignSelf: 'stretch' },
   carre: { width: 32, height: 32, borderRadius: rayons.s - 2 },
   presse: { opacity: 0.85 },
 })

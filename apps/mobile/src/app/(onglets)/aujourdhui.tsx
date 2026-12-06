@@ -1,7 +1,7 @@
 import { estParlee, type Mecanique, type Rang, type Serie } from '@leq/domaine'
 import { BlurView } from 'expo-blur'
 import { useRouter } from 'expo-router'
-import { useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import {
   Image,
   Pressable,
@@ -10,7 +10,6 @@ import {
   Text,
   View,
   type ImageSourcePropType,
-  type LayoutChangeEvent,
 } from 'react-native'
 import Animated, {
   Extrapolation,
@@ -21,7 +20,6 @@ import Animated, {
   useSharedValue,
 } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 
 import { nombreEntier as formaterEntier } from '@/services/nombres'
 import { AnneauProgression } from '@/components/AnneauProgression'
@@ -32,6 +30,7 @@ import { useLienReservation } from '@/components/CarteTeteATete'
 import { Carte } from '@/components/ui/Carte'
 import { Os, Squelette } from '@/components/ui/Squelette'
 import { Appui } from '@/components/ui/Appui'
+import { Fondu, PhotoVivante } from '@/components/ui/Photo'
 import { Degrade } from '@/components/ui/Degrade'
 import { Icone } from '@/components/ui/Icone'
 import { PorteCompte } from '@/components/PorteCompte'
@@ -478,38 +477,6 @@ function SemaineSerie({ serie }: { serie: Serie }) {
 }
 
 /**
- * The fade from the place's picture into the card: a light shade at the top for the pill, clear
- * over the building, then bleu nuit, solid over the last stretch so the words below sit on one
- * ground. It overhangs the picture by two points, so no line of the picture shows at the seam.
- */
-function FonduScene() {
-  const [taille, setTaille] = useState<{ l: number; h: number } | null>(null)
-  const surLayout = (e: LayoutChangeEvent) => {
-    const { width, height } = e.nativeEvent.layout
-    if (!taille || taille.l !== width || taille.h !== height) setTaille({ l: width, h: height })
-  }
-  return (
-    <View style={styles.fondu} onLayout={surLayout} pointerEvents="none">
-      {taille ? (
-        <Svg width={taille.l} height={taille.h}>
-          <Defs>
-            <LinearGradient id="fondu-scene" x1="0" y1="0" x2="0" y2="1">
-              <Stop offset="0" stopColor={couleurs.bleuNuit} stopOpacity={0.28} />
-              <Stop offset="0.22" stopColor={couleurs.bleuNuit} stopOpacity={0} />
-              <Stop offset="0.5" stopColor={couleurs.bleuNuit} stopOpacity={0.1} />
-              <Stop offset="0.72" stopColor={couleurs.bleuNuit} stopOpacity={0.72} />
-              <Stop offset="0.9" stopColor={couleurs.bleuNuit} stopOpacity={1} />
-              <Stop offset="1" stopColor={couleurs.bleuNuit} stopOpacity={1} />
-            </LinearGradient>
-          </Defs>
-          <Rect width={taille.l} height={taille.h} fill="url(#fondu-scene)" />
-        </Svg>
-      ) : null}
-    </View>
-  )
-}
-
-/**
  * The hero of the day: the place's picture at the top, fading into bleu nuit, the scene written
  * over the fade, one button. The whole card is the button: a scene starts wherever it is touched.
  */
@@ -553,8 +520,8 @@ function HeroScene({
     >
       <View style={[styles.heroScene, theme.sombre && styles.heroSceneNuit]}>
         <View style={styles.heroImage}>
-          <Image source={image} style={styles.heroPhoto} resizeMode="cover" />
-          <FonduScene />
+          <PhotoVivante source={image} />
+          <Fondu couleur={couleurs.bleuNuit} />
           {pilule ? (
             <View style={styles.heroPilule}>
               <BlurView intensity={30} tint="dark" style={StyleSheet.absoluteFill} />
@@ -1044,8 +1011,6 @@ const styles = StyleSheet.create({
   },
   heroSceneNuit: { borderWidth: 1, borderColor: 'rgba(255, 255, 255, 0.1)' },
   heroImage: { width: '100%', aspectRatio: RATIO_VIGNETTE, overflow: 'hidden' },
-  heroPhoto: { width: '100%', height: '100%' },
-  fondu: { position: 'absolute', top: 0, left: 0, right: 0, bottom: -2 },
   heroPilule: {
     position: 'absolute',
     top: 14,

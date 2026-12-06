@@ -5,7 +5,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { Bulle } from '@/components/Bulle'
 import { Bouton } from '@/components/ui/Bouton'
-import { Carte } from '@/components/ui/Carte'
+import { Halo } from '@/components/ui/Halo'
+import { Pulsation } from '@/components/ui/Pulsation'
 import { Icone, type NomMaterial, type NomSF } from '@/components/ui/Icone'
 import { Titre } from '@/components/ui/Titre'
 import { t } from '@/i18n/fr'
@@ -13,10 +14,13 @@ import { useDemarrage } from '@/services/configuration'
 import { demanderMicro } from '@/services/micro'
 import { useBarreEtatClaire } from '@/components/BarreEtat'
 import { useTheme } from '@/theme/ThemeProvider'
-import { espaces, rayons, typographie } from '@/theme/tokens'
+import { couleurs, espaces, rayons, themeSombre, typographie } from '@/theme/tokens'
 import { allerAOnglet } from '@/services/onglets'
 
-// A2 · Le micro, le contrat. Three promises before the system prompt.
+// A2 · Le micro, le contrat. Three promises before the system prompt. Bulle listens, the rings of
+// a voice going out from it; the promises are one list, each with the sign of what it promises
+// (the voice analysed, nothing published, everything deletable), in the thumb's reach above the
+// button.
 
 const PROMESSES: { texte: string; sf: NomSF; material: NomMaterial }[] = [
   { texte: t('accueil.micro.promesse1'), sf: 'waveform', material: 'graphic-eq' },
@@ -69,22 +73,33 @@ export default function Micro() {
       ]}
     >
       <View style={styles.entete}>
-        <Bulle taille="moyenne" visage="sourit" />
+        <BulleEcoute />
         <Titre niveau="ecran" surFondSombre centre>
           {t('accueil.micro.titre')}
         </Titre>
       </View>
 
-      <View style={styles.promesses}>
-        {PROMESSES.map((promesse) => (
-          <Carte key={promesse.sf} teinte="sombre" style={styles.promesse}>
-            <View style={[styles.pastille, { backgroundColor: theme.voix }]}>
-              <Icone sf="checkmark" material="check" taille={14} couleur={theme.hero} />
+      <View style={[styles.promesses, { backgroundColor: theme.heroCarte }]}>
+        {PROMESSES.map((promesse, i) => (
+          <View
+            key={promesse.sf}
+            style={[
+              styles.promesse,
+              i > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderColor: theme.heroBordure },
+            ]}
+          >
+            <View style={[styles.pastille, { backgroundColor: themeSombre.voixDoux }]}>
+              <Icone
+                sf={promesse.sf}
+                material={promesse.material}
+                taille={17}
+                couleur={theme.voix}
+              />
             </View>
             <Text style={[typographie.corpsFort, styles.promesseTexte, { color: theme.heroTexte }]}>
               {promesse.texte}
             </Text>
-          </Carte>
+          </View>
         ))}
       </View>
 
@@ -122,20 +137,31 @@ export default function Micro() {
   )
 }
 
+/** Bulle listening: rings leave it in turn and fade, the way a voice carries. */
+function BulleEcoute() {
+  return (
+    <View style={styles.ecoute}>
+      <Halo couleur={couleurs.or} intensite={0.2} />
+      <Pulsation diametre={105} couleur={couleurs.or} portee={2.3} />
+      <Bulle taille="moyenne" visage="sourit" />
+    </View>
+  )
+}
+
 const styles = StyleSheet.create({
   contenu: { flexGrow: 1, paddingHorizontal: espaces.xl, gap: espaces.l },
-  entete: { alignItems: 'center', gap: espaces.l, marginTop: espaces.xl },
-  promesses: { gap: espaces.s, marginTop: espaces.xs },
-  promesse: { flexDirection: 'row', alignItems: 'flex-start', gap: espaces.m },
+  entete: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: espaces.xl },
+  ecoute: { width: 260, height: 260, alignItems: 'center', justifyContent: 'center' },
+  promesses: { borderRadius: 22, paddingHorizontal: espaces.l },
+  promesse: { flexDirection: 'row', alignItems: 'center', gap: espaces.m, paddingVertical: 15 },
   pastille: {
-    width: 22,
-    height: 22,
-    marginTop: 2,
-    borderRadius: rayons.s,
+    width: 36,
+    height: 36,
+    borderRadius: rayons.pilule,
     alignItems: 'center',
     justifyContent: 'center',
   },
   promesseTexte: { flex: 1 },
-  actions: { marginTop: 'auto', gap: espaces.s, paddingTop: espaces.l },
+  actions: { gap: espaces.s, paddingTop: espaces.s },
   note: { textAlign: 'center' },
 })
