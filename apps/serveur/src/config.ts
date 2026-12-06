@@ -86,8 +86,9 @@ const SchemaEnv = z.object({
   SMTP_USER: z.string().min(1).optional(),
   SMTP_PASS: z.string().min(1).optional(),
   SMTP_SENDER: z.string().min(1).optional(),
-  /** Where the public pages live: the duel link in an e-mail is built on it. */
-  URL_PUBLIQUE: z.url().default('https://leq-serveur.fly.dev'),
+  /** Where the public pages live: the duel link in an e-mail is built on it. Rebecca's domain,
+   *  a CNAME to this app (2026-12-03); the Fly hostname still serves the same pages. */
+  URL_PUBLIQUE: z.url().default('https://app.liebeneloquence.com'),
 })
 
 export interface Config {

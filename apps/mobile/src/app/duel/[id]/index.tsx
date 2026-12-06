@@ -35,8 +35,10 @@ import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
 // screen says so and puts the two takes' measures side by side. A duel from a neighbour's house
 // (« Le quartier ») has its opponent from the start: no link to send, each side answers here.
 
-// Where the public pages live. Phase 9 points EXPO_PUBLIC_LIEN_DUEL at the real domain.
-const BASE_LIEN = process.env.EXPO_PUBLIC_LIEN_DUEL ?? 'https://leq-serveur.fly.dev'
+// Where the public pages live: Rebecca's domain, the address a person invited to a duel reads.
+// The app's own calls stay on the Fly hostname (EXPO_PUBLIC_SERVEUR_URL), which does not depend
+// on her DNS.
+const BASE_LIEN = process.env.EXPO_PUBLIC_LIEN_DUEL ?? 'https://app.liebeneloquence.com'
 
 type Ecoute = { prise: string; etat: 'chargement' | 'lecture'; depuis?: number } | null
 

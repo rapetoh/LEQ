@@ -40,6 +40,8 @@ invitee is an anonymous principal with the narrowest rights in the project.
 - A duel link reads `https://leq-serveur.fly.dev/duel/<jeton>` today. It works, and it is ugly.
   Phase 9 buys a domain and points `EXPO_PUBLIC_LIEN_DUEL` at it; that constant in
   `apps/mobile/src/app/duel/nouveau.tsx` is the only place to change.
+  Done on 2026-12-06 with Rebecca's domain: `https://app.liebeneloquence.com/duel/<jeton>`, the
+  constant now in `apps/mobile/src/app/duel/[id]/index.tsx` and `URL_PUBLIQUE` on the server.
 - Publishing a change to the pages means deploying the server. That is heavier than a static
   host, and it is acceptable while duels ship off behind a flag.
 - The server image grows by the size of the bundle (about 450 kB of JavaScript, 5 kB of CSS).

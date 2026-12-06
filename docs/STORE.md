@@ -9,16 +9,16 @@ account he holds. The privacy policy and the terms still need a lawyer (cahier c
 
 ## 1. Identity
 
-| Field                    | Value                                                                                          |
-| ------------------------ | ---------------------------------------------------------------------------------------------- |
-| Name                     | LEQ                                                                                            |
-| Bundle id / package      | `com.leqapp.mobile`                                                                            |
-| App Store Connect id     | 6809261668                                                                                     |
-| Primary language         | French (France)                                                                                |
-| Category                 | Education, secondary Productivity                                                              |
-| Age rating               | 12+ (user-generated content in the Arena and duels, moderated)                                 |
-| Support e-mail           | join.leq@gmail.com                                                                             |
-| Support and privacy URLs | **Roch**: a domain. Until then `https://leq-serveur.fly.dev/confidentialite` and `/conditions` |
+| Field                    | Value                                                                                        |
+| ------------------------ | -------------------------------------------------------------------------------------------- |
+| Name                     | LEQ                                                                                          |
+| Bundle id / package      | `com.leqapp.mobile`                                                                          |
+| App Store Connect id     | 6809261668                                                                                   |
+| Primary language         | French (France)                                                                              |
+| Category                 | Education, secondary Productivity                                                            |
+| Age rating               | 12+ (user-generated content in the Arena and duels, moderated)                               |
+| Support e-mail           | join.leq@gmail.com                                                                           |
+| Support and privacy URLs | `https://app.liebeneloquence.com/confidentialite` and `/conditions` (domain live 2026-12-06) |
 
 ## 2. Listing text (French)
 
