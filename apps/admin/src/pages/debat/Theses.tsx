@@ -79,7 +79,6 @@ export function Theses() {
       <header className={styles.entete}>
         <div>
           <h1>{fr.theses.titre}</h1>
-          <p>{fr.theses.intro}</p>
         </div>
         <button
           type="button"
@@ -260,7 +259,7 @@ function FormulaireThese({
         />
       </Champ>
       <div className={styles.grilleChamps}>
-        <Champ id={`${id}-ton`} libelle={s.ton} aide={s.tonAide} erreur={erreur('ton_suggere')}>
+        <Champ id={`${id}-ton`} libelle={s.ton} erreur={erreur('ton_suggere')}>
           <select
             id={`${id}-ton`}
             className="champ"
@@ -308,7 +307,6 @@ function FormulaireThese({
           <label htmlFor={`${id}-actif`} className="etiquette" style={{ marginBottom: 0 }}>
             {s.active}
           </label>
-          <p className={styles.aide}>{s.actifAide}</p>
         </div>
       </div>
       <div className={styles.piedFormulaire}>

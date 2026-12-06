@@ -573,9 +573,6 @@ function PremierJour() {
       <Titre niveau="ecran" centre>
         {t('progres.vide.titre')}
       </Titre>
-      <Text style={[typographie.corps, styles.corps, { color: theme.texteSecondaire }]}>
-        {t(ville ? 'progres.vide.corpsVille' : 'progres.vide.corps')}
-      </Text>
       <View style={styles.apercus}>
         <Apercu
           libelle={t('progres.vide.apercuDebit')}
@@ -750,7 +747,6 @@ const styles = StyleSheet.create({
   colonne: { width: 72, textAlign: 'right' },
   vide: { flexGrow: 1, paddingHorizontal: espaces.xl, alignItems: 'center', gap: espaces.m },
   bulle: { marginBottom: espaces.s },
-  corps: { textAlign: 'center', maxWidth: 320 },
   apercus: {
     alignSelf: 'stretch',
     gap: espaces.xs,

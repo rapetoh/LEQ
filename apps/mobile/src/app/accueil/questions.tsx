@@ -197,10 +197,6 @@ export default function Questions() {
           })}
         </View>
       </Animated.View>
-
-      <Text style={[typographie.petit, styles.note, { color: theme.heroTexteSecondaire }]}>
-        {t('questions.note')}
-      </Text>
     </ScrollView>
   )
 }
@@ -246,5 +242,4 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  note: { marginTop: 'auto', textAlign: 'center' },
 })

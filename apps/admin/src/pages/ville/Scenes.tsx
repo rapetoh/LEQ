@@ -158,7 +158,6 @@ export function Scenes() {
       <header className={styles.entete}>
         <div>
           <h1>{t.titre}</h1>
-          <p>{t.intro}</p>
         </div>
         <Link to="/ville/creer" className="bouton bouton-principal">
           {t.creer}

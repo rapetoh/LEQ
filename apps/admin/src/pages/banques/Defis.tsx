@@ -136,7 +136,6 @@ export function Defis() {
       <header className={styles.entete}>
         <div>
           <h1>{fr.defis.titre}</h1>
-          <p>{fr.defis.introChangements}</p>
         </div>
         <div className={local.enteteBoutons}>
           {(actes.data ?? []).length > 0 ? (

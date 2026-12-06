@@ -102,7 +102,6 @@ export function Exercices() {
       <header className={styles.entete}>
         <div>
           <h1>{fr.exercices.titre}</h1>
-          <p>{fr.exercices.intro}</p>
         </div>
         <div className={local.boutons}>
           <button
@@ -385,12 +384,7 @@ function FormulaireExercice({
         />
       </Champ>
       <div className={styles.grilleChamps}>
-        <Champ
-          id={`${id}-competence`}
-          libelle={c.competence}
-          aide={c.competenceAideExercice}
-          erreur={erreur('competence')}
-        >
+        <Champ id={`${id}-competence`} libelle={c.competence} erreur={erreur('competence')}>
           <ChoixCompetence
             id={`${id}-competence`}
             valeur={saisie.competence}
@@ -434,7 +428,6 @@ function FormulaireExercice({
           <label htmlFor={`${id}-actif`} className="etiquette" style={{ marginBottom: 0 }}>
             {c.actif}
           </label>
-          <p className={styles.aide}>{c.actifAideExercice}</p>
         </div>
       </div>
       <div className={styles.piedFormulaire}>

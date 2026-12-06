@@ -67,7 +67,6 @@ export function Connexion() {
           alt={fr.app.nom}
         />
         <h1>{fr.app.sousTitre}</h1>
-        <p className={styles.intro}>{fr.connexion.intro}</p>
 
         <div className={styles.champs}>
           <div>

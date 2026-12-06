@@ -110,11 +110,7 @@ describe('la porte du face-à-face', () => {
     const ecran = await rendre()
     expect(ecran.getByText('Rétor')).toBeTruthy()
     expect(ecran.getByText('Ton contradicteur')).toBeTruthy()
-    expect(
-      ecran.getByText(
-        'Il défend une thèse, tu la contredis. Il répond à ce que tu viens de dire, en direct.',
-      ),
-    ).toBeTruthy()
+    expect(ecran.getByText('Il défend une thèse. À toi de la contredire.')).toBeTruthy()
     expect(ecran.getByText('Il te reste 3 sessions ce mois-ci.')).toBeTruthy()
   })
 

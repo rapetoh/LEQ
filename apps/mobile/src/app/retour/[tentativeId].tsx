@@ -202,7 +202,7 @@ function ContenuRetour({ retour }: { retour: DonneesRetour }) {
         : t('jeux.nonValide')
   } else if (publique) {
     titre = t(retour.type === 'duel' ? 'retour.titreDuel' : 'retour.titreArene')
-    corps = t(retour.type === 'duel' ? 'retour.corpsDuel' : 'retour.corpsArene')
+    corps = retour.type === 'duel' ? null : t('retour.corpsArene')
   } else if (resultat === 'etape_validee') {
     titre = t('defi.resultat.reussi')
     corps = [etape?.defi.titre, noteVisible].filter(Boolean).join(' · ')

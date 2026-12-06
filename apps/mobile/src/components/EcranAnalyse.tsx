@@ -111,7 +111,6 @@ export function EcranAnalyse({ id, suite }: { id: string | null; suite: 'profil'
       corps = t('analyse.attenteReseauDetail')
     } else {
       titre = t('analyse.envoi')
-      corps = t('analyse.envoiDetail')
     }
   } else if (suivi.phase === 'serveur') {
     etape = etapeCourante(suivi.statut)
@@ -251,9 +250,6 @@ export function EcranAnalyse({ id, suite }: { id: string | null; suite: 'profil'
           <Bouton libelle={t('analyse.refairePrise')} onPress={refaire} />
         ) : (
           <>
-            <Text style={[typographie.petit, styles.corps, { color: theme.heroTexteSecondaire }]}>
-              {t('analyse.retourIci')}
-            </Text>
             <Bouton
               libelle={t('analyse.quitter')}
               variante="secondaire"

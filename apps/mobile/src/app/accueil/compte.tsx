@@ -389,9 +389,6 @@ export default function Compte() {
                 <Text style={[styles.titre, { color: theme.heroTexte }]}>
                   {t('compte.prenomTitre')}
                 </Text>
-                <Text style={[styles.sousTitre, { color: theme.heroTexteSecondaire }]}>
-                  {t('compte.prenomAide')}
-                </Text>
               </View>
               <View style={styles.formulaire}>
                 <TextInput

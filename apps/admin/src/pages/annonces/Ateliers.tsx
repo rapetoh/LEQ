@@ -112,7 +112,7 @@ export function Ateliers() {
           }
         />
       ) : ateliers.data.length === 0 ? (
-        <Vide marque="◉" titre={t.vide} texte={t.videTexte} />
+        <Vide marque="◉" titre={t.vide} />
       ) : (
         <div className={`carte ${lignes.liste}`}>
           {ateliers.data.map((a) => {

@@ -172,7 +172,6 @@ export function Configuration() {
     <div className="page">
       <header className="page-entete">
         <h1>{fr.configuration.titre}</h1>
-        <p>{fr.configuration.intro}</p>
       </header>
 
       <BarreOutils

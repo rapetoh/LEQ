@@ -154,12 +154,10 @@ describe('Parcours', () => {
     ).toBeInTheDocument()
   })
 
-  it('says what happens with no rule at all', async () => {
+  it('says there is no rule yet, and nothing more', async () => {
     rendre([])
     expect(await screen.findByText('Aucune règle pour le moment.')).toBeInTheDocument()
-    expect(
-      screen.getByText("Tout le monde reçoit les mêmes défis, dans l'ordre de la page Défis."),
-    ).toBeInTheDocument()
+    expect(screen.queryByText(/Tout le monde reçoit/)).not.toBeInTheDocument()
   })
 
   it('adds a measure rule from the warning, with the défi already chosen', async () => {

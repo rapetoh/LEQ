@@ -276,7 +276,7 @@ function FormulaireFormule({
             aria-invalid={erreurs.nom ? 'true' : undefined}
           />
         </Champ>
-        <Champ id={`${id}-ordre`} libelle={f.ordre} aide={f.ordreAide} erreur={erreur('ordre')}>
+        <Champ id={`${id}-ordre`} libelle={f.ordre} erreur={erreur('ordre')}>
           <Nombre
             id={`${id}-ordre`}
             valeur={saisie.ordre}
@@ -330,12 +330,7 @@ function FormulaireFormule({
         </Champ>
         {/* A speaking time means nothing on a tier that gives no face-à-face. */}
         {saisie.debats_par_mois.trim() === '0' ? null : (
-          <Champ
-            id={`${id}-duree`}
-            libelle={f.duree}
-            aide={f.dureeAide}
-            erreur={erreur('duree_debat_min')}
-          >
+          <Champ id={`${id}-duree`} libelle={f.duree} erreur={erreur('duree_debat_min')}>
             <Nombre
               id={`${id}-duree`}
               valeur={saisie.duree_debat_min}

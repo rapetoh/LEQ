@@ -214,7 +214,6 @@ export function FormulaireCritere({
                   <Champ
                     id={`${id}-poids-${i}`}
                     libelle={g.poids}
-                    aide={g.poidsAide}
                     erreur={erreur(`elements.${i}.poids`)}
                   >
                     <Nombre

@@ -372,7 +372,6 @@ export function Duel() {
                 value={prenom}
                 onChange={(e) => setPrenom(e.target.value)}
               />
-              <span className="petit">{fr.duel.prenomAide}</span>
             </label>
             <label className="champ">
               <span className="champ-libelle">{fr.duel.emailChamp}</span>

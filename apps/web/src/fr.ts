@@ -20,8 +20,7 @@ export const fr = {
     surtitre: 'Duel de parole',
     titre: 'Tu as été défié·e.',
     titreDe: (prenom: string) => `${prenom} te défie.`,
-    intro:
-      'Chacun répond au même sujet de son côté. Tu découvriras sa réponse après avoir envoyé la tienne.',
+    intro: 'Tu découvriras sa réponse après avoir envoyé la tienne.',
     sujetTitre: 'Le sujet',
     delai: (heures: string) => `Il te reste ${heures} pour répondre.`,
     delaiCourt: "Il te reste moins d'une heure pour répondre.",
@@ -43,18 +42,16 @@ export const fr = {
     preparation: 'Ouverture du micro',
     enCours: 'Enregistrement en cours',
     prete: 'Ta réponse est prête.',
-    conservation:
-      'Ta réponse reste en ligne le temps du duel, puis elle est supprimée. Seul le résultat est conservé.',
+    conservation: 'Ta réponse reste en ligne le temps du duel, puis elle est supprimée.',
     envoi: 'Envoi en cours',
     analyse: 'Analyse en cours',
     analyseDetail: "Ça prend moins d'une minute.",
     attenteTitre: 'Ta réponse est envoyée.',
-    attenteDetail: 'Tu recevras le verdict par e-mail dès que les deux réponses seront envoyées.',
+    attenteDetail: 'Tu recevras le verdict par e-mail.',
 
     // Verdict, for the invitee.
     // Qui répond.
     prenomChamp: 'Ton prénom',
-    prenomAide: "La personne qui t'a défié·e le verra.",
     emailChamp: 'Ton adresse e-mail',
     emailAide: 'Pour recevoir le verdict.',
     prenomManquant: 'Écris ton prénom.',
@@ -78,15 +75,14 @@ export const fr = {
     introuvable: 'Ce lien ne mène à aucun duel.',
     introuvableDetail: "Demande un nouveau lien à la personne qui t'a défié·e.",
     closTitre: 'Ce duel est terminé.',
-    closDetail:
-      "Si tu as répondu, le verdict t'a été envoyé par e-mail. Pour écouter les deux réponses, ouvre ce lien sur l'appareil où tu as enregistré.",
+    closDetail: 'Si tu as répondu, le verdict est dans tes e-mails.',
     expireTitre: 'Le délai est passé.',
     expireDetail: "Ce duel s'est fermé sans vainqueur.",
     completTitre: 'Ce duel a déjà sa réponse.',
     completDetail:
       "Si c'est toi qui as répondu, rouvre ce lien sur l'appareil où tu as enregistré.",
     surSoiTitre: "C'est ton propre duel.",
-    surSoiDetail: 'Ouvre LEQ pour suivre les réponses de la personne que tu as défié·e.',
+    surSoiDetail: 'Ouvre LEQ pour suivre ce duel.',
     erreur: "Ça n'a pas marché. L'erreur vient de chez nous.",
 
     // Microphone.
@@ -98,7 +94,7 @@ export const fr = {
     // The app.
     quEstCeQueLeq: "LEQ, c'est quoi",
     presentation:
-      "Une application pour s'entraîner à parler en public. Tu parles, LEQ mesure ton débit, tes silences et tes mots béquilles, et te dit quoi travailler.",
+      'Entraîne-toi à parler en public. LEQ mesure ton débit, tes silences et tes mots béquilles, et te dit quoi travailler.',
     installer: 'Installer LEQ',
   },
 

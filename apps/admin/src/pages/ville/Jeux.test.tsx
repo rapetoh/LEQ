@@ -169,9 +169,7 @@ describe('Jeux', () => {
       actif: true,
     })
     expect(await within(dialogue).findByText(/Le tapis.*est créé/)).toBeInTheDocument()
-    expect(
-      within(dialogue).getByText('Il apparaîtra dans la ville avec sa première scène.'),
-    ).toBeInTheDocument()
+    expect(within(dialogue).queryByText(/Il apparaîtra/)).not.toBeInTheDocument()
     expect(within(dialogue).getByRole('link', { name: 'Créer sa première scène' })).toHaveAttribute(
       'href',
       '/ville/creer?activite=le_tapis',

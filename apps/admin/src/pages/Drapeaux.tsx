@@ -89,7 +89,6 @@ export function Drapeaux() {
     <div className="page">
       <header className="page-entete">
         <h1>{fr.drapeaux.titre}</h1>
-        <p>{fr.drapeaux.intro}</p>
       </header>
 
       {requete.isPending ? (

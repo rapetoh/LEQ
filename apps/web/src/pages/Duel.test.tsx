@@ -203,7 +203,7 @@ describe('the duel invitation page', () => {
     afficher()
 
     expect(await screen.findByText(fr.duel.closTitre)).toBeInTheDocument()
-    expect(screen.getByText(/le verdict t'a été envoyé par e-mail/)).toBeInTheDocument()
+    expect(screen.getByText(/le verdict est dans tes e-mails/)).toBeInTheDocument()
   })
 
   it('takes the person who already answered straight back to the wait', async () => {

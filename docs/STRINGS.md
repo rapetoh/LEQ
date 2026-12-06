@@ -170,6 +170,35 @@ goes nowhere. The same goes for placeholders: nothing a person reads says the pr
 unfinished ("Consigne provisoire, en attente de Rebecca", "en cours de rédaction"). Provisional
 content is labelled neutrally and replaced, never announced.
 
+### 7. The page that introduces itself
+
+Found by Roch on the admin grid page, after a pass that had been declared finished (2026-12-06):
+under the title, « Ta grille note les prises de l'Arène, les réponses aux duels et la première
+prise de chaque nouveau compte. », and on the empty draft « Tu reçois une grille complète, à
+corriger avant de la publier. ». The same shape sat on most admin pages and on several app screens.
+A page opens on its title and its content, never on a sentence about what the page is for or what
+the system does with it. Concretely:
+
+- No intro paragraph under a page title, unless it is an instruction for the work done there
+  (« Contacte la personne, puis marque l'échange honoré. »).
+- A field's help gives a format or a limit (« Un par ligne. Six au moins. », « 0 : sans limite. »),
+  never what the system does with the value (« Un sujet est tiré au sort à chaque partie »).
+- A switch has no line saying what switching it off does (« Désactivé, le sujet ne passe jamais
+  dans l'Arène »), unless it costs someone else something (a formula's subscribers falling back
+  to Gratuit).
+- An empty state is one line and its buttons. It never announces what the button will produce,
+  and never says twice that something « apparaîtra ici ».
+- A dictation prompt says what to say, not how to say it: no « comme tu l'expliquerais à une
+  collègue », no « Le reste est gardé ».
+- A confirmation keeps one consequence, only if it cannot be undone or reaches other people
+  (« Une fois envoyée, elle ne peut plus être retirée. »). The question alone is often enough.
+- A « how it works » list is the product describing itself: the face-à-face's « Comment ça se
+  passe » in three steps is gone; Rétor's card says « Il défend une thèse. À toi de la
+  contredire. » and the button does the rest.
+
+The test before keeping such a sentence: delete it and look at the page. If the title, the labels
+and the buttons still say everything, it goes.
+
 ### What this is not
 
 The target is plain, not cold. Verbs in the first person kept from the mockup ("Je me lance", "Je

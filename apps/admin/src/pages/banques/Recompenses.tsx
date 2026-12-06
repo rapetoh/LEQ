@@ -97,7 +97,7 @@ export function Recompenses() {
       <header className={styles.entete}>
         <div>
           <h1>{r.titre}</h1>
-          <p>{gainVille === null ? r.intro : `${r.gainVille(gainVille)} ${r.intro}`}</p>
+          {gainVille === null ? null : <p>{r.gainVille(gainVille)}</p>}
         </div>
         <button
           type="button"

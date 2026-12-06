@@ -349,7 +349,6 @@ function JeuCree({
       <p>
         {fr.ville.lieuActivite(lieu?.nom ?? activite.lieu, fr.ville.mecaniques[activite.mecanique])}
       </p>
-      {activite.actif ? <p>{t.creeSuite}</p> : null}
       <div className={styles.succesActions}>
         <Link
           to={`/ville/creer?activite=${encodeURIComponent(activite.cle)}`}

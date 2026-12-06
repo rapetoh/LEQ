@@ -278,9 +278,6 @@ export default function MonCompte() {
               </Pressable>
             ) : null}
           </View>
-          <Text style={[typographie.petit, styles.aide, { color: theme.texteTertiaire }]}>
-            {t('compte.prenomAide')}
-          </Text>
         </Carte>
       </Section>
 
@@ -470,7 +467,6 @@ const styles = StyleSheet.create({
     paddingVertical: espaces.xs,
   },
   action: { fontFamily: polices.bold, fontSize: 14, lineHeight: 18 },
-  aide: { paddingBottom: espaces.s },
   ligne: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 15 },
   ligneLibelle: { fontFamily: polices.bold, fontSize: 15, lineHeight: 20 },
   pastille: {

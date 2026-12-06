@@ -47,8 +47,7 @@ export const fr = {
   accueil: {
     bienvenue: {
       titre: 'Découvre quel orateur tu es.',
-      sousTitre:
-        'Trois questions et une première prise. Tu obtiens ton profil sans créer de compte.',
+      sousTitre: 'Trois questions et une première prise, sans créer de compte.',
       commencer: "C'est parti",
       dejaUnCompte: "J'ai déjà un compte",
     },
@@ -86,7 +85,6 @@ export const fr = {
 
   questions: {
     compteur: 'Question {{numero}} sur {{total}}',
-    note: 'Tes réponses construisent ton parcours',
   },
   prise: {
     surtitre: 'Ta prise de départ',
@@ -109,7 +107,6 @@ export const fr = {
   },
   analyse: {
     envoi: 'Envoi en cours',
-    envoiDetail: 'Ta prise est envoyée pour analyse.',
     attenteReseau: 'En attente du réseau',
     attenteReseauDetail:
       'Ta prise est enregistrée sur ton téléphone. Elle sera envoyée dès que le réseau revient.',
@@ -119,7 +116,7 @@ export const fr = {
     etapeBequilles: 'Repérage des mots béquilles',
     etapeProfil: 'Construction de ton profil',
     etapeRetour: 'Rédaction de ton retour',
-    retourIci: 'Ton retour arrive ici',
+    retourIci: 'Ton retour',
     quitter: 'Quitter, on te préviendra',
     echecTitre: "Ça n'a pas marché. L'erreur vient de chez nous.",
     echecCorps:
@@ -141,7 +138,7 @@ export const fr = {
     bequillesDetail: 'Le plus fréquent : « {{mot}} », {{fois}} fois.',
     silences: 'silences',
     silencesTenus: '{{tenus}} tenus',
-    silencesDetail: 'Un silence tenu dure une seconde ou plus.',
+    silencesDetail: 'Tenir une seconde après une idée laisse le temps de te suivre.',
     duree: 'de parole',
     garder: 'Garder mon profil',
   },
@@ -178,7 +175,6 @@ export const fr = {
     autreAdresse: 'Utiliser une autre adresse',
     prenomTitre: 'Ton prénom',
     prenomChamp: 'Prénom',
-    prenomAide: 'Les personnes que tu défies le verront.',
     prenomManquant: 'Écris ton prénom.',
     plusTard: "Plus tard, je veux d'abord essayer",
     resteIci: 'Ton profil reste sur ce téléphone en attendant',
@@ -218,8 +214,7 @@ export const fr = {
         'Ta demande est envoyée. Tu recevras une copie de tes données par e-mail, sous quelques jours.',
       supprimer: 'Supprimer mon compte',
       supprimerTitre: 'Supprimer ton compte ?',
-      supprimerTexte:
-        "Ton profil, tes résultats et tes prises en attente sont supprimés. Les prises déjà envoyées dans l'Arène sont retirées. Cette action est définitive.",
+      supprimerTexte: "Ton profil, tes résultats et tes prises seront supprimés. C'est définitif.",
       supprimerConfirmer: 'Supprimer',
       supprimerAnnuler: 'Garder mon compte',
       supprimerErreur: "Ton compte n'a pas pu être supprimé. Vérifie ta connexion, puis réessaie.",
@@ -287,7 +282,7 @@ export const fr = {
     texteALire: 'Le texte à lire',
     lecture: '{{secondes}} s de lecture',
     minuterieApresLecture: 'La minuterie démarre à la fin de ta lecture.',
-    longNote: "Cinq minutes, c'est long la première fois. C'est le but de l'exercice.",
+    longNote: "Cinq minutes, c'est long la première fois.",
     formule: 'Formule {{formule}} · {{rythme}}',
     unParJour: 'un défi par jour',
     sansLimite: 'défis illimités',
@@ -314,7 +309,7 @@ export const fr = {
     },
     aucuneEtape: {
       titre: 'Ton parcours est en préparation.',
-      corps: 'Ta prise de départ établit déjà ton profil.',
+      corps: 'Ton profil est prêt en attendant.',
     },
     rattrapage: {
       titre: "Un exercice plus court, d'abord.",
@@ -606,7 +601,7 @@ export const fr = {
     silence: '({{duree}} s de silence)',
     malEntendus: 'Quelques mots ont pu être mal entendus.',
     introuvable: "Ce retour n'est plus disponible.",
-    tropTot: "Ton retour n'est pas encore prêt. Il arrive à la fin de l'analyse.",
+    tropTot: "Ton retour n'est pas encore prêt.",
     suivreAnalyse: "Suivre l'analyse",
     // An Arena or duel take stays private until the person publishes it (chapter 11).
     titreArene: 'Ton passage est prêt.',
@@ -615,7 +610,6 @@ export const fr = {
     publierArene: "Publier dans l'Arène",
     garderPourMoi: 'Garder pour moi',
     titreDuel: 'Ta réponse est prête.',
-    corpsDuel: 'Envoie-la. Le verdict arrive quand les deux réponses sont envoyées.',
     envoyerDuel: 'Envoyer ma réponse',
   },
   aujourdhui: {
@@ -676,8 +670,7 @@ export const fr = {
     reecouter: 'Réécouter',
     retirer: 'Retirer',
     retirerTitre: 'Retirer ton passage ?',
-    retirerCorps:
-      "Il quitte l'Arène et son enregistrement est supprimé. Tu pourras en publier un autre tant que le sujet est ouvert.",
+    retirerCorps: 'Son enregistrement sera supprimé.',
     retirerConfirmer: 'Retirer',
     retirerGarder: 'Garder',
     ecouterPassage: 'Écouter ce passage',
@@ -814,7 +807,7 @@ export const fr = {
     defierAdresse: 'Défier le {{adresse}}',
     sujetTitre: 'Le sujet',
     sujetExemple: "Faut-il toujours dire ce qu'on pense ?",
-    sujetAide: 'Chacun répond de son côté, en 48 h.',
+    sujetAide: 'Vous avez 48\u00a0h pour répondre.',
     creer: 'Créer le duel',
     erreurCreation: "Le duel n'a pas pu être créé. Réessaie dans un instant.",
     // C6 · Le duel.
@@ -861,8 +854,7 @@ export const fr = {
     // E0 · La porte, sur Moi.
     titre: 'Le face-à-face',
     porte: 'Débattre contre Rétor',
-    porteDetail:
-      'Il défend une thèse, tu la contredis. Il répond à ce que tu viens de dire, en direct.',
+    porteDetail: 'Il défend une thèse. À toi de la contredire.',
     mesDebats: 'Tes face-à-face',
     debatLigne: '{{date}} · {{minutes}} min de parole',
     commentCaMarche: 'Comment ça se passe',
@@ -883,7 +875,7 @@ export const fr = {
     uneAutre: 'Une autre',
     revenirBanque: 'Choisir dans la banque',
     contradicteur: 'Ton contradicteur',
-    retorQuiEst: "Il défend la thèse jusqu'au bout et répond à ce que tu viens de dire.",
+    retorQuiEst: "Il défend la thèse jusqu'au bout.",
     tonFermeDetail: 'Il contredit sans détour, sans jamais manquer de respect.',
     tonProvocateurDetail: 'Il cherche la faille et ne lâche pas un point faible.',
     tonAcademiqueDetail: 'Il demande des définitions et distingue les notions.',
@@ -957,7 +949,7 @@ export const fr = {
     debriefCitation: '« {{texte}} »',
     debriefVoirMoment: 'Voir ce moment dans le débat',
     debriefLevier: 'Ton levier',
-    debriefTarde: "Le débrief n'est pas encore prêt. Il apparaîtra ici.",
+    debriefTarde: "Le débrief n'est pas encore prêt.",
     debriefVide: 'Le débat était trop court pour être analysé.',
     debriefProvisoire:
       "Rétor n'est pas encore disponible. Le débrief arrivera avec ses vraies réponses.",
@@ -1039,8 +1031,6 @@ export const fr = {
     erreur: "On n'a pas pu charger tes progrès. Vérifie ta connexion, puis réessaie.",
     vide: {
       titre: "Tes progrès s'afficheront ici.",
-      corps: 'Débit, silences, mots béquilles : tes mesures apparaissent après ta première prise.',
-      corpsVille: 'Ton temps de parole et ton débit apparaissent après ta première scène.',
       apercuDebit: 'Ton débit, semaine après semaine',
       apercuBequilles: 'Tes mots béquilles, prise après prise',
       apercuParole: 'Ton temps de parole, mois après mois',
@@ -1094,7 +1084,7 @@ export const fr = {
   },
   moi: {
     titre: 'Moi',
-    placeholderProfil: "Ton profil d'orateur apparaîtra ici après ta première prise.",
+    placeholderProfil: "Tu n'as pas encore de profil d'orateur.",
     erreur: "Certaines de tes infos n'ont pas pu se charger.",
     joursDeSuite: 'jours de suite',
     jourDeSuite: 'jour de suite',
@@ -1104,7 +1094,6 @@ export const fr = {
     depuis: 'Depuis {{mois}}',
     compte: {
       sansCompte: 'Sans compte pour le moment',
-      sansCompteDetail: 'Ton profil reste sur ce téléphone. Crée ton compte pour le garder.',
       creer: 'Créer mon compte',
       connecte: 'Connecté·e avec {{email}}',
       deconnexion: 'Se déconnecter',

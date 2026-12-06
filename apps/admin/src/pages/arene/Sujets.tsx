@@ -113,7 +113,6 @@ export function Sujets() {
         <div>
           <h1>{fr.sujets.titre}</h1>
           <p>
-            {fr.sujets.intro}{' '}
             {banque.data
               ? banque.data.a_venir === 0 || !banque.data.premiere_reprise_le
                 ? fr.sujets.banqueVide
@@ -432,7 +431,6 @@ function FormulaireSujet({
           <label htmlFor={`${id}-actif`} className="etiquette" style={{ marginBottom: 0 }}>
             {c.actif}
           </label>
-          <p className={styles.aide}>{s.actifAide}</p>
         </div>
       </div>
       <div className={styles.piedFormulaire}>

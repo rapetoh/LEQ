@@ -25,7 +25,7 @@ export function ApercuReglement({ texte }: { texte: string }) {
 
   const note =
     propre === ''
-      ? t.vide
+      ? null
       : !montree
         ? sujets.isPending
           ? null

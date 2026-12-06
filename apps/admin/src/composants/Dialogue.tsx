@@ -4,7 +4,7 @@ import styles from './Dialogue.module.css'
 type Props = {
   ouvert: boolean
   titre: string
-  message: string
+  message?: string
   libelleConfirmer: string
   libelleAnnuler: string
   onConfirmer: () => void
@@ -48,13 +48,15 @@ export function DialogueConfirmation({
         role="dialog"
         aria-modal="true"
         aria-labelledby={idTitre}
-        aria-describedby={idMessage}
+        aria-describedby={message ? idMessage : undefined}
         onClick={(evenement) => evenement.stopPropagation()}
       >
         <h2 id={idTitre}>{titre}</h2>
-        <p id={idMessage} className={styles.message}>
-          {message}
-        </p>
+        {message ? (
+          <p id={idMessage} className={styles.message}>
+            {message}
+          </p>
+        ) : null}
         <div className={styles.actions}>
           <button
             ref={refAnnuler}

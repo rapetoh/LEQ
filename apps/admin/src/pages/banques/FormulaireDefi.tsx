@@ -335,12 +335,7 @@ export function FormulaireDefi({
             />
           </Champ>
         )}
-        <Champ
-          id={`${id}-competence`}
-          libelle={c.competence}
-          aide={c.competenceAide}
-          erreur={erreur('competence')}
-        >
+        <Champ id={`${id}-competence`} libelle={c.competence} erreur={erreur('competence')}>
           <ChoixCompetence
             id={`${id}-competence`}
             valeur={saisie.competence}
@@ -378,7 +373,6 @@ export function FormulaireDefi({
               <label htmlFor={`${id}-actif`} className="etiquette" style={{ marginBottom: 0 }}>
                 {c.actif}
               </label>
-              <p className={styles.aide}>{c.actifAide}</p>
             </div>
           </div>
         </>

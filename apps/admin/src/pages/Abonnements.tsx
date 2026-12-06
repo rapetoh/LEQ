@@ -89,7 +89,6 @@ function Contenu({ resume }: { resume: ResumeAbonnements }) {
 
       <section aria-labelledby="titre-mois" className={styles.section}>
         <h2 id="titre-mois">{a.mois.titre}</h2>
-        <p className={styles.sousTitre}>{a.mois.intro}</p>
         {moisAvecActivite.length === 0 ? (
           <Vide marque="◆" titre={a.mois.vide} />
         ) : (

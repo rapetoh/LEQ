@@ -111,7 +111,6 @@ export function Parcours() {
       <header className={styles.entete}>
         <div>
           <h1>{t.titre}</h1>
-          <p>{t.intro}</p>
           <p>
             {t.reserver} <Link to="/defis">{t.versDefis}</Link>
           </p>
@@ -151,7 +150,7 @@ export function Parcours() {
           />
 
           {listeRegles.length === 0 ? (
-            <Vide marque="↳" titre={t.vide} texte={t.videTexte} />
+            <Vide marque="↳" titre={t.vide} />
           ) : (
             <section className={local.section}>
               {reglesParDefi(listeDefis, listeRegles).map(({ defi, regles: duDefi }) => (
@@ -249,7 +248,6 @@ export function Parcours() {
       <DialogueConfirmation
         ouvert={aSupprimer !== null}
         titre={t.supprimerTitre}
-        message={t.supprimerMessage}
         libelleConfirmer={t.supprimer}
         libelleAnnuler={fr.commun.annuler}
         onConfirmer={() => aSupprimer && suppression.mutate(aSupprimer.id)}

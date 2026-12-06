@@ -179,11 +179,7 @@ export function EditionDefi() {
             ? fr.defis.edition.marquerValideTitre
             : fr.defis.edition.desactiverTitre
         }
-        message={
-          confirmation === 'valider'
-            ? fr.defis.edition.marquerValideMessage
-            : fr.defis.edition.desactiverMessage
-        }
+        {...(confirmation === 'valider' ? {} : { message: fr.defis.edition.desactiverMessage })}
         libelleConfirmer={
           confirmation === 'valider' ? fr.defis.edition.marquerValide : fr.defis.edition.desactiver
         }

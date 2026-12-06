@@ -9,7 +9,6 @@ import { useNotifier } from '../../composants/toastContext'
 import { fr } from '../../fr'
 import type { CritereGrille } from '@leq/domaine'
 import { saisieCritereVierge, saisieDepuisCritere, type CritereEditable } from '../../modele/grille'
-import { chargerDrapeaux, cleRequeteDrapeaux } from '../../services/drapeaux'
 import {
   chargerGrilles,
   cleRequeteGrilles,
@@ -32,21 +31,13 @@ const formatDate = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium' })
 /**
  * Rebecca's grid, versioned. A draft is dictated or written criterion by criterion; publishing
  * is one-way and the worker scores every new take with the most recent published version from
- * then on. What the grid scores depends on La Ville: with it on, the défis are gone, and the
- * takes left are the Arena's, the duels' and the first take of a new account.
+ * then on.
  */
 export function Grille() {
   const { session } = useSession()
   const notifier = useNotifier()
   const clientRequetes = useQueryClient()
   const grilles = useQuery({ queryKey: cleRequeteGrilles, queryFn: chargerGrilles })
-  const drapeaux = useQuery({ queryKey: cleRequeteDrapeaux, queryFn: chargerDrapeaux })
-  // Unknown until the switches load: the intro waits rather than name the défis for an instant.
-  const ville = drapeaux.data
-    ? drapeaux.data.some((d) => d.cle === 'ville' && d.actif)
-    : drapeaux.isError
-      ? false
-      : null
   const [choisie, setChoisie] = useState<string | null>(null)
   const [edition, setEdition] = useState<string | null>(null)
   const [dictee, setDictee] = useState(false)
@@ -121,7 +112,6 @@ export function Grille() {
     <header className={styles.entete}>
       <div>
         <h1>{fr.grille.titre}</h1>
-        {ville === null ? null : <p>{fr.grille.intro(ville)}</p>}
       </div>
       {action}
     </header>
@@ -269,7 +259,6 @@ export function Grille() {
             <Vide
               marque="☰"
               titre={fr.grille.brouillonVide}
-              texte={fr.grille.brouillonVideTexte}
               action={
                 <div className={local.actionsVide}>
                   <button
@@ -378,7 +367,7 @@ export function Grille() {
       <DialogueConfirmation
         ouvert={aPublier !== null}
         titre={aPublier ? fr.grille.publierTitre(aPublier.version) : ''}
-        message={fr.grille.publierMessage(ville === true)}
+        message={fr.grille.publierMessage}
         libelleConfirmer={fr.grille.publier}
         libelleAnnuler={fr.commun.annuler}
         onConfirmer={() => {
@@ -390,7 +379,6 @@ export function Grille() {
       <DialogueConfirmation
         ouvert={aSupprimer !== null}
         titre={aSupprimer ? fr.grille.supprimerTitre(aSupprimer.nom) : ''}
-        message={fr.grille.supprimerMessage}
         libelleConfirmer={fr.grille.supprimer}
         libelleAnnuler={fr.commun.annuler}
         onConfirmer={() => {

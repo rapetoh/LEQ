@@ -278,7 +278,7 @@ function BonOrdre({ id, jeu, onChange }: PropsMecanique<'bon_ordre'>) {
   }
   return (
     <>
-      <Champ id={`${id}-situation`} libelle={c.situation} aide={c.situationAide}>
+      <Champ id={`${id}-situation`} libelle={c.situation}>
         <input
           id={`${id}-situation`}
           className="champ"
@@ -287,7 +287,6 @@ function BonOrdre({ id, jeu, onChange }: PropsMecanique<'bon_ordre'>) {
         />
       </Champ>
       <p className={styles.sousTitre}>{c.morceaux}</p>
-      <p className={styles.aide}>{c.morceauxAide}</p>
       <ol className={styles.morceaux}>
         {jeu.morceaux.map((morceau, index) => (
           <li key={index} className={styles.morceau}>
@@ -418,7 +417,6 @@ function MotsImposes({ id, jeu, onChange }: PropsMecanique<'mots_imposes'>) {
   return (
     <>
       <p className={styles.sousTitre}>{c.series}</p>
-      <p className={styles.aide}>{c.seriesAide}</p>
       <ol className={styles.questions}>
         {jeu.series.map((serie, index) => (
           <li key={index} className={styles.carteQuestion}>
