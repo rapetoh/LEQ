@@ -195,6 +195,8 @@ export const fr = {
       sousTitre: 'Ta voix',
       texte:
         "Chaque prise est analysée puis effacée. Seuls tes résultats sont conservés. Une prise envoyée dans l'Arène ou en duel reste en ligne jusqu'à la fin du sujet ou du duel.",
+      texteSansArene:
+        "Chaque prise est analysée puis effacée. Seuls tes résultats sont conservés. Une réponse de duel reste en ligne jusqu'à la fin du duel.",
       publierPrenom: 'Publier sous mon prénom et ma photo',
       publierPrenomDetail:
         'Sinon, tes passages restent anonymes pendant les votes. Le podium affiche quand même le prénom des trois premiers.',

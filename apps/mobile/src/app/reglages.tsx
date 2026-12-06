@@ -296,7 +296,7 @@ export default function Reglages() {
               {t('reglages.voix.sousTitre')}
             </Text>
             <Text style={[styles.detail, { color: theme.texteSecondaire }]}>
-              {t('reglages.voix.texte')}
+              {t(arene ? 'reglages.voix.texte' : 'reglages.voix.texteSansArene')}
             </Text>
           </View>
           {arene || quartier
