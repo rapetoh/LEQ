@@ -451,17 +451,22 @@ export default function Reglages() {
               : null,
           )}
           {serie.data && !serie.data.recuperation.jour_a_couvrir ? (
-            <Text style={[styles.detail, styles.sousLigne, { color: theme.texteTertiaire }]}>
-              {serie.data.recuperation.jour_reparable && serie.data.recuperation.restantes === 0
-                ? t('serie.quotaUtilise', {
-                    record: tNombre(serie.data.record, 'serie.recordUn', 'serie.record'),
-                  })
-                : serie.data.courante > 0
+            // Someone who never had a streak has nothing to recover and reads nothing here.
+            serie.data.recuperation.jour_reparable && serie.data.recuperation.restantes === 0 ? (
+              <Text style={[styles.detail, styles.sousLigne, { color: theme.texteTertiaire }]}>
+                {t('serie.quotaUtilise', {
+                  record: tNombre(serie.data.record, 'serie.recordUn', 'serie.record'),
+                })}
+              </Text>
+            ) : serie.data.courante > 0 || serie.data.record > 0 ? (
+              <Text style={[styles.detail, styles.sousLigne, { color: theme.texteTertiaire }]}>
+                {serie.data.courante > 0
                   ? t('serie.rienACouvrir')
                   : t('serie.tropTard', {
                       record: tNombre(serie.data.record, 'serie.recordUn', 'serie.record'),
                     })}
-            </Text>
+              </Text>
+            ) : null
           ) : null}
         </Carte>
       </View>

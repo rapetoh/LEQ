@@ -197,7 +197,7 @@ export const fr = {
     titre: 'Réglages',
     voix: {
       titre: 'Confidentialité',
-      sousTitre: "Ta voix n'est pas conservée",
+      sousTitre: 'Ta voix',
       texte:
         "Chaque prise est analysée puis effacée. Seuls tes résultats sont conservés. Une prise envoyée dans l'Arène ou en duel reste en ligne jusqu'à la fin du sujet ou du duel.",
       publierPrenom: 'Publier sous mon prénom et ma photo',
@@ -628,7 +628,7 @@ export const fr = {
     jeMeLance: 'Je me lance',
     pointsTotal: '{{points}} points',
     sujetSemaine: 'Sujet de la semaine',
-    avecRebecca: 'Avec Rebecca, ce mois-ci',
+    avecRebecca: 'Avec Rebecca',
     aucunSujet: 'Pas de sujet cette semaine.',
     atelierEnDirect: 'Atelier collectif · en direct',
     atelierEnSalle: 'Atelier · {{lieu}}',
