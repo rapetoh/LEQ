@@ -146,7 +146,7 @@ describe('le duel, écran par état', () => {
     expect(ecran.getByText('VS')).toBeTruthy()
     expect(ecran.getByText('Terminé')).toBeTruthy()
     // The two sides are named once, in the legend; never as a column header over the numbers.
-    expect(ecran.getByText('Ce qui se mesure')).toBeTruthy()
+    expect(ecran.getByText('Les mesures')).toBeTruthy()
     expect(ecran.getByText('76')).toBeTruthy()
     expect(ecran.getByText('124')).toBeTruthy()
     expect(ecran.getByText('mots/min')).toBeTruthy()
@@ -165,7 +165,7 @@ describe('le duel, écran par état', () => {
     expect(ecran.getByText('Écouter ma réponse')).toBeTruthy()
   })
 
-  it('says there is no winner while the grid is not in place, and no verdict is invented', async () => {
+  it('says there is no winner, explains nothing about the grid, and invents no verdict', async () => {
     const ecran = await rendre({
       statut: 'clos',
       verdict: 'sans_verdict',
@@ -174,11 +174,8 @@ describe('le duel, écran par état', () => {
       lui: cote(true, { chemin_audio: 'b/2.m4a' }),
     })
     expect(ecran.getByText('Sans verdict')).toBeTruthy()
-    expect(
-      ecran.getByText(
-        "La grille de Rebecca n'est pas encore en place, donc ce duel n'a pas de vainqueur.",
-      ),
-    ).toBeTruthy()
+    expect(ecran.getByText('Écoute les deux réponses pour comparer.')).toBeTruthy()
+    expect(ecran.queryByText(/grille/i)).toBeNull()
     expect(ecran.queryByText('Vainqueur')).toBeNull()
     expect(ecran.queryByText('Tu gagnes.')).toBeNull()
   })

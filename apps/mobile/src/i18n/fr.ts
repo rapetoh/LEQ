@@ -643,7 +643,7 @@ export const fr = {
     sujetVotes: '{{votes}} votes',
     sujetVoteUn: '1 vote',
     duelATonTour: '{{nom}} a répondu à ton duel',
-    duelATonTourSansNom: 'On a répondu à ton duel',
+    duelATonTourSansNom: 'Ton adversaire a répondu',
     duelATonTourDetail: 'À toi de parler',
     duelVerdict: 'Le verdict de ton duel est prêt',
     duelVerdictDetail: 'Contre {{nom}}',

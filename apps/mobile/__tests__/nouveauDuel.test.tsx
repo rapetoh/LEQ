@@ -127,13 +127,13 @@ describe('the refusals of a duel from a house', () => {
     expect(lire('joueur_introuvable')).toBe("Cette personne n'est plus dans ta ville.")
     expect(lire('quartier_eteint')).toBe("Ce duel n'est plus possible pour le moment.")
     expect(lire('hors_du_quartier')).toBe(
-      "Ta maison n'est pas encore dans la ville. Joue une scène jusqu'au bout et garde «\u202fApparaître dans la ville\u202f» dans Réglages.",
+      "Ta maison n'est pas encore dans la ville. Termine une scène et active «\u202fApparaître dans la ville\u202f» dans les Réglages.",
     )
     expect(messageRefus(new ErreurArene('duels_eteints', 'duels_eteints'))).toBe(
       'Les duels sont fermés pour le moment.',
     )
     expect(messageRefus(new ErreurArene('duel_sur_soi', 'duel_sur_soi'))).toBe(
-      'On ne se défie pas soi-même.',
+      'Tu ne peux pas te défier toi-même.',
     )
     expect(lire('autre chose')).toBe("Ça n'a pas marché. Réessaie dans un instant.")
   })

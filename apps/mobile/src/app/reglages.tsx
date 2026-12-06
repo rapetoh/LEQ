@@ -545,7 +545,7 @@ export default function Reglages() {
 }
 
 // The public pages are served by the same host as the duel links.
-const BASE_WEB = process.env.EXPO_PUBLIC_LIEN_DUEL ?? 'https://leq-serveur.fly.dev'
+const BASE_WEB = process.env.EXPO_PUBLIC_LIEN_DUEL ?? 'https://app.liebeneloquence.com'
 
 const styles = StyleSheet.create({
   contenu: { paddingHorizontal: espaces.xl, gap: espaces.l },

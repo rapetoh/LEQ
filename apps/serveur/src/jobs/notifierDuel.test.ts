@@ -144,7 +144,7 @@ describe('notifier_duel', () => {
       'ExponentPushToken[roch]',
     ])
     for (const e of envoyes) {
-      expect(e.title).toBe('Le duel est terminé')
+      expect(e.title).toBe('Le verdict de ton duel est prêt')
       expect(e.body).not.toMatch(/gagne/)
     }
   })
@@ -172,7 +172,7 @@ describe('notifier_duel', () => {
     expect(courriels).toHaveLength(1)
     expect(courriels[0]?.a).toBe('rebecca@test.leq')
     expect(courriels[0]?.sujet).toBe('Ton duel avec Roch est terminé')
-    expect(courriels[0]?.texte).toContain('Tu gagnes.')
+    expect(courriels[0]?.texte).toContain("Verdict de l'analyse\u00a0: tu gagnes.")
     expect(courriels[0]?.texte).toContain('https://leq.test/duel/abc')
   })
 

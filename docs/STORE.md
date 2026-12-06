@@ -4,8 +4,9 @@ Everything the two stores ask for before LEQ can be published, written from what
 actually does. The privacy answers are not a guess: each line below names the table or the bucket
 it comes from, so anyone can check it against `docs/DATA-MODEL.md` and the migrations.
 
-Status: drafted 2026-09-12, **not yet submitted**. The lines marked **Roch** need a decision or an
-account he holds. The privacy policy and the terms still need a lawyer (cahier chapter 2).
+Status: drafted 2026-09-12, listing rewritten 2026-12-06 for the product as it ships (La Ville,
+duels, face-à-face; the daily challenge path is hidden while La Ville is on), **not yet
+submitted**. The lines marked **Roch** need a decision or an account he holds.
 
 ## 1. Identity
 
@@ -28,37 +29,36 @@ account he holds. The privacy policy and the terms still need a lawyer (cahier c
 
 **Promotional text, 170 characters max**
 
-> Un défi de parole par jour. LEQ analyse ta voix en quelques minutes et t'indique quoi
-> travailler, sur les critères de Rebecca, coach en prise de parole.
+> Entretien d'embauche, plaidoirie, discours de mariage : entraîne-toi à voix haute dans des
+> scènes de la vie réelle. Après chaque prise, tu sais quoi travailler.
 
 **Description**
 
-> LEQ t'entraîne à parler en public, tous les jours, en quelques minutes.
+> LEQ t'entraîne à parler en public, quelques minutes par jour.
 >
-> Tu enregistres. LEQ mesure ton débit, tes silences, tes mots béquilles et la tenue de ta voix.
-> Tu reçois un retour construit sur les critères de Rebecca, coach en prise de parole : ce qui a
-> marché, et le point à travailler ensuite.
+> **La Ville**
+> Plus de 500 scènes de la vie réelle : un entretien à la banque, une plaidoirie au tribunal, un
+> toast à la salle des fêtes, une chronique à la radio. Tu parles à voix haute, les personnages te
+> répondent, et tu gagnes la scène en convainquant.
 >
-> **Ton défi du jour**
-> Un parcours en trois actes, un défi par jour, du format court aux cinq minutes préparées. La
-> difficulté suit ce que tu sais déjà faire.
+> **Un retour après chaque prise**
+> LEQ mesure ton débit, tes silences et tes mots béquilles, puis te dit ce qui a marché et quoi
+> travailler ensuite.
 >
-> **Ta voix n'est pas conservée**
-> Chaque prise est analysée puis effacée. Seuls tes résultats sont conservés, sous forme de texte
-> et de chiffres. L'application ne garde aucune bibliothèque de tes enregistrements.
->
-> **L'Arène et les duels**
-> Un sujet par semaine, les passages des autres, un vote par paires. Ou un duel privé : deux
-> personnes, le même sujet, quarante-huit heures. Le verdict est rendu par l'analyse, sur les
-> critères de Rebecca, et l'application le dit.
+> **Les duels**
+> Défie un proche sur le même sujet. Chacun répond de son côté, en 48 h. La personne invitée peut
+> répondre sans installer l'application.
 >
 > **Le face-à-face**
-> Un débat en direct contre Rétor, une intelligence artificielle qui répond vraiment à ton
-> argument. Le débriefing s'appuie sur le texte du débat.
+> Débats contre Rétor : il défend une thèse, tu la contredis, il répond à ce que tu viens de dire.
+> À la fin, tu reçois un débrief écrit.
 >
-> **Ta série**
-> Une journée est validée dès que tu enregistres. Une récupération par mois est disponible en cas
-> de jour manqué.
+> **Ta voix**
+> Chaque prise est analysée puis effacée. Seuls tes résultats sont conservés.
+>
+> **Ta série et tes points**
+> Parle chaque jour pour faire grandir ta série, et échange tes points contre les contenus de
+> Rebecca, coach en prise de parole.
 
 **Keywords, 100 characters** (no spaces after commas, Apple counts them)
 
@@ -66,8 +66,7 @@ account he holds. The privacy policy and the terms still need a lawyer (cahier c
 
 **What's new, first version**
 
-> La première version de LEQ : le parcours quotidien, l'analyse de ta voix et le retour construit
-> sur les critères de Rebecca.
+> La première version de LEQ : La Ville, les duels, le face-à-face et un retour après chaque prise.
 
 ## 3. App Store privacy labels
 
@@ -82,29 +81,32 @@ Answer per data type. "Linked to you" means tied to the account; "tracking" is A
 | Coarse location (region) | Yes       | Yes    | No       | App functionality | `profils.region`, a chosen region from a fixed list, never GPS                                                           |
 | Product interaction      | Yes       | Yes    | No       | App functionality | `tentatives`, `evaluations`, streak and points ledgers                                                                   |
 | Device id (push token)   | Yes       | Yes    | No       | App functionality | `jetons_push`, only to deliver the notifications the person switched on                                                  |
+| Photos                   | Yes       | Yes    | No       | App functionality | The profile photo, optional, in its own bucket; shown to the people the person plays with                                |
+| Product interaction      | Yes       | Yes    | No       | Analytics         | PostHog (`apps/mobile/src/services/usage.ts`): screen and event names only, never audio, transcript or measures          |
 | Diagnostics (crash data) | **Roch**  | No     | No       | App functionality | Only if a crash reporter is added (section 6)                                                                            |
 
-Not collected, and worth stating because reviewers look for it: no contacts, no photos, no
-precise location, no browsing history, no advertising identifier, no purchase history beyond the
-subscription state the store itself holds, no third-party analytics.
+Not collected, and worth stating because reviewers look for it: no contacts, no precise location,
+no browsing history, no advertising identifier, no purchase history beyond the subscription state
+the store itself holds. Until 2026-12-06 this line also said "no photos" and "no third-party
+analytics", both wrong since the profile photo and PostHog shipped.
 
 **The sentence that explains the audio line**, for the reviewer and for the label's description:
 
 > La voix est enregistrée, envoyée pour analyse, puis supprimée. Seuls les résultats de l'analyse
-> sont conservés. Une exception, annoncée à l'utilisateur au moment de l'envoi : une prise d'Arène
-> ou de duel reste en ligne le temps du vote, puis elle est supprimée.
+> sont conservés. Une prise envoyée dans l'Arène ou en duel reste en ligne jusqu'à la fin du sujet
+> ou du duel, puis elle est supprimée.
 
 ## 4. Play Data safety
 
 Same content, in Google's shape.
 
-| Section                    | Answer                                                                                         |
-| -------------------------- | ---------------------------------------------------------------------------------------------- |
-| Data collected             | E-mail, first name, audio, approximate location (region), app activity, device id (push token) |
-| Data shared                | With processors only (hosting, transcription, model, voice, push), never sold, never brokered  |
-| Encrypted in transit       | Yes, everywhere                                                                                |
-| Deletion                   | Yes, from the app: Réglages → Supprimer mon compte, and by e-mail at join.leq@gmail.com        |
-| Data collected is optional | First name and region are optional; audio is required to use the app at all                    |
+| Section                    | Answer                                                                                                        |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Data collected             | E-mail, first name, profile photo, audio, approximate location (region), app activity, device id (push token) |
+| Data shared                | With processors only (hosting, transcription, model, voice, push, analytics), never sold, never brokered      |
+| Encrypted in transit       | Yes, everywhere                                                                                               |
+| Deletion                   | Yes, from the app: Réglages → Supprimer mon compte, and by e-mail at join.leq@gmail.com                       |
+| Data collected is optional | First name and region are optional; audio is required to use the app at all                                   |
 
 ## 5. Notes for the reviewer
 
@@ -114,8 +116,7 @@ Same content, in Google's shape.
 >    micro, répondez à trois questions et enregistrez une minute de parole. Le retour arrive en
 >    moins d'une minute.
 > 2. Le compte n'est demandé qu'après, pour conserver le résultat.
-> 3. L'Arène, les duels et le face-à-face sont contrôlés par des drapeaux côté serveur. Dites-nous
->    si vous voulez les voir et nous les activons pour votre compte.
+> 3. La Ville a son onglet. Les duels et le face-à-face sont dans l'onglet « L'Arène ».
 >
 > L'enregistrement est supprimé après analyse : c'est volontaire et décrit dans la politique de
 > confidentialité.
@@ -125,13 +126,12 @@ anonymous path. Apple asks for one whenever any part of the app sits behind a lo
 
 ## 6. What is still open
 
-| Item                                             | Who                | Note                                                                              |
-| ------------------------------------------------ | ------------------ | --------------------------------------------------------------------------------- |
-| Privacy policy and terms, real text              | Lawyer             | `apps/web/src/pages` holds the honest draft from chapter 2 and says it is a draft |
-| A domain                                         | **Roch**           | Support, privacy and duel links all point at the Fly hostname until then          |
-| Demo account for the reviewer                    | **Roch**           |                                                                                   |
-| Screenshots, 6.7" and 6.1"                       | Me                 | Taken from the simulator once the provisional content is replaced                 |
-| Crash reporting                                  | **Roch**           | Sentry needs an account and a DSN. The app is wired to stay silent without one    |
-| Provider DPAs                                    | **Roch**           | One per processor, after the bench picks them (`docs/EXTERNAL-SERVICES.md`)       |
-| Price and the plan that contains the face-à-face | **Roch** + Rebecca | Chapter 9: the cost of one real session has to be measured first                  |
-| The sentence that defines "version one is done"  | **Roch** + Rebecca | Chapter 18                                                                        |
+| Item                                             | Who                | Note                                                                           |
+| ------------------------------------------------ | ------------------ | ------------------------------------------------------------------------------ |
+| A domain                                         | **Roch**           | Support, privacy and duel links all point at the Fly hostname until then       |
+| Demo account for the reviewer                    | **Roch**           |                                                                                |
+| Screenshots, 6.7" and 6.1"                       | Me                 | Taken from the simulator once the provisional content is replaced              |
+| Crash reporting                                  | **Roch**           | Sentry needs an account and a DSN. The app is wired to stay silent without one |
+| Provider DPAs                                    | **Roch**           | One per processor, after the bench picks them (`docs/EXTERNAL-SERVICES.md`)    |
+| Price and the plan that contains the face-à-face | **Roch** + Rebecca | Chapter 9: the cost of one real session has to be measured first               |
+| The sentence that defines "version one is done"  | **Roch** + Rebecca | Chapter 18                                                                     |
