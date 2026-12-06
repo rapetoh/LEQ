@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-11-27, Le quartier live: its four migrations on the hosted project, the server and the admin deployed, the app walked on the simulator against production (section « Le quartier en ligne »); build 63 uploaded (section « Build 63 »). 2026-12-06: app.liebeneloquence.com live, build 64 (section « Le domaine de Rebecca, build 64 »); the home redrawn, build 65 uploaded (section « L'accueil redessiné »). The text reread on every surface, live on the server and the hosted project, build 66 (section « Le texte relu partout, build 66 »). The onboarding redrawn, build 67 uploaded (section « La première minute redessinée »). The Arena redrawn (section « L'Arène redessinée »). The admin, the duel page and the app read again page by page, build 68 (section « Les pages qui se présentaient »). Update this file in the same commit as any change of state.
+Last updated: 2026-11-27, Le quartier live: its four migrations on the hosted project, the server and the admin deployed, the app walked on the simulator against production (section « Le quartier en ligne »); build 63 uploaded (section « Build 63 »). 2026-12-06: app.liebeneloquence.com live, build 64 (section « Le domaine de Rebecca, build 64 »); the home redrawn, build 65 uploaded (section « L'accueil redessiné »). The text reread on every surface, live on the server and the hosted project, build 66 (section « Le texte relu partout, build 66 »). The onboarding redrawn, build 67 uploaded (section « La première minute redessinée »). The Arena redrawn (section « L'Arène redessinée »). The admin, the duel page and the app read again page by page, build 68 uploaded (section « Les pages qui se présentaient »). Update this file in the same commit as any change of state.
 
 How to read it: one line per phase, then the checklist of the phase in progress, then what has actually been verified on a machine versus what has only been written, then what is blocked and by whom, then the next actions in order.
 
@@ -2708,7 +2708,7 @@ ligne, y compris les listes que l'outil d'écrans ne montre pas) et le texte ven
 - **Vérifié** : tests admin (184), web (37), app (325), `npm run strings` ; sur le simulateur contre
   la production, sans compte : l'accueil, l'Arène, Progrès, Moi, Réglages et la suppression du
   compte, le nouveau duel, la bienvenue, les questions.
-- **Build 68**, archivé depuis `/Users/roch/Desktop/LEQ-build68`.
+- **Build 68**, archivé depuis `/Users/roch/Desktop/LEQ-build68` et envoyé sur App Store Connect le 2026-12-06 (« Upload succeeded », numéro 68).
 
 ## Next
 
