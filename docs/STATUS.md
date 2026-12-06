@@ -2669,10 +2669,15 @@ et Complet sont à volonté (`formules.etapes_par_jour` et `scenes_parlees_par_j
 `node supabase/tests/activer-essai.mjs --eteindre`. Tant que ce n'est pas fait, aucune formule ne
 veut dire ce qu'elle vend.
 
-**En attente, décidé le 2026-10-10.** Les e-mails de l'app (codes de connexion, fin de duel)
-partiront de bonjour@liebeneloquence.com par Resend (gratuit jusqu'à 3 000 par mois) : un compte
+**En attente, décidé le 2026-10-10, repris par Roch plus tard (2026-12-06).** Les e-mails de
+l'app (codes de connexion, fin de duel) partent aujourd'hui de join.leq@gmail.com (nom « LEQ »,
+environ 500 par jour). Ils partiront d'une adresse de liebeneloquence.com par Resend : un compte
 créé avec join.leq@gmail.com, sa clé API, puis trois enregistrements que Rebecca ajoute chez
-Hostinger. Remis à plus tard ; d'ici là le Gmail de test suffit pour essayer l'app.
+Hostinger. L'adresse n'est pas choisie : « bonjour@ » était mon choix, jamais validé ; je
+recommande leq@liebeneloquence.com (l'expéditeur affiche déjà « LEQ », et les adresses de son
+activité restent les siennes). Gratuit jusqu'à 3 000 e-mails par mois **et 100 par jour**
+(chaque code de connexion compte) ; au-delà, Pro à 20 $ par mois pour 50 000 (lu sur
+resend.com le 2026-12-06). Roch pense rester sous 100 par jour.
 
 **Where the build stands (read against production on 2026-11-24).** Build 61 is on TestFlight (2026-11-26); build 62 carries the microphone guard (2026-11-27); build 63 (le quartier, les invités, les morceaux de « Va à l'essentiel », les autorisations avant la préparation, un seul jeu d'onglets) was uploaded on 2026-11-27, its « What to Test » below.
 Live flags: `ville`, `face_a_face`, `duels` on; `arene` off. 23 places, 112 activities (half
@@ -2684,7 +2689,7 @@ play on the hosted project dates from 2026-11-14. What stands between this and t
    - A Sentry account and its DSN: crash reporting.
    - A lawyer reads the statement and the conditions published in `apps/web`.
    - Backups: the Supabase free plan keeps none; Pro is the decision before real users.
-   - The Resend account (decided 2026-10-10): sign-in codes still leave from the test Gmail.
+   - The Resend account (decided 2026-10-10, Roch comes back to it): sign-in codes still leave from the test Gmail; free plan capped at 100 e-mails a day.
    - The test announcement « Roch est hyper belle!!! », visible to everyone; he said « not yet ».
 2. **Rebecca, through Roch.** Publish a grid (it scores the duels, the Arena and the first take)
    and read the 529 provisional scenes, or correct them in her admin.
