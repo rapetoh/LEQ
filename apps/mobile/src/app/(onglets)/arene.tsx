@@ -674,24 +674,6 @@ export function PorteFaceAFace() {
             </Pressable>
           ))}
         </>
-      ) : !anonyme ? (
-        <>
-          <Text style={[styles.etiquetteListe, { color: theme.texteSecondaire }]}>
-            {t('debat.commentCaMarche')}
-          </Text>
-          {(['etape1', 'etape2', 'etape3'] as const).map((cle, index) => (
-            <View key={cle} style={styles.etape}>
-              <View style={[styles.etapeNumero, { borderColor: theme.bordure }]}>
-                <Text style={[styles.etapeChiffre, { color: theme.lien }]}>{index + 1}</Text>
-              </View>
-              <Text
-                style={[typographie.corps, styles.etapeTexte, { color: theme.texteSecondaire }]}
-              >
-                {t(`debat.${cle}`)}
-              </Text>
-            </View>
-          ))}
-        </>
       ) : null}
     </>
   )
@@ -1131,17 +1113,6 @@ const styles = StyleSheet.create({
   },
   debatPasse: { flexDirection: 'row', alignItems: 'center', gap: espaces.s },
   debatTexte: { flex: 1, gap: 2 },
-  etape: { flexDirection: 'row', alignItems: 'flex-start', gap: espaces.s },
-  etapeNumero: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    borderWidth: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  etapeChiffre: { fontFamily: polices.extraBold, fontSize: 12, lineHeight: 16 },
-  etapeTexte: { flex: 1 },
   podium: {
     flexDirection: 'row',
     alignItems: 'center',

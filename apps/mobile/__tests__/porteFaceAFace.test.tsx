@@ -114,15 +114,13 @@ describe('la porte du face-à-face', () => {
     expect(ecran.getByText('Il te reste 3 sessions ce mois-ci.')).toBeTruthy()
   })
 
-  it('explique ce qui va se passer à qui n’a jamais débattu', async () => {
+  it('n’explique pas le face-à-face à qui n’a jamais débattu', async () => {
     const ecran = await rendre()
-    expect(ecran.getByText('Comment ça se passe')).toBeTruthy()
-    expect(
-      ecran.getByText('Tu parles autant que tu veux, il répond à ce que tu viens de dire.'),
-    ).toBeTruthy()
+    expect(ecran.getByText('Commencer le débat')).toBeTruthy()
+    expect(ecran.queryByText('Comment ça se passe')).toBeNull()
   })
 
-  it('montre les débats tenus, et arrête d’expliquer', async () => {
+  it('montre les débats tenus', async () => {
     const ecran = await rendre({
       passes: [debat('d1', 'Le mérite est un mythe.', 'terminee', 190)],
     })
