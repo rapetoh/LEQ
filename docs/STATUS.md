@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-11-27, Le quartier live: its four migrations on the hosted project, the server and the admin deployed, the app walked on the simulator against production (section « Le quartier en ligne »); build 63 uploaded (section « Build 63 »). 2026-12-06: app.liebeneloquence.com live, build 64 (section « Le domaine de Rebecca, build 64 »); the home redrawn, on the simulator, for build 65 (section « L'accueil redessiné »). Update this file in the same commit as any change of state.
+Last updated: 2026-11-27, Le quartier live: its four migrations on the hosted project, the server and the admin deployed, the app walked on the simulator against production (section « Le quartier en ligne »); build 63 uploaded (section « Build 63 »). 2026-12-06: app.liebeneloquence.com live, build 64 (section « Le domaine de Rebecca, build 64 »); the home redrawn, build 65 uploaded (section « L'accueil redessiné »). Update this file in the same commit as any change of state.
 
 How to read it: one line per phase, then the checklist of the phase in progress, then what has actually been verified on a machine versus what has only been written, then what is blocked and by whom, then the next actions in order.
 
@@ -2545,7 +2545,9 @@ dans `docs/DESIGN-PASS.md` (« B1 », 2026-12-06).
   « Ton juste » au téléphone, le verre au défilement, le mode nuit. `npm run check` vert (323 tests
   mobiles, dont `sceneDuJour.test.tsx` : la scène, les scènes à voix haute épuisées, tout gagné,
   une image par lieu). Pas encore vu : un duel en attente et le sujet de l'Arène sur cet accueil
-  (logique inchangée, cartes redessinées). Part dans le build 65.
+  (logique inchangée, cartes redessinées).
+- **Build 65 envoyé** (2026-12-06, archivé à `1d77d08` depuis une copie de travail propre,
+  Organizer) : « Upload completed with warnings », `uploadedBuildNumber = 65`. Prochain : 66.
 
 ## Next
 
