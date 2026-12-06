@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-11-27, Le quartier live: its four migrations on the hosted project, the server and the admin deployed, the app walked on the simulator against production (section « Le quartier en ligne »); build 63 uploaded (section « Build 63 »). Update this file in the same commit as any change of state.
+Last updated: 2026-11-27, Le quartier live: its four migrations on the hosted project, the server and the admin deployed, the app walked on the simulator against production (section « Le quartier en ligne »); build 63 uploaded (section « Build 63 »). 2026-12-06: app.liebeneloquence.com live, build 64 (section « Le domaine de Rebecca, build 64 »). Update this file in the same commit as any change of state.
 
 How to read it: one line per phase, then the checklist of the phase in progress, then what has actually been verified on a machine versus what has only been written, then what is blocked and by whom, then the next actions in order.
 
@@ -2459,6 +2459,68 @@ Le texte de TestFlight, cumulé depuis les notes de réunion du 24 novembre :
 > - Offrir Complet à une personne.
 > - La porte de chaque lieu, et l'interrupteur de toute la ville.
 > - Les signalements des joueurs, et l'interrupteur du quartier.
+
+## Le domaine de Rebecca, build 64 (2026-12-06)
+
+Rebecca a ajouté chez Hostinger le 3 décembre le CNAME demandé le 8 octobre
+(`app` → `1pwyo9o.leq-serveur.fly.dev`). Fly avait cessé de réessayer depuis octobre : le
+certificat restait « Issuing ». `fly certs check` l'a émis (Let's Encrypt, renouvelé par Fly).
+Sa messagerie Google et son site ne sont pas touchés.
+
+- Le lien d'un duel, partagé depuis l'app et dans l'e-mail de fin de duel, lit
+  `https://app.liebeneloquence.com/duel/<jeton>` (`BASE_LIEN`, `URL_PUBLIQUE`). Les appels de
+  l'app et le WebSocket restent sur `leq-serveur.fly.dev`, qui sert les mêmes pages : l'app ne
+  dépend pas du DNS de Rebecca, et les liens déjà envoyés marchent toujours.
+- `site_url` de Supabase reste sur Fly : aucun e-mail d'authentification n'y mène, chacun porte un
+  code à six chiffres.
+- Serveur déployé depuis une copie propre à `32a3952`. Vérifié sur les deux noms : `/sante`,
+  `/confidentialite`, `/conditions`, `/duel/test`, `/admin`, `/admin/theses` en 200 ; dans un
+  navigateur sur le domaine, l'espace se connecte et affiche l'accueil, la page d'un duel et la
+  confidentialité s'affichent sans erreur.
+- Serveur 346 tests, typecheck mobile et tests des duels, strings : verts.
+- Build 64 (`d90153b`), archivé depuis `/Users/roch/Desktop/LEQ-build64` : le domaine, et la phrase
+  du sixième défi depuis une maison qui attendait ce build.
+
+Le texte de TestFlight, cumulé depuis les notes de réunion du 24 novembre :
+
+> Nouveautés depuis le 24 novembre
+>
+> La Ville
+>
+> - Le quartier : les autres joueurs ont leur maison dans la ville, à leur adresse. Touche une maison pour voir qui y vit, sa carrière, ses victoires, et le défier.
+> - Depuis une maison, le menu « … » signale ou bloque la personne. Les personnes bloquées se retrouvent dans Réglages.
+> - Sans compte, tu as aussi ta maison. Lancer un duel demande un compte.
+> - Cinq défis lancés depuis les maisons attendent une réponse au plus. Au sixième, l'app te demande d'attendre.
+> - Apparaître dans la ville : dans Réglages, tu peux retirer ta maison de la ville des autres.
+> - Par où commencer : chez toi, le café, le téléphone et le lieu de ton contexte sont ouverts dès le début, puis chaque victoire ouvre un lieu. Pendant les tests, toute la ville reste ouverte.
+> - Tes compétences : neuf compétences grandissent avec les scènes gagnées. Le résultat d'une partie dit ce qu'elle t'a apporté, Progrès les montre toutes.
+> - L'accueil montre ta dernière scène, à rejouer ou au niveau suivant, et ton duel en cours.
+> - Facile se gagne du premier coup dans chaque jeu. Expert reste exigeant.
+> - Du tac au tac : plus de temps pour lire chaque carte, et la bonne réponse change de place.
+> - Le mot juste et Juger : les réponses changent d'ordre à chaque partie.
+> - Va à l'essentiel : chaque morceau est un bouton. Après Valider, chaque morceau dit s'il fallait le couper, et pourquoi.
+> - Le ton juste : les voix se distinguent bien mieux.
+> - Lis la salle : les visages et les gestes se voient mieux. En Facile, une icône t'aide à lire chaque personne.
+> - La fiche d'un lieu ne rebondit plus, et la description d'un jeu n'est plus coupée.
+>
+> Les duels
+>
+> - Le lien d'invitation à un duel est maintenant app.liebeneloquence.com.
+>
+> Micro et navigation
+>
+> - Le micro ne s'ouvre que sur l'écran qui l'utilise. Quitter une scène pendant la préparation n'enregistre plus rien.
+> - Une longue phrase n'affiche plus « Pas de réseau » à tort.
+> - Le micro et la reconnaissance vocale sont demandés dès « Je commence », avant les secondes de préparation.
+> - Glisser sur la carte ne ramène plus à l'écran précédent.
+>
+> Dans l'admin
+>
+> - Créer et modifier un jeu, à la voix ou à la main.
+> - Offrir Complet à une personne.
+> - La porte de chaque lieu, et l'interrupteur de toute la ville.
+> - Les signalements des joueurs, et l'interrupteur du quartier.
+> - L'espace s'ouvre aussi sur app.liebeneloquence.com/admin.
 
 ## Next
 
