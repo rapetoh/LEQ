@@ -2,25 +2,16 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { useRouter } from 'expo-router'
 import { useState } from 'react'
-import {
-  Alert,
-  Linking,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Switch,
-  Text,
-  TextInput,
-  View,
-} from 'react-native'
-import { useReducedMotion } from 'react-native-reanimated'
+import { Alert, Linking, Pressable, StyleSheet, Switch, Text, TextInput, View } from 'react-native'
+import Animated, { useReducedMotion } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import type { CodeRegion } from '@leq/domaine'
 
 import { Bouton } from '@/components/ui/Bouton'
 import { Carte } from '@/components/ui/Carte'
-import { Icone } from '@/components/ui/Icone'
+import { Icone, type NomMaterial, type NomSF } from '@/components/ui/Icone'
+import { useDefilement, VerreStatut } from '@/components/ui/VerreStatut'
 import { t, tNombre } from '@/i18n/fr'
 import { versCompte } from '@/services/compte'
 import { useDrapeaux } from '@/services/configuration'
@@ -77,6 +68,7 @@ export default function Reglages() {
     useContexteTheme()
   const router = useRouter()
   const insets = useSafeAreaInsets()
+  const { defilement, surDefilement } = useDefilement()
   const { session, reessayer } = useSession()
   const clientRequetes = useQueryClient()
   const mouvementReduit = useReducedMotion()
@@ -215,8 +207,7 @@ export default function Reglages() {
     libelle: string,
     detail: string | null,
     droite: React.ReactNode,
-    premiere = false,
-    couleur?: string,
+    { premiere = false, couleur, icone }: OptionsLigne = {},
   ) => (
     <View
       style={[
@@ -224,6 +215,7 @@ export default function Reglages() {
         !premiere && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: theme.bordure },
       ]}
     >
+      {icone ? <Tuile {...icone} /> : null}
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={[styles.libelle, { color: couleur ?? theme.texte }]}>{libelle}</Text>
         {detail ? (
@@ -268,291 +260,353 @@ export default function Reglages() {
   const p = profil.data
 
   return (
-    <ScrollView
-      style={{ backgroundColor: theme.fond }}
-      contentContainerStyle={[
-        styles.contenu,
-        { paddingTop: insets.top + espaces.s, paddingBottom: insets.bottom + espaces.xxl },
-      ]}
-    >
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={t('commun.retour')}
-        onPress={() => router.back()}
-        hitSlop={12}
-        style={[styles.retour, { backgroundColor: theme.carte }]}
+    <View style={[styles.racine, { backgroundColor: theme.fond }]}>
+      <Animated.ScrollView
+        onScroll={surDefilement}
+        scrollEventThrottle={16}
+        contentContainerStyle={[
+          styles.contenu,
+          { paddingTop: insets.top + espaces.s, paddingBottom: insets.bottom + espaces.xxl },
+        ]}
       >
-        <Icone sf="chevron.left" material="chevron-left" taille={18} couleur={theme.texte} />
-      </Pressable>
-      <Text style={[styles.titre, { color: theme.texte }]}>{t('reglages.titre')}</Text>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('commun.retour')}
+          onPress={() => router.back()}
+          hitSlop={12}
+          style={[styles.retour, { backgroundColor: theme.carte }]}
+        >
+          <Icone sf="chevron.left" material="chevron-left" taille={18} couleur={theme.texte} />
+        </Pressable>
+        <Text style={[styles.titre, { color: theme.texte }]}>{t('reglages.titre')}</Text>
 
-      <View style={styles.section}>
-        <Text style={[styles.etiquette, { color: theme.texteSecondaire }]}>
-          {t('reglages.voix.titre')}
-        </Text>
-        <Carte style={styles.liste}>
-          <View style={[styles.ligne, { flexDirection: 'column', alignItems: 'stretch', gap: 3 }]}>
-            <Text style={[styles.libelle, { color: theme.texte }]}>
-              {t('reglages.voix.sousTitre')}
-            </Text>
-            <Text style={[styles.detail, { color: theme.texteSecondaire }]}>
-              {t(arene ? 'reglages.voix.texte' : 'reglages.voix.texteSansArene')}
-            </Text>
-          </View>
-          {arene || quartier
-            ? ligne(
-                t(arene ? 'reglages.voix.publierPrenom' : 'reglages.voix.montrerPrenom'),
-                t(
-                  arene ? 'reglages.voix.publierPrenomDetail' : 'reglages.voix.montrerPrenomDetail',
-                ),
-                p
-                  ? interrupteur(
-                      'publier_sous_prenom',
-                      p.publier_sous_prenom,
-                      t(arene ? 'reglages.voix.publierPrenom' : 'reglages.voix.montrerPrenom'),
-                    )
-                  : null,
-              )
-            : null}
-          {quartier
-            ? ligne(
-                t('reglages.voix.ville'),
-                p?.publier_sous_prenom
-                  ? t('reglages.voix.villeDetailPrenom')
-                  : t('reglages.voix.villeDetailAdresse'),
-                p
-                  ? interrupteur('visible_en_ville', p.visible_en_ville, t('reglages.voix.ville'))
-                  : null,
-              )
-            : null}
-          {/* The people the person blocked, each with the way back. No block, no row. */}
-          {quartier && blocages.data && blocages.data.length > 0 ? (
-            <View
-              style={[
-                styles.ligne,
-                styles.colonne,
-                { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: theme.bordure },
-              ]}
-            >
-              <Text style={[styles.libelle, { color: theme.texte }]}>
-                {t('reglages.voix.bloques')}
-              </Text>
-              {blocages.data.map((b) => (
-                <View key={b.id} style={styles.bloque}>
-                  <Text
-                    style={[styles.detail, styles.bloqueNom, { color: theme.texteSecondaire }]}
-                    numberOfLines={1}
-                  >
-                    {nomBloque(b)}
-                  </Text>
-                  {lien(
-                    t('reglages.voix.debloquer'),
-                    () => confirmerDeblocage(b),
-                    deblocage.isPending && deblocage.variables === b.id,
-                  )}
-                </View>
-              ))}
-            </View>
-          ) : null}
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => void demanderExport()}
-            style={({ pressed }) => [pressed && styles.presse]}
-          >
-            {ligne(t('reglages.voix.export'), null, chevron())}
-          </Pressable>
-          <Pressable
-            accessibilityRole="button"
-            onPress={supprimerCompte}
-            disabled={suppression}
-            style={({ pressed }) => [pressed && styles.presse]}
-          >
-            {ligne(
-              t('reglages.voix.supprimer'),
-              null,
-              chevron(couleurs.rouge),
-              false,
-              couleurs.rouge,
-            )}
-          </Pressable>
-        </Carte>
-      </View>
-
-      <View style={styles.section}>
-        <Text style={[styles.etiquette, { color: theme.texteSecondaire }]}>
-          {t('reglages.rituel.titre')}
-        </Text>
-        <Carte style={styles.liste}>
-          {ligne(
-            t('reglages.rituel.rappel'),
-            p ? t('reglages.rituel.rappelHeure', { heure: heureCourte(p.heure_rappel) }) : null,
-            p ? (
-              <View style={styles.ligneCourte}>
-                {lien(t('reglages.rituel.modifier'), () =>
-                  setHeureSaisie(heureSaisie === null ? p.heure_rappel.slice(0, 5) : null),
-                )}
-                {interrupteur('notif_rappel', p.notif_rappel, t('reglages.rituel.rappel'))}
+        <View style={styles.section}>
+          <Text style={[styles.etiquette, { color: theme.texteSecondaire }]}>
+            {t('reglages.voix.titre')}
+          </Text>
+          <Carte style={styles.liste}>
+            <View style={[styles.ligne, { alignItems: 'flex-start' }]}>
+              <Tuile {...ICONES.voix} />
+              <View style={{ flex: 1, gap: 3 }}>
+                <Text style={[styles.libelle, { color: theme.texte }]}>
+                  {t('reglages.voix.sousTitre')}
+                </Text>
+                <Text style={[styles.detail, { color: theme.texteSecondaire }]}>
+                  {t(arene ? 'reglages.voix.texte' : 'reglages.voix.texteSansArene')}
+                </Text>
               </View>
-            ) : null,
-            true,
-          )}
-          {heureSaisie !== null ? (
-            <View
-              style={[
-                styles.ligne,
-                { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: theme.bordure },
-              ]}
-            >
-              <TextInput
-                accessibilityLabel={t('reglages.rituel.heure')}
-                value={heureSaisie}
-                onChangeText={setHeureSaisie}
-                keyboardType="numbers-and-punctuation"
-                placeholder="21:30"
-                placeholderTextColor={theme.texteTertiaire}
-                style={[
-                  typographie.corps,
-                  styles.champHeure,
-                  { color: theme.texte, borderColor: theme.bordure },
-                ]}
-              />
-              <Bouton
-                libelle={t('reglages.rituel.enregistrerHeure')}
-                variante="secondaire"
-                desactive={!/^([01]\d|2[0-3]):[0-5]\d$/.test(heureSaisie)}
-                onPress={() => {
-                  modifier.mutate({ heure_rappel: heureSaisie })
-                  setHeureSaisie(null)
-                }}
-              />
             </View>
-          ) : null}
-          {ligne(
-            t('reglages.rituel.serie'),
-            t('reglages.rituel.serieDetail'),
-            p ? interrupteur('notif_serie', p.notif_serie, t('reglages.rituel.serie')) : null,
-          )}
-          {ligne(
-            t('reglages.rituel.social'),
-            t('reglages.rituel.socialDetail'),
-            p ? interrupteur('notif_social', p.notif_social, t('reglages.rituel.social')) : null,
-          )}
-          {ligne(
-            t('reglages.rituel.annonces'),
-            t('reglages.rituel.annoncesDetail'),
-            p
-              ? interrupteur('notif_annonces', p.notif_annonces, t('reglages.rituel.annonces'))
-              : null,
-          )}
-          {ligne(
-            t('serie.proteger'),
-            serie.data
-              ? serie.data.recuperation.restantes === 0
-                ? t('serie.detailAucune')
-                : serie.data.recuperation.restantes === 1
-                  ? t('serie.detail', { restantes: 1 })
-                  : t('serie.detailPlusieurs', { restantes: serie.data.recuperation.restantes })
-              : null,
-            serie.data?.recuperation.jour_a_couvrir
-              ? lien(t('serie.activer'), () => recuperation.mutate(), recuperation.isPending)
-              : null,
-          )}
-          {serie.data && !serie.data.recuperation.jour_a_couvrir ? (
-            // Someone who never had a streak has nothing to recover and reads nothing here.
-            serie.data.recuperation.jour_reparable && serie.data.recuperation.restantes === 0 ? (
-              <Text style={[styles.detail, styles.sousLigne, { color: theme.texteTertiaire }]}>
-                {t('serie.quotaUtilise', {
-                  record: tNombre(serie.data.record, 'serie.recordUn', 'serie.record'),
-                })}
-              </Text>
-            ) : serie.data.courante > 0 || serie.data.record > 0 ? (
-              <Text style={[styles.detail, styles.sousLigne, { color: theme.texteTertiaire }]}>
-                {serie.data.courante > 0
-                  ? t('serie.rienACouvrir')
-                  : t('serie.tropTard', {
-                      record: tNombre(serie.data.record, 'serie.recordUn', 'serie.record'),
-                    })}
-              </Text>
-            ) : null
-          ) : null}
-        </Carte>
-      </View>
-
-      <View style={styles.section}>
-        <Text style={[styles.etiquette, { color: theme.texteSecondaire }]}>
-          {t('reglages.confort.titre')}
-        </Text>
-        <Carte style={styles.liste}>
-          <View style={[styles.ligne, { flexDirection: 'column', alignItems: 'stretch', gap: 10 }]}>
-            <Text style={[styles.libelle, { color: theme.texte }]}>
-              {t('reglages.confort.modeNuit')}
-            </Text>
-            <View style={[styles.segments, { backgroundColor: theme.carteDouce }]}>
-              {MODES.map((option) => {
-                const actif = option.valeur === mode
-                return (
-                  <Pressable
-                    key={option.valeur}
-                    accessibilityRole="radio"
-                    accessibilityState={{ selected: actif }}
-                    onPress={() => definirMode(option.valeur)}
-                    style={[
-                      styles.segment,
-                      actif && { backgroundColor: theme.sombre ? theme.carte : couleurs.bleuNuit },
-                    ]}
-                  >
+            {arene || quartier
+              ? ligne(
+                  t(arene ? 'reglages.voix.publierPrenom' : 'reglages.voix.montrerPrenom'),
+                  t(
+                    arene
+                      ? 'reglages.voix.publierPrenomDetail'
+                      : 'reglages.voix.montrerPrenomDetail',
+                  ),
+                  p
+                    ? interrupteur(
+                        'publier_sous_prenom',
+                        p.publier_sous_prenom,
+                        t(arene ? 'reglages.voix.publierPrenom' : 'reglages.voix.montrerPrenom'),
+                      )
+                    : null,
+                  { icone: ICONES.prenom },
+                )
+              : null}
+            {quartier
+              ? ligne(
+                  t('reglages.voix.ville'),
+                  p?.publier_sous_prenom
+                    ? t('reglages.voix.villeDetailPrenom')
+                    : t('reglages.voix.villeDetailAdresse'),
+                  p
+                    ? interrupteur('visible_en_ville', p.visible_en_ville, t('reglages.voix.ville'))
+                    : null,
+                  { icone: ICONES.ville },
+                )
+              : null}
+            {/* The people the person blocked, each with the way back. No block, no row. */}
+            {quartier && blocages.data && blocages.data.length > 0 ? (
+              <View
+                style={[
+                  styles.ligne,
+                  styles.colonne,
+                  { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: theme.bordure },
+                ]}
+              >
+                <Text style={[styles.libelle, { color: theme.texte }]}>
+                  {t('reglages.voix.bloques')}
+                </Text>
+                {blocages.data.map((b) => (
+                  <View key={b.id} style={styles.bloque}>
                     <Text
+                      style={[styles.detail, styles.bloqueNom, { color: theme.texteSecondaire }]}
+                      numberOfLines={1}
+                    >
+                      {nomBloque(b)}
+                    </Text>
+                    {lien(
+                      t('reglages.voix.debloquer'),
+                      () => confirmerDeblocage(b),
+                      deblocage.isPending && deblocage.variables === b.id,
+                    )}
+                  </View>
+                ))}
+              </View>
+            ) : null}
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => void demanderExport()}
+              style={({ pressed }) => [pressed && styles.presse]}
+            >
+              {ligne(t('reglages.voix.export'), null, chevron(), { icone: ICONES.export })}
+            </Pressable>
+            <Pressable
+              accessibilityRole="button"
+              onPress={supprimerCompte}
+              disabled={suppression}
+              style={({ pressed }) => [pressed && styles.presse]}
+            >
+              {ligne(t('reglages.voix.supprimer'), null, chevron(couleurs.rouge), {
+                couleur: couleurs.rouge,
+                icone: ICONES.supprimer,
+              })}
+            </Pressable>
+          </Carte>
+        </View>
+
+        <View style={styles.section}>
+          <Text style={[styles.etiquette, { color: theme.texteSecondaire }]}>
+            {t('reglages.rituel.titre')}
+          </Text>
+          <Carte style={styles.liste}>
+            {ligne(
+              t('reglages.rituel.rappel'),
+              p ? t('reglages.rituel.rappelHeure', { heure: heureCourte(p.heure_rappel) }) : null,
+              p ? (
+                <View style={styles.ligneCourte}>
+                  {lien(t('reglages.rituel.modifier'), () =>
+                    setHeureSaisie(heureSaisie === null ? p.heure_rappel.slice(0, 5) : null),
+                  )}
+                  {interrupteur('notif_rappel', p.notif_rappel, t('reglages.rituel.rappel'))}
+                </View>
+              ) : null,
+              { premiere: true, icone: ICONES.rappel },
+            )}
+            {heureSaisie !== null ? (
+              <View
+                style={[
+                  styles.ligne,
+                  { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: theme.bordure },
+                ]}
+              >
+                <TextInput
+                  accessibilityLabel={t('reglages.rituel.heure')}
+                  value={heureSaisie}
+                  onChangeText={setHeureSaisie}
+                  keyboardType="numbers-and-punctuation"
+                  placeholder="21:30"
+                  placeholderTextColor={theme.texteTertiaire}
+                  style={[
+                    typographie.corps,
+                    styles.champHeure,
+                    { color: theme.texte, borderColor: theme.bordure },
+                  ]}
+                />
+                <Bouton
+                  libelle={t('reglages.rituel.enregistrerHeure')}
+                  variante="secondaire"
+                  desactive={!/^([01]\d|2[0-3]):[0-5]\d$/.test(heureSaisie)}
+                  onPress={() => {
+                    modifier.mutate({ heure_rappel: heureSaisie })
+                    setHeureSaisie(null)
+                  }}
+                />
+              </View>
+            ) : null}
+            {ligne(
+              t('reglages.rituel.serie'),
+              t('reglages.rituel.serieDetail'),
+              p ? interrupteur('notif_serie', p.notif_serie, t('reglages.rituel.serie')) : null,
+              { icone: ICONES.serie },
+            )}
+            {ligne(
+              t('reglages.rituel.social'),
+              t('reglages.rituel.socialDetail'),
+              p ? interrupteur('notif_social', p.notif_social, t('reglages.rituel.social')) : null,
+              { icone: ICONES.social },
+            )}
+            {ligne(
+              t('reglages.rituel.annonces'),
+              t('reglages.rituel.annoncesDetail'),
+              p
+                ? interrupteur('notif_annonces', p.notif_annonces, t('reglages.rituel.annonces'))
+                : null,
+              { icone: ICONES.annonces },
+            )}
+            {ligne(
+              t('serie.proteger'),
+              serie.data
+                ? serie.data.recuperation.restantes === 0
+                  ? t('serie.detailAucune')
+                  : serie.data.recuperation.restantes === 1
+                    ? t('serie.detail', { restantes: 1 })
+                    : t('serie.detailPlusieurs', { restantes: serie.data.recuperation.restantes })
+                : null,
+              serie.data?.recuperation.jour_a_couvrir
+                ? lien(t('serie.activer'), () => recuperation.mutate(), recuperation.isPending)
+                : null,
+              { icone: ICONES.proteger },
+            )}
+            {serie.data && !serie.data.recuperation.jour_a_couvrir ? (
+              // Someone who never had a streak has nothing to recover and reads nothing here.
+              serie.data.recuperation.jour_reparable && serie.data.recuperation.restantes === 0 ? (
+                <Text style={[styles.detail, styles.sousLigne, { color: theme.texteTertiaire }]}>
+                  {t('serie.quotaUtilise', {
+                    record: tNombre(serie.data.record, 'serie.recordUn', 'serie.record'),
+                  })}
+                </Text>
+              ) : serie.data.courante > 0 || serie.data.record > 0 ? (
+                <Text style={[styles.detail, styles.sousLigne, { color: theme.texteTertiaire }]}>
+                  {serie.data.courante > 0
+                    ? t('serie.rienACouvrir')
+                    : t('serie.tropTard', {
+                        record: tNombre(serie.data.record, 'serie.recordUn', 'serie.record'),
+                      })}
+                </Text>
+              ) : null
+            ) : null}
+          </Carte>
+        </View>
+
+        <View style={styles.section}>
+          <Text style={[styles.etiquette, { color: theme.texteSecondaire }]}>
+            {t('reglages.confort.titre')}
+          </Text>
+          <Carte style={styles.liste}>
+            <View
+              style={[styles.ligne, { flexDirection: 'column', alignItems: 'stretch', gap: 10 }]}
+            >
+              <View style={styles.ligneTete}>
+                <Tuile {...ICONES.nuit} />
+                <Text style={[styles.libelle, { color: theme.texte }]}>
+                  {t('reglages.confort.modeNuit')}
+                </Text>
+              </View>
+              <View style={[styles.segments, { backgroundColor: theme.carteDouce }]}>
+                {MODES.map((option) => {
+                  const actif = option.valeur === mode
+                  return (
+                    <Pressable
+                      key={option.valeur}
+                      accessibilityRole="radio"
+                      accessibilityState={{ selected: actif }}
+                      onPress={() => definirMode(option.valeur)}
                       style={[
-                        styles.segmentTexte,
-                        { color: actif ? couleurs.blanc : theme.texteSecondaire },
+                        styles.segment,
+                        actif && {
+                          backgroundColor: theme.sombre ? theme.carte : couleurs.bleuNuit,
+                        },
                       ]}
                     >
-                      {option.libelle}
-                    </Text>
-                  </Pressable>
-                )
-              })}
+                      <Text
+                        style={[
+                          styles.segmentTexte,
+                          { color: actif ? couleurs.blanc : theme.texteSecondaire },
+                        ]}
+                      >
+                        {option.libelle}
+                      </Text>
+                    </Pressable>
+                  )
+                })}
+              </View>
             </View>
-          </View>
-          {ligne(
-            t('reglages.confort.animations'),
-            mouvementReduit
-              ? t('reglages.confort.animationsDetail')
-              : t('moi.reduireAnimationsSysteme'),
-            <Switch
-              value={animationsReduites || mouvementReduit}
-              disabled={mouvementReduit}
-              onValueChange={definirAnimationsReduites}
-              trackColor={{ true: theme.lien }}
-              accessibilityLabel={t('reglages.confort.animations')}
-            />,
-          )}
+            {ligne(
+              t('reglages.confort.animations'),
+              mouvementReduit
+                ? t('reglages.confort.animationsDetail')
+                : t('moi.reduireAnimationsSysteme'),
+              <Switch
+                value={animationsReduites || mouvementReduit}
+                disabled={mouvementReduit}
+                onValueChange={definirAnimationsReduites}
+                trackColor={{ true: theme.lien }}
+                accessibilityLabel={t('reglages.confort.animations')}
+              />,
+              { icone: ICONES.animations },
+            )}
+          </Carte>
+        </View>
+
+        <Carte style={styles.liste}>
+          <Pressable
+            accessibilityRole="link"
+            onPress={() => void Linking.openURL(`${BASE_WEB}/confidentialite`)}
+            style={({ pressed }) => [pressed && styles.presse]}
+          >
+            {ligne(t('reglages.legal.confidentialite'), null, chevron(), {
+              premiere: true,
+              icone: ICONES.confidentialite,
+            })}
+          </Pressable>
+          <Pressable
+            accessibilityRole="link"
+            onPress={() => void Linking.openURL(`${BASE_WEB}/conditions`)}
+            style={({ pressed }) => [pressed && styles.presse]}
+          >
+            {ligne(t('reglages.legal.conditions'), null, chevron(), { icone: ICONES.conditions })}
+          </Pressable>
         </Carte>
-      </View>
 
-      <Carte style={styles.liste}>
-        <Pressable
-          accessibilityRole="link"
-          onPress={() => void Linking.openURL(`${BASE_WEB}/confidentialite`)}
-          style={({ pressed }) => [pressed && styles.presse]}
-        >
-          {ligne(t('reglages.legal.confidentialite'), null, chevron(), true)}
-        </Pressable>
-        <Pressable
-          accessibilityRole="link"
-          onPress={() => void Linking.openURL(`${BASE_WEB}/conditions`)}
-          style={({ pressed }) => [pressed && styles.presse]}
-        >
-          {ligne(t('reglages.legal.conditions'), null, chevron())}
-        </Pressable>
-      </Carte>
+        {message ? (
+          <Text style={[typographie.petit, styles.message, { color: theme.texteSecondaire }]}>
+            {message}
+          </Text>
+        ) : null}
+      </Animated.ScrollView>
+      <VerreStatut defilement={defilement} />
+    </View>
+  )
+}
 
-      {message ? (
-        <Text style={[typographie.petit, styles.message, { color: theme.texteSecondaire }]}>
-          {message}
-        </Text>
-      ) : null}
-    </ScrollView>
+type Signe = { sf: NomSF; material: NomMaterial; fond: string; encre?: string }
+type OptionsLigne = { premiere?: boolean; couleur?: string; icone?: Signe }
+
+/** Every row has its sign in a tile of its colour, the way the phone's own settings read. */
+const ICONES = {
+  voix: { sf: 'waveform', material: 'graphic-eq', fond: couleurs.bleuNuit, encre: couleurs.or },
+  prenom: { sf: 'person.crop.circle.fill', material: 'account-circle', fond: couleurs.bleu },
+  ville: { sf: 'building.2.fill', material: 'location-city', fond: couleurs.vert },
+  export: { sf: 'square.and.arrow.down', material: 'file-download', fond: couleurs.bleu },
+  supprimer: { sf: 'trash.fill', material: 'delete', fond: couleurs.rouge },
+  rappel: { sf: 'bell.fill', material: 'notifications', fond: couleurs.orange },
+  serie: { sf: 'flame.fill', material: 'local-fire-department', fond: couleurs.rouge },
+  social: { sf: 'person.2.fill', material: 'people', fond: couleurs.bleu },
+  annonces: {
+    sf: 'megaphone.fill',
+    material: 'campaign',
+    fond: couleurs.or,
+    encre: couleurs.bleuNuit,
+  },
+  proteger: { sf: 'shield.fill', material: 'shield', fond: couleurs.vert },
+  nuit: { sf: 'moon.fill', material: 'dark-mode', fond: couleurs.bleuNuit },
+  animations: {
+    sf: 'sparkles',
+    material: 'auto-awesome',
+    fond: couleurs.or,
+    encre: couleurs.bleuNuit,
+  },
+  confidentialite: { sf: 'hand.raised.fill', material: 'pan-tool', fond: couleurs.bleu },
+  conditions: { sf: 'doc.text.fill', material: 'description', fond: couleurs.encre2 },
+} as const satisfies Record<string, Signe>
+
+function Tuile({ sf, material, fond, encre = couleurs.blanc }: Signe) {
+  return (
+    <View style={[styles.tuile, { backgroundColor: fond }]}>
+      <Icone sf={sf} material={material} taille={16} couleur={encre} />
+    </View>
   )
 }
 
@@ -560,6 +614,15 @@ export default function Reglages() {
 const BASE_WEB = process.env.EXPO_PUBLIC_LIEN_DUEL ?? 'https://app.liebeneloquence.com'
 
 const styles = StyleSheet.create({
+  racine: { flex: 1 },
+  tuile: {
+    width: 30,
+    height: 30,
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  ligneTete: { flexDirection: 'row', alignItems: 'center', gap: espaces.s },
   contenu: { paddingHorizontal: espaces.xl, gap: espaces.l },
   presse: { opacity: 0.8 },
   retour: {
@@ -606,7 +669,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: espaces.s,
     paddingVertical: espaces.xs,
   },
-  sousLigne: { paddingBottom: espaces.m },
+  sousLigne: { paddingBottom: espaces.m, paddingLeft: 30 + espaces.s },
   colonne: { flexDirection: 'column', alignItems: 'stretch', gap: espaces.xs },
   bloque: { flexDirection: 'row', alignItems: 'center', gap: espaces.s },
   bloqueNom: { flex: 1, fontSize: 14 },

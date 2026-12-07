@@ -2689,6 +2689,9 @@ dans `docs/DESIGN-PASS.md` (« A1, A1b, A2, A3, A4 et B4, A6 », 2026-12-06).
 - **Progrès** : le débit sur la nuit avec la jauge du profil, les vignettes des lieux dans le
   journal, les compétences à découvrir en puces, le verre sous l'heure (« D1 », 2026-12-06).
 - **L'accueil** : le titre de « Ta dernière scène » passe sur deux lignes au lieu d'être coupé.
+- **Moi** : la carte de nuit (avatar dans un anneau d'or, prénom, abonnement, les trois chiffres
+  dans des cases de verre), le portrait de Rebecca. **Réglages** : une tuile de couleur par ligne.
+  Le verre sous l'heure sur les deux (« G1, G3 », 2026-12-06). Vérifiés sur le simulateur.
 - **Le texte** : `ville.competences.aDecouvrir` devient « Pas encore travaillées », la liste est
   dessinée en puces dessous.
 - **Vérifié** sur le simulateur contre le projet hébergé : « Ton avis sur sa carte » (Café, Le mot

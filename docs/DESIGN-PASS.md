@@ -170,6 +170,11 @@ La maquette est le plancher : chaque écran construit doit l'égaler ou faire un
       Construit : le débit sur une carte beige, un trait noir sur une barre, alors que le profil de la première minute le montrait déjà mieux ; les lignes du journal portaient toutes la même icône d'immeuble ; les compétences pas encore travaillées étaient une liste grise après deux points.  
       Correction : le débit passe sur la nuit comme au profil : le chiffre en grand, la zone confortable en vert entre 130 et 150, le débit en pastille d'or. Une scène de La Ville dans le journal (Progrès et `/journal`) montre la vignette de son lieu. Les compétences pas encore travaillées sont des puces sous « Pas encore travaillées ». Le verre dépoli passe sous l'heure au défilement.
 
+- [x] **G1, G3** (2026-12-06) `apps/mobile/src/app/(onglets)/moi.tsx`, `apps/mobile/src/app/reglages.tsx`  
+      Maquette : G1 une carte blanche avec l'avatar, puis trois tuiles de chiffres sous la carte des mesures ; G3 des listes de lignes sans signe.  
+      Construit : Moi s'ouvrait comme un formulaire, et les trois tuiles flottaient seules entre les mesures et le menu ; Réglages était une suite de lignes de même poids, longue à parcourir.  
+      Correction : Moi s'ouvre sur une carte de nuit, l'avatar en grand dans un anneau d'or, le prénom, l'abonnement en or (le tout ouvre le compte), et les trois chiffres dans des cases de verre avec leur signe ; Rebecca a son portrait dans sa ligne. Chaque ligne de Réglages porte son signe dans une tuile de sa couleur, comme les réglages du téléphone. Le verre dépoli passe sous l'heure sur les deux pages. La maquette n'est pas suivie parce qu'elle sépare la personne de ses chiffres et ne donne aucun repère dans une longue liste.
+
 ## Reste à vérifier
 
 Chaque ligne est cochée sur le code et sur le simulateur. La vérification finale est celle de Roch sur son iPhone, écran par écran, contre la maquette : ce qui lui paraît en dessous revient ici en nouvelle ligne.
