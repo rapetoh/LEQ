@@ -190,6 +190,11 @@ La maquette est le plancher : chaque écran construit doit l'égaler ou faire un
       Construit : la porte de l'Arène est une carte de nuit avec le versus ; la toucher ouvrait une page claire de formulaire, sans rien de la porte. Le clavier cachait « Retour », la seule sortie, et la ligne d'aide ; le bouton désactivé était un orange délavé, brun sur la nuit.  
       Correction : la page continue la porte : la nuit, le même versus (la personne dans l'or, « VS », l'ami à inviter en pointillé, ou la maison du voisin défié), le titre, le sujet en grand dans un champ de verre. Le bouton retour flotte en haut ; le bouton et la durée du duel restent au-dessus du clavier. « Mes duels » en surtitre disparaît : le versus dit déjà où l'on est. Partout dans l'app, un bouton plein désactivé devient neutre (bleu pâle sur fond clair, verre sur la nuit, libellé grisé) au lieu d'un orange délavé.
 
+- [x] **F1, le pont vers Rebecca** (au-delà de la maquette, 2026-12-06) `apps/mobile/src/app/rebecca.tsx`, `app/aujourdhui/rebecca.tsx`  
+      Maquette : F1, « Aller plus loin avec Rebecca » en surtitre, une phrase en titre (« Des ateliers et des formations animés par Rebecca, en salle ou en ligne. »), les cartes, « Voir mes récompenses » et « Une autre fois ».  
+      Construit : la page ouverte depuis Moi et depuis le bilan d'un face-à-face s'ouvrait sur quatre lignes qui présentaient la page, une seule carte, puis du vide ; la page « Avec Rebecca » de l'accueil montrait la même carte sous sa photo sur scène, avec ses annonces.  
+      Correction : une seule page Rebecca. `/rebecca` affiche celle de l'accueil : sa photo sur scène, ses ateliers, l'heure avec elle, ses annonces. Le verre montre « Avec Rebecca » en petit une fois le titre passé dessous. La phrase-titre, « Voir mes récompenses » et « Une autre fois » disparaissent (règle 7 de `docs/STRINGS.md` ; le retour suffit pour sortir, Récompenses est dans Moi et sur l'accueil).
+
 ## Reste à vérifier
 
 Chaque ligne est cochée sur le code et sur le simulateur. La vérification finale est celle de Roch sur son iPhone, écran par écran, contre la maquette : ce qui lui paraît en dessous revient ici en nouvelle ligne.

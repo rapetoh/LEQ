@@ -1,7 +1,8 @@
 import type { Annonce } from '@leq/domaine'
 import { useRouter } from 'expo-router'
 import { useState } from 'react'
-import { Image, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native'
+import { Image, Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native'
+import Animated from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { CarteAtelier } from '@/components/CarteAtelier'
@@ -10,6 +11,7 @@ import { ImageMedia } from '@/components/ImageMedia'
 import { SCENE_REBECCA, Voile } from '@/components/Rebecca'
 import { Carte } from '@/components/ui/Carte'
 import { Icone } from '@/components/ui/Icone'
+import { RANGEE_RETOUR, useDefilement, VerreStatut } from '@/components/ui/VerreStatut'
 import { t } from '@/i18n/fr'
 import { useActualisation } from '@/services/actualisation'
 import { useBoutique } from '@/services/progres'
@@ -27,6 +29,8 @@ import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
 
 const HAUTEUR_SCENE = 380
 const RATIO_SCENE = 797 / 1080
+/** The space under « Avec Rebecca », where the sheet rises over the picture. */
+const BAS_TITRES = espaces.xxl + espaces.m
 
 export default function AvecRebecca() {
   const theme = useTheme()
@@ -41,73 +45,82 @@ export default function AvecRebecca() {
     (boutique.data?.recompenses ?? []).map((r) => [r.id, r.cout_points] as const),
   )
   const listeAnnonces = annonces.data ?? []
+  const { defilement, surDefilement } = useDefilement()
+  const hauteurScene = HAUTEUR_SCENE + insets.top
+  // Where « Avec Rebecca » goes under the glass row.
+  const seuilTitre = hauteurScene - BAS_TITRES - 20 - insets.top - RANGEE_RETOUR
 
   return (
-    <ScrollView
-      refreshControl={
-        <RefreshControl
-          refreshing={actualisation}
-          onRefresh={() => void actualiser()}
-          tintColor={couleurs.blanc}
-        />
-      }
-      style={{ backgroundColor: theme.fond }}
-      contentContainerStyle={{ paddingBottom: insets.bottom + espaces.xxl }}
-      onLayout={(e) => setLargeur(e.nativeEvent.layout.width)}
-    >
-      <View style={[styles.scene, { height: HAUTEUR_SCENE + insets.top }]}>
-        {largeur > 0 ? (
-          <Image
-            source={SCENE_REBECCA}
-            style={{
-              position: 'absolute',
-              left: 0,
-              top: 0,
-              width: largeur,
-              height: Math.max(HAUTEUR_SCENE + insets.top, largeur / RATIO_SCENE),
-            }}
-            resizeMode="cover"
+    <View style={styles.racine}>
+      <Animated.ScrollView
+        onScroll={surDefilement}
+        scrollEventThrottle={16}
+        refreshControl={
+          <RefreshControl
+            refreshing={actualisation}
+            onRefresh={() => void actualiser()}
+            tintColor={couleurs.blanc}
           />
-        ) : null}
-        <Voile id="rebecca-scene" depart={0.35} opaciteBas={0.96} />
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t('commun.retour')}
-          onPress={() => router.back()}
-          hitSlop={8}
-          style={[styles.retour, { top: insets.top + espaces.s }]}
-        >
-          <Icone sf="chevron.left" material="arrow-back" taille={20} couleur={couleurs.bleuNuit} />
-        </Pressable>
-        <View style={styles.titres}>
-          <Text style={styles.surtitre}>{t('rebecca.ceMois')}</Text>
-          <Text style={styles.titre}>{t('rebecca.avec')}</Text>
-        </View>
-      </View>
-
-      <View style={[styles.feuille, { backgroundColor: theme.fond }]}>
-        {(ateliers.data ?? []).map((atelier) => (
-          <CarteAtelier
-            key={atelier.id}
-            atelier={atelier}
-            coutPlace={atelier.recompense_id ? (couts.get(atelier.recompense_id) ?? null) : null}
-          />
-        ))}
-
-        <CarteTeteATete />
-
-        {listeAnnonces.length > 0 ? (
-          <View style={styles.section}>
-            <Text style={[typographie.titreSection, { color: theme.texte }]}>
-              {t('rebecca.annonces')}
-            </Text>
-            {listeAnnonces.map((annonce) => (
-              <CarteAnnonce key={annonce.id} annonce={annonce} />
-            ))}
+        }
+        style={{ backgroundColor: theme.fond }}
+        contentContainerStyle={{ paddingBottom: insets.bottom + espaces.xxl }}
+        onLayout={(e) => setLargeur(e.nativeEvent.layout.width)}
+      >
+        <View style={[styles.scene, { height: hauteurScene }]}>
+          {largeur > 0 ? (
+            <Image
+              source={SCENE_REBECCA}
+              style={{
+                position: 'absolute',
+                left: 0,
+                top: 0,
+                width: largeur,
+                height: Math.max(hauteurScene, largeur / RATIO_SCENE),
+              }}
+              resizeMode="cover"
+            />
+          ) : null}
+          <Voile id="rebecca-scene" depart={0.35} opaciteBas={0.96} />
+          <View style={styles.titres}>
+            <Text style={styles.surtitre}>{t('rebecca.ceMois')}</Text>
+            <Text style={styles.titre}>{t('rebecca.avec')}</Text>
           </View>
-        ) : null}
-      </View>
-    </ScrollView>
+        </View>
+
+        <View style={[styles.feuille, { backgroundColor: theme.fond }]}>
+          {(ateliers.data ?? []).map((atelier) => (
+            <CarteAtelier
+              key={atelier.id}
+              atelier={atelier}
+              coutPlace={atelier.recompense_id ? (couts.get(atelier.recompense_id) ?? null) : null}
+            />
+          ))}
+
+          <CarteTeteATete />
+
+          {listeAnnonces.length > 0 ? (
+            <View style={styles.section}>
+              <Text style={[typographie.titreSection, { color: theme.texte }]}>
+                {t('rebecca.annonces')}
+              </Text>
+              {listeAnnonces.map((annonce) => (
+                <CarteAnnonce key={annonce.id} annonce={annonce} />
+              ))}
+            </View>
+          ) : null}
+        </View>
+      </Animated.ScrollView>
+      <VerreStatut defilement={defilement} titre={t('rebecca.avec')} seuil={seuilTitre} />
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={t('commun.retour')}
+        onPress={() => router.back()}
+        hitSlop={8}
+        style={[styles.retour, { top: insets.top + espaces.xs }]}
+      >
+        <Icone sf="chevron.left" material="arrow-back" taille={18} couleur={couleurs.bleuNuit} />
+      </Pressable>
+    </View>
   )
 }
 
@@ -130,6 +143,7 @@ function CarteAnnonce({ annonce }: { annonce: Annonce }) {
 }
 
 const styles = StyleSheet.create({
+  racine: { flex: 1 },
   scene: {
     overflow: 'hidden',
     backgroundColor: couleurs.bleuNuit,
@@ -137,15 +151,15 @@ const styles = StyleSheet.create({
   },
   retour: {
     position: 'absolute',
-    left: espaces.l,
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+    left: espaces.m,
+    width: 38,
+    height: 38,
+    borderRadius: 19,
     backgroundColor: 'rgba(255, 255, 255, 0.92)',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  titres: { paddingHorizontal: espaces.xl, paddingBottom: espaces.xxl + espaces.m, gap: 4 },
+  titres: { paddingHorizontal: espaces.xl, paddingBottom: BAS_TITRES, gap: 4 },
   surtitre: {
     fontFamily: polices.extraBold,
     fontSize: 12,

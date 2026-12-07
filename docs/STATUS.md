@@ -2704,6 +2704,10 @@ dans `docs/DESIGN-PASS.md` (« A1, A1b, A2, A3, A4 et B4, A6 », 2026-12-06).
   le bouton reste au-dessus du clavier, le retour flotte en haut. Un bouton plein désactivé devient
   neutre dans toute l'app (« C5, défier un ami », 2026-12-06). Vérifié sur le simulateur (vide,
   rempli, la porte, le formulaire du rendez-vous). Part dans le build 71.
+- **Rebecca** : une seule page, celle de l'accueil avec sa photo sur scène, ouverte aussi depuis Moi
+  et le bilan d'un face-à-face ; la page F1 et sa phrase-titre disparaissent (`rebecca.corps`,
+  `rebecca.voirRecompenses`, `rebecca.plusTard` retirées de `fr.ts`) (« F1, le pont vers Rebecca »,
+  2026-12-06). Vérifié sur le simulateur. Part dans le build 71.
 - **Progrès, ce mois-ci** : « 6 scènes jouées » comptait chaque partie, rejouées comprises, à côté
   de « 1 scène gagnée » qui compte les scènes distinctes ; sous trois « Gagné » de la même scène dans
   le journal, la ligne se contredisait. Le premier chiffre dit « parties jouées » (`progres.mois.scenes`,

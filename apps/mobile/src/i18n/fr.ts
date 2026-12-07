@@ -1215,7 +1215,6 @@ export const fr = {
   rebecca: {
     titre: 'Aller plus loin avec Rebecca',
     portrait: 'Rebecca',
-    corps: 'Des ateliers et des formations animés par Rebecca, en salle ou en ligne.',
     ateliers: 'Les ateliers',
     places: '{{places}} places',
     place: '1 place',
@@ -1232,8 +1231,6 @@ export const fr = {
     ceMois: 'Ce mois-ci',
     etiquetteAccueil: 'Avec Rebecca',
     avec: 'Avec Rebecca',
-    voirRecompenses: 'Voir mes récompenses',
-    plusTard: 'Une autre fois',
   },
   suspendu: {
     titre: 'Ton compte est suspendu.',
