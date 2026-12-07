@@ -22,6 +22,8 @@
   --rayon-m: 16px;
   --rayon-l: 20px;
   --rayon-xl: 28px;
+  /* The app's tall buttons: a rounded rectangle of 18, never a pill (the mockup's shape). */
+  --rayon-bouton: 18px;
   --pilule: 100px;
 
   --police: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -200,7 +202,7 @@ a {
   min-height: 56px;
   padding: 0 20px;
   border: 1px solid transparent;
-  border-radius: var(--pilule);
+  border-radius: var(--rayon-bouton);
   font: inherit;
   font-size: 16px;
   font-weight: 700;
@@ -217,14 +219,26 @@ a {
   transform: scale(0.98);
 }
 
+/* A button that cannot be pressed yet turns neutral, as in the app: a faded orange reads brown. */
 .bouton:disabled {
   cursor: not-allowed;
-  opacity: 0.5;
 }
 
 .bouton-principal {
   background: var(--orange);
   color: var(--blanc);
+  box-shadow: 0 10px 24px rgba(255, 94, 1, 0.3);
+}
+
+.bouton-principal:disabled {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--encre-2);
+  box-shadow: none;
+}
+
+.bouton-secondaire:disabled,
+.bouton-texte:disabled {
+  opacity: 0.5;
 }
 
 .bouton-principal:not(:disabled):hover {
@@ -413,28 +427,64 @@ a {
   color: var(--or);
 }
 
-/* Legal pages read like a document, not like the app. */
+/* Legal pages read like a document, not like the app: one column at reading width, a block per
+   subject with room around it, the paragraphs of a block close together. */
 .document {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  max-width: 680px;
+  gap: 40px;
+  max-width: 640px;
   margin: 0 auto;
   padding: 40px 24px calc(56px + env(safe-area-inset-bottom));
 }
 
-.document h1 {
-  margin-bottom: 4px;
+.document-entete {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
 }
 
-.document h2 {
-  margin-top: 16px;
+.document-entete h1 {
+  margin-top: 28px;
+  font-size: 32px;
+  line-height: 38px;
+  text-wrap: balance;
 }
 
-.document p {
+.document-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.document-section h2 {
+  margin-bottom: 2px;
+  text-wrap: balance;
+}
+
+.document-section p {
   color: var(--encre-3);
   font-size: 16px;
   line-height: 26px;
+}
+
+.document-retour {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--encre-3);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.document-retour:hover {
+  color: var(--blanc);
 }
 
 .visuellement-cache {

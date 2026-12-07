@@ -2723,6 +2723,11 @@ dans `docs/DESIGN-PASS.md` (« A1, A1b, A2, A3, A4 et B4, A6 », 2026-12-06).
   le visage de Rétor dans le versus (« C6, le duel ; le bilan d'un face-à-face », 2026-12-06).
   Vérifiés sur le simulateur avec le compte de test (`supabase/tests/compte-ecrans.mjs`) : un débat
   gagné rouvert du journal, un duel créé depuis « Défier un ami ». Part dans le build 71.
+- **Les pages publiques** (`apps/web`) : les boutons de la page du duel ont la forme et le halo
+  orange de l'app ; les pages Confidentialité et Conditions se lisent par blocs, l'adresse de contact
+  est un lien, « Revenir » n'apparaît que si l'on vient d'une autre page du site (« Les pages
+  publiques », 2026-12-06). Vérifiées dans Safari sur le simulateur : l'invitation d'un duel, le lien
+  vers la confidentialité et le retour. Mises en ligne avec `fly deploy`.
 - **Progrès, ce mois-ci** : « 6 scènes jouées » comptait chaque partie, rejouées comprises, à côté
   de « 1 scène gagnée » qui compte les scènes distinctes ; sous trois « Gagné » de la même scène dans
   le journal, la ligne se contredisait. Le premier chiffre dit « parties jouées » (`progres.mois.scenes`,

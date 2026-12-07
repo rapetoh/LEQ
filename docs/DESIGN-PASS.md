@@ -200,6 +200,10 @@ La maquette est le plancher : chaque écran construit doit l'égaler ou faire un
       Construit : après la porte et la page de création, toutes deux sur la nuit avec le versus, le duel s'ouvrait sur une page claire qui disait deux fois qui était là (la tête, puis les deux sièges) ; une place libre gardait une ligne vide sous son nom. Le bilan d'un face-à-face et sa préparation montraient Rétor en icône dessinée.  
       Correction : le sujet ouvre la page sur une carte de nuit (« Le sujet » en or, l'état de fin du duel en pastille) ; la tête disparaît, les deux sièges disent qui est là ; les sièges sont clairs, l'avatar de la personne dans un anneau d'or ; le retour flotte en haut, avec le verre sur sa rangée. Rétor a partout son visage, découpé de son image au tribunal (`assets/arene/retor-portrait.jpg`).
 
+- [x] **Les pages publiques : les boutons, la confidentialité, les conditions** (au-delà de la maquette, 2026-12-06) `apps/web/src/styles/global.css`, `apps/web/src/composants/Document.tsx`  
+      Construit : les boutons de la page du duel étaient des pilules, alors que l'app pose partout un rectangle arrondi de 18 avec un halo orange. Sur les deux pages légales, les paragraphes d'une même partie se suivaient sans espace et se lisaient en bloc ; l'adresse de contact n'était pas un lien ; « Revenir » restait affiché quand l'app ouvre la page directement dans le navigateur, où il ne mène nulle part.  
+      Correction : les boutons de la page publique prennent la forme et le halo de l'app ; un bouton plein désactivé devient neutre, comme dans l'app. Les pages légales passent à une colonne de lecture (640 px), une partie par bloc séparé d'un filet, les paragraphes espacés, la marque alignée sur le texte ; l'adresse s'ouvre dans la messagerie ; « Revenir » n'apparaît que si la personne vient d'une autre page du site. Les deux pages partagent un seul composant.
+
 ## Reste à vérifier
 
 Chaque ligne est cochée sur le code et sur le simulateur. La vérification finale est celle de Roch sur son iPhone, écran par écran, contre la maquette : ce qui lui paraît en dessous revient ici en nouvelle ligne.

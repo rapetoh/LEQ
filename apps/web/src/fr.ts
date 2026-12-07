@@ -182,7 +182,8 @@ export const fr = {
       },
     ],
     contactTitre: 'Nous écrire',
-    contactTexte: 'Une question ? join.leq@gmail.com',
+    contactTexte: 'Une question ?',
+    contactAdresse: 'join.leq@gmail.com',
     retour: 'Revenir',
   },
 } as const
