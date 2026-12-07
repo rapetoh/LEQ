@@ -2693,7 +2693,12 @@ dans `docs/DESIGN-PASS.md` (« A1, A1b, A2, A3, A4 et B4, A6 », 2026-12-06).
   Le verre sous l'heure sur les deux (« G1, G3 », 2026-12-06). Vérifiés sur le simulateur.
 - **Build 69** archivé depuis une copie de travail propre au commit qui porte cette ligne : la
   première minute, l'Arène (la bascule en haut), La Ville, Progrès, Moi, Réglages, et `note_max`
-  lu par l'app (migration en production avant le build).
+  lu par l'app (migration en production avant le build). **Le 69 d'App Store Connect n'est pas
+  cette archive** : l'envoi par l'Organizer de Xcode a pris la ligne sélectionnée, l'archive 67,
+  et Xcode l'a renumérotée 69. Le 69 de TestFlight est donc le binaire du 67. Le build 70, archivé
+  depuis main et envoyé par `xcodebuild -exportArchive` avec `apps/mobile/exportOptions.plist`
+  (`manageAppVersionAndBuildNumber` à `false` : il part avec son propre numéro ou il échoue), est
+  le premier qui porte ces écrans. Plus d'envoi par l'Organizer.
 - **Le texte** : `ville.competences.aDecouvrir` devient « Pas encore travaillées », la liste est
   dessinée en puces dessous.
 - **Vérifié** sur le simulateur contre le projet hébergé : « Ton avis sur sa carte » (Café, Le mot
