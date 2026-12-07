@@ -2691,6 +2691,9 @@ dans `docs/DESIGN-PASS.md` (« A1, A1b, A2, A3, A4 et B4, A6 », 2026-12-06).
 - **Moi** : la carte de nuit (avatar dans un anneau d'or, prénom, abonnement, les trois chiffres
   dans des cases de verre), le portrait de Rebecca. **Réglages** : une tuile de couleur par ligne.
   Le verre sous l'heure sur les deux (« G1, G3 », 2026-12-06). Vérifiés sur le simulateur.
+- **Build 69** archivé depuis une copie de travail propre au commit qui porte cette ligne : la
+  première minute, l'Arène (la bascule en haut), La Ville, Progrès, Moi, Réglages, et `note_max`
+  lu par l'app (migration en production avant le build).
 - **Le texte** : `ville.competences.aDecouvrir` devient « Pas encore travaillées », la liste est
   dessinée en puces dessous.
 - **Vérifié** sur le simulateur contre le projet hébergé : « Ton avis sur sa carte » (Café, Le mot
