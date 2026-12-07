@@ -234,3 +234,14 @@ export function estCheminConnu(chemin: string): boolean {
     chemin.startsWith(PREFIXE_PAR_TYPE)
   )
 }
+
+/**
+ * The criteria of the version she opened that a dictated proposal no longer carries, matched by
+ * key or by name, so she sees what « Remplacer » would drop before she keeps it.
+ */
+export function criteresRetires<C extends { cle: string; nom: string }>(
+  version: readonly C[],
+  proposition: readonly { cle: string; nom: string }[],
+): C[] {
+  return version.filter((c) => !proposition.some((p) => p.cle === c.cle || p.nom === c.nom))
+}

@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest'
 
 import {
+  axesDisparus,
   consignesGrille,
   calibrer,
   problemesBandes,
   problemesCalibrage,
   proposerGrille,
   verifierGrille,
+  type CritereExistant,
   type GrilleBrute,
   type Redacteur,
 } from './proposer.js'
@@ -224,5 +226,74 @@ describe('proposerGrille', () => {
     })
     expect(proposition).toBeNull()
     expect(problemes.length).toBeGreaterThan(0)
+  })
+
+  describe('correcting a version', () => {
+    /** Her version: the six axes of a sound grid and a seventh she added. */
+    function versionASept(): CritereExistant[] {
+      const brut = grilleSaine()
+      brut.criteres!.push(axeJuge('usage_je'))
+      return verifierGrille(brut).proposition.criteres
+    }
+    const contexte = (actuelle: CritereExistant[]) => ({
+      consignes: 'Ajoute un axe sur le regard.',
+      actuelle,
+      defis: [],
+      motsBequilles: ['euh'],
+      reperes: {},
+    })
+    function redacteurDe(reponses: GrilleBrute[], envoyes: string[]): Redacteur {
+      return {
+        rediger: async (messages) => {
+          envoyes.push(messages[messages.length - 1]?.content ?? '')
+          return JSON.stringify(reponses.shift() ?? {})
+        },
+      }
+    }
+
+    it('tells the model her version outranks the six axes of September', () => {
+      const consigne = consignesGrille(contexte(versionASept()))
+      expect(consigne).toContain('Un axe ne disparaît que si elle demande de le retirer')
+      expect(consigne).toContain('garde ce que dit sa version')
+      expect(consigne).not.toContain('Ce qui est déjà décidé avec Rebecca')
+    })
+
+    it('sends a vanished axis back once and keeps it when the model restores it', async () => {
+      const avecJe = grilleSaine()
+      avecJe.criteres!.push(axeJuge('usage_je'))
+      const envoyes: string[] = []
+      const { proposition, problemes } = await proposerGrille(
+        redacteurDe([grilleSaine(), avecJe], envoyes),
+        contexte(versionASept()),
+      )
+      expect(problemes).toEqual([])
+      expect(proposition?.criteres.map((c) => c.cle)).toContain('usage_je')
+      expect(envoyes[1]).toContain('« usage_je »')
+    })
+
+    it('takes the second answer when the model drops the axis again', async () => {
+      const envoyes: string[] = []
+      const { proposition } = await proposerGrille(
+        redacteurDe([grilleSaine(), grilleSaine()], envoyes),
+        contexte(versionASept()),
+      )
+      expect(envoyes).toHaveLength(2)
+      expect(proposition?.criteres).toHaveLength(6)
+    })
+
+    it('asks nothing more when every axis of the version is still there', async () => {
+      const envoyes: string[] = []
+      await proposerGrille(
+        redacteurDe([grilleSaine()], envoyes),
+        contexte(verifierGrille(grilleSaine()).proposition.criteres),
+      )
+      expect(envoyes).toHaveLength(1)
+    })
+
+    it('matches an axis by name when its key changed', () => {
+      expect(
+        axesDisparus([{ cle: 'je', nom: 'Usage' }], [{ cle: 'usage_je', nom: 'Usage' }]),
+      ).toEqual([])
+    })
   })
 })

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   cleCritereLibre,
+  criteresRetires,
   saisieCritereVierge,
   saisieDepuisCritere,
   validerCritere,
@@ -169,5 +170,26 @@ describe('cleCritereLibre', () => {
 
   it('prend la suivante quand la clé est déjà dans la version', () => {
     expect(cleCritereLibre('Débit', ['debit', 'debit_2'])).toBe('debit_3')
+  })
+})
+
+describe('criteresRetires', () => {
+  const version = [
+    { cle: 'debit', nom: 'Débit' },
+    { cle: 'usage_je', nom: 'Usage du « je »' },
+  ]
+
+  it('names a criterion of the version the proposal drops', () => {
+    expect(criteresRetires(version, [{ cle: 'debit', nom: 'Débit' }])).toEqual([
+      { cle: 'usage_je', nom: 'Usage du « je »' },
+    ])
+  })
+
+  it('keeps a criterion found under its name when its key changed', () => {
+    const proposition = [
+      { cle: 'debit', nom: 'Débit' },
+      { cle: 'je', nom: 'Usage du « je »' },
+    ]
+    expect(criteresRetires(version, proposition)).toEqual([])
   })
 })

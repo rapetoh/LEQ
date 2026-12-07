@@ -375,10 +375,17 @@ export function consignesGrille(contexte: ContexteGrille): string {
     ? "tutoiement ou vouvoiement selon le sujet), en réponse à un même sujet de l'Arène que tu nommes dans la définition"
     : 'tutoiement ou vouvoiement selon le défi), en réponse à un même défi du parcours que tu nommes dans la définition'
 
-  const actuelle =
-    contexte.actuelle && contexte.actuelle.length > 0
-      ? `La grille qu'elle est en train de corriger, à reprendre en appliquant ce qu'elle dit et en gardant le reste :\n${JSON.stringify(contexte.actuelle, null, 1)}`
-      : "Il n'existe encore aucune grille : tu proposes la première."
+  // A version she is correcting is her grid: it outranks what was decided in September, so a
+  // seventh axis she added survives the next dictation (2026-12-06, Roch lost « Usage du « je » »
+  // to the « six axes » line when he dictated a second criterion).
+  const corrige = contexte.actuelle !== null && contexte.actuelle.length > 0
+  const actuelle = corrige
+    ? `La version qu'elle corrige, sa grille à elle :\n${JSON.stringify(contexte.actuelle, null, 1)}\nReprends-la entière : chaque axe garde sa clé, son nom, sa définition, ses exemples et ses bandes, sauf ce qu'elle demande maintenant de changer. Un axe qu'elle ajoute s'ajoute aux autres. Un axe ne disparaît que si elle demande de le retirer, même quand sa version s'écarte de ce qui était décidé en septembre (le nombre d'axes, le total, la répartition).`
+    : "Il n'existe encore aucune grille : tu proposes la première."
+  const septembre = corrige
+    ? "Le point de départ décidé avec Rebecca en septembre 2026. Sa version, plus bas, passe avant lui partout où elle s'en écarte ; les seuils de note s'entendent alors en proportion de son total :"
+    : 'Ce qui est déjà décidé avec Rebecca, en septembre 2026 :'
+  const gardeQuoi = corrige ? 'garde ce que dit sa version' : 'garde ce qui est décidé'
 
   return `Tu prépares la grille d'évaluation de LEQ, une application qui entraîne à la prise de parole en public, en français. Rebecca, coach en éloquence, en est l'autorité : la grille que tu proposes est un brouillon qu'elle va relire, corriger et publier elle-même. Elle doit être assez juste et complète pour qu'elle n'ait qu'à ajuster.
 
@@ -389,7 +396,7 @@ Comment la note est calculée :
 - Un axe « mesure » est calculé à partir de chiffres mesurés sur l'enregistrement. Il contient un à trois éléments. Chaque élément lit une mesure, trouve la bande qui contient la valeur (min inclus, max exclu, null pour une borne ouverte) et prend le score de cette bande. L'axe vaut : score_max × somme(poids × score de la bande) / somme(poids × meilleur score de bande de l'élément).
 - Un axe « jugement » ne se mesure pas. Un modèle le note en lisant la transcription, en plaçant la prise entre deux exemples de référence : exemple_cinq vaut le maximum de l'axe, exemple_deux vaut 2 sur 5. Ces deux exemples sont ce qui tient la note stable d'une semaine à l'autre.
 
-Ce qui est déjà décidé avec Rebecca, en septembre 2026 :
+${septembre}
 - six axes de 5 points, la note est sur 30 ;
 - quatre axes mesurés : le débit, les mots béquilles, les silences et la respiration, l'énergie de la voix ;
 - deux axes jugés : la structure du propos (une entrée, un développement, une sortie, un fil qu'on suit, une réponse à la consigne) et la conviction (on a envie d'écouter jusqu'au bout, les arguments portent, la personne s'engage) ;
@@ -406,7 +413,7 @@ ${aQuoiRepondent}
 ${actuelle}
 
 Règles de construction :
-1. Ce que Rebecca dit passe avant tout le reste, y compris avant les décisions de septembre : un axe qu'elle retire disparaît, un seuil qu'elle donne en chiffres est repris tel quel dans l'unité de la mesure, un défaut qu'elle cite pèse plus. Si elle ne dit rien d'un point, garde ce qui est décidé.
+1. Ce que Rebecca dit passe avant tout le reste, y compris avant les décisions de septembre : un axe qu'elle retire disparaît, un seuil qu'elle donne en chiffres est repris tel quel dans l'unité de la mesure, un défaut qu'elle cite pèse plus. Si elle ne dit rien d'un point, ${gardeQuoi}.
 2. Un axe mesuré :
    - lit une à trois mesures de la liste ci-dessus, et seulement celles-là ; le poids de chacune dit son importance dans l'axe ;
    - « silences et respiration » distingue les silences voulus (silences.tenus_par_minute, en fin de phrase) des hésitations (silences.hesitations_par_minute) : les premiers sont une qualité, les secondes un défaut ;
@@ -679,6 +686,17 @@ export class RedacteurOpenAI implements Redacteur {
 /** How many times a draft that fails the checks goes back to be corrected. */
 export const CORRECTIONS_MAX = 2
 
+/** The names of the axes of the version she is correcting that a draft no longer carries. */
+export function axesDisparus(
+  actuelle: readonly Pick<CritereExistant, 'cle' | 'nom'>[] | null,
+  criteres: readonly Pick<CriterePropose, 'cle' | 'nom'>[],
+): string[] {
+  if (!actuelle) return []
+  return actuelle
+    .filter((a) => !criteres.some((c) => c.cle === a.cle || c.nom === a.nom))
+    .map((a) => a.nom)
+}
+
 /**
  * Drafts, checks, and sends the problems back until the grid holds or the corrections run out.
  * What comes back always passed the checks; when the model never gets there, the caller says so
@@ -697,18 +715,37 @@ export async function proposerGrille(
     { role: 'user', content: consigne },
   ]
   let problemes: string[] = []
-  for (let essai = 0; essai <= CORRECTIONS_MAX; essai += 1) {
+  let rappelFait = false
+  let corrections = 0
+  while (corrections <= CORRECTIONS_MAX) {
     const brut = await redacteur.rediger(messages)
     let lu: GrilleBrute
     try {
       lu = JSON.parse(brut) as GrilleBrute
     } catch {
       problemes = ['La réponse ne se lit pas comme un objet JSON.']
+      corrections += 1
       continue
     }
     const verifie = verifierGrille(lu)
-    if (verifie.problemes.length === 0) return { proposition: verifie.proposition, problemes: [] }
+    if (verifie.problemes.length === 0) {
+      // An axis of her version that vanished is sent back once, without using up a correction:
+      // the second answer stands, since she may have asked for it to go.
+      const disparus = axesDisparus(contexte.actuelle, verifie.proposition.criteres)
+      if (disparus.length === 0 || rappelFait)
+        return { proposition: verifie.proposition, problemes: [] }
+      rappelFait = true
+      messages.push(
+        { role: 'assistant', content: brut },
+        {
+          role: 'user',
+          content: `Ces axes de sa version ne sont plus dans la grille : ${disparus.map((nom) => `« ${nom} »`).join(', ')}. Remets-les tels quels, sauf si ce que Rebecca vient de dire demande de les retirer, et renvoie la grille entière.`,
+        },
+      )
+      continue
+    }
     problemes = verifie.problemes
+    corrections += 1
     messages.push(
       { role: 'assistant', content: brut },
       {

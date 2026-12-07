@@ -1006,6 +1006,7 @@ export const fr = {
       exempleCinq: 'Vaut cinq',
       exempleDeux: 'Vaut deux',
       questions: 'À trancher',
+      retires: (n: number) => (n > 1 ? 'Retirés de cette version' : 'Retiré de cette version'),
       garder: 'Garder cette grille',
       remplacer: 'Remplacer le brouillon par cette grille',
       garde: (v: number) => `Grille enregistrée dans la version ${v}. Relis-la, puis publie-la.`,

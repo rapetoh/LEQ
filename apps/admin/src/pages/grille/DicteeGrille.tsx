@@ -3,7 +3,7 @@ import { useState } from 'react'
 
 import { SaisieDictee, Transcription } from '../../composants/dictee/SaisieDictee'
 import { fr } from '../../fr'
-import type { CritereEditable } from '../../modele/grille'
+import { criteresRetires, type CritereEditable } from '../../modele/grille'
 import {
   dicterGrille,
   remplacerCriteres,
@@ -103,6 +103,7 @@ function Proposition({
   }
 
   const { calibrage } = proposition
+  const retires = criteresRetires(grille.criteres, proposition.criteres)
   return (
     <div className={local.proposition}>
       <Transcription texte={reponse.texte} />
@@ -137,6 +138,19 @@ function Proposition({
           <ul>
             {proposition.questions.map((question) => (
               <li key={question}>{question}</li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {retires.length > 0 ? (
+        <section aria-labelledby="retires" className={local.questions}>
+          <h3 id="retires" className="etiquette">
+            {t.retires(retires.length)}
+          </h3>
+          <ul>
+            {retires.map((critere) => (
+              <li key={critere.cle}>{critere.nom}</li>
             ))}
           </ul>
         </section>
