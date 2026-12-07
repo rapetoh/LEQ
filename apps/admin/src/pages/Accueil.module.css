@@ -1,111 +1,146 @@
+/* The home: the day and the greeting, then one column of sections. */
+.entete {
+  margin-bottom: 26px;
+}
+
+.date {
+  color: var(--texte-3);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.salut {
+  margin-top: 2px;
+  font-size: 30px;
+  letter-spacing: -0.02em;
+}
+
 .section {
-  margin-bottom: 28px;
+  margin-bottom: 26px;
 }
 
-.section h2 {
-  margin-bottom: 4px;
+.titreSection {
+  font-size: 15px;
 }
 
-.sousTitre {
-  margin-bottom: 12px;
-  color: var(--texte-2);
-  font-size: 13.5px;
-  max-width: 72ch;
+.section > .titreSection,
+.titreLigne {
+  margin-bottom: 10px;
 }
 
-/* Queues: the number first, because that is what decides whether to open the page. The tiles
-   share the row between them, as the four numbers of the week do. */
-.filesAttente {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+.titreLigne {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
   gap: 12px;
 }
 
-.file {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  grid-template-areas:
-    'marque nombre'
-    'libelle libelle';
-  align-items: center;
-  gap: 4px 10px;
-  padding: 14px 16px;
-  text-decoration: none;
-  color: inherit;
-  transition:
-    border-color 130ms ease,
-    box-shadow 130ms ease,
-    transform 90ms ease;
-}
-
-.file:hover {
-  border-color: var(--ligne-forte);
-  box-shadow: 0 4px 14px rgba(0, 22, 54, 0.08);
-}
-
-.file:active {
-  transform: translateY(1px);
-}
-
-.fileMarque,
-.fileMarqueCalme {
-  grid-area: marque;
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-}
-
-.fileMarque {
-  background: var(--orange);
-  color: #ffffff;
-}
-
-.fileMarqueCalme {
-  background: var(--bleu-clair);
-  color: var(--bleu);
-}
-
-.fileNombre {
-  grid-area: nombre;
-  font-size: 24px;
-  font-weight: 800;
-  color: var(--bleu-nuit);
-  letter-spacing: -0.02em;
-  justify-self: end;
-}
-
-.fileVide .fileNombre {
+.titreAside {
   color: var(--texte-3);
-}
-
-.fileLibelle {
-  grid-area: libelle;
-  color: var(--texte-2);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
 }
 
-/* This week, in four numbers. */
+.chevron {
+  flex: none;
+  color: var(--texte-3);
+  transition:
+    transform 140ms ease,
+    color 140ms ease;
+}
+
+/* What is waiting: one row per queue that has something in it, the count inside the sentence. */
+.calme {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  color: var(--texte-2);
+  font-weight: 600;
+}
+
+.coche {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--succes-fond);
+  color: var(--succes);
+}
+
+.liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+}
+
+.liste li + li {
+  border-top: 1px solid var(--ligne);
+}
+
+.chose {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  color: var(--texte);
+  text-decoration: none;
+  transition: background 130ms ease;
+}
+
+.chose:hover {
+  background: var(--surface-2);
+}
+
+.chose:hover .chevron,
+.tache:hover .chevron {
+  color: var(--bleu-nuit);
+  transform: translateX(2px);
+}
+
+.choseMarque {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--orange);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(255, 94, 1, 0.28);
+}
+
+.choseTexte {
+  flex: 1;
+  min-width: 0;
+  color: var(--bleu-nuit);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* The week: one card, one cell per count, divided by hairlines. */
 .chiffres {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(var(--colonnes, 4), minmax(0, 1fr));
+  overflow: hidden;
 }
 
 .chiffre {
+  /* Label, figure, bars and last week share rows with the cells beside them, so a label on two
+     lines on a phone does not push one figure below its neighbour. */
   display: grid;
-  gap: 2px;
-  padding: 16px;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  align-content: start;
+  padding: 18px 20px 16px;
+  min-width: 0;
 }
 
-.chiffreValeur {
-  font-size: 28px;
-  font-weight: 800;
-  color: var(--bleu-nuit);
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+.chiffre + .chiffre {
+  border-left: 1px solid var(--ligne);
 }
 
 .chiffreLibelle {
@@ -114,111 +149,293 @@
   font-weight: 600;
 }
 
-/* Where the product stands. */
-.etat {
-  display: grid;
+.chiffreValeur {
+  margin-top: 4px;
+  color: var(--bleu-nuit);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
 }
 
-/* Each line opens the page that changes it. */
-.etatLigne {
+.barres {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 30px;
+  margin-top: 12px;
+}
+
+.barre,
+.barreCourante {
+  flex: 1;
+  border-radius: 3px 3px 1px 1px;
+}
+
+.barre {
+  background: var(--bleu-clair);
+}
+
+.barreCourante {
+  background: var(--bleu);
+}
+
+.chiffrePrecedente {
+  margin-top: 8px;
+  color: var(--texte-3);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* What is left to finish, and what is online, side by side. */
+.duo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.duoSeul {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 520px;
+}
+
+.panneau {
+  padding: 18px 0 8px;
+  overflow: hidden;
+}
+
+.panneauTete {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 20px;
+  margin-bottom: 10px;
+}
+
+.progression {
+  color: var(--texte-2);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.jauge {
+  height: 6px;
+  margin: 0 20px 10px;
+  border-radius: 999px;
+  background: var(--fond);
+  overflow: hidden;
+}
+
+.jauge span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--or), var(--orange));
+  transition: width 400ms ease;
+}
+
+.taches,
+.fonctions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tache,
+.fonction {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 13px 18px;
-  border-bottom: 1px solid var(--ligne);
-  color: inherit;
+  gap: 12px;
+  padding: 11px 20px;
+  color: var(--texte);
   text-decoration: none;
-  transition: background-color 130ms ease;
+  transition: background 130ms ease;
 }
 
-.etatLigne:first-child {
-  border-top-left-radius: var(--rayon-grand);
-  border-top-right-radius: var(--rayon-grand);
-}
-
-.etatLigne:last-child {
-  border-bottom: 0;
-  border-bottom-left-radius: var(--rayon-grand);
-  border-bottom-right-radius: var(--rayon-grand);
-}
-
-.etatLigne:hover {
+.tache:hover,
+.fonction:hover,
+.bloc:hover {
   background: var(--surface-2);
 }
 
-.etatLibelle {
-  flex: 0 0 180px;
-  color: var(--texte-2);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.etatContenu {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-.chevron {
+.etatAFaire,
+.etatFait {
+  display: grid;
+  place-items: center;
   flex: none;
-  color: var(--texte-3);
-  font-size: 18px;
-  line-height: 1;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
 }
 
-.etatLigne:hover .chevron {
-  color: var(--bleu-nuit);
+.etatAFaire {
+  border: 1.5px solid var(--ligne-forte);
+  color: var(--encre);
 }
 
-@media (max-width: 600px) {
-  .etatLigne {
-    flex-wrap: wrap;
-  }
-
-  .etatLibelle {
-    flex: 1 1 auto;
-  }
-
-  .etatContenu {
-    order: 3;
-    flex-basis: 100%;
-  }
+.etatFait {
+  background: var(--succes);
+  color: #fff;
 }
 
-.etatValeur {
+.tacheTitre {
+  flex: 1;
+  min-width: 0;
   color: var(--bleu-nuit);
   font-weight: 700;
-  font-size: 13.5px;
 }
 
-.pastilles {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+.tacheFaite .tacheTitre {
+  color: var(--texte-3);
 }
 
-.pastilleLigne,
-.pastilleHors,
-.pastilleAttention {
-  display: inline-block;
-  padding: 3px 10px;
-  border-radius: 100px;
+.tacheReste {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--or-clair);
+  color: #8a4b00;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.tacheFaitTexte {
+  color: var(--succes);
   font-size: 12.5px;
   font-weight: 700;
 }
 
-/* Something missing that changes what people get: the grid nobody has published yet. */
-.pastilleAttention {
-  background: var(--or-clair);
-  color: #7c3a06;
+/* Online: a dot, the name, the state in words. */
+.pointLigne,
+.pointHors {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
 }
 
-.pastilleLigne {
-  background: var(--succes-fond);
+.pointLigne {
+  background: var(--succes);
+  box-shadow: 0 0 0 3px var(--succes-fond);
+}
+
+.pointHors {
+  background: var(--ligne-forte);
+}
+
+.fonctionNom {
+  flex: 1;
+  color: var(--bleu-nuit);
+  font-weight: 700;
+}
+
+.statutLigne,
+.statutHors {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.statutLigne {
   color: var(--succes);
 }
 
-.pastilleHors {
-  background: var(--surface-2);
+.statutHors {
   color: var(--texte-3);
-  border: 1px solid var(--ligne);
+}
+
+.bloc {
+  display: grid;
+  gap: 3px;
+  margin-top: 6px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--ligne);
+  color: var(--texte);
+  text-decoration: none;
+  transition: background 130ms ease;
+}
+
+.blocLibelle {
+  color: var(--texte-3);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.blocTexte {
+  color: var(--bleu-nuit);
+  font-weight: 700;
+}
+
+.blocNote {
+  color: var(--texte-2);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.annonces {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.crans {
+  display: flex;
+  gap: 4px;
+}
+
+.crans span {
+  width: 22px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--fond);
+  box-shadow: inset 0 0 0 1px var(--ligne);
+}
+
+.crans .cranPlein {
+  background: var(--bleu);
+  box-shadow: none;
+}
+
+@media (max-width: 1080px) {
+  .duo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .duoSeul {
+    max-width: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .salut {
+    font-size: 26px;
+  }
+
+  .chiffres {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chiffre + .chiffre {
+    border-left: 0;
+  }
+
+  .chiffre:nth-child(even) {
+    border-left: 1px solid var(--ligne);
+  }
+
+  .chiffre:nth-child(n + 3) {
+    border-top: 1px solid var(--ligne);
+  }
+
+  .chiffreValeur {
+    font-size: 26px;
+  }
 }

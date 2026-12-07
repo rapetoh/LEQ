@@ -83,15 +83,25 @@ export const fr = {
 
   accueil: {
     titre: 'Accueil',
+    bonjour: (soir: boolean) => (soir ? 'Bonsoir' : 'Bonjour'),
+    date: (jour: Date) => {
+      const texte = new Intl.DateTimeFormat('fr-FR', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+      }).format(jour)
+      return texte.charAt(0).toUpperCase() + texte.slice(1)
+    },
     erreurChargement: 'Impossible de charger le tableau de bord.',
 
     attente: {
-      titre: 'À traiter',
+      titre: 'À faire',
       rien: 'Tout est à jour.',
-      moderation: (n: number) => (n === 1 ? 'Prise à relire' : 'Prises à relire'),
-      echanges: (n: number) => (n === 1 ? 'Récompense à remettre' : 'Récompenses à remettre'),
+      moderation: (n: number) => (n === 1 ? '1 prise à relire' : `${n} prises à relire`),
+      echanges: (n: number) =>
+        n === 1 ? '1 récompense à remettre' : `${n} récompenses à remettre`,
       demandes: (n: number) =>
-        n === 1 ? 'Copie de données à envoyer' : 'Copies de données à envoyer',
+        n === 1 ? '1 copie de données à envoyer' : `${n} copies de données à envoyer`,
     },
 
     semaine: {
@@ -102,37 +112,42 @@ export const fr = {
       personnes: (n: number) => (n === 1 ? 'Personne qui a parlé' : 'Personnes qui ont parlé'),
       defisValides: (n: number) => (n === 1 ? 'Défi validé' : 'Défis validés'),
       comptes: (n: number) => (n === 1 ? 'Nouveau compte' : 'Nouveaux comptes'),
+      precedente: (n: number) => `Semaine dernière\u00a0: ${n}`,
+    },
+
+    finir: {
+      titre: 'À finir',
+      progression: (faits: number, total: number) => `${faits} sur ${total}`,
+      fait: 'Terminé',
+      grille: 'Ta grille de notation',
+      grilleAPublier: 'Pas encore publiée',
+      grillePubliee: 'Publiée',
+      scenes: 'Scènes de La Ville',
+      scenesReste: (n: number) => `${n} à relire`,
+      recompenses: 'Récompenses',
+      sujets: "Sujets de l'Arène",
+      theses: 'Thèses du face-à-face',
+      defis: 'Défis',
+      exercices: 'Exercices',
+      provisoires: (n: number) => (n === 1 ? '1 provisoire' : `${n} provisoires`),
     },
 
     etat: {
       titre: 'En ce moment',
-      fonctions: 'Fonctions en ligne',
       noms: {
+        ville: 'La Ville',
+        quartier: 'Le quartier',
         arene: "L'Arène",
         duels: 'Les duels',
         face_a_face: 'Le face-à-face',
-        jeux: 'Les jeux',
-        ville: 'La Ville',
       },
+      enLigne: 'En ligne',
+      horsLigne: 'Hors ligne',
       sujet: "Sujet de l'Arène",
-      sujetJour: (texte: string, jour: number) => `${texte} · jour ${jour}`,
+      sujetJour: (jour: number) => `Jour ${jour} sur 7`,
       sujetAucun: 'Aucun sujet en cours',
       annonces: 'Annonces du mois',
       annoncesValeur: (envoyees: number, plafond: number) => `${envoyees} sur ${plafond}`,
-      grille: 'Ta grille de notation',
-      grillePubliee: 'Publiée',
-      grilleAbsente: 'Pas encore publiée',
-    },
-
-    ecrire: {
-      titre: 'À écrire',
-      intro: 'Remplace les textes provisoires par les tiens.',
-      rien: 'Tous les textes sont les tiens.',
-      defis: (n: number) => (n === 1 ? 'Défi' : 'Défis'),
-      exercices: (n: number) => (n === 1 ? 'Exercice' : 'Exercices'),
-      recompenses: (n: number) => (n === 1 ? 'Récompense' : 'Récompenses'),
-      sujets: (n: number) => (n === 1 ? "Sujet de l'Arène" : "Sujets de l'Arène"),
-      theses: (n: number) => (n === 1 ? 'Thèse du face-à-face' : 'Thèses du face-à-face'),
     },
   },
 

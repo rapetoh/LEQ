@@ -60,12 +60,12 @@ export function Connexion() {
 
   return (
     <main className={styles.page}>
+      <img
+        className={styles.sigle}
+        src={`${import.meta.env.BASE_URL}marque/sigle-blanc.png`}
+        alt={fr.app.nom}
+      />
       <form className={styles.boite} onSubmit={soumettre} noValidate>
-        <img
-          className={styles.sigle}
-          src={`${import.meta.env.BASE_URL}marque/sigle-bleu-nuit.png`}
-          alt={fr.app.nom}
-        />
         <h1>{fr.app.sousTitre}</h1>
 
         <div className={styles.champs}>

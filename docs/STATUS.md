@@ -2747,6 +2747,13 @@ dans `docs/DESIGN-PASS.md` (« A1, A1b, A2, A3, A4 et B4, A6 », 2026-12-06).
   pleine sur « Les défis », les nombres des réglages hors police de code (« L'espace de Rebecca, page
   par page »). Vérifié connecté au compte admin, chaque page et ses fenêtres, dans Chrome. Mis en
   ligne avec `fly deploy`.
+- **L'accueil de l'espace de Rebecca, refait** (2026-12-07) : « À faire » sans files à zéro, la
+  semaine sur huit semaines avec celle d'avant, « À finir » avec sa progression (la grille, les 529
+  scènes à relire, les textes provisoires), les fonctions en ligne en mots ; la connexion sur la nuit
+  de l'app (« L'espace de Rebecca : l'accueil et la connexion, refaits »). Migration
+  `20261207120000_tableau_de_bord_tendance` en ligne (`tableau_de_bord()` rend `semaines` et
+  `a_ecrire.scenes`), `supabase/tests/tableau_de_bord.sql` 11 sur 11 sur PGlite. Vérifié connecté
+  au compte admin, à 1440 et à 402 px. Mis en ligne avec `fly deploy`.
 - **Progrès, ce mois-ci** : « 6 scènes jouées » comptait chaque partie, rejouées comprises, à côté
   de « 1 scène gagnée » qui compte les scènes distinctes ; sous trois « Gagné » de la même scène dans
   le journal, la ligne se contredisait. Le premier chiffre dit « parties jouées » (`progres.mois.scenes`,

@@ -22,6 +22,22 @@ export const TableauSchema = z.object({
     parties: z.number().int().min(0).optional(),
     comptes: z.number().int().min(0),
   }),
+  /**
+   * The last eight weeks, oldest first, the current one last (migration 20261207120000). Absent
+   * from a database that has not had it yet: the home then shows this week's numbers alone.
+   */
+  semaines: z
+    .array(
+      z.object({
+        debut: z.string(),
+        prises: z.number().int().min(0),
+        personnes: z.number().int().min(0),
+        defis_valides: z.number().int().min(0),
+        parties: z.number().int().min(0),
+        comptes: z.number().int().min(0),
+      }),
+    )
+    .optional(),
   etat: z.object({
     drapeaux: z.record(z.string(), z.boolean()),
     sujet_arene: z.object({ texte: z.string(), jour: z.number().int() }).nullable(),
@@ -35,6 +51,8 @@ export const TableauSchema = z.object({
     recompenses: z.number().int().min(0),
     sujets_arene: z.number().int().min(0),
     theses: z.number().int().min(0),
+    /** The scenes of La Ville's bank still to review (migration 20261207120000). */
+    scenes: z.number().int().min(0).optional(),
   }),
 })
 export type Tableau = z.output<typeof TableauSchema>

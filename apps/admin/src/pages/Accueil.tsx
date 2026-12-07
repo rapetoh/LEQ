@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { Link } from 'react-router'
 
 import { Echec, Squelette } from '../composants/Etats'
@@ -9,12 +9,14 @@ import { chargerTableau, cleRequeteTableau, type Tableau } from '../services/tab
 import styles from './Accueil.module.css'
 
 /**
- * The home of the space.
+ * The home of the space, in the order Rebecca reads it on opening: what is waiting for her, how
+ * the week is going against the weeks before, what is left to finish, and what is online.
  *
- * It used to be a grid of cards pointing at the pages already listed in the left menu, which
- * told Rebecca nothing she could not read from the menu itself. It answers three questions now,
- * in the order she would ask them on opening it: what is waiting for me, what is the product
- * doing, and what is still missing before this can be published.
+ * A queue at zero is not shown: three tiles reading « 0 » sat in the first place of the page and
+ * said nothing. Nothing waiting is one line. The week draws each count over eight weeks, because a
+ * number since Monday reads 0 every Monday morning. « À finir » is one list with its progress,
+ * the grid first; a thing done keeps its line with a tick, and the whole card leaves once
+ * everything is done.
  *
  * With La Ville on (2026-10-24, Rebecca took the défis out of the app), the défis, the
  * exercises and the steps no longer exist for anyone: their count, their week and their
@@ -22,11 +24,14 @@ import styles from './Accueil.module.css'
  */
 export function Accueil() {
   const tableau = useQuery({ queryKey: cleRequeteTableau, queryFn: chargerTableau })
+  const maintenant = new Date()
+  const heure = maintenant.getHours()
 
   return (
     <div className="page">
-      <header className="page-entete">
-        <h1>{fr.accueil.titre}</h1>
+      <header className={styles.entete}>
+        <p className={styles.date}>{fr.accueil.date(maintenant)}</p>
+        <h1 className={styles.salut}>{fr.accueil.bonjour(heure >= 18 || heure < 5)}</h1>
       </header>
 
       {tableau.isPending ? (
@@ -40,216 +45,372 @@ export function Accueil() {
   )
 }
 
-const FONCTIONS = ['arene', 'duels', 'face_a_face', 'ville'] as const
+/** The switches the home reports, in the order the Fonctions page lists them. */
+const FONCTIONS = ['ville', 'quartier', 'arene', 'duels', 'face_a_face'] as const
+
+type Chose = { cle: string; icone: NomIcone; vers: string; n: number; texte: string }
+type Tache = {
+  cle: string
+  icone: NomIcone
+  vers: string
+  titre: string
+  fait: boolean
+  /** What is left, or the state, when not done. */
+  reste: string
+}
 
 function Contenu({ tableau }: { tableau: Tableau }) {
-  const { a_traiter, semaine, etat, a_ecrire } = tableau
+  const { a_traiter, semaine, semaines, etat, a_ecrire } = tableau
+  const t = fr.accueil
   const ville = etat.drapeaux.ville === true
-  const areneEnLigne = etat.drapeaux.arene === true
-  const enAttente = a_traiter.moderation + a_traiter.echanges + a_traiter.demandes_donnees
-  const aEcrire =
-    (ville ? 0 : a_ecrire.defis + a_ecrire.exercices) +
-    a_ecrire.recompenses +
-    a_ecrire.sujets_arene +
-    a_ecrire.theses
+
+  const choses: Chose[] = [
+    {
+      cle: 'moderation',
+      icone: 'moderation' as const,
+      vers: '/moderation',
+      n: a_traiter.moderation,
+      texte: t.attente.moderation(a_traiter.moderation),
+    },
+    {
+      cle: 'echanges',
+      icone: 'echanges' as const,
+      vers: '/echanges',
+      n: a_traiter.echanges,
+      texte: t.attente.echanges(a_traiter.echanges),
+    },
+    {
+      cle: 'demandes',
+      icone: 'exports' as const,
+      vers: '/exports',
+      n: a_traiter.demandes_donnees,
+      texte: t.attente.demandes(a_traiter.demandes_donnees),
+    },
+  ].filter((c) => c.n > 0)
+
+  const provisoires = (cle: string, icone: NomIcone, vers: string, titre: string, n: number) => ({
+    cle,
+    icone,
+    vers,
+    titre,
+    fait: n === 0,
+    reste: t.finir.provisoires(n),
+  })
+  const taches: Tache[] = [
+    {
+      cle: 'grille',
+      icone: 'grille',
+      vers: '/grille',
+      titre: t.finir.grille,
+      fait: etat.grille_publiee,
+      reste: t.finir.grilleAPublier,
+    },
+    ...(ville && a_ecrire.scenes !== undefined
+      ? [
+          {
+            cle: 'scenes',
+            icone: 'villeScenes' as const,
+            vers: '/ville/scenes',
+            titre: t.finir.scenes,
+            fait: a_ecrire.scenes === 0,
+            reste: t.finir.scenesReste(a_ecrire.scenes),
+          },
+        ]
+      : []),
+    ...(ville
+      ? []
+      : [
+          provisoires('defis', 'defis', '/defis', t.finir.defis, a_ecrire.defis),
+          provisoires(
+            'exercices',
+            'exercices',
+            '/exercices',
+            t.finir.exercices,
+            a_ecrire.exercices,
+          ),
+        ]),
+    provisoires(
+      'recompenses',
+      'recompenses',
+      '/recompenses',
+      t.finir.recompenses,
+      a_ecrire.recompenses,
+    ),
+    provisoires('sujets', 'sujets', '/sujets', t.finir.sujets, a_ecrire.sujets_arene),
+    provisoires('theses', 'theses', '/theses', t.finir.theses, a_ecrire.theses),
+  ]
+  const faites = taches.filter((x) => x.fait).length
+  const toutFini = faites === taches.length
+
+  // This week from the eight when the database sends them, else from `semaine` alone.
+  const serie = (cle: 'parties' | 'prises' | 'personnes' | 'defis_valides' | 'comptes') =>
+    semaines?.map((s) => s[cle]) ?? null
+  const chiffres = [
+    ...(ville && semaine.parties !== undefined
+      ? [
+          {
+            cle: 'parties',
+            valeur: semaine.parties,
+            libelle: t.semaine.parties,
+            serie: serie('parties'),
+          },
+        ]
+      : []),
+    { cle: 'prises', valeur: semaine.prises, libelle: t.semaine.prises, serie: serie('prises') },
+    {
+      cle: 'personnes',
+      valeur: semaine.personnes,
+      libelle: t.semaine.personnes,
+      serie: serie('personnes'),
+    },
+    ...(ville
+      ? []
+      : [
+          {
+            cle: 'defis',
+            valeur: semaine.defis_valides,
+            libelle: t.semaine.defisValides,
+            serie: serie('defis_valides'),
+          },
+        ]),
+    {
+      cle: 'comptes',
+      valeur: semaine.comptes,
+      libelle: t.semaine.comptes,
+      serie: serie('comptes'),
+    },
+  ]
 
   return (
     <>
       <section aria-labelledby="titre-attente" className={styles.section}>
-        <h2 id="titre-attente">{fr.accueil.attente.titre}</h2>
-        {enAttente === 0 ? <p className={styles.sousTitre}>{fr.accueil.attente.rien}</p> : null}
-        <div className={styles.filesAttente}>
-          <File
-            icone="moderation"
-            vers="/moderation"
-            nombre={a_traiter.moderation}
-            libelle={fr.accueil.attente.moderation(a_traiter.moderation)}
-          />
-          <File
-            icone="echanges"
-            vers="/echanges"
-            nombre={a_traiter.echanges}
-            libelle={fr.accueil.attente.echanges(a_traiter.echanges)}
-          />
-          <File
-            icone="exports"
-            vers="/exports"
-            nombre={a_traiter.demandes_donnees}
-            libelle={fr.accueil.attente.demandes(a_traiter.demandes_donnees)}
-          />
-        </div>
+        <h2 id="titre-attente" className={styles.titreSection}>
+          {t.attente.titre}
+        </h2>
+        {choses.length === 0 ? (
+          <div className={`carte ${styles.calme}`}>
+            <span className={styles.coche} aria-hidden="true">
+              <IconeCoche />
+            </span>
+            {t.attente.rien}
+          </div>
+        ) : (
+          <ul className={`carte ${styles.liste}`}>
+            {choses.map((c) => (
+              <li key={c.cle}>
+                <Link to={c.vers} className={styles.chose}>
+                  <span className={styles.choseMarque} aria-hidden="true">
+                    <Icone nom={c.icone} taille={17} />
+                  </span>
+                  <span className={styles.choseTexte}>{c.texte}</span>
+                  <Chevron />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       <section aria-labelledby="titre-semaine" className={styles.section}>
-        <h2 id="titre-semaine">{fr.accueil.semaine.titre}</h2>
-        <p className={styles.sousTitre}>{fr.accueil.semaine.intro}</p>
-        <div className={styles.chiffres}>
-          {ville && semaine.parties !== undefined ? (
-            <Chiffre
-              valeur={semaine.parties}
-              libelle={fr.accueil.semaine.parties(semaine.parties)}
-            />
-          ) : null}
-          <Chiffre valeur={semaine.prises} libelle={fr.accueil.semaine.prises(semaine.prises)} />
-          <Chiffre
-            valeur={semaine.personnes}
-            libelle={fr.accueil.semaine.personnes(semaine.personnes)}
-          />
-          {ville ? null : (
-            <Chiffre
-              valeur={semaine.defis_valides}
-              libelle={fr.accueil.semaine.defisValides(semaine.defis_valides)}
-            />
-          )}
-          <Chiffre valeur={semaine.comptes} libelle={fr.accueil.semaine.comptes(semaine.comptes)} />
+        <div className={styles.titreLigne}>
+          <h2 id="titre-semaine" className={styles.titreSection}>
+            {t.semaine.titre}
+          </h2>
+          <span className={styles.titreAside}>{t.semaine.intro}</span>
+        </div>
+        <div
+          className={`carte ${styles.chiffres}`}
+          style={{ '--colonnes': chiffres.length } as CSSProperties}
+        >
+          {chiffres.map((c) => (
+            <Chiffre key={c.cle} valeur={c.valeur} libelle={c.libelle(c.valeur)} serie={c.serie} />
+          ))}
         </div>
       </section>
 
-      <section aria-labelledby="titre-etat" className={styles.section}>
-        <h2 id="titre-etat">{fr.accueil.etat.titre}</h2>
-        <div className={`carte ${styles.etat}`}>
-          <LigneEtat vers="/drapeaux" libelle={fr.accueil.etat.fonctions}>
-            <div className={styles.pastilles}>
-              {FONCTIONS.map((cle) => (
-                <span
-                  key={cle}
-                  className={etat.drapeaux[cle] ? styles.pastilleLigne : styles.pastilleHors}
-                >
-                  {fr.accueil.etat.noms[cle]}
-                </span>
-              ))}
+      <div className={`${styles.duo} ${toutFini ? styles.duoSeul : ''}`}>
+        {toutFini ? null : (
+          <section aria-labelledby="titre-finir" className={`carte ${styles.panneau}`}>
+            <div className={styles.panneauTete}>
+              <h2 id="titre-finir" className={styles.titreSection}>
+                {t.finir.titre}
+              </h2>
+              <span className={styles.progression}>
+                {t.finir.progression(faites, taches.length)}
+              </span>
             </div>
-          </LigneEtat>
+            <div
+              className={styles.jauge}
+              role="progressbar"
+              aria-labelledby="titre-finir"
+              aria-valuemin={0}
+              aria-valuemax={taches.length}
+              aria-valuenow={faites}
+            >
+              <span style={{ width: `${(faites / taches.length) * 100}%` }} />
+            </div>
+            <ul className={styles.taches}>
+              {taches.map((x) => (
+                <li key={x.cle}>
+                  <Link
+                    to={x.vers}
+                    className={`${styles.tache} ${x.fait ? styles.tacheFaite : ''}`}
+                  >
+                    <span
+                      className={x.fait ? styles.etatFait : styles.etatAFaire}
+                      aria-hidden="true"
+                    >
+                      {x.fait ? <IconeCoche /> : <Icone nom={x.icone} taille={15} />}
+                    </span>
+                    <span className={styles.tacheTitre}>{x.titre}</span>{' '}
+                    <span className={x.fait ? styles.tacheFaitTexte : styles.tacheReste}>
+                      {x.fait
+                        ? x.cle === 'grille'
+                          ? t.finir.grillePubliee
+                          : t.finir.fait
+                        : x.reste}
+                    </span>
+                    <Chevron />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <section aria-labelledby="titre-etat" className={`carte ${styles.panneau}`}>
+          <div className={styles.panneauTete}>
+            <h2 id="titre-etat" className={styles.titreSection}>
+              {t.etat.titre}
+            </h2>
+          </div>
+          <ul className={styles.fonctions}>
+            {FONCTIONS.filter((cle) => cle in etat.drapeaux).map((cle) => (
+              <li key={cle}>
+                <Link to="/drapeaux" className={styles.fonction}>
+                  <span
+                    className={etat.drapeaux[cle] ? styles.pointLigne : styles.pointHors}
+                    aria-hidden="true"
+                  />
+                  <span className={styles.fonctionNom}>{t.etat.noms[cle]}</span>{' '}
+                  <span className={etat.drapeaux[cle] ? styles.statutLigne : styles.statutHors}>
+                    {etat.drapeaux[cle] ? t.etat.enLigne : t.etat.horsLigne}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
 
           {/* Nobody sees the subject of an Arena that is offline: the line would describe a
               week no one is answering. */}
-          {areneEnLigne ? (
-            <LigneEtat vers="/sujets" libelle={fr.accueil.etat.sujet}>
-              <span className={styles.etatValeur}>
-                {etat.sujet_arene
-                  ? fr.accueil.etat.sujetJour(etat.sujet_arene.texte, etat.sujet_arene.jour)
-                  : fr.accueil.etat.sujetAucun}
-              </span>
-            </LigneEtat>
+          {etat.drapeaux.arene === true ? (
+            <Bloc vers="/sujets" libelle={t.etat.sujet}>
+              {etat.sujet_arene ? (
+                <>
+                  <span className={styles.blocTexte}>{etat.sujet_arene.texte}</span>
+                  <span className={styles.blocNote}>{t.etat.sujetJour(etat.sujet_arene.jour)}</span>
+                </>
+              ) : (
+                <span className={styles.blocNote}>{t.etat.sujetAucun}</span>
+              )}
+            </Bloc>
           ) : null}
 
-          <LigneEtat vers="/annonces" libelle={fr.accueil.etat.annonces}>
-            <span className={styles.etatValeur}>
-              {fr.accueil.etat.annoncesValeur(etat.annonces_ce_mois, etat.plafond_annonces)}
+          <Bloc vers="/annonces" libelle={t.etat.annonces}>
+            <span className={styles.annonces}>
+              <span className={styles.blocTexte}>
+                {t.etat.annoncesValeur(etat.annonces_ce_mois, etat.plafond_annonces)}
+              </span>
+              <span className={styles.crans} aria-hidden="true">
+                {Array.from({ length: Math.max(etat.plafond_annonces, 0) }, (_, i) => (
+                  <span key={i} className={i < etat.annonces_ce_mois ? styles.cranPlein : ''} />
+                ))}
+              </span>
             </span>
-          </LigneEtat>
-
-          <LigneEtat vers="/grille" libelle={fr.accueil.etat.grille}>
-            <span className={etat.grille_publiee ? styles.pastilleLigne : styles.pastilleAttention}>
-              {etat.grille_publiee ? fr.accueil.etat.grillePubliee : fr.accueil.etat.grilleAbsente}
-            </span>
-          </LigneEtat>
-        </div>
-      </section>
-
-      <section aria-labelledby="titre-ecrire" className={styles.section}>
-        <h2 id="titre-ecrire">{fr.accueil.ecrire.titre}</h2>
-        <p className={styles.sousTitre}>
-          {aEcrire === 0 ? fr.accueil.ecrire.rien : fr.accueil.ecrire.intro}
-        </p>
-        <div className={styles.filesAttente}>
-          {ville ? null : (
-            <>
-              <File
-                icone="defis"
-                vers="/defis"
-                nombre={a_ecrire.defis}
-                libelle={fr.accueil.ecrire.defis(a_ecrire.defis)}
-                calme
-              />
-              <File
-                icone="exercices"
-                vers="/exercices"
-                nombre={a_ecrire.exercices}
-                libelle={fr.accueil.ecrire.exercices(a_ecrire.exercices)}
-                calme
-              />
-            </>
-          )}
-          <File
-            icone="recompenses"
-            vers="/recompenses"
-            nombre={a_ecrire.recompenses}
-            libelle={fr.accueil.ecrire.recompenses(a_ecrire.recompenses)}
-            calme
-          />
-          <File
-            icone="sujets"
-            vers="/sujets"
-            nombre={a_ecrire.sujets_arene}
-            libelle={fr.accueil.ecrire.sujets(a_ecrire.sujets_arene)}
-            calme
-          />
-          <File
-            icone="theses"
-            vers="/theses"
-            nombre={a_ecrire.theses}
-            libelle={fr.accueil.ecrire.theses(a_ecrire.theses)}
-            calme
-          />
-        </div>
-      </section>
+          </Bloc>
+        </section>
+      </div>
     </>
   )
 }
 
-/** A line of « En ce moment »: what it is, where it stands, and the page that changes it. */
-function LigneEtat({
-  vers,
-  libelle,
-  children,
-}: {
-  vers: string
-  libelle: string
-  children: ReactNode
-}) {
+/** A line under « En ce moment »: its label above, its value, and the page that changes it. */
+function Bloc({ vers, libelle, children }: { vers: string; libelle: string; children: ReactNode }) {
   return (
-    <Link to={vers} className={styles.etatLigne}>
-      <span className={styles.etatLibelle}>{libelle}</span>
-      <span className={styles.etatContenu}>{children}</span>
-      <span className={styles.chevron} aria-hidden="true">
-        ›
-      </span>
+    <Link to={vers} className={styles.bloc}>
+      <span className={styles.blocLibelle}>{libelle}</span>
+      {children}
     </Link>
   )
 }
 
-/** A queue: how many, of what, and the way to it. Zero is a good state and looks like one. */
-function File({
-  icone,
-  vers,
-  nombre,
+/** A count of the week, with the eight weeks behind it when there are, and last week's figure. */
+function Chiffre({
+  valeur,
   libelle,
-  calme = false,
+  serie,
 }: {
-  icone: NomIcone
-  vers: string
-  nombre: number
+  valeur: number
   libelle: string
-  calme?: boolean
+  serie: number[] | null
 }) {
-  const vide = nombre === 0
+  const precedente = serie && serie.length >= 2 ? serie[serie.length - 2]! : null
   return (
-    <Link to={vers} className={`carte ${styles.file} ${vide ? styles.fileVide : ''}`}>
-      <span className={calme || vide ? styles.fileMarqueCalme : styles.fileMarque}>
-        <Icone nom={icone} taille={17} />
-      </span>
-      <span className={styles.fileNombre}>{nombre}</span>
-      <span className={styles.fileLibelle}>{libelle}</span>
-    </Link>
-  )
-}
-
-function Chiffre({ valeur, libelle }: { valeur: number; libelle: string }) {
-  return (
-    <div className={`carte ${styles.chiffre}`}>
-      <span className={styles.chiffreValeur}>{valeur}</span>
+    <div className={styles.chiffre}>
       <span className={styles.chiffreLibelle}>{libelle}</span>
+      <span className={styles.chiffreValeur}>{new Intl.NumberFormat('fr-FR').format(valeur)}</span>
+      {serie ? <Barres valeurs={serie} /> : null}
+      {precedente !== null ? (
+        <span className={styles.chiffrePrecedente}>
+          {fr.accueil.semaine.precedente(precedente)}
+        </span>
+      ) : null}
     </div>
+  )
+}
+
+/** Eight bars, one per week, this week's in blue; an empty week keeps a stub on the baseline. */
+function Barres({ valeurs }: { valeurs: number[] }) {
+  const max = Math.max(1, ...valeurs)
+  return (
+    <span className={styles.barres} aria-hidden="true">
+      {valeurs.map((v, i) => (
+        <span
+          key={i}
+          className={i === valeurs.length - 1 ? styles.barreCourante : styles.barre}
+          style={{ height: `${Math.max(6, (v / max) * 100)}%` }}
+        />
+      ))}
+    </span>
+  )
+}
+
+function Chevron() {
+  return (
+    <svg className={styles.chevron} width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M9 6l6 6-6 6"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
+function IconeCoche() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M5 12.5l4.5 4.5L19 7.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   )
 }
