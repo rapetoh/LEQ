@@ -175,6 +175,11 @@ La maquette est le plancher : chaque écran construit doit l'égaler ou faire un
       Construit : Moi s'ouvrait comme un formulaire, et les trois tuiles flottaient seules entre les mesures et le menu ; Réglages était une suite de lignes de même poids, longue à parcourir.  
       Correction : Moi s'ouvre sur une carte de nuit, l'avatar en grand dans un anneau d'or, le prénom, l'abonnement en or (le tout ouvre le compte), et les trois chiffres dans des cases de verre avec leur signe ; Rebecca a son portrait dans sa ligne. Chaque ligne de Réglages porte son signe dans une tuile de sa couleur, comme les réglages du téléphone. Le verre dépoli passe sous l'heure sur les deux pages. La maquette n'est pas suivie parce qu'elle sépare la personne de ses chiffres et ne donne aucun repère dans une longue liste.
 
+- [x] **La Ville : une activité** (au-delà de la maquette, 2026-12-06) `apps/mobile/src/app/ville/activite/[id].tsx`, `components/ui/VerreStatut.tsx`  
+      Maquette : aucune (La Ville est venue après elle).  
+      Construit : une page blanche avec un titre et une liste de scènes de même poids ; rien ne disait où l'on était, ni lesquelles étaient gagnées et à quelle difficulté.  
+      Correction : la page s'ouvre sur l'image de son lieu, fondue dans le fond sous le nom du lieu en surtitre, le titre et la phrase de l'activité, puis une pastille trophée « 2 sur 5 ». Chaque scène est une carte qu'on touche, avec les barres de la difficulté gagnée et une flèche. Sur les pages qui s'ouvrent sur une image avec un bouton retour flottant (l'activité, une partie rouverte), le verre ne vient qu'une fois l'image passée, couvre aussi la rangée du bouton et y montre le titre en petit quand le grand passe dessous, comme les pages de l'App Store ; le titre ne glisse plus sous le bouton.
+
 ## Reste à vérifier
 
 Chaque ligne est cochée sur le code et sur le simulateur. La vérification finale est celle de Roch sur son iPhone, écran par écran, contre la maquette : ce qui lui paraît en dessous revient ici en nouvelle ligne.

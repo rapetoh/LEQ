@@ -2687,6 +2687,10 @@ dans `docs/DESIGN-PASS.md` (« A1, A1b, A2, A3, A4 et B4, A6 », 2026-12-06).
   `docs/DESIGN-PASS.md` (« La Ville : la scène, son résultat, une partie rouverte »).
 - **Progrès** : le débit sur la nuit avec la jauge du profil, les vignettes des lieux dans le
   journal, les compétences à découvrir en puces, le verre sous l'heure (« D1 », 2026-12-06).
+- **Une activité de La Ville** : l'image du lieu en tête, la pastille des scènes gagnées, chaque
+  scène en carte avec les barres de sa difficulté gagnée ; sur elle et sur une partie rouverte, le
+  verre couvre la rangée du bouton retour et y montre le titre en petit une fois le grand passé
+  dessous (« La Ville : une activité », 2026-12-06). Vérifiés sur le simulateur. Part dans le build 71.
 - **L'accueil** : le titre de « Ta dernière scène » passe sur deux lignes au lieu d'être coupé.
 - **Moi** : la carte de nuit (avatar dans un anneau d'or, prénom, abonnement, les trois chiffres
   dans des cases de verre), le portrait de Rebecca. **Réglages** : une tuile de couleur par ligne.

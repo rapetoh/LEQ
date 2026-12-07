@@ -14,7 +14,7 @@ import { useBarreEtatClaire } from '@/components/BarreEtat'
 import { Bouton } from '@/components/ui/Bouton'
 import { Icone } from '@/components/ui/Icone'
 import { Fondu, PhotoVivante, type ArretFondu } from '@/components/ui/Photo'
-import { useDefilement, VerreStatut } from '@/components/ui/VerreStatut'
+import { RANGEE_RETOUR, useDefilement, VerreStatut } from '@/components/ui/VerreStatut'
 import { BlocRetour, LignesPartie } from '@/components/ville/BilanPartie'
 import { RevuePartie } from '@/components/ville/RevuePartie'
 import { Replique, Surtitre, Texte, TitreFeuille } from '@/components/ville/etapes/commun'
@@ -36,13 +36,20 @@ const FONDU_LIEU: readonly ArretFondu[] = [
   [1, 1],
 ]
 
+/** The play rises over the bottom of the picture by this much. */
+const CHEVAUCHEMENT = -72
+
 export default function EcranPartie() {
   const { id } = useLocalSearchParams<{ id?: string }>()
   const router = useRouter()
   const insets = useSafeAreaInsets()
   const partie = usePartie(typeof id === 'string' ? id : null)
   const { defilement, surDefilement } = useDefilement()
+  const { width } = useWindowDimensions()
   useBarreEtatClaire()
+  // Where the title (under its 15 pt surtitle) goes under the glass row.
+  const seuilTitre =
+    Math.round(width / RATIO_VIGNETTE) + CHEVAUCHEMENT + 15 + 6 + 14 - insets.top - RANGEE_RETOUR
 
   return (
     <FondSombre>
@@ -80,7 +87,12 @@ export default function EcranPartie() {
             />
           )}
         </Animated.ScrollView>
-        <VerreStatut defilement={defilement} />
+        <VerreStatut
+          defilement={defilement}
+          titre={partie.data ? titrePartie(partie.data) : undefined}
+          seuil={seuilTitre}
+          nuit
+        />
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t('commun.retour')}
@@ -96,9 +108,13 @@ export default function EcranPartie() {
   )
 }
 
+function titrePartie(partie: PartieVue): string {
+  return partie.titreScene ?? partie.activite ?? t('ville.partie.sceneRetiree')
+}
+
 function Partie({ partie, onRejouer }: { partie: PartieVue; onRejouer: () => void }) {
   const ou = [partie.lieu, partie.activite].filter((x): x is string => x !== null).join(' · ')
-  const titre = partie.titreScene ?? partie.activite ?? t('ville.partie.sceneRetiree')
+  const titre = titrePartie(partie)
   // A row that kept its lines shows them as its result did; an older one, its measures.
   const lignes =
     partie.lignes.length > 0
@@ -219,7 +235,7 @@ const styles = StyleSheet.create({
   },
   etat: { gap: espaces.m, paddingHorizontal: espaces.xl },
   lieu: { width: '100%', overflow: 'hidden' },
-  partie: { gap: espaces.s, paddingHorizontal: espaces.xl, marginTop: -72 },
+  partie: { gap: espaces.s, paddingHorizontal: espaces.xl, marginTop: CHEVAUCHEMENT },
   tete: { gap: 6, paddingBottom: espaces.xs },
   ligneMeta: { flexDirection: 'row', alignItems: 'center', gap: espaces.s, flexWrap: 'wrap' },
   meta: { fontFamily: polices.bold, fontSize: 13, color: couleurs.encre2 },
