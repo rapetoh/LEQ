@@ -91,7 +91,7 @@ export default function Arene() {
       ? orateurs === 1
         ? t('arene.orateurUn')
         : t('arene.orateurs', { nombre: orateurs })
-      : (onglet === 'duels' || !sujetActif) && duelsEnCours > 0
+      : onglet === 'duels' && duelsEnCours > 0
         ? duelsEnCours === 1
           ? t('duel.enCoursUn')
           : t('duel.enCours', { n: duelsEnCours })
@@ -123,7 +123,7 @@ export default function Arene() {
           }
         />
         <View style={styles.sections}>
-          {sujetActif && onglets.length > 1 ? (
+          {onglets.length > 1 ? (
             <View
               style={[
                 styles.bascule,
@@ -164,22 +164,8 @@ export default function Arene() {
               })}
             </View>
           ) : null}
-          {sujetActif ? (
-            onglet === 'sujet' ? (
-              <Sujet />
-            ) : onglet === 'duels' ? (
-              <Duels />
-            ) : (
-              <PorteFaceAFace />
-            )
-          ) : (
-            // Without the week's subject the Arena is two doors, both in view: Rétor, who is always
-            // there to answer, then the duel with a friend.
-            <>
-              {faceActif ? <PorteFaceAFace /> : null}
-              {duelsActifs ? <Duels /> : null}
-            </>
-          )}
+          {/* The switch at the top names every door, so none is found only by scrolling. */}
+          {onglet === 'sujet' ? <Sujet /> : onglet === 'duels' ? <Duels /> : <PorteFaceAFace />}
         </View>
       </Animated.ScrollView>
       <VerreStatut defilement={defilement} />

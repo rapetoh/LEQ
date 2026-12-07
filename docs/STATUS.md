@@ -2667,9 +2667,8 @@ dans `docs/DESIGN-PASS.md` (« A1, A1b, A2, A3, A4 et B4, A6 », 2026-12-06).
 
 ## L'Arène redessinée (2026-12-06)
 
-- **Deux portes, plus de bascule** tant que le sujet du jour est éteint : Rétor puis le duel, l'un
-  sous l'autre ; la bascule revient avec le sujet. La pastille de l'en-tête compte les duels en
-  cours. Détail et maquette écartée : `docs/DESIGN-PASS.md` (« C1, C3 », 2026-12-06).
+- **La bascule reste** en haut (« Mes duels », « Face-à-face », et « Le sujet » quand il est
+  allumé) : empilées, les deux portes laissaient le duel en bas de page, invisible sans défiler. Détail et maquette écartée : `docs/DESIGN-PASS.md` (« C1, C3 », 2026-12-06).
 - **Rétor a son image**, tirée du tribunal de la ville par `packages/ville/outils/affiches.mjs`
   (`apps/mobile/assets/arene/retor.jpg`, 1086 × 750). Le duel devient une carte : la photo, « VS »,
   la place de l'adversaire. La boîte vide « Aucun duel en cours » et son bouton sont retirés.
