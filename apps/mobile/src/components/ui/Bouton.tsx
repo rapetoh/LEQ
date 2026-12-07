@@ -55,9 +55,13 @@ export function Bouton({
   const fondSombre = useFondSombre()
   const sombre = surFondSombre ?? fondSombre
   const inactif = desactive || chargement
+  // A filled button that cannot be pressed yet turns neutral instead of a faded orange, which
+  // reads as brown on bleu nuit and as a stain on the light ground. Loading keeps its colour.
+  const eteint = desactive && !chargement && (variante === 'principal' || variante === 'or')
 
-  const couleurTexte =
-    variante === 'principal'
+  const couleurTexte = eteint
+    ? theme.texteTertiaire
+    : variante === 'principal'
       ? theme.accentTexte
       : variante === 'blanc' || variante === 'or'
         ? couleurs.bleuNuit
@@ -69,8 +73,9 @@ export function Bouton({
               ? theme.lien
               : theme.texte
 
-  const styleVariante: ViewStyle =
-    variante === 'principal'
+  const styleVariante: ViewStyle = eteint
+    ? { backgroundColor: sombre ? couleurs.voile : theme.carteDouce }
+    : variante === 'principal'
       ? { backgroundColor: couleurs.orange, ...styles.lueur }
       : variante === 'nuit'
         ? { backgroundColor: couleurs.bleuNuit }
@@ -100,9 +105,9 @@ export function Bouton({
       style={({ pressed }) => [
         styles.base,
         styleVariante,
-        relief && variante === 'principal' && styles.relief,
+        relief && variante === 'principal' && !eteint && styles.relief,
         pressed && (relief && variante === 'principal' ? styles.reliefPresse : styles.presse),
-        inactif && styles.inactif,
+        inactif && !eteint && styles.inactif,
         style,
       ]}
     >

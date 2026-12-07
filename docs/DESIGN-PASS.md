@@ -185,6 +185,11 @@ La maquette est le plancher : chaque écran construit doit l'égaler ou faire un
       Construit : la carrière du lieu dans un encadré bleu pâle, du même poids qu'une ligne ; chaque activité portait à droite une colonne grise « 0 sur 4 » qui prenait la largeur des descriptions et les coupait sur trois lignes.  
       Correction : la carrière passe sur la nuit, le rang en blanc, la barre en or, comme le débit de Progrès et la carte de Moi. Chaque activité est construite comme une scène sur la page de l'activité : le trophée et « Sans parler » sur une ligne sous la description, le trophée en couleur dès qu'une scène est gagnée, une flèche à droite, la carte qui s'enfonce sous le doigt.
 
+- [x] **C5, défier un ami** (au-delà de la maquette, 2026-12-06) `apps/mobile/src/app/duel/nouveau.tsx`, `components/ui/Bouton.tsx`  
+      Maquette : une page claire, « Mes duels » en surtitre, le titre, une carte blanche avec le champ du sujet, le bouton, « Retour » en bas.  
+      Construit : la porte de l'Arène est une carte de nuit avec le versus ; la toucher ouvrait une page claire de formulaire, sans rien de la porte. Le clavier cachait « Retour », la seule sortie, et la ligne d'aide ; le bouton désactivé était un orange délavé, brun sur la nuit.  
+      Correction : la page continue la porte : la nuit, le même versus (la personne dans l'or, « VS », l'ami à inviter en pointillé, ou la maison du voisin défié), le titre, le sujet en grand dans un champ de verre. Le bouton retour flotte en haut ; le bouton et la durée du duel restent au-dessus du clavier. « Mes duels » en surtitre disparaît : le versus dit déjà où l'on est. Partout dans l'app, un bouton plein désactivé devient neutre (bleu pâle sur fond clair, verre sur la nuit, libellé grisé) au lieu d'un orange délavé.
+
 ## Reste à vérifier
 
 Chaque ligne est cochée sur le code et sur le simulateur. La vérification finale est celle de Roch sur son iPhone, écran par écran, contre la maquette : ce qui lui paraît en dessous revient ici en nouvelle ligne.

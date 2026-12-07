@@ -2700,6 +2700,10 @@ dans `docs/DESIGN-PASS.md` (« A1, A1b, A2, A3, A4 et B4, A6 », 2026-12-06).
   onglets ; les autres passent par `components/ui/DefilementVerre.tsx`, une ScrollView qui porte son
   verre (clair, ou de nuit sur les pages de nuit). Vérifié sur le simulateur (journal, Récompenses,
   face-à-face). Part dans le build 71.
+- **Défier un ami** : la page continue la porte de l'Arène (la nuit, le versus, le sujet en grand),
+  le bouton reste au-dessus du clavier, le retour flotte en haut. Un bouton plein désactivé devient
+  neutre dans toute l'app (« C5, défier un ami », 2026-12-06). Vérifié sur le simulateur (vide,
+  rempli, la porte, le formulaire du rendez-vous). Part dans le build 71.
 - **Progrès, ce mois-ci** : « 6 scènes jouées » comptait chaque partie, rejouées comprises, à côté
   de « 1 scène gagnée » qui compte les scènes distinctes ; sous trois « Gagné » de la même scène dans
   le journal, la ligne se contredisait. Le premier chiffre dit « parties jouées » (`progres.mois.scenes`,

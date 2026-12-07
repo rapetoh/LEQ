@@ -15,7 +15,9 @@ const mockRemplacer = jest.fn()
 jest.mock('expo-router', () => ({
   useLocalSearchParams: () => mockParams,
   useRouter: () => ({ back: jest.fn(), push: jest.fn(), replace: mockRemplacer }),
+  useFocusEffect: jest.fn(),
 }))
+jest.mock('@/services/profil', () => ({ useProfil: () => ({ data: null }) }))
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
 }))
