@@ -2733,6 +2733,11 @@ ligne, y compris les listes que l'outil d'écrans ne montre pas) et le texte ven
   la production, sans compte : l'accueil, l'Arène, Progrès, Moi, Réglages et la suppression du
   compte, le nouveau duel, la bienvenue, les questions.
 - **Build 68**, archivé depuis `/Users/roch/Desktop/LEQ-build68` et envoyé sur App Store Connect le 2026-12-06 (« Upload succeeded », numéro 68).
+- **Après la refonte de Moi, Réglages et Progrès** (relue sur le simulateur) : Arène éteinte, la
+  ligne de notifications dit « Duels », « Réponses et verdicts » (elle annonçait l'Arène et ses
+  classements) ; l'interrupteur du prénom perd sa ligne d'aide, que la ligne « Apparaître dans la
+  ville » juste en dessous disait déjà ; la carte des mots béquilles ne dit plus deux fois « six
+  semaines ». Part dans le build 70.
 
 ## La grille dictée garde les axes de sa version (2026-12-06)
 

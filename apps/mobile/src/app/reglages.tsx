@@ -81,6 +81,9 @@ export default function Reglages() {
   // The name and photo show on Arena takes and, in the city, on the person's house. With the
   // subject of the week off, the row speaks of the house; with neither, it changes nothing seen.
   const arene = drapeaux.data?.arene === true
+  // The social switch gates the duel messages and the Arena week's result: it names only those
+  // the person can receive.
+  const duels = drapeaux.data?.duels === true
   const blocages = useBlocages()
   const deblocage = useMutation({
     mutationFn: (joueur: string) => debloquerJoueur(joueur, clientRequetes),
@@ -299,11 +302,8 @@ export default function Reglages() {
             {arene || quartier
               ? ligne(
                   t(arene ? 'reglages.voix.publierPrenom' : 'reglages.voix.montrerPrenom'),
-                  t(
-                    arene
-                      ? 'reglages.voix.publierPrenomDetail'
-                      : 'reglages.voix.montrerPrenomDetail',
-                  ),
+                  // Without the Arena, the row below already says what the city shows.
+                  arene ? t('reglages.voix.publierPrenomDetail') : null,
                   p
                     ? interrupteur(
                         'publier_sous_prenom',
@@ -431,12 +431,24 @@ export default function Reglages() {
               p ? interrupteur('notif_serie', p.notif_serie, t('reglages.rituel.serie')) : null,
               { icone: ICONES.serie },
             )}
-            {ligne(
-              t('reglages.rituel.social'),
-              t('reglages.rituel.socialDetail'),
-              p ? interrupteur('notif_social', p.notif_social, t('reglages.rituel.social')) : null,
-              { icone: ICONES.social },
-            )}
+            {arene || duels
+              ? ligne(
+                  t(arene ? 'reglages.rituel.social' : 'reglages.rituel.socialSansArene'),
+                  t(
+                    arene
+                      ? 'reglages.rituel.socialDetail'
+                      : 'reglages.rituel.socialDetailSansArene',
+                  ),
+                  p
+                    ? interrupteur(
+                        'notif_social',
+                        p.notif_social,
+                        t(arene ? 'reglages.rituel.social' : 'reglages.rituel.socialSansArene'),
+                      )
+                    : null,
+                  { icone: ICONES.social },
+                )
+              : null}
             {ligne(
               t('reglages.rituel.annonces'),
               t('reglages.rituel.annoncesDetail'),

@@ -201,7 +201,6 @@ export const fr = {
       publierPrenomDetail:
         'Sinon, tes passages restent anonymes pendant les votes. Le podium affiche quand même le prénom des trois premiers.',
       montrerPrenom: 'Montrer mon prénom et ma photo',
-      montrerPrenomDetail: 'Sinon, ta maison dans la ville porte son adresse.',
       ville: 'Apparaître dans la ville',
       villeDetailPrenom:
         'Les autres joueurs voient ta maison, ton prénom, ton titre et tes victoires.',
@@ -234,6 +233,8 @@ export const fr = {
       serieDetail: 'En fin de journée',
       social: 'Duels et Arène',
       socialDetail: 'Réponses, verdicts et classements',
+      socialSansArene: 'Duels',
+      socialDetailSansArene: 'Réponses et verdicts',
       annonces: 'Annonces de Rebecca',
       annoncesDetail: 'Deux par mois au plus',
     },
@@ -1009,10 +1010,10 @@ export const fr = {
     },
     appuis: {
       titre: 'Tes mots béquilles',
-      sousTitre: 'par prise, sur 6 semaines',
+      sousTitre: 'par prise, sur six semaines',
       evolution: '{{avant}} → {{apres}}',
       moins: "Tu en utilises moins qu'au début.",
-      aucun: 'Aucun mot béquille repéré sur ces six semaines.',
+      aucun: 'Aucun mot béquille repéré.',
     },
     debit: {
       titre: 'Ton débit',
