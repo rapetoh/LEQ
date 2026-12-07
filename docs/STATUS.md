@@ -2751,6 +2751,25 @@ Vérifié en ligne sur la version 1 (déployé à `f7e1dee`) : une dictée d'un 
 concrets » propose huit axes, « Usage du « je » » compris, sur 40 ; rien n'est gardé, la version 1
 a toujours ses sept axes. Serveur 369 tests, admin 186, strings et lint verts.
 
+Relu ensuite en entier, la page et ce qu'elle déclenche. Trois défauts de plus :
+
+- **La note était affichée sur la somme des critères.** Le serveur compose la note sur
+  `note_max_prestation` (30), mesure 65 %, jugement 35 %, quel que soit le nombre d'axes. L'admin
+  écrivait « note sur 35 », l'aperçu de la dictée « sur 40 », la consigne du modèle « la note est
+  la somme des axes », et l'app aurait affiché « 24 sur 35 » (ou « 30 sur 10 » quand un axe jugé
+  reste sans réponse) dès qu'une grille autre que six fois cinq points serait publiée. Le
+  maximum est écrit avec chaque note (`evaluations.note_max`, migration `20261206193000`, en
+  ligne), l'app le lit (prochain build), l'admin lit la Configuration, l'aperçu et la consigne
+  composent la note comme le serveur. Vérifié en ligne : « 7 critères · note sur 30 », aperçu
+  « 13,5 sur 30 · 21,3 sur 30 · 30 sur 30 » ; une prise de bout en bout passe avec le serveur
+  déployé à `9214f3d`.
+- **« Publier » promettait ce que seul l'écran tenait.** Une version publiée ne bouge plus côté
+  base (`grille_publiee_figee`, migration `20261206194000`, en ligne). `publier_grille` n'avait
+  aucun test : `supabase/tests/grille-pglite.sql`.
+- **Deux brouillons vides (versions 2 et 3, septembre et octobre) recouvraient la version 1** :
+  la page s'ouvrait sur un brouillon vide. Supprimés depuis l'admin, après y avoir essayé l'ajout,
+  la modification et la suppression d'un critère à la main.
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites sont levées sur le projet hébergé pour
