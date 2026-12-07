@@ -2732,6 +2732,23 @@ ligne, y compris les listes que l'outil d'écrans ne montre pas) et le texte ven
   compte, le nouveau duel, la bienvenue, les questions.
 - **Build 68**, archivé depuis `/Users/roch/Desktop/LEQ-build68` et envoyé sur App Store Connect le 2026-12-06 (« Upload succeeded », numéro 68).
 
+## La grille dictée garde les axes de sa version (2026-12-06)
+
+Roch a dicté un deuxième critère sur la version 1 (sept axes, dont « Usage du « je » ») : la
+proposition n'en avait plus que six. La consigne du modèle disait « six axes, décidés en
+septembre » à côté de « garde le reste », et septembre gagnait. Maintenant
+(`apps/serveur/src/grille/proposer.ts`) :
+
+- la version corrigée passe avant septembre (nombre d'axes, total, répartition) ; un axe ne
+  disparaît que si elle le demande ;
+- un axe de la version absent de la réponse est renvoyé une fois au modèle, sans user une
+  correction ; la seconde réponse tient, puisqu'elle a pu demander de le retirer ;
+- l'aperçu nomme sous « Retiré de cette version » ce que « Remplacer » enlèverait.
+
+Vérifié en ligne sur la version 1 (déployé à `f7e1dee`) : une dictée d'un axe « exemples
+concrets » propose huit axes, « Usage du « je » » compris, sur 40 ; rien n'est gardé, la version 1
+a toujours ses sept axes. Serveur 369 tests, admin 186, strings et lint verts.
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites sont levées sur le projet hébergé pour
