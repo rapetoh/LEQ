@@ -103,7 +103,7 @@ describe('le duel, écran par état', () => {
   it('names the empty seat and offers the invitation while nobody has joined', async () => {
     const ecran = await rendre({ adversaire: null })
     expect(ecran.getAllByText('Place libre').length).toBeGreaterThan(0)
-    expect(ecran.getByText("Personne n'a encore rejoint le duel.")).toBeTruthy()
+    expect(ecran.getByText('La personne invitée peut répondre sans installer LEQ.')).toBeTruthy()
     expect(ecran.getByText("Envoyer l'invitation")).toBeTruthy()
   })
 
@@ -117,7 +117,6 @@ describe('le duel, écran par état', () => {
 
   it('says the wait, and its deadline, once I have answered alone', async () => {
     const ecran = await rendre({ moi: cote(true, { chemin_audio: 'a/1.m4a' }) })
-    expect(ecran.getByText('Ta réponse est envoyée')).toBeTruthy()
     expect(ecran.getByText('Le verdict arrive dès que Rebecca aura répondu.')).toBeTruthy()
     expect(ecran.getByText('41 h restantes')).toBeTruthy()
     expect(ecran.getByText('Écouter ma réponse')).toBeTruthy()
@@ -229,7 +228,7 @@ describe("le duel venu d'une maison du quartier", () => {
 
   it('names an opponent who shows no first name by their house', async () => {
     const ecran = await rendre(duQuartier(null))
-    expect(ecran.getByText(`4${NB}rue Victor-Hugo n'a pas encore répondu.`)).toBeTruthy()
+    expect(ecran.getAllByText(`4${NB}rue Victor-Hugo`).length).toBeGreaterThan(0)
     expect(ecran.queryByText('Ton adversaire')).toBeNull()
   })
 

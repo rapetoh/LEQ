@@ -822,7 +822,6 @@ export const fr = {
     aParle: 'Réponse envoyée',
     pasEncoreParle: 'Pas encore de réponse',
     vainqueur: 'Vainqueur',
-    invitationTitre: "Personne n'a encore rejoint le duel.",
     invitationCorps: 'La personne invitée peut répondre sans installer LEQ.',
     envoyerInvitation: "Envoyer l'invitation",
     copierLien: 'Copier le lien',
@@ -831,8 +830,6 @@ export const fr = {
       'Je te défie en duel sur LEQ : « {{sujet}} ». Tu as 48 h pour répondre. {{lien}}',
     aToiTitre: 'À toi de répondre',
     aToiCorpsRepondu: 'Tu entendras la réponse de {{nom}} après la tienne.',
-    aToiCorpsAttente: "{{nom}} n'a pas encore répondu.",
-    attenteTitre: 'Ta réponse est envoyée',
     attenteCorps: 'Le verdict arrive dès que {{nom}} aura répondu.',
     attenteCorpsSansAdversaire:
       "Le verdict arrive dès que quelqu'un aura répondu à ton invitation.",

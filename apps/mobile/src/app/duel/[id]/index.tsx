@@ -404,11 +404,9 @@ function Ouvert({
   if (!duel.adversaire) {
     return (
       <>
+        {/* The seats say who is there and who has answered; the card says what comes next. */}
         <Carte teinte="douce" style={styles.bloc}>
-          <Text style={[typographie.titreCarte, { color: theme.texte }]}>
-            {duel.moi.a_parle ? t('duel.attenteTitre') : t('duel.invitationTitre')}
-          </Text>
-          <Text style={[typographie.corps, { color: theme.texteSecondaire }]}>
+          <Text style={[typographie.corps, { color: theme.texte }]}>
             {duel.moi.a_parle ? t('duel.attenteCorpsSansAdversaire') : t('duel.invitationCorps')}
           </Text>
           <Text style={[typographie.petit, { color: theme.texteTertiaire }]}>{reste}</Text>
@@ -430,11 +428,11 @@ function Ouvert({
           <Text style={[typographie.titreCarte, { color: theme.texte }]}>
             {t('duel.aToiTitre')}
           </Text>
-          <Text style={[typographie.corps, { color: theme.texteSecondaire }]}>
-            {duel.lui.a_parle
-              ? t('duel.aToiCorpsRepondu', { nom })
-              : t('duel.aToiCorpsAttente', { nom })}
-          </Text>
+          {duel.lui.a_parle ? (
+            <Text style={[typographie.corps, { color: theme.texteSecondaire }]}>
+              {t('duel.aToiCorpsRepondu', { nom })}
+            </Text>
+          ) : null}
           <Text style={[typographie.petit, { color: theme.texteTertiaire }]}>{reste}</Text>
         </Carte>
         <Bouton libelle={t('commun.pret')} onPress={onParler} />
@@ -443,8 +441,7 @@ function Ouvert({
   }
   return (
     <Carte teinte="douce" style={styles.bloc}>
-      <Text style={[typographie.titreCarte, { color: theme.texte }]}>{t('duel.attenteTitre')}</Text>
-      <Text style={[typographie.corps, { color: theme.texteSecondaire }]}>
+      <Text style={[typographie.corps, { color: theme.texte }]}>
         {t('duel.attenteCorps', { nom })}
       </Text>
       <Text style={[typographie.petit, { color: theme.texteTertiaire }]}>{reste}</Text>

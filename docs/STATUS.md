@@ -2805,6 +2805,9 @@ ligne, y compris les listes que l'outil d'écrans ne montre pas) et le texte ven
 - **Pour le build 71** : sous « Défier un ami » (et sur la carte du duel dans l'Arène), « Vous avez
   48 h pour répondre. » devient « Le duel dure 48 h. » : le « vous » des deux joueurs se lisait
   comme un vouvoiement dans une app qui tutoie partout.
+  Sur la page d'un duel, la carte sous les deux sièges ne répète plus ce qu'ils disent (« Personne
+  n'a encore rejoint le duel. », « Ta réponse est envoyée », « {{nom}} n'a pas encore répondu. ») :
+  les sièges disent qui est là et qui a répondu, la carte dit la suite et le temps qui reste.
 
 ## La grille dictée garde les axes de sa version (2026-12-06)
 
