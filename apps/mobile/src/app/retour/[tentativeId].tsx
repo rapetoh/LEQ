@@ -20,6 +20,7 @@ import {
   type MomentRetour,
 } from '@leq/domaine'
 import { DefilementVerre } from '@/components/ui/DefilementVerre'
+import { RANGEE_RETOUR } from '@/components/ui/VerreStatut'
 import { Bulle } from '@/components/Bulle'
 import { ResultatJeu } from '@/components/jeux/ResultatJeu'
 import { EcranChargement, EcranErreur } from '@/components/EcransEtat'
@@ -59,7 +60,7 @@ import { allerAOnglet, allerVers, type Destination } from '@/services/onglets'
 // it: the outcome, the tiles and what was said, as before.
 
 export default function Retour() {
-  const params = useLocalSearchParams<{ tentativeId?: string }>()
+  const params = useLocalSearchParams<{ tentativeId?: string; frais?: string }>()
   const id = typeof params.tentativeId === 'string' ? params.tentativeId : null
   const retour = useRetour(id)
   const router = useRouter()
@@ -89,10 +90,14 @@ export default function Retour() {
       />
     )
   }
-  return <ContenuRetour retour={retour.data} />
+  // Opened again from the journal, the home or an act, the feedback is a page of history: a way
+  // back at the top, and none of the routes that follow a result. Straight after the analysis, or
+  // from a notification with nothing beneath it, it keeps them.
+  const relu = params.frais !== '1' && router.canGoBack()
+  return <ContenuRetour retour={retour.data} relu={relu} />
 }
 
-function ContenuRetour({ retour }: { retour: DonneesRetour }) {
+function ContenuRetour({ retour, relu = false }: { retour: DonneesRetour; relu?: boolean }) {
   const theme = useTheme()
   const router = useRouter()
   const devant = useEcranDevant()
@@ -281,291 +286,319 @@ function ContenuRetour({ retour }: { retour: DonneesRetour }) {
   const ombre = theme.sombre ? null : styles.ombre
 
   return (
-    <DefilementVerre
-      ref={defilement}
-      style={{ backgroundColor: theme.fond }}
-      contentContainerStyle={[
-        styles.contenu,
-        { paddingTop: insets.top + espaces.l, paddingBottom: insets.bottom + espaces.l },
-      ]}
-    >
-      {resultat === 'etape_validee' ? (
-        <View style={styles.medailleBloc}>
-          <View style={[styles.halo, { backgroundColor: theme.voixDoux }]}>
-            <View style={[styles.medaille, { backgroundColor: theme.voix }]}>
-              <Icone sf="checkmark" material="check" taille={30} couleur={couleurs.bleuNuit} />
+    <View style={styles.racine}>
+      <DefilementVerre
+        ref={defilement}
+        rangee={relu}
+        style={{ backgroundColor: theme.fond }}
+        contentContainerStyle={[
+          styles.contenu,
+          {
+            paddingTop: insets.top + (relu ? RANGEE_RETOUR + espaces.xs : espaces.l),
+            paddingBottom: insets.bottom + espaces.l,
+          },
+        ]}
+      >
+        {resultat === 'etape_validee' ? (
+          <View style={styles.medailleBloc}>
+            <View style={[styles.halo, { backgroundColor: theme.voixDoux }]}>
+              <View style={[styles.medaille, { backgroundColor: theme.voix }]}>
+                <Icone sf="checkmark" material="check" taille={30} couleur={couleurs.bleuNuit} />
+              </View>
+            </View>
+          </View>
+        ) : null}
+
+        {jeu && resultatJeu ? (
+          <View style={[styles.jeu, { backgroundColor: theme.hero }]}>
+            <ResultatJeu
+              mecanique={jeu.mecanique}
+              resultat={resultatJeu}
+              {...(jeu.mecanique === 'sans_euh' ? { vies: jeu.vies } : {})}
+              {...(jeu.mecanique === 'sans_euh' || jeu.mecanique === 'mots_imposes'
+                ? { minimumParoleS: Math.round(jeu.duree_s * PART_MIN_PAROLE) }
+                : {})}
+            />
+          </View>
+        ) : null}
+
+        <View style={styles.entete}>
+          <Bulle taille="petite" />
+          <View style={styles.parole}>
+            <Text style={[styles.surtitre, { color: theme.texteTertiaire }]}>
+              {t('retour.surtitre')}
+            </Text>
+            <View style={[styles.bulleCarte, { backgroundColor: theme.carte }, ombre]}>
+              <Text style={[styles.titre, { color: theme.texte }]} accessibilityRole="header">
+                {titre}
+              </Text>
+              {corps ? (
+                <Text style={[styles.corps, { color: theme.texteSecondaire }]}>{corps}</Text>
+              ) : null}
+              {redaction && redaction.bilan !== '' ? (
+                <Text style={[styles.bilan, { color: theme.texte }]}>{redaction.bilan}</Text>
+              ) : null}
+              {remarques.map((remarque) => (
+                <Text
+                  key={remarque.sujet + remarque.remarque}
+                  style={[styles.corps, { color: theme.texteSecondaire }]}
+                >
+                  {remarque.remarque}
+                </Text>
+              ))}
             </View>
           </View>
         </View>
-      ) : null}
 
-      {jeu && resultatJeu ? (
-        <View style={[styles.jeu, { backgroundColor: theme.hero }]}>
-          <ResultatJeu
-            mecanique={jeu.mecanique}
-            resultat={resultatJeu}
-            {...(jeu.mecanique === 'sans_euh' ? { vies: jeu.vies } : {})}
-            {...(jeu.mecanique === 'sans_euh' || jeu.mecanique === 'mots_imposes'
-              ? { minimumParoleS: Math.round(jeu.duree_s * PART_MIN_PAROLE) }
-              : {})}
-          />
-        </View>
-      ) : null}
-
-      <View style={styles.entete}>
-        <Bulle taille="petite" />
-        <View style={styles.parole}>
-          <Text style={[styles.surtitre, { color: theme.texteTertiaire }]}>
-            {t('retour.surtitre')}
-          </Text>
-          <View style={[styles.bulleCarte, { backgroundColor: theme.carte }, ombre]}>
-            <Text style={[styles.titre, { color: theme.texte }]} accessibilityRole="header">
-              {titre}
+        {redaction && redaction.forces.length > 0 ? (
+          <View style={styles.section}>
+            <Text accessibilityRole="header" style={[styles.etiquette, { color: theme.succes }]}>
+              {t('retour.pointsForts')}
             </Text>
-            {corps ? (
-              <Text style={[styles.corps, { color: theme.texteSecondaire }]}>{corps}</Text>
-            ) : null}
-            {redaction && redaction.bilan !== '' ? (
-              <Text style={[styles.bilan, { color: theme.texte }]}>{redaction.bilan}</Text>
-            ) : null}
-            {remarques.map((remarque) => (
+            {redaction.forces.map((moment) => (
+              <Moment
+                key={`${moment.t}-${moment.titre}`}
+                moment={moment}
+                couleur={theme.succes}
+                onPress={paragraphes.length > 0 ? () => allerAuMoment(moment) : null}
+              />
+            ))}
+          </View>
+        ) : null}
+
+        {redaction && redaction.a_reprendre.length > 0 ? (
+          <View style={styles.section}>
+            <Text accessibilityRole="header" style={[styles.etiquette, { color: theme.accent }]}>
+              {t('retour.aReprendre')}
+            </Text>
+            {redaction.a_reprendre.map((moment) => (
+              <Moment
+                key={`${moment.t}-${moment.titre}`}
+                moment={moment}
+                couleur={theme.accent}
+                onPress={paragraphes.length > 0 ? () => allerAuMoment(moment) : null}
+              />
+            ))}
+          </View>
+        ) : null}
+
+        {/* The brief promised « Le retour regardera : ton débit ». Same mark, same words. */}
+        {redaction?.focus && focusDefi ? (
+          <View style={[styles.focus, { backgroundColor: theme.carteDouce }]}>
+            <View style={[styles.focusIcone, { backgroundColor: theme.lien }]}>
+              <Icone sf="scope" material="gps-fixed" taille={20} couleur={couleurs.blanc} />
+            </View>
+            <View style={styles.focusTexte}>
+              <Text accessibilityRole="header" style={[styles.focusTitre, { color: theme.lien }]}>
+                {majuscule(focusDefi)}
+              </Text>
+              <Text style={[styles.focusCorps, { color: theme.texte }]}>{redaction.focus}</Text>
+            </View>
+          </View>
+        ) : null}
+
+        {redaction?.levier ? (
+          <View
+            style={[
+              styles.levier,
+              { backgroundColor: theme.sombre ? theme.heroCarte : theme.hero },
+            ]}
+          >
+            <Text
+              accessibilityRole="header"
+              style={[styles.levierEtiquette, { color: theme.voix }]}
+            >
+              {t('retour.prochainePrise')}
+            </Text>
+            <Text style={[styles.levierTitre, { color: theme.heroTexte }]}>
+              {redaction.levier.titre}
+            </Text>
+            <Text style={[styles.levierCorps, { color: theme.heroTexteSecondaire }]}>
+              {redaction.levier.conseil}
+            </Text>
+          </View>
+        ) : null}
+
+        <TuilesMesures mesures={mesures} />
+
+        {axes.length > 0 ? (
+          <View style={[styles.levier, { backgroundColor: theme.hero }]}>
+            <Text style={[styles.levierEtiquette, { color: theme.voix }]}>{t('retour.axes')}</Text>
+            <Text style={[styles.levierTitre, { color: theme.heroTexte }]}>
+              {nomDe(axes[0]!.critere)}
+            </Text>
+            {axes.slice(1).map((axe, index) => (
               <Text
-                key={remarque.sujet + remarque.remarque}
-                style={[styles.corps, { color: theme.texteSecondaire }]}
+                key={`${axe.critere}-${index}`}
+                style={[styles.levierCorps, { color: theme.heroTexteSecondaire }]}
               >
-                {remarque.remarque}
+                {nomDe(axe.critere)}
               </Text>
             ))}
           </View>
-        </View>
-      </View>
+        ) : null}
 
-      {redaction && redaction.forces.length > 0 ? (
-        <View style={styles.section}>
-          <Text accessibilityRole="header" style={[styles.etiquette, { color: theme.succes }]}>
-            {t('retour.pointsForts')}
-          </Text>
-          {redaction.forces.map((moment) => (
-            <Moment
-              key={`${moment.t}-${moment.titre}`}
-              moment={moment}
-              couleur={theme.succes}
-              onPress={paragraphes.length > 0 ? () => allerAuMoment(moment) : null}
-            />
-          ))}
-        </View>
-      ) : null}
-
-      {redaction && redaction.a_reprendre.length > 0 ? (
-        <View style={styles.section}>
-          <Text accessibilityRole="header" style={[styles.etiquette, { color: theme.accent }]}>
-            {t('retour.aReprendre')}
-          </Text>
-          {redaction.a_reprendre.map((moment) => (
-            <Moment
-              key={`${moment.t}-${moment.titre}`}
-              moment={moment}
-              couleur={theme.accent}
-              onPress={paragraphes.length > 0 ? () => allerAuMoment(moment) : null}
-            />
-          ))}
-        </View>
-      ) : null}
-
-      {/* The brief promised « Le retour regardera : ton débit ». Same mark, same words. */}
-      {redaction?.focus && focusDefi ? (
-        <View style={[styles.focus, { backgroundColor: theme.carteDouce }]}>
-          <View style={[styles.focusIcone, { backgroundColor: theme.lien }]}>
-            <Icone sf="scope" material="gps-fixed" taille={20} couleur={couleurs.blanc} />
-          </View>
-          <View style={styles.focusTexte}>
-            <Text accessibilityRole="header" style={[styles.focusTitre, { color: theme.lien }]}>
-              {majuscule(focusDefi)}
+        {pointsForts.length > 0 ? (
+          <View style={[styles.reussites, { backgroundColor: couleurs.vertDoux }]}>
+            <Text style={[styles.reussitesEtiquette, { color: couleurs.vert }]}>
+              {t('retour.pointsForts')}
             </Text>
-            <Text style={[styles.focusCorps, { color: theme.texte }]}>{redaction.focus}</Text>
-          </View>
-        </View>
-      ) : null}
-
-      {redaction?.levier ? (
-        <View
-          style={[styles.levier, { backgroundColor: theme.sombre ? theme.heroCarte : theme.hero }]}
-        >
-          <Text accessibilityRole="header" style={[styles.levierEtiquette, { color: theme.voix }]}>
-            {t('retour.prochainePrise')}
-          </Text>
-          <Text style={[styles.levierTitre, { color: theme.heroTexte }]}>
-            {redaction.levier.titre}
-          </Text>
-          <Text style={[styles.levierCorps, { color: theme.heroTexteSecondaire }]}>
-            {redaction.levier.conseil}
-          </Text>
-        </View>
-      ) : null}
-
-      <TuilesMesures mesures={mesures} />
-
-      {axes.length > 0 ? (
-        <View style={[styles.levier, { backgroundColor: theme.hero }]}>
-          <Text style={[styles.levierEtiquette, { color: theme.voix }]}>{t('retour.axes')}</Text>
-          <Text style={[styles.levierTitre, { color: theme.heroTexte }]}>
-            {nomDe(axes[0]!.critere)}
-          </Text>
-          {axes.slice(1).map((axe, index) => (
-            <Text
-              key={`${axe.critere}-${index}`}
-              style={[styles.levierCorps, { color: theme.heroTexteSecondaire }]}
-            >
-              {nomDe(axe.critere)}
-            </Text>
-          ))}
-        </View>
-      ) : null}
-
-      {pointsForts.length > 0 ? (
-        <View style={[styles.reussites, { backgroundColor: couleurs.vertDoux }]}>
-          <Text style={[styles.reussitesEtiquette, { color: couleurs.vert }]}>
-            {t('retour.pointsForts')}
-          </Text>
-          {pointsForts.map((point, index) => (
-            <View key={`${point.critere}-${index}`} style={styles.reussite}>
-              <View style={[styles.puce, { backgroundColor: couleurs.vert }]} />
-              <Text style={[styles.reussiteTexte, { color: couleurs.vert }]}>
-                {nomDe(point.critere)}
-              </Text>
-            </View>
-          ))}
-        </View>
-      ) : null}
-
-      {sousNotes.length > 0 ? (
-        <View style={[styles.grille, { backgroundColor: theme.carte }, ombre]}>
-          <View style={styles.ligne}>
-            <Text style={[styles.grilleEtiquette, { color: theme.lien, flex: 1 }]}>
-              {t('defi.resultat.entendu')}
-            </Text>
-          </View>
-          {sousNotes.map(([cle, sousNote]) => {
-            const atteint = sousNote.max > 0 && sousNote.score / sousNote.max >= 0.8
-            return (
-              <View key={cle} style={styles.ligne}>
-                <View
-                  style={[
-                    styles.marqueur,
-                    { backgroundColor: atteint ? theme.voix : theme.carteDouce },
-                  ]}
-                >
-                  {atteint ? (
-                    <Icone
-                      sf="checkmark"
-                      material="check"
-                      taille={12}
-                      couleur={couleurs.bleuNuit}
-                    />
-                  ) : (
-                    <View style={[styles.tiret, { backgroundColor: theme.texteTertiaire }]} />
-                  )}
-                </View>
-                <Text style={[styles.critere, { color: theme.texteSecondaire, flex: 1 }]}>
-                  {nomDe(cle)}
-                </Text>
-                <Text
-                  style={[
-                    styles.sousNote,
-                    { color: atteint ? couleurs.rouge : theme.texteTertiaire },
-                  ]}
-                >
-                  {t('defi.resultat.sousNote', {
-                    score: formaterNombre(sousNote.score),
-                    max: formaterNombre(sousNote.max),
-                  })}
+            {pointsForts.map((point, index) => (
+              <View key={`${point.critere}-${index}`} style={styles.reussite}>
+                <View style={[styles.puce, { backgroundColor: couleurs.vert }]} />
+                <Text style={[styles.reussiteTexte, { color: couleurs.vert }]}>
+                  {nomDe(point.critere)}
                 </Text>
               </View>
-            )
-          })}
-        </View>
-      ) : null}
+            ))}
+          </View>
+        ) : null}
 
-      {paragraphes.length > 0 ? (
+        {sousNotes.length > 0 ? (
+          <View style={[styles.grille, { backgroundColor: theme.carte }, ombre]}>
+            <View style={styles.ligne}>
+              <Text style={[styles.grilleEtiquette, { color: theme.lien, flex: 1 }]}>
+                {t('defi.resultat.entendu')}
+              </Text>
+            </View>
+            {sousNotes.map(([cle, sousNote]) => {
+              const atteint = sousNote.max > 0 && sousNote.score / sousNote.max >= 0.8
+              return (
+                <View key={cle} style={styles.ligne}>
+                  <View
+                    style={[
+                      styles.marqueur,
+                      { backgroundColor: atteint ? theme.voix : theme.carteDouce },
+                    ]}
+                  >
+                    {atteint ? (
+                      <Icone
+                        sf="checkmark"
+                        material="check"
+                        taille={12}
+                        couleur={couleurs.bleuNuit}
+                      />
+                    ) : (
+                      <View style={[styles.tiret, { backgroundColor: theme.texteTertiaire }]} />
+                    )}
+                  </View>
+                  <Text style={[styles.critere, { color: theme.texteSecondaire, flex: 1 }]}>
+                    {nomDe(cle)}
+                  </Text>
+                  <Text
+                    style={[
+                      styles.sousNote,
+                      { color: atteint ? couleurs.rouge : theme.texteTertiaire },
+                    ]}
+                  >
+                    {t('defi.resultat.sousNote', {
+                      score: formaterNombre(sousNote.score),
+                      max: formaterNombre(sousNote.max),
+                    })}
+                  </Text>
+                </View>
+              )
+            })}
+          </View>
+        ) : null}
+
+        {paragraphes.length > 0 ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityState={{ expanded: dit }}
+            onPress={() => setDit((ouvert) => !ouvert)}
+            style={({ pressed }) => [styles.dit, pressed && { opacity: 0.85 }]}
+          >
+            <Text style={[typographie.corpsFort, { color: theme.lien }]}>
+              {dit ? t('retour.ditMasquer') : t('retour.dit')}
+            </Text>
+            <Icone
+              sf={dit ? 'chevron.up' : 'chevron.down'}
+              material={dit ? 'expand-less' : 'expand-more'}
+              taille={16}
+              couleur={theme.lien}
+            />
+          </Pressable>
+        ) : null}
+
+        {dit && paragraphes.length > 0 ? (
+          <View
+            style={[styles.transcription, { backgroundColor: theme.carte }, ombre]}
+            onLayout={(evenement) => {
+              hautDit.current = evenement.nativeEvent.layout.y
+            }}
+          >
+            {paragraphes.map((paragraphe, p) => (
+              <Text
+                key={p}
+                onLayout={(evenement) =>
+                  hautParagraphes.current.set(p, evenement.nativeEvent.layout.y)
+                }
+                style={[styles.paragraphe, { color: theme.texte }]}
+              >
+                {paragraphe.map((element, i) => (
+                  <Fragment key={i}>
+                    {i > 0 ? ' ' : null}
+                    <Element element={element} surligne={surlignage.cles.has(`${p}:${i}`)} />
+                  </Fragment>
+                ))}
+              </Text>
+            ))}
+            <Text style={[typographie.petit, { color: theme.texteTertiaire }]}>
+              {t('retour.malEntendus')}
+            </Text>
+          </View>
+        ) : null}
+
+        <View style={styles.actions}>
+          {publique ? (
+            <>
+              {retour.type === 'arene' ? <ChoixPrenom /> : null}
+              {publication.erreur ? (
+                <Text style={[typographie.corps, { color: theme.accent }]}>
+                  {publication.erreur}
+                </Text>
+              ) : null}
+              <Bouton
+                libelle={t(retour.type === 'duel' ? 'retour.envoyerDuel' : 'retour.publierArene')}
+                chargement={publication.enCours}
+                onPress={() => void publier()}
+              />
+              {retour.type === 'arene' ? (
+                <Bouton
+                  libelle={t('retour.garderPourMoi')}
+                  variante="blanc"
+                  onPress={() => allerAOnglet('arene')}
+                />
+              ) : null}
+            </>
+          ) : relu ? null : (
+            actions.map((action) => (
+              <Bouton
+                key={action.libelle}
+                libelle={action.libelle}
+                variante={action.variante ?? 'principal'}
+                onPress={() => allerVers(action.cible, 'replace')}
+              />
+            ))
+          )}
+        </View>
+      </DefilementVerre>
+      {relu ? (
         <Pressable
           accessibilityRole="button"
-          accessibilityState={{ expanded: dit }}
-          onPress={() => setDit((ouvert) => !ouvert)}
-          style={({ pressed }) => [styles.dit, pressed && { opacity: 0.85 }]}
+          accessibilityLabel={t('commun.retour')}
+          onPress={() => router.back()}
+          hitSlop={8}
+          style={[
+            styles.retourHaut,
+            { top: insets.top + espaces.xs, backgroundColor: theme.carte },
+          ]}
         >
-          <Text style={[typographie.corpsFort, { color: theme.lien }]}>
-            {dit ? t('retour.ditMasquer') : t('retour.dit')}
-          </Text>
-          <Icone
-            sf={dit ? 'chevron.up' : 'chevron.down'}
-            material={dit ? 'expand-less' : 'expand-more'}
-            taille={16}
-            couleur={theme.lien}
-          />
+          <Icone sf="chevron.left" material="chevron-left" taille={18} couleur={theme.texte} />
         </Pressable>
       ) : null}
-
-      {dit && paragraphes.length > 0 ? (
-        <View
-          style={[styles.transcription, { backgroundColor: theme.carte }, ombre]}
-          onLayout={(evenement) => {
-            hautDit.current = evenement.nativeEvent.layout.y
-          }}
-        >
-          {paragraphes.map((paragraphe, p) => (
-            <Text
-              key={p}
-              onLayout={(evenement) =>
-                hautParagraphes.current.set(p, evenement.nativeEvent.layout.y)
-              }
-              style={[styles.paragraphe, { color: theme.texte }]}
-            >
-              {paragraphe.map((element, i) => (
-                <Fragment key={i}>
-                  {i > 0 ? ' ' : null}
-                  <Element element={element} surligne={surlignage.cles.has(`${p}:${i}`)} />
-                </Fragment>
-              ))}
-            </Text>
-          ))}
-          <Text style={[typographie.petit, { color: theme.texteTertiaire }]}>
-            {t('retour.malEntendus')}
-          </Text>
-        </View>
-      ) : null}
-
-      <View style={styles.actions}>
-        {publique ? (
-          <>
-            {retour.type === 'arene' ? <ChoixPrenom /> : null}
-            {publication.erreur ? (
-              <Text style={[typographie.corps, { color: theme.accent }]}>{publication.erreur}</Text>
-            ) : null}
-            <Bouton
-              libelle={t(retour.type === 'duel' ? 'retour.envoyerDuel' : 'retour.publierArene')}
-              chargement={publication.enCours}
-              onPress={() => void publier()}
-            />
-            {retour.type === 'arene' ? (
-              <Bouton
-                libelle={t('retour.garderPourMoi')}
-                variante="blanc"
-                onPress={() => allerAOnglet('arene')}
-              />
-            ) : null}
-          </>
-        ) : (
-          actions.map((action) => (
-            <Bouton
-              key={action.libelle}
-              libelle={action.libelle}
-              variante={action.variante ?? 'principal'}
-              onPress={() => allerVers(action.cible, 'replace')}
-            />
-          ))
-        )}
-      </View>
-    </DefilementVerre>
+    </View>
   )
 }
 
@@ -761,6 +794,16 @@ export function formaterNombre(valeur: number): string {
 }
 
 const styles = StyleSheet.create({
+  racine: { flex: 1 },
+  retourHaut: {
+    position: 'absolute',
+    left: espaces.xl,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   jeu: { borderRadius: rayons.hero, paddingVertical: espaces.xl, paddingHorizontal: espaces.l },
   choix: {
     flexDirection: 'row',

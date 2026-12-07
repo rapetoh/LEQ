@@ -11,9 +11,15 @@ import { FournisseurTheme } from '@/theme/ThemeProvider'
 // B5 · What a person reads after a take, with the written feedback and without it. A take
 // analysed before 2026-11-12 has none, and its screen must not show a title over nothing.
 
+let mockPeutRevenir = false
 jest.mock('expo-router', () => ({
   useLocalSearchParams: () => ({ tentativeId: 't1' }),
-  useRouter: () => ({ back: jest.fn(), push: jest.fn(), replace: jest.fn() }),
+  useRouter: () => ({
+    back: jest.fn(),
+    push: jest.fn(),
+    replace: jest.fn(),
+    canGoBack: () => mockPeutRevenir,
+  }),
   useFocusEffect: (effet: () => void | (() => void)) => {
     const { useEffect } = jest.requireActual<typeof import('react')>('react')
     useEffect(effet, [effet])
@@ -248,6 +254,18 @@ describe('le retour écrit', () => {
       expect(ecran.queryByText(t('defi.resultat.carte'))).toBeNull()
     } finally {
       useDrapeauxMock.mockReturnValue({ data: undefined })
+    }
+  })
+
+  it("se relit depuis le journal avec un retour en haut, sans les suites d'un résultat", async () => {
+    mockPeutRevenir = true
+    try {
+      const ecran = await rendre({ ...donnees(), type: 'diagnostic', etape: null })
+      expect(ecran.getByLabelText(t('commun.retour'))).toBeTruthy()
+      expect(ecran.queryByText(t('defi.versAujourdhui'))).toBeNull()
+      expect(ecran.queryByText(t('defi.resultat.carte'))).toBeNull()
+    } finally {
+      mockPeutRevenir = false
     }
   })
 })

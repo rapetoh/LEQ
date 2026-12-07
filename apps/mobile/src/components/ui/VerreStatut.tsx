@@ -41,11 +41,14 @@ export function VerreStatut({
   titre,
   seuil = 0,
   nuit = false,
+  rangee = false,
 }: {
   defilement: SharedValue<number>
   titre?: string | undefined
   seuil?: number
   nuit?: boolean
+  /** Covers the floating back button's row too, on a page with no picture and no small title. */
+  rangee?: boolean
 }) {
   const theme = useTheme()
   const insets = useSafeAreaInsets()
@@ -63,7 +66,7 @@ export function VerreStatut({
   return (
     <View
       pointerEvents="none"
-      style={[styles.barre, { height: insets.top + (avecTitre ? RANGEE_RETOUR : 0) }]}
+      style={[styles.barre, { height: insets.top + (avecTitre || rangee ? RANGEE_RETOUR : 0) }]}
     >
       <Animated.View style={[StyleSheet.absoluteFill, verre]}>
         <BlurView

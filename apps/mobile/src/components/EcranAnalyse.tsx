@@ -63,7 +63,10 @@ export function EcranAnalyse({ id, suite }: { id: string | null; suite: 'profil'
       void clientRequetes.invalidateQueries({ queryKey: CLE_CARTE })
       invaliderProgres(clientRequetes)
       if (suite === 'retour') {
-        router.replace({ pathname: '/retour/[tentativeId]', params: { tentativeId: id } })
+        router.replace({
+          pathname: '/retour/[tentativeId]',
+          params: { tentativeId: id, frais: '1' },
+        })
         return
       }
       const { data, error } = await supabase

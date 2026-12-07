@@ -6,11 +6,11 @@ import { VerreStatut } from '@/components/ui/VerreStatut'
 
 // A page's scroll view when the page starts under the clock: the same props as a ScrollView,
 // its ref included, with the frosted bar of the tabs coming in as soon as the page moves. `nuit`
-// for a page on the night background.
+// for a page on the night background, `rangee` when a back button floats under the clock.
 
-type Props = ScrollViewProps & { nuit?: boolean; ref?: Ref<ScrollView> }
+type Props = ScrollViewProps & { nuit?: boolean; rangee?: boolean; ref?: Ref<ScrollView> }
 
-export function DefilementVerre({ nuit = false, onScroll, ref, ...props }: Props) {
+export function DefilementVerre({ nuit = false, rangee = false, onScroll, ref, ...props }: Props) {
   const defilement = useSharedValue(0)
   return (
     <View style={styles.cadre}>
@@ -23,7 +23,7 @@ export function DefilementVerre({ nuit = false, onScroll, ref, ...props }: Props
           onScroll?.(e)
         }}
       />
-      <VerreStatut defilement={defilement} nuit={nuit} />
+      <VerreStatut defilement={defilement} nuit={nuit} rangee={rangee} />
     </View>
   )
 }
