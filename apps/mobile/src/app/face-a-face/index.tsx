@@ -1,13 +1,21 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useRouter } from 'expo-router'
 import { useState } from 'react'
-import { Alert, Pressable, RefreshControl, StyleSheet, Text, TextInput, View } from 'react-native'
+import {
+  Alert,
+  Image,
+  Pressable,
+  RefreshControl,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { DefilementVerre } from '@/components/ui/DefilementVerre'
 import { useBarreEtatClaire } from '@/components/BarreEtat'
 import { EcranChargement, EcranErreur } from '@/components/EcransEtat'
-import { MarqueRetor } from '@/components/MarqueRetor'
 import { PorteCompte } from '@/components/PorteCompte'
 import { Bouton } from '@/components/ui/Bouton'
 import { Icone } from '@/components/ui/Icone'
@@ -43,6 +51,9 @@ import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
 // Everything on it is real. There is no theme on a thesis in the database, so no theme filter;
 // a debate pays no points, so no points; turns are not capped, so no turn count. A number
 // nobody computes is worse than no number: the person believes it.
+
+/** Rétor's face, cut from his picture in the city's tribunal (the Arena's door shows all of it). */
+const PORTRAIT_RETOR = require('../../../assets/arene/retor-portrait.jpg')
 
 const TONS = ['ferme', 'provocateur', 'academique', 'bienveillant'] as const
 type Ton = (typeof TONS)[number]
@@ -331,7 +342,9 @@ export default function PreparerDebat() {
           {/* Rétor, and the two things about him the person decides. */}
           <View style={[styles.carteRetor, { borderColor: theme.heroBordure }]}>
             <View style={styles.retorHaut}>
-              <MarqueRetor taille={44} />
+              <View style={styles.anneauRetor}>
+                <Image source={PORTRAIT_RETOR} style={styles.portraitRetor} />
+              </View>
               <View style={styles.retorNoms}>
                 <Text style={[styles.etiquette, { color: theme.voix }]}>
                   {t('debat.contradicteur')}
@@ -347,34 +360,38 @@ export default function PreparerDebat() {
               <Text style={[styles.etiquette, { color: theme.heroTexteSecondaire }]}>
                 {t('debat.ton')}
               </Text>
-              <View style={styles.pilules}>
-                {TONS.map((cle) => {
-                  const actif = tonEffectif === cle
-                  return (
-                    <Pressable
-                      key={cle}
-                      accessibilityRole="radio"
-                      accessibilityState={{ selected: actif }}
-                      onPress={() => setTon(cle)}
-                      style={[
-                        styles.pilule,
-                        {
-                          backgroundColor: actif ? couleurs.or : 'transparent',
-                          borderColor: actif ? couleurs.or : theme.heroBordure,
-                        },
-                      ]}
-                    >
-                      <Text
-                        style={[
-                          styles.piluleTexte,
-                          { color: actif ? couleurs.bleuNuit : theme.heroTexteSecondaire },
-                        ]}
-                      >
-                        {t(LIBELLE_TON[cle])}
-                      </Text>
-                    </Pressable>
-                  )
-                })}
+              <View style={styles.grille}>
+                {[TONS.slice(0, 2), TONS.slice(2)].map((paire) => (
+                  <View key={paire[0]} style={styles.rangee}>
+                    {paire.map((cle) => {
+                      const actif = tonEffectif === cle
+                      return (
+                        <Pressable
+                          key={cle}
+                          accessibilityRole="radio"
+                          accessibilityState={{ selected: actif }}
+                          onPress={() => setTon(cle)}
+                          style={[
+                            styles.case,
+                            {
+                              backgroundColor: actif ? couleurs.or : 'transparent',
+                              borderColor: actif ? couleurs.or : theme.heroBordure,
+                            },
+                          ]}
+                        >
+                          <Text
+                            style={[
+                              styles.piluleTexte,
+                              { color: actif ? couleurs.bleuNuit : theme.heroTexteSecondaire },
+                            ]}
+                          >
+                            {t(LIBELLE_TON[cle])}
+                          </Text>
+                        </Pressable>
+                      )
+                    })}
+                  </View>
+                ))}
               </View>
               <Text style={[typographie.petit, styles.detail, { color: couleurs.encre3 }]}>
                 {t(DETAIL_TON[tonEffectif])}
@@ -385,7 +402,7 @@ export default function PreparerDebat() {
               <Text style={[styles.etiquette, { color: theme.heroTexteSecondaire }]}>
                 {t('debat.voix')}
               </Text>
-              <View style={styles.pilules}>
+              <View style={styles.rangee}>
                 {VOIX.map((cle) => {
                   const actif = voix === cle
                   return (
@@ -395,7 +412,7 @@ export default function PreparerDebat() {
                       accessibilityState={{ selected: actif }}
                       onPress={() => setVoix(cle)}
                       style={[
-                        styles.pilule,
+                        styles.case,
                         {
                           backgroundColor: actif ? couleurs.or : 'transparent',
                           borderColor: actif ? couleurs.or : theme.heroBordure,
@@ -542,13 +559,26 @@ const styles = StyleSheet.create({
     marginTop: espaces.xs,
     gap: espaces.xs,
   },
-  pilules: { flexDirection: 'row', flexWrap: 'wrap', gap: espaces.xs },
-  pilule: {
+  // Four tones in two equal rows, two voices side by side: no choice ever sits alone on a line.
+  grille: { gap: espaces.xs },
+  rangee: { flexDirection: 'row', gap: espaces.xs },
+  case: {
+    flex: 1,
+    alignItems: 'center',
     paddingHorizontal: espaces.s,
-    paddingVertical: 7,
+    paddingVertical: 9,
     borderRadius: rayons.pilule,
     borderWidth: 1,
   },
+  anneauRetor: {
+    width: 52,
+    height: 52,
+    borderRadius: 26,
+    borderWidth: 2,
+    borderColor: couleurs.or,
+    padding: 2,
+  },
+  portraitRetor: { width: '100%', height: '100%', borderRadius: 22 },
   piluleTexte: { fontFamily: polices.bold, fontSize: 13, lineHeight: 17 },
   detail: { fontStyle: 'italic' },
   pied: {

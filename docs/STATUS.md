@@ -2714,6 +2714,10 @@ dans `docs/DESIGN-PASS.md` (« A1, A1b, A2, A3, A4 et B4, A6 », 2026-12-06).
   (défi suivant, carte, Aujourd'hui) ne s'affichent que juste après l'analyse (`frais` passé par
   `EcranAnalyse`) ou sans page dessous (une notification). Vérifié sur le simulateur depuis le
   journal ; test ajouté. Part dans le build 71.
+- **Le face-à-face, avant le débat** : Rétor a son visage, découpé de son image au tribunal
+  (`assets/arene/retor-portrait.jpg`), dans un anneau d'or, au lieu d'une icône ; les quatre tons
+  sont deux rangées de deux cases égales (« Bienveillant » restait seul sur une ligne), les deux
+  voix côte à côte. Vérifié sur le simulateur. Part dans le build 71.
 - **Progrès, ce mois-ci** : « 6 scènes jouées » comptait chaque partie, rejouées comprises, à côté
   de « 1 scène gagnée » qui compte les scènes distinctes ; sous trois « Gagné » de la même scène dans
   le journal, la ligne se contredisait. Le premier chiffre dit « parties jouées » (`progres.mois.scenes`,
