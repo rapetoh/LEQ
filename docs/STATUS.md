@@ -2742,7 +2742,9 @@ ligne, y compris les listes que l'outil d'écrans ne montre pas) et le texte ven
   ligne de notifications dit « Duels », « Réponses et verdicts » (elle annonçait l'Arène et ses
   classements) ; l'interrupteur du prénom perd sa ligne d'aide, que la ligne « Apparaître dans la
   ville » juste en dessous disait déjà ; la carte des mots béquilles ne dit plus deux fois « six
-  semaines ». Part dans le build 70.
+  semaines ». **Build 70**, archivé depuis `/Users/roch/Desktop/LEQ-build70` à 831f2db et envoyé
+  sur App Store Connect le 2026-12-06 (« Upload succeeded », numéro 70) : le premier build avec les
+  écrans de la refonte et ce texte.
 
 ## La grille dictée garde les axes de sa version (2026-12-06)
 
