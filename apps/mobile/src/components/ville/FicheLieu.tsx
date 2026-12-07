@@ -5,6 +5,9 @@ import { estParlee, type Mecanique } from '@leq/domaine'
 import { useRouter } from 'expo-router'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 
+import { Appui } from '@/components/ui/Appui'
+import { Degrade } from '@/components/ui/Degrade'
+import { Halo } from '@/components/ui/Halo'
 import { Icone } from '@/components/ui/Icone'
 import { t } from '@/i18n/fr'
 import { nombreEntier } from '@/services/nombres'
@@ -168,7 +171,6 @@ export function EnteteFiche({
 }
 
 function Carriere({ carriere, accord }: { carriere: CarriereVue; accord: 'il' | 'elle' | null }) {
-  const theme = useTheme()
   const titre = titreDe(carriere, accord)
   const suivant = carriere.rangs.find((r) => r.rang === carriere.rang + 1)
   const actuel = carriere.rangs.find((r) => r.rang === carriere.rang)
@@ -177,14 +179,14 @@ function Carriere({ carriere, accord }: { carriere: CarriereVue; accord: 'il' | 
       ? (carriere.reputation - actuel.seuil) / Math.max(1, suivant.seuil - actuel.seuil)
       : 1
   return (
-    <View style={[styles.carriere, { backgroundColor: theme.carteDouce }]}>
+    <View style={styles.carriere}>
+      <Degrade de={couleurs.bleu} a={couleurs.bleuNuit} rayon={rayons.xl} id={`carriere-${carriere.cle}`} />
+      <Halo couleur={couleurs.or} intensite={0.16} style={styles.carriereHalo} />
       <View style={styles.carriereTete}>
-        <Text style={[styles.carriereNom, { color: theme.texteSecondaire }]}>
-          {carriere.nom.toUpperCase()}
-        </Text>
-        {titre ? <Text style={[styles.carriereTitre, { color: theme.texte }]}>{titre}</Text> : null}
+        <Text style={styles.carriereNom}>{carriere.nom.toUpperCase()}</Text>
+        {titre ? <Text style={styles.carriereTitre}>{titre}</Text> : null}
       </View>
-      <View style={[styles.piste, { backgroundColor: theme.bordure }]}>
+      <View style={styles.piste}>
         <View
           style={[
             styles.remplie,
@@ -192,7 +194,7 @@ function Carriere({ carriere, accord }: { carriere: CarriereVue; accord: 'il' | 
           ]}
         />
       </View>
-      <Text style={[styles.carriereSuite, { color: theme.texteSecondaire }]}>
+      <Text style={styles.carriereSuite}>
         {suivant
           ? t('ville.lieu.versRang', {
               reputation: nombreEntier(carriere.reputation),
@@ -210,15 +212,13 @@ function CarteActivite({ activite, onPress }: { activite: ActiviteVue; onPress: 
   const mecanique = activite.mecanique as Mecanique
   const icone = ICONES[mecanique] ?? ICONES.plaider!
   const silencieuse = !estParlee(mecanique)
+  const gagnees = activite.gagnes > 0
+  const encreTrophee = theme.sombre ? couleurs.orangeSurNuit : couleurs.rouge
   return (
-    <Pressable
+    <Appui
       onPress={onPress}
       accessibilityRole="button"
-      style={({ pressed }) => [
-        styles.activite,
-        { backgroundColor: theme.carte, borderColor: theme.bordure },
-        pressed && styles.appuye,
-      ]}
+      style={[styles.activite, { backgroundColor: theme.carte, borderColor: theme.bordure }]}
     >
       <View
         style={[
@@ -238,24 +238,34 @@ function CarteActivite({ activite, onPress }: { activite: ActiviteVue; onPress: 
         <Text style={[styles.activiteDescription, { color: theme.texteSecondaire }]}>
           {activite.description}
         </Text>
-        {silencieuse ? (
-          <Text style={[styles.sansParler, { color: theme.lien }]}>
-            {t('ville.lieu.sansParler')}
-          </Text>
-        ) : null}
+        <View style={styles.meta}>
+          <View style={styles.compte}>
+            <Icone
+              sf="trophy.fill"
+              material="emoji-events"
+              taille={12}
+              couleur={gagnees ? encreTrophee : theme.texteTertiaire}
+            />
+            <Text
+              style={[
+                styles.compteTexte,
+                { color: gagnees ? encreTrophee : theme.texteTertiaire },
+              ]}
+            >
+              {t('ville.lieu.gagnees', { n: activite.gagnes, total: activite.scenarios })}
+            </Text>
+          </View>
+          {silencieuse ? (
+            <Text style={[styles.sansParler, { color: theme.lien }]}>
+              {t('ville.lieu.sansParler')}
+            </Text>
+          ) : null}
+        </View>
       </View>
-      <View style={styles.compte}>
-        <Icone
-          sf="trophy.fill"
-          material="emoji-events"
-          taille={13}
-          couleur={activite.gagnes > 0 ? couleurs.or : theme.texteTertiaire}
-        />
-        <Text style={[styles.compteTexte, { color: theme.texteSecondaire }]}>
-          {t('ville.lieu.gagnees', { n: activite.gagnes, total: activite.scenarios })}
-        </Text>
+      <View style={[styles.fleche, { backgroundColor: theme.carteDouce }]}>
+        <Icone sf="chevron.right" material="chevron-right" taille={13} couleur={theme.lien} />
       </View>
-    </Pressable>
+    </Appui>
   )
 }
 
@@ -273,18 +283,35 @@ export const stylesFiche = StyleSheet.create({
     padding: 14,
   },
   fermeTexte: { ...typographie.corpsFort, flex: 1 },
-  carriere: { borderRadius: rayons.l, padding: 14, gap: 8 },
+  carriere: {
+    borderRadius: rayons.xl,
+    overflow: 'hidden',
+    paddingHorizontal: espaces.m,
+    paddingVertical: 14,
+    gap: 10,
+  },
+  carriereHalo: { top: -70, right: -40, left: '45%', bottom: '20%' },
   carriereTete: {
     flexDirection: 'row',
     alignItems: 'baseline',
     justifyContent: 'space-between',
     gap: 8,
   },
-  carriereNom: { fontFamily: polices.extraBold, fontSize: 11, letterSpacing: 1.1 },
-  carriereTitre: { fontFamily: polices.extraBold, fontSize: 15 },
-  piste: { height: 6, borderRadius: 3, overflow: 'hidden' },
+  carriereNom: {
+    fontFamily: polices.extraBold,
+    fontSize: 11,
+    letterSpacing: 1.2,
+    color: couleurs.encre2,
+  },
+  carriereTitre: { fontFamily: polices.extraBold, fontSize: 17, color: couleurs.blanc },
+  piste: {
+    height: 6,
+    borderRadius: 3,
+    overflow: 'hidden',
+    backgroundColor: couleurs.voile,
+  },
   remplie: { height: 6, borderRadius: 3, backgroundColor: couleurs.or },
-  carriereSuite: { ...typographie.petit },
+  carriereSuite: { ...typographie.petit, color: couleurs.encre3 },
   activites: { gap: espaces.xs },
   activite: {
     flexDirection: 'row',
@@ -292,8 +319,9 @@ export const stylesFiche = StyleSheet.create({
     gap: 12,
     borderRadius: rayons.xl,
     borderWidth: 1,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
+    paddingLeft: 14,
+    paddingRight: 12,
+    paddingVertical: 13,
   },
   appuye: { opacity: 0.85, transform: [{ scale: 0.99 }] },
   activiteIcone: {
@@ -302,13 +330,23 @@ export const stylesFiche = StyleSheet.create({
     borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
+    alignSelf: 'flex-start',
+    marginTop: 2,
   },
-  activiteCorps: { flex: 1, gap: 2 },
+  activiteCorps: { flex: 1, gap: 3 },
   activiteTitre: { ...typographie.titreCarte, fontSize: 16 },
   activiteDescription: { ...typographie.petit, fontSize: 13.5, lineHeight: 19 },
-  sansParler: { fontFamily: polices.bold, fontSize: 12, paddingTop: 2 },
-  compte: { alignItems: 'center', gap: 2, minWidth: 44 },
-  compteTexte: { fontFamily: polices.bold, fontSize: 12, fontVariant: ['tabular-nums'] },
+  meta: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingTop: 3 },
+  compte: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  compteTexte: { fontFamily: polices.extraBold, fontSize: 12, fontVariant: ['tabular-nums'] },
+  sansParler: { fontFamily: polices.bold, fontSize: 12 },
+  fleche: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   rendezVous: {
     borderRadius: rayons.xl,
     backgroundColor: couleurs.bleuNuit,
