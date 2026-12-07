@@ -142,9 +142,9 @@ describe('le duel, écran par état', () => {
     expect(ecran.getByText('Écouter sa réponse')).toBeTruthy()
     expect(ecran.getByText('Tu gagnes.')).toBeTruthy()
     expect(ecran.getByText('Vainqueur')).toBeTruthy()
-    // The head-to-head is read in the header: VS, the name, and the end state as a badge.
-    expect(ecran.getByText('VS')).toBeTruthy()
+    // The subject's card wears the end state; the seats say who faced whom.
     expect(ecran.getByText('Terminé')).toBeTruthy()
+    expect(ecran.getAllByText('Rebecca').length).toBeGreaterThan(0)
     // The two sides are named once, in the legend; never as a column header over the numbers.
     expect(ecran.getByText('Les mesures')).toBeTruthy()
     expect(ecran.getByText('76')).toBeTruthy()

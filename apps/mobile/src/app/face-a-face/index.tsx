@@ -1,18 +1,10 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useRouter } from 'expo-router'
 import { useState } from 'react'
-import {
-  Alert,
-  Image,
-  Pressable,
-  RefreshControl,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native'
+import { Alert, Pressable, RefreshControl, StyleSheet, Text, TextInput, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
+import { PortraitRetor } from '@/components/PortraitRetor'
 import { DefilementVerre } from '@/components/ui/DefilementVerre'
 import { useBarreEtatClaire } from '@/components/BarreEtat'
 import { EcranChargement, EcranErreur } from '@/components/EcransEtat'
@@ -51,9 +43,6 @@ import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
 // Everything on it is real. There is no theme on a thesis in the database, so no theme filter;
 // a debate pays no points, so no points; turns are not capped, so no turn count. A number
 // nobody computes is worse than no number: the person believes it.
-
-/** Rétor's face, cut from his picture in the city's tribunal (the Arena's door shows all of it). */
-const PORTRAIT_RETOR = require('../../../assets/arene/retor-portrait.jpg')
 
 const TONS = ['ferme', 'provocateur', 'academique', 'bienveillant'] as const
 type Ton = (typeof TONS)[number]
@@ -343,7 +332,7 @@ export default function PreparerDebat() {
           <View style={[styles.carteRetor, { borderColor: theme.heroBordure }]}>
             <View style={styles.retorHaut}>
               <View style={styles.anneauRetor}>
-                <Image source={PORTRAIT_RETOR} style={styles.portraitRetor} />
+                <PortraitRetor taille={44} />
               </View>
               <View style={styles.retorNoms}>
                 <Text style={[styles.etiquette, { color: theme.voix }]}>
@@ -578,7 +567,6 @@ const styles = StyleSheet.create({
     borderColor: couleurs.or,
     padding: 2,
   },
-  portraitRetor: { width: '100%', height: '100%', borderRadius: 22 },
   piluleTexte: { fontFamily: polices.bold, fontSize: 13, lineHeight: 17 },
   detail: { fontStyle: 'italic' },
   pied: {

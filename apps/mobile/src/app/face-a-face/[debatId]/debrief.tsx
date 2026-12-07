@@ -11,7 +11,7 @@ import { Avatar } from '@/components/Avatar'
 import { Bulle } from '@/components/Bulle'
 import { Couronne } from '@/components/Couronne'
 import { EcranChargement, EcranErreur } from '@/components/EcransEtat'
-import { MarqueRetor } from '@/components/MarqueRetor'
+import { PortraitRetor } from '@/components/PortraitRetor'
 import { PortraitRebecca } from '@/components/Rebecca'
 import { Bouton } from '@/components/ui/Bouton'
 import { Carte } from '@/components/ui/Carte'
@@ -336,7 +336,7 @@ function FaceAFace({
         </Cote>
         <Text style={[styles.vs, { color: theme.heroTexteSecondaire }]}>{t('duel.vsSigle')}</Text>
         <Cote nom={t('debat.retor')} couronne={verdict.vainqueur === 'retor'}>
-          <MarqueRetor taille={52} />
+          <PortraitRetor taille={52} />
         </Cote>
       </View>
       <View style={[styles.separateur, { backgroundColor: theme.heroBordure }]} />

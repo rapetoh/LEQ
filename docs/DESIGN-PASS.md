@@ -195,6 +195,11 @@ La maquette est le plancher : chaque écran construit doit l'égaler ou faire un
       Construit : la page ouverte depuis Moi et depuis le bilan d'un face-à-face s'ouvrait sur quatre lignes qui présentaient la page, une seule carte, puis du vide ; la page « Avec Rebecca » de l'accueil montrait la même carte sous sa photo sur scène, avec ses annonces.  
       Correction : une seule page Rebecca. `/rebecca` affiche celle de l'accueil : sa photo sur scène, ses ateliers, l'heure avec elle, ses annonces. Le verre montre « Avec Rebecca » en petit une fois le titre passé dessous. La phrase-titre, « Voir mes récompenses » et « Une autre fois » disparaissent (règle 7 de `docs/STRINGS.md` ; le retour suffit pour sortir, Récompenses est dans Moi et sur l'accueil).
 
+- [x] **C6, le duel ; le bilan d'un face-à-face** (au-delà de la maquette, 2026-12-06) `apps/mobile/src/app/duel/[id]/index.tsx`, `app/face-a-face/[debatId]/debrief.tsx`, `components/PortraitRetor.tsx`  
+      Maquette : C6, une tête avec les deux avatars et « VS nom », le sujet en titre, le siège de la personne sur la nuit, l'autre en blanc, « Retour » en bas.  
+      Construit : après la porte et la page de création, toutes deux sur la nuit avec le versus, le duel s'ouvrait sur une page claire qui disait deux fois qui était là (la tête, puis les deux sièges) ; une place libre gardait une ligne vide sous son nom. Le bilan d'un face-à-face et sa préparation montraient Rétor en icône dessinée.  
+      Correction : le sujet ouvre la page sur une carte de nuit (« Le sujet » en or, l'état de fin du duel en pastille) ; la tête disparaît, les deux sièges disent qui est là ; les sièges sont clairs, l'avatar de la personne dans un anneau d'or ; le retour flotte en haut, avec le verre sur sa rangée. Rétor a partout son visage, découpé de son image au tribunal (`assets/arene/retor-portrait.jpg`).
+
 ## Reste à vérifier
 
 Chaque ligne est cochée sur le code et sur le simulateur. La vérification finale est celle de Roch sur son iPhone, écran par écran, contre la maquette : ce qui lui paraît en dessous revient ici en nouvelle ligne.

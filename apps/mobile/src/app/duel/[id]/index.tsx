@@ -3,17 +3,19 @@ import { useQueryClient } from '@tanstack/react-query'
 import * as Clipboard from 'expo-clipboard'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useState } from 'react'
-import { RefreshControl, Share, StyleSheet, Text, View } from 'react-native'
+import { Pressable, RefreshControl, Share, StyleSheet, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { DefilementVerre } from '@/components/ui/DefilementVerre'
-import { Avatar, AvatarsDuel } from '@/components/Avatar'
+import { Avatar } from '@/components/Avatar'
 import { ControleLecture } from '@/components/ControleLecture'
 import { EcranChargement, EcranErreur } from '@/components/EcransEtat'
 import { Bouton } from '@/components/ui/Bouton'
 import { Carte } from '@/components/ui/Carte'
+import { Degrade } from '@/components/ui/Degrade'
+import { Halo } from '@/components/ui/Halo'
 import { Icone } from '@/components/ui/Icone'
-import { Titre } from '@/components/ui/Titre'
+import { RANGEE_RETOUR } from '@/components/ui/VerreStatut'
 import { useLectureDeLEcran } from '@/hooks/useLectureDeLEcran'
 import { useEcranDevant } from '@/hooks/useEcranDevant'
 import { t } from '@/i18n/fr'
@@ -126,121 +128,125 @@ export default function EcranDuel() {
   const badge = badgeDuel(duel)
 
   return (
-    <DefilementVerre
-      refreshControl={
-        <RefreshControl
-          refreshing={actualisation}
-          onRefresh={() => void actualiser()}
-          tintColor={theme.lien}
-        />
-      }
-      style={{ backgroundColor: theme.fond }}
-      contentContainerStyle={[
-        styles.contenu,
-        { paddingTop: insets.top + espaces.xl, paddingBottom: insets.bottom + espaces.xl },
-      ]}
-    >
-      <View style={styles.entete}>
-        <AvatarsDuel
-          moi={{ prenom: profil.data?.prenom ?? null, uri: urlAvatar(profil.data?.avatar_chemin) }}
-          lui={
-            duel.adversaire
-              ? { prenom: duel.adversaire.prenom, uri: urlAvatar(duel.adversaire.avatar) }
-              : null
-          }
-        />
-        <View style={{ flex: 1, gap: 2 }}>
-          <Text style={[styles.surtitre, { color: theme.texte }]} numberOfLines={1}>
-            {duel.adversaire ? (
-              <>
-                <Text style={{ color: couleurs.orange }}>{t('duel.vsSigle')}</Text>
-                {` ${nom}`}
-              </>
-            ) : (
-              t('duel.sansAdversaire')
-            )}
+    <View style={styles.racine}>
+      <DefilementVerre
+        rangee
+        refreshControl={
+          <RefreshControl
+            refreshing={actualisation}
+            onRefresh={() => void actualiser()}
+            tintColor={theme.lien}
+          />
+        }
+        style={{ backgroundColor: theme.fond }}
+        contentContainerStyle={[
+          styles.contenu,
+          {
+            paddingTop: insets.top + RANGEE_RETOUR + espaces.xs,
+            paddingBottom: insets.bottom + espaces.xl,
+          },
+        ]}
+      >
+        {/* The subject on the night of the Arena's door: the two seats under it say who is there. */}
+        <View style={styles.sujet}>
+          <Degrade
+            de={couleurs.bleu}
+            a={couleurs.bleuNuit}
+            rayon={rayons.hero}
+            id={`duel-${duel.id}`}
+          />
+          <Halo couleur={couleurs.orange} intensite={0.16} style={styles.sujetHalo} />
+          <View style={styles.sujetTete}>
+            <Text style={styles.sujetEtiquette}>{t('duel.sujetTitre').toUpperCase()}</Text>
+            {badge ? <Badge badge={badge} /> : null}
+          </View>
+          <Text style={styles.sujetTexte} accessibilityRole="header">
+            {duel.sujet}
           </Text>
-          {badge ? <Badge badge={badge} /> : null}
         </View>
-      </View>
-      <Titre niveau="ecran">{duel.sujet}</Titre>
 
-      <View style={styles.sieges}>
-        <Siege
-          moi
-          nom={t('duel.toi')}
-          prenom={profil.data?.prenom ?? null}
-          avatar={urlAvatar(profil.data?.avatar_chemin)}
-          cote={duel.moi}
-          vainqueur={issue === 'gagne'}
-          ecoute={ecoute}
-          onEcouter={() => void ecouter(duel.moi)}
-        />
-        <Siege
-          nom={duel.adversaire ? nom : t('duel.sansAdversaire')}
-          avatar={urlAvatar(duel.adversaire?.avatar)}
-          prenom={duel.adversaire?.prenom ?? null}
-          vide={!duel.adversaire}
-          cote={duel.lui}
-          vainqueur={issue === 'perdu'}
-          /* Their answer opens when mine is in: the seat carries a closed control, so the rule
+        <View style={styles.sieges}>
+          <Siege
+            moi
+            nom={t('duel.toi')}
+            prenom={profil.data?.prenom ?? null}
+            avatar={urlAvatar(profil.data?.avatar_chemin)}
+            cote={duel.moi}
+            vainqueur={issue === 'gagne'}
+            ecoute={ecoute}
+            onEcouter={() => void ecouter(duel.moi)}
+          />
+          <Siege
+            nom={duel.adversaire ? nom : t('duel.sansAdversaire')}
+            avatar={urlAvatar(duel.adversaire?.avatar)}
+            prenom={duel.adversaire?.prenom ?? null}
+            vide={!duel.adversaire}
+            cote={duel.lui}
+            vainqueur={issue === 'perdu'}
+            /* Their answer opens when mine is in: the seat carries a closed control, so the rule
              is read on the thing itself instead of being explained in a sentence. */
-          verrouille={duel.lui.a_parle && !duel.moi.a_parle}
-          ecoute={ecoute}
-          onEcouter={() => void ecouter(duel.lui)}
-        />
-      </View>
+            verrouille={duel.lui.a_parle && !duel.moi.a_parle}
+            ecoute={ecoute}
+            onEcouter={() => void ecouter(duel.lui)}
+          />
+        </View>
 
-      {message ? (
-        <Text style={[typographie.petit, styles.centre, { color: theme.texteSecondaire }]}>
-          {message}
-        </Text>
-      ) : null}
-
-      {duel.statut === 'ouvert' ? (
-        <Ouvert
-          duel={duel}
-          nom={nom}
-          lien={lien}
-          onPartager={() => void partager()}
-          onCopier={() => void copier()}
-          onParler={() => router.push(`/duel/${duel.id}/prise`)}
-        />
-      ) : duel.statut === 'expire' ? (
-        <Carte teinte="douce" style={styles.bloc}>
-          <Text style={[typographie.titreCarte, { color: theme.texte }]}>
-            {t('duel.expireTitre')}
+        {message ? (
+          <Text style={[typographie.petit, styles.centre, { color: theme.texteSecondaire }]}>
+            {message}
           </Text>
-          <Text style={[typographie.corps, { color: theme.texteSecondaire }]}>
-            {duel.moi.a_parle
-              ? t('duel.expireSansReponse', { nom })
-              : t('duel.expireSansMaReponse')}
-          </Text>
-        </Carte>
-      ) : (
-        <Verdict duel={duel} nom={nom} />
-      )}
+        ) : null}
 
-      {duel.statut !== 'ouvert' && duel.adversaire ? (
-        <Bouton
-          libelle={t('duel.revanche')}
-          chargement={revanche}
-          onPress={() => void relancer()}
-        />
-      ) : null}
+        {duel.statut === 'ouvert' ? (
+          <Ouvert
+            duel={duel}
+            nom={nom}
+            lien={lien}
+            onPartager={() => void partager()}
+            onCopier={() => void copier()}
+            onParler={() => router.push(`/duel/${duel.id}/prise`)}
+          />
+        ) : duel.statut === 'expire' ? (
+          <Carte teinte="douce" style={styles.bloc}>
+            <Text style={[typographie.titreCarte, { color: theme.texte }]}>
+              {t('duel.expireTitre')}
+            </Text>
+            <Text style={[typographie.corps, { color: theme.texteSecondaire }]}>
+              {duel.moi.a_parle
+                ? t('duel.expireSansReponse', { nom })
+                : t('duel.expireSansMaReponse')}
+            </Text>
+          </Carte>
+        ) : (
+          <Verdict duel={duel} nom={nom} />
+        )}
 
-      <View style={styles.actions}>
-        <Bouton libelle={t('commun.retour')} variante="texte" onPress={() => router.back()} />
-      </View>
-    </DefilementVerre>
+        {duel.statut !== 'ouvert' && duel.adversaire ? (
+          <Bouton
+            libelle={t('duel.revanche')}
+            chargement={revanche}
+            onPress={() => void relancer()}
+          />
+        ) : null}
+      </DefilementVerre>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={t('commun.retour')}
+        onPress={() => router.back()}
+        hitSlop={8}
+        style={[styles.retour, { top: insets.top + espaces.xs, backgroundColor: theme.carte }]}
+      >
+        <Icone sf="chevron.left" material="chevron-left" taille={18} couleur={theme.texte} />
+      </Pressable>
+    </View>
   )
 }
 
-/** The end of a duel, worn as a state: a check when it was played out, a slash when nobody came. */
+/** The end of a duel, worn on the subject's night card: a check when it was played out, a slash
+ * when nobody came. */
 function Badge({ badge }: { badge: 'termine' | 'expire' }) {
-  const theme = useTheme()
   const fini = badge === 'termine'
-  const couleur = fini ? theme.succes : theme.texteTertiaire
+  const couleur = fini ? couleurs.vertSurNuit : couleurs.encre3
   return (
     <View style={[styles.badge, { borderColor: couleur }]}>
       <Icone
@@ -282,7 +288,7 @@ function Siege({
   onEcouter: () => void
 }) {
   const theme = useTheme()
-  const sombre = moi
+  const sombre = false
   const encre = sombre ? couleurs.blanc : theme.texte
   const encreDouce = sombre ? couleurs.encre3 : theme.texteSecondaire
   const duree = dureeCourte(cote.duree_s)
@@ -310,15 +316,19 @@ function Siege({
             />
           </View>
         ) : (
-          <Avatar prenom={prenom} uri={avatar} taille={36} />
+          <View style={[styles.anneau, { borderColor: moi ? couleurs.or : 'transparent' }]}>
+            <Avatar prenom={prenom} uri={avatar} taille={36} />
+          </View>
         )}
         <View style={{ flex: 1, gap: 2 }}>
           <Text style={[styles.siegeNom, { color: encre }]} numberOfLines={1}>
             {nom}
           </Text>
-          <Text style={[typographie.petit, { color: encreDouce }]} numberOfLines={1}>
-            {vide ? '' : etat}
-          </Text>
+          {vide ? null : (
+            <Text style={[typographie.petit, { color: encreDouce }]} numberOfLines={1}>
+              {etat}
+            </Text>
+          )}
         </View>
         {vainqueur ? (
           <View style={styles.pilule}>
@@ -559,8 +569,45 @@ function Cote({ valeur, part, couleur }: { valeur: string; part: number; couleur
 
 const styles = StyleSheet.create({
   contenu: { flexGrow: 1, paddingHorizontal: espaces.xl, gap: espaces.m },
-  entete: { flexDirection: 'row', alignItems: 'center', gap: espaces.s },
-  surtitre: { fontFamily: polices.extraBold, fontSize: 17, lineHeight: 22 },
+  racine: { flex: 1 },
+  retour: {
+    position: 'absolute',
+    left: espaces.xl,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  sujet: {
+    borderRadius: rayons.hero,
+    overflow: 'hidden',
+    padding: espaces.l,
+    paddingTop: espaces.m,
+    gap: espaces.xs,
+  },
+  sujetHalo: { top: -80, right: -60, left: '40%', bottom: '30%' },
+  sujetTete: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: espaces.s,
+    minHeight: 24,
+  },
+  sujetEtiquette: {
+    fontFamily: polices.extraBold,
+    fontSize: 11,
+    letterSpacing: 1.2,
+    color: couleurs.or,
+  },
+  sujetTexte: {
+    fontFamily: polices.extraBold,
+    fontSize: 26,
+    lineHeight: 32,
+    letterSpacing: -0.5,
+    color: couleurs.blanc,
+  },
+  anneau: { borderWidth: 2, borderRadius: 22, padding: 2 },
   badge: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -580,7 +627,6 @@ const styles = StyleSheet.create({
   },
   bloc: { gap: espaces.s },
   centre: { textAlign: 'center' },
-  actions: { marginTop: 'auto', paddingTop: espaces.l },
   sieges: { gap: espaces.s },
   siege: {
     padding: espaces.m,

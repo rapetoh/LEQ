@@ -2718,6 +2718,11 @@ dans `docs/DESIGN-PASS.md` (« A1, A1b, A2, A3, A4 et B4, A6 », 2026-12-06).
   (`assets/arene/retor-portrait.jpg`), dans un anneau d'or, au lieu d'une icône ; les quatre tons
   sont deux rangées de deux cases égales (« Bienveillant » restait seul sur une ligne), les deux
   voix côte à côte. Vérifié sur le simulateur. Part dans le build 71.
+- **Le duel** : le sujet sur une carte de nuit en tête, plus de tête qui répétait les sièges, les
+  sièges clairs avec l'anneau d'or de la personne, le retour en haut. **Le bilan d'un face-à-face** :
+  le visage de Rétor dans le versus (« C6, le duel ; le bilan d'un face-à-face », 2026-12-06).
+  Vérifiés sur le simulateur avec le compte de test (`supabase/tests/compte-ecrans.mjs`) : un débat
+  gagné rouvert du journal, un duel créé depuis « Défier un ami ». Part dans le build 71.
 - **Progrès, ce mois-ci** : « 6 scènes jouées » comptait chaque partie, rejouées comprises, à côté
   de « 1 scène gagnée » qui compte les scènes distinctes ; sous trois « Gagné » de la même scène dans
   le journal, la ligne se contredisait. Le premier chiffre dit « parties jouées » (`progres.mois.scenes`,
