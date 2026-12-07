@@ -178,9 +178,14 @@ export function Layout() {
             >
               <Icone nom="menu" taille={20} />
             </button>
+            {/* The path, for a page inside a group: on the home, it would only repeat the title. */}
             <p className={styles.fil}>
-              {page?.groupe ? <span className={styles.filGroupe}>{page.groupe}</span> : null}
-              {page ? <span className={styles.filPage}>{page.libelle}</span> : null}
+              {page?.groupe ? (
+                <>
+                  <span className={styles.filGroupe}>{page.groupe}</span>
+                  <span className={styles.filPage}>{page.libelle}</span>
+                </>
+              ) : null}
             </p>
             <button type="button" className={styles.recherche} onClick={() => setPalette(true)}>
               <Icone nom="chercher" taille={16} />

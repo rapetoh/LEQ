@@ -13,10 +13,11 @@
   max-width: 72ch;
 }
 
-/* Queues: the number first, because that is what decides whether to open the page. */
+/* Queues: the number first, because that is what decides whether to open the page. The tiles
+   share the row between them, as the four numbers of the week do. */
 .filesAttente {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   gap: 12px;
 }
 

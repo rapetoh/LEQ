@@ -2736,6 +2736,10 @@ dans `docs/DESIGN-PASS.md` (« A1, A1b, A2, A3, A4 et B4, A6 », 2026-12-06).
   (`lire_duel_par_jeton()` rend `inviteur_avatar`) ; `arene.sql` 207 sur 207 sur PGlite. Vérifiée
   dans Safari sur le simulateur avec une vraie photo, et chaque état rendu dans Chrome avec des
   réponses simulées (« L'invitation à un duel, `/duel/:jeton` sur le web »). Mise en ligne avec `fly deploy`.
+- **L'espace de Rebecca** (2026-12-07) : les listes déroulantes dessinées comme les champs, les
+  boutons désactivés neutres, l'accueil sans fil qui répète le titre et avec des tuiles qui
+  remplissent leur ligne (« L'espace de Rebecca : les listes, les boutons, l'accueil »). Vérifié
+  connecté au compte admin, page par page, dans Chrome. Mis en ligne avec `fly deploy`.
 - **Progrès, ce mois-ci** : « 6 scènes jouées » comptait chaque partie, rejouées comprises, à côté
   de « 1 scène gagnée » qui compte les scènes distinctes ; sous trois « Gagné » de la même scène dans
   le journal, la ligne se contredisait. Le premier chiffre dit « parties jouées » (`progres.mois.scenes`,
