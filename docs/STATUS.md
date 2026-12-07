@@ -2762,6 +2762,9 @@ ligne, y compris les listes que l'outil d'écrans ne montre pas) et le texte ven
   semaines ». **Build 70**, archivé depuis `/Users/roch/Desktop/LEQ-build70` à 831f2db et envoyé
   sur App Store Connect le 2026-12-06 (« Upload succeeded », numéro 70) : le premier build avec les
   écrans de la refonte et ce texte.
+- **Pour le build 71** : sous « Défier un ami » (et sur la carte du duel dans l'Arène), « Vous avez
+  48 h pour répondre. » devient « Le duel dure 48 h. » : le « vous » des deux joueurs se lisait
+  comme un vouvoiement dans une app qui tutoie partout.
 
 ## La grille dictée garde les axes de sa version (2026-12-06)
 

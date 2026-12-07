@@ -812,7 +812,7 @@ export const fr = {
     defierAdresse: 'Défier le {{adresse}}',
     sujetTitre: 'Le sujet',
     sujetExemple: "Faut-il toujours dire ce qu'on pense ?",
-    sujetAide: 'Vous avez 48\u00a0h pour répondre.',
+    sujetAide: 'Le duel dure 48\u00a0h.',
     creer: 'Créer le duel',
     erreurCreation: "Le duel n'a pas pu être créé. Réessaie dans un instant.",
     // C6 · Le duel.
