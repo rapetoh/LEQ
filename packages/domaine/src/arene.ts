@@ -130,6 +130,8 @@ export const DuelParJetonSchema = z.discriminatedUnion('raison', [
     c_est_mon_duel: z.boolean().default(false),
     /** Who sent it, so the page says « Roch te défie » rather than « tu as été défié·e ». */
     inviteur_prenom: z.string().nullable().default(null),
+    /** Their picture's path in the public `avatars` bucket: the page opens on their face. */
+    inviteur_avatar: z.string().nullable().default(null),
   }),
 ])
 export type DuelParJeton = z.output<typeof DuelParJetonSchema>

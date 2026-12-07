@@ -552,6 +552,8 @@ select isnt((select l ->> 'jeton' from jsonb_array_elements(public.mes_duels()) 
 reset role; select tests_leq.deconnecter();
 select is((public.lire_duel_par_jeton((select jeton from duel_lu))) ->> 'inviteur_prenom', 'Alice',
   'the invitation names the person who sent it');
+select is((public.lire_duel_par_jeton((select jeton from duel_lu))) ->> 'inviteur_avatar', (select a from ctx)::text || '/1.jpg',
+  'and shows their picture');
 select tests_leq.connecter((select b from ctx), false, 'utilisateur');
 select lives_ok($$ select public.rejoindre_duel((select jeton from duel_lu)) $$, 'B joins');
 select is((select l ->> 'role' from jsonb_array_elements(public.mes_duels()) l where (l ->> 'id')::uuid = (select id from duel_lu)),

@@ -2728,6 +2728,14 @@ dans `docs/DESIGN-PASS.md` (« A1, A1b, A2, A3, A4 et B4, A6 », 2026-12-06).
   est un lien, « Revenir » n'apparaît que si l'on vient d'une autre page du site (« Les pages
   publiques », 2026-12-06). Vérifiées dans Safari sur le simulateur : l'invitation d'un duel, le lien
   vers la confidentialité et le retour. Mises en ligne avec `fly deploy`.
+- **L'invitation à un duel** (`apps/web`, 2026-12-07) : la page s'ouvre sur le versus de l'app (la
+  photo ou l'initiale de la personne qui défie contre la place en pointillé d'or de qui lit), le sujet
+  sur la carte de nuit avec la durée et le délai ; l'attente et le verdict reprennent le versus, l'or
+  et un trophée au vainqueur. Le chronomètre de l'enregistrement était caché sous le disque de
+  l'anneau, en production aussi : corrigé. Migration `20261207100000_invitation_avec_photo` en ligne
+  (`lire_duel_par_jeton()` rend `inviteur_avatar`) ; `arene.sql` 207 sur 207 sur PGlite. Vérifiée
+  dans Safari sur le simulateur avec une vraie photo, et chaque état rendu dans Chrome avec des
+  réponses simulées (« L'invitation à un duel, `/duel/:jeton` sur le web »). Mise en ligne avec `fly deploy`.
 - **Progrès, ce mois-ci** : « 6 scènes jouées » comptait chaque partie, rejouées comprises, à côté
   de « 1 scène gagnée » qui compte les scènes distinctes ; sous trois « Gagné » de la même scène dans
   le journal, la ligne se contredisait. Le premier chiffre dit « parties jouées » (`progres.mois.scenes`,

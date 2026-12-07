@@ -128,6 +128,24 @@ describe('the duel invitation page', () => {
     expect(document.querySelector('audio')).toBeNull()
   })
 
+  it("opens on the inviter's face against the reader's empty seat", async () => {
+    vi.stubEnv('VITE_SUPABASE_URL', 'https://projet.test')
+    lireInvitation.mockResolvedValue({
+      ...INVITATION,
+      inviteur_prenom: 'Camille',
+      inviteur_avatar: 'u1/1.jpg',
+    })
+    afficher()
+
+    expect(await screen.findByRole('heading', { name: fr.duel.titreDe('Camille') })).toBeVisible()
+    expect(screen.getByRole('img', { name: fr.duel.toi })).toBeInTheDocument()
+    const photo = document.querySelector('.avatar img')
+    expect(photo?.getAttribute('src') ?? '').toMatch(
+      /\/storage\/v1\/object\/public\/avatars\/u1\/1\.jpg$/,
+    )
+    vi.unstubAllEnvs()
+  })
+
   it('shows the subject, the ceiling and the deadline', async () => {
     lireInvitation.mockResolvedValue(INVITATION)
     afficher()

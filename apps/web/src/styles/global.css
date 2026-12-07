@@ -78,7 +78,23 @@ body {
   width: 100%;
   max-width: 440px;
   margin: 0 auto;
-  padding: 32px 24px calc(32px + env(safe-area-inset-bottom));
+  padding: 24px 24px calc(32px + env(safe-area-inset-bottom));
+  position: relative;
+  isolation: isolate;
+}
+
+/* The orange glow behind the top of the page, as on the app's duel pages. It fades out before
+   the page's top edge, so Safari's own bar above it never meets a cut. */
+.ecran::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 340px;
+  background: radial-gradient(closest-side, rgba(255, 94, 1, 0.16), transparent);
+  pointer-events: none;
+  z-index: -1;
 }
 
 .ecran-centre {
@@ -152,44 +168,213 @@ a {
   text-align: center;
 }
 
-/* Bulle greets, then steps aside: she sits with the overline, not above the whole page. */
-.entete-bulle {
+/* The invitation opens on the duel itself: the brand, the two seats, who is asking. */
+.entete-duel {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
 }
 
-/* Cards on bleu nuit, as in the mockup. */
+.entete-duel .versus {
+  margin: 20px 0 8px;
+}
+
+.entete-duel h1 {
+  font-size: 30px;
+  line-height: 36px;
+  letter-spacing: -0.6px;
+  text-wrap: balance;
+}
+
+.entete-duel .corps {
+  max-width: 300px;
+  text-wrap: balance;
+}
+
+/* The two seats, as in the app: 80 px rings, « VS » glowing orange between them. */
+.versus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.siege {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 255, 255, 0.35);
+  padding: 4px;
+  color: var(--encre-3);
+  transition:
+    border-color 200ms ease,
+    opacity 200ms ease;
+}
+
+.siege-or {
+  border-color: var(--or);
+  color: var(--or);
+}
+
+.trophee {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--or);
+  color: var(--bleu-nuit);
+  border: 3px solid var(--bleu-nuit);
+}
+
+.siege-place {
+  border-style: dashed;
+  background: rgba(255, 189, 89, 0.08);
+}
+
+.siege-eteint {
+  opacity: 0.55;
+}
+
+.avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--or), var(--orange));
+}
+
+.avatar-lettre {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--blanc);
+}
+
+.avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vs {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 18px rgba(255, 94, 1, 0.6);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+/* The subject on the night card of the app's duel: blue into night, an orange glow in the
+   corner, « Le sujet » in gold, the subject large. */
+.carte-sujet {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px 20px;
+  border-radius: 24px;
+  background: linear-gradient(150deg, var(--bleu) 0%, var(--bleu-nuit) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.carte-sujet::before {
+  content: '';
+  position: absolute;
+  top: -80px;
+  right: -60px;
+  width: 60%;
+  height: 70%;
+  background: radial-gradient(closest-side, rgba(255, 94, 1, 0.22), transparent);
+  pointer-events: none;
+}
+
+.carte-sujet > * {
+  position: relative;
+}
+
+.carte-sujet-etiquette {
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--or);
+}
+
+.carte-sujet-texte {
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  text-wrap: pretty;
+}
+
+.carte-sujet-compacte {
+  width: 100%;
+  text-align: left;
+}
+
+.carte-sujet-compacte .carte-sujet-texte {
+  font-size: 20px;
+  line-height: 26px;
+  letter-spacing: -0.3px;
+}
+
+.carte-sujet-regles {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 14px 0 0;
+  list-style: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--encre-3);
+}
+
+.carte-sujet-regles li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.carte-sujet-regles svg {
+  flex-shrink: 0;
+  color: var(--encre-2);
+}
+
+.carte-sujet-delai,
+.carte-sujet-delai svg {
+  color: var(--or);
+}
+
+/* Cards on bleu nuit, for the two takes of a closed duel. */
 .carte {
   padding: 20px;
   border-radius: var(--rayon-l);
   background: var(--bleu-nuit-carte);
   border: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.carte-sujet {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  border-left: 4px solid var(--or);
-}
-
-.carte-sujet .texte {
-  font-size: 20px;
-  line-height: 28px;
-  font-weight: 700;
-  letter-spacing: -0.2px;
-}
-
-.etiquette-delai {
-  align-self: flex-start;
-  padding: 6px 12px;
-  border-radius: var(--pilule);
-  background: rgba(255, 189, 89, 0.16);
-  color: var(--or);
-  font-size: 13px;
-  font-weight: 700;
 }
 
 /* Buttons: verbs, full width, thumb sized. */
@@ -304,8 +489,10 @@ a {
   background: var(--bleu-nuit);
 }
 
+/* Above the ring's inner disc, which is drawn after it. */
 .anneau-contenu {
   position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -407,20 +594,11 @@ a {
   color: var(--encre-3);
 }
 
-.verdict {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  padding: 24px 20px;
-  border-radius: var(--rayon-l);
-  background: var(--bleu-nuit-carte);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-}
-
 .verdict h1 {
-  font-size: 26px;
-  line-height: 32px;
+  font-size: 34px;
+  line-height: 40px;
+  letter-spacing: -0.8px;
+  text-wrap: balance;
 }
 
 .verdict-gagne {
@@ -515,25 +693,31 @@ a {
 
 .champ-libelle {
   font-weight: 700;
-  font-size: 15px;
-  color: #ffffff;
+  font-size: 14px;
+  color: var(--encre-3);
 }
 
 .champ-saisie {
   width: 100%;
   box-sizing: border-box;
-  padding: 12px 14px;
+  min-height: 52px;
+  padding: 12px 16px;
   border-radius: var(--rayon-m);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--blanc);
   font: inherit;
-  font-size: 16px;
+  font-size: 17px;
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease;
 }
 
+.champ-saisie:focus,
 .champ-saisie:focus-visible {
-  outline: 2px solid var(--or);
-  outline-offset: 2px;
+  outline: none;
+  border-color: var(--or);
+  box-shadow: 0 0 0 4px rgba(255, 189, 89, 0.16);
 }
 
 .erreur {

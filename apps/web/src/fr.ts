@@ -22,6 +22,8 @@ export const fr = {
     titreDe: (prenom: string) => `${prenom} te défie.`,
     intro: 'Tu découvriras sa réponse après avoir envoyé la tienne.',
     sujetTitre: 'Le sujet',
+    vs: 'VS',
+    toi: 'Toi',
     delai: (heures: string) => `Il te reste ${heures} pour répondre.`,
     delaiCourt: "Il te reste moins d'une heure pour répondre.",
     plafond: (duree: string) => `${duree} au maximum`,

@@ -5,6 +5,7 @@ import { AnneauMinuteur } from '../composants/AnneauMinuteur'
 import { Bouton } from '../composants/Bouton'
 import { Bulle } from '../composants/Bulle'
 import { Sigle } from '../composants/Sigle'
+import { Versus, type Personne } from '../composants/Versus'
 import { fr } from '../fr'
 import { resteAvant } from '../services/delai'
 import { formaterDuree } from '../services/duree'
@@ -42,7 +43,7 @@ type Invitation = {
   sujet: string
   dureeMaxS: number
   echeance: string
-  inviteurPrenom: string | null
+  inviteur: Personne
 }
 
 type Etat =
@@ -64,7 +65,7 @@ type Etat =
       /** Kept so a failure can hand the take back instead of losing it. */
       reprise: { invitation: Invitation; duelId: string; prise: PriseEnregistree } | null
     }
-  | { phase: 'attente'; duelId: string }
+  | { phase: 'attente'; duelId: string; inviteur: Personne }
   /** `duel` carries the two takes to hear and who was on the other side; null when unreadable. */
   | { phase: 'verdict'; issue: IssueDuel; duel: DuelVue | null }
   | { phase: 'message'; titre: string; detail: string }
@@ -154,7 +155,7 @@ export function Duel() {
           const duel = await lireMonDuel(reponse.id).catch(() => null)
           if (!vivant) return
           if (duel?.moi.a_parle) {
-            setEtat({ phase: 'attente', duelId: reponse.id })
+            setEtat({ phase: 'attente', duelId: reponse.id, inviteur: inviteurDe(reponse) })
             return
           }
         }
@@ -165,7 +166,7 @@ export function Duel() {
             sujet: reponse.sujet,
             dureeMaxS: reponse.duree_max_s,
             echeance: reponse.echeance,
-            inviteurPrenom: reponse.inviteur_prenom ?? null,
+            inviteur: inviteurDe(reponse),
           },
         })
       } catch (erreur) {
@@ -290,7 +291,7 @@ export function Duel() {
         return
       }
       await publier(tentativeId)
-      setEtat({ phase: 'attente', duelId })
+      setEtat({ phase: 'attente', duelId, inviteur: invitation.inviteur })
     } catch (erreur) {
       // The take is still in hand: hand it back with the reason, rather than a dead end.
       const { titre } = messageRefus(erreur)
@@ -342,27 +343,31 @@ export function Duel() {
 
       {etat.phase === 'invitation' ? (
         <>
-          <div className="entete-bulle">
-            <Sigle hauteur={24} />
-            <Bulle taille={96} visage="parle" />
-            <p className="surtitre">{fr.duel.surtitre}</p>
+          <div className="entete-duel">
+            <Sigle hauteur={22} />
+            <Versus autre={etat.invitation.inviteur} moi="place" />
+            <h1>
+              {etat.invitation.inviteur.prenom
+                ? fr.duel.titreDe(etat.invitation.inviteur.prenom)
+                : fr.duel.titre}
+            </h1>
+            <p className="corps">{fr.duel.intro}</p>
           </div>
-          <h1>
-            {etat.invitation.inviteurPrenom
-              ? fr.duel.titreDe(etat.invitation.inviteurPrenom)
-              : fr.duel.titre}
-          </h1>
-          <p className="corps">{fr.duel.intro}</p>
 
-          <section className="carte carte-sujet">
-            <p className="surtitre">{fr.duel.sujetTitre}</p>
-            <p className="texte">{etat.invitation.sujet}</p>
-            <p className="petit">{fr.duel.plafond(formaterDuree(etat.invitation.dureeMaxS))}</p>
-          </section>
+          <CarteSujet sujet={etat.invitation.sujet}>
+            <ul className="carte-sujet-regles">
+              <li>
+                <IconeChrono />
+                {fr.duel.plafond(formaterDuree(etat.invitation.dureeMaxS))}
+              </li>
+              <li className="carte-sujet-delai">
+                <IconeSablier />
+                {texteDelai(etat.invitation.echeance)}
+              </li>
+            </ul>
+          </CarteSujet>
 
-          <p className="etiquette-delai">{texteDelai(etat.invitation.echeance)}</p>
-
-          <section className="carte identite">
+          <section className="identite">
             <label className="champ">
               <span className="champ-libelle">{fr.duel.prenomChamp}</span>
               <input
@@ -401,8 +406,7 @@ export function Duel() {
 
       {etat.phase === 'enregistrement' ? (
         <>
-          <p className="surtitre">{fr.duel.sujetTitre}</p>
-          <h2>{etat.invitation.sujet}</h2>
+          <CarteSujet sujet={etat.invitation.sujet} compacte />
           <div className="enregistreur">
             <Bulle taille={96} visage="attend" calme />
             <AnneauMinuteur secondes={secondes} secondesMax={etat.invitation.dureeMaxS} enCours />
@@ -422,8 +426,7 @@ export function Duel() {
 
       {etat.phase === 'prete' ? (
         <>
-          <p className="surtitre">{fr.duel.sujetTitre}</p>
-          <h2>{etat.invitation.sujet}</h2>
+          <CarteSujet sujet={etat.invitation.sujet} compacte />
           <div className="enregistreur">
             <Bulle taille={96} visage="sourit" calme />
             <AnneauMinuteur
@@ -461,7 +464,7 @@ export function Duel() {
 
       {etat.phase === 'attente' ? (
         <Centre>
-          <Bulle taille={96} visage="sourit" calme />
+          <Versus autre={etat.inviteur} moi="parle" />
           <h1>{fr.duel.attenteTitre}</h1>
           <p className="corps">{fr.duel.attenteDetail}</p>
           <PiedApplication />
@@ -470,7 +473,20 @@ export function Duel() {
 
       {etat.phase === 'verdict' ? (
         <Centre>
-          <Bulle taille={96} visage={etat.issue.verdict === 'invite' ? 'parle' : 'sourit'} calme />
+          <Versus
+            autre={{
+              prenom: etat.duel?.adversaire?.prenom ?? null,
+              avatar: etat.duel?.adversaire?.avatar ?? null,
+            }}
+            moi={etat.duel?.moi.a_parle === false ? 'place' : 'parle'}
+            gagnant={
+              etat.issue.verdict === 'inviteur'
+                ? 'autre'
+                : etat.issue.verdict === 'invite'
+                  ? 'moi'
+                  : null
+            }
+          />
           <p className="surtitre">{fr.duel.verdictTitre}</p>
           <div className="verdict">
             <h1 className={etat.issue.verdict === 'invite' ? 'verdict-gagne' : undefined}>
@@ -502,6 +518,62 @@ export function Duel() {
         </Centre>
       ) : null}
     </main>
+  )
+}
+
+/** Who sent the link, as the invitation read names them. */
+function inviteurDe(reponse: { inviteur_prenom: string | null; inviteur_avatar: string | null }) {
+  return { prenom: reponse.inviteur_prenom, avatar: reponse.inviteur_avatar }
+}
+
+/**
+ * The subject on the night card of the app's duel: « Le sujet » in gold, the subject large. On
+ * the invitation it carries the two limits under a hairline; while recording it stays compact.
+ */
+function CarteSujet({
+  sujet,
+  compacte = false,
+  children,
+}: {
+  sujet: string
+  compacte?: boolean
+  children?: ReactNode
+}) {
+  return (
+    <section className={compacte ? 'carte-sujet carte-sujet-compacte' : 'carte-sujet'}>
+      <p className="carte-sujet-etiquette">{fr.duel.sujetTitre}</p>
+      <p className="carte-sujet-texte">{sujet}</p>
+      {children}
+    </section>
+  )
+}
+
+function IconeChrono() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" strokeWidth="2" />
+      <path
+        d="M12 9v4l2.5 2M10 2h4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
+function IconeSablier() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+    </svg>
   )
 }
 
