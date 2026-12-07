@@ -9,8 +9,11 @@
 // a criterion before it is shown, so what she reads is a grid the database will take.
 import {
   CleCritereSchema,
+  composerNote,
   evaluerRegle,
+  POIDS_PAR_DEFAUT,
   RegleCritereV1Schema,
+  type PoidsNote,
   type RegleCritereV1,
 } from '@leq/domaine'
 import {
@@ -153,6 +156,8 @@ export interface ContexteGrille {
   sujets?: readonly string[]
   motsBequilles: readonly string[]
   reperes: Partial<Record<MesureGrille, RepereMesure>>
+  /** The balance of the note in configuration; the default when absent. */
+  poids?: PoidsNote
 }
 
 /** A criterion as the draft proposes it: what the editor saves, and why, for Rebecca. */
@@ -295,15 +300,30 @@ export function notesParAxe(
 /** The note each profile would get with these criteria. */
 export function calibrer(
   criteres: readonly Pick<CriterePropose, 'cle' | 'source' | 'regle'>[],
+  poids: PoidsNote = POIDS_PAR_DEFAUT,
 ): Calibrage {
-  const max = criteres.reduce((somme, c) => somme + c.regle.score_max, 0)
+  // Composed the way the worker composes a real take's note: each half normalised, then
+  // weighted, out of noteMax. A sum of the axes would show Rebecca « sur 40 » for a grid the app
+  // scores out of 30.
+  const part = (axes: ReturnType<typeof notesParAxe>) => {
+    const max = axes.reduce((somme, axe) => somme + axe.max, 0)
+    return max > 0 ? axes.reduce((somme, axe) => somme + axe.note, 0) / max : null
+  }
   const notes = Object.fromEntries(
-    (Object.keys(PROFILS) as Profil[]).map((profil) => [
-      profil,
-      arrondi(notesParAxe(criteres, profil).reduce((somme, axe) => somme + axe.note, 0)),
-    ]),
+    (Object.keys(PROFILS) as Profil[]).map((profil) => {
+      const axes = notesParAxe(criteres, profil)
+      const source = new Map(criteres.map((c) => [c.cle, c.source]))
+      const note = composerNote({
+        mesure: part(axes.filter((axe) => source.get(axe.cle) !== 'jugement')),
+        jugement: part(axes.filter((axe) => source.get(axe.cle) === 'jugement')),
+        poidsMesure: poids.mesure,
+        poidsJugement: poids.jugement,
+        noteMax: poids.noteMax,
+      })
+      return [profil, arrondi(note ?? 0)]
+    }),
   ) as Record<Profil, number>
-  return { ...notes, max }
+  return { ...notes, max: criteres.length > 0 ? poids.noteMax : 0 }
 }
 
 const NOMS_PROFILS: Record<Profil, string> = {
@@ -358,6 +378,8 @@ export function consignesGrille(contexte: ContexteGrille): string {
   }).join('\n')
 
   const ville = contexte.ville === true
+  const poids = contexte.poids ?? POIDS_PAR_DEFAUT
+  const pourcent = (part: number) => Math.round((100 * part) / (poids.mesure + poids.jugement))
   const parcours = contexte.defis
     .map((d) => `- ${d.acte} · « ${d.titre} » : ${d.competence}`)
     .join('\n')
@@ -380,10 +402,10 @@ export function consignesGrille(contexte: ContexteGrille): string {
   // to the « six axes » line when he dictated a second criterion).
   const corrige = contexte.actuelle !== null && contexte.actuelle.length > 0
   const actuelle = corrige
-    ? `La version qu'elle corrige, sa grille à elle :\n${JSON.stringify(contexte.actuelle, null, 1)}\nReprends-la entière : chaque axe garde sa clé, son nom, sa définition, ses exemples et ses bandes, sauf ce qu'elle demande maintenant de changer. Un axe qu'elle ajoute s'ajoute aux autres. Un axe ne disparaît que si elle demande de le retirer, même quand sa version s'écarte de ce qui était décidé en septembre (le nombre d'axes, le total, la répartition).`
+    ? `La version qu'elle corrige, sa grille à elle :\n${JSON.stringify(contexte.actuelle, null, 1)}\nReprends-la entière : chaque axe garde sa clé, son nom, sa définition, ses exemples et ses bandes, sauf ce qu'elle demande maintenant de changer. Un axe qu'elle ajoute s'ajoute aux autres. Un axe ne disparaît que si elle demande de le retirer, même quand sa version s'écarte de ce qui était décidé en septembre (le nombre d'axes, leurs points, la répartition).`
     : "Il n'existe encore aucune grille : tu proposes la première."
   const septembre = corrige
-    ? "Le point de départ décidé avec Rebecca en septembre 2026. Sa version, plus bas, passe avant lui partout où elle s'en écarte ; les seuils de note s'entendent alors en proportion de son total :"
+    ? "Le point de départ décidé avec Rebecca en septembre 2026. Sa version, plus bas, passe avant lui partout où elle s'en écarte :"
     : 'Ce qui est déjà décidé avec Rebecca, en septembre 2026 :'
   const gardeQuoi = corrige ? 'garde ce que dit sa version' : 'garde ce qui est décidé'
 
@@ -392,7 +414,7 @@ export function consignesGrille(contexte: ContexteGrille): string {
 ${ceQuiEstNote}
 
 Comment la note est calculée :
-- La note totale est la somme des axes.
+- La note est sur ${poids.noteMax}, quel que soit le nombre d'axes. Les axes mesurés en font ${pourcent(poids.mesure)} %, les axes jugés ${pourcent(poids.jugement)} %, quel que soit leur nombre ; dans chaque groupe, un axe pèse selon son score_max.
 - Un axe « mesure » est calculé à partir de chiffres mesurés sur l'enregistrement. Il contient un à trois éléments. Chaque élément lit une mesure, trouve la bande qui contient la valeur (min inclus, max exclu, null pour une borne ouverte) et prend le score de cette bande. L'axe vaut : score_max × somme(poids × score de la bande) / somme(poids × meilleur score de bande de l'élément).
 - Un axe « jugement » ne se mesure pas. Un modèle le note en lisant la transcription, en plaçant la prise entre deux exemples de référence : exemple_cinq vaut le maximum de l'axe, exemple_deux vaut 2 sur 5. Ces deux exemples sont ce qui tient la note stable d'une semaine à l'autre.
 
@@ -515,7 +537,10 @@ const texte = (valeur: unknown): string =>
  * the model can act on. An empty list of problems means the grid can be saved and published as
  * it stands.
  */
-export function verifierGrille(brut: GrilleBrute): {
+export function verifierGrille(
+  brut: GrilleBrute,
+  poids: PoidsNote = POIDS_PAR_DEFAUT,
+): {
   proposition: PropositionGrille
   problemes: string[]
 } {
@@ -615,7 +640,7 @@ export function verifierGrille(brut: GrilleBrute): {
     .filter((q) => q !== '' && !contientFormuleInterdite(q))
     .slice(0, 3)
   // The order the grid puts people in is only worth checking once every axis holds.
-  const calibrage = calibrer(criteres)
+  const calibrage = calibrer(criteres, poids)
   if (problemes.length === 0) problemes.push(...problemesCalibrage(calibrage, criteres))
   return { proposition: { criteres, questions, calibrage }, problemes }
 }
@@ -727,7 +752,7 @@ export async function proposerGrille(
       corrections += 1
       continue
     }
-    const verifie = verifierGrille(lu)
+    const verifie = verifierGrille(lu, contexte.poids)
     if (verifie.problemes.length === 0) {
       // An axis of her version that vanished is sent back once, without using up a correction:
       // the second answer stands, since she may have asked for it to go.

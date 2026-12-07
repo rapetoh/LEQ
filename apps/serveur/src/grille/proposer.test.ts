@@ -157,6 +157,32 @@ describe('calibrer', () => {
     expect(problemesCalibrage(c)).toEqual([])
   })
 
+  it('gives the total the app gives, whatever the number of axes', () => {
+    const brut = grilleSaine()
+    brut.criteres!.push(axeJuge('usage_je'), axeJuge('exemples'))
+    const { proposition } = verifierGrille(brut)
+    const c = calibrer(proposition.criteres)
+    expect(c.max).toBe(30)
+    expect(c.entraine).toBeLessThanOrEqual(30)
+    expect(calibrer(proposition.criteres, { mesure: 0.65, jugement: 0.35, noteMax: 20 }).max).toBe(
+      20,
+    )
+  })
+
+  it('tells the model the note is out of the setting, halves weighted', () => {
+    const consigne = consignesGrille({
+      consignes: '',
+      actuelle: null,
+      defis: [],
+      motsBequilles: ['euh'],
+      reperes: {},
+      poids: { mesure: 0.65, jugement: 0.35, noteMax: 30 },
+    })
+    expect(consigne).toContain("La note est sur 30, quel que soit le nombre d'axes")
+    expect(consigne).toContain('Les axes mesurés en font 65 %, les axes jugés 35 %')
+    expect(consigne).not.toContain('somme des axes')
+  })
+
   it('says so when a grid lets a beginner through', () => {
     const tout = [
       { min: null, max: 1000, score: 5 },

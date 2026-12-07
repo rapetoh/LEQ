@@ -414,6 +414,19 @@ describe('la note à deux mains', () => {
     expect(Object.keys(evaluation.sous_notes)).toEqual(['debit', 'bequilles'])
     expect(evaluation.note_jugement).toBeNull()
     expect(evaluation.note_totale).toBe(30)
+    // Out of 30, never out of the ten points left in sous_notes: « 30 sur 10 » otherwise.
+    expect(evaluation.note_max).toBe(30)
+  })
+
+  it('écrit le maximum de la note avec elle, et aucun sans grille', () => {
+    const noter = (regle: { score_max: number }) => ({ score: 0, max: regle.score_max })
+    const avec = construireEvaluation(ID, grilleMixte, MESURES, noter, null, {
+      mesure: 0.65,
+      jugement: 0.35,
+      noteMax: 20,
+    })
+    expect(avec.note_max).toBe(20)
+    expect(construireEvaluation(ID, null, MESURES, noter).note_max).toBeNull()
   })
 
   // Someone who says « euh » two hundred times is told, even when no criterion mentions it.

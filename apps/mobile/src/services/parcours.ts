@@ -84,7 +84,11 @@ const DefiCarteSchema = DefiSchema.pick({
 })
 const LigneEtapeSchema = EtapeSchema.extend({ defis: DefiCarteSchema })
 
-type Evaluation = { note_totale: number | string | null; sous_notes?: unknown }
+type Evaluation = {
+  note_totale: number | string | null
+  note_max?: number | string | null
+  sous_notes?: unknown
+}
 type Analyse = {
   mesures: { debit?: { mots_par_minute?: number | null }; mots_bequilles?: { total?: number } }
 }
@@ -106,7 +110,9 @@ async function chargerResultats(tentativeIds: string[]): Promise<Map<string, Res
   if (tentativeIds.length === 0) return resultats
   const { data } = await supabase
     .from('tentatives')
-    .select('id, enregistre_le, jeu, evaluations(note_totale, sous_notes), analyses(mesures)')
+    .select(
+      'id, enregistre_le, jeu, evaluations(note_totale, note_max, sous_notes), analyses(mesures)',
+    )
     .in('id', tentativeIds)
   for (const ligne of (data ?? []) as unknown as LigneResultat[]) {
     const evaluation = un(ligne.evaluations)
@@ -114,7 +120,7 @@ async function chargerResultats(tentativeIds: string[]): Promise<Map<string, Res
     const mesures = un(ligne.analyses)?.mesures
     resultats.set(ligne.id, {
       note_totale: note === null || note === undefined ? null : Number(note),
-      note_max: noteMax(evaluation?.sous_notes),
+      note_max: noteMax(evaluation?.sous_notes, evaluation?.note_max),
       mots_par_minute: mesures?.debit?.mots_par_minute ?? null,
       bequilles: mesures?.mots_bequilles?.total ?? null,
       enregistre_le: ligne.enregistre_le,
@@ -357,6 +363,7 @@ type LigneAnalyse = { mesures: unknown; transcription?: unknown }
 type LigneEvaluation = {
   grille_id: string | null
   note_totale: number | string | null
+  note_max?: number | string | null
   seuil_reussite: number | string | null
   sous_notes: unknown
   points_forts: unknown
@@ -380,7 +387,7 @@ export async function chargerRetour(tentativeId: string): Promise<Retour | null>
   const { data, error } = await supabase
     .from('tentatives')
     .select(
-      'id, type, duel_id, statut, resultat, enregistre_le, jeu, analyses(mesures, transcription), evaluations(grille_id, note_totale, seuil_reussite, sous_notes, points_forts, axes_travail, hors_grille, redaction), etapes!tentatives_etape_id_fkey(*, defis(*), actes(*))',
+      'id, type, duel_id, statut, resultat, enregistre_le, jeu, analyses(mesures, transcription), evaluations(grille_id, note_totale, note_max, seuil_reussite, sous_notes, points_forts, axes_travail, hors_grille, redaction), etapes!tentatives_etape_id_fkey(*, defis(*), actes(*))',
     )
     .eq('id', tentativeId)
     .maybeSingle()
@@ -431,7 +438,7 @@ export async function chargerRetour(tentativeId: string): Promise<Retour | null>
     evaluation: evaluation
       ? {
           note_totale: nombreOuNull(evaluation.note_totale),
-          note_max: noteMax(evaluation.sous_notes),
+          note_max: noteMax(evaluation.sous_notes, evaluation.note_max),
           seuil_reussite: nombreOuNull(evaluation.seuil_reussite),
           sous_notes: sousNotes.success ? sousNotes.data : {},
           points_forts: PointsSchema.catch([]).parse(evaluation.points_forts),

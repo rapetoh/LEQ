@@ -187,6 +187,12 @@ describe('the result', () => {
     expect(noteMax({})).toBeNull()
     expect(noteMax(null)).toBeNull()
     expect(noteMax('n/a')).toBeNull()
+    // The maximum the worker wrote wins: an 8-axis grid is still scored out of 30.
+    const huitAxes = Object.fromEntries(
+      Array.from({ length: 8 }, (_, i) => [`axe${i}`, { score: 3, max: 5 }]),
+    )
+    expect(noteMax(huitAxes, '30.00')).toBe(30)
+    expect(noteMax(huitAxes, null)).toBe(40)
   })
 
   it('opens the traversed act only when this take validated the last step', () => {

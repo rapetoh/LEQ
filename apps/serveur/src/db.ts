@@ -148,6 +148,8 @@ export interface NouvelleEvaluation {
   version_grille: number | null
   sous_notes: Record<string, { score: number; max: number }>
   note_totale: number | null
+  /** What note_totale is out of (`note_max_prestation`); every screen prints the note over it. */
+  note_max: number | null
   /** The two halves, kept so the note can be read rather than taken on faith. */
   note_mesure: number | null
   note_jugement: number | null
@@ -994,8 +996,8 @@ export async function enregistrerAnalyseEtEvaluation(
     await client.query(
       `insert into public.evaluations (tentative_id, grille_id, version_grille, sous_notes,
                                        note_totale, note_mesure, note_jugement, hors_grille,
-                                       seuil_reussite, redaction)
-       values ($1, $2, $3, $4::jsonb, $5, $7, $8, $9::jsonb, $6, $10::jsonb)
+                                       seuil_reussite, redaction, note_max)
+       values ($1, $2, $3, $4::jsonb, $5, $7, $8, $9::jsonb, $6, $10::jsonb, $11)
        on conflict (tentative_id) do update
          set grille_id = excluded.grille_id,
              version_grille = excluded.version_grille,
@@ -1005,6 +1007,7 @@ export async function enregistrerAnalyseEtEvaluation(
              note_jugement = excluded.note_jugement,
              hors_grille = excluded.hors_grille,
              seuil_reussite = excluded.seuil_reussite,
+             note_max = excluded.note_max,
              redaction = coalesce(excluded.redaction, public.evaluations.redaction)`,
       [
         evaluation.tentative_id,
@@ -1017,6 +1020,7 @@ export async function enregistrerAnalyseEtEvaluation(
         evaluation.note_jugement,
         JSON.stringify(evaluation.hors_grille),
         evaluation.redaction ? JSON.stringify(evaluation.redaction) : null,
+        evaluation.note_max,
       ],
     )
     const resultat = await client.query('select public.appliquer_resultat($1) as resultat', [

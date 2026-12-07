@@ -106,6 +106,8 @@ export const EvaluationSchema = z.object({
   version_grille: z.int().min(1).nullable(),
   sous_notes: SousNotesSchema,
   note_totale: PgNumericSchema.nullable(),
+  /** What note_totale is out of, written with it; null on rows from before 2026-12-06. */
+  note_max: PgNumericSchema.nullable().optional(),
   note_mesure: PgNumericSchema.nullable(),
   note_jugement: PgNumericSchema.nullable(),
   hors_grille: z.array(ObservationHorsGrilleSchema),
@@ -126,6 +128,7 @@ export const NouvelleEvaluationSchema = z.object({
   version_grille: z.int().min(1).nullable().default(null),
   sous_notes: SousNotesSchema.default({}),
   note_totale: z.number().min(0).max(999.99).nullable().default(null),
+  note_max: z.number().min(0).max(999.99).nullable().default(null),
   note_mesure: z.number().min(0).max(1).nullable().default(null),
   note_jugement: z.number().min(0).max(1).nullable().default(null),
   hors_grille: z.array(ObservationHorsGrilleSchema).default([]),
@@ -158,6 +161,19 @@ export function partNormalisee(sousNotes: SousNotes, cles: readonly string[]): n
   if (max <= 0) return null
   return Math.min(1, Math.max(0, score / max))
 }
+
+/**
+ * The balance between the two halves of a note, and what the note is out of: `poids_mesure`,
+ * `poids_jugement` and `note_max_prestation` in `configuration`. The worker scores with it and the
+ * grid drafter calibrates with it, so the admin never shows a total the app does not give.
+ */
+export interface PoidsNote {
+  mesure: number
+  jugement: number
+  noteMax: number
+}
+
+export const POIDS_PAR_DEFAUT: PoidsNote = { mesure: 0.65, jugement: 0.35, noteMax: 30 }
 
 /**
  * The note, out of `noteMax`, from its two halves.

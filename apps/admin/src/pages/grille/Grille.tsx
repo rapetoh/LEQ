@@ -20,6 +20,7 @@ import {
   supprimerVersion,
   type GrilleAvecCriteres,
 } from '../../services/grille'
+import { chargerConfiguration, cleRequeteConfiguration } from '../../services/configuration'
 import styles from '../banques/Banques.module.css'
 import { DicteeGrille } from './DicteeGrille'
 import { FormulaireCritere } from './FormulaireCritere'
@@ -38,6 +39,14 @@ export function Grille() {
   const notifier = useNotifier()
   const clientRequetes = useQueryClient()
   const grilles = useQuery({ queryKey: cleRequeteGrilles, queryFn: chargerGrilles })
+  // What every take is scored out of, whatever the number of criteria: the worker weighs the
+  // measured and the judged halves into this total, so the sum of the criteria is never shown.
+  const configuration = useQuery({
+    queryKey: cleRequeteConfiguration,
+    queryFn: chargerConfiguration,
+  })
+  const valeurNoteMax = configuration.data?.find((l) => l.cle === 'note_max_prestation')?.valeur
+  const noteMax = typeof valeurNoteMax === 'number' ? valeurNoteMax : null
   const [choisie, setChoisie] = useState<string | null>(null)
   const [edition, setEdition] = useState<string | null>(null)
   const [dictee, setDictee] = useState(false)
@@ -140,7 +149,6 @@ export function Grille() {
   const brouillon = grille !== null && grille.publiee_le === null
   const critereEnEdition = grille?.criteres.find((c) => c.id === edition) ?? null
   const enregistrement = creation.isPending || modification.isPending
-  const total = (grille?.criteres ?? []).reduce((somme, c) => somme + c.regle.score_max, 0)
 
   // A new version starts from a published one. Offered on a draft, it only stacked empty drafts
   // on top of each other; on a draft the work is to finish it.
@@ -208,7 +216,9 @@ export function Grille() {
               ) : null}
               <span className={styles.compte}>
                 {fr.grille.nbCriteres(grille.criteres.length)}
-                {total > 0 ? ` · ${fr.grille.noteSur(total)}` : ''}
+                {grille.criteres.length > 0 && noteMax !== null
+                  ? ` · ${fr.grille.noteSur(noteMax)}`
+                  : ''}
               </span>
             </div>
             {brouillon ? (

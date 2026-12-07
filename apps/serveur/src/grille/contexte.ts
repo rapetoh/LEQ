@@ -4,7 +4,7 @@
 // she edits. All of it is read as the server, with its own connection: the admin never sends it,
 // so a draft is always written from the state of the app and not from a stale page.
 import { MOTS_BEQUILLES_V1 } from '@leq/domaine'
-import { lireListeMotsBequilles, type Executeur } from '../db.js'
+import { lireListeMotsBequilles, lirePoidsNote, type Executeur } from '../db.js'
 import {
   CHEMINS_GRILLE,
   proposerGrille,
@@ -113,6 +113,7 @@ export function creerProposeurGrille(ex: Executeur, redacteur: Redacteur) {
     const defis = ville ? [] : await lireDefisPourGrille(ex)
     const sujets = ville ? await lireSujetsPourGrille(ex) : []
     const motsBequilles = await lireListeMotsBequilles(ex, MOTS_BEQUILLES_V1)
+    const poids = await lirePoidsNote(ex)
     const actuelle =
       typeof grilleId === 'string' && UUID.test(grilleId) ? await lireCriteres(ex, grilleId) : null
     return proposerGrille(redacteur, {
@@ -123,6 +124,7 @@ export function creerProposeurGrille(ex: Executeur, redacteur: Redacteur) {
       sujets,
       motsBequilles,
       reperes,
+      poids,
     })
   }
 }

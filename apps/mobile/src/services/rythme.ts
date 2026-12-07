@@ -152,8 +152,12 @@ export function compterReleves(actes: readonly { etapes: readonly { statut: stri
   return { faits, total }
 }
 
-/** The maximum of a grid: the sum of the criteria maxima. Null when there is no grid. */
-export function noteMax(sousNotes: unknown): number | null {
+/** What a note is out of. Null when there is no grid. */
+export function noteMax(sousNotes: unknown, ecrit?: number | string | null): number | null {
+  // What the note is out of, written by the worker with it (evaluations.note_max). The sum of the
+  // axes is only for a note written before 2026-12-06: it equals 30 for six axes of five points,
+  // and is wrong for any other grid.
+  if (ecrit !== null && ecrit !== undefined && Number(ecrit) > 0) return Number(ecrit)
   const lues = SousNotesSchema.safeParse(sousNotes)
   if (!lues.success) return null
   const entrees = Object.values(lues.data)

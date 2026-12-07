@@ -8,6 +8,7 @@ import {
   evaluerJeuVocal,
   JeuSchema,
   partNormalisee,
+  POIDS_PAR_DEFAUT,
   ReponsesJeuSchema,
   type ObservationHorsGrille,
   type ReponsesJeu,
@@ -15,6 +16,7 @@ import {
   type RetourEcrit,
   type SousNote,
   type ModerationTranscription,
+  type PoidsNote,
 } from '@leq/domaine'
 import { z } from 'zod'
 import type {
@@ -54,14 +56,7 @@ export interface Jugement {
   hors_grille: ObservationHorsGrille[]
 }
 
-/** The balance between the two halves of a note, and what the note is out of. Rebecca's to move. */
-export interface PoidsNote {
-  mesure: number
-  jugement: number
-  noteMax: number
-}
-
-export const POIDS_PAR_DEFAUT: PoidsNote = { mesure: 0.65, jugement: 0.35, noteMax: 30 }
+export { POIDS_PAR_DEFAUT, type PoidsNote } from '@leq/domaine'
 
 export class ErreurPipeline extends Error {
   override name = 'ErreurPipeline'
@@ -206,6 +201,7 @@ export function construireEvaluation(
       version_grille: null,
       sous_notes: {},
       note_totale: null,
+      note_max: null,
       note_mesure: null,
       note_jugement: null,
       hors_grille: jugement?.hors_grille ?? [],
@@ -243,6 +239,7 @@ export function construireEvaluation(
       poidsJugement: poids.jugement,
       noteMax: poids.noteMax,
     }),
+    note_max: poids.noteMax,
     note_mesure: partMesure,
     note_jugement: partJugement,
     hors_grille: jugement?.hors_grille ?? [],

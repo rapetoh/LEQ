@@ -139,7 +139,8 @@ Sub-scores and feedback fields, computed from `analyses` with the grid version a
 - `grille_id uuid references grilles(id)` (null while no grid exists)
 - `version_grille integer`
 - `sous_notes jsonb not null default '{}'` (`{ "<cle critere>": { "score": number, "max": number } }`)
-- `note_totale numeric(5,2)` (sum of sous_notes; null while no grid)
+- `note_totale numeric(5,2)` (the two halves composed with `poids_mesure` and `poids_jugement`, out of `note_max`; null while no grid)
+- `note_max numeric(5,2)` (what `note_totale` is out of: `note_max_prestation` at evaluation time; null while no grid). Every screen prints the note over this number, never over the sum of `sous_notes` maxima: with six axes of five points both are 30, with any other grid they differ (2026-12-06)
 - `seuil_reussite numeric(5,2)` (copied from the step at evaluation time)
 - `points_forts jsonb not null default '[]'` (`[{ "critere": string, "mesure": string, "valeur": number }]`, may be empty)
 - `axes_travail jsonb not null default '[]'` (same shape)
