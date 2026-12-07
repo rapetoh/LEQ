@@ -2808,6 +2808,11 @@ ligne, y compris les listes que l'outil d'écrans ne montre pas) et le texte ven
   Sur la page d'un duel, la carte sous les deux sièges ne répète plus ce qu'ils disent (« Personne
   n'a encore rejoint le duel. », « Ta réponse est envoyée », « {{nom}} n'a pas encore répondu. ») :
   les sièges disent qui est là et qui a répondu, la carte dit la suite et le temps qui reste.
+- **Build 71**, archivé depuis `/Users/roch/Desktop/LEQ-build71` à bca3a58 et envoyé sur App Store
+  Connect le 2026-12-07 par `xcodebuild -exportArchive` avec `apps/mobile/exportOptions.plist`
+  (« Upload succeeded », `CFBundleVersion` 71) : la passe d'écrans du 2026-12-06 (La Ville, défier un
+  ami, le pont vers Rebecca, le duel, le face-à-face, le retour relu, Progrès) et la carte du duel
+  allégée. Aucun changement natif depuis le 70, aucun chemin audio touché.
 
 ## La grille dictée garde les axes de sa version (2026-12-06)
 
