@@ -21,6 +21,7 @@ import {
 import { chargerTheses, cleRequeteTheses, creerThese, modifierThese } from '../../services/arene'
 import { chargerDrapeaux, cleRequeteDrapeaux } from '../../services/drapeaux'
 import { Champ, Nombre } from '../banques/FormulaireDefi'
+import lignes from '../../composants/Lignes.module.css'
 import styles from '../banques/Banques.module.css'
 
 /**
@@ -43,6 +44,8 @@ export function Theses() {
   const horsLigne = drapeaux.data?.find((d) => d.cle === 'face_a_face')?.actif === false
   const [edition, setEdition] = useState<string | null>(null)
   const filtre = useRecherche(theses.data, (t) => [t.texte, fr.theses.tons[t.ton_suggere]])
+  const toutesProvisoires =
+    (theses.data?.length ?? 0) > 1 && (theses.data ?? []).every((t) => t.provisoire)
 
   const invalider = () => clientRequetes.invalidateQueries({ queryKey: cleRequeteTheses })
   const messageErreur = (erreur: Error) =>
@@ -117,18 +120,23 @@ export function Theses() {
       ) : filtre.resultats.length === 0 ? (
         <Vide marque="⌕" titre={fr.etats.aucunResultat} texte={fr.theses.aucunResultat} />
       ) : (
-        <div className={`carte ${styles.liste}`}>
-          {[...filtre.resultats]
-            .sort((a, b) => a.ordre - b.ordre)
-            .map((these) => (
-              <Ligne
-                key={these.id}
-                these={these}
-                horsListe={these.actif && !proposees.has(these.id)}
-                onModifier={() => setEdition(these.id)}
-              />
-            ))}
-        </div>
+        <>
+          {/* Said once above the list when it is true of every row, never once per row. */}
+          {toutesProvisoires ? <p className={lignes.note}>{fr.theses.toutesProvisoires}</p> : null}
+          <div className={`carte ${styles.liste}`}>
+            {[...filtre.resultats]
+              .sort((a, b) => a.ordre - b.ordre)
+              .map((these) => (
+                <Ligne
+                  key={these.id}
+                  these={these}
+                  horsListe={these.actif && !proposees.has(these.id)}
+                  marquerProvisoire={!toutesProvisoires}
+                  onModifier={() => setEdition(these.id)}
+                />
+              ))}
+          </div>
+        </>
       )}
 
       {/* One thing on screen at a time: editing inside the list, with the next row visible
@@ -165,11 +173,13 @@ export function Theses() {
 function Ligne({
   these,
   horsListe,
+  marquerProvisoire,
   onModifier,
 }: {
   these: These
   /** Active, but past the theses the phone loads: nobody reaches it. */
   horsListe: boolean
+  marquerProvisoire: boolean
   onModifier: () => void
 }) {
   return (
@@ -182,7 +192,7 @@ function Ligne({
       <div className={styles.badges}>
         {!these.actif ? <span className={styles.badgeInactif}>{fr.theses.inactive}</span> : null}
         {horsListe ? <span className={styles.badgeInactif}>{fr.theses.nonProposee}</span> : null}
-        {these.provisoire ? (
+        {these.provisoire && marquerProvisoire ? (
           <span className={styles.badge}>{fr.banques.badges.provisoire}</span>
         ) : null}
       </div>
@@ -216,6 +226,9 @@ function FormulaireThese({
 }) {
   const id = useId()
   const [saisie, setSaisie] = useState<SaisieThese>(initiale)
+  // A thesis written by Rebecca is hers from the start; the switch is only there to clear the
+  // mark on a text someone else wrote in her place.
+  const [provisoireAuDepart] = useState(initiale.provisoire)
   const [erreurs, setErreurs] = useState<Erreurs>({})
   const c = fr.banques.champs
   const s = fr.theses.champs
@@ -282,20 +295,22 @@ function FormulaireThese({
           />
         </Champ>
       </div>
-      <div className={styles.interrupteurLigne}>
-        <Interrupteur
-          id={`${id}-provisoire`}
-          actif={saisie.provisoire}
-          libelle={c.provisoire}
-          onChange={(v) => changer('provisoire', v)}
-        />
-        <div>
-          <label htmlFor={`${id}-provisoire`} className="etiquette" style={{ marginBottom: 0 }}>
-            {c.provisoire}
-          </label>
-          <p className={styles.aide}>{s.provisoireAide}</p>
+      {provisoireAuDepart ? (
+        <div className={styles.interrupteurLigne}>
+          <Interrupteur
+            id={`${id}-provisoire`}
+            actif={saisie.provisoire}
+            libelle={c.provisoire}
+            onChange={(v) => changer('provisoire', v)}
+          />
+          <div>
+            <label htmlFor={`${id}-provisoire`} className="etiquette" style={{ marginBottom: 0 }}>
+              {c.provisoire}
+            </label>
+            <p className={styles.aide}>{s.provisoireAide}</p>
+          </div>
         </div>
-      </div>
+      ) : null}
       <div className={styles.interrupteurLigne}>
         <Interrupteur
           id={`${id}-actif`}

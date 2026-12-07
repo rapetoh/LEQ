@@ -2740,6 +2740,13 @@ dans `docs/DESIGN-PASS.md` (« A1, A1b, A2, A3, A4 et B4, A6 », 2026-12-06).
   boutons désactivés neutres, l'accueil sans fil qui répète le titre et avec des tuiles qui
   remplissent leur ligne (« L'espace de Rebecca : les listes, les boutons, l'accueil »). Vérifié
   connecté au compte admin, page par page, dans Chrome. Mis en ligne avec `fly deploy`.
+- **L'espace de Rebecca, page par page** (2026-12-07) : la rangée « Enregistrer » collée au bas des
+  fenêtres longues, une ligne créée naît définitive (`saisieVierge` et `saisieExerciceVierge` à
+  `provisoire: false`, `vierges.test.ts`), « Provisoire » dit une fois au-dessus d'une liste qui l'est
+  entièrement, les paliers sous une ligne De, À, Note, les actes dans une fenêtre, une seule action
+  pleine sur « Les défis », les nombres des réglages hors police de code (« L'espace de Rebecca, page
+  par page »). Vérifié connecté au compte admin, chaque page et ses fenêtres, dans Chrome. Mis en
+  ligne avec `fly deploy`.
 - **Progrès, ce mois-ci** : « 6 scènes jouées » comptait chaque partie, rejouées comprises, à côté
   de « 1 scène gagnée » qui compte les scènes distinctes ; sous trois « Gagné » de la même scène dans
   le journal, la ligne se contredisait. Le premier chiffre dit « parties jouées » (`progres.mois.scenes`,

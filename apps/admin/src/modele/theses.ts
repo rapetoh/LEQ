@@ -22,7 +22,7 @@ export function saisieTheseVierge(ordre: number): SaisieThese {
     texte: '',
     ton_suggere: 'ferme',
     ordre: String(ordre),
-    provisoire: true,
+    provisoire: false,
     actif: true,
   }
 }

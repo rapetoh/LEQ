@@ -110,7 +110,7 @@ export function LigneConfiguration({
           <div className={styles.champAvecUnite}>
             <input
               id={idChamp}
-              className={ligne.type === 'nombre' ? 'champ champ-mono' : 'champ'}
+              className={ligne.type === 'nombre' ? 'champ champ-nombre' : 'champ'}
               type="text"
               inputMode={ligne.type === 'nombre' ? 'decimal' : 'url'}
               value={String(courante)}

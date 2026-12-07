@@ -29,6 +29,7 @@ import {
 } from '../../services/arene'
 import { chargerDrapeaux, cleRequeteDrapeaux } from '../../services/drapeaux'
 import { Champ, Nombre } from '../banques/FormulaireDefi'
+import lignes from '../../composants/Lignes.module.css'
 import styles from '../banques/Banques.module.css'
 import { ApercuPrix } from './ApercuPrix'
 import { SemainesAPrix } from './SemainesAPrix'
@@ -59,6 +60,8 @@ export function Sujets() {
   const [edition, setEdition] = useState<string | null>(null)
   const enEdition = (sujets.data ?? []).find((sujet) => sujet.id === edition) ?? null
   const filtre = useRecherche(sujets.data, (s) => [s.texte, s.consigne])
+  const toutesProvisoires =
+    (sujets.data?.length ?? 0) > 1 && (sujets.data ?? []).every((s) => s.provisoire)
   const [etatFiltre, setEtatFiltre] = useState<Filtre>('tous')
   // A closed week sinks: Rebecca opens this page to see what is running and what comes next, not
   // to scroll past everything that is over.
@@ -181,11 +184,20 @@ export function Sujets() {
           }
         />
       ) : (
-        <div className={`carte ${styles.liste}`}>
-          {liste.map((sujet) => (
-            <Ligne key={sujet.id} sujet={sujet} onModifier={() => setEdition(sujet.id)} />
-          ))}
-        </div>
+        <>
+          {/* Said once above the list when it is true of every row, never once per row. */}
+          {toutesProvisoires ? <p className={lignes.note}>{fr.sujets.toutesProvisoires}</p> : null}
+          <div className={`carte ${styles.liste}`}>
+            {liste.map((sujet) => (
+              <Ligne
+                key={sujet.id}
+                sujet={sujet}
+                marquerProvisoire={!toutesProvisoires}
+                onModifier={() => setEdition(sujet.id)}
+              />
+            ))}
+          </div>
+        </>
       )}
 
       <DialogueEdition
@@ -218,7 +230,15 @@ export function Sujets() {
   )
 }
 
-function Ligne({ sujet, onModifier }: { sujet: SujetArene; onModifier: () => void }) {
+function Ligne({
+  sujet,
+  marquerProvisoire,
+  onModifier,
+}: {
+  sujet: SujetArene
+  marquerProvisoire: boolean
+  onModifier: () => void
+}) {
   const etat = etatSujet(sujet)
   const badge =
     etat === 'en_cours'
@@ -251,7 +271,7 @@ function Ligne({ sujet, onModifier }: { sujet: SujetArene; onModifier: () => voi
       </div>
       <div className={styles.badges}>
         <span className={badge}>{fr.sujets.etats[etat]}</span>
-        {sujet.provisoire ? (
+        {sujet.provisoire && marquerProvisoire ? (
           <span className={styles.badge}>{fr.banques.badges.provisoire}</span>
         ) : null}
       </div>
@@ -307,6 +327,9 @@ function FormulaireSujet({
 }) {
   const id = useId()
   const [saisie, setSaisie] = useState<SaisieSujet>(initiale)
+  // A subject written by Rebecca is hers from the start; the switch is only there to clear the
+  // mark on a text someone else wrote in her place.
+  const [provisoireAuDepart] = useState(initiale.provisoire)
   const [erreurs, setErreurs] = useState<Erreurs>({})
   const c = fr.banques.champs
   const s = fr.sujets.champs
@@ -406,20 +429,22 @@ function FormulaireSujet({
           dureeS={Number(saisie.duree_max_s) || 90}
         />
       ) : null}
-      <div className={styles.interrupteurLigne}>
-        <Interrupteur
-          id={`${id}-provisoire`}
-          actif={saisie.provisoire}
-          libelle={c.provisoire}
-          onChange={(v) => changer('provisoire', v)}
-        />
-        <div>
-          <label htmlFor={`${id}-provisoire`} className="etiquette" style={{ marginBottom: 0 }}>
-            {c.provisoire}
-          </label>
-          <p className={styles.aide}>{s.provisoireAide}</p>
+      {provisoireAuDepart ? (
+        <div className={styles.interrupteurLigne}>
+          <Interrupteur
+            id={`${id}-provisoire`}
+            actif={saisie.provisoire}
+            libelle={c.provisoire}
+            onChange={(v) => changer('provisoire', v)}
+          />
+          <div>
+            <label htmlFor={`${id}-provisoire`} className="etiquette" style={{ marginBottom: 0 }}>
+              {c.provisoire}
+            </label>
+            <p className={styles.aide}>{s.provisoireAide}</p>
+          </div>
         </div>
-      </div>
+      ) : null}
       <div className={styles.interrupteurLigne}>
         <Interrupteur
           id={`${id}-actif`}

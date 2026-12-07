@@ -25,7 +25,7 @@ export function saisieSujetVierge(ordre: number): SaisieSujet {
     duree_max_s: '90',
     prevu_le: '',
     prix: '',
-    provisoire: true,
+    provisoire: false,
     actif: true,
   }
 }

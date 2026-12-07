@@ -133,7 +133,7 @@ export function saisieVierge(ordreActe: number, ordre: number, points = 25): Sai
     points: String(points),
     competence: '',
     seuil_reussite: '',
-    provisoire: true,
+    provisoire: false,
     actif: true,
     obligatoire: true,
     jeu: null,
@@ -294,7 +294,7 @@ export function saisieExerciceVierge(): SaisieExercice {
     consigne: '',
     duree_s: '30',
     competence: '',
-    provisoire: true,
+    provisoire: false,
     actif: true,
   }
 }

@@ -145,6 +145,33 @@ describe('Defis', () => {
     expect(screen.queryByText('Le premier bonjour')).toBeNull()
   })
 
+  it('edits an act in a dialog with its fields named, and adds the next one the same way', async () => {
+    vi.mocked(services.enregistrerModeleActe).mockResolvedValue()
+    rendre([])
+    await screen.findByRole('heading', { name: 'Tenir sa ligne' })
+    await userEvent.click(screen.getAllByRole('button', { name: "Modifier l'acte" })[1]!)
+    const dialogue = screen.getByRole('dialog', { name: "Modifier l'acte" })
+    expect(dialogue).toHaveTextContent('Acte 2')
+    const titre = screen.getByLabelText('Titre')
+    expect(titre).toHaveValue('Tenir sa ligne')
+    await userEvent.clear(titre)
+    await userEvent.type(titre, 'Tenir bon')
+    await userEvent.type(screen.getByLabelText('Objectif'), 'Finir sa phrase.')
+    await userEvent.click(screen.getByRole('button', { name: 'Enregistrer' }))
+    await waitFor(() => expect(services.enregistrerModeleActe).toHaveBeenCalled())
+    expect(vi.mocked(services.enregistrerModeleActe).mock.calls[0]?.[0]).toMatchObject({
+      ordre: 2,
+      titre: 'Tenir bon',
+      objectif: 'Finir sa phrase.',
+    })
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+
+    await userEvent.click(screen.getByRole('button', { name: 'Ajouter un acte' }))
+    expect(screen.getByRole('dialog', { name: 'Ajouter un acte' })).toHaveTextContent('Acte 3')
+    expect(screen.getByLabelText('Titre')).toHaveValue('')
+    expect(screen.getByRole('button', { name: 'Enregistrer' })).toBeDisabled()
+  })
+
   it('deletes an empty act after confirming, and greys the button out while défis are in it', async () => {
     vi.mocked(services.supprimerModeleActe).mockResolvedValue()
     const vide: ModeleActe = {

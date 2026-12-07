@@ -55,6 +55,20 @@
   overflow-y: auto;
 }
 
+/* The form's save row stays at the bottom of the dialog while the fields scroll above it: in a
+   tall form « Enregistrer » sat below the screen, out of reach until the end. */
+.corps > form > :last-child:has(button[type='submit']) {
+  position: sticky;
+  /* The scroll keeps the dialog's bottom padding: the row sits over it, flush with the edge. */
+  bottom: -20px;
+  z-index: 2;
+  margin: 4px -20px -20px;
+  padding: 12px 20px 16px;
+  background: var(--surface);
+  border-top: 1px solid var(--ligne);
+  box-shadow: 0 -10px 18px -14px rgba(0, 22, 54, 0.18);
+}
+
 /* Inside the dialog the form is already framed, so it drops its own card. */
 .corps :global(.carte) {
   border: 0;

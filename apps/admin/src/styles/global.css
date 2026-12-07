@@ -243,6 +243,11 @@ code,
   font-size: 12.5px;
 }
 
+/* A number Rebecca types: the page's own font, digits that line up from one row to the next. */
+.champ-nombre {
+  font-variant-numeric: tabular-nums;
+}
+
 textarea.champ {
   resize: vertical;
   line-height: 1.45;

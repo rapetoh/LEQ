@@ -639,9 +639,9 @@ export const fr = {
       `Dans quel acte copier \u00ab\u202f${titre}\u202f\u00bb\u202f?`,
     duplique: (titre: string) => `\u00ab\u202f${titre}\u202f\u00bb est copié.`,
     erreurDuplication: "La copie n'a pas pu être créée.",
-    acteTitre: "Titre de l'acte",
+    acteTitre: 'Titre',
     acteSousTitre: 'Sous-titre',
-    acteObjectif: "Objectif de l'acte",
+    acteObjectif: 'Objectif',
     acteObjectifAide: 'En une phrase.',
     acteObjectifLigne: (objectif: string) => `Objectif\u00a0: ${objectif}`,
     acteEnregistre: 'Acte enregistré.',
@@ -1133,6 +1133,9 @@ export const fr = {
       poids: 'Poids',
       bandes: 'Les paliers',
       bandesAide: 'Laisse « min » ou « max » vide pour un palier sans limite.',
+      colonneDe: 'De',
+      colonneA: 'À',
+      colonneNote: 'Note',
       min: 'min',
       max: 'max',
       score: 'note',
@@ -1317,6 +1320,7 @@ export const fr = {
   },
 
   sujets: {
+    toutesProvisoires: 'Ces sujets sont provisoires. Remplace-les par les tiens.',
     titre: "Les sujets de l'Arène",
     banqueVide: 'Aucun sujet neuf en attente.',
     banqueEnAttente: (n: number, jour: string) =>
@@ -1451,6 +1455,7 @@ export const fr = {
   },
 
   theses: {
+    toutesProvisoires: 'Ces thèses sont provisoires. Remplace-les par les tiennes.',
     titre: 'Les thèses du face-à-face',
     horsLigne: 'Le face-à-face est hors ligne.',
     creer: 'Créer une thèse',

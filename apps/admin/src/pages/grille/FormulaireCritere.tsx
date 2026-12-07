@@ -231,8 +231,14 @@ export function FormulaireCritere({
                     <p className="erreur-champ">{erreur(`elements.${i}.bandes`)}</p>
                   ) : null}
                   <div className={styles.appuis}>
+                    <div className={`${styles.palier} ${styles.palierTete}`} aria-hidden="true">
+                      <span />
+                      <span>{g.colonneDe}</span>
+                      <span>{g.colonneA}</span>
+                      <span>{g.colonneNote}</span>
+                    </div>
                     {element.bandes.map((bande, j) => (
-                      <div key={j} className={styles.appui}>
+                      <div key={j} className={styles.palier}>
                         <span className={styles.appuiNumero}>{j + 1}</span>
                         <input
                           className="champ"
@@ -268,39 +274,36 @@ export function FormulaireCritere({
                             }))
                           }
                         />
-                        <div className={styles.formulaireInline}>
-                          <input
-                            className="champ"
-                            style={{ maxWidth: 90 }}
-                            aria-label={g.notePalier(j + 1)}
-                            placeholder={g.score}
-                            value={bande.score}
-                            aria-invalid={
-                              erreurs[`elements.${i}.bandes.${j}.score`] ? 'true' : undefined
-                            }
-                            onChange={(e) =>
-                              changerElement(i, (el) => ({
-                                ...el,
-                                bandes: el.bandes.map((b, k) =>
-                                  k === j ? { ...b, score: e.target.value } : b,
-                                ),
-                              }))
-                            }
-                          />
-                          <button
-                            type="button"
-                            className="bouton bouton-discret"
-                            aria-label={g.retirerBande(j + 1)}
-                            onClick={() =>
-                              changerElement(i, (el) => ({
-                                ...el,
-                                bandes: el.bandes.filter((_b, k) => k !== j),
-                              }))
-                            }
-                          >
-                            ×
-                          </button>
-                        </div>
+                        <input
+                          className="champ"
+                          aria-label={g.notePalier(j + 1)}
+                          placeholder={g.score}
+                          value={bande.score}
+                          aria-invalid={
+                            erreurs[`elements.${i}.bandes.${j}.score`] ? 'true' : undefined
+                          }
+                          onChange={(e) =>
+                            changerElement(i, (el) => ({
+                              ...el,
+                              bandes: el.bandes.map((b, k) =>
+                                k === j ? { ...b, score: e.target.value } : b,
+                              ),
+                            }))
+                          }
+                        />
+                        <button
+                          type="button"
+                          className="bouton bouton-discret"
+                          aria-label={g.retirerBande(j + 1)}
+                          onClick={() =>
+                            changerElement(i, (el) => ({
+                              ...el,
+                              bandes: el.bandes.filter((_b, k) => k !== j),
+                            }))
+                          }
+                        >
+                          ×
+                        </button>
                         {['min', 'max', 'score'].map((champ) =>
                           erreur(`elements.${i}.bandes.${j}.${champ}`) ? (
                             <p

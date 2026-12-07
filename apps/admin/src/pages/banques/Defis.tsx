@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { DialogueConfirmation } from '../../composants/Dialogue'
 import { DialogueEdition } from '../../composants/DialogueEdition'
@@ -28,6 +28,7 @@ import {
   type ModeleActeEditable,
 } from '../../services/defis'
 import styles from './Banques.module.css'
+import { Champ } from './FormulaireDefi'
 import { DicteeDefi } from './DicteeDefi'
 import local from './Defis.module.css'
 
@@ -123,6 +124,22 @@ export function Defis() {
   const erreur = actes.error ?? defis.error
   const groupes = actes.data && defis.data ? grouperParActe(actes.data, defis.data) : []
   const prochainActe = (actes.data ?? []).reduce((max, a) => Math.max(max, a.ordre), 0) + 1
+  // The act in the dialog: one being renamed, or the next one being added.
+  const indexRenomme = groupes.findIndex((g) => g.acte.ordre === renommage)
+  const acteEdite =
+    indexRenomme >= 0
+      ? {
+          acte: groupes[indexRenomme]!.acte,
+          ordre: renommage!,
+          numero: indexRenomme + 1,
+        }
+      : nouvelActe
+        ? { acte: undefined, ordre: prochainActe, numero: groupes.length + 1 }
+        : null
+  const fermerActe = () => {
+    setNouvelActe(false)
+    setRenommage(null)
+  }
   // « validé à 18 sur 30 »: the 30 is what every take is scored on.
   const configuration = useQuery({
     queryKey: cleRequeteConfiguration,
@@ -191,31 +208,34 @@ export function Defis() {
               onBasculer={() => basculer(groupe.acte.ordre)}
               noteMax={noteMax}
               enCours={echange.isPending || defis.isFetching}
-              renommage={renommage === groupe.acte.ordre}
-              enregistrement={acte.isPending}
               onOuvrirRenommage={() => setRenommage(groupe.acte.ordre)}
-              onFermerRenommage={() => setRenommage(null)}
               onDeplacer={deplacer}
               onDupliquer={setADupliquer}
-              onRenommer={(valeur) => acte.mutate(valeur)}
               onSupprimer={() => setASupprimer(groupe.acte)}
             />
           ))}
-          {nouvelActe ? (
-            <FormulaireActe
-              ordre={prochainActe}
-              numero={groupes.length + 1}
-              enregistrement={acte.isPending}
-              onEnregistrer={(valeur) => acte.mutate(valeur)}
-              onAnnuler={() => setNouvelActe(false)}
-            />
-          ) : (
-            <button type="button" className={local.nouvelActe} onClick={() => setNouvelActe(true)}>
-              {fr.defis.ajouterActe}
-            </button>
-          )}
+          <button type="button" className={local.nouvelActe} onClick={() => setNouvelActe(true)}>
+            {fr.defis.ajouterActe}
+          </button>
         </>
       )}
+
+      <DialogueEdition
+        ouvert={acteEdite !== null}
+        titre={acteEdite?.acte ? fr.defis.modifierActe : fr.defis.ajouterActe}
+        description={acteEdite ? fr.defis.acte(acteEdite.numero) : undefined}
+        onFermer={fermerActe}
+      >
+        {acteEdite ? (
+          <FormulaireActe
+            acte={acteEdite.acte}
+            ordre={acteEdite.ordre}
+            enregistrement={acte.isPending}
+            onEnregistrer={(valeur) => acte.mutate(valeur)}
+            onAnnuler={fermerActe}
+          />
+        ) : null}
+      </DialogueEdition>
 
       <DialogueEdition
         ouvert={dictee}
@@ -316,13 +336,9 @@ function Acte({
   onBasculer,
   noteMax,
   enCours,
-  renommage,
-  enregistrement,
   onOuvrirRenommage,
-  onFermerRenommage,
   onDeplacer,
   onDupliquer,
-  onRenommer,
   onSupprimer,
 }: {
   groupe: GroupeActe
@@ -332,13 +348,9 @@ function Acte({
   onBasculer: () => void
   noteMax: number | null
   enCours: boolean
-  renommage: boolean
-  enregistrement: boolean
   onOuvrirRenommage: () => void
-  onFermerRenommage: () => void
   onDeplacer: (defi: Defi, direction: 'haut' | 'bas') => void
   onDupliquer: (defi: Defi) => void
-  onRenommer: (valeur: ModeleActeEditable) => void
   onSupprimer: () => void
 }) {
   const { acte, defis } = groupe
@@ -350,87 +362,74 @@ function Acte({
       style={{ '--teinte': teinte } as React.CSSProperties}
       aria-labelledby={`acte-${acte.ordre}`}
     >
-      {renommage ? (
-        <div className={local.acteEdition}>
-          <FormulaireActe
-            acte={acte}
-            ordre={acte.ordre}
-            numero={numero}
-            enregistrement={enregistrement}
-            onEnregistrer={onRenommer}
-            onAnnuler={onFermerRenommage}
-          />
+      <header className={local.acteEntete}>
+        <button
+          type="button"
+          className={local.bascule}
+          aria-expanded={ouvert}
+          aria-controls={`defis-acte-${acte.ordre}`}
+          aria-label={ouvert ? fr.defis.replier(acte.titre) : fr.defis.deplier(acte.titre)}
+          onClick={onBasculer}
+        />
+        <span className={local.medaillon} aria-hidden="true">
+          {CHIFFRES[numero - 1] ?? numero}
+        </span>
+        <div className={local.acteTextes}>
+          <span className={local.surtitre}>
+            {fr.defis.acte(numero)} · {fr.defis.nombreDefis(defis.length)}
+            {provisoires > 0 ? ` · ${fr.defis.nombreProvisoires(provisoires)}` : ''}
+          </span>
+          <h2 id={`acte-${acte.ordre}`} className={local.acteTitre}>
+            {acte.titre}
+          </h2>
+          {acte.sous_titre ? <p className={local.acteSousTitre}>{acte.sous_titre}</p> : null}
+          {acte.objectif ? (
+            <p className={local.acteObjectif}>{fr.defis.acteObjectifLigne(acte.objectif)}</p>
+          ) : null}
         </div>
-      ) : (
-        <header className={local.acteEntete}>
+        <div className={local.acteActions}>
+          <Link
+            to={`/defis/nouveau?acte=${acte.ordre}`}
+            className="bouton bouton-secondaire"
+            onClick={() => {
+              if (!ouvert) onBasculer()
+            }}
+          >
+            {fr.defis.ajouterDefiIci}
+          </Link>
+          <button type="button" className="bouton bouton-discret" onClick={onOuvrirRenommage}>
+            {fr.defis.modifierActe}
+          </button>
+          {/* Greyed out while défis are in it, with the reason on hover: an act is emptied by
+                moving its défis, and the database refuses the rest. */}
           <button
             type="button"
-            className={local.bascule}
-            aria-expanded={ouvert}
-            aria-controls={`defis-acte-${acte.ordre}`}
-            aria-label={ouvert ? fr.defis.replier(acte.titre) : fr.defis.deplier(acte.titre)}
-            onClick={onBasculer}
-          />
-          <span className={local.medaillon} aria-hidden="true">
-            {CHIFFRES[numero - 1] ?? numero}
+            className={`${local.icone} ${defis.length > 0 ? local.iconeInactive : ''}`}
+            aria-disabled={defis.length > 0 ? 'true' : undefined}
+            title={
+              defis.length > 0
+                ? fr.defis.supprimerActeImpossible(defis.length)
+                : fr.defis.supprimerActe(acte.titre)
+            }
+            aria-label={
+              defis.length > 0
+                ? fr.defis.supprimerActeImpossible(defis.length)
+                : fr.defis.supprimerActe(acte.titre)
+            }
+            onClick={() => {
+              if (defis.length === 0) onSupprimer()
+            }}
+          >
+            <Picto nom="corbeille" />
+          </button>
+          <span
+            className={`${local.chevron} ${ouvert ? local.chevronOuvert : ''}`}
+            aria-hidden="true"
+          >
+            <Picto nom="bas" />
           </span>
-          <div className={local.acteTextes}>
-            <span className={local.surtitre}>
-              {fr.defis.acte(numero)} · {fr.defis.nombreDefis(defis.length)}
-              {provisoires > 0 ? ` · ${fr.defis.nombreProvisoires(provisoires)}` : ''}
-            </span>
-            <h2 id={`acte-${acte.ordre}`} className={local.acteTitre}>
-              {acte.titre}
-            </h2>
-            {acte.sous_titre ? <p className={local.acteSousTitre}>{acte.sous_titre}</p> : null}
-            {acte.objectif ? (
-              <p className={local.acteObjectif}>{fr.defis.acteObjectifLigne(acte.objectif)}</p>
-            ) : null}
-          </div>
-          <div className={local.acteActions}>
-            <Link
-              to={`/defis/nouveau?acte=${acte.ordre}`}
-              className="bouton bouton-principal"
-              onClick={() => {
-                if (!ouvert) onBasculer()
-              }}
-            >
-              {fr.defis.ajouterDefiIci}
-            </Link>
-            <button type="button" className="bouton bouton-discret" onClick={onOuvrirRenommage}>
-              {fr.defis.modifierActe}
-            </button>
-            {/* Greyed out while défis are in it, with the reason on hover: an act is emptied by
-                moving its défis, and the database refuses the rest. */}
-            <button
-              type="button"
-              className={`${local.icone} ${defis.length > 0 ? local.iconeInactive : ''}`}
-              aria-disabled={defis.length > 0 ? 'true' : undefined}
-              title={
-                defis.length > 0
-                  ? fr.defis.supprimerActeImpossible(defis.length)
-                  : fr.defis.supprimerActe(acte.titre)
-              }
-              aria-label={
-                defis.length > 0
-                  ? fr.defis.supprimerActeImpossible(defis.length)
-                  : fr.defis.supprimerActe(acte.titre)
-              }
-              onClick={() => {
-                if (defis.length === 0) onSupprimer()
-              }}
-            >
-              <Picto nom="corbeille" />
-            </button>
-            <span
-              className={`${local.chevron} ${ouvert ? local.chevronOuvert : ''}`}
-              aria-hidden="true"
-            >
-              <Picto nom="bas" />
-            </span>
-          </div>
-        </header>
-      )}
+        </div>
+      </header>
 
       {!ouvert ? null : defis.length === 0 ? (
         <div className={local.vide}>
@@ -580,26 +579,25 @@ function Picto({ nom }: { nom: NomPicto }) {
 function FormulaireActe({
   acte,
   ordre,
-  numero,
   enregistrement,
   onEnregistrer,
   onAnnuler,
 }: {
-  acte?: ModeleActe
+  acte: ModeleActe | undefined
   ordre: number
-  /** The number shown, its place among the acts. */
-  numero: number
   enregistrement: boolean
   onEnregistrer: (valeur: ModeleActeEditable) => void
   onAnnuler: () => void
 }) {
+  const id = useId()
   const [titre, setTitre] = useState(acte?.titre ?? '')
   const [sousTitre, setSousTitre] = useState(acte?.sous_titre ?? '')
   const [objectif, setObjectif] = useState(acte?.objectif ?? '')
   const valide = titre.trim() !== ''
   return (
     <form
-      className={styles.formulaireInline}
+      className={styles.formulaire}
+      noValidate
       onSubmit={(e) => {
         e.preventDefault()
         if (!valide) return
@@ -611,39 +609,45 @@ function FormulaireActe({
         })
       }}
     >
-      <span className={styles.acteNumero}>{fr.defis.acte(numero)}</span>
-      <input
-        className="champ"
-        aria-label={fr.defis.acteTitre}
-        placeholder={fr.defis.acteTitre}
-        value={titre}
-        onChange={(e) => setTitre(e.target.value)}
-      />
-      <input
-        className="champ"
-        aria-label={fr.defis.acteSousTitre}
-        placeholder={fr.defis.acteSousTitre}
-        value={sousTitre}
-        onChange={(e) => setSousTitre(e.target.value)}
-      />
-      <input
-        className="champ"
-        aria-label={fr.defis.acteObjectif}
-        placeholder={fr.defis.acteObjectif}
-        title={fr.defis.acteObjectifAide}
-        value={objectif}
-        onChange={(e) => setObjectif(e.target.value)}
-      />
-      <button
-        type="submit"
-        className="bouton bouton-principal"
-        disabled={!valide || enregistrement}
-      >
-        {fr.commun.enregistrer}
-      </button>
-      <button type="button" className="bouton bouton-discret" onClick={onAnnuler}>
-        {fr.commun.annuler}
-      </button>
+      <Champ id={`${id}-titre`} libelle={fr.defis.acteTitre}>
+        <input
+          id={`${id}-titre`}
+          className="champ"
+          value={titre}
+          onChange={(e) => setTitre(e.target.value)}
+        />
+      </Champ>
+      <Champ id={`${id}-sous-titre`} libelle={fr.defis.acteSousTitre}>
+        <input
+          id={`${id}-sous-titre`}
+          className="champ"
+          value={sousTitre}
+          onChange={(e) => setSousTitre(e.target.value)}
+        />
+      </Champ>
+      <Champ id={`${id}-objectif`} libelle={fr.defis.acteObjectif} aide={fr.defis.acteObjectifAide}>
+        <textarea
+          id={`${id}-objectif`}
+          className="champ"
+          rows={2}
+          value={objectif}
+          onChange={(e) => setObjectif(e.target.value)}
+        />
+      </Champ>
+      <div className={styles.piedFormulaire}>
+        <div>
+          <button
+            type="submit"
+            className="bouton bouton-principal"
+            disabled={!valide || enregistrement}
+          >
+            {fr.commun.enregistrer}
+          </button>
+          <button type="button" className="bouton bouton-discret" onClick={onAnnuler}>
+            {fr.commun.annuler}
+          </button>
+        </div>
+      </div>
     </form>
   )
 }
