@@ -2,7 +2,6 @@ import type { FamilleJournal } from '@leq/domaine'
 import { useRouter } from 'expo-router'
 import { useState } from 'react'
 import {
-  FlatList,
   Pressable,
   RefreshControl,
   ScrollView,
@@ -23,6 +22,7 @@ import { Bouton } from '@/components/ui/Bouton'
 import { Carte } from '@/components/ui/Carte'
 import { Icone } from '@/components/ui/Icone'
 import { Os, Squelette } from '@/components/ui/Squelette'
+import { useDefilement, VerreStatut } from '@/components/ui/VerreStatut'
 import { useAnimationsReduites } from '@/hooks/useAnimationsReduites'
 import { t } from '@/i18n/fr'
 import { useDrapeaux } from '@/services/configuration'
@@ -47,6 +47,7 @@ export default function Journal() {
   const drapeaux = useDrapeaux()
   const reduites = useAnimationsReduites()
   const [actualisation, setActualisation] = useState(false)
+  const { defilement, surDefilement } = useDefilement()
 
   const lignes = journal.data?.pages.flat() ?? []
   const jours = grouperParJour(lignes)
@@ -168,8 +169,10 @@ export default function Journal() {
       {...(reduites ? {} : { entering: FadeIn.duration(200) })}
       style={[styles.ecran, { backgroundColor: theme.fond }]}
     >
-      <FlatList<JourJournal>
+      <Animated.FlatList
         data={jours}
+        onScroll={surDefilement}
+        scrollEventThrottle={16}
         keyExtractor={(jour) => jour.cle}
         contentContainerStyle={[
           styles.liste,
@@ -185,7 +188,7 @@ export default function Journal() {
         }
         onEndReached={suite}
         onEndReachedThreshold={0.6}
-        renderItem={({ item: jour }) => (
+        renderItem={({ item: jour }: { item: JourJournal }) => (
           <View style={styles.jour}>
             <Text
               style={[styles.titreJour, { color: theme.texteSecondaire }]}
@@ -238,6 +241,7 @@ export default function Journal() {
           ) : null
         }
       />
+      <VerreStatut defilement={defilement} />
     </Animated.View>
   )
 }
