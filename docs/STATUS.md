@@ -2691,6 +2691,10 @@ dans `docs/DESIGN-PASS.md` (« A1, A1b, A2, A3, A4 et B4, A6 », 2026-12-06).
   scène en carte avec les barres de sa difficulté gagnée ; sur elle et sur une partie rouverte, le
   verre couvre la rangée du bouton retour et y montre le titre en petit une fois le grand passé
   dessous (« La Ville : une activité », 2026-12-06). Vérifiés sur le simulateur. Part dans le build 71.
+- **Progrès, ce mois-ci** : « 6 scènes jouées » comptait chaque partie, rejouées comprises, à côté
+  de « 1 scène gagnée » qui compte les scènes distinctes ; sous trois « Gagné » de la même scène dans
+  le journal, la ligne se contredisait. Le premier chiffre dit « parties jouées » (`progres.mois.scenes`,
+  `progres.mois.scene`), le mot que l'app donne déjà à une partie (« Cette partie ne compte pas »).
 - **L'accueil** : le titre de « Ta dernière scène » passe sur deux lignes au lieu d'être coupé.
 - **Moi** : la carte de nuit (avatar dans un anneau d'or, prénom, abonnement, les trois chiffres
   dans des cases de verre), le portrait de Rebecca. **Réglages** : une tuile de couleur par ligne.
