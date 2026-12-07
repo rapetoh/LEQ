@@ -1,7 +1,8 @@
 import { useRouter } from 'expo-router'
-import { ScrollView, StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
+import { DefilementVerre } from '@/components/ui/DefilementVerre'
 import { Bulle } from '@/components/Bulle'
 import { Bouton } from '@/components/ui/Bouton'
 import { Carte } from '@/components/ui/Carte'
@@ -24,7 +25,7 @@ export default function Limite() {
   const areneActive = drapeaux.data?.arene === true
 
   return (
-    <ScrollView
+    <DefilementVerre
       style={{ backgroundColor: theme.fond }}
       contentContainerStyle={[
         styles.contenu,
@@ -60,7 +61,7 @@ export default function Limite() {
         )}
         <Bouton libelle={t('commun.retour')} variante="texte" onPress={() => router.back()} />
       </View>
-    </ScrollView>
+    </DefilementVerre>
   )
 }
 

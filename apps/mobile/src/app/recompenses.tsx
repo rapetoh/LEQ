@@ -3,9 +3,10 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { BlurView } from 'expo-blur'
 import { useRouter } from 'expo-router'
 import { useState } from 'react'
-import { Alert, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native'
+import { Alert, Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
+import { DefilementVerre } from '@/components/ui/DefilementVerre'
 import { nombreEntier as formaterEntier } from '@/services/nombres'
 import { EcranChargement, EcranErreur } from '@/components/EcransEtat'
 import { ImageMedia } from '@/components/ImageMedia'
@@ -124,7 +125,7 @@ export default function Recompenses() {
 
   return (
     <View style={{ flex: 1, backgroundColor: theme.fond }}>
-      <ScrollView
+      <DefilementVerre
         refreshControl={
           <RefreshControl
             refreshing={actualisation}
@@ -280,7 +281,7 @@ export default function Recompenses() {
             </View>
           ) : null}
         </View>
-      </ScrollView>
+      </DefilementVerre>
       {/* The status bar keeps a frosted strip under it, so the cards never run into the clock. */}
       {defile ? (
         <BlurView

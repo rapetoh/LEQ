@@ -2,9 +2,10 @@ import { PrenomSchema } from '@leq/domaine'
 import { useQueryClient } from '@tanstack/react-query'
 import { Redirect, useRouter } from 'expo-router'
 import { useState } from 'react'
-import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
+import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
+import { DefilementVerre } from '@/components/ui/DefilementVerre'
 import { Avatar } from '@/components/Avatar'
 import { Bouton } from '@/components/ui/Bouton'
 import { Carte } from '@/components/ui/Carte'
@@ -168,7 +169,7 @@ export default function MonCompte() {
     : []
 
   return (
-    <ScrollView
+    <DefilementVerre
       style={{ backgroundColor: theme.fond }}
       contentContainerStyle={[
         styles.contenu,
@@ -420,7 +421,7 @@ export default function MonCompte() {
           onPress={() => undefined}
         />
       ) : null}
-    </ScrollView>
+    </DefilementVerre>
   )
 }
 

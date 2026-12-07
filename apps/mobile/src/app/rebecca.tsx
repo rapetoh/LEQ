@@ -1,7 +1,8 @@
 import { useRouter } from 'expo-router'
-import { RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native'
+import { RefreshControl, StyleSheet, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
+import { DefilementVerre } from '@/components/ui/DefilementVerre'
 import { CarteAtelier } from '@/components/CarteAtelier'
 import { CarteTeteATete } from '@/components/CarteTeteATete'
 import { Bouton } from '@/components/ui/Bouton'
@@ -28,7 +29,7 @@ export default function Rebecca() {
     ? (boutique.data?.recompenses.find((r) => r.id === prochain.recompense_id)?.cout_points ?? null)
     : null
   return (
-    <ScrollView
+    <DefilementVerre
       refreshControl={
         <RefreshControl
           refreshing={actualisation}
@@ -59,7 +60,7 @@ export default function Rebecca() {
         />
         <Bouton libelle={t('rebecca.plusTard')} variante="texte" onPress={() => router.back()} />
       </View>
-    </ScrollView>
+    </DefilementVerre>
   )
 }
 

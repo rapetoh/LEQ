@@ -1,9 +1,10 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useState } from 'react'
-import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
+import { StyleSheet, Text, TextInput, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
+import { DefilementVerre } from '@/components/ui/DefilementVerre'
 import { Bouton } from '@/components/ui/Bouton'
 import { Carte } from '@/components/ui/Carte'
 import { Titre } from '@/components/ui/Titre'
@@ -52,7 +53,7 @@ export default function NouveauDuel() {
   }
 
   return (
-    <ScrollView
+    <DefilementVerre
       keyboardShouldPersistTaps="handled"
       style={{ backgroundColor: theme.fond }}
       contentContainerStyle={[
@@ -98,7 +99,7 @@ export default function NouveauDuel() {
       <View style={styles.actions}>
         <Bouton libelle={t('commun.retour')} variante="texte" onPress={() => router.back()} />
       </View>
-    </ScrollView>
+    </DefilementVerre>
   )
 }
 

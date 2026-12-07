@@ -1,7 +1,8 @@
 import { useRouter } from 'expo-router'
-import { ScrollView, StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
+import { DefilementVerre } from '@/components/ui/DefilementVerre'
 import { EnteteEcran } from '@/components/EnteteEcran'
 import { Bouton } from '@/components/ui/Bouton'
 import { t } from '@/i18n/fr'
@@ -19,7 +20,7 @@ export default function Reglement() {
   const texte = (configuration.data?.reglement_concours ?? '').trim()
 
   return (
-    <ScrollView
+    <DefilementVerre
       style={{ backgroundColor: theme.fond }}
       contentContainerStyle={[
         styles.contenu,
@@ -36,7 +37,7 @@ export default function Reglement() {
       <View style={styles.actions}>
         <Bouton libelle={t('commun.retour')} variante="secondaire" onPress={() => router.back()} />
       </View>
-    </ScrollView>
+    </DefilementVerre>
   )
 }
 

@@ -4,7 +4,6 @@ import { useState } from 'react'
 import {
   Pressable,
   RefreshControl,
-  ScrollView,
   StyleSheet,
   Text,
   useWindowDimensions,
@@ -12,6 +11,7 @@ import {
 } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
+import { DefilementVerre } from '@/components/ui/DefilementVerre'
 import { Avatar } from '@/components/Avatar'
 import { useBarreEtatClaire } from '@/components/BarreEtat'
 import { EcranChargement, EcranErreur } from '@/components/EcransEtat'
@@ -75,7 +75,8 @@ export default function Podium() {
 
   return (
     <FondSombre>
-      <ScrollView
+      <DefilementVerre
+        nuit
         refreshControl={
           <RefreshControl
             refreshing={actualisation}
@@ -210,7 +211,7 @@ export default function Podium() {
             onPress={() => router.back()}
           />
         </View>
-      </ScrollView>
+      </DefilementVerre>
     </FondSombre>
   )
 }

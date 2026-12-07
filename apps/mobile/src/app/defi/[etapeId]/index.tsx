@@ -1,9 +1,9 @@
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router'
 import { useEffect } from 'react'
 import { Platform, StyleSheet, Text, View, type ViewStyle } from 'react-native'
-import { ScrollView } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
+import { DefilementVerre } from '@/components/ui/DefilementVerre'
 import { EcranChargement, EcranErreur } from '@/components/EcransEtat'
 import { HeroNiveau } from '@/components/HeroNiveau'
 import { BriefJeu } from '@/components/jeux/BriefJeu'
@@ -127,7 +127,7 @@ function ContenuBrief({ brief }: { brief: DonneesBrief }) {
   const ombre = theme.sombre ? null : styles.ombre
 
   return (
-    <ScrollView
+    <DefilementVerre
       style={{ backgroundColor: theme.fond }}
       contentContainerStyle={[
         styles.contenu,
@@ -263,7 +263,7 @@ function ContenuBrief({ brief }: { brief: DonneesBrief }) {
         />
         <Bouton libelle={t('commun.retour')} variante="texte" onPress={() => router.back()} />
       </View>
-    </ScrollView>
+    </DefilementVerre>
   )
 }
 

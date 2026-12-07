@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import type { Debat, MomentDebrief, TourDebat, VerdictDebat } from '@leq/domaine'
 
+import { DefilementVerre } from '@/components/ui/DefilementVerre'
 import { Avatar } from '@/components/Avatar'
 import { Bulle } from '@/components/Bulle'
 import { Couronne } from '@/components/Couronne'
@@ -122,7 +123,8 @@ export default function Debrief() {
 
   return (
     <FondSombre>
-      <ScrollView
+      <DefilementVerre
+        nuit
         ref={defilement}
         style={{ backgroundColor: theme.hero }}
         contentContainerStyle={[
@@ -293,7 +295,7 @@ export default function Debrief() {
             onPress={() => allerAOnglet('moi')}
           />
         </View>
-      </ScrollView>
+      </DefilementVerre>
     </FondSombre>
   )
 }

@@ -7,9 +7,10 @@ import {
 import { useQueryClient } from '@tanstack/react-query'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useEffect, useState } from 'react'
-import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native'
+import { ActivityIndicator, StyleSheet, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
+import { DefilementVerre } from '@/components/ui/DefilementVerre'
 import { useBarreEtatClaire } from '@/components/BarreEtat'
 import { EcranChargement, EcranErreur } from '@/components/EcransEtat'
 import { BonOrdre } from '@/components/jeux/BonOrdre'
@@ -147,7 +148,8 @@ function Fin({
 
   return (
     <FondSombre>
-      <ScrollView
+      <DefilementVerre
+        nuit
         style={{ backgroundColor: theme.hero }}
         contentContainerStyle={[
           styles.contenu,
@@ -197,7 +199,7 @@ function Fin({
             onPress={resultat.reussi ? onRejouer : onContinuer}
           />
         </View>
-      </ScrollView>
+      </DefilementVerre>
     </FondSombre>
   )
 }

@@ -7,7 +7,6 @@ import {
   KeyboardAvoidingView,
   Platform,
   Pressable,
-  ScrollView,
   StyleSheet,
   Text,
   TextInput,
@@ -15,6 +14,7 @@ import {
 } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
+import { DefilementVerre } from '@/components/ui/DefilementVerre'
 import { Bouton } from '@/components/ui/Bouton'
 import { Icone } from '@/components/ui/Icone'
 import { useEcranDevant } from '@/hooks/useEcranDevant'
@@ -64,7 +64,7 @@ export default function EcranRendezVous() {
       style={{ flex: 1, backgroundColor: theme.fond }}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
-      <ScrollView
+      <DefilementVerre
         contentContainerStyle={[styles.contenu, { paddingTop: insets.top + espaces.s }]}
         keyboardShouldPersistTaps="handled"
       >
@@ -101,7 +101,7 @@ export default function EcranRendezVous() {
           ]}
         />
         {message ? <Text style={[styles.message, { color: theme.erreur }]}>{message}</Text> : null}
-      </ScrollView>
+      </DefilementVerre>
       <View style={[styles.pied, { paddingBottom: insets.bottom + espaces.s }]}>
         <Bouton
           libelle={

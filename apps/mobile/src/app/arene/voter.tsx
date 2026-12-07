@@ -1,9 +1,10 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useRouter } from 'expo-router'
 import { useCallback, useEffect, useState } from 'react'
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
+import { DefilementVerre } from '@/components/ui/DefilementVerre'
 import { Bulle } from '@/components/Bulle'
 import { ControleLecture } from '@/components/ControleLecture'
 import { EcranChargement } from '@/components/EcransEtat'
@@ -143,7 +144,7 @@ export default function Voter() {
   if (etat.phase === 'chargement') return <EcranChargement />
 
   return (
-    <ScrollView
+    <DefilementVerre
       style={{ backgroundColor: theme.fond }}
       contentContainerStyle={[
         styles.contenu,
@@ -209,7 +210,7 @@ export default function Voter() {
       <View style={styles.actions}>
         <Bouton libelle={t('commun.retour')} variante="texte" onPress={() => router.back()} />
       </View>
-    </ScrollView>
+    </DefilementVerre>
   )
 }
 

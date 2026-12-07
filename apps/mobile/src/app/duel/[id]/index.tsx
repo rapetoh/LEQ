@@ -3,9 +3,10 @@ import { useQueryClient } from '@tanstack/react-query'
 import * as Clipboard from 'expo-clipboard'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useState } from 'react'
-import { RefreshControl, ScrollView, Share, StyleSheet, Text, View } from 'react-native'
+import { RefreshControl, Share, StyleSheet, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
+import { DefilementVerre } from '@/components/ui/DefilementVerre'
 import { Avatar, AvatarsDuel } from '@/components/Avatar'
 import { ControleLecture } from '@/components/ControleLecture'
 import { EcranChargement, EcranErreur } from '@/components/EcransEtat'
@@ -125,7 +126,7 @@ export default function EcranDuel() {
   const badge = badgeDuel(duel)
 
   return (
-    <ScrollView
+    <DefilementVerre
       refreshControl={
         <RefreshControl
           refreshing={actualisation}
@@ -231,7 +232,7 @@ export default function EcranDuel() {
       <View style={styles.actions}>
         <Bouton libelle={t('commun.retour')} variante="texte" onPress={() => router.back()} />
       </View>
-    </ScrollView>
+    </DefilementVerre>
   )
 }
 

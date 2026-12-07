@@ -1,9 +1,10 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useState } from 'react'
-import { ScrollView, StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
+import { DefilementVerre } from '@/components/ui/DefilementVerre'
 import { Bulle } from '@/components/Bulle'
 import { EcranChargement, EcranErreur } from '@/components/EcransEtat'
 import { Bouton } from '@/components/ui/Bouton'
@@ -70,7 +71,7 @@ export default function Rattrapage() {
   const ex = exercice.data ?? null
 
   return (
-    <ScrollView
+    <DefilementVerre
       style={{ backgroundColor: theme.fond }}
       contentContainerStyle={[
         styles.contenu,
@@ -116,7 +117,7 @@ export default function Rattrapage() {
           onPress={() => void sortir(`/defi/${etape.id}`)}
         />
       </View>
-    </ScrollView>
+    </DefilementVerre>
   )
 }
 

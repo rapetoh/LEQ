@@ -19,6 +19,7 @@ import {
   type ElementTranscription,
   type MomentRetour,
 } from '@leq/domaine'
+import { DefilementVerre } from '@/components/ui/DefilementVerre'
 import { Bulle } from '@/components/Bulle'
 import { ResultatJeu } from '@/components/jeux/ResultatJeu'
 import { EcranChargement, EcranErreur } from '@/components/EcransEtat'
@@ -280,7 +281,7 @@ function ContenuRetour({ retour }: { retour: DonneesRetour }) {
   const ombre = theme.sombre ? null : styles.ombre
 
   return (
-    <ScrollView
+    <DefilementVerre
       ref={defilement}
       style={{ backgroundColor: theme.fond }}
       contentContainerStyle={[
@@ -564,7 +565,7 @@ function ContenuRetour({ retour }: { retour: DonneesRetour }) {
           ))
         )}
       </View>
-    </ScrollView>
+    </DefilementVerre>
   )
 }
 

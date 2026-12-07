@@ -1,14 +1,14 @@
 import { useQuery } from '@tanstack/react-query'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useEffect, useState } from 'react'
-import { ScrollView, StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
+import { DefilementVerre } from '@/components/ui/DefilementVerre'
 import { Bulle } from '@/components/Bulle'
 import { EcranChargement, EcranErreur } from '@/components/EcransEtat'
 import { formaterDuree } from '@/components/EcranPrise'
 import { Bouton } from '@/components/ui/Bouton'
-import { Carte } from '@/components/ui/Carte'
 import { Titre } from '@/components/ui/Titre'
 import { useMinuteries } from '@/hooks/useMinuteries'
 import { t } from '@/i18n/fr'
@@ -68,7 +68,7 @@ export default function Exercice() {
   const revenir = () => (etapeId ? router.replace(`/defi/${etapeId}`) : allerAOnglet('aujourdhui'))
 
   return (
-    <ScrollView
+    <DefilementVerre
       style={{ backgroundColor: theme.fond }}
       contentContainerStyle={[
         styles.contenu,
@@ -123,7 +123,7 @@ export default function Exercice() {
           <Bouton libelle={t('defi.rattrapage.retourDefi')} variante="texte" onPress={revenir} />
         ) : null}
       </View>
-    </ScrollView>
+    </DefilementVerre>
   )
 }
 

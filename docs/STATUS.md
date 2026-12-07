@@ -2694,8 +2694,12 @@ dans `docs/DESIGN-PASS.md` (« A1, A1b, A2, A3, A4 et B4, A6 », 2026-12-06).
 - **La fiche d'un lieu** sur la carte : la carrière sur la nuit avec sa barre d'or, les activités
   construites comme les scènes de la page d'une activité (« La Ville : la fiche d'un lieu »,
   2026-12-06). Vérifiée sur le simulateur (Tribunal, Café). Part dans le build 71.
-- **Le journal** : la liste passait sous l'heure sans verre au défilement ; elle a le verre dépoli
-  des autres pages. Vérifié sur le simulateur. Part dans le build 71.
+- **Le verre sous l'heure partout** : le journal et dix-huit autres pages (duels, face-à-face et
+  son bilan, Récompenses, Rebecca, le retour d'une prise, les défis, le règlement, le vote, le
+  podium, le rendez-vous) défilaient sous l'heure sans verre. Le journal a le verre dépoli des
+  onglets ; les autres passent par `components/ui/DefilementVerre.tsx`, une ScrollView qui porte son
+  verre (clair, ou de nuit sur les pages de nuit). Vérifié sur le simulateur (journal, Récompenses,
+  face-à-face). Part dans le build 71.
 - **Progrès, ce mois-ci** : « 6 scènes jouées » comptait chaque partie, rejouées comprises, à côté
   de « 1 scène gagnée » qui compte les scènes distinctes ; sous trois « Gagné » de la même scène dans
   le journal, la ligne se contredisait. Le premier chiffre dit « parties jouées » (`progres.mois.scenes`,

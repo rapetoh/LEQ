@@ -1,18 +1,10 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useRouter } from 'expo-router'
 import { useState } from 'react'
-import {
-  Alert,
-  Pressable,
-  RefreshControl,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native'
+import { Alert, Pressable, RefreshControl, StyleSheet, Text, TextInput, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
+import { DefilementVerre } from '@/components/ui/DefilementVerre'
 import { useBarreEtatClaire } from '@/components/BarreEtat'
 import { EcranChargement, EcranErreur } from '@/components/EcransEtat'
 import { MarqueRetor } from '@/components/MarqueRetor'
@@ -173,7 +165,8 @@ export default function PreparerDebat() {
   return (
     <FondSombre>
       <View style={[styles.ecran, { backgroundColor: theme.hero }]}>
-        <ScrollView
+        <DefilementVerre
+          nuit
           refreshControl={
             <RefreshControl
               refreshing={actualisation}
@@ -423,7 +416,7 @@ export default function PreparerDebat() {
               </View>
             </View>
           </View>
-        </ScrollView>
+        </DefilementVerre>
 
         <View
           style={[
