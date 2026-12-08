@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
@@ -116,8 +116,11 @@ describe('Defis', () => {
     expect(screen.getByText('5 min')).toBeInTheDocument()
     expect(screen.getByText('50 points')).toBeInTheDocument()
     expect(await screen.findAllByText('validé à 18 sur 30')).not.toHaveLength(0)
-    expect(screen.getAllByText('Provisoire')).toHaveLength(2)
-    expect(screen.getByText('Validé')).toBeInTheDocument()
+    // « Provisoire » marks a row only in an act that mixes both: act 2, provisional throughout,
+    // says it once in its line (« 1 provisoire »). A défi that is final carries no badge.
+    expect(screen.getAllByText('Provisoire')).toHaveLength(1)
+    expect(screen.getByText(/Acte 2 · 1 défi · 1 provisoire/)).toBeInTheDocument()
+    expect(screen.queryByText('Validé')).toBeNull()
     expect(screen.getByText('Inactif')).toBeInTheDocument()
     expect(screen.getByText(/2 défis/)).toBeInTheDocument()
   })
@@ -172,7 +175,7 @@ describe('Defis', () => {
     expect(screen.getByRole('button', { name: 'Enregistrer' })).toBeDisabled()
   })
 
-  it('deletes an empty act after confirming, and greys the button out while défis are in it', async () => {
+  it('deletes an empty act from its window after confirming, and says how while défis are in it', async () => {
     vi.mocked(services.supprimerModeleActe).mockResolvedValue()
     const vide: ModeleActe = {
       ordre: 5,
@@ -185,14 +188,23 @@ describe('Defis', () => {
     rendre([], [...ACTES, vide])
     // Numbered by its place: the third act, though it is stored as the fifth.
     expect(await screen.findByText(/Acte 3 · 0 défis/)).toBeInTheDocument()
-    const plein = screen.getByRole('button', {
-      name: "Pour supprimer l'acte, déplace d'abord ses 2 défis dans un autre acte.",
-    })
-    expect(plein).toHaveAttribute('aria-disabled', 'true')
-    await userEvent.click(plein)
-    expect(screen.queryByText(/Supprimer l'acte « Poser sa voix »/)).toBeNull()
+    // No bin on the acts themselves: deleting is in the act's window.
+    expect(screen.queryByRole('button', { name: /^Supprimer l'acte/ })).toBeNull()
 
-    await userEvent.click(screen.getByRole('button', { name: /^Supprimer l'acte .*Test.*$/ }))
+    await userEvent.click(screen.getAllByRole('button', { name: "Modifier l'acte" })[0]!)
+    const plein = screen.getByRole('dialog', { name: "Modifier l'acte" })
+    expect(plein).toHaveTextContent(
+      "Pour supprimer l'acte, déplace d'abord ses 2 défis dans un autre acte.",
+    )
+    expect(within(plein).queryByRole('button', { name: "Supprimer l'acte" })).toBeNull()
+    await userEvent.click(within(plein).getByRole('button', { name: 'Annuler' }))
+
+    await userEvent.click(screen.getAllByRole('button', { name: "Modifier l'acte" })[2]!)
+    await userEvent.click(
+      within(screen.getByRole('dialog', { name: "Modifier l'acte" })).getByRole('button', {
+        name: "Supprimer l'acte",
+      }),
+    )
     expect(screen.getByText("Supprimer l'acte « Test » ?")).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Supprimer' }))
     await waitFor(() => expect(services.supprimerModeleActe).toHaveBeenCalled())

@@ -2768,6 +2768,11 @@ dans `docs/DESIGN-PASS.md` (« A1, A1b, A2, A3, A4 et B4, A6 », 2026-12-06).
   numérotées, la règle qui s'ouvre d'un clic ; les filtres en pastilles sur téléphone (« L'espace
   de Rebecca : les personnes, les annonces, les personnages, le parcours »). Vérifié connecté au
   compte admin, à 1440 et à 402 px. Mis en ligne avec `fly deploy`.
+- **Les défis et les exercices, sans doublons** (2026-12-07) : un crayon par acte, la suppression
+  d'un acte dans sa fenêtre ; « Provisoire » dit une fois quand tout l'acte l'est, plus de
+  « Validé » par défi, plus de seuil sur un jeu ; plus de bordure orange sur les compétences sans
+  exercice (« L'espace de Rebecca : les défis et les exercices, sans doublons »). Vérifié connecté au
+  compte admin à 1440 px. Mis en ligne avec `fly deploy`.
 - **Progrès, ce mois-ci** : « 6 scènes jouées » comptait chaque partie, rejouées comprises, à côté
   de « 1 scène gagnée » qui compte les scènes distinctes ; sous trois « Gagné » de la même scène dans
   le journal, la ligne se contredisait. Le premier chiffre dit « parties jouées » (`progres.mois.scenes`,

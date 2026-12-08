@@ -21,10 +21,6 @@
   overflow: hidden;
 }
 
-.competenceManque {
-  border-color: color-mix(in srgb, var(--or) 55%, var(--ligne));
-}
-
 .entete {
   display: flex;
   align-items: flex-start;

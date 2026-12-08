@@ -133,9 +133,10 @@ export function Defis() {
           acte: groupes[indexRenomme]!.acte,
           ordre: renommage!,
           numero: indexRenomme + 1,
+          defis: groupes[indexRenomme]!.defis.length,
         }
       : nouvelActe
-        ? { acte: undefined, ordre: prochainActe, numero: groupes.length + 1 }
+        ? { acte: undefined, ordre: prochainActe, numero: groupes.length + 1, defis: 0 }
         : null
   const fermerActe = () => {
     setNouvelActe(false)
@@ -212,7 +213,6 @@ export function Defis() {
               onOuvrirRenommage={() => setRenommage(groupe.acte.ordre)}
               onDeplacer={deplacer}
               onDupliquer={setADupliquer}
-              onSupprimer={() => setASupprimer(groupe.acte)}
             />
           ))}
           <button type="button" className={local.nouvelActe} onClick={() => setNouvelActe(true)}>
@@ -234,6 +234,18 @@ export function Defis() {
             enregistrement={acte.isPending}
             onEnregistrer={(valeur) => acte.mutate(valeur)}
             onAnnuler={fermerActe}
+            {...(acteEdite.acte
+              ? {
+                  suppression: {
+                    defis: acteEdite.defis,
+                    onSupprimer: () => {
+                      const aRetirer = acteEdite.acte
+                      fermerActe()
+                      if (aRetirer) setASupprimer(aRetirer)
+                    },
+                  },
+                }
+              : {})}
           />
         ) : null}
       </DialogueEdition>
@@ -340,7 +352,6 @@ function Acte({
   onOuvrirRenommage,
   onDeplacer,
   onDupliquer,
-  onSupprimer,
 }: {
   groupe: GroupeActe
   /** Its place among the acts, which is the number people read. */
@@ -352,7 +363,6 @@ function Acte({
   onOuvrirRenommage: () => void
   onDeplacer: (defi: Defi, direction: 'haut' | 'bas') => void
   onDupliquer: (defi: Defi) => void
-  onSupprimer: () => void
 }) {
   const { acte, defis } = groupe
   const provisoires = defis.filter((d) => d.provisoire).length
@@ -398,30 +408,16 @@ function Acte({
           >
             {fr.defis.ajouterDefiIci}
           </Link>
-          <button type="button" className="bouton bouton-discret" onClick={onOuvrirRenommage}>
-            {fr.defis.modifierActe}
-          </button>
-          {/* Greyed out while défis are in it, with the reason on hover: an act is emptied by
-                moving its défis, and the database refuses the rest. */}
+          {/* The act's own window holds its title, its subtitle, its goal and its deletion: one
+              pencil here instead of a word and a bin on every act. */}
           <button
             type="button"
-            className={`${local.icone} ${defis.length > 0 ? local.iconeInactive : ''}`}
-            aria-disabled={defis.length > 0 ? 'true' : undefined}
-            title={
-              defis.length > 0
-                ? fr.defis.supprimerActeImpossible(defis.length)
-                : fr.defis.supprimerActe(acte.titre)
-            }
-            aria-label={
-              defis.length > 0
-                ? fr.defis.supprimerActeImpossible(defis.length)
-                : fr.defis.supprimerActe(acte.titre)
-            }
-            onClick={() => {
-              if (defis.length === 0) onSupprimer()
-            }}
+            className={local.icone}
+            aria-label={fr.defis.modifierActe}
+            title={fr.defis.modifierActe}
+            onClick={onOuvrirRenommage}
           >
-            <Picto nom="corbeille" />
+            <Picto nom="crayon" />
           </button>
           <span
             className={`${local.chevron} ${ouvert ? local.chevronOuvert : ''}`}
@@ -464,18 +460,20 @@ function Acte({
                       <Picto nom="points" />
                       {fr.defis.points(defi.points)}
                     </span>
-                    <span className={local.puce}>
-                      <Picto nom="seuil" />
-                      {fr.defis.seuil(String(defi.seuil_reussite).replace('.', ','), noteMax)}
-                    </span>
+                    {/* A game is won by its own rule: its threshold is 0 and is not read. */}
+                    {defi.format === 'jeu' ? null : (
+                      <span className={local.puce}>
+                        <Picto nom="seuil" />
+                        {fr.defis.seuil(String(defi.seuil_reussite).replace('.', ','), noteMax)}
+                      </span>
+                    )}
                   </div>
                 </div>
                 <div className={local.etats}>
-                  {defi.provisoire ? (
+                  {/* Said once in the act's line when every défi of it is provisional. */}
+                  {defi.provisoire && provisoires < defis.length ? (
                     <span className={styles.badge}>{fr.banques.badges.provisoire}</span>
-                  ) : (
-                    <span className={styles.badgeValide}>{fr.banques.badges.valide}</span>
-                  )}
+                  ) : null}
                   {defi.obligatoire ? null : (
                     <span className={styles.badgeInactif}>{fr.banques.badges.reserve}</span>
                   )}
@@ -524,7 +522,7 @@ function Acte({
   )
 }
 
-type NomPicto = 'format' | 'duree' | 'points' | 'seuil' | 'haut' | 'bas' | 'copie' | 'corbeille'
+type NomPicto = 'format' | 'duree' | 'points' | 'seuil' | 'haut' | 'bas' | 'copie' | 'crayon'
 
 /** Small line icons, one stroke weight, drawn for this page's tags and tools. */
 function Picto({ nom }: { nom: NomPicto }) {
@@ -545,10 +543,10 @@ function Picto({ nom }: { nom: NomPicto }) {
     ),
     haut: <path d="m5 12 5-5 5 5" />,
     bas: <path d="m5 8 5 5 5-5" />,
-    corbeille: (
+    crayon: (
       <>
-        <path d="M4 6h12M8 6V4.5h4V6" />
-        <path d="M5.5 6l.8 10a1.5 1.5 0 0 0 1.5 1.4h4.4a1.5 1.5 0 0 0 1.5-1.4l.8-10" />
+        <path d="M12.8 4.2a1.8 1.8 0 0 1 2.5 0l.5.5a1.8 1.8 0 0 1 0 2.5L7.5 15.5 4 16l.5-3.5z" />
+        <path d="M11.5 5.5l3 3" />
       </>
     ),
     copie: (
@@ -581,12 +579,18 @@ function FormulaireActe({
   enregistrement,
   onEnregistrer,
   onAnnuler,
+  suppression,
 }: {
   acte: ModeleActe | undefined
   ordre: number
   enregistrement: boolean
   onEnregistrer: (valeur: ModeleActeEditable) => void
   onAnnuler: () => void
+  /**
+   * An act that exists can be deleted from here once it is empty: an act is emptied by moving
+   * its défis, and the database refuses the rest, so while it holds some the footer says how.
+   */
+  suppression?: { defis: number; onSupprimer: () => void }
 }) {
   const id = useId()
   const [titre, setTitre] = useState(acte?.titre ?? '')
@@ -646,6 +650,19 @@ function FormulaireActe({
             {fr.commun.annuler}
           </button>
         </div>
+        {suppression === undefined ? null : suppression.defis > 0 ? (
+          <p className={local.suppressionImpossible}>
+            {fr.defis.supprimerActeImpossible(suppression.defis)}
+          </p>
+        ) : (
+          <button
+            type="button"
+            className="bouton bouton-discret-danger"
+            onClick={suppression.onSupprimer}
+          >
+            {fr.defis.supprimerCetActe}
+          </button>
+        )}
       </div>
     </form>
   )

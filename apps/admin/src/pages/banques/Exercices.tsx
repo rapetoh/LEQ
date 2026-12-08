@@ -243,10 +243,7 @@ function Competence({
   const manque = sansExercice(groupe)
   const idTitre = useId()
   return (
-    <section
-      className={`${local.competence} ${manque ? local.competenceManque : ''}`}
-      aria-labelledby={idTitre}
-    >
+    <section className={local.competence} aria-labelledby={idTitre}>
       <header className={local.entete}>
         <div className={local.enteteTextes}>
           <h2 id={idTitre} className={local.nom}>

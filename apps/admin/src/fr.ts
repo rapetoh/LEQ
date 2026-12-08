@@ -531,6 +531,7 @@ export const fr = {
     supprimerActeTitre: (titre: string) =>
       `Supprimer l'acte \u00ab\u202f${titre}\u202f\u00bb\u202f?`,
     supprimerActeMessage: 'Les personnes qui y ont déjà des étapes les gardent.',
+    supprimerCetActe: "Supprimer l'acte",
     supprimer: 'Supprimer',
     acteSupprime: 'Acte supprimé.',
     erreurSuppressionActe: "L'acte n'a pas pu être supprimé.",
