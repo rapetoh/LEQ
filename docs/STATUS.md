@@ -2841,6 +2841,14 @@ ligne, y compris les listes que l'outil d'écrans ne montre pas) et le texte ven
   Sur la page d'un duel, la carte sous les deux sièges ne répète plus ce qu'ils disent (« Personne
   n'a encore rejoint le duel. », « Ta réponse est envoyée », « {{nom}} n'a pas encore répondu. ») :
   les sièges disent qui est là et qui a répondu, la carte dit la suite et le temps qui reste.
+- **Admin, 2026-12-07** : « provisoire » ne s'affiche plus nulle part. Les trois phrases « Ces
+  thèses / sujets / textes sont provisoires. Remplace-les par les tiens. » sont retirées ; l'état
+  s'appelle « À relire » (pastille, sous-titre d'un acte, « À finir » de l'accueil, interrupteur des
+  formulaires) et ses cinq lignes d'aide (« Désactive-le quand… », « Laisse-le activé tant que… »)
+  sont retirées. Retirées aussi : l'aide d'une distinction (« elle n'a ni coût ni plafond »), celle
+  du lien de réservation d'un atelier, la phrase de présentation de la modération ; l'aide de la
+  récompense d'un atelier, qui répétait son libellé, devient « Optionnelle. ». Règle dans
+  `docs/STRINGS.md`, point 7.
 - **Build 71**, archivé depuis `/Users/roch/Desktop/LEQ-build71` à bca3a58 et envoyé sur App Store
   Connect le 2026-12-07 par `xcodebuild -exportArchive` avec `apps/mobile/exportOptions.plist`
   (« Upload succeeded », `CFBundleVersion` 71) : la passe d'écrans du 2026-12-06 (La Ville, défier un

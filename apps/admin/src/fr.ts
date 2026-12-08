@@ -129,7 +129,7 @@ export const fr = {
       theses: 'Thèses du face-à-face',
       defis: 'Défis',
       exercices: 'Exercices',
-      provisoires: (n: number) => (n === 1 ? '1 provisoire' : `${n} provisoires`),
+      provisoires: (n: number) => `${n} à relire`,
     },
 
     etat: {
@@ -472,7 +472,7 @@ export const fr = {
       jeu: 'Jeu',
     },
     badges: {
-      provisoire: 'Provisoire',
+      provisoire: 'À relire',
       valide: 'Validé',
       inactif: 'Inactif',
       reserve: 'Réservé aux règles',
@@ -498,8 +498,7 @@ export const fr = {
       choisirCompetence: 'Choisis une compétence',
       nouvelleCompetence: 'Nouvelle compétence…',
       nomCompetence: 'Nom de la nouvelle compétence',
-      provisoire: 'Provisoire',
-      provisoireAide: 'Désactive-le quand la consigne est la tienne.',
+      provisoire: 'À relire',
       actif: 'Actif',
       obligatoire: 'Pour tout le monde',
       obligatoireAide: 'Sinon, réservé à tes règles.',
@@ -519,7 +518,7 @@ export const fr = {
     toutReplier: 'Tout replier',
     deplier: (acte: string) => `Déplier ${acte}`,
     replier: (acte: string) => `Replier ${acte}`,
-    nombreProvisoires: (n: number) => (n === 1 ? '1 provisoire' : `${n} provisoires`),
+    nombreProvisoires: (n: number) => `${n} à relire`,
     minutes: (n: number) => `${n}\u00a0min`,
     points: (n: number) => `${n}\u00a0points`,
     modifierActe: "Modifier l'acte",
@@ -882,7 +881,6 @@ export const fr = {
     plafond: (n: number) => (n === 1 ? '1 par mois' : `${n} par mois`),
     sansPlafond: 'sans plafond',
     horsBoutique: 'Retirée de la boutique',
-    toutesProvisoires: 'Ces textes sont provisoires. Remplace-les par les tiens.',
     dictee: {
       ouvrir: 'Dicter la récompense',
       modifier: 'Dicter une modification',
@@ -907,9 +905,7 @@ export const fr = {
       cout: 'Coût en points',
       plafond: 'Plafond par mois',
       plafondAide: 'Laisse vide pour ne pas limiter.',
-      distinctionAide: "C'est toi qui la remets : elle n'a ni coût ni plafond.",
-      provisoire: 'Texte provisoire',
-      provisoireAide: 'Désactive-le quand ce texte est le tien.',
+      provisoire: 'À relire',
       actif: 'Dans la boutique',
     },
   },
@@ -1263,10 +1259,8 @@ export const fr = {
       places: 'Places',
       placesAide: 'Laisse vide pour ne pas afficher de nombre.',
       lien: 'Lien de réservation',
-      lienAide: "La réservation se fait chez toi, hors de l'application.",
       recompense: 'Récompense qui donne une place',
-      recompenseAide:
-        "Optionnelle. La récompense de la boutique qui s'échange contre une place à cet atelier.",
+      recompenseAide: 'Optionnelle.',
       sansRecompense: 'Aucune',
       publie: 'Publié',
       publieAide: "Visible dans l'application dès l'enregistrement.",
@@ -1354,7 +1348,6 @@ export const fr = {
   },
 
   sujets: {
-    toutesProvisoires: 'Ces sujets sont provisoires. Remplace-les par les tiens.',
     titre: "Les sujets de l'Arène",
     banqueVide: 'Aucun sujet neuf en attente.',
     semaine: {
@@ -1465,7 +1458,6 @@ export const fr = {
       consigneAide: 'Optionnelle. Ce que tu attends du passage, en une ligne.',
       ordre: 'Ordre de passage',
       duree: 'Durée maximale',
-      provisoireAide: "Laisse-le activé tant que le texte n'est pas le tien.",
       prix: 'À gagner cette semaine',
       prixAide:
         'Optionnel. Ce que gagne la première place, par exemple «\u202f2 heures avec Rebecca\u202f».',
@@ -1493,7 +1485,6 @@ export const fr = {
   },
 
   theses: {
-    toutesProvisoires: 'Ces thèses sont provisoires. Remplace-les par les tiennes.',
     titre: 'Les thèses du face-à-face',
     horsLigne: 'Le face-à-face est hors ligne.',
     creer: 'Créer une thèse',
@@ -1520,7 +1511,6 @@ export const fr = {
       texteAide: 'Une phrase affirmative.',
       ton: 'Ton de Rétor',
       ordre: 'Ordre',
-      provisoireAide: "Laisse-le activé tant que la thèse n'est pas la tienne.",
       active: 'Active',
     },
   },
@@ -1640,8 +1630,7 @@ export const fr = {
 
   moderation: {
     titre: 'La modération',
-    intro:
-      "Relis les prises retenues par le contrôle automatique. La politique, la religion et l'éthique ne sont pas des motifs de retrait.",
+    intro: "La politique, la religion et l'éthique ne sont pas des motifs de retrait.",
     filtres: {
       libelle: 'Afficher les prises',
       signalee: 'À relire',

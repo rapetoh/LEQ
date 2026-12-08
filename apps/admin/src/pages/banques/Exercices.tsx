@@ -412,7 +412,6 @@ function FormulaireExercice({
           <label htmlFor={`${id}-provisoire`} className="etiquette" style={{ marginBottom: 0 }}>
             {c.provisoire}
           </label>
-          <p className={styles.aide}>{c.provisoireAide}</p>
         </div>
       </div>
       <div className={styles.interrupteurLigne}>

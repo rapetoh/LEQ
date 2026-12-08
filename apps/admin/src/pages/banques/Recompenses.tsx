@@ -141,8 +141,7 @@ export function Recompenses() {
         <Vide icone="chercher" titre={fr.etats.aucunResultat} texte={fr.etats.aucunResultatTexte} />
       ) : (
         <>
-          {/* Said once above the list when it is true of every row, never once per row. */}
-          {toutesProvisoires ? <p className={lignes.note}>{r.toutesProvisoires}</p> : null}
+          {/* A row says « À relire » only when the list mixes; the home's « À finir » counts them. */}
           <div className={`carte ${lignes.liste}`}>
             {filtre.resultats.map((recompense) => (
               <Ligne
@@ -372,9 +371,7 @@ function FormulaireRecompense({
           />
         </Champ>
       </div>
-      {distinction ? (
-        <p className={styles.aide}>{c.distinctionAide}</p>
-      ) : (
+      {distinction ? null : (
         <div className={styles.grilleChamps}>
           <Champ
             id={`${id}-cout`}
@@ -452,7 +449,6 @@ function FormulaireRecompense({
             <label htmlFor={`${id}-provisoire`} className="etiquette" style={{ marginBottom: 0 }}>
               {c.provisoire}
             </label>
-            <p className={styles.aide}>{c.provisoireAide}</p>
           </div>
         </div>
       ) : null}

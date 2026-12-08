@@ -22,7 +22,6 @@ import {
 import { chargerTheses, cleRequeteTheses, creerThese, modifierThese } from '../../services/arene'
 import { chargerDrapeaux, cleRequeteDrapeaux } from '../../services/drapeaux'
 import { Champ, Nombre } from '../banques/FormulaireDefi'
-import lignes from '../../composants/Lignes.module.css'
 import styles from '../banques/Banques.module.css'
 
 /**
@@ -122,8 +121,7 @@ export function Theses() {
         <Vide icone="chercher" titre={fr.etats.aucunResultat} texte={fr.theses.aucunResultat} />
       ) : (
         <>
-          {/* Said once above the list when it is true of every row, never once per row. */}
-          {toutesProvisoires ? <p className={lignes.note}>{fr.theses.toutesProvisoires}</p> : null}
+          {/* A row says « À relire » only when the list mixes; the home's « À finir » counts them. */}
           <div className={`carte ${styles.liste}`}>
             {[...filtre.resultats]
               .sort((a, b) => a.ordre - b.ordre)
@@ -306,7 +304,6 @@ function FormulaireThese({
             <label htmlFor={`${id}-provisoire`} className="etiquette" style={{ marginBottom: 0 }}>
               {c.provisoire}
             </label>
-            <p className={styles.aide}>{s.provisoireAide}</p>
           </div>
         </div>
       ) : null}

@@ -114,7 +114,7 @@ describe('Accueil', () => {
   it('keeps the défis and the exercises when La Ville is off', async () => {
     rendre(tableau({ etat: { ...tableau().etat, drapeaux: { ville: false, arene: true } } }))
     const finir = (await screen.findByRole('heading', { name: 'À finir' })).closest('section')!
-    expect(within(finir).getByRole('link', { name: /Défis/ })).toHaveTextContent('19 provisoires')
+    expect(within(finir).getByRole('link', { name: /Défis/ })).toHaveTextContent('19 à relire')
     expect(within(finir).queryByText(/Scènes de La Ville/)).toBeNull()
     expect(screen.getByText('Défis validés')).toBeInTheDocument()
     expect(screen.getByText('Aucun sujet en cours')).toBeInTheDocument()

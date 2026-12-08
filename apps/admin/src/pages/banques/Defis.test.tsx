@@ -117,9 +117,9 @@ describe('Defis', () => {
     expect(screen.getByText('50 points')).toBeInTheDocument()
     expect(await screen.findAllByText('validé à 18 sur 30')).not.toHaveLength(0)
     // « Provisoire » marks a row only in an act that mixes both: act 2, provisional throughout,
-    // says it once in its line (« 1 provisoire »). A défi that is final carries no badge.
-    expect(screen.getAllByText('Provisoire')).toHaveLength(1)
-    expect(screen.getByText(/Acte 2 · 1 défi · 1 provisoire/)).toBeInTheDocument()
+    // says it once in its line (« 1 à relire »). A défi that is final carries no badge.
+    expect(screen.getAllByText('À relire')).toHaveLength(1)
+    expect(screen.getByText(/Acte 2 · 1 défi · 1 à relire/)).toBeInTheDocument()
     expect(screen.queryByText('Validé')).toBeNull()
     expect(screen.getByText('Inactif')).toBeInTheDocument()
     expect(screen.getByText(/2 défis/)).toBeInTheDocument()

@@ -196,6 +196,16 @@ the system does with it. Concretely:
   passe » in three steps is gone; Rétor's card says « Il défend une thèse. À toi de la
   contredire. » and the button does the rest.
 
+- A field's help never repeats its label (« Récompense qui donne une place » over « La récompense
+  de la boutique qui s'échange contre une place »), and a field the form hides is not explained
+  (« elle n'a ni coût ni plafond »).
+- « Provisoire » is our word for a stand-in we seeded, not Rebecca's. In the admin that state is
+  « À relire », the word the scenes already use: a badge on the rows still to read when a list
+  mixes them, a count on the home's « À finir », a switch labelled « À relire » in the form. No
+  sentence tells her the content is provisional or orders her to replace it (« Ces thèses sont
+  provisoires. Remplace-les par les tiennes. », found by Roch on 2026-12-07 after it had been
+  approved line by line), and no help line explains the switch.
+
 The test before keeping such a sentence: delete it and look at the page. If the title, the labels
 and the buttons still say everything, it goes.
 

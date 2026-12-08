@@ -364,7 +364,7 @@ function FormulaireAtelier({
         aide={c.imageAide}
       />
       <div className={styles.grilleChamps}>
-        <Champ id={`${id}-lien`} libelle={c.lien} aide={c.lienAide}>
+        <Champ id={`${id}-lien`} libelle={c.lien}>
           <input
             id={`${id}-lien`}
             className="champ"
