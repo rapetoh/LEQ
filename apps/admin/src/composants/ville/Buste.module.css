@@ -1,0 +1,8 @@
+/* The figure stands in a round frame of the page's light blue, cut at the shoulders. */
+.buste {
+  flex: none;
+  display: block;
+  border-radius: 50%;
+  background: var(--bleu-clair);
+  overflow: hidden;
+}

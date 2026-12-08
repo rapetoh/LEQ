@@ -1,0 +1,55 @@
+/* A person's sheet: the facts as label and value, one per line, then what can be done. */
+.fiche {
+  display: grid;
+  gap: 18px;
+}
+
+.faits {
+  margin: 0;
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon);
+  overflow: hidden;
+}
+
+.fait {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 12px;
+  padding: 11px 14px;
+}
+
+.fait + .fait {
+  border-top: 1px solid var(--ligne);
+}
+
+.fait dt {
+  color: var(--texte-3);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.fait dd {
+  margin: 0;
+  color: var(--bleu-nuit);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* The suspension stands apart from the plan, at the right end of the row. */
+.actions :global(.pousse) {
+  margin-left: auto;
+}
+
+@media (max-width: 520px) {
+  .fait {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}

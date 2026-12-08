@@ -9,6 +9,7 @@ import { BarreOutils, Echec, Squelette, Vide } from '../../composants/Etats'
 import { useNotifier } from '../../composants/toastContext'
 import { ApercuVille } from '../../composants/ville/ApercuVille'
 import { fr } from '../../fr'
+import { Buste } from '../../composants/ville/Buste'
 import { commandePortrait, verifierTexte, type ErreurTexte } from '../../modele/ville'
 import {
   chargerPersonnages,
@@ -99,9 +100,10 @@ export function Personnages() {
                   className={`${styles.personnage} ${p.actif ? '' : styles.ligneInactive}`}
                   onClick={() => setEdition(p.cle)}
                 >
+                  <Buste apparence={p.apparence} />
                   <span className={styles.personnageNom}>{p.nom}</span>
                   <span className={styles.personnageRole}>{p.role}</span>
-                  <span className={styles.badges}>
+                  <span className={`${styles.badges} ${styles.personnageBadges}`}>
                     <span className={`${styles.badge} ${styles.personnageVoix}`}>
                       {nomVoix(p.voix)}
                     </span>

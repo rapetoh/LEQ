@@ -2761,6 +2761,13 @@ dans `docs/DESIGN-PASS.md` (« A1, A1b, A2, A3, A4 et B4, A6 », 2026-12-06).
   image (`apps/admin/public/lieux`, copiées de `apps/mobile/assets/lieux` en 220 px) ; les réglages
   alignés ; le compte à droite des filtres (« L'espace de Rebecca : les listes s'ouvrent d'un
   clic »). Vérifié connecté au compte admin, à 1440 et à 402 px. Mis en ligne avec `fly deploy`.
+- **Les personnes, les annonces, les personnages et le parcours de l'espace de Rebecca** (2026-12-07) :
+  la fiche d'une personne (formule, région, suspension) avec ses actions, les comptes sans
+  inscription dans leur onglet ; l'aperçu de l'annonce en iPhone verrouillé à l'échelle ; un buste
+  par personnage (`composants/ville/Buste.tsx`, tiré de `apparence`) ; le parcours en étapes
+  numérotées, la règle qui s'ouvre d'un clic ; les filtres en pastilles sur téléphone (« L'espace
+  de Rebecca : les personnes, les annonces, les personnages, le parcours »). Vérifié connecté au
+  compte admin, à 1440 et à 402 px. Mis en ligne avec `fly deploy`.
 - **Progrès, ce mois-ci** : « 6 scènes jouées » comptait chaque partie, rejouées comprises, à côté
   de « 1 scène gagnée » qui compte les scènes distinctes ; sous trois « Gagné » de la même scène dans
   le journal, la ligne se contredisait. Le premier chiffre dit « parties jouées » (`progres.mois.scenes`,

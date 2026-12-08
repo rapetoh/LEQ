@@ -1179,6 +1179,8 @@ export const fr = {
     confirmer: 'Envoyer',
     revenir: 'Revenir',
     apercu: 'Aperçu',
+    // The time a notification shows when it has just arrived, as the iPhone says it in French.
+    maintenant: 'maintenant',
     compteur: (n: number, max: number) => `${n}/${max}`,
     dictee: {
       ouvrir: "Dicter l'annonce",
@@ -1275,11 +1277,28 @@ export const fr = {
     nombre: (n: number) => (n === 1 ? '1 compte' : `${n} comptes`),
     rechercher: 'Chercher une personne',
     filtrer: 'Filtrer les comptes',
-    filtres: { tous: 'Tous', suspendus: 'Suspendus', admins: 'Admins' },
+    filtres: {
+      inscrits: 'Inscrits',
+      sans_inscription: 'Sans inscription',
+      suspendus: 'Suspendus',
+      admins: 'Admins',
+    },
     vides: {
-      tous: 'Aucun compte pour le moment.',
+      inscrits: "Personne ne s'est encore inscrit.",
+      sans_inscription: 'Tout le monde est inscrit.',
       suspendus: 'Aucun compte suspendu.',
       admins: 'Aucun admin.',
+    },
+    // The sheet a row opens: who the person is, their plan, and what can be done for them.
+    fiche: {
+      depuis: 'Depuis le',
+      region: 'Région',
+      formule: 'Formule',
+      role: 'Rôle',
+      suspenduLe: 'Suspendu le',
+      motif: 'Motif',
+      parAbonnement: (formule: string) => `${formule}, par abonnement`,
+      suspendre: 'Suspendre le compte',
     },
     erreurChargement: 'Impossible de charger les comptes.',
     erreur: "Le compte n'a pas pu être mis à jour.",
@@ -1288,7 +1307,6 @@ export const fr = {
     admin: 'Admin',
     suspendu: 'Suspendu',
     depuis: (date: string) => `Depuis le ${date}`,
-    suspenduLe: (date: string) => `suspendu le ${date}`,
     suspendre: 'Suspendre',
     reactiver: 'Réactiver',
     suspendreTitre: (prenom: string | null) =>
@@ -1514,7 +1532,6 @@ export const fr = {
     creer: 'Ajouter une règle',
     creerTitre: 'Nouvelle règle',
     modifierTitre: 'Modifier la règle',
-    modifier: 'Modifier',
     supprimer: 'Supprimer',
     supprimerTitre: 'Supprimer cette règle\u202f?',
     vide: 'Aucune règle pour le moment.',

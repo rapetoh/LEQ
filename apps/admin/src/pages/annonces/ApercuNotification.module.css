@@ -1,0 +1,155 @@
+/* A locked iPhone, to scale: a 393-point screen drawn 314 px wide (0.8), every size below is the
+   lock screen's own times 0.8, in the phone's own font, so a title cut here is cut there. The
+   night of the app as wallpaper, the date and the time, the notification near the bottom where it
+   lands, the bar under it. It stays in view while the form scrolls. */
+.apercu {
+  position: sticky;
+  top: 84px;
+}
+
+.telephone {
+  width: 330px;
+  padding: 8px;
+  border-radius: 50px;
+  background: #0a0e16;
+  box-shadow:
+    inset 0 0 0 1.5px #2b3342,
+    0 24px 50px rgba(0, 22, 54, 0.28);
+}
+
+.ecran {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  aspect-ratio: 393 / 852;
+  padding: 9px 6px 7px;
+  border-radius: 42px;
+  overflow: hidden;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+  background:
+    radial-gradient(110% 60% at 15% 0%, rgba(17, 77, 168, 0.85), transparent 62%),
+    radial-gradient(90% 50% at 100% 100%, rgba(255, 94, 1, 0.55), transparent 58%),
+    linear-gradient(180deg, #0b2a5c 0%, #001636 100%);
+}
+
+.ilot {
+  width: 100px;
+  height: 29px;
+  border-radius: 999px;
+  background: #000;
+}
+
+.date {
+  margin-top: 26px;
+  font-size: 15px;
+  font-weight: 600;
+  opacity: 0.88;
+}
+
+.heure {
+  font-size: 76px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.notification {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 8px;
+  width: 100%;
+  margin-top: auto;
+  padding: 11px 11px 11px 10px;
+  border-radius: 19px;
+  background: rgba(246, 246, 248, 0.82);
+  backdrop-filter: blur(18px);
+  color: #111;
+  text-align: left;
+}
+
+.icone {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+}
+
+.texte {
+  min-width: 0;
+}
+
+.ligneTitre {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+/* One line for the title, four for the message: what the lock screen shows before a tap. */
+.titre {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.quand {
+  flex: none;
+  margin-left: auto;
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 10.5px;
+}
+
+.corps {
+  display: -webkit-box;
+  margin-top: 1px;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+}
+
+/* The lines of a notification not written yet: drawn empty, the width of what will come. */
+.vide {
+  display: block;
+  height: 10px;
+  margin: 3px 0;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.14);
+}
+
+.videCorps {
+  height: 8px;
+  background: rgba(0, 0, 0, 0.09);
+}
+
+.barre {
+  flex: none;
+  width: 96px;
+  height: 4px;
+  margin-top: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+/* Under the form on a narrow screen: the top of the phone only, so the page does not end on a
+   tall picture. */
+@media (max-width: 960px) {
+  .apercu {
+    position: static;
+  }
+
+  .telephone {
+    max-width: 100%;
+  }
+
+  .ecran {
+    aspect-ratio: auto;
+    height: 420px;
+  }
+}

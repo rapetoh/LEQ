@@ -75,18 +75,22 @@ const ALIX = '00000000-0000-4000-8000-00000000000a'
 const BEA = '00000000-0000-4000-8000-00000000000b'
 const CHLOE = '00000000-0000-4000-8000-00000000000c'
 const REBECCA = '00000000-0000-4000-8000-0000000000ad'
+const DORA = '00000000-0000-4000-8000-00000000000d'
 
-function rendre() {
-  vi.mocked(services.chargerProfils).mockResolvedValue([
+function rendre(
+  profils: Profil[] = [
     profil(ALIX, 'Alix'),
     profil(BEA, 'Bea'),
     profil(CHLOE, 'Chloé'),
     profil(REBECCA, 'Rebecca', 'admin'),
-  ])
+  ],
+  comptes: Map<string, services.Compte> = new Map([
+    [CHLOE, { email: 'chloe@exemple.fr', anonyme: false }],
+  ]),
+) {
+  vi.mocked(services.chargerProfils).mockResolvedValue(profils)
   vi.mocked(services.chargerSuspensions).mockResolvedValue([])
-  vi.mocked(services.chargerComptes).mockResolvedValue(
-    new Map([[CHLOE, { email: 'chloe@exemple.fr', anonyme: false }]]),
-  )
+  vi.mocked(services.chargerComptes).mockResolvedValue(comptes)
   vi.mocked(formules.chargerFormules).mockResolvedValue([
     formule('gratuit', 'Gratuit', 1),
     formule('complet', 'Complet', 2),
@@ -113,7 +117,11 @@ function rendre() {
   )
 }
 
-const ligneDe = (prenom: string) => screen.getByText(prenom).closest('div[class]')!.parentElement!
+/** Opens a person's sheet from their row, as Rebecca does. */
+async function ouvrir(prenom: string) {
+  await userEvent.click(await screen.findByRole('button', { name: prenom }))
+  return screen.getByRole('dialog', { name: prenom })
+}
 
 beforeEach(() => vi.clearAllMocks())
 
@@ -122,14 +130,48 @@ describe('Utilisateurs, the plans offered', () => {
     rendre()
     expect(await screen.findByText('Complet offert')).toBeInTheDocument()
     expect(screen.getByText("Complet offert jusqu'au 12 mars 2099")).toBeInTheDocument()
-    expect(screen.getAllByRole('button', { name: "Retirer l'offre" })).toHaveLength(2)
-    expect(await screen.findAllByRole('button', { name: 'Offrir Complet' })).toHaveLength(1)
+    // The actions live in the sheet, not on every row.
+    expect(screen.queryByRole('button', { name: "Retirer l'offre" })).not.toBeInTheDocument()
+
+    const alix = await ouvrir('Alix')
+    expect(within(alix).getByText('Complet offert')).toBeInTheDocument()
+    expect(within(alix).getByRole('button', { name: "Retirer l'offre" })).toBeInTheDocument()
+    expect(within(alix).queryByRole('button', { name: 'Offrir Complet' })).not.toBeInTheDocument()
+    await userEvent.click(within(alix).getByRole('button', { name: 'Fermer' }))
+
+    const chloe = await ouvrir('Chloé')
+    expect(within(chloe).getByText('chloe@exemple.fr')).toBeInTheDocument()
+    expect(within(chloe).getByText('Gratuit')).toBeInTheDocument()
+    expect(within(chloe).getByRole('button', { name: 'Offrir Complet' })).toBeInTheDocument()
+    await userEvent.click(within(chloe).getByRole('button', { name: 'Fermer' }))
+
+    // An admin's sheet says who they are and offers nothing to do.
+    const rebecca = await ouvrir('Rebecca')
+    expect(within(rebecca).getByText('Admin')).toBeInTheDocument()
+    expect(within(rebecca).queryByRole('button', { name: /Suspendre/ })).not.toBeInTheDocument()
+  })
+
+  it('keeps who never signed up in their own tab', async () => {
+    rendre(
+      [profil(ALIX, 'Alix'), profil(CHLOE, 'Chloé'), profil(DORA, null)],
+      new Map([
+        [CHLOE, { email: 'chloe@exemple.fr', anonyme: false }],
+        [DORA, { email: null, anonyme: true }],
+      ]),
+    )
+    expect(await screen.findByRole('button', { name: 'Chloé' })).toBeInTheDocument()
+    expect(screen.queryByText('Sans prénom')).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: /^Sans inscription/ }))
+    expect(await screen.findByText('Sans prénom')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Chloé' })).not.toBeInTheDocument()
+    expect(screen.getByText('Pas encore inscrit·e')).toBeInTheDocument()
   })
 
   it('offers Complet for the time she chooses, and says until when before sending', async () => {
     vi.mocked(services.offrirFormule).mockResolvedValue()
     rendre()
-    await userEvent.click(await screen.findByRole('button', { name: 'Offrir Complet' }))
+    const chloe = await ouvrir('Chloé')
+    await userEvent.click(within(chloe).getByRole('button', { name: 'Offrir Complet' }))
     const dialogue = screen.getByRole('dialog', { name: 'Offrir Complet à Chloé' })
     expect(within(dialogue).getByText('chloe@exemple.fr')).toBeInTheDocument()
     const envoyer = within(dialogue).getByRole('button', { name: 'Offrir Complet' })
@@ -158,7 +200,9 @@ describe('Utilisateurs, the plans offered', () => {
     vi.mocked(services.retirerOffre).mockResolvedValue()
     rendre()
     await screen.findByText('Complet offert')
-    await userEvent.click(within(ligneDe('Bea')).getByRole('button', { name: "Retirer l'offre" }))
+    await userEvent.click(
+      within(await ouvrir('Bea')).getByRole('button', { name: "Retirer l'offre" }),
+    )
     expect(screen.getByRole('dialog')).toHaveTextContent(
       'Bea garde la formule Complet grâce à son abonnement.',
     )
@@ -166,7 +210,9 @@ describe('Utilisateurs, the plans offered', () => {
       within(screen.getByRole('dialog')).getByRole('button', { name: 'Annuler' }),
     )
 
-    await userEvent.click(within(ligneDe('Alix')).getByRole('button', { name: "Retirer l'offre" }))
+    await userEvent.click(
+      within(await ouvrir('Alix')).getByRole('button', { name: "Retirer l'offre" }),
+    )
     const dialogue = screen.getByRole('dialog')
     expect(dialogue).toHaveTextContent('Alix repasse à la formule Gratuit.')
     await userEvent.click(within(dialogue).getByRole('button', { name: "Retirer l'offre" }))

@@ -20,10 +20,13 @@ export function DialogueEdition({
   onFermer,
   children,
   large = false,
+  vignette,
 }: {
   ouvert: boolean
   titre: string
   description?: string | undefined
+  /** A picture before the title: the person a sheet is about. */
+  vignette?: ReactNode
   onFermer: () => void
   children: ReactNode
   large?: boolean
@@ -74,7 +77,8 @@ export function DialogueEdition({
         aria-labelledby={idTitre}
       >
         <header className={styles.entete}>
-          <div>
+          {vignette}
+          <div className={styles.titres}>
             <h2 id={idTitre}>{titre}</h2>
             {description ? <p>{description}</p> : null}
           </div>

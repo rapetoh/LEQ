@@ -5,6 +5,7 @@ import { DialogueConfirmation } from '../../composants/Dialogue'
 import { DialogueEdition } from '../../composants/DialogueEdition'
 import { BarreOutils, Echec, Filtres, Squelette, Vide } from '../../composants/Etats'
 import { Icone } from '../../composants/Icone'
+import { Chevron, Ouvrir } from '../../composants/LigneOuvrable'
 import { Vignette } from '../../composants/Lignes'
 import lignes from '../../composants/Lignes.module.css'
 import { useNotifier } from '../../composants/toastContext'
@@ -22,6 +23,7 @@ import { chargerFormules, cleRequeteFormules } from '../../services/formules'
 import {
   chargerAbonnements,
   chargerComptes,
+  type Compte,
   chargerProfils,
   chargerSuspensions,
   cleRequeteAbonnements,
@@ -36,6 +38,7 @@ import {
 import styles from '../banques/Banques.module.css'
 import { FormulaireSuspension } from './FormulaireSuspension'
 import offreStyles from './Offre.module.css'
+import fiche from './Fiche.module.css'
 
 const u = fr.utilisateurs
 
@@ -47,7 +50,12 @@ const SUPABASE = (import.meta.env.VITE_SUPABASE_URL ?? '').replace(/\/$/, '')
 const urlAvatar = (chemin: string | null) =>
   chemin ? `${SUPABASE}/storage/v1/object/public/avatars/${chemin}` : null
 
-type Filtre = 'tous' | 'suspendus' | 'admins'
+/**
+ * Who opened the app without signing up has an account with no name and no address: nothing to
+ * offer them or to tell them apart by. They have their own tab, out of the list of the people
+ * Rebecca looks for.
+ */
+type Filtre = 'inscrits' | 'sans_inscription' | 'suspendus' | 'admins'
 
 /**
  * The people with an account: a first name when they gave one, their address, their region, the
@@ -67,7 +75,8 @@ export function Utilisateurs() {
   const formules = useQuery({ queryKey: cleRequeteFormules, queryFn: chargerFormules })
   const abonnements = useQuery({ queryKey: cleRequeteAbonnements, queryFn: chargerAbonnements })
   const [recherche, setRecherche] = useState('')
-  const [filtre, setFiltre] = useState<Filtre>('tous')
+  const [filtre, setFiltre] = useState<Filtre>('inscrits')
+  const [ouverte, setOuverte] = useState<string | null>(null)
   const [aSuspendre, setASuspendre] = useState<Profil | null>(null)
   const [aOffrir, setAOffrir] = useState<Profil | null>(null)
   const [aRetirer, setARetirer] = useState<Profil | null>(null)
@@ -130,7 +139,10 @@ export function Utilisateurs() {
   )
   const terme = recherche.trim().toLowerCase()
   const tous = profils.data ?? []
+  const sansInscription = (p: Profil) => comptes.data?.get(p.id)?.anonyme === true
   const visibles = tous.filter((p) => {
+    if (filtre === 'inscrits' && sansInscription(p)) return false
+    if (filtre === 'sans_inscription' && !sansInscription(p)) return false
     if (filtre === 'suspendus' && p.suspendu_le === null) return false
     if (filtre === 'admins' && p.role !== 'admin') return false
     if (terme === '') return true
@@ -138,6 +150,26 @@ export function Utilisateurs() {
     return (p.prenom ?? '').toLowerCase().includes(terme) || email.toLowerCase().includes(terme)
   })
   const nombreSuspendus = tous.filter((p) => p.suspendu_le !== null).length
+  const nombreSansInscription = tous.filter(sansInscription).length
+  const enFiche = tous.find((p) => p.id === ouverte) ?? null
+  /** The plan a person is on now, said as the row and the sheet say it. */
+  const formuleDe = (p: Profil): { texte: string; payante: boolean } | null => {
+    const offerte = offreDe(lignesAbonnements, p.id, maintenant)
+    if (offerte) {
+      return {
+        texte: u.offre.enCours(
+          nomFormule(offerte.formule),
+          offerte.jusquA ? dateLongue(offerte.jusquA) : null,
+        ),
+        payante: true,
+      }
+    }
+    const sinon = formuleApresRetrait(lignesAbonnements, p.id, formules.data ?? [], maintenant)
+    if (!sinon) return null
+    return sinon.parAbonnement
+      ? { texte: u.fiche.parAbonnement(sinon.formule.nom), payante: true }
+      : { texte: sinon.formule.nom, payante: false }
+  }
 
   return (
     <div className="page">
@@ -153,7 +185,11 @@ export function Utilisateurs() {
           libelle={u.filtrer}
           onChange={setFiltre}
           options={[
-            { cle: 'tous', libelle: u.filtres.tous },
+            { cle: 'inscrits', libelle: u.filtres.inscrits },
+            {
+              cle: 'sans_inscription',
+              libelle: fr.etats.avecNombre(u.filtres.sans_inscription, nombreSansInscription),
+            },
             {
               cle: 'suspendus',
               libelle: fr.etats.avecNombre(u.filtres.suspendus, nombreSuspendus),
@@ -187,7 +223,8 @@ export function Utilisateurs() {
         </div>
       ) : null}
 
-      {profils.isPending ? (
+      {/* Until the accounts are read, who signed up is not known and the list would reshuffle. */}
+      {profils.isPending || (comptes.isPending && comptes.fetchStatus !== 'idle') ? (
         <Squelette lignes={6} />
       ) : profils.isError ? (
         <Echec
@@ -219,100 +256,84 @@ export function Utilisateurs() {
             const compte = comptes.data?.get(p.id)
             const meta = [u.depuis(formaterDate(p.cree_le))]
             if (p.region) meta.push(NOMS_REGION[p.region])
-            if (p.suspendu_le) meta.push(u.suspenduLe(formaterDate(p.suspendu_le)))
-            const motif = motifsOuverts.get(p.id)
-            if (motif) meta.push(motif)
-            const offerte = offreDe(lignesAbonnements, p.id, maintenant)
+            const formule = formuleDe(p)
             return (
-              <div key={p.id} className={`${lignes.ligne} ${p.suspendu_le ? lignes.eteinte : ''}`}>
-                <Vignette
-                  ronde
-                  calme={p.prenom === null}
-                  url={urlAvatar(p.avatar_chemin)}
-                  initiale={p.prenom?.charAt(0).toLocaleUpperCase('fr-FR') ?? ''}
-                >
-                  {p.prenom === null && !p.avatar_chemin ? (
-                    <Icone nom="utilisateurs" taille={18} />
-                  ) : undefined}
-                </Vignette>
+              <div
+                key={p.id}
+                className={`${lignes.ligne} ligne-ouvrable ${p.suspendu_le ? lignes.eteinte : ''}`}
+              >
+                <Portrait profil={p} />
                 <div className={lignes.corps}>
-                  <span className={lignes.titre}>{p.prenom ?? u.sansPrenom}</span>
-                  {compte?.email ? (
-                    <p className={lignes.texte}>{compte.email}</p>
-                  ) : compte?.anonyme ? (
-                    <p className={lignes.texte}>{u.pasInscrit}</p>
-                  ) : null}
+                  <Ouvrir onClick={() => setOuverte(p.id)} className={lignes.titre}>
+                    {p.prenom ?? u.sansPrenom}
+                  </Ouvrir>
+                  <TexteCompte compte={compte} />
                   <p className={lignes.meta}>{meta.join(' · ')}</p>
                 </div>
-                <div className={lignes.cote}>
-                  {p.role === 'admin' || p.suspendu_le || offerte ? (
+                {p.role === 'admin' || p.suspendu_le || formule?.payante ? (
+                  <div className={lignes.cote}>
                     <div className={lignes.pastilles}>
                       {p.role === 'admin' ? (
                         <span className={lignes.pastilleSucces}>{u.admin}</span>
                       ) : null}
-                      {offerte ? (
-                        <span className={lignes.pastilleSucces}>
-                          {u.offre.enCours(
-                            nomFormule(offerte.formule),
-                            offerte.jusquA ? dateLongue(offerte.jusquA) : null,
-                          )}
-                        </span>
+                      {formule?.payante ? (
+                        <span className={lignes.pastilleSucces}>{formule.texte}</span>
                       ) : null}
                       {p.suspendu_le ? (
                         <span className={lignes.pastilleCalme}>{u.suspendu}</span>
                       ) : null}
                     </div>
-                  ) : null}
-                  {p.role === 'admin' ? null : (
-                    <div className={lignes.actions}>
-                      {offerte ? (
-                        <button
-                          type="button"
-                          className="bouton bouton-discret"
-                          onClick={() => setARetirer(p)}
-                        >
-                          {u.offre.retirer}
-                        </button>
-                      ) : offrables.length > 0 &&
-                        abonnements.isSuccess &&
-                        compte &&
-                        !compte.anonyme ? (
-                        <button
-                          type="button"
-                          className="bouton bouton-discret"
-                          onClick={() => setAOffrir(p)}
-                        >
-                          {u.offre.offrir(
-                            offrables.length === 1 ? offrables[0]!.nom : u.offre.uneFormule,
-                          )}
-                        </button>
-                      ) : null}
-                      {p.suspendu_le ? (
-                        <button
-                          type="button"
-                          className="bouton bouton-secondaire"
-                          disabled={reactivation.isPending}
-                          onClick={() => reactivation.mutate(p.id)}
-                        >
-                          {u.reactiver}
-                        </button>
-                      ) : (
-                        <button
-                          type="button"
-                          className="bouton bouton-discret"
-                          onClick={() => setASuspendre(p)}
-                        >
-                          {u.suspendre}
-                        </button>
-                      )}
-                    </div>
-                  )}
-                </div>
+                  </div>
+                ) : null}
+                <Chevron />
               </div>
             )
           })}
         </div>
       )}
+
+      <DialogueEdition
+        ouvert={enFiche !== null}
+        titre={enFiche?.prenom ?? u.sansPrenom}
+        description={enFiche ? texteCompte(comptes.data?.get(enFiche.id)) : undefined}
+        vignette={enFiche ? <Portrait profil={enFiche} /> : undefined}
+        onFermer={() => setOuverte(null)}
+      >
+        {enFiche ? (
+          <FichePersonne
+            profil={enFiche}
+            formule={formuleDe(enFiche)?.texte ?? null}
+            motif={motifsOuverts.get(enFiche.id) ?? null}
+            offrir={
+              enFiche.role !== 'admin' &&
+              !offreDe(lignesAbonnements, enFiche.id, maintenant) &&
+              offrables.length > 0 &&
+              abonnements.isSuccess &&
+              comptes.data?.get(enFiche.id)?.anonyme === false
+                ? u.offre.offrir(offrables.length === 1 ? offrables[0]!.nom : u.offre.uneFormule)
+                : null
+            }
+            retirer={
+              enFiche.role !== 'admin' &&
+              offreDe(lignesAbonnements, enFiche.id, maintenant) !== null
+            }
+            reactivation={reactivation.isPending}
+            onOffrir={() => {
+              setOuverte(null)
+              setAOffrir(enFiche)
+            }}
+            onRetirer={() => {
+              setOuverte(null)
+              setARetirer(enFiche)
+            }}
+            onSuspendre={() => {
+              setOuverte(null)
+              setASuspendre(enFiche)
+            }}
+            onReactiver={() => reactivation.mutate(enFiche.id)}
+          />
+        ) : null}
+      </DialogueEdition>
 
       <DialogueEdition
         ouvert={aSuspendre !== null}
@@ -376,6 +397,115 @@ export function Utilisateurs() {
         }}
         onAnnuler={() => setARetirer(null)}
       />
+    </div>
+  )
+}
+
+function Portrait({ profil }: { profil: Profil }) {
+  return (
+    <Vignette
+      ronde
+      calme={profil.prenom === null}
+      url={urlAvatar(profil.avatar_chemin)}
+      initiale={profil.prenom?.charAt(0).toLocaleUpperCase('fr-FR') ?? ''}
+    >
+      {profil.prenom === null && !profil.avatar_chemin ? (
+        <Icone nom="utilisateurs" taille={18} />
+      ) : undefined}
+    </Vignette>
+  )
+}
+
+/** How to reach the person, or that they never signed up. */
+function texteCompte(compte: Compte | undefined): string | undefined {
+  if (compte?.email) return compte.email
+  return compte?.anonyme ? u.pasInscrit : undefined
+}
+
+function TexteCompte({ compte }: { compte: Compte | undefined }) {
+  const texte = texteCompte(compte)
+  return texte ? <p className={lignes.texte}>{texte}</p> : null
+}
+
+/**
+ * One person: since when, where, their plan, and a suspension with its reason. What can be done
+ * for them sits under it: give or take back a plan, suspend or reactivate. An admin has nothing to
+ * act on.
+ */
+function FichePersonne({
+  profil,
+  formule,
+  motif,
+  offrir,
+  retirer,
+  reactivation,
+  onOffrir,
+  onRetirer,
+  onSuspendre,
+  onReactiver,
+}: {
+  profil: Profil
+  formule: string | null
+  motif: string | null
+  /** The label of the offer button, or null when there is nothing to offer. */
+  offrir: string | null
+  retirer: boolean
+  reactivation: boolean
+  onOffrir: () => void
+  onRetirer: () => void
+  onSuspendre: () => void
+  onReactiver: () => void
+}) {
+  const f = u.fiche
+  const faits: Array<[string, string]> = [[f.depuis, formaterDate(profil.cree_le)]]
+  if (profil.region) faits.push([f.region, NOMS_REGION[profil.region]])
+  if (formule) faits.push([f.formule, formule])
+  if (profil.role === 'admin') faits.push([f.role, u.admin])
+  if (profil.suspendu_le) faits.push([f.suspenduLe, formaterDate(profil.suspendu_le)])
+  if (profil.suspendu_le && motif) faits.push([f.motif, motif])
+
+  return (
+    <div className={fiche.fiche}>
+      <dl className={fiche.faits}>
+        {faits.map(([libelle, valeur]) => (
+          <div key={libelle} className={fiche.fait}>
+            <dt>{libelle}</dt>
+            <dd>{valeur}</dd>
+          </div>
+        ))}
+      </dl>
+      {profil.role === 'admin' ? null : (
+        <div className={fiche.actions}>
+          {offrir ? (
+            <button type="button" className="bouton bouton-principal" onClick={onOffrir}>
+              {offrir}
+            </button>
+          ) : null}
+          {retirer ? (
+            <button type="button" className="bouton bouton-secondaire" onClick={onRetirer}>
+              {u.offre.retirer}
+            </button>
+          ) : null}
+          {profil.suspendu_le ? (
+            <button
+              type="button"
+              className="bouton bouton-secondaire pousse"
+              disabled={reactivation}
+              onClick={onReactiver}
+            >
+              {u.reactiver}
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="bouton bouton-discret-danger pousse"
+              onClick={onSuspendre}
+            >
+              {f.suspendre}
+            </button>
+          )}
+        </div>
+      )}
     </div>
   )
 }

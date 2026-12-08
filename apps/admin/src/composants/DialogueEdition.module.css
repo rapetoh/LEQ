@@ -35,6 +35,10 @@
   border-bottom: 1px solid var(--ligne);
 }
 
+.titres {
+  min-width: 0;
+}
+
 .entete h2 {
   font-size: 16px;
 }

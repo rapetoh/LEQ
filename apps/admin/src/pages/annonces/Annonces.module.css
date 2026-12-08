@@ -1,17 +1,3 @@
-/* The lines of a notification not written yet: drawn empty, the width of what will come. */
-.vide {
-  display: block;
-  height: 11px;
-  margin: 3px 0;
-  border-radius: 6px;
-  background: #dfe4ec;
-}
-
-.videFin {
-  height: 9px;
-  background: #e8ecf2;
-}
-
 /* The counter under the title and the field it limits, side by side. */
 .compteur {
   margin-left: auto;
@@ -45,4 +31,10 @@
 /* Beside the preview, the form takes the width the preview leaves it. */
 .formulaire.formulaire {
   max-width: none;
+}
+
+/* The message grows with what is written: on a phone, three rows hid its first line. */
+.formulaire textarea {
+  field-sizing: content;
+  min-height: 5.4em;
 }

@@ -13,6 +13,7 @@ import { DialogueEdition } from '../../composants/DialogueEdition'
 import { Echec, Squelette, Vide } from '../../composants/Etats'
 import { Interrupteur } from '../../composants/Interrupteur'
 import { useNotifier } from '../../composants/toastContext'
+import { Chevron, Ouvrir } from '../../composants/LigneOuvrable'
 import { fr } from '../../fr'
 import { numeroActe } from '../../modele/defis'
 import type { Erreurs } from '../../modele/defis'
@@ -168,31 +169,21 @@ export function Parcours() {
                     {duDefi.map((regle) => (
                       <div
                         key={regle.id}
-                        className={`${local.ligne} ${regle.actif ? '' : styles.ligneInactive}`}
+                        className={`${local.ligne} ligne-ouvrable ${regle.actif ? '' : styles.ligneInactive}`}
                       >
-                        <span className={local.condition}>{condition(regle)}</span>
+                        <Ouvrir
+                          onClick={() => setEdition({ id: regle.id })}
+                          className={local.condition}
+                        >
+                          {condition(regle)}
+                        </Ouvrir>
                         <div className={styles.badges}>
                           <span className={styles.badgeValide}>{t.effets[regle.effet]}</span>
                           {regle.actif ? null : (
                             <span className={styles.badgeInactif}>{fr.banques.badges.inactif}</span>
                           )}
                         </div>
-                        <div className={styles.actions}>
-                          <button
-                            type="button"
-                            className="bouton bouton-secondaire"
-                            onClick={() => setEdition({ id: regle.id })}
-                          >
-                            {t.modifier}
-                          </button>
-                          <button
-                            type="button"
-                            className="bouton bouton-discret"
-                            onClick={() => setASupprimer(regle)}
-                          >
-                            {t.supprimer}
-                          </button>
-                        </div>
+                        <Chevron />
                       </div>
                     ))}
                   </div>
@@ -221,6 +212,14 @@ export function Parcours() {
             enregistrement={enregistrement.isPending}
             onEnregistrer={(valeur) => enregistrement.mutate({ id: edition.id, valeur })}
             onAnnuler={() => setEdition(null)}
+            {...(enEdition
+              ? {
+                  onSupprimer: () => {
+                    setEdition(null)
+                    setASupprimer(enEdition)
+                  },
+                }
+              : {})}
           />
         ) : null}
       </DialogueEdition>
@@ -295,6 +294,7 @@ function FormulaireRegle({
   enregistrement,
   onEnregistrer,
   onAnnuler,
+  onSupprimer,
 }: {
   initiale: SaisieRegle
   defis: Defi[]
@@ -302,6 +302,8 @@ function FormulaireRegle({
   enregistrement: boolean
   onEnregistrer: (valeur: RegleParcoursEditable) => void
   onAnnuler: () => void
+  /** Only for a rule that exists: deleting is done from its own window, not from the list. */
+  onSupprimer?: () => void
 }) {
   const id = useId()
   const [saisie, setSaisie] = useState<SaisieRegle>(initiale)
@@ -486,6 +488,11 @@ function FormulaireRegle({
             {fr.commun.annuler}
           </button>
         </div>
+        {onSupprimer ? (
+          <button type="button" className="bouton bouton-discret-danger" onClick={onSupprimer}>
+            {t.supprimer}
+          </button>
+        ) : null}
       </div>
     </form>
   )
@@ -589,18 +596,21 @@ function ResultatApercu({
   const marque = (ligne: LigneApercuParcours) =>
     ligne.regles.some((r) => avancees.has(r)) ? a.avance : ligne.obligatoire ? null : a.ajoute
   const actes = [...new Set(lignes.map((l) => l.ordre_acte))]
+  // The steps are numbered across the whole path, as the person walks it.
+  const rang = new Map(lignes.map((l, i) => [l.defi_id, i + 1]))
   return (
     <div className={local.resultat}>
-      <p className={styles.compte}>{a.nombreDefis(lignes.length)}</p>
+      <p className={`${styles.compte} ${local.resultatCompte}`}>{a.nombreDefis(lignes.length)}</p>
       {actes.map((ordre) => {
         const duActe = lignes.filter((l) => l.ordre_acte === ordre)
         return (
-          <div key={ordre}>
+          <div key={ordre} className={local.acte}>
             <p className={styles.acteNumero}>{titreActe(ordre)}</p>
             <ol className={local.etapes}>
               {duActe.map((ligne) => (
                 <li key={ligne.defi_id}>
-                  <span>{ligne.titre}</span>
+                  <span className={local.rang}>{rang.get(ligne.defi_id)}</span>
+                  <span className={local.etapeTitre}>{ligne.titre}</span>
                   {marque(ligne) ? (
                     <span className={styles.badgeValide}>{marque(ligne)}</span>
                   ) : null}
