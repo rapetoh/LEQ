@@ -900,7 +900,7 @@ export const fr = {
       ordre: 'Position dans la boutique',
       sousTitre: 'Sous-titre',
       image: 'Image',
-      imageAide: 'Optionnelle. Montrée dans la boutique, sur la carte de la récompense.',
+      imageAide: 'Optionnelle.',
       description: 'Description',
       cout: 'Coût en points',
       plafond: 'Plafond par mois',
@@ -1252,7 +1252,7 @@ export const fr = {
       description: 'Description',
       descriptionAide: 'Deux phrases : le format, et ce que la personne en retire.',
       image: 'Image',
-      imageAide: "Optionnelle. Montrée dans l'application, sur la carte de l'atelier.",
+      imageAide: 'Optionnelle.',
       enLigne: 'À distance',
       lieu: 'Lieu',
       lieuAide: 'La ville, par exemple : Lyon.',
@@ -1263,7 +1263,6 @@ export const fr = {
       recompenseAide: 'Optionnelle.',
       sansRecompense: 'Aucune',
       publie: 'Publié',
-      publieAide: "Visible dans l'application dès l'enregistrement.",
     },
   },
 
@@ -1587,7 +1586,6 @@ export const fr = {
       dejaCommun:
         'Ce défi est déjà pour tout le monde. Pour que la règle compte, place-le en tête de son acte.',
       actif: 'Active',
-      actifAide: "Une règle inactive n'ajoute plus aucun défi.",
     },
     dictee: {
       ouvrir: 'Dicter des règles',
@@ -2090,7 +2088,6 @@ export const fr = {
         competences: 'Compétences travaillées',
         ordre: 'Position',
         actif: 'En ligne',
-        actifAide: 'Hors ligne, le jeu disparaît de la ville.',
       },
       erreurs: {
         lieu: 'Choisis un lieu.',
@@ -2149,7 +2146,6 @@ export const fr = {
         rangValeur: (rang: number, titres: string) => `${rang} · ${titres}`,
         ordre: 'Position',
         actif: 'En ligne',
-        actifAide: 'Hors ligne, le lieu disparaît de la carte.',
       },
       dictee: {
         exemple: "Ouvre-le après trois victoires, et dis plutôt qu'on y marchande.",

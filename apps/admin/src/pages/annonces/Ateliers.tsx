@@ -403,7 +403,6 @@ function FormulaireAtelier({
           <label htmlFor={`${id}-publie`} className="etiquette" style={{ marginBottom: 0 }}>
             {c.publie}
           </label>
-          <p className={styles.aide}>{c.publieAide}</p>
         </div>
       </div>
       <div className={styles.piedFormulaire}>

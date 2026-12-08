@@ -2849,6 +2849,12 @@ ligne, y compris les listes que l'outil d'écrans ne montre pas) et le texte ven
   du lien de réservation d'un atelier, la phrase de présentation de la modération ; l'aide de la
   récompense d'un atelier, qui répétait son libellé, devient « Optionnelle. ». Règle dans
   `docs/STRINGS.md`, point 7.
+- **Admin, 2026-12-07, suite** : le point 7 appliqué aux aides restantes. Retirées : les lignes
+  sous les interrupteurs « En ligne » d'un jeu et d'un lieu (« Hors ligne, le jeu disparaît de la
+  ville », « … le lieu disparaît de la carte »), sous « Active » d'une règle du parcours et sous
+  « Publié » d'un atelier. L'aide de l'image d'une récompense et d'un atelier devient
+  « Optionnelle. ». Gardées : l'interrupteur d'une formule (ses abonnés repassent à Gratuit) et
+  « Pour tout le monde » d'un défi, qui coûtent quelque chose à d'autres.
 - **Build 71**, archivé depuis `/Users/roch/Desktop/LEQ-build71` à bca3a58 et envoyé sur App Store
   Connect le 2026-12-07 par `xcodebuild -exportArchive` avec `apps/mobile/exportOptions.plist`
   (« Upload succeeded », `CFBundleVersion` 71) : la passe d'écrans du 2026-12-06 (La Ville, défier un

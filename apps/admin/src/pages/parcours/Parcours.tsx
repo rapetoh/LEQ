@@ -475,7 +475,6 @@ function FormulaireRegle({
           <label htmlFor={`${id}-actif`} className="etiquette" style={{ marginBottom: 0 }}>
             {c.actif}
           </label>
-          <p className={styles.aide}>{c.actifAide}</p>
         </div>
       </div>
 

@@ -599,7 +599,6 @@ function FormulaireJeu({
             <label htmlFor={`${id}-actif`} className="etiquette">
               {c.actif}
             </label>
-            <p className={styles.compteur}>{c.actifAide}</p>
           </div>
         </div>
       </div>
