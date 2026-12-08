@@ -7,6 +7,7 @@ import { useSession } from '../../auth/sessionContext'
 import { DialogueConfirmation } from '../../composants/Dialogue'
 import { SaisieDictee } from '../../composants/dictee/SaisieDictee'
 import { Echec, Squelette } from '../../composants/Etats'
+import { Icone } from '../../composants/Icone'
 import { useNotifier } from '../../composants/toastContext'
 import { fr } from '../../fr'
 import {
@@ -96,7 +97,7 @@ export function Creer() {
       ) : publiee ? (
         <div className={styles.succes} role="status">
           <span className="vide-marque" aria-hidden="true">
-            ✓
+            <Icone nom="coche" taille={20} />
           </span>
           <h2>{t.publiee(publiee.titre)}</h2>
           <p>{fr.ville.lieuActivite(publiee.lieu, publiee.activite)}</p>

@@ -121,7 +121,7 @@ export function Signalements() {
           }
         />
       ) : affiches.length === 0 ? (
-        <Vide marque={filtre === 'ouvert' ? '✓' : '·'} titre={s.vides[filtre]} />
+        <Vide icone={filtre === 'ouvert' ? 'coche' : 'signalements'} titre={s.vides[filtre]} />
       ) : (
         <div className={`carte ${lignes.liste}`}>
           {affiches.map((signalement) => {

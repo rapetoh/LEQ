@@ -56,7 +56,7 @@ export function Abonnements() {
         />
       ) : resume.data.actifs.total === 0 && resume.data.derniers.length === 0 ? (
         <Vide
-          marque="€"
+          icone="abonnements"
           titre={a.rien}
           texte={formules.isSuccess && !achatsOuverts ? a.achatsFermes : undefined}
         />
@@ -90,7 +90,7 @@ function Contenu({ resume }: { resume: ResumeAbonnements }) {
       <section aria-labelledby="titre-mois" className={styles.section}>
         <h2 id="titre-mois">{a.mois.titre}</h2>
         {moisAvecActivite.length === 0 ? (
-          <Vide marque="◆" titre={a.mois.vide} />
+          <Vide icone="abonnements" titre={a.mois.vide} />
         ) : (
           <div className={`carte ${styles.defilement}`}>
             <table className={styles.tableau}>
@@ -126,7 +126,7 @@ function Contenu({ resume }: { resume: ResumeAbonnements }) {
       <section aria-labelledby="titre-derniers" className={styles.section}>
         <h2 id="titre-derniers">{a.derniers.titre}</h2>
         {resume.derniers.length === 0 ? (
-          <Vide marque="◆" titre={a.derniers.vide} />
+          <Vide icone="abonnements" titre={a.derniers.vide} />
         ) : (
           <div className={`carte ${styles.defilement}`}>
             <table className={styles.tableau}>

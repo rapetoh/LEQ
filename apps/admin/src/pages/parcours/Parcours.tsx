@@ -150,7 +150,7 @@ export function Parcours() {
           />
 
           {listeRegles.length === 0 ? (
-            <Vide marque="↳" titre={t.vide} />
+            <Vide icone="parcours" titre={t.vide} />
           ) : (
             <section className={local.section}>
               {reglesParDefi(listeDefis, listeRegles).map(({ defi, regles: duDefi }) => (

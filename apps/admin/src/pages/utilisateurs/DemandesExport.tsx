@@ -121,7 +121,7 @@ export function DemandesExport() {
           }
         />
       ) : visibles.length === 0 ? (
-        <Vide marque="✓" titre={x.vides[filtre]} />
+        <Vide icone="coche" titre={x.vides[filtre]} />
       ) : (
         <div className={`carte ${lignes.liste}`}>
           {visibles.map((p) => {

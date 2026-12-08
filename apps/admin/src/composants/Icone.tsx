@@ -37,6 +37,7 @@ export type NomIcone =
   | 'chercher'
   | 'sortie'
   | 'fermer'
+  | 'coche'
 
 const CHEMINS: Record<NomIcone, React.ReactNode> = {
   // The shell's own tools: fold the menu, open it on a phone, go to a page, leave, close.
@@ -47,6 +48,7 @@ const CHEMINS: Record<NomIcone, React.ReactNode> = {
     </>
   ),
   menu: <path d="M4 7h16M4 12h16M4 17h10" />,
+  coche: <path d="M5 12.5l4.5 4.5L19 7.5" />,
   chercher: (
     <>
       <circle cx="11" cy="11" r="6.5" />

@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useId, useState } from 'react'
 import { Link } from 'react-router'
 import { DialogueEdition } from '../../composants/DialogueEdition'
+import { Chevron, Ouvrir } from '../../composants/LigneOuvrable'
 import { BarreOutils, Echec, Squelette, Vide } from '../../composants/Etats'
 import { Interrupteur } from '../../composants/Interrupteur'
 import { useNotifier } from '../../composants/toastContext'
@@ -128,7 +129,7 @@ export function Exercices() {
       ) : erreur ? (
         <Echec titre={fr.exercices.erreurChargement} detail={erreur.message} />
       ) : groupes.length === 0 ? (
-        <Vide marque="✦" titre={fr.exercices.vide} />
+        <Vide icone="exercices" titre={fr.exercices.vide} />
       ) : (
         <>
           <BarreOutils
@@ -153,9 +154,13 @@ export function Exercices() {
           </BarreOutils>
           {visibles.length === 0 ? (
             recherche.trim() === '' && filtre === 'manque' ? (
-              <Vide marque="✓" titre={fr.exercices.aucunManque} />
+              <Vide icone="coche" titre={fr.exercices.aucunManque} />
             ) : (
-              <Vide marque="⌕" titre={fr.etats.aucunResultat} texte={fr.etats.aucunResultatTexte} />
+              <Vide
+                icone="chercher"
+                titre={fr.etats.aucunResultat}
+                texte={fr.etats.aucunResultatTexte}
+              />
             )
           ) : null}
           <div className={local.competences}>
@@ -279,14 +284,16 @@ function Competence({
           {groupe.exercices.map((exercice) => (
             <li
               key={exercice.id}
-              className={`${local.exercice} ${exercice.actif ? '' : local.exerciceInactif}`}
+              className={`${local.exercice} ligne-ouvrable ${exercice.actif ? '' : local.exerciceInactif}`}
             >
               <span className={local.duree}>
                 <Horloge />
                 {fr.exercices.duree(exercice.duree_s)}
               </span>
               <div className={local.corps}>
-                <span className={local.titre}>{exercice.titre}</span>
+                <Ouvrir className={local.titre} onClick={() => onModifier(exercice.id)}>
+                  {exercice.titre}
+                </Ouvrir>
                 <p className={local.consigne}>{exercice.consigne}</p>
               </div>
               <div className={styles.badges}>
@@ -299,13 +306,7 @@ function Competence({
                   <span className={styles.badgeInactif}>{fr.banques.badges.inactif}</span>
                 )}
               </div>
-              <button
-                type="button"
-                className="bouton bouton-secondaire"
-                onClick={() => onModifier(exercice.id)}
-              >
-                {fr.exercices.modifier}
-              </button>
+              <Chevron />
             </li>
           ))}
         </ul>

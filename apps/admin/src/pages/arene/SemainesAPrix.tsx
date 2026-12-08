@@ -36,7 +36,7 @@ export function SemainesAPrix({ sujets }: { sujets: readonly SujetArene[] }) {
       </div>
       <button
         type="button"
-        className={ecrit ? 'bouton bouton-secondaire' : 'bouton bouton-principal'}
+        className="bouton bouton-secondaire"
         disabled={reglement.isPending}
         onClick={() => setOuvert(true)}
       >

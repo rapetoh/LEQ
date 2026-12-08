@@ -5,6 +5,7 @@ import { Avis } from '../../composants/Avis'
 import { Interrupteur } from '../../composants/Interrupteur'
 import { BarreOutils, Echec, Filtres, Squelette, Vide } from '../../composants/Etats'
 import { DialogueEdition } from '../../composants/DialogueEdition'
+import { Chevron, Ouvrir } from '../../composants/LigneOuvrable'
 import { useRecherche } from '../../composants/useRecherche'
 import { useNotifier } from '../../composants/toastContext'
 import { fr } from '../../fr'
@@ -31,6 +32,7 @@ import { chargerDrapeaux, cleRequeteDrapeaux } from '../../services/drapeaux'
 import { Champ, Nombre } from '../banques/FormulaireDefi'
 import lignes from '../../composants/Lignes.module.css'
 import styles from '../banques/Banques.module.css'
+import local from './Sujets.module.css'
 import { ApercuPrix } from './ApercuPrix'
 import { SemainesAPrix } from './SemainesAPrix'
 
@@ -47,7 +49,8 @@ function formaterJourPrevu(jour: string): string {
 }
 
 type Filtre = EtatSujet | 'tous'
-const FILTRES: readonly Filtre[] = ['tous', 'en_cours', 'a_venir', 'passe', 'inactif']
+// « En cours » is the card at the top of the page, not a filter: there is one at a time.
+const FILTRES: readonly Filtre[] = ['tous', 'a_venir', 'passe', 'inactif']
 
 /** The bank of Arena subjects, in the order they will run. One a week, by the rotation job. */
 export function Sujets() {
@@ -80,6 +83,11 @@ export function Sujets() {
       return a.ordre - b.ordre
     })
   const filtreActif = filtre.actif || etatFiltre !== 'tous'
+  // The week running opens the page on its own card, and leaves the list below it.
+  const enCours = filtre.actif
+    ? null
+    : ((sujets.data ?? []).find((sujet) => etatSujet(sujet) === 'en_cours') ?? null)
+  const listeSansEnCours = enCours ? liste.filter((sujet) => sujet.id !== enCours.id) : liste
 
   const invalider = () => {
     void clientRequetes.invalidateQueries({ queryKey: cleRequeteSujets })
@@ -143,13 +151,19 @@ export function Sujets() {
         />
       ) : null}
 
+      {enCours ? <CetteSemaine sujet={enCours} onModifier={() => setEdition(enCours.id)} /> : null}
+
       <SemainesAPrix sujets={sujets.data ?? []} />
 
       <BarreOutils
         recherche={filtre.recherche}
         onRecherche={filtre.setRecherche}
         placeholder={fr.etats.rechercher}
-        compte={filtreActif && liste.length > 0 ? fr.etats.resultats(liste.length) : undefined}
+        compte={
+          filtreActif && listeSansEnCours.length > 0
+            ? fr.etats.resultats(listeSansEnCours.length)
+            : undefined
+        }
       >
         <Filtres
           libelle={fr.sujets.filtres.libelle}
@@ -164,12 +178,12 @@ export function Sujets() {
       ) : sujets.isError ? (
         <Echec titre={fr.sujets.erreurChargement} detail={sujets.error.message} />
       ) : sujets.data.length === 0 ? (
-        <Vide marque="◎" titre={fr.sujets.vide} />
-      ) : liste.length === 0 && filtre.actif ? (
-        <Vide marque="⌕" titre={fr.etats.aucunResultat} texte={fr.sujets.aucunResultat} />
-      ) : liste.length === 0 && etatFiltre !== 'tous' ? (
+        <Vide icone="sujets" titre={fr.sujets.vide} />
+      ) : listeSansEnCours.length === 0 && filtre.actif ? (
+        <Vide icone="chercher" titre={fr.etats.aucunResultat} texte={fr.sujets.aucunResultat} />
+      ) : listeSansEnCours.length === 0 && etatFiltre !== 'tous' ? (
         <Vide
-          marque="◎"
+          icone="sujets"
           titre={fr.sujets.videFiltre[etatFiltre]}
           action={
             etatFiltre === 'a_venir' ? (
@@ -188,7 +202,7 @@ export function Sujets() {
           {/* Said once above the list when it is true of every row, never once per row. */}
           {toutesProvisoires ? <p className={lignes.note}>{fr.sujets.toutesProvisoires}</p> : null}
           <div className={`carte ${styles.liste}`}>
-            {liste.map((sujet) => (
+            {listeSansEnCours.map((sujet) => (
               <Ligne
                 key={sujet.id}
                 sujet={sujet}
@@ -230,6 +244,36 @@ export function Sujets() {
   )
 }
 
+/** The subject people are answering this week, on the night of the Arène in the app. */
+function CetteSemaine({ sujet, onModifier }: { sujet: SujetArene; onModifier: () => void }) {
+  // Read once when the card mounts: the day does not need to tick while the page is open.
+  const [maintenant] = useState(() => Date.now())
+  const jour = sujet.actif_le
+    ? Math.min(
+        7,
+        Math.max(1, Math.floor((maintenant - Date.parse(sujet.actif_le)) / 86_400_000) + 1),
+      )
+    : 1
+  return (
+    <section className={`${local.semaine} ligne-ouvrable`} aria-labelledby="sujet-semaine">
+      <div className={local.semaineTexte}>
+        <span className={local.semaineSurtitre}>{fr.sujets.semaine.titre}</span>
+        <h2 id="sujet-semaine" className={local.semaineSujet}>
+          <Ouvrir onClick={onModifier}>{sujet.texte}</Ouvrir>
+        </h2>
+        {sujet.consigne ? <p className={local.semaineConsigne}>{sujet.consigne}</p> : null}
+        <div className={local.semaineMeta}>
+          <span>{fr.sujets.semaine.jour(jour)}</span>
+          <span>{fr.sujets.duree(sujet.duree_max_s)}</span>
+          {sujet.reprise_de ? <span>{fr.sujets.reprise}</span> : null}
+          {sujet.prix ? <span>{fr.sujets.prixLigne(sujet.prix)}</span> : null}
+        </div>
+      </div>
+      <Chevron />
+    </section>
+  )
+}
+
 function Ligne({
   sujet,
   marquerProvisoire,
@@ -261,10 +305,12 @@ function Ligne({
     sujet.consigne,
   ].filter((morceau): morceau is string => Boolean(morceau))
   return (
-    <div className={`${styles.ligne} ${sujet.actif ? '' : styles.ligneInactive}`}>
+    <div className={`${styles.ligne} ligne-ouvrable ${sujet.actif ? '' : styles.ligneInactive}`}>
       <span className={styles.ordre}>{sujet.ordre}</span>
       <div>
-        <span className={styles.titre}>{sujet.texte}</span>
+        <Ouvrir onClick={onModifier} className={styles.titre}>
+          {sujet.texte}
+        </Ouvrir>
         <p className={styles.detail}>{detail.join(' · ')}</p>
         {sujet.prix ? <p className={styles.detail}>{fr.sujets.prixLigne(sujet.prix)}</p> : null}
         {sujet.prix && etat === 'passe' ? <Gagnant sujetId={sujet.id} /> : null}
@@ -275,11 +321,7 @@ function Ligne({
           <span className={styles.badge}>{fr.banques.badges.provisoire}</span>
         ) : null}
       </div>
-      <div className={styles.actions}>
-        <button type="button" className="bouton bouton-secondaire" onClick={onModifier}>
-          {fr.sujets.modifier}
-        </button>
-      </div>
+      <Chevron />
     </div>
   )
 }

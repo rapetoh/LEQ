@@ -106,7 +106,7 @@ export function Echanges() {
           }
         />
       ) : visibles.length === 0 ? (
-        <Vide marque="⇄" titre={e.vides[filtre]} />
+        <Vide icone="echanges" titre={e.vides[filtre]} />
       ) : (
         <div className={`carte ${lignes.liste}`}>
           {visibles.map((echange) => {

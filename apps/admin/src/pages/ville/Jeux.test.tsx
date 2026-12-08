@@ -200,7 +200,8 @@ describe('Jeux', () => {
     vi.mocked(services.modifierActivite).mockResolvedValue()
     rendre()
     await userEvent.click(await screen.findByRole('button', { name: /Marché/ }))
-    await userEvent.click(screen.getAllByRole('button', { name: 'Modifier' })[0]!)
+    // The row opens on its title.
+    await userEvent.click(screen.getByRole('button', { name: 'Marchander' }))
     const dialogue = screen.getByRole('dialog')
     expect(within(dialogue).getByLabelText('Type de jeu')).toBeDisabled()
     expect(within(dialogue).getByLabelText('Lieu')).toBeDisabled()

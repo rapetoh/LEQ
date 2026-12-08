@@ -3,6 +3,7 @@ import { useId, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { DialogueConfirmation } from '../../composants/Dialogue'
 import { DialogueEdition } from '../../composants/DialogueEdition'
+import { Chevron } from '../../composants/LigneOuvrable'
 import { Echec, Squelette } from '../../composants/Etats'
 import { useNotifier } from '../../composants/toastContext'
 import { fr } from '../../fr'
@@ -445,9 +446,9 @@ function Acte({
               <span className={local.noeud} aria-hidden="true">
                 {index + 1}
               </span>
-              <div className={local.carte}>
+              <div className={`${local.carte} ligne-ouvrable`}>
                 <div className={local.corps}>
-                  <Link to={`/defis/${defi.id}`} className={local.titre}>
+                  <Link to={`/defis/${defi.id}`} className={`${local.titre} ligne-ouvrir`}>
                     {defi.titre}
                   </Link>
                   <div className={local.puces}>
@@ -512,9 +513,7 @@ function Acte({
                   >
                     <Picto nom="copie" />
                   </button>
-                  <Link to={`/defis/${defi.id}`} className="bouton bouton-secondaire">
-                    {fr.defis.modifier}
-                  </Link>
+                  <Chevron />
                 </div>
               </div>
             </li>

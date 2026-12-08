@@ -5,6 +5,7 @@ import { useSession } from '../../auth/sessionContext'
 import { Interrupteur } from '../../composants/Interrupteur'
 import { ChampImage } from '../../composants/ChampImage'
 import { DialogueEdition } from '../../composants/DialogueEdition'
+import { Chevron, Ouvrir } from '../../composants/LigneOuvrable'
 import { DicteeFormulaire } from '../../composants/dictee/DicteeFormulaire'
 import { Echec, Squelette, Vide } from '../../composants/Etats'
 import { FeuilleDate } from '../../composants/Lignes'
@@ -112,7 +113,7 @@ export function Ateliers() {
           }
         />
       ) : ateliers.data.length === 0 ? (
-        <Vide marque="◉" titre={t.vide} />
+        <Vide icone="ateliers" titre={t.vide} />
       ) : (
         <div className={`carte ${lignes.liste}`}>
           {ateliers.data.map((a) => {
@@ -122,11 +123,13 @@ export function Ateliers() {
             return (
               <div
                 key={a.id}
-                className={`${lignes.ligne} ${a.publie && !passe ? '' : lignes.eteinte}`}
+                className={`${lignes.ligne} ligne-ouvrable ${a.publie && !passe ? '' : lignes.eteinte}`}
               >
                 <FeuilleDate iso={a.date_debut} libelle={formaterDate(a.date_debut)} />
                 <div className={lignes.corps}>
-                  <span className={lignes.titre}>{a.titre}</span>
+                  <Ouvrir className={lignes.titre} onClick={() => setEdition(a.id)}>
+                    {a.titre}
+                  </Ouvrir>
                   <p className={lignes.texte}>{formaterJourEtHeure(a.date_debut)}</p>
                   <p className={lignes.meta}>{meta.join(' · ')}</p>
                 </div>
@@ -153,14 +156,8 @@ export function Ateliers() {
                         {a.publie ? t.depublier : t.publier}
                       </button>
                     )}
-                    <button
-                      type="button"
-                      className="bouton bouton-secondaire"
-                      onClick={() => setEdition(a.id)}
-                    >
-                      {t.modifier}
-                    </button>
                   </div>
+                  <Chevron />
                 </div>
               </div>
             )

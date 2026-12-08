@@ -4,6 +4,7 @@ import { useSession } from '../../auth/sessionContext'
 import { Avis } from '../../composants/Avis'
 import { DialogueConfirmation } from '../../composants/Dialogue'
 import { DialogueEdition } from '../../composants/DialogueEdition'
+import { Chevron, Ouvrir } from '../../composants/LigneOuvrable'
 import { Echec, Squelette, Vide } from '../../composants/Etats'
 import { useNotifier } from '../../composants/toastContext'
 import { fr } from '../../fr'
@@ -180,7 +181,7 @@ export function Grille() {
       {publiee === null ? <Avis texte={fr.grille.sansVersionPubliee} /> : null}
 
       {liste.length === 0 ? (
-        <Vide marque="☰" titre={fr.grille.vide} />
+        <Vide icone="grille" titre={fr.grille.vide} />
       ) : liste.length > 1 ? (
         <div className={`filtres ${local.versions}`} role="group" aria-label={fr.grille.versions}>
           {liste.map((g) => (
@@ -267,7 +268,7 @@ export function Grille() {
           {grille.criteres.length === 0 ? (
             // An empty draft opens on the way to fill it: dictated, or one criterion by hand.
             <Vide
-              marque="☰"
+              icone="grille"
               titre={fr.grille.brouillonVide}
               action={
                 <div className={local.actionsVide}>
@@ -291,37 +292,39 @@ export function Grille() {
           ) : (
             <div className={`carte ${styles.liste}`}>
               {grille.criteres.map((critere, i) => (
-                <div key={critere.id} className={local.critere}>
+                <div
+                  key={critere.id}
+                  className={`${local.critere} ${brouillon ? 'ligne-ouvrable' : ''}`}
+                >
                   <span className={styles.ordre}>{i + 1}</span>
                   <div className={local.critereTexte}>
-                    <span className={styles.titre}>{critere.nom}</span>
-                    <p className={styles.detail}>
-                      {[
-                        fr.grille.sources[critere.source ?? 'mesure'],
-                        fr.grille.surMax(critere.regle.score_max),
-                        ...critere.regle.elements.map((e) => nomMesure(e.mesure)),
-                      ].join(' · ')}
-                    </p>
+                    {brouillon ? (
+                      <Ouvrir onClick={() => setEdition(critere.id)} className={styles.titre}>
+                        {critere.nom}
+                      </Ouvrir>
+                    ) : (
+                      <span className={styles.titre}>{critere.nom}</span>
+                    )}
+                    <div className={local.critereMeta}>
+                      <span
+                        className={
+                          critere.source === 'jugement' ? local.puceJuge : local.puceMesure
+                        }
+                      >
+                        {fr.grille.sources[critere.source ?? 'mesure']}
+                      </span>
+                      <span className={local.surMax}>
+                        {fr.grille.surMax(critere.regle.score_max)}
+                      </span>
+                      {critere.regle.elements.length > 0 ? (
+                        <span className={local.mesures}>
+                          {critere.regle.elements.map((e) => nomMesure(e.mesure)).join(' · ')}
+                        </span>
+                      ) : null}
+                    </div>
                     <p className={local.definition}>{critere.definition}</p>
                   </div>
-                  {brouillon ? (
-                    <div className={local.actionsCritere}>
-                      <button
-                        type="button"
-                        className="bouton bouton-secondaire"
-                        onClick={() => setEdition(critere.id)}
-                      >
-                        {fr.grille.modifier}
-                      </button>
-                      <button
-                        type="button"
-                        className="bouton bouton-discret"
-                        onClick={() => setASupprimer(critere)}
-                      >
-                        {fr.grille.supprimer}
-                      </button>
-                    </div>
-                  ) : null}
+                  {brouillon ? <Chevron /> : null}
                 </div>
               ))}
             </div>
@@ -350,6 +353,10 @@ export function Grille() {
                 enregistrement={enregistrement}
                 onEnregistrer={(valeur) => modification.mutate({ id: critereEnEdition.id, valeur })}
                 onAnnuler={() => setEdition(null)}
+                onSupprimer={() => {
+                  setEdition(null)
+                  setASupprimer(critereEnEdition)
+                }}
               />
             ) : null}
           </DialogueEdition>

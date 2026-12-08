@@ -1,17 +1,20 @@
 import { useEffect, type ReactNode } from 'react'
 
+import { Icone, type NomIcone } from './Icone'
+
 /**
  * What a page shows when it has nothing, when it is waiting, and when it failed. Written once:
  * a bare sentence floating in an empty page was the same admin tell as a form with no rhythm.
  */
 
 export function Vide({
-  marque = '·',
+  icone = 'coche',
   titre,
   texte,
   action,
 }: {
-  marque?: string
+  /** The page's own icon, the magnifier for a search with no result, the tick for « all done ». */
+  icone?: NomIcone
   titre: string
   texte?: string | undefined
   action?: ReactNode
@@ -19,7 +22,7 @@ export function Vide({
   return (
     <div className="vide">
       <span className="vide-marque" aria-hidden="true">
-        {marque}
+        <Icone nom={icone} taille={20} />
       </span>
       <h2>{titre}</h2>
       {texte ? <p>{texte}</p> : null}
@@ -91,8 +94,9 @@ export function BarreOutils({
           />
         </div>
       ) : null}
-      {compte ? <span className="compte">{compte}</span> : null}
       {children}
+      {/* The count closes the toolbar on the right, after the filters it counts. */}
+      {compte ? <span className="compte pousse">{compte}</span> : null}
     </div>
   )
 }

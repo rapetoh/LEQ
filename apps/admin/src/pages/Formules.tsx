@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useId, useState } from 'react'
 import { DialogueEdition } from '../composants/DialogueEdition'
+import { Chevron, Ouvrir } from '../composants/LigneOuvrable'
 import { Echec, Squelette, Vide } from '../composants/Etats'
 import { Interrupteur } from '../composants/Interrupteur'
 import { useNotifier } from '../composants/toastContext'
@@ -102,7 +103,7 @@ export function Formules() {
           }
         />
       ) : formules.data.length === 0 ? (
-        <Vide marque="◆" titre={fr.formules.vide} />
+        <Vide icone="formules" titre={fr.formules.vide} />
       ) : (
         <div className={stylesFormules.grille}>
           {formules.data.map((formule) => (
@@ -176,23 +177,18 @@ function Carte({
   ]
   return (
     <article
-      className={`carte ${stylesFormules.formule} ${formule.actif ? '' : stylesFormules.formuleInactive}`}
+      className={`carte ligne-ouvrable ${stylesFormules.formule} ${formule.actif ? '' : stylesFormules.formuleInactive}`}
     >
       <div className={stylesFormules.tete}>
         <div className={stylesFormules.nomLigne}>
-          <h2 className={stylesFormules.nom}>{formule.nom}</h2>
+          <h2 className={stylesFormules.nom}>
+            <Ouvrir onClick={onModifier}>{formule.nom}</Ouvrir>
+          </h2>
           {formule.actif ? null : (
             <span className={stylesFormules.badgeInactive}>{f.inactive}</span>
           )}
         </div>
-        <button
-          type="button"
-          className="bouton bouton-secondaire"
-          aria-label={f.modifierTitre(formule.nom)}
-          onClick={onModifier}
-        >
-          {f.modifier}
-        </button>
+        <Chevron />
       </div>
       <dl className={stylesFormules.droits}>
         {droits.map(([libelle, valeur]) => (

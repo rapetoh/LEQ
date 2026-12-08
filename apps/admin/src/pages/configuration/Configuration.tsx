@@ -198,9 +198,9 @@ export function Configuration() {
           }
         />
       ) : lignes.length === 0 ? (
-        <Vide marque="⚙" titre={fr.configuration.vide} />
+        <Vide icone="configuration" titre={fr.configuration.vide} />
       ) : visibles.length === 0 ? (
-        <Vide marque="⌕" titre={fr.etats.aucunResultat} texte={fr.etats.aucunResultatTexte} />
+        <Vide icone="chercher" titre={fr.etats.aucunResultat} texte={fr.etats.aucunResultatTexte} />
       ) : (
         [...grouper(visibles).entries()]
           .sort(([a], [b]) => SECTIONS.indexOf(a) - SECTIONS.indexOf(b))

@@ -4,6 +4,8 @@ import { Link, useSearchParams } from 'react-router'
 import { estParlee, type Activite, type ScenarioRow } from '@leq/domaine'
 
 import { BarreOutils, Echec, Squelette, Vide } from '../../composants/Etats'
+import { VignetteLieu } from '../../composants/ville/VignetteLieu'
+import { Chevron, Ouvrir } from '../../composants/LigneOuvrable'
 import { Interrupteur } from '../../composants/Interrupteur'
 import { useNotifier } from '../../composants/toastContext'
 import { fr } from '../../fr'
@@ -141,7 +143,7 @@ export function Scenes() {
     ) : (
       <div className="page">
         <Vide
-          marque="⌕"
+          icone="chercher"
           titre={t.introuvable}
           action={
             <button type="button" className="bouton bouton-secondaire" onClick={fermer}>
@@ -170,7 +172,7 @@ export function Scenes() {
         <Echec titre={t.erreurChargement} detail={erreur.message} />
       ) : toutes.length === 0 ? (
         <Vide
-          marque="✦"
+          icone="villeScenes"
           titre={t.vide}
           action={
             <Link to="/ville/creer" className="bouton bouton-principal">
@@ -245,7 +247,11 @@ export function Scenes() {
           </BarreOutils>
 
           {visibles.length === 0 ? (
-            <Vide marque="⌕" titre={fr.etats.aucunResultat} texte={fr.etats.aucunResultatTexte} />
+            <Vide
+              icone="chercher"
+              titre={fr.etats.aucunResultat}
+              texte={fr.etats.aucunResultatTexte}
+            />
           ) : (
             <div className={styles.groupes}>
               {groupes.map((groupe) => {
@@ -260,7 +266,7 @@ export function Scenes() {
                         disabled={filtreActif}
                         onClick={() => basculerLieu(groupe.cle)}
                       >
-                        <span className={styles.chevron} data-ouvert={ouvert} aria-hidden="true" />
+                        <VignetteLieu cle={groupe.lieu?.cle} taille={44} />
                         <span className={styles.groupeNom}>{groupe.lieu?.nom ?? t.sansLieu}</span>
                         {groupe.lieu && !groupe.lieu.actif ? (
                           <span className={`${styles.badge} ${styles.etatHors}`}>
@@ -268,6 +274,7 @@ export function Scenes() {
                           </span>
                         ) : null}
                         <span className={styles.groupeCompte}>{t.nombreLieu(groupe.total)}</span>
+                        <span className={styles.chevron} data-ouvert={ouvert} aria-hidden="true" />
                       </button>
                     </h2>
                     {ouvert ? (
@@ -330,12 +337,12 @@ function LigneScene({
   const badge = marquer && etat !== 'provisoire'
   return (
     <div
-      className={`${styles.ligne} ${styles.ligneScene} ${scene.actif ? '' : styles.ligneInactive}`}
+      className={`${styles.ligne} ${styles.ligneScene} ligne-ouvrable ${scene.actif ? '' : styles.ligneInactive}`}
     >
       <div className={styles.ligneTexte}>
-        <button type="button" className={styles.ligneTitre} onClick={onOuvrir}>
+        <Ouvrir className={styles.ligneTitre} onClick={onOuvrir}>
           {scene.titre}
-        </button>
+        </Ouvrir>
         <p className={styles.ligneDetail}>{scene.contenu.accroche}</p>
       </div>
       <div className={styles.badges}>
@@ -354,9 +361,7 @@ function LigneScene({
         disabled={bascule}
         onChange={onBasculer}
       />
-      <button type="button" className="bouton bouton-secondaire" onClick={onOuvrir}>
-        {t.modifier}
-      </button>
+      <Chevron />
     </div>
   )
 }

@@ -465,7 +465,7 @@ h1.ouvertureTitre {
 /* Scenes by place, then by activity: each said once, above its scenes. */
 .groupes {
   display: grid;
-  gap: 24px;
+  gap: 12px;
 }
 
 .groupeLieu {
@@ -481,10 +481,9 @@ h1.ouvertureTitre {
 .groupeEntete {
   display: flex;
   align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+  gap: 14px;
   width: 100%;
-  padding: 14px 16px;
+  padding: 10px 18px 10px 10px;
   font: inherit;
   color: var(--texte);
   text-align: left;
@@ -588,10 +587,6 @@ h1.ouvertureTitre {
   cursor: pointer;
 }
 
-.ligneTitre:hover {
-  text-decoration: underline;
-}
-
 .ligneDetail {
   margin-top: 2px;
   color: var(--texte-2);
@@ -639,7 +634,7 @@ h1.ouvertureTitre {
 }
 
 .ligneLieu {
-  grid-template-columns: 32px minmax(0, 1fr) auto auto;
+  grid-template-columns: 52px minmax(0, 1fr) auto auto;
 }
 
 /* Forms in a dialog. */
@@ -752,7 +747,7 @@ h1.ouvertureTitre {
   }
 
   .ligneLieu {
-    grid-template-columns: 24px minmax(0, 1fr) auto;
+    grid-template-columns: 52px minmax(0, 1fr) auto;
   }
 
   .ligneLieu > :first-child {

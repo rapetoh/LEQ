@@ -14,8 +14,7 @@
 }
 
 .actions,
-.actionsVide,
-.actionsCritere {
+.actionsVide {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -26,25 +25,62 @@
   justify-content: center;
 }
 
-.actionsCritere {
-  gap: 4px;
-  justify-content: flex-end;
-}
-
 .aide {
   margin-bottom: 12px;
   color: var(--texte-2);
   font-size: 13px;
 }
 
-/* A criterion: its place, what it is and reads, then the two buttons. */
+/* A criterion: its place, its name, how it is scored and what it reads, then its definition. On a
+   draft the whole row opens it. */
 .critere {
   display: grid;
   grid-template-columns: 32px minmax(0, 1fr) auto;
   gap: 14px;
   align-items: start;
-  padding: 14px 16px;
+  padding: 16px 18px;
   border-bottom: 1px solid var(--ligne);
+}
+
+.critere :global(.ligne-chevron) {
+  align-self: center;
+}
+
+.critereMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 6px;
+  font-size: 12.5px;
+}
+
+.puceMesure,
+.puceJuge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.puceMesure {
+  background: var(--bleu-clair);
+  color: var(--bleu);
+}
+
+.puceJuge {
+  background: var(--or-clair);
+  color: #8a4b00;
+}
+
+.surMax {
+  color: var(--bleu-nuit);
+  font-weight: 700;
+}
+
+.mesures {
+  color: var(--texte-3);
+  font-weight: 600;
 }
 
 .critere:last-child {
@@ -65,12 +101,7 @@
 
 @media (max-width: 760px) {
   .critere {
-    grid-template-columns: 24px minmax(0, 1fr);
-  }
-
-  .actionsCritere {
-    grid-column: 2;
-    justify-content: flex-start;
+    grid-template-columns: 24px minmax(0, 1fr) auto;
   }
 }
 

@@ -2754,6 +2754,13 @@ dans `docs/DESIGN-PASS.md` (« A1, A1b, A2, A3, A4 et B4, A6 », 2026-12-06).
   `20261207120000_tableau_de_bord_tendance` en ligne (`tableau_de_bord()` rend `semaines` et
   `a_ecrire.scenes`), `supabase/tests/tableau_de_bord.sql` 11 sur 11 sur PGlite. Vérifié connecté
   au compte admin, à 1440 et à 402 px. Mis en ligne avec `fly deploy`.
+- **Les listes de l'espace de Rebecca s'ouvrent d'un clic** (2026-12-07) : la ligne entière ouvre sa
+  fenêtre (`LigneOuvrable.tsx`, `.ligne-ouvrable` dans `global.css`), plus de « Modifier » par ligne ;
+  supprimer un critère passe dans sa fenêtre ; le sujet de la semaine en carte en tête des sujets à
+  la place du filtre « En cours » ; les listes vides avec l'icône de leur page ; les lieux avec leur
+  image (`apps/admin/public/lieux`, copiées de `apps/mobile/assets/lieux` en 220 px) ; les réglages
+  alignés ; le compte à droite des filtres (« L'espace de Rebecca : les listes s'ouvrent d'un
+  clic »). Vérifié connecté au compte admin, à 1440 et à 402 px. Mis en ligne avec `fly deploy`.
 - **Progrès, ce mois-ci** : « 6 scènes jouées » comptait chaque partie, rejouées comprises, à côté
   de « 1 scène gagnée » qui compte les scènes distinctes ; sous trois « Gagné » de la même scène dans
   le journal, la ligne se contredisait. Le premier chiffre dit « parties jouées » (`progres.mois.scenes`,

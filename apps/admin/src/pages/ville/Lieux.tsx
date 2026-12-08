@@ -3,9 +3,11 @@ import { useId, useState } from 'react'
 import { LIBELLES_CONTEXTE, type Carriere, type Lieu, type Ouverture } from '@leq/domaine'
 
 import { DialogueEdition } from '../../composants/DialogueEdition'
+import { Chevron, Ouvrir } from '../../composants/LigneOuvrable'
 import { DicteeFormulaire } from '../../composants/dictee/DicteeFormulaire'
 import { Incompris } from '../../composants/dictee/SaisieDictee'
 import { Echec, Squelette, Vide } from '../../composants/Etats'
+import { VignetteLieu } from '../../composants/ville/VignetteLieu'
 import { Interrupteur } from '../../composants/Interrupteur'
 import { useNotifier } from '../../composants/toastContext'
 import { fr } from '../../fr'
@@ -78,23 +80,19 @@ export function Lieux() {
       ) : erreur ? (
         <Echec titre={t.erreurChargement} detail={erreur.message} />
       ) : liste.length === 0 ? (
-        <Vide marque="⌂" titre={t.vide} />
+        <Vide icone="villeLieux" titre={t.vide} />
       ) : (
         <div className={`carte ${styles.listeCarte}`}>
           {liste.map((lieu) => (
             <div
               key={lieu.cle}
-              className={`${styles.ligne} ${styles.ligneLieu} ${lieu.actif ? '' : styles.ligneInactive}`}
+              className={`${styles.ligne} ${styles.ligneLieu} ligne-ouvrable ${lieu.actif ? '' : styles.ligneInactive}`}
             >
-              <span className={styles.ordre}>{lieu.ordre}</span>
+              <VignetteLieu cle={lieu.cle} taille={52} />
               <div>
-                <button
-                  type="button"
-                  className={styles.ligneTitre}
-                  onClick={() => setEdition(lieu.cle)}
-                >
+                <Ouvrir className={styles.ligneTitre} onClick={() => setEdition(lieu.cle)}>
                   {lieu.nom}
-                </button>
+                </Ouvrir>
                 <p className={styles.ligneDetail}>{lieu.description}</p>
                 <p className={styles.meta}>
                   {[
@@ -110,13 +108,7 @@ export function Lieux() {
                   <span className={`${styles.badge} ${styles.etatHors}`}>{fr.ville.horsLigne}</span>
                 )}
               </div>
-              <button
-                type="button"
-                className="bouton bouton-secondaire"
-                onClick={() => setEdition(lieu.cle)}
-              >
-                {t.modifier}
-              </button>
+              <Chevron />
             </div>
           ))}
         </div>

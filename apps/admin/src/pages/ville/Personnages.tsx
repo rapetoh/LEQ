@@ -75,7 +75,7 @@ export function Personnages() {
       ) : erreur ? (
         <Echec titre={t.erreurChargement} detail={erreur.message} />
       ) : liste.length === 0 ? (
-        <Vide marque="✦" titre={t.vide} />
+        <Vide icone="villePersonnages" titre={t.vide} />
       ) : (
         <>
           <BarreOutils
@@ -85,7 +85,11 @@ export function Personnages() {
             compte={t.nombre(visibles.length)}
           />
           {visibles.length === 0 ? (
-            <Vide marque="⌕" titre={fr.etats.aucunResultat} texte={fr.etats.aucunResultatTexte} />
+            <Vide
+              icone="chercher"
+              titre={fr.etats.aucunResultat}
+              texte={fr.etats.aucunResultatTexte}
+            />
           ) : (
             <div className={styles.personnages}>
               {visibles.map((p) => (

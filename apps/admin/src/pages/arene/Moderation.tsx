@@ -91,7 +91,10 @@ export function Moderation() {
       ) : prises.isError ? (
         <Echec titre={fr.moderation.erreurChargement} detail={prises.error.message} />
       ) : lignes.length === 0 ? (
-        <Vide marque={filtre === 'signalee' ? '✓' : '·'} titre={fr.moderation.vides[filtre]} />
+        <Vide
+          icone={filtre === 'signalee' ? 'coche' : 'moderation'}
+          titre={fr.moderation.vides[filtre]}
+        />
       ) : (
         <div className={`carte ${styles.liste}`}>
           {lignes.map((prise) => (

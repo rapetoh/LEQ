@@ -6,6 +6,7 @@ import { Avis } from '../../composants/Avis'
 import { Interrupteur } from '../../composants/Interrupteur'
 import { BarreOutils, Echec, Squelette, Vide } from '../../composants/Etats'
 import { DialogueEdition } from '../../composants/DialogueEdition'
+import { Chevron, Ouvrir } from '../../composants/LigneOuvrable'
 import { useRecherche } from '../../composants/useRecherche'
 import { useNotifier } from '../../composants/toastContext'
 import { fr } from '../../fr'
@@ -116,9 +117,9 @@ export function Theses() {
       ) : theses.isError ? (
         <Echec titre={fr.theses.erreurChargement} detail={theses.error.message} />
       ) : theses.data.length === 0 ? (
-        <Vide marque="✎" titre={fr.theses.vide} />
+        <Vide icone="theses" titre={fr.theses.vide} />
       ) : filtre.resultats.length === 0 ? (
-        <Vide marque="⌕" titre={fr.etats.aucunResultat} texte={fr.theses.aucunResultat} />
+        <Vide icone="chercher" titre={fr.etats.aucunResultat} texte={fr.theses.aucunResultat} />
       ) : (
         <>
           {/* Said once above the list when it is true of every row, never once per row. */}
@@ -183,10 +184,12 @@ function Ligne({
   onModifier: () => void
 }) {
   return (
-    <div className={`${styles.ligne} ${these.actif ? '' : styles.ligneInactive}`}>
+    <div className={`${styles.ligne} ligne-ouvrable ${these.actif ? '' : styles.ligneInactive}`}>
       <span className={styles.ordre}>{these.ordre}</span>
       <div>
-        <span className={styles.titre}>{these.texte}</span>
+        <Ouvrir onClick={onModifier} className={styles.titre}>
+          {these.texte}
+        </Ouvrir>
         <p className={styles.detail}>{fr.theses.tonLigne(fr.theses.tons[these.ton_suggere])}</p>
       </div>
       <div className={styles.badges}>
@@ -196,11 +199,7 @@ function Ligne({
           <span className={styles.badge}>{fr.banques.badges.provisoire}</span>
         ) : null}
       </div>
-      <div className={styles.actions}>
-        <button type="button" className="bouton bouton-secondaire" onClick={onModifier}>
-          {fr.theses.modifier}
-        </button>
-      </div>
+      <Chevron />
     </div>
   )
 }

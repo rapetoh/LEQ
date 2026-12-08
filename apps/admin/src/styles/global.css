@@ -170,6 +170,16 @@ code,
   background: #f6ded9;
 }
 
+/* Removing, inside a form: as quiet as « Annuler », in the colour of what cannot be undone. */
+.bouton-discret-danger {
+  background: transparent;
+  color: var(--erreur);
+}
+
+.bouton-discret-danger:not(:disabled):hover {
+  background: var(--erreur-fond);
+}
+
 .bouton-petit {
   min-height: 32px;
   padding: 0 12px;
@@ -241,6 +251,80 @@ code,
 .champ-mono {
   font-family: var(--mono);
   font-size: 12.5px;
+}
+
+/* A row that opens on a click anywhere: its title is a button stretched over the row
+   (composants/LigneOuvrable.tsx). What else the row holds stays clickable above it. */
+.ligne-ouvrable {
+  position: relative;
+  cursor: pointer;
+  transition: background-color 130ms ease;
+}
+
+.ligne-ouvrable:hover {
+  background: var(--surface-2);
+}
+
+/* Zero specificity: the page's own title style (weight, colour, size) wins over the reset. */
+:where(.ligne-ouvrir) {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ligne-ouvrir::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.ligne-ouvrir:focus-visible {
+  outline: none;
+}
+
+.ligne-ouvrir:focus-visible::after {
+  box-shadow: inset 0 0 0 2px var(--bleu);
+}
+
+.ligne-ouvrable :is(a, button, input, select, label, [role='switch']):not(.ligne-ouvrir) {
+  position: relative;
+  z-index: 1;
+}
+
+.ligne-chevron {
+  flex: none;
+  color: var(--texte-3);
+  transition:
+    transform 140ms ease,
+    color 140ms ease;
+}
+
+.ligne-ouvrable:hover .ligne-chevron {
+  color: var(--bleu-nuit);
+  transform: translateX(2px);
+}
+
+/* On a phone the row's cells wrap under its title: the arrow stays on the right edge, level with
+   the middle of the row, instead of falling on a line of its own. */
+@media (max-width: 760px) {
+  .ligne-ouvrable:has(> .ligne-chevron) {
+    padding-right: 40px;
+  }
+
+  .ligne-ouvrable > .ligne-chevron,
+  .ligne-ouvrable:hover > .ligne-chevron {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+  }
 }
 
 /* A number Rebecca types: the page's own font, digits that line up from one row to the next. */
@@ -471,22 +555,24 @@ select.champ:hover {
   display: grid;
   justify-items: center;
   gap: 10px;
-  padding: 44px 24px;
+  padding: 48px 24px;
   text-align: center;
   background: var(--surface);
-  border: 1px dashed var(--ligne-forte);
+  border: 1px solid var(--ligne);
   border-radius: var(--rayon-grand);
+  box-shadow: var(--ombre);
 }
 
+/* A dashed box reads as a place to drop a file; an empty list is a calm card with its icon. */
 .vide-marque {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 2px;
+  border-radius: 14px;
   background: var(--bleu-clair);
   color: var(--bleu);
-  font-size: 19px;
 }
 
 .vide h2 {

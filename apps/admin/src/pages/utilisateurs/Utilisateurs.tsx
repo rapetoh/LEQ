@@ -205,9 +205,13 @@ export function Utilisateurs() {
         />
       ) : visibles.length === 0 ? (
         terme !== '' ? (
-          <Vide marque="⌕" titre={fr.etats.aucunResultat} texte={fr.etats.aucunResultatTexte} />
+          <Vide
+            icone="chercher"
+            titre={fr.etats.aucunResultat}
+            texte={fr.etats.aucunResultatTexte}
+          />
         ) : (
-          <Vide marque="·" titre={u.vides[filtre]} />
+          <Vide icone="utilisateurs" titre={u.vides[filtre]} />
         )
       ) : (
         <div className={`carte ${lignes.liste}`}>

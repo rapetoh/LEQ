@@ -4,6 +4,7 @@ import { urlMedia } from '@leq/domaine'
 import { Interrupteur } from '../../composants/Interrupteur'
 import { ChampImage } from '../../composants/ChampImage'
 import { DialogueEdition } from '../../composants/DialogueEdition'
+import { Chevron, Ouvrir } from '../../composants/LigneOuvrable'
 import { DicteeFormulaire } from '../../composants/dictee/DicteeFormulaire'
 import { BarreOutils, Echec, Squelette, Vide } from '../../composants/Etats'
 import { Icone } from '../../composants/Icone'
@@ -135,9 +136,9 @@ export function Recompenses() {
           }
         />
       ) : recompenses.data.length === 0 ? (
-        <Vide marque="◆" titre={r.vide} />
+        <Vide icone="recompenses" titre={r.vide} />
       ) : filtre.resultats.length === 0 ? (
-        <Vide marque="⌕" titre={fr.etats.aucunResultat} texte={fr.etats.aucunResultatTexte} />
+        <Vide icone="chercher" titre={fr.etats.aucunResultat} texte={fr.etats.aucunResultatTexte} />
       ) : (
         <>
           {/* Said once above the list when it is true of every row, never once per row. */}
@@ -218,22 +219,20 @@ function Ligne({
   ].filter(Boolean)
 
   return (
-    <div className={`${lignes.ligne} ${recompense.actif ? '' : lignes.eteinte}`}>
+    <div className={`${lignes.ligne} ligne-ouvrable ${recompense.actif ? '' : lignes.eteinte}`}>
       <Vignette url={image}>
         <Icone nom={recompense.type === 'atelier' ? 'ateliers' : 'recompenses'} taille={20} />
       </Vignette>
       <div className={lignes.corps}>
-        <span className={lignes.titre}>{recompense.titre}</span>
+        <Ouvrir onClick={onModifier} className={lignes.titre}>
+          {recompense.titre}
+        </Ouvrir>
         {recompense.sous_titre ? <p className={lignes.texte}>{recompense.sous_titre}</p> : null}
         <p className={lignes.meta}>{details.join(' · ')}</p>
       </div>
       <div className={lignes.cote}>
         {pastilles.length > 0 ? <div className={lignes.pastilles}>{pastilles}</div> : null}
-        <div className={lignes.actions}>
-          <button type="button" className="bouton bouton-secondaire" onClick={onModifier}>
-            {r.modifier}
-          </button>
-        </div>
+        <Chevron />
       </div>
     </div>
   )

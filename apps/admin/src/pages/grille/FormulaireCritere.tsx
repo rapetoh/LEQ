@@ -32,6 +32,8 @@ type Props = {
   enregistrement: boolean
   onEnregistrer: (valeur: CritereEditable) => void
   onAnnuler: () => void
+  /** On a criterion that exists: removes it, after a confirmation the page asks. */
+  onSupprimer?: () => void
 }
 
 /** One criterion: its texts, its maximum, and the elements (a measure, its bands, a weight). */
@@ -42,6 +44,7 @@ export function FormulaireCritere({
   enregistrement,
   onEnregistrer,
   onAnnuler,
+  onSupprimer,
 }: Props) {
   const id = useId()
   const [saisie, setSaisie] = useState<SaisieCritere>(initiale)
@@ -365,6 +368,11 @@ export function FormulaireCritere({
             {fr.commun.annuler}
           </button>
         </div>
+        {onSupprimer ? (
+          <button type="button" className="bouton bouton-discret-danger" onClick={onSupprimer}>
+            {fr.grille.supprimer}
+          </button>
+        ) : null}
       </div>
     </form>
   )

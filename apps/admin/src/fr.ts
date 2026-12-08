@@ -1338,6 +1338,10 @@ export const fr = {
     toutesProvisoires: 'Ces sujets sont provisoires. Remplace-les par les tiens.',
     titre: "Les sujets de l'Arène",
     banqueVide: 'Aucun sujet neuf en attente.',
+    semaine: {
+      titre: 'Sujet de la semaine',
+      jour: (jour: number) => `Jour ${jour} sur 7`,
+    },
     banqueEnAttente: (n: number, jour: string) =>
       n === 1
         ? `Un sujet neuf en attente, de quoi tenir jusqu'au ${jour}.`

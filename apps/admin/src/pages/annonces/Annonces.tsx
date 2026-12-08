@@ -209,7 +209,7 @@ export function Annonces() {
             }
           />
         ) : annonces.data.length === 0 ? (
-          <Vide marque="✉" titre={a.vide} />
+          <Vide icone="annonces" titre={a.vide} />
         ) : (
           <div className={`carte ${lignes.liste}`}>
             {annonces.data.map((annonce) => (

@@ -89,7 +89,7 @@ describe('Lieux', () => {
       incompris: [],
     })
     rendre(<Lieux />)
-    await userEvent.click(await screen.findByRole('button', { name: 'Modifier' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Marché' }))
     const dialogue = screen.getByRole('dialog')
     await userEvent.click(within(dialogue).getByRole('button', { name: 'Dicter une modification' }))
     await userEvent.type(

@@ -12,9 +12,12 @@ import {
 } from '@leq/domaine'
 
 import { DialogueEdition } from '../../composants/DialogueEdition'
+import { Chevron, Ouvrir } from '../../composants/LigneOuvrable'
 import { DicteeFormulaire } from '../../composants/dictee/DicteeFormulaire'
 import { Incompris } from '../../composants/dictee/SaisieDictee'
 import { BarreOutils, Echec, Squelette, Vide } from '../../composants/Etats'
+import { VignetteLieu } from '../../composants/ville/VignetteLieu'
+import { Icone } from '../../composants/Icone'
 import { Interrupteur } from '../../composants/Interrupteur'
 import { useNotifier } from '../../composants/toastContext'
 import { fr } from '../../fr'
@@ -154,7 +157,7 @@ export function Jeux() {
         />
       ) : liste.length === 0 ? (
         <Vide
-          marque="✦"
+          icone="villeJeux"
           titre={t.vide}
           action={
             <button type="button" className="bouton bouton-principal" onClick={() => nouveau()}>
@@ -171,7 +174,11 @@ export function Jeux() {
             compte={t.nombre(visibles)}
           />
           {groupes.length === 0 ? (
-            <Vide marque="⌕" titre={fr.etats.aucunResultat} texte={fr.etats.aucunResultatTexte} />
+            <Vide
+              icone="chercher"
+              titre={fr.etats.aucunResultat}
+              texte={fr.etats.aucunResultatTexte}
+            />
           ) : (
             <div className={styles.groupes}>
               {groupes.map((groupe) => {
@@ -186,7 +193,7 @@ export function Jeux() {
                         disabled={filtreActif}
                         onClick={() => basculerLieu(groupe.cle)}
                       >
-                        <span className={styles.chevron} data-ouvert={ouvert} aria-hidden="true" />
+                        <VignetteLieu cle={groupe.lieu?.cle} taille={44} />
                         <span className={styles.groupeNom}>{groupe.lieu?.nom ?? t.sansLieu}</span>
                         {groupe.lieu && !groupe.lieu.actif ? (
                           <span className={`${styles.badge} ${styles.etatHors}`}>
@@ -196,6 +203,7 @@ export function Jeux() {
                         <span className={styles.groupeCompte}>
                           {t.nombreLieu(groupe.jeux.length)}
                         </span>
+                        <span className={styles.chevron} data-ouvert={ouvert} aria-hidden="true" />
                       </button>
                     </h2>
                     {ouvert ? (
@@ -289,13 +297,13 @@ function LigneJeu({
   const nom = fr.ville.mecaniques[activite.mecanique]
   return (
     <div
-      className={`${styles.ligne} ${styles.ligneJeu} ${activite.actif ? '' : styles.ligneInactive}`}
+      className={`${styles.ligne} ${styles.ligneJeu} ligne-ouvrable ${activite.actif ? '' : styles.ligneInactive}`}
     >
       <span className={styles.ordre}>{activite.ordre}</span>
       <div className={styles.ligneTexte}>
-        <button type="button" className={styles.ligneTitre} onClick={onModifier}>
+        <Ouvrir className={styles.ligneTitre} onClick={onModifier}>
           {activite.titre}
-        </button>
+        </Ouvrir>
         <p className={styles.ligneDetail}>{activite.description}</p>
         {activite.competences.length > 0 ? (
           <p className={styles.meta}>{fr.ville.liste(activite.competences)}</p>
@@ -322,9 +330,7 @@ function LigneJeu({
             {t.creerScene}
           </Link>
         ) : null}
-        <button type="button" className="bouton bouton-secondaire" onClick={onModifier}>
-          {t.modifier}
-        </button>
+        <Chevron />
       </div>
     </div>
   )
@@ -343,7 +349,7 @@ function JeuCree({
   return (
     <div className={styles.jeuCree} role="status">
       <span className="vide-marque" aria-hidden="true">
-        ✓
+        <Icone nom="coche" taille={20} />
       </span>
       <h3>{t.cree(activite.titre)}</h3>
       <p>
