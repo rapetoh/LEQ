@@ -2929,6 +2929,13 @@ affichait le JSON de l'API, « {"ok":false,"erreur":"introuvable"} ». Le serveu
 publique à tout navigateur qui demande une page qu'il ne connaît pas, le JSON reste pour l'app et
 les jobs (`http.ts`), et `/duel` sans jeton dit « Ce lien ne mène à aucun duel. ».
 
+Les dictées, envoyées par écrit sur le site en ligne jusqu'au brouillon, sans rien enregistrer
+(défi, récompense, atelier, scène) : toutes rendent un brouillon. Un défaut : la scène dictée
+« un vélo d'occasion avec Mamadou » est revenue en « Marchander des mangues ». La consigne donnait
+les scènes de l'activité « à ne pas refaire », « Le vélo d'Yvon » en était une, et le modèle a
+remplacé ce qu'elle avait nommé sans le dire. Ce qu'elle nomme reste maintenant dans la scène
+(`consignesScene`). À vérifier en ligne après le déploiement.
+
 Trouvé et laissé en l'état, à décider par Roch : le projet hébergé a un acte 4 « Test » (sous-titre
 « test », créé le 2026-09-12) qui porte le défi « Défends ton idée pendant cinq minutes », actif et
 pour tout le monde, alors que le seed le met en dernier de l'acte 2 ; l'acte 3 n'a aucun défi.

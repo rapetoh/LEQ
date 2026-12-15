@@ -241,6 +241,10 @@ describe('consignesScene', () => {
     expect(texte).toContain(JSON.stringify(brouillon))
     expect(texte).toContain("Elle a changé d'activité")
     expect(texte).toContain('« Les tomates »')
+    // The list of existing scenes never overrides what she named (a bike became mangoes).
+    expect(texte).toContain(
+      "Ce qu'elle a nommé (l'objet, la personne, l'enjeu) reste dans la scène",
+    )
     expect(texte).toContain('- marche : places vendeur, client ; vues large, client')
   })
 

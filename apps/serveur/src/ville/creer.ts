@@ -254,7 +254,9 @@ export function consignesScene(contexte: ContexteScene, entree: EntreeScene): st
     )
   if (contexte.titres.length > 0)
     parties.push(
-      `Les scènes que cette activité a déjà, à ne pas refaire : ${contexte.titres.map((t) => `« ${t} »`).join(', ')}.`,
+      // Told only « not to redo » them, the model swapped her second-hand bike for mangoes because
+      // « Le vélo d'Yvon » existed, and said nothing (2026-12-15). What she names stays.
+      `Les scènes que cette activité a déjà : ${contexte.titres.map((t) => `« ${t} »`).join(', ')}. Ne refais aucune d'elles. Ce qu'elle a nommé (l'objet, la personne, l'enjeu) reste dans la scène, même s'il rappelle l'une d'elles : change plutôt ce qui l'en distingue.`,
     )
   if (entree.brouillon)
     parties.push(
