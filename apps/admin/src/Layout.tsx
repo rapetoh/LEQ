@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router'
 import { useSession } from './auth/sessionContext'
 import { Icone } from './composants/Icone'
@@ -53,6 +53,20 @@ export function Layout() {
   const plie = replie && !etroit
   const [tiroir, setTiroir] = useState(false)
   const [palette, setPalette] = useState(false)
+  const navigation = useRef<HTMLElement>(null)
+
+  // The page in front of her stays in sight in the menu: on a laptop the last six pages sat under
+  // its fold, the current one included, with nothing saying they were there (2026-12-15).
+  useEffect(() => {
+    const menu = navigation.current
+    const lien = menu?.querySelector('[aria-current="page"]')
+    if (!menu || !lien) return
+    // The menu alone scrolls: scrollIntoView would also move the page, or the closed drawer.
+    const cadre = menu.getBoundingClientRect()
+    const place = lien.getBoundingClientRect()
+    if (place.bottom > cadre.bottom) menu.scrollTop += place.bottom - cadre.bottom + 64
+    else if (place.top < cadre.top) menu.scrollTop -= cadre.top - place.top + 8
+  }, [pathname])
 
   const basculer = () =>
     setReplie((r) => {
@@ -118,7 +132,7 @@ export function Layout() {
             </button>
           </div>
 
-          <nav aria-label={n.libelle} className={styles.navigation}>
+          <nav ref={navigation} aria-label={n.libelle} className={styles.navigation}>
             {groupesVisibles(drapeaux).map((groupe) => (
               <div key={groupe.cle} className={styles.groupe}>
                 {groupe.libelle ? <p className={styles.groupeTitre}>{groupe.libelle}</p> : null}

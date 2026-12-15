@@ -1,4 +1,5 @@
 // Pure model of a workshop form (docs/DATA-MODEL.md, `ateliers`). No I/O.
+import { texteFr, texteFrOuNull } from './texte'
 import {
   AtelierEditableSchema,
   type Atelier,
@@ -80,9 +81,9 @@ export function validerAtelier(
     erreurs.places = fr.banques.erreurs.positif
   if (Object.keys(erreurs).length > 0 || !date) return { ok: false, erreurs }
   const lu = AtelierEditableSchema.safeParse({
-    titre: s.titre.trim(),
-    sous_titre: s.sous_titre.trim() || null,
-    description: s.description.trim() || null,
+    titre: texteFr(s.titre),
+    sous_titre: texteFrOuNull(s.sous_titre),
+    description: texteFrOuNull(s.description),
     lieu,
     en_ligne: s.en_ligne,
     region: s.en_ligne || s.region === '' ? null : s.region,

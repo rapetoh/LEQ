@@ -1,5 +1,6 @@
 // Pure model of the shop Rebecca edits (docs/DATA-MODEL.md, `recompenses`) and of the exchanges
 // she honours. No I/O here.
+import { texteFr, texteFrOuNull } from './texte'
 import {
   NOMS_TYPE_RECOMPENSE,
   RecompenseEditableSchema,
@@ -110,9 +111,9 @@ export function validerRecompense(
     cle,
     ordre: ordre.valeur,
     type: saisie.type,
-    titre: saisie.titre.trim(),
-    sous_titre: saisie.sous_titre.trim() || null,
-    description: saisie.description.trim() || null,
+    titre: texteFr(saisie.titre),
+    sous_titre: texteFrOuNull(saisie.sous_titre),
+    description: texteFrOuNull(saisie.description),
     cout_points: cout.valeur,
     plafond_par_mois: plafond.valeur,
     echangeable,

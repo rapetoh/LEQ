@@ -25,7 +25,7 @@ function sujet(surcharges: Partial<SujetArene>): SujetArene {
 }
 
 describe('validerSujet', () => {
-  it('accepts a complete subject and trims its texts', () => {
+  it('accepts a complete subject, trims its texts and sets their French typography', () => {
     const resultat = validerSujet({
       ...saisieSujetVierge(2),
       cle: 'par_coeur',
@@ -36,7 +36,8 @@ describe('validerSujet', () => {
       ok: true,
       valeur: {
         cle: 'par_coeur',
-        texte: 'Faut-il apprendre par cœur ?',
+        // Her keyboard types a plain space; the phone could break the line before « ? ».
+        texte: 'Faut-il apprendre par cœur ?',
         consigne: 'Une minute',
         ordre: 2,
       },

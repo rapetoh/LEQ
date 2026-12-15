@@ -86,6 +86,38 @@ describe('validerDefi', () => {
     }
   })
 
+  it('refuses a threshold above what every take is scored on', () => {
+    // A défi saved with 40 when the grid scores on 30 could never be passed (2026-12-15).
+    const saisie = {
+      ...saisieVierge(1, 3),
+      cle: 'dire_bonjour',
+      titre: 'Dire bonjour',
+      consigne: 'Dis-le.',
+      competence: 'voix',
+      seuil_reussite: '40',
+    }
+    const trop = validerDefi(saisie, 30)
+    expect(trop.ok).toBe(false)
+    if (!trop.ok) expect(trop.erreurs.seuil_reussite).toBe('auDessusDuMax')
+    expect(validerDefi({ ...saisie, seuil_reussite: '30' }, 30).ok).toBe(true)
+  })
+
+  it('writes what she typed with French typography', () => {
+    const resultat = validerDefi({
+      ...saisieVierge(1, 3),
+      cle: 'dire_bonjour',
+      titre: 'Pourquoi moi ?',
+      consigne: 'Dis-le : « bonjour » !',
+      competence: 'voix',
+      seuil_reussite: '18',
+    })
+    expect(resultat.ok).toBe(true)
+    if (resultat.ok) {
+      expect(resultat.valeur.titre).toBe('Pourquoi moi\u202f?')
+      expect(resultat.valeur.consigne).toBe('Dis-le\u00a0: «\u202fbonjour\u202f»\u202f!')
+    }
+  })
+
   it('names every missing field', () => {
     const resultat = validerDefi(saisieVierge(1, 1))
     expect(resultat.ok).toBe(false)

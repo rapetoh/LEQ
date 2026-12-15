@@ -13,6 +13,7 @@ import {
   type SaisieDefi,
 } from '../../modele/defis'
 import { competencesConnues } from '../../modele/exercices'
+import { chargerConfiguration, cleRequeteConfiguration } from '../../services/configuration'
 import {
   chargerDefis,
   chargerExercices,
@@ -42,6 +43,13 @@ export function EditionDefi() {
   const defis = useQuery({ queryKey: cleRequeteDefis, queryFn: chargerDefis })
   // Only for the list of compétences: a défi that waits for it would wait for nothing it needs.
   const exercices = useQuery({ queryKey: cleRequeteExercices, queryFn: chargerExercices })
+  // What every take is scored on: a threshold above it could never be reached.
+  const configuration = useQuery({
+    queryKey: cleRequeteConfiguration,
+    queryFn: chargerConfiguration,
+  })
+  const valeurNoteMax = configuration.data?.find((l) => l.cle === 'note_max_prestation')?.valeur
+  const noteMax = typeof valeurNoteMax === 'number' ? valeurNoteMax : null
   const [confirmation, setConfirmation] = useState<Confirmation>(null)
 
   const invalider = () => void clientRequetes.invalidateQueries({ queryKey: cleRequeteDefis })
@@ -169,6 +177,7 @@ export function EditionDefi() {
         clesPrises={listeDefis.map((d) => d.cle)}
         enregistrement={enregistrement}
         prochainOrdrePour={(ordreActe) => prochainOrdre(listeDefis, ordreActe)}
+        noteMax={noteMax}
         onEnregistrer={enregistrer}
       />
 

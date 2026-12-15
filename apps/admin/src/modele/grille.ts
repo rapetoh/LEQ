@@ -1,5 +1,6 @@
 // Pure model of the grid editor (docs/DATA-MODEL.md, `grilles` and `criteres_grille`):
 // what the form holds as text and how it becomes a rule v1 the engine understands. No I/O.
+import { texteFr } from './texte'
 import {
   CHEMINS_MESURES_V1,
   CleCritereSchema,
@@ -136,11 +137,11 @@ export function validerCritere(
       ok: true,
       valeur: {
         cle,
-        nom: saisie.nom.trim(),
-        definition: saisie.definition.trim(),
+        nom: texteFr(saisie.nom),
+        definition: texteFr(saisie.definition),
         source: 'jugement',
-        exemple_cinq: saisie.exemple_cinq.trim(),
-        exemple_deux: saisie.exemple_deux.trim(),
+        exemple_cinq: texteFr(saisie.exemple_cinq),
+        exemple_deux: texteFr(saisie.exemple_deux),
         regle: regleJugee.data,
         ordre,
       },
@@ -196,8 +197,8 @@ export function validerCritere(
     ok: true,
     valeur: {
       cle,
-      nom: saisie.nom.trim(),
-      definition: saisie.definition.trim(),
+      nom: texteFr(saisie.nom),
+      definition: texteFr(saisie.definition),
       source: 'mesure',
       exemple_cinq: null,
       exemple_deux: null,

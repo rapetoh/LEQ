@@ -130,8 +130,32 @@
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
-  /* The last pages fade out under the account when the screen is short: there is more below. */
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+  /* While pages remain below, the bottom of the menu fades out: the half-faded last row says the
+     list goes on. Scrolled to the end, or on a screen tall enough for all of it, nothing fades. */
+  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fondu-menu)), transparent);
+}
+
+@property --fondu-menu {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes fondu-menu {
+  0%,
+  92% {
+    --fondu-menu: 64px;
+  }
+  100% {
+    --fondu-menu: 0px;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .navigation {
+    animation: fondu-menu linear both;
+    animation-timeline: scroll(self);
+  }
 }
 
 .groupe {

@@ -1,4 +1,5 @@
 // Pure model of the Arena subject form (docs/DATA-MODEL.md, `sujets_arene`). No I/O.
+import { texteFr, texteFrOuNull } from './texte'
 import { SujetAreneEditableSchema, type SujetArene, type SujetAreneEditable } from '@leq/domaine'
 import type { CodeErreur, Erreurs, ResultatValidation } from './defis'
 
@@ -71,14 +72,14 @@ export function validerSujet(saisie: SaisieSujet): ResultatValidation<SujetArene
   if (!duree.ok) erreurs.duree_max_s = duree.code
   const prevu = saisie.prevu_le.trim()
   if (prevu !== '' && !/^\d{4}-\d{2}-\d{2}$/.test(prevu)) erreurs.prevu_le = 'date'
-  const prix = saisie.prix.trim()
+  const prix = texteFr(saisie.prix)
   if (prix.length > 80) erreurs.prix = 'longueur'
   if (Object.keys(erreurs).length > 0 || !ordre.ok || !duree.ok) return { ok: false, erreurs }
 
   const lu = SujetAreneEditableSchema.safeParse({
     cle,
-    texte: saisie.texte.trim(),
-    consigne: saisie.consigne.trim() || null,
+    texte: texteFr(saisie.texte),
+    consigne: texteFrOuNull(saisie.consigne),
     ordre: ordre.valeur,
     duree_max_s: duree.valeur,
     prevu_le: prevu === '' ? null : prevu,

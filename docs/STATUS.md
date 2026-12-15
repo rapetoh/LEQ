@@ -2897,6 +2897,36 @@ Relu ensuite en entier, la page et ce qu'elle déclenche. Trois défauts de plus
   la page s'ouvrait sur un brouillon vide. Supprimés depuis l'admin, après y avoir essayé l'ajout,
   la modification et la suppression d'un critère à la main.
 
+## L'espace de Rebecca essayé page par page (2026-12-15)
+
+Roch, 2026-12-15 : il ne doit plus avoir à vérifier lui-même ce qui a été construit. Chaque page de
+l'admin parcourue en navigateur contre le projet hébergé, à 1440 et à 390 de large (erreurs de la
+console, requêtes en échec, texte cassé, débordement : aucun sur les 26 pages), puis utilisée :
+création, modification et relecture en base d'un défi, d'une thèse, d'un sujet, d'une récompense,
+d'un atelier, d'un exercice et d'une règle du parcours, chaque ligne d'essai éteinte (« Essai
+Claude ») puis supprimée avec les droits du compte admin. Toutes les fenêtres ouvertes (critère,
+dictée, règlement, fiche d'une personne, formules, palette) sans rien enregistrer. Trois défauts,
+corrigés :
+
+- **Le menu cachait six pages sur un écran d'ordinateur portable.** À 900 px de haut,
+  Signalements, Abonnements, Demandes de données, Configuration, Fonctions et Formules étaient
+  sous le bas du menu, sans rien qui le dise, la page ouverte comprise. Le menu fait défiler la
+  page ouverte jusqu'à elle et s'estompe en bas tant qu'il reste des pages dessous
+  (`Layout.tsx`, `Layout.module.css`).
+- **Un défi acceptait un seuil plus haut que la note maximale.** Enregistré avec 40 quand chaque
+  prise est notée sur 30, il n'aurait jamais pu être réussi. Le seuil est borné par
+  `note_max_prestation` et son aide dit « Sur 30. » (`validerDefi`, `FormulaireDefi`).
+- **Ce que Rebecca tape gardait l'espace de son clavier devant « ? ! ; : » et dans « ».** Le
+  téléphone pouvait couper la ligne avant le point d'interrogation. Seul le contenu de La Ville
+  passait par la typographie ; les sujets, thèses, défis, exercices, récompenses, ateliers,
+  annonces, jeux et critères de la grille aussi maintenant (`modele/texte.ts`). Cinq des sept
+  critères de la version 1 de la grille ont encore l'ancienne espace : ils la perdent au prochain
+  enregistrement.
+
+Trouvé et laissé en l'état, à décider par Roch : le projet hébergé a un acte 4 « Test » (sous-titre
+« test », créé le 2026-09-12) qui porte le défi « Défends ton idée pendant cinq minutes », actif et
+pour tout le monde, alors que le seed le met en dernier de l'acte 2 ; l'acte 3 n'a aucun défi.
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites sont levées sur le projet hébergé pour

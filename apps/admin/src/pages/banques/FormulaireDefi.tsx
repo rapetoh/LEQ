@@ -31,6 +31,8 @@ type Props = {
   enregistrement: boolean
   /** The next free order in an act, so a new défi lands after the others when the act changes. */
   prochainOrdrePour?: (ordreActe: number) => number
+  /** What every take is scored on (`note_max_prestation`); null while it loads. */
+  noteMax?: number | null
   onEnregistrer: (valeur: DefiEditable) => void
 }
 
@@ -43,6 +45,7 @@ export function FormulaireDefi({
   clesPrises,
   enregistrement,
   prochainOrdrePour,
+  noteMax = null,
   onEnregistrer,
 }: Props) {
   const id = useId()
@@ -91,7 +94,7 @@ export function FormulaireDefi({
 
   function soumettre(evenement: React.FormEvent) {
     evenement.preventDefault()
-    const resultat = validerDefi(saisie)
+    const resultat = validerDefi(saisie, noteMax)
     if (!resultat.ok) {
       setErreurs(resultat.erreurs)
       return
@@ -324,7 +327,7 @@ export function FormulaireDefi({
           <Champ
             id={`${id}-seuil`}
             libelle={t.seuil}
-            aide={t.seuilAide}
+            aide={t.seuilAide(noteMax)}
             erreur={erreur('seuil_reussite')}
           >
             <Nombre

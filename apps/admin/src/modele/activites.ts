@@ -1,6 +1,7 @@
 // Pure model of the games of La Ville in the admin (« Jeux », table `activites`): how many
 // scenes each holds, the list by place, the form of a game, its key and its default position.
 // No I/O.
+import { texteFr } from './texte'
 import {
   COMPETENCES_VILLE,
   LONGUEURS_ACTIVITE,
@@ -186,8 +187,8 @@ export function ficheDepuisSaisie(saisie: SaisieActivite, enregistree: Activite)
   return {
     lieu: saisie.lieu || enregistree.lieu,
     mecanique: mecanique.success ? mecanique.data : 'dialoguer',
-    titre: saisie.titre.trim() || enregistree.titre,
-    description: saisie.description.trim() || enregistree.description,
+    titre: texteFr(saisie.titre) || enregistree.titre,
+    description: texteFr(saisie.description) || enregistree.description,
     competences:
       saisie.competences.length > 0 ? saisie.competences : enListe(enregistree.competences),
   }
@@ -202,8 +203,8 @@ export function ficheEnCours(saisie: SaisieActivite): FicheActivite | null {
   return {
     lieu: saisie.lieu,
     mecanique: saisie.mecanique,
-    titre: saisie.titre.trim(),
-    description: saisie.description.trim(),
+    titre: texteFr(saisie.titre),
+    description: texteFr(saisie.description),
     competences: saisie.competences,
   }
 }

@@ -3,6 +3,7 @@
 // The bank matters more than it looks: chapter 10 says most people asked to invent a debate
 // subject freeze or pick something they cannot defend, and the session is lost before it has
 // started. What Rebecca writes here is what the app offers first.
+import { texteFr } from './texte'
 import { TheseEditableSchema, TONS_ADVERSAIRE, type These, type TheseEditable } from '@leq/domaine'
 
 import type { CodeErreur, Erreurs, ResultatValidation } from './defis'
@@ -68,7 +69,7 @@ export function validerThese(saisie: SaisieThese): ResultatValidation<TheseEdita
 
   const lu = TheseEditableSchema.safeParse({
     cle,
-    texte: saisie.texte.trim(),
+    texte: texteFr(saisie.texte),
     ton_suggere: saisie.ton_suggere,
     ordre: ordre.valeur,
     provisoire: saisie.provisoire,

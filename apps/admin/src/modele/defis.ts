@@ -2,6 +2,7 @@
 // and of the forms that edit them: what the fields hold as text, how they validate, how the
 // list is grouped and reordered. No I/O here.
 
+import { texteFr, texteFrOuNull } from './texte'
 import {
   DefiEditableSchema,
   dureeJeu,
@@ -38,6 +39,7 @@ export type CodeErreur =
   | 'nombre'
   | 'entier'
   | 'positif'
+  | 'auDessusDuMax'
   | 'cle'
   | 'texteRequis'
   | 'preparationRequise'
@@ -175,7 +177,7 @@ type Nombre = { ok: true; valeur: number | null } | { ok: false; code: CodeErreu
 
 function lireNombre(
   texte: string,
-  options: { requis: boolean; entier: boolean; minimum: number },
+  options: { requis: boolean; entier: boolean; minimum: number; maximum?: number },
 ): Nombre {
   const propre = texte.trim().replace(',', '.')
   if (propre === '')
@@ -184,15 +186,19 @@ function lireNombre(
   if (!Number.isFinite(n)) return { ok: false, code: 'nombre' }
   if (options.entier && !Number.isInteger(n)) return { ok: false, code: 'entier' }
   if (n < options.minimum) return { ok: false, code: 'positif' }
+  if (options.maximum !== undefined && n > options.maximum)
+    return { ok: false, code: 'auDessusDuMax' }
   return { ok: true, valeur: n }
 }
 
-function texteOuNull(texte: string): string | null {
-  const propre = texte.trim()
-  return propre === '' ? null : propre
-}
-
-export function validerDefi(saisie: SaisieDefi): ResultatValidation<DefiEditable> {
+/**
+ * `noteMax` is what every take is scored on (`note_max_prestation`, 30): a threshold above it can
+ * never be reached, and a défi saved with 40 on 2026-12-15 said nothing.
+ */
+export function validerDefi(
+  saisie: SaisieDefi,
+  noteMax: number | null = null,
+): ResultatValidation<DefiEditable> {
   const erreurs: Erreurs = {}
   const nombres: Record<string, number | null> = {}
 
@@ -203,7 +209,10 @@ export function validerDefi(saisie: SaisieDefi): ResultatValidation<DefiEditable
   if (saisie.consigne.trim() === '') erreurs.consigne = 'requis'
   if (saisie.competence.trim() === '') erreurs.competence = 'requis'
 
-  const regles: Record<string, { requis: boolean; entier: boolean; minimum: number }> = {
+  const regles: Record<
+    string,
+    { requis: boolean; entier: boolean; minimum: number; maximum?: number }
+  > = {
     ordre_acte: { requis: true, entier: true, minimum: 1 },
     ordre: { requis: true, entier: true, minimum: 1 },
     points: { requis: true, entier: true, minimum: 0 },
@@ -211,7 +220,12 @@ export function validerDefi(saisie: SaisieDefi): ResultatValidation<DefiEditable
   // A game is won on its own rule and lasts what it lasts: neither field is shown for it.
   if (saisie.format !== 'jeu') {
     regles.duree_max_s = { requis: true, entier: true, minimum: 1 }
-    regles.seuil_reussite = { requis: true, entier: false, minimum: 0 }
+    regles.seuil_reussite = {
+      requis: true,
+      entier: false,
+      minimum: 0,
+      ...(noteMax === null ? {} : { maximum: noteMax }),
+    }
   }
   // The fields of another format are dropped, never validated: a stale value left by a format
   // switch must not block the save with an error the form does not show.
@@ -226,11 +240,11 @@ export function validerDefi(saisie: SaisieDefi): ResultatValidation<DefiEditable
         champ === 'duree_preparation_s' && lu.code === 'requis' ? 'preparationRequise' : lu.code
   }
 
-  const texte = texteOuNull(saisie.texte_a_lire)
+  const texte = texteFrOuNull(saisie.texte_a_lire)
   if (saisie.format === 'texte' && texte === null) erreurs.texte_a_lire = 'texteRequis'
 
   const plan = (saisie.format === 'long' ? saisie.plan : [])
-    .map((appui) => ({ titre: appui.titre.trim(), detail: appui.detail.trim() }))
+    .map((appui) => ({ titre: texteFr(appui.titre), detail: texteFr(appui.detail) }))
     .filter((appui) => appui.titre !== '' || appui.detail !== '')
   if (plan.some((appui) => appui.titre === '')) erreurs.plan = 'requis'
 
@@ -248,9 +262,9 @@ export function validerDefi(saisie: SaisieDefi): ResultatValidation<DefiEditable
     ordre_acte: nombres.ordre_acte,
     ordre: nombres.ordre,
     format: saisie.format,
-    titre: saisie.titre.trim(),
-    consigne: saisie.consigne.trim(),
-    focus: texteOuNull(saisie.focus),
+    titre: texteFr(saisie.titre),
+    consigne: texteFr(saisie.consigne),
+    focus: texteFrOuNull(saisie.focus),
     plan,
     texte_a_lire: saisie.format === 'texte' ? texte : null,
     duree_lecture_s: saisie.format === 'texte' ? (nombres.duree_lecture_s ?? null) : null,
@@ -324,8 +338,8 @@ export function validerExercice(saisie: SaisieExercice): ResultatValidation<Exer
 
   const lu = ExerciceEditableSchema.safeParse({
     cle,
-    titre: saisie.titre.trim(),
-    consigne: saisie.consigne.trim(),
+    titre: texteFr(saisie.titre),
+    consigne: texteFr(saisie.consigne),
     duree_s: duree.valeur,
     competence: saisie.competence.trim(),
     provisoire: saisie.provisoire,

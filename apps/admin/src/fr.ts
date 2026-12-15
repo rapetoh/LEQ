@@ -482,6 +482,7 @@ export const fr = {
       nombre: 'Saisis un nombre.',
       entier: 'Saisis un nombre entier.',
       positif: 'Saisis un nombre positif.',
+      auDessusDuMax: 'Au-dessus de la note maximale.',
       cle: 'Lettres minuscules, chiffres et tirets bas seulement.',
       texteRequis: 'Écris le texte à lire.',
       preparationRequise: 'Indique la durée de préparation.',
@@ -681,7 +682,8 @@ export const fr = {
       dureeMax: 'Durée maximale de parole',
       points: 'Points',
       seuil: 'Seuil de réussite',
-      seuilAide: 'Note totale à atteindre sur la grille.',
+      seuilAide: (max: number | null) =>
+        max === null ? 'Note totale à atteindre sur la grille.' : `Sur ${max}.`,
       texte: 'Le texte à lire',
       dureeLecture: 'Durée de lecture estimée',
       preparation: 'Durée de préparation',

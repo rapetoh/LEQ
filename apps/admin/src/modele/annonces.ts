@@ -1,4 +1,5 @@
 // Pure model of the announcement form (docs/DATA-MODEL.md, `annonces`). No I/O.
+import { texteFr } from './texte'
 import { NouvelleAnnonceSchema } from '@leq/domaine'
 
 /**
@@ -10,8 +11,8 @@ import { NouvelleAnnonceSchema } from '@leq/domaine'
  */
 export function lireAnnonce(saisie: { titre: string; corps: string; image: string | null }) {
   return NouvelleAnnonceSchema.safeParse({
-    titre: saisie.titre,
-    corps: saisie.corps,
+    titre: texteFr(saisie.titre),
+    corps: texteFr(saisie.corps),
     atelier_id: null,
     regions: [],
     image_chemin: saisie.image,
