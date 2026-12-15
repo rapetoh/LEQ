@@ -174,6 +174,13 @@ export function creerApplication(
     }
   }
 
+  // A person who follows a cut or mistyped link (/duel without its token, a capital letter, a
+  // trailing slash) read the API's JSON, « {"ok":false,"erreur":"introuvable"} » (2026-12-15).
+  // A browser asking for a page gets the public site, which says what it can; the app and the
+  // jobs, which ask for JSON, still get JSON.
+  const pagePublique = processus === 'temps-reel' && dossierWeb ? `${dossierWeb}/index.html` : null
+  const pageIntrouvable = pagePublique ? serveStatic({ path: pagePublique }) : null
+
   if (processus === 'temps-reel') {
     app.get(
       '/debat',
@@ -216,7 +223,15 @@ export function creerApplication(
     )
   }
 
-  app.notFound((c) => c.json({ ok: false, erreur: 'introuvable' }, 404))
+  app.notFound(async (c) => {
+    const pageDemandee =
+      c.req.method === 'GET' && (c.req.header('accept') ?? '').includes('text/html')
+    if (pageIntrouvable && pageDemandee) {
+      const page = await pageIntrouvable(c, async () => {})
+      if (page) return page
+    }
+    return c.json({ ok: false, erreur: 'introuvable' }, 404)
+  })
   app.onError((erreur, c) => {
     console.error(erreur)
     return c.json({ ok: false, erreur: 'erreur_serveur' }, 500)

@@ -12,6 +12,8 @@ export function App() {
   return (
     <Routes>
       <Route path="/duel/:jeton" element={<Duel />} />
+      {/* A link cut before its token says so, instead of opening the privacy page. */}
+      <Route path="/duel" element={<Duel />} />
       <Route path="/confidentialite" element={<Confidentialite />} />
       <Route path="/conditions" element={<Conditions />} />
       <Route path="*" element={<Navigate to="/confidentialite" replace />} />

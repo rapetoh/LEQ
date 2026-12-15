@@ -2923,6 +2923,12 @@ corrigés :
   critères de la version 1 de la grille ont encore l'ancienne espace : ils la perdent au prochain
   enregistrement.
 
+Les pages publiques (confidentialité, conditions, invitation à un duel, à 390 et à 1440) : propres.
+Un défaut : un lien coupé ou mal tapé (`/duel` sans son jeton, `/Confidentialite`, une barre finale)
+affichait le JSON de l'API, « {"ok":false,"erreur":"introuvable"} ». Le serveur répond la page
+publique à tout navigateur qui demande une page qu'il ne connaît pas, le JSON reste pour l'app et
+les jobs (`http.ts`), et `/duel` sans jeton dit « Ce lien ne mène à aucun duel. ».
+
 Trouvé et laissé en l'état, à décider par Roch : le projet hébergé a un acte 4 « Test » (sous-titre
 « test », créé le 2026-09-12) qui porte le défi « Défends ton idée pendant cinq minutes », actif et
 pour tout le monde, alors que le seed le met en dernier de l'acte 2 ; l'acte 3 n'a aucun défi.

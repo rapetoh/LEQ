@@ -122,6 +122,20 @@ describe('the public pages', () => {
     await expect(reponse.json()).resolves.toMatchObject({ ok: true })
   })
 
+  it('answers a cut or mistyped link with the page, and the API with JSON', async () => {
+    const app = creerApplication('temps-reel', relatif)
+    const html = { headers: { accept: 'text/html,application/xhtml+xml' } }
+    for (const chemin of ['/duel', '/duel/', '/Confidentialite', '/nimporte']) {
+      const reponse = await app.request(chemin, html)
+      expect(reponse.status, chemin).toBe(200)
+      await expect(reponse.text()).resolves.toContain('<title>LEQ</title>')
+    }
+    const api = await app.request('/nimporte')
+    expect(api.status).toBe(404)
+    await expect(api.json()).resolves.toEqual({ ok: false, erreur: 'introuvable' })
+    expect((await app.request('/nimporte', { ...html, method: 'POST' })).status).toBe(404)
+  })
+
   it('serves nothing when no bundle was built into the image', async () => {
     const app = creerApplication('temps-reel')
     expect((await app.request('/duel/8f3a2b1c')).status).toBe(404)
