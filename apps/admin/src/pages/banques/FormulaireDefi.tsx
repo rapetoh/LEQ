@@ -102,8 +102,10 @@ export function FormulaireDefi({
     onEnregistrer(resultat.valeur)
   }
 
+  // The error takes the help's place under the field, so the threshold's names the maximum.
   const erreur = (champ: string) => {
     const code = erreurs[champ]
+    if (code === 'auDessusDuMax' && noteMax !== null) return fr.defis.edition.seuilTropHaut(noteMax)
     return code ? fr.banques.erreurs[code] : null
   }
 
@@ -327,7 +329,7 @@ export function FormulaireDefi({
           <Champ
             id={`${id}-seuil`}
             libelle={t.seuil}
-            aide={t.seuilAide(noteMax)}
+            aide={noteMax === null ? undefined : t.seuilAide(noteMax)}
             erreur={erreur('seuil_reussite')}
           >
             <Nombre
@@ -418,7 +420,7 @@ export function Champ({
 }: {
   id: string
   libelle: string
-  aide?: string
+  aide?: string | undefined
   erreur?: string | null
   children: React.ReactNode
 }) {

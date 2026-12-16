@@ -2915,7 +2915,11 @@ corrigés :
   (`Layout.tsx`, `Layout.module.css`).
 - **Un défi acceptait un seuil plus haut que la note maximale.** Enregistré avec 40 quand chaque
   prise est notée sur 30, il n'aurait jamais pu être réussi. Le seuil est borné par
-  `note_max_prestation` et son aide dit « Sur 30. » (`validerDefi`, `FormulaireDefi`).
+  `note_max_prestation` et son aide dit « Sur 30. » (`validerDefi`, `FormulaireDefi`). L'erreur
+  prend la place de l'aide sous le champ : elle dit « 30 au maximum. » au lieu de « Au-dessus de
+  la note maximale. », qui faisait disparaître le nombre au moment où Rebecca en a besoin. Pendant
+  le chargement, plus de ligne du tout : « Note totale à atteindre sur la grille. » redisait le
+  libellé (relu le 2026-12-16).
 - **Ce que Rebecca tape gardait l'espace de son clavier devant « ? ! ; : » et dans « ».** Le
   téléphone pouvait couper la ligne avant le point d'interrogation. Seul le contenu de La Ville
   passait par la typographie ; les sujets, thèses, défis, exercices, récompenses, ateliers,

@@ -682,8 +682,8 @@ export const fr = {
       dureeMax: 'Durée maximale de parole',
       points: 'Points',
       seuil: 'Seuil de réussite',
-      seuilAide: (max: number | null) =>
-        max === null ? 'Note totale à atteindre sur la grille.' : `Sur ${max}.`,
+      seuilAide: (max: number) => `Sur ${max}.`,
+      seuilTropHaut: (max: number) => `${max} au maximum.`,
       texte: 'Le texte à lire',
       dureeLecture: 'Durée de lecture estimée',
       preparation: 'Durée de préparation',
