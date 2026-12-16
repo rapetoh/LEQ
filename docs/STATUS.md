@@ -2934,7 +2934,13 @@ Les dictées, envoyées par écrit sur le site en ligne jusqu'au brouillon, sans
 « un vélo d'occasion avec Mamadou » est revenue en « Marchander des mangues ». La consigne donnait
 les scènes de l'activité « à ne pas refaire », « Le vélo d'Yvon » en était une, et le modèle a
 remplacé ce qu'elle avait nommé sans le dire. Ce qu'elle nomme reste maintenant dans la scène
-(`consignesScene`). À vérifier en ligne après le déploiement.
+(`consignesScene`). Vérifié en ligne le 2026-12-16 : la même dictée rend « Marchander un vélo au
+marché », avec Mamadou et l'entretien.
+
+Déployé le 2026-12-16 (51ce13a, version 104 de `leq-serveur`) et revérifié sur le site en ligne :
+le menu sur Signalements, le seuil 40 refusé avec « Sur 30. », la thèse enregistrée avec ses
+espaces fines, `/duel`, `/Confidentialite` et `/nimporte` qui ouvrent une page, l'API qui garde
+son JSON.
 
 Trouvé et laissé en l'état, à décider par Roch : le projet hébergé a un acte 4 « Test » (sous-titre
 « test », créé le 2026-09-12) qui porte le défi « Défends ton idée pendant cinq minutes », actif et
