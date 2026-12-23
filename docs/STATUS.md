@@ -3117,9 +3117,12 @@ with no false cut; with stubs, mute, pause and resume (the server gets `micro` f
 the text panel, the end confirmation and « Analyse du débat ». Not seen on a phone yet: a cut by
 voice with sound (the Mac's output was muted) and the hands-free ring.
 
-**Open, Roch only:** the server's `fly deploy` was refused by the permission check on
-2026-12-23. Until it runs, production stays on protocol 2 and keeps the lost-turn bug; build 74
-must not ship before it.
+**Live.** The server was deployed on 2026-12-23 at ba9af86 from a clean worktree, on Roch's
+instruction (version 110, both machines started, `/sante` 200): protocol 3 and the lost-turn fix
+are in production. **Build 74** (version 1.0), archived from `/Users/roch/Desktop/LEQ-build74` at
+0ecf3d0 and uploaded the same day by `xcodebuild -exportArchive` (« Upload succeeded »,
+`CFBundleVersion` 74), carries the voice view, the live Rétor and his one voice. `leq://diagnostic`
+passed before the archive (recording chain and face-à-face audio).
 
 **Rétor has one voice, `cedar`** (my design call, asked by Roch on 2026-12-23): he is drawn and
 spoken of as one man, and « Une femme » on the preparation screen put a woman's voice in his
@@ -3166,7 +3169,6 @@ spoken), 529 scenes, all `provisoire`. No grid published (three drafts, none by 
 play on the hosted project dates from 2026-11-14. What stands between this and the store, in order:
 
 1. **Roch, and only Roch.**
-   - `fly deploy` of the server (protocol 3 and the lost-turn fix), refused to me on 2026-12-23. Build 74 waits for it.
    - His RevenueCat password, to reveal the App Store Server Notifications URL; I paste it into App Store Connect.
    - The Resend account before launch (decided 2026-10-10): sign-in codes still leave from the test Gmail; free plan capped at 100 e-mails a day.
    - Decided on 2026-12-23: Sentry and RevenueCat are set up, no Supabase Pro, no lawyer, Android parked, the test announcement is mine to retire.
