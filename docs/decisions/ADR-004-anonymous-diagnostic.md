@@ -13,7 +13,7 @@ The cahier (chapter 3) orders the arrival deliberately: the person records first
 - The result is delivered to the phone and kept there. Server rows of anonymous users (`profils`, `tentatives`, `analyses`, `evaluations`) are purged by the `purger_anonymes` job after a configurable window, `configuration.purge_anonymes_heures`, default 72 hours.
 - One diagnostic per anonymous user. Anonymous users may only touch `profils` (own), `configuration` and `drapeaux` (read), `tentatives` of type `diagnostic` (own insert), `analyses` and `evaluations` (own read). Arena, duels, shop and debate are denied in RLS through `public.est_anonyme()`.
 - Account creation links Apple, Google or email to the same user (Supabase identity linking, `enable_manual_linking`). When the identity already belongs to an existing account (reinstall), the app signs into the existing account, keeps the local profile only if that account has none, and deletes the orphan anonymous user.
-- RevenueCat is initialised only after conversion, with the Supabase uid as app user id.
+- RevenueCat is initialised only after conversion, with the Supabase uid as app user id. (Narrowed by ADR-013 on 2026-12-23: a guest reads the offer anonymously; buying still needs the account.)
 
 ## Consequences
 

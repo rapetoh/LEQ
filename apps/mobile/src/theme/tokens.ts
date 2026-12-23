@@ -36,6 +36,8 @@ export const couleurs = {
   // A wrong answer or a running-out clock on bleu nuit.
   roseSurNuit: '#FF8A9E',
   roseSurNuitFond: 'rgba(255, 138, 158, 0.14)',
+  // The chosen plan on the offer page: a gold wash under a gold border.
+  orSurNuitFond: 'rgba(255, 189, 89, 0.1)',
   // White veils on bleu nuit, for the games: a chip, its border, a lane.
   voile: 'rgba(255, 255, 255, 0.12)',
   voileFort: 'rgba(255, 255, 255, 0.35)',

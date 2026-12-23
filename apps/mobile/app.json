@@ -77,6 +77,14 @@
           "photosPermission": "Pour choisir ta photo de profil."
         }
       ],
+      [
+        "@sentry/react-native/expo",
+        {
+          "url": "https://de.sentry.io/",
+          "organization": "leq",
+          "project": "leq-mobile"
+        }
+      ],
       "./plugins/avecScenes.js"
     ],
     "experiments": {

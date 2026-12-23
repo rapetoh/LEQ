@@ -2,6 +2,7 @@ import type { Debat } from '@leq/domaine'
 import { act, fireEvent, render } from '@testing-library/react-native'
 
 import { PorteFaceAFace } from '@/app/(onglets)/arene'
+import { useFormuleAOffrir } from '@/services/achats'
 import { useDebatAReprendre, useMesDebats, useQuotaDebats } from '@/services/debat'
 import { FournisseurTheme } from '@/theme/ThemeProvider'
 
@@ -50,6 +51,7 @@ jest.mock('@/services/actualisation', () => ({
   useActualisation: () => ({ enCours: false, actualiser: async () => undefined }),
 }))
 jest.mock('@/services/usage', () => ({ compter: jest.fn() }))
+jest.mock('@/services/achats', () => ({ useFormuleAOffrir: jest.fn(() => null) }))
 jest.mock('@/components/BarreOnglets', () => ({ useEspaceBarreOnglets: () => 0 }))
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
@@ -104,7 +106,10 @@ async function rendre(
 }
 
 describe('la porte du face-à-face', () => {
-  beforeEach(() => jest.clearAllMocks())
+  beforeEach(() => {
+    jest.clearAllMocks()
+    ;(useFormuleAOffrir as jest.Mock).mockReturnValue(null)
+  })
 
   it('présente Rétor et ce qu’il fait', async () => {
     const ecran = await rendre()
@@ -151,5 +156,14 @@ describe('la porte du face-à-face', () => {
     const ecran = await rendre({ restants: 0 })
     expect(ecran.getByText('Tu as utilisé tes sessions du mois.')).toBeTruthy()
     expect(ecran.getByText('Commencer le débat')).toBeDisabled()
+  })
+
+  it('propose Complet à la place quand le mois est épuisé et que Complet se vend ici', async () => {
+    ;(useFormuleAOffrir as jest.Mock).mockReturnValue({ cle: 'complet', nom: 'Complet', ordre: 2 })
+    const ecran = await rendre({ restants: 0 })
+    expect(ecran.getByText('Tu as utilisé tes sessions du mois.')).toBeTruthy()
+    expect(ecran.queryByText('Commencer le débat')).toBeNull()
+    await act(async () => fireEvent.press(ecran.getByText('Passer à Complet')))
+    expect(mockPush).toHaveBeenCalledWith('/abonnement')
   })
 })

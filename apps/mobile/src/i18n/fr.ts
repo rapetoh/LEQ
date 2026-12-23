@@ -6,6 +6,40 @@ export const fr = {
     gratuit: 'Gratuit',
     complet: 'Complet',
   },
+  // E1: the offer, its two durations, and what is said before and after paying.
+  abonnement: {
+    passer: 'Passer à {{nom}}',
+    annuel: "À l'année",
+    mensuel: 'Au mois',
+    soitParMois: 'Soit {{prix}} par mois',
+    joursOfferts: '{{n}} jours offerts',
+    essayer: 'Essayer {{n}} jours gratuitement',
+    sAbonner: "S'abonner",
+    // What Apple requires next to the button: the price after the trial, the renewal, how to stop.
+    conditionsAn:
+      '{{prix}} par an, renouvelé automatiquement. Tu peux résilier à tout moment dans les réglages de ton compte Apple.',
+    conditionsMois:
+      '{{prix}} par mois, renouvelé automatiquement. Tu peux résilier à tout moment dans les réglages de ton compte Apple.',
+    conditionsEssaiAn:
+      'Gratuit pendant {{n}} jours, puis {{prix}} par an, renouvelé automatiquement. Tu peux résilier à tout moment dans les réglages de ton compte Apple.',
+    conditionsEssaiMois:
+      'Gratuit pendant {{n}} jours, puis {{prix}} par mois, renouvelé automatiquement. Tu peux résilier à tout moment dans les réglages de ton compte Apple.',
+    restaurer: 'Restaurer mes achats',
+    conditions: 'Conditions',
+    confidentialite: 'Confidentialité',
+    actif: '{{nom}} est actif',
+    renouvellement: 'Prochain renouvellement le {{date}}.',
+    fin: "Actif jusqu'au {{date}}.",
+    dejaOffert: 'Tu as déjà {{nom}}.',
+    gerer: 'Gérer mon abonnement',
+    continuer: 'Continuer',
+    indisponible: 'Les abonnements ne sont pas disponibles pour le moment.',
+    echec: "L'achat n'a pas abouti. Réessaie dans un instant.",
+    enAttente: 'Ton achat attend une validation.',
+    restaure: 'Ton abonnement est rétabli.',
+    rienARestaurer: 'Aucun abonnement à rétablir sur ce compte Apple.',
+    restaurationEchec: "La restauration n'a pas abouti. Réessaie dans un instant.",
+  },
   onglets: {
     aujourdhui: "Aujourd'hui",
     arene: "L'Arène",
@@ -152,6 +186,7 @@ export const fr = {
       boutique: 'Il te faut un compte pour échanger tes points.',
       debat: 'Il te faut un compte pour le face-à-face.',
       donnees: 'Il te faut un compte pour recevoir une copie de tes données.',
+      abonnement: "Il te faut un compte pour t'abonner.",
       parcours:
         'Ton premier défi est relevé. Il te faut un compte pour le conserver et ouvrir le suivant.',
     },

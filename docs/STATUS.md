@@ -306,7 +306,7 @@ Written before the work started. Cahier chapter 10, plan Phase 8. Everything shi
    - [x] The honest draft of the chapter 2 statement, in `apps/web`, saying out loud that a lawyer has not read it yet
    - [ ] A lawyer reads it (**Roch**)
 3. Release plumbing
-   - [ ] Crash reporting (**Roch**: a Sentry account and a DSN)
+   - [x] Crash reporting: Sentry, org `leq` in the EU, project `leq-mobile`, errors only (2026-12-23)
    - [ ] Provider DPAs, one per processor, after the bench picks them (**Roch**)
    - [x] Backups verified and written down (`docs/RUNBOOK.md`): the schema is the migrations in
          git, Rebecca's content is saved by `sauvegarde-contenu.mjs` and the file is replayed
@@ -2963,6 +2963,23 @@ toujours, et une annonce retirée avant son envoi ne part pas (`20261223100000`,
 tous les téléphones. ». La confirmation de retrait dit seulement « La notification déjà reçue reste
 sur les téléphones. » : « Elle disparaît de l'app. » redisait le bouton « Retirer » (relu le
 2026-12-23).
+
+## Complet s'achète dans l'app (2026-12-23)
+
+Complet se vend dans l'App Store par RevenueCat (ADR-013) : 7,99 € par mois ou 59,99 € par an,
+7 jours offerts (prix choisis par l'assistant, raisons dans `docs/EXTERNAL-SERVICES.md`).
+L'écran E1 (`/abonnement`) dit ce que Complet donne, les deux durées aux prix du magasin, un
+bouton, et les conditions qu'Apple exige ; un abonné y lit son renouvellement et « Gérer mon
+abonnement » ; un invité voit tout et crée son compte au moment de payer. On y arrive par Mon
+compte et par les trois portes qui s'arrêtent à une limite : les scènes à voix haute du jour et
+les face-à-face du mois (porte de l'Arène et écran de préparation), où « Passer à Complet »
+remplace le bouton qui ne peut plus servir. Le serveur relit RevenueCat à chaque webhook et après
+chaque achat, et écrit la ligne `revenuecat` d'`abonnements` (`apps/serveur/src/abonnements`,
+`20261223110000` poussée : `formules.produit_store = 'complet'`). Les achats d'essai (TestFlight,
+App Review) donnent Complet sans écrire d'argent dans `paiements`. Sentry reçoit les plantages des
+builds de production, sans capture d'écran ni ligne de console. Politique de confidentialité et
+conditions mises à jour (plantages en Allemagne, abonnements aux États-Unis, renouvellement
+automatique).
 
 ## Next
 

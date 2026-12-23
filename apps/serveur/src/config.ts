@@ -3,6 +3,7 @@ import os from 'node:os'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import { z } from 'zod'
+import type { ConfigRevenueCat } from './abonnements/revenuecat.js'
 
 export const PROCESSUS = ['worker', 'temps-reel'] as const
 export type Processus = (typeof PROCESSUS)[number]
@@ -89,6 +90,11 @@ const SchemaEnv = z.object({
   /** Where the public pages live: the duel link in an e-mail is built on it. Rebecca's domain,
    *  a CNAME to this app (2026-12-03); the Fly hostname still serves the same pages. */
   URL_PUBLIQUE: z.url().default('https://app.liebeneloquence.com'),
+  // Store subscriptions (ADR-013). Without all three the purchase routes are not mounted and the
+  // public process says so in its log: nobody can buy, nothing else changes.
+  REVENUECAT_SECRET_KEY: z.string().min(1).optional(),
+  REVENUECAT_PROJET: z.string().min(1).optional(),
+  REVENUECAT_WEBHOOK_SECRET: z.string().min(16).optional(),
 })
 
 export interface Config {
@@ -122,6 +128,7 @@ export interface Config {
     expediteur: string
   } | null
   urlPublique: string
+  revenuecat: ConfigRevenueCat | null
 }
 
 export class ErreurConfig extends Error {
@@ -182,5 +189,13 @@ export function chargerConfig(env: NodeJS.ProcessEnv = process.env): Config {
           }
         : null,
     urlPublique: e.URL_PUBLIQUE,
+    revenuecat:
+      e.REVENUECAT_SECRET_KEY && e.REVENUECAT_PROJET && e.REVENUECAT_WEBHOOK_SECRET
+        ? {
+            cle: e.REVENUECAT_SECRET_KEY,
+            projet: e.REVENUECAT_PROJET,
+            secretWebhook: e.REVENUECAT_WEBHOOK_SECRET,
+          }
+        : null,
   }
 }

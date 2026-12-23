@@ -54,9 +54,10 @@ import {
 import { PageVille, type PageVilleRef } from '@/components/ville/PageVille'
 import { Patience } from '@/components/ville/Patience'
 import { t } from '@/i18n/fr'
+import { useFormuleAOffrir } from '@/services/achats'
 import { fuseauDuTelephone } from '@/services/fuseau'
 import { nombreEntier } from '@/services/nombres'
-import { useSerie } from '@/services/progres'
+import { usePoints, useSerie } from '@/services/progres'
 import { allerAOnglet } from '@/services/onglets'
 import { useSession } from '@/services/supabase'
 import { vibrerLeger, vibrerSucces } from '@/services/vibrations'
@@ -639,6 +640,9 @@ function Niveau({
 
 /** The day's spoken scenes are played: when they come back, and what stays open meanwhile. */
 function VoixHauteFinie({ parJour }: { parJour: number }) {
+  const router = useRouter()
+  const points = usePoints()
+  const aOffrir = useFormuleAOffrir(points.data?.formule)
   return (
     <View style={styles.voixHaute}>
       <Texte>
@@ -647,6 +651,15 @@ function VoixHauteFinie({ parJour }: { parJour: number }) {
           : t('ville.voixHaute.epuisees', { n: parJour })}
       </Texte>
       <Texte faible>{t('ville.voixHaute.enAttendant')}</Texte>
+      {aOffrir ? (
+        <Bouton
+          libelle={t('abonnement.passer', { nom: aOffrir.nom })}
+          variante="secondaire"
+          surFondSombre
+          onPress={() => router.push('/abonnement')}
+          style={styles.voixHauteOffre}
+        />
+      ) : null}
     </View>
   )
 }
@@ -863,6 +876,7 @@ const styles = StyleSheet.create({
   ecran: { flex: 1, backgroundColor: couleurs.bleuNuit },
   centre: { alignItems: 'center', justifyContent: 'center' },
   voixHaute: { gap: espaces.xs },
+  voixHauteOffre: { marginTop: espaces.s },
   chargement: { fontFamily: polices.bold, fontSize: 15, color: couleurs.encre3 },
   barre: {
     position: 'absolute',

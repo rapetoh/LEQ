@@ -18,11 +18,14 @@ import { FournisseurSession, useSession } from '@/services/supabase'
 import { useIdentiteUsage } from '@/services/usage'
 import { FournisseurTheme, useTheme } from '@/theme/ThemeProvider'
 import { allerVers } from '@/services/onglets'
+import { suivreSession } from '@/services/achats'
+import { demarrerSuivi, envelopperRacine, signalerErreur } from '@/services/suivi'
 
 // The native launch screen is plain bleu nuit. It stays until the launch overlay (the mark
 // writing itself, `Lancement`) has drawn its first frame on the same colour, so the handoff is
 // invisible; the overlay then covers the app until fonts and the session are ready.
 void SplashScreen.preventAutoHideAsync()
+demarrerSuivi()
 SplashScreen.setOptions({ duration: 120, fade: true })
 
 const clientRequetes = new QueryClient({
@@ -42,6 +45,7 @@ const clientRequetes = new QueryClient({
  */
 export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
   console.error('écran en échec', error)
+  signalerErreur(error)
   return (
     <View style={stylesErreur.ecran}>
       <Text style={stylesErreur.titre}>{t('erreurs.generique')}</Text>
@@ -75,7 +79,7 @@ const stylesErreur = StyleSheet.create({
   boutonTexte: { color: '#FFFFFF', fontSize: 16, fontWeight: '600' },
 })
 
-export default function RacineLayout() {
+function RacineLayout() {
   // Manrope as published, plus the French fine space (U+202F, U+2009) it lacks: without it iOS
   // drew « 1 150 » as « 1150 » and « du coup » without its spaces (2026-10-24,
   // assets/polices/OFL.txt, docs/STRINGS.md rule 12).
@@ -100,6 +104,8 @@ export default function RacineLayout() {
   )
 }
 
+export default envelopperRacine(RacineLayout)
+
 function Coquille({ policesPretes }: { policesPretes: boolean }) {
   const { pret: sessionPrete, session } = useSession()
   const theme = useTheme()
@@ -114,6 +120,12 @@ function Coquille({ policesPretes }: { policesPretes: boolean }) {
     void rafraichirJeton()
     void synchroniserFuseau(session.user.id)
   }, [session])
+
+  // Purchases follow the account: anonymous for a guest, the account's id once there is one.
+  const uid = session && !session.user.is_anonymous ? session.user.id : null
+  useEffect(() => {
+    void suivreSession(uid).catch(() => undefined)
+  }, [uid])
 
   // A tap on "Ton retour est prêt" opens the take's waiting screen, which opens the
   // feedback as soon as it is there: A5 for the diagnostic, the step's own screen otherwise.
@@ -183,6 +195,7 @@ function Application({ theme }: { theme: ReturnType<typeof useTheme> }) {
         <Stack.Screen name="ville/personnage" />
         <Stack.Screen name="ville/rendez-vous" />
         <Stack.Screen name="rebecca" />
+        <Stack.Screen name="abonnement" />
         <Stack.Screen name="aujourdhui/rebecca" />
         <Stack.Screen name="suspendu" options={{ gestureEnabled: false }} />
       </Stack>

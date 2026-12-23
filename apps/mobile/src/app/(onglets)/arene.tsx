@@ -22,6 +22,7 @@ import { useDefilement, VerreStatut } from '@/components/ui/VerreStatut'
 import { Titre } from '@/components/ui/Titre'
 import { useLectureDeLEcran } from '@/hooks/useLectureDeLEcran'
 import { t } from '@/i18n/fr'
+import { useFormuleAOffrir } from '@/services/achats'
 import {
   invaliderArene,
   jourDuSujet,
@@ -575,6 +576,7 @@ export function PorteFaceAFace() {
   const quota = useQuotaDebats()
   const reprise = useDebatAReprendre()
   const mesDebats = useMesDebats()
+  const aOffrir = useFormuleAOffrir(quota.data?.formule)
   const restantes = quota.data?.restants ?? null
   const aReprendre = reprise.data ?? null
   // A session still open is the one on the resume card, not a past debate.
@@ -595,21 +597,31 @@ export function PorteFaceAFace() {
           <Text style={[typographie.corps, { color: theme.heroTexteSecondaire }]}>
             {t('debat.porteDetail')}
           </Text>
-          <Bouton
-            libelle={aReprendre ? t('debat.reprendre') : t('debat.commencer')}
-            relief
-            onPress={() =>
-              router.push(
-                anonyme
-                  ? versCompte('debat')
-                  : aReprendre
-                    ? `/face-a-face/${aReprendre.id}`
-                    : '/face-a-face',
-              )
-            }
-            desactive={!anonyme && restantes === 0 && aReprendre === null}
-            style={styles.herosBouton}
-          />
+          {!anonyme && restantes === 0 && aReprendre === null && aOffrir ? (
+            <Bouton
+              libelle={t('abonnement.passer', { nom: aOffrir.nom })}
+              variante="or"
+              relief
+              onPress={() => router.push('/abonnement')}
+              style={styles.herosBouton}
+            />
+          ) : (
+            <Bouton
+              libelle={aReprendre ? t('debat.reprendre') : t('debat.commencer')}
+              relief
+              onPress={() =>
+                router.push(
+                  anonyme
+                    ? versCompte('debat')
+                    : aReprendre
+                      ? `/face-a-face/${aReprendre.id}`
+                      : '/face-a-face',
+                )
+              }
+              desactive={!anonyme && restantes === 0 && aReprendre === null}
+              style={styles.herosBouton}
+            />
+          )}
           {anonyme ? (
             <PorteCompte raison="debat" surFondSombre />
           ) : restantes !== null ? (

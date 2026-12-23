@@ -21,6 +21,7 @@ Status values: Proposed, Accepted, Superseded by ADR-nnn.
 | [ADR-011](ADR-011-openai-fournisseurs.md)                    | OpenAI for transcription, Rétor, the judge and the voice    | Accepted                                               | 2026-09-13 |
 
 - [ADR-012](ADR-012-arene-publiee-sur-envoi.md). A public take is live on send; the screening holds, Rebecca withdraws.
+- [ADR-013](ADR-013-abonnements-revenuecat.md). Complet is sold through RevenueCat; the server writes the formule from RevenueCat's answer; a guest can read the offer.
 
 ## Reserved numbers
 

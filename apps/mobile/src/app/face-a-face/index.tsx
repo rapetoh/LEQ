@@ -13,6 +13,7 @@ import { Bouton } from '@/components/ui/Bouton'
 import { Icone } from '@/components/ui/Icone'
 import { useEcranDevant } from '@/hooks/useEcranDevant'
 import { t } from '@/i18n/fr'
+import { useFormuleAOffrir } from '@/services/achats'
 import { useActualisation } from '@/services/actualisation'
 import { useEstAnonyme, versCompte } from '@/services/compte'
 import {
@@ -86,6 +87,7 @@ export default function PreparerDebat() {
   const reprise = useDebatAReprendre()
   const formules = useFormules()
   const anonyme = useEstAnonyme()
+  const aOffrir = useFormuleAOffrir(quota.data?.formule)
 
   /** Which thesis of the bank is on screen. */
   const [rang, setRang] = useState(0)
@@ -435,14 +437,22 @@ export default function PreparerDebat() {
               ? t('debat.aucuneSession')
               : t('debat.dureeEtFormule', { minutes, formule })}
           </Text>
-          <Bouton
-            libelle={t('debat.commencer')}
-            chargement={envoi}
-            desactive={!anonyme && (!pret || restantes <= 0)}
-            onPress={() =>
-              anonyme ? router.push(versCompte('debat')) : void commencer(aReprendre !== null)
-            }
-          />
+          {!anonyme && restantes <= 0 && aOffrir ? (
+            <Bouton
+              libelle={t('abonnement.passer', { nom: aOffrir.nom })}
+              variante="or"
+              onPress={() => router.push('/abonnement')}
+            />
+          ) : (
+            <Bouton
+              libelle={t('debat.commencer')}
+              chargement={envoi}
+              desactive={!anonyme && (!pret || restantes <= 0)}
+              onPress={() =>
+                anonyme ? router.push(versCompte('debat')) : void commencer(aReprendre !== null)
+              }
+            />
+          )}
           {anonyme ? <PorteCompte raison="debat" /> : null}
         </View>
       </View>

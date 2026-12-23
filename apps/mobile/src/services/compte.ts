@@ -42,6 +42,7 @@ export const RAISONS_COMPTE = [
   'debat',
   'donnees',
   'parcours',
+  'abonnement',
 ] as const
 export type RaisonCompte = (typeof RAISONS_COMPTE)[number]
 

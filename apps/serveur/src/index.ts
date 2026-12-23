@@ -14,6 +14,8 @@ import { creerDecodeur } from './audio/decoder.js'
 import { ExtracteurProsodiePraat } from './audio/prosodie.js'
 import { mesureurTon } from './ville/registres.js'
 import type { DependancesVille } from './ville/routes.js'
+import { lecteurRevenueCat } from './abonnements/revenuecat.js'
+import type { DependancesAbonnements } from './abonnements/routes.js'
 import { attendreFermeturesDebats, demarrerHttp, type DependancesAssistant } from './http.js'
 import { creerHandlers } from './jobs/index.js'
 import { creerLogger } from './log.js'
@@ -39,6 +41,7 @@ async function principal(): Promise<void> {
   let debat: { creerConduite(canal: Canal): Conduite } | undefined
   let assistant: DependancesAssistant | undefined
   let ville: DependancesVille | undefined
+  let abonnements: DependancesAbonnements | undefined
   if (config.processus === 'temps-reel') {
     const pool = creerPool(config.databaseUrl)
     const supabase = creerClientSupabase(config.supabaseUrl, config.supabaseSecretKey)
@@ -116,6 +119,22 @@ async function principal(): Promise<void> {
         journalTon: (p) => journalTon.info(p, 'prise de ton'),
       }
     }
+    // Store subscriptions: the same check of the person's token, RevenueCat read with a
+    // read-only key.
+    if (config.revenuecat) {
+      abonnements = {
+        db: pool,
+        lecteur: lecteurRevenueCat(config.revenuecat),
+        secretWebhook: config.revenuecat.secretWebhook,
+        utilisateurDuJeton: async (jeton) => {
+          const { data, error } = await supabase.auth.getUser(jeton)
+          return error ? null : (data.user?.id ?? null)
+        },
+        log: creerLogger(config.logLevel, { module: 'abonnements' }),
+      }
+    } else {
+      log.warn('abonnements eteints : cles RevenueCat absentes')
+    }
     log.info(
       {
         transcripteur: config.transcripteurFlux,
@@ -126,7 +145,7 @@ async function principal(): Promise<void> {
     )
   }
 
-  const http = demarrerHttp(config, log, debat, assistant, ville)
+  const http = demarrerHttp(config, log, debat, assistant, ville, abonnements)
   // Order matters on the way out: close the sockets, let every debate finish writing its
   // outcome, and only then end the pool. The other way round charged a session to everyone who
   // was mid-debate during a deploy.

@@ -10,6 +10,7 @@ import {
 } from '@hono/node-server'
 import { serveStatic } from '@hono/node-server/serve-static'
 import { Hono } from 'hono'
+import { routesAbonnements, type DependancesAbonnements } from './abonnements/routes.js'
 import { WebSocketServer } from 'ws'
 import type { Config, Processus } from './config.js'
 import type { Canal, Conduite } from './debat/index.js'
@@ -65,8 +66,13 @@ export function creerApplication(
   dossierAdmin?: string,
   assistant?: DependancesAssistant,
   ville?: DependancesVille,
+  abonnements?: DependancesAbonnements,
 ): Hono {
   const app = new Hono()
+
+  // Store subscriptions: RevenueCat's webhook and the phone's call after a purchase
+  // (src/abonnements). Absent without the RevenueCat keys.
+  if (processus === 'temps-reel' && abonnements) routesAbonnements(app, abonnements)
 
   // La Ville: the judge of phrases, the characters' replies, the spoken lines, « Ton vrai
   // rendez-vous » (src/ville/routes.ts). Absent without a database or an OpenAI key.
@@ -263,6 +269,7 @@ export function demarrerHttp(
   debat?: DependancesDebat,
   assistant?: DependancesAssistant,
   ville?: DependancesVille,
+  abonnements?: DependancesAbonnements,
 ): ServeurHttp {
   const app = creerApplication(
     config.processus,
@@ -271,6 +278,7 @@ export function demarrerHttp(
     config.dossierAdmin,
     assistant,
     ville,
+    abonnements,
   )
   const wss = new WebSocketServer({ noServer: true })
   // ws types `options.noServer` as `boolean | undefined`; Hono wants `noServer?: boolean`. Same

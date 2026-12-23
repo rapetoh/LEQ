@@ -35,6 +35,7 @@ jest.mock('@/services/compte', () => ({
 jest.mock('@/services/configuration', () => ({
   useConfiguration: () => ({ data: { duree_face_a_face_gratuit_s: 180 } }),
 }))
+jest.mock('@/services/achats', () => ({ useFormuleAOffrir: () => null }))
 jest.mock('@/services/formules', () => ({
   useFormules: () => ({ data: [{ cle: 'gratuit', nom: 'Gratuit', duree_debat_s: 180 }] }),
   nomFormule: () => 'Gratuit',

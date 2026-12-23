@@ -12,9 +12,10 @@ import { Carte } from '@/components/ui/Carte'
 import { Icone } from '@/components/ui/Icone'
 import { LogoApple, LogoGoogle } from '@/components/ui/Logos'
 import { t } from '@/i18n/fr'
+import { gererAbonnement, useAbonnementStore, useFormuleAOffrir } from '@/services/achats'
 import { seDeconnecter, supprimerCompteEtToutOublier } from '@/services/compte'
 import { useDrapeaux } from '@/services/configuration'
-import { nomFormule, useFormules } from '@/services/formules'
+import { droitsFormule, nomFormule, useFormules } from '@/services/formules'
 import {
   adresseMasquee,
   CLE_PROFIL_LECTURE,
@@ -27,6 +28,12 @@ import { usePoints, useSerie } from '@/services/progres'
 import { supabase, useSession } from '@/services/supabase'
 import { useTheme } from '@/theme/ThemeProvider'
 import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
+
+const dateLongue = new Intl.DateTimeFormat('fr-FR', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+})
 
 // Mon compte: who the person is to the application, and the gestures on it. The first name
 // they are greeted by, how they signed in, what their tier gives, and at the very end, leaving
@@ -43,6 +50,8 @@ export default function MonCompte() {
   const serie = useSerie()
   const formules = useFormules()
   const drapeaux = useDrapeaux()
+  const abonnementStore = useAbonnementStore(true)
+  const aOffrir = useFormuleAOffrir(points.data?.formule)
   // What the person typed, or nothing yet: the field shows the saved name until then.
   const [brouillon, setBrouillon] = useState<string | null>(null)
   const [photoEnCours, setPhotoEnCours] = useState(false)
@@ -138,35 +147,8 @@ export default function MonCompte() {
     ])
   }
 
-  // With La Ville the défis are gone: the tier's daily line counts its spoken scenes instead.
-  const ville = drapeaux.data?.ville === true
-  const droits = formule
-    ? [
-        ...(ville
-          ? [
-              formule.scenes_parlees_par_jour === 0
-                ? t('moi.monCompte.scenesSansLimite')
-                : formule.scenes_parlees_par_jour === 1
-                  ? t('moi.monCompte.sceneParJour')
-                  : t('moi.monCompte.scenesParJour', { n: formule.scenes_parlees_par_jour }),
-            ]
-          : [
-              formule.etapes_par_jour === 0
-                ? t('moi.monCompte.etapesSansLimite')
-                : formule.etapes_par_jour === 1
-                  ? t('moi.monCompte.etapeParJour')
-                  : t('moi.monCompte.etapesParJour', { n: formule.etapes_par_jour }),
-            ]),
-        formule.debats_par_mois === 0
-          ? t('moi.monCompte.debatsAucun')
-          : formule.debats_par_mois === 1
-            ? t('moi.monCompte.debatParMois')
-            : t('moi.monCompte.debatsParMois', { n: formule.debats_par_mois }),
-        ...(formule.debats_par_mois > 0
-          ? [t('moi.monCompte.dureeDebat', { min: Math.round(formule.duree_debat_s / 60) })]
-          : []),
-      ]
-    : []
+  const droits = formule ? droitsFormule(formule, drapeaux.data?.ville === true) : []
+  const abonne = abonnementStore.data ?? null
 
   return (
     <DefilementVerre
@@ -367,6 +349,39 @@ export default function MonCompte() {
                 </View>
               ))}
             </View>
+            {abonne?.jusqua ? (
+              <Text style={[typographie.petit, styles.echeance, { color: theme.texteTertiaire }]}>
+                {abonne.renouvele
+                  ? t('abonnement.renouvellement', { date: dateLongue.format(abonne.jusqua) })
+                  : t('abonnement.fin', { date: dateLongue.format(abonne.jusqua) })}
+              </Text>
+            ) : null}
+            {aOffrir || abonne ? (
+              <>
+                <View style={[styles.filet, { backgroundColor: theme.bordure }]} />
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() =>
+                    abonne
+                      ? void gererAbonnement().catch(() => undefined)
+                      : router.push('/abonnement')
+                  }
+                  style={styles.ligne}
+                >
+                  <Text style={[styles.ligneLibelle, { color: theme.accent, flex: 1 }]}>
+                    {abonne
+                      ? t('abonnement.gerer')
+                      : t('abonnement.passer', { nom: aOffrir?.nom ?? '' })}
+                  </Text>
+                  <Icone
+                    sf="chevron.right"
+                    material="chevron-right"
+                    taille={16}
+                    couleur={theme.texteTertiaire}
+                  />
+                </Pressable>
+              </>
+            ) : null}
           </Carte>
         </Section>
       ) : null}
@@ -481,4 +496,5 @@ const styles = StyleSheet.create({
   droits: { gap: espaces.xs, paddingVertical: espaces.s },
   droit: { flexDirection: 'row', alignItems: 'center', gap: espaces.xs },
   message: { textAlign: 'center' },
+  echeance: { paddingBottom: espaces.s },
 })
