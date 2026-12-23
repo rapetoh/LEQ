@@ -14,6 +14,7 @@ const achats = () => {
   process.env.EXPO_PUBLIC_REVENUECAT_TEST_KEY = 'test_cle'
   let module!: typeof import('@/services/achats')
   jest.isolateModules(() => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     module = require('@/services/achats')
   })
   return module
@@ -24,7 +25,7 @@ describe('le client du magasin', () => {
   beforeEach(() => {
     jest.clearAllMocks()
     mockSession.current = null
-    global.fetch = jest.fn(async () => ({ ok: true })) as unknown as typeof fetch
+    globalThis.fetch = jest.fn(async () => ({ ok: true })) as unknown as typeof fetch
   })
 
   it('démarre sous le compte, puis suit la déconnexion', async () => {
@@ -59,7 +60,7 @@ describe('le client du magasin', () => {
       joursEssai: 0,
     })
     expect(rc.logIn).toHaveBeenCalledWith(UID)
-    expect(rc.logIn.mock.invocationCallOrder[0]).toBeLessThan(
+    expect(rc.logIn!.mock.invocationCallOrder[0]).toBeLessThan(
       rc.purchasePackage!.mock.invocationCallOrder[0]!,
     )
     expect(issue).toBe('achete')

@@ -313,7 +313,10 @@ not a list of invitations. Decided the same day (docs/OPEN-INPUTS.md, « Le quar
 - **A visit.** A tap on a house (or its marker) walks the person's character there and opens the
   house's sheet: the name, the address, the best career title, the scenes won, the three strongest
   skills, the last three scenes won; « Défier » (the flag `duels` on) opens a new duel with that
-  person as the opponent; « Signaler » and « Bloquer » under the sheet's menu.
+  person as the opponent; « Signaler » and « Bloquer » under the sheet's menu. While the person's
+  own house is not in the neighbourhood (`ma_maison()`: no scene finished yet, or the house hidden
+  in Réglages), « Défier » is off and the line under it says what is missing; a hidden house's
+  line opens Réglages.
 - **A direct duel.** `defier_joueur(joueur, sujet)` creates the duel with its opponent known: no
   link to send, the opponent gets a push « {prénom} te défie » (« Quelqu'un de la ville te défie »
   when the challenger keeps their first name private; the subject stays out of the push, it is a

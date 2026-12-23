@@ -731,6 +731,12 @@ duel_en_cours uuid | null}]`. `prenom` is null unless the player has `publier_so
   target's first name under the Arena's rule, else null) and `origine = 'quartier'`, the deadline
   and the cap of `creer_duel`, then `notifier_duel(duel, 'defie', auth.uid())`. The subject is
   trimmed; no length cap beyond « not empty », as for `creer_duel`.
+- `ma_maison() returns text` (migration `20261223140000_ma_maison`): what keeps the caller's own
+  house out of the neighbourhood, so the house's sheet can say it under « Défier » before
+  `defier_joueur()` refuses `hors_du_quartier`. Null when the house stands; otherwise the first
+  thing missing, in the order `voisins_de()` checks it: `personnage` (no character, so no
+  address), `cachee` (`visible_en_ville` off), `partie` (no play other than `interrompue`). Blocks
+  are not counted: they concern one other person, and a blocked person's house is not shown.
 - `bloquer_joueur(p_joueur uuid) returns void`: `blocage_sur_soi` (42501), `joueur_introuvable`
   (P0002, no such profile); twice changes nothing. A duel still open between the two ends at once
   (`statut = 'expire'`, its audio marked for deletion) and nobody is told. `rejoindre_duel()`

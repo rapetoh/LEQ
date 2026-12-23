@@ -5,11 +5,35 @@ import AsyncStorage from '@react-native-async-storage/async-storage'
 import type { QueryClient } from '@tanstack/react-query'
 
 import { file } from './prises'
+import { CLES } from './stockage'
 import { supabase, useSession } from './supabase'
 
-/** Signs out; the caller then re-bootstraps the session, which opens an anonymous one. */
+/**
+ * What the phone keeps for the person signed in: the first minute done, its profile, answers and
+ * take, the first name and picture. The next person on this phone starts at the welcome without
+ * them, as the sign-out screen shows; the phone's own settings (night mode, animations) stay.
+ */
+const CLES_PERSONNELLES = [
+  CLES.accueilTermine,
+  CLES.profilLocal,
+  CLES.reponsesAccueil,
+  CLES.priseDiagnostic,
+  CLES.progresEnDirect,
+  CLES.cacheProfil,
+]
+
+/**
+ * Signs out; the caller then re-bootstraps the session, which opens an anonymous one. The takes
+ * still waiting are sent first, under this account; what cannot leave now (no network) is
+ * dropped, never sent later under whoever uses the phone next.
+ */
 export async function seDeconnecter(clientRequetes: QueryClient): Promise<void> {
+  await file.envoyerEnAttente().catch(() => undefined)
+  for (const entree of file.lire()) {
+    if (entree.chemin) await file.annuler(entree.id).catch(() => undefined)
+  }
   await supabase.auth.signOut()
+  await AsyncStorage.multiRemove(CLES_PERSONNELLES).catch(() => undefined)
   clientRequetes.clear()
 }
 

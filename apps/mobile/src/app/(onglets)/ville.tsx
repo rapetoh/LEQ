@@ -40,7 +40,14 @@ import { useAvatarUrl } from '@/services/photo'
 import { useProfil } from '@/services/profil'
 import { usePoints, useSerie } from '@/services/progres'
 import { useMaVille, useMonPersonnage, type MaVille } from '@/services/ville/donnees'
-import { CLE_VOISINS, idDeCleVoisin, useVoisins, voisinsPourCarte } from '@/services/ville/quartier'
+import {
+  CLE_MA_MAISON,
+  CLE_VOISINS,
+  idDeCleVoisin,
+  useMaMaison,
+  useVoisins,
+  voisinsPourCarte,
+} from '@/services/ville/quartier'
 import { APPARENCE_PAR_DEFAUT, lumiereDe, versApparence } from '@/services/ville/scene'
 import { useTheme } from '@/theme/ThemeProvider'
 import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
@@ -88,6 +95,8 @@ export default function Ville() {
   const minuteries = useMinuteries()
   const drapeaux = useDrapeaux()
   const voisinage = useVoisins()
+  // Read with the houses, so a house's sheet knows at once whether « Défier » is open.
+  useMaMaison()
   const clientRequetes = useQueryClient()
 
   const page = useRef<PageVilleRef>(null)
@@ -190,13 +199,16 @@ export default function Ville() {
   }, [pret, couvertBas, insets.top, height, envoyer])
 
   // The map sleeps while a scene or another tab has the screen. Back in front, the neighbourhood
-  // is read again: someone may have moved in, hidden their house or answered a duel.
+  // is read again: someone may have moved in, hidden their house or answered a duel; and the
+  // person's own house, which a first scene or the Réglages switch may have changed.
   useFocusEffect(
     useCallback(() => {
       setMonte(true)
       envoyer({ type: 'reprise' })
-      if (clientRequetes.getQueryState(CLE_VOISINS)?.fetchStatus === 'idle') {
-        void clientRequetes.invalidateQueries({ queryKey: CLE_VOISINS })
+      for (const cle of [CLE_VOISINS, CLE_MA_MAISON]) {
+        if (clientRequetes.getQueryState(cle)?.fetchStatus === 'idle') {
+          void clientRequetes.invalidateQueries({ queryKey: cle })
+        }
       }
       return () => envoyer({ type: 'pause' })
     }, [envoyer, clientRequetes]),

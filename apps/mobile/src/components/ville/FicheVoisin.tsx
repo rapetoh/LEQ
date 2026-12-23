@@ -10,6 +10,7 @@ import {
   ActionSheetIOS,
   Alert,
   Platform,
+  Pressable,
   StyleSheet,
   Text,
   View,
@@ -31,6 +32,8 @@ import {
   libelleVoisin,
   signalerJoueur,
   texteAdresse,
+  useMaMaison,
+  type ManqueMaison,
   type VoisinVu,
 } from '@/services/ville/quartier'
 import { useTheme } from '@/theme/ThemeProvider'
@@ -61,6 +64,11 @@ export function FicheVoisin({
   // A guest is challenged and answers like anyone, but opening a duel needs an account, as in
   // the Arena: the button says so before it is tapped and leads to the account screen.
   const anonyme = useEstAnonyme()
+  // Nobody is challenged from a house by someone whose own house is not in the neighbourhood:
+  // the button says what is missing before it is tapped. Unknown (still loading, or unread),
+  // the button stays on and the database's refusal says it.
+  const maMaison = useMaMaison()
+  const manque = anonyme ? null : (maMaison.data ?? null)
   const [enCours, setEnCours] = useState<'bloquer' | 'signaler' | null>(null)
   const [message, setMessage] = useState<Message | null>(null)
   const [signale, setSignale] = useState(false)
@@ -251,7 +259,7 @@ export function FicheVoisin({
           <View style={styles.defier}>
             <Bouton
               libelle={t('ville.quartier.defier')}
-              desactive={enCours !== null}
+              desactive={enCours !== null || manque !== null}
               onPress={() =>
                 router.push(
                   anonyme
@@ -263,11 +271,42 @@ export function FicheVoisin({
                 )
               }
             />
-            {anonyme ? <PorteCompte raison="duel" /> : null}
+            {anonyme ? (
+              <PorteCompte raison="duel" />
+            ) : manque ? (
+              <SansMaison manque={manque} onReglages={() => router.push('/reglages')} />
+            ) : null}
           </View>
         ) : null}
       </View>
     </FeuilleVille>
+  )
+}
+
+/**
+ * Under « Défier », what the person's own house still needs. A hidden house opens Réglages,
+ * where its switch is; the first scene is played from the city itself.
+ */
+function SansMaison({ manque, onReglages }: { manque: ManqueMaison; onReglages: () => void }) {
+  const theme = useTheme()
+  if (manque === 'cachee') {
+    return (
+      <Pressable
+        accessibilityRole="link"
+        onPress={onReglages}
+        hitSlop={8}
+        style={({ pressed }) => [pressed && { opacity: 0.7 }]}
+      >
+        <Text style={[typographie.petit, styles.manque, { color: theme.lien }]}>
+          {t('ville.quartier.maisonCachee')}
+        </Text>
+      </Pressable>
+    )
+  }
+  return (
+    <Text style={[typographie.petit, styles.manque, { color: theme.texteSecondaire }]}>
+      {t('ville.quartier.sansMaison')}
+    </Text>
   )
 }
 
@@ -374,4 +413,5 @@ const styles = StyleSheet.create({
   recenteTitre: { fontFamily: polices.bold, fontSize: 15, lineHeight: 20 },
   message: { textAlign: 'center' },
   defier: { gap: espaces.xs },
+  manque: { textAlign: 'center', paddingHorizontal: espaces.m, paddingVertical: 4 },
 })

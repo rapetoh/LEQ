@@ -27,7 +27,9 @@ jest.mock('@/services/ville/quartier', () => ({
   ...jest.requireActual('@/services/ville/quartier'),
   bloquerJoueur: jest.fn(),
   signalerJoueur: jest.fn(),
+  useMaMaison: jest.fn(() => ({ data: mockManque })),
 }))
+let mockManque: string | null = null
 
 const bloquerMock = bloquerJoueur as unknown as jest.Mock
 const signalerMock = signalerJoueur as unknown as jest.Mock
@@ -107,6 +109,7 @@ beforeEach(() => {
   jest.restoreAllMocks()
   mockPousser.mockReset()
   mockAnonyme = false
+  mockManque = null
   bloquerMock.mockReset()
   signalerMock.mockReset()
 })
@@ -169,6 +172,33 @@ describe('the duel from a house', () => {
       pathname: '/accueil/compte',
       params: { raison: 'duel' },
     })
+  })
+
+  it("says what the person's own house lacks before « Défier » can be tapped", async () => {
+    mockManque = 'partie'
+    const { ecran } = await rendre()
+    expect(ecran.getByText('Termine ta première scène pour pouvoir défier.')).toBeTruthy()
+    await act(async () => fireEvent.press(ecran.getByText('Défier')))
+    expect(mockPousser).not.toHaveBeenCalled()
+  })
+
+  it('leads a person whose house is hidden to the switch in Réglages', async () => {
+    mockManque = 'cachee'
+    const { ecran } = await rendre()
+    await act(async () =>
+      fireEvent.press(
+        ecran.getByText('Ta maison est cachée. Rends-la visible dans les Réglages pour défier.'),
+      ),
+    )
+    expect(mockPousser).toHaveBeenCalledWith('/reglages')
+  })
+
+  it('asks a guest for an account first, whatever the house lacks', async () => {
+    mockAnonyme = true
+    mockManque = 'partie'
+    const { ecran } = await rendre()
+    expect(ecran.getByText('Avec un compte')).toBeTruthy()
+    expect(ecran.queryByText('Termine ta première scène pour pouvoir défier.')).toBeNull()
   })
 
   it('goes to the duel already open instead of offering a second one', async () => {

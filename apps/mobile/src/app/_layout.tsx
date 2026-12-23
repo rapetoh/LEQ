@@ -4,7 +4,7 @@ import { Stack, useRouter, type ErrorBoundaryProps } from 'expo-router'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import * as SplashScreen from 'expo-splash-screen'
 import { StatusBar } from 'expo-status-bar'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { GardeSuspension } from '@/components/GardeSuspension'
 import { Lancement } from '@/components/Lancement'
@@ -120,6 +120,19 @@ function Coquille({ policesPretes }: { policesPretes: boolean }) {
     void rafraichirJeton()
     void synchroniserFuseau(session.user.id)
   }, [session])
+
+  // Another person on this phone (back in an existing account from a guest session, or a new
+  // guest after a sign-out): what was read for the previous one is read again for this one,
+  // before any screen decides from it. A guest who keeps their profile stays the same person.
+  const personne = session?.user.id ?? null
+  const personnePrecedente = useRef<string | null>(null)
+  useEffect(() => {
+    if (!personne) return
+    if (personnePrecedente.current && personnePrecedente.current !== personne) {
+      void clientRequetes.resetQueries()
+    }
+    personnePrecedente.current = personne
+  }, [personne])
 
   // Purchases follow the account: anonymous for a guest, the account's id once there is one.
   const uid = session && !session.user.is_anonymous ? session.user.id : null

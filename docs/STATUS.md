@@ -2990,6 +2990,29 @@ puis « Tu as déjà Complet. »). La fin d'un abonnement non renouvelé dit « 
 réglages de l'iPhone. Pages légales : « en cas de plantage », la promesse sur la voix couvre aussi
 les rapports, et l'essai gratuit « devient payant aux mêmes conditions ».
 
+## Le quartier relu au doigt (2026-12-23)
+
+Marché sur le simulateur contre la base hébergée, avec le compte des écrans (« Camille ») : toute
+la ville avec ses trois maisons de joueurs, la fiche de « Nounoush », « Défier » jusqu'à l'écran
+du nouveau duel (sans le créer : la personne en face est réelle). Ce qui a changé :
+
+- **« Défier » s'ouvrait sur un refus.** Quelqu'un dont la maison n'est pas encore dans le
+  quartier (aucune scène terminée, ou la maison cachée dans les Réglages) écrivait son sujet,
+  touchait « Créer le duel », et lisait seulement là `hors_du_quartier`. La fiche lit maintenant
+  `ma_maison()` (migration `20261223140000_ma_maison`, poussée ; `quartier.sql` 148 sur 148 sur
+  le projet hébergé) : le bouton reste éteint et la ligne dessous dit ce qui manque ; « Ta maison
+  est cachée… » ouvre les Réglages. Vérifié : maison cachée, la ligne, les Réglages, la maison
+  rendue visible, « Défier » rallumé au retour dans la ville.
+- **Le profil d'une autre personne.** Après une déconnexion, l'invité suivant lisait sur l'écran
+  du compte « TON PROFIL 109 mots/min », le profil de la personne partie : le téléphone gardait
+  son premier profil, ses réponses et son prénom. La déconnexion les efface (les réglages du
+  téléphone restent), renvoie la personne suivante à l'accueil même après un redémarrage, et une
+  prise pas encore envoyée part sous le compte qui s'en va, ou est abandonnée hors ligne, jamais
+  envoyée plus tard sous la session d'un autre.
+- **Les données d'une autre session.** Revenir dans un compte depuis une session d'invité gardait
+  en cache ce qui avait été lu pour l'invité : la ville a rouvert l'éditeur de personnage d'un
+  compte qui en avait un, sans son titre. Quand la personne change, tout est relu.
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites du jour sont levées sur le projet

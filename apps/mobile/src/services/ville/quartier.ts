@@ -87,6 +87,34 @@ export function useVoisins(): Voisinage {
   return { actif, voisins: actif ? (requete.data ?? AUCUN) : AUCUN, requete }
 }
 
+export const CLE_MA_MAISON = ['ma_maison'] as const
+
+/**
+ * What keeps the person's own house out of the neighbourhood (`ma_maison()`): no character yet,
+ * the house hidden in Réglages, or no scene finished. Until it stands, nobody can be challenged
+ * from a house (`hors_du_quartier`).
+ */
+export type ManqueMaison = 'personnage' | 'cachee' | 'partie'
+
+export async function chargerMaMaison(): Promise<ManqueMaison | null> {
+  const { data, error } = await supabase.rpc('ma_maison')
+  if (error) throw new Error(error.message)
+  return data === 'personnage' || data === 'cachee' || data === 'partie' ? data : null
+}
+
+/** The person's own house, under the neighbourhood's two flags; read again with the houses. */
+export function useMaMaison(): UseQueryResult<ManqueMaison | null> {
+  const drapeaux = useDrapeaux()
+  const { pret, session } = useSession()
+  const actif = drapeaux.data?.ville === true && drapeaux.data?.quartier === true
+  return useQuery({
+    queryKey: CLE_MA_MAISON,
+    queryFn: chargerMaMaison,
+    enabled: actif && pret && session !== null,
+    staleTime: 60_000,
+  })
+}
+
 /** The sign on the house: the first name, or the address when the player shows none. */
 export function libelleVoisin(v: Pick<VoisinVu, 'prenom' | 'adresse'>): string {
   return v.prenom?.trim() || texteAdresse(v.adresse)

@@ -1,5 +1,5 @@
 -- pgTAP tests for migrations 20261127100000_le_quartier, 20261127110000_quartier_ouvert_aux_invites,
--- 20261127120000_la_copie_avec_le_quartier and 20261127130000_defis_quartier_en_attente: the other
+-- 20261127120000_la_copie_avec_le_quartier, 20261127130000_defis_quartier_en_attente and 20261223140000_ma_maison: the other
 -- players of La Ville. Who is listed and who never is, the address, a duel from a house end to
 -- end, blocks, reports, a guest (an anonymous session that plays) among them, the cap on
 -- challenges waiting, and what the copy of a person's data gives of it.
@@ -249,6 +249,19 @@ select tests_leq.connecter((select c from ctx), false, 'utilisateur');
 select throws_ok($$ select public.defier_joueur((select a from ctx), 'Un sujet') $$, 'P0001', 'hors_du_quartier',
   'nor someone whose house is hidden');
 reset role; select tests_leq.deconnecter();
+-- What the sheet reads before offering « Défier » (migration 20261223140000_ma_maison).
+select tests_leq.connecter((select a from ctx), false, 'utilisateur');
+select is(public.ma_maison(), null, 'a player whose house stands lacks nothing');
+reset role; select tests_leq.deconnecter();
+select tests_leq.connecter((select g from ctx), false, 'utilisateur');
+select is(public.ma_maison(), 'personnage', 'without a character, the character is missing');
+reset role; select tests_leq.deconnecter();
+select tests_leq.connecter((select c from ctx), false, 'utilisateur');
+select is(public.ma_maison(), 'cachee', 'a hidden house is said hidden');
+reset role; select tests_leq.deconnecter();
+select tests_leq.connecter((select f from ctx), false, 'utilisateur');
+select is(public.ma_maison(), 'partie', 'a scene only ever left is no finished scene');
+reset role; select tests_leq.deconnecter();
 
 -- A duel from a house, end to end ---------------------------------------------------------------------
 delete from public.jobs where type = 'notifier_duel';
@@ -447,6 +460,8 @@ select is((select count(*) from public.blocages where (select a from ctx) in (bl
 select ok(not has_function_privilege('anon', 'public.voisins_ville()', 'execute'), 'anon cannot list the houses');
 select ok(has_function_privilege('authenticated', 'public.voisins_ville()', 'execute'), 'a signed-in person can');
 select ok(not has_function_privilege('anon', 'public.defier_joueur(uuid, text)', 'execute'), 'anon challenges nobody');
+select ok(not has_function_privilege('anon', 'public.ma_maison()', 'execute'), 'anon has no house to ask about');
+select ok(has_function_privilege('authenticated', 'public.ma_maison()', 'execute'), 'a signed-in person asks about theirs');
 select ok(not has_function_privilege('anon', 'public.signaler_joueur(uuid, text, text)', 'execute'), 'anon reports nobody');
 select ok(not has_function_privilege('anon', 'public.bloquer_joueur(uuid)', 'execute'), 'anon blocks nobody');
 select ok(not has_function_privilege('authenticated', 'public.voisins_de(uuid, uuid)', 'execute'), 'the rule itself is internal');
