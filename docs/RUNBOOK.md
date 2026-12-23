@@ -338,22 +338,26 @@ Administrators so far: Roch (`rapetohsenyo@gmail.com`) and Rebecca (`beccalieben
 created 2026-09-12 with the address exactly as given; `gmmail.com` looks like a typo for
 `gmail.com` and is waiting on Roch to confirm).
 
-## Turning the Arena, duels and face-à-face on for a testing build
+## Lifting the daily limits for a testing build
 
-They ship off (cahier chapter 11): Rebecca switches them on from `/drapeaux` when there are
-enough people for a contest to be one. For a TestFlight build that Roch alone walks through,
-`node supabase/tests/activer-essai.mjs` does it in one transaction: the three flags on, the
-first Arena subject activated so the tab does not open on an empty room, and **every limit
-lifted** (2026-09-19) so a day of testing is not over after one challenge and one debate. It
-moves the rows of `formules` (`etapes_par_jour` and `scenes_parlees_par_jour` to 0, which means no limit, `debats_par_mois` to 50) and the configuration keys `essais_max_etape_par_jour`, `prises_ecoutees_par_jour` and the two
-`quota_face_a_face_*`, and opens the whole of La Ville to everyone (`ville_tout_ouvert`). The limits that run are the `formules` rows; the configuration keys of the
-same name only seeded them in September, and both are moved so a future reader is right either
-way.
+`node supabase/tests/activer-essai.mjs` lifts, in one transaction, what stops a day of testing
+after a few minutes (2026-09-19): the rows of `formules` (`etapes_par_jour` and
+`scenes_parlees_par_jour` to 0, which means no limit), the configuration keys
+`etapes_par_jour_gratuit`, `essais_max_etape_par_jour` and `prises_ecoutees_par_jour`, a step
+validating while no grid can score it (`validation_sans_grille`), and the whole of La Ville open
+to everyone (`ville_tout_ouvert`).
 
 **`node supabase/tests/activer-essai.mjs --eteindre` puts every one of them back to what the
-application ships with, and it has to be run before the store**: Gratuit at one step a day, three
-spoken scenes of La Ville a day and no debate, Complet at no daily limit and eight debates a month, three tries on a step, six passages
-listened to a day, and a new person starting La Ville with three places and their door. Every value it touches is one Rebecca owns and can change back in the admin.
+application ships with, and it has to be run before the store**: Gratuit at one step and three
+spoken scenes of La Ville a day, Complet without a daily limit, three tries on a step, six
+passages listened to a day, no step validated without a grid, and a new person starting La Ville
+with three places and their door.
+
+It never touches the feature flags (Rebecca switches them in `/drapeaux`) nor the face-à-face a
+month and their length, which are Rebecca's per formule in the admin; the two
+`quota_face_a_face_*` keys, which nothing reads any more, are copied from her numbers. Until
+2026-12-23 it did both, and `--eteindre` would have switched the duels and the face-à-face off and
+replaced her 4 and 10 debates with 0 and 8.
 
 The banks of Arena subjects and debate theses are seeded provisional (`provisoire = true`, shown
 with a badge in the admin), the same way the path and the shop are. They exist so the flows can

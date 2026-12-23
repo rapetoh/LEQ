@@ -2983,13 +2983,13 @@ automatique).
 
 ## Next
 
-**À remettre avant la boutique (2026-09-19).** Les limites sont levées sur le projet hébergé pour
-que Roch puisse essayer l'application sans être arrêté au bout d'un défi et d'un débat : Gratuit
-et Complet sont à volonté (`formules.etapes_par_jour` et `scenes_parlees_par_jour` = 0,
-`debats_par_mois` = 50), avec
-`essais_max_etape_par_jour` et `prises_ecoutees_par_jour` à 50. Une commande les remet toutes :
-`node supabase/tests/activer-essai.mjs --eteindre`. Tant que ce n'est pas fait, aucune formule ne
-veut dire ce qu'elle vend.
+**À remettre avant la boutique (2026-09-19).** Les limites du jour sont levées sur le projet
+hébergé pour que Roch puisse essayer l'application sans être arrêté au bout de quelques minutes :
+`formules.etapes_par_jour` et `scenes_parlees_par_jour` = 0, `essais_max_etape_par_jour` et
+`prises_ecoutees_par_jour` à 50, toute La Ville ouverte, une étape validée sans grille. Une
+commande les remet toutes : `node supabase/tests/activer-essai.mjs --eteindre`. Depuis le
+2026-12-23 elle ne touche plus aux drapeaux ni aux face-à-face de chaque formule (4 et 10, fixés
+par Rebecca). Tant qu'elle n'a pas tourné, Gratuit ne veut pas dire ce que Complet vend.
 
 **En attente, décidé le 2026-10-10, repris par Roch plus tard (2026-12-06).** Les e-mails de
 l'app (codes de connexion, fin de duel) partent aujourd'hui de join.leq@gmail.com (nom « LEQ »,
