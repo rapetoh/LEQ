@@ -129,16 +129,15 @@ describe('préparer un face-à-face', () => {
     await act(async () => fireEvent.press(ecran.getByText('Une autre'))) // celle-ci est « provocateur »
     expect(ecran.getByText('Il cherche la faille et ne lâche pas un point faible.')).toBeTruthy()
     await act(async () => fireEvent.press(ecran.getByText('Commencer le débat')))
-    expect(ouvrirMock).toHaveBeenCalledWith(
-      expect.objectContaining({ ton: 'provocateur', voix: 'homme' }),
-    )
+    expect(ouvrirMock).toHaveBeenCalledWith(expect.objectContaining({ ton: 'provocateur' }))
   })
 
-  it('emporte la voix choisie', async () => {
+  it('ouvre le débat avec la voix de Rétor, sans la faire choisir', async () => {
+    // Rétor is one man, drawn and spoken of as one (2026-12-23): no voice to pick.
     const ecran = await rendre()
-    await act(async () => fireEvent.press(ecran.getByText('Une femme')))
+    expect(ecran.queryByText('Une femme')).toBeNull()
     await act(async () => fireEvent.press(ecran.getByText('Commencer le débat')))
-    expect(ouvrirMock).toHaveBeenCalledWith(expect.objectContaining({ voix: 'femme' }))
+    expect(ouvrirMock.mock.calls[0]![0]).not.toHaveProperty('voix')
     await waitFor(() => expect(mockReplace).toHaveBeenCalledWith('/face-a-face/d1'))
   })
 

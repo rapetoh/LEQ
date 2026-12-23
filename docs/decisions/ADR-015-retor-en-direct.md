@@ -68,8 +68,12 @@ tokens per session so this can be read, not guessed.
 
 ## Consequences
 
-- The voices are `cedar` (homme) and `marin` (femme), the provider's recommended pair. Rebecca
-  hears both on her phone before the store build; nothing is released to the store until then.
+- **Rétor has one voice, `cedar`** (decided 2026-12-23, my design call at Roch's request). Rétor
+  is one man everywhere: his portrait, « il » on every line of the screen, « Maître Rétor » in
+  La Ville. Since 2026-09-20 the preparation screen let the person pick « Une femme », which made
+  a woman's voice come out of his face. Build 74 removes that choice and opens every debate in
+  `homme`. `femme` stays mapped to `marin` only for debates opened by an older build; the column
+  and its check are kept so those debates still resume.
 - Live La Ville replies still use `gpt-4o-mini-tts` and need their own route before 6 January
   (ADR-014).
 - The transcriber of the person's words (`gpt-4o-mini-transcribe`) moves before 26 February.

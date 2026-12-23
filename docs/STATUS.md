@@ -3119,7 +3119,11 @@ voice with sound (the Mac's output was muted) and the hands-free ring.
 
 **Open, Roch only:** the server's `fly deploy` was refused by the permission check on
 2026-12-23. Until it runs, production stays on protocol 2 and keeps the lost-turn bug; build 74
-must not ship before it. **Rebecca** hears `cedar` and `marin` before the store build.
+must not ship before it.
+
+**Rétor has one voice, `cedar`** (my design call, asked by Roch on 2026-12-23): he is drawn and
+spoken of as one man, and « Une femme » on the preparation screen put a woman's voice in his
+face. The choice is gone from build 74 (ADR-015).
 
 **App Store Connect and RevenueCat (2026-12-23).** Paid Apps agreement active. The two
 subscriptions exist in group « Complet »: `leq_complet_mensuel` 7,99 € and `leq_complet_annuel`
@@ -3167,8 +3171,7 @@ play on the hosted project dates from 2026-11-14. What stands between this and t
    - The Resend account before launch (decided 2026-10-10): sign-in codes still leave from the test Gmail; free plan capped at 100 e-mails a day.
    - Decided on 2026-12-23: Sentry and RevenueCat are set up, no Supabase Pro, no lawyer, Android parked, the test announcement is mine to retire.
 2. **Rebecca, through Roch.** Publish a grid (it scores the duels, the Arena and the first take),
-   read the 529 provisional scenes, or correct them in her admin, and hear Rétor's voices
-   (`cedar`, `marin`) before the store build.
+   and read the 529 provisional scenes, or correct them in her admin.
 3. **Me, at the store.** `activer-essai.mjs --eteindre` (the plan limits mean what they sell, and a new person starts La Ville with three places);
    the screenshots (`docs/STORE.md` was rewritten for La Ville on 2026-12-06); build 74 from a
    clean worktree once the server is deployed, then the two subscriptions attached to 1.0; the

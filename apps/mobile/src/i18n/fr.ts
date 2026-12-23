@@ -925,9 +925,6 @@ export const fr = {
     tonProvocateur: 'Provocateur',
     tonAcademique: 'Académique',
     tonBienveillant: 'Bienveillant',
-    voix: 'Sa voix',
-    voixHomme: 'Un homme',
-    voixFemme: 'Une femme',
     duree: '{{minutes}} min de parole pour toi',
     commencer: 'Commencer le débat',
 

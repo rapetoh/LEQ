@@ -63,14 +63,6 @@ const DETAIL_TON: Record<Ton, Parameters<typeof t>[0]> = {
   bienveillant: 'debat.tonBienveillantDetail',
 }
 
-const VOIX = ['homme', 'femme'] as const
-type Voix = (typeof VOIX)[number]
-
-const LIBELLE_VOIX: Record<Voix, Parameters<typeof t>[0]> = {
-  homme: 'debat.voixHomme',
-  femme: 'debat.voixFemme',
-}
-
 /** Enough of the bank to choose from without asking for it again. */
 const THESES_CHARGEES = 12
 
@@ -94,7 +86,6 @@ export default function PreparerDebat() {
   const [personnelle, setPersonnelle] = useState('')
   const [ecrireLaSienne, setEcrireLaSienne] = useState(false)
   const [ton, setTon] = useState<Ton | null>(null)
-  const [voix, setVoix] = useState<Voix>('homme')
   const [envoi, setEnvoi] = useState(false)
 
   if (theses.isPending || quota.isPending || reprise.isPending) return <EcranChargement />
@@ -135,10 +126,9 @@ export default function PreparerDebat() {
         theseId: ecrireVraiment ? null : (choisie?.id ?? null),
         theseTexte: ecrireVraiment ? personnelle.trim() : null,
         ton: tonEffectif,
-        voix,
       })
       invaliderDebats(clientRequetes)
-      compter('debat_ouvert', { ton: tonEffectif, voix, these_personnelle: ecrireVraiment })
+      compter('debat_ouvert', { ton: tonEffectif, these_personnelle: ecrireVraiment })
       // Left meanwhile: the debate waits, offered to resume, and nobody is thrown into it.
       if (devant()) router.replace(`/face-a-face/${debat.id}`)
       else setEnvoi(false)
@@ -387,41 +377,6 @@ export default function PreparerDebat() {
               <Text style={[typographie.petit, styles.detail, { color: couleurs.encre3 }]}>
                 {t(DETAIL_TON[tonEffectif])}
               </Text>
-            </View>
-
-            <View style={[styles.reglage, { borderTopColor: theme.heroBordure }]}>
-              <Text style={[styles.etiquette, { color: theme.heroTexteSecondaire }]}>
-                {t('debat.voix')}
-              </Text>
-              <View style={styles.rangee}>
-                {VOIX.map((cle) => {
-                  const actif = voix === cle
-                  return (
-                    <Pressable
-                      key={cle}
-                      accessibilityRole="radio"
-                      accessibilityState={{ selected: actif }}
-                      onPress={() => setVoix(cle)}
-                      style={[
-                        styles.case,
-                        {
-                          backgroundColor: actif ? couleurs.or : 'transparent',
-                          borderColor: actif ? couleurs.or : theme.heroBordure,
-                        },
-                      ]}
-                    >
-                      <Text
-                        style={[
-                          styles.piluleTexte,
-                          { color: actif ? couleurs.bleuNuit : theme.heroTexteSecondaire },
-                        ]}
-                      >
-                        {t(LIBELLE_VOIX[cle])}
-                      </Text>
-                    </Pressable>
-                  )
-                })}
-              </View>
             </View>
           </View>
         </DefilementVerre>
