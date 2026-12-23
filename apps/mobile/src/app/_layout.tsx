@@ -123,9 +123,11 @@ function Coquille({ policesPretes }: { policesPretes: boolean }) {
 
   // Purchases follow the account: anonymous for a guest, the account's id once there is one.
   const uid = session && !session.user.is_anonymous ? session.user.id : null
+  // Only once the session is known: before that, a signed-in person would start as an anonymous
+  // store customer for a moment and leave a stray one behind on every fresh install.
   useEffect(() => {
-    void suivreSession(uid).catch(() => undefined)
-  }, [uid])
+    if (sessionPrete) void suivreSession(uid).catch(() => undefined)
+  }, [uid, sessionPrete])
 
   // A tap on "Ton retour est prêt" opens the take's waiting screen, which opens the
   // feedback as soon as it is there: A5 for the diagnostic, the step's own screen otherwise.

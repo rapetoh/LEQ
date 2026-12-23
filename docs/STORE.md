@@ -73,21 +73,21 @@ submitted**. The lines marked **Roch** need a decision or an account he holds.
 Answer per data type. "Linked to you" means tied to the account; "tracking" is Apple's own sense
 (sharing with a data broker or cross-app advertising), and LEQ does none of it.
 
-| Data type                | Collected | Linked | Tracking | Purpose           | Where it lives                                                                                                           |
-| ------------------------ | --------- | ------ | -------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| E-mail address           | Yes       | Yes    | No       | App functionality | `auth.users`, for signing in                                                                                             |
-| Name (first name only)   | Yes       | Yes    | No       | App functionality | `profils.prenom`, optional, shown only if opted in                                                                       |
-| Audio data               | Yes       | Yes    | No       | App functionality | `audio-tentatives`, **deleted after analysis**; an Arena or duel take lives in `audio-public` for the contest, then goes |
-| Coarse location (region) | Yes       | Yes    | No       | App functionality | `profils.region`, a chosen region from a fixed list, never GPS                                                           |
-| Product interaction      | Yes       | Yes    | No       | App functionality | `tentatives`, `evaluations`, streak and points ledgers                                                                   |
-| Device id (push token)   | Yes       | Yes    | No       | App functionality | `jetons_push`, only to deliver the notifications the person switched on                                                  |
-| Photos                   | Yes       | Yes    | No       | App functionality | The profile photo, optional, in its own bucket; shown to the people the person plays with                                |
-| Product interaction      | Yes       | Yes    | No       | Analytics         | PostHog (`apps/mobile/src/services/usage.ts`): screen and event names only, never audio, transcript or measures          |
-| Diagnostics (crash data) | **Roch**  | No     | No       | App functionality | Only if a crash reporter is added (section 6)                                                                            |
+| Data type                | Collected | Linked | Tracking | Purpose           | Where it lives                                                                                                              |
+| ------------------------ | --------- | ------ | -------- | ----------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| E-mail address           | Yes       | Yes    | No       | App functionality | `auth.users`, for signing in                                                                                                |
+| Name (first name only)   | Yes       | Yes    | No       | App functionality | `profils.prenom`, optional, shown only if opted in                                                                          |
+| Audio data               | Yes       | Yes    | No       | App functionality | `audio-tentatives`, **deleted after analysis**; an Arena or duel take lives in `audio-public` for the contest, then goes    |
+| Coarse location (region) | Yes       | Yes    | No       | App functionality | `profils.region`, a chosen region from a fixed list, never GPS                                                              |
+| Product interaction      | Yes       | Yes    | No       | App functionality | `tentatives`, `evaluations`, streak and points ledgers                                                                      |
+| Device id (push token)   | Yes       | Yes    | No       | App functionality | `jetons_push`, only to deliver the notifications the person switched on                                                     |
+| Photos                   | Yes       | Yes    | No       | App functionality | The profile photo, optional, in its own bucket; shown to the people the person plays with                                   |
+| Product interaction      | Yes       | Yes    | No       | Analytics         | PostHog (`apps/mobile/src/services/usage.ts`): screen and event names only, never audio, transcript or measures             |
+| Diagnostics (crash data) | Yes       | No     | No       | App functionality | Sentry (`apps/mobile/src/services/suivi.ts`), release builds only: stack trace, device model, OS and app version, no person |
+| Purchase history         | Yes       | Yes    | No       | App functionality | The Complet subscription: RevenueCat under the account's id, `abonnements` and the `paiements` ledger (ADR-013)             |
 
 Not collected, and worth stating because reviewers look for it: no contacts, no precise location,
-no browsing history, no advertising identifier, no purchase history beyond the subscription state
-the store itself holds. Until 2026-12-06 this line also said "no photos" and "no third-party
+no browsing history, no advertising identifier. Until 2026-12-06 this line also said "no photos" and "no third-party
 analytics", both wrong since the profile photo and PostHog shipped.
 
 **The sentence that explains the audio line**, for the reviewer and for the label's description:
@@ -117,21 +117,22 @@ Same content, in Google's shape.
 >    moins d'une minute.
 > 2. Le compte n'est demandé qu'après, pour conserver le résultat.
 > 3. La Ville a son onglet. Les duels et le face-à-face sont dans l'onglet « L'Arène ».
+> 4. Pour créer un compte, « Continuer avec Apple » fonctionne avec n'importe quel identifiant
+>    Apple.
+> 5. L'abonnement Complet s'ouvre depuis Moi, Mon compte, « Passer à Complet », et à chaque limite
+>    atteinte (scènes à voix haute du jour, face-à-face du mois).
 >
 > L'enregistrement est supprimé après analyse : c'est volontaire et décrit dans la politique de
 > confidentialité.
 
-**Roch**: a demo account with an e-mail and password the reviewer can use, in case they refuse the
-anonymous path. Apple asks for one whenever any part of the app sits behind a login.
+No demo account (2026-12-23): sign-in is Apple, Google or a code sent by e-mail, there is no
+password to hand over, and Sign in with Apple works with the reviewer's own Apple ID, which is what
+line 4 tells them.
 
 ## 6. What is still open
 
-| Item                                             | Who                | Note                                                                           |
-| ------------------------------------------------ | ------------------ | ------------------------------------------------------------------------------ |
-| A domain                                         | **Roch**           | Support, privacy and duel links all point at the Fly hostname until then       |
-| Demo account for the reviewer                    | **Roch**           |                                                                                |
-| Screenshots, 6.7" and 6.1"                       | Me                 | Taken from the simulator once the provisional content is replaced              |
-| Crash reporting                                  | **Roch**           | Sentry needs an account and a DSN. The app is wired to stay silent without one |
-| Provider DPAs                                    | **Roch**           | One per processor, after the bench picks them (`docs/EXTERNAL-SERVICES.md`)    |
-| Price and the plan that contains the face-à-face | **Roch** + Rebecca | Chapter 9: the cost of one real session has to be measured first               |
-| The sentence that defines "version one is done"  | **Roch** + Rebecca | Chapter 18                                                                     |
+| Item                                            | Who                | Note                                                              |
+| ----------------------------------------------- | ------------------ | ----------------------------------------------------------------- |
+| Screenshots, 6.7" and 6.1"                      | Me                 | Taken from the simulator once the provisional content is replaced |
+| Provider DPAs                                   | **Roch**           | One per processor (`docs/EXTERNAL-SERVICES.md`)                   |
+| The sentence that defines "version one is done" | **Roch** + Rebecca | Chapter 18                                                        |

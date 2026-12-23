@@ -15,6 +15,8 @@ jest.mock('react-native-purchases', () => ({
     configure: jest.fn(),
     logIn: jest.fn(async () => ({})),
     logOut: jest.fn(async () => ({})),
+    isAnonymous: jest.fn(async () => false),
+    getAppUserID: jest.fn(async () => ''),
     getOfferings: jest.fn(async () => ({ current: null, all: {} })),
     getCustomerInfo: jest.fn(async () => ({ entitlements: { active: {} } })),
     checkTrialOrIntroductoryPriceEligibility: jest.fn(async () => ({})),

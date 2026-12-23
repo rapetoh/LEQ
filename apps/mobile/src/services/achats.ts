@@ -50,9 +50,10 @@ export async function suivreSession(uid: string | null): Promise<void> {
     return
   }
   if (uid === identite) return
-  if (uid) await Purchases.logIn(uid)
-  else await Purchases.logOut().catch(() => undefined)
   identite = uid
+  if (uid) await Purchases.logIn(uid)
+  // Signing out of an anonymous store customer is an error to RevenueCat, so only a real one is.
+  else if (!(await Purchases.isAnonymous())) await Purchases.logOut()
 }
 
 /**
@@ -171,7 +172,20 @@ export async function synchroniserAbonnement(): Promise<void> {
 
 export type IssueAchat = 'achete' | 'annule' | 'en_attente'
 
+/**
+ * A purchase is made under the account's id and nothing else: if the store customer is not the
+ * signed-in person (a log-in that failed on a bad network), it is put right before paying.
+ */
+async function assurerIdentite(): Promise<void> {
+  const { data } = await supabase.auth.getSession()
+  const uid = data.session && !data.session.user.is_anonymous ? data.session.user.id : null
+  if (!uid) throw new Error('achat sans compte')
+  if ((await Purchases.getAppUserID()) !== uid) await Purchases.logIn(uid)
+  identite = uid
+}
+
 export async function acheter(formule: Formule): Promise<IssueAchat> {
+  await assurerIdentite()
   try {
     await Purchases.purchasePackage(formule.paquet)
   } catch (erreur) {
@@ -186,6 +200,7 @@ export async function acheter(formule: Formule): Promise<IssueAchat> {
 
 /** True when the Apple account had a subscription to bring back. */
 export async function restaurer(): Promise<boolean> {
+  await assurerIdentite()
   const info = await Purchases.restorePurchases()
   await synchroniserAbonnement()
   return info.entitlements.active[DROIT_COMPLET] !== undefined

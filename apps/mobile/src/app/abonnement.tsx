@@ -328,7 +328,8 @@ function Lien({ libelle, onPress }: { libelle: string; onPress: () => void }) {
 
 const styles = StyleSheet.create({
   ecran: { flex: 1, backgroundColor: couleurs.bleuNuit },
-  halo: { top: -160, height: 520 },
+  // Centred on the crown, so the glow reads as its light rather than a smudge under the status bar.
+  halo: { top: -10, height: 360, left: -60, right: -60 },
   contenu: { paddingHorizontal: espaces.l, gap: espaces.xl },
   retour: {
     width: 40,

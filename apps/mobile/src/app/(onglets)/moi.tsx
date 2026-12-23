@@ -15,6 +15,7 @@ import { Icone, type NomMaterial, type NomSF } from '@/components/ui/Icone'
 import { Os } from '@/components/ui/Squelette'
 import { useDefilement, VerreStatut } from '@/components/ui/VerreStatut'
 import { t } from '@/i18n/fr'
+import { achatsDisponibles } from '@/services/achats'
 import { useActualisation } from '@/services/actualisation'
 import { useDrapeaux } from '@/services/configuration'
 import { useAvatarUrl } from '@/services/photo'
@@ -277,7 +278,11 @@ export default function Moi() {
             couleurIcone={couleurs.vert}
             libelle={t('moi.monAbonnement')}
             valeur={formule ?? undefined}
-            onPress={() => router.push(anonyme ? '/accueil/compte' : '/moi/compte')}
+            onPress={() =>
+              router.push(
+                achatsDisponibles() ? '/abonnement' : anonyme ? '/accueil/compte' : '/moi/compte',
+              )
+            }
           />
           <LigneMenu
             sf="gearshape.fill"
