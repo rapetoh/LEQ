@@ -1174,7 +1174,7 @@ export const fr = {
           : `Encore ${n} annonces possibles ce mois-ci.`,
     envoyer: "Envoyer l'annonce",
     confirmerTitre: 'Envoyer cette annonce ?',
-    confirmerMessage: 'Une fois envoyée, elle ne peut plus être retirée.',
+    confirmerMessage: 'Elle part tout de suite sur tous les téléphones.',
     confirmer: 'Envoyer',
     revenir: 'Revenir',
     apercu: 'Aperçu',
@@ -1199,6 +1199,12 @@ export const fr = {
     historique: 'Envoyées',
     vide: 'Aucune annonce envoyée pour le moment.',
     enCours: 'Envoi en cours',
+    retirer: 'Retirer',
+    retirerTitre: (titre: string) => `Retirer \u00ab\u202f${titre}\u202f\u00bb\u202f?`,
+    retirerMessage: "Elle disparaît de l'app. La notification déjà reçue reste sur les téléphones.",
+    retiree: 'Retirée',
+    annonceRetiree: 'Annonce retirée.',
+    erreurRetrait: "L'annonce n'a pas pu être retirée.",
     // `destinataires` counts the phones the push went to, not people: one person may have two.
     bilan: (envoyes: number, destinataires: number, echecs: number) =>
       destinataires === 0

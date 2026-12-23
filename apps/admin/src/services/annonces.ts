@@ -78,6 +78,12 @@ export class ErreurAnnonce extends Error {
   }
 }
 
+/** Takes it off the app; the monthly cap still counts it (`retirer_annonce`). */
+export async function retirerAnnonce(id: string): Promise<void> {
+  const { error } = await supabase.rpc('retirer_annonce', { p_annonce: id })
+  if (error) throw new Error(error.message)
+}
+
 /** The cap and the filter are the database's: this only carries the message. */
 export async function publierAnnonce(annonce: NouvelleAnnonce): Promise<string> {
   const { data, error } = await supabase.rpc('publier_annonce', {

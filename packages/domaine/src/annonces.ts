@@ -44,6 +44,8 @@ export const AnnonceSchema = z.object({
   envoyes: z.int().min(0),
   echecs: z.int().min(0),
   image_chemin: z.string().nullable(),
+  // Only the admin reads a withdrawn one; the app never sees it.
+  retiree_le: IsoTimestampSchema.nullish(),
   cree_par: UuidSchema.nullable(),
   cree_le: IsoTimestampSchema,
 })

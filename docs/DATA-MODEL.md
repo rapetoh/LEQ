@@ -439,8 +439,9 @@ Rebecca's space, completed (cahier chapters 8 and 12): workshops and announcemen
 
 ### annonces
 
-- `id`, `titre`, `corps`, `atelier_id fk ateliers nullable`, `regions text[]` (null = everyone), `envoyee_le`, `destinataires`, `envoyes`, `echecs` (written back by the worker), `cree_par`, `cree_le`.
-- Created only by `publier_annonce()`; RLS: authenticated read (B1b lists them), nobody inserts directly.
+- `id`, `titre`, `corps`, `atelier_id fk ateliers nullable`, `regions text[]` (null = everyone), `envoyee_le`, `destinataires`, `envoyes`, `echecs` (written back by the worker), `retiree_le` (null while it stands), `cree_par`, `cree_le`.
+- Created only by `publier_annonce()`; RLS: authenticated read of the ones that stand (B1b lists them), the admin reads all; nobody inserts directly.
+- `retirer_annonce(annonce uuid)` (admin, `20261223100000`): marks it withdrawn. The app no longer sees it, the send job skips it if it has not run, and `annonces_du_mois()` still counts it, so withdrawing never lifts the monthly cap.
 
 ### suspensions
 

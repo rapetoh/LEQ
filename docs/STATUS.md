@@ -2950,6 +2950,18 @@ Trouvé et laissé en l'état, à décider par Roch : le projet hébergé a un a
 « test », créé le 2026-09-12) qui porte le défi « Défends ton idée pendant cinq minutes », actif et
 pour tout le monde, alors que le seed le met en dernier de l'acte 2 ; l'acte 3 n'a aucun défi.
 
+## Une annonce se retire (2026-12-23)
+
+L'app liste les vingt dernières annonces à tout le monde, et l'admin n'avait aucun moyen d'en
+reprendre une : l'annonce d'essai « Roch est hyper belle!!! » (2026-10-10) était sur chaque
+téléphone, et une annonce envoyée par erreur l'aurait été pour toujours. Chaque annonce envoyée a
+maintenant « Retirer », après confirmation : elle disparaît de l'app, la notification déjà reçue
+reste sur les téléphones. La ligne reste marquée `retiree_le` : le plafond du mois la compte
+toujours, et une annonce retirée avant son envoi ne part pas (`20261223100000`, poussée ;
+`lireAnnonce` côté serveur ; `retirerAnnonce` et la page Annonces). La confirmation d'envoi disait
+« Une fois envoyée, elle ne peut plus être retirée. », devenu faux : « Elle part tout de suite sur
+tous les téléphones. »
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites sont levées sur le projet hébergé pour

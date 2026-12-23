@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useId, useState } from 'react'
-import type { NouvelleAnnonce } from '@leq/domaine'
+import type { Annonce, NouvelleAnnonce } from '@leq/domaine'
 import { ChampImage } from '../../composants/ChampImage'
 import { DialogueConfirmation } from '../../composants/Dialogue'
 import { DicteeFormulaire } from '../../composants/dictee/DicteeFormulaire'
@@ -18,6 +18,7 @@ import {
   dicterAnnonce,
   ErreurAnnonce,
   publierAnnonce,
+  retirerAnnonce,
 } from '../../services/annonces'
 import { chargerConfiguration, cleRequeteConfiguration } from '../../services/configuration'
 import { Champ } from '../banques/FormulaireDefi'
@@ -58,6 +59,16 @@ export function Annonces() {
   const [envoyees, setEnvoyees] = useState(0)
   const [erreurs, setErreurs] = useState<Record<string, string>>({})
   const [aConfirmer, setAConfirmer] = useState<NouvelleAnnonce | null>(null)
+  const [aRetirer, setARetirer] = useState<Annonce | null>(null)
+
+  const retrait = useMutation({
+    mutationFn: retirerAnnonce,
+    onSuccess: () => {
+      notifier({ type: 'succes', message: a.annonceRetiree })
+      void clientRequetes.invalidateQueries({ queryKey: cleRequeteAnnonces })
+    },
+    onError: () => notifier({ type: 'erreur', message: a.erreurRetrait }),
+  })
 
   const envoi = useMutation({
     mutationFn: publierAnnonce,
@@ -224,13 +235,29 @@ export function Annonces() {
                       : `${formaterHeure(annonce.envoyee_le)} · ${a.bilan(annonce.envoyes, annonce.destinataires, annonce.echecs)}`}
                   </p>
                 </div>
-                {annonce.destinataires === null ? (
-                  <div className={lignes.cote}>
+                <div className={lignes.cote}>
+                  {annonce.retiree_le ? (
                     <div className={lignes.pastilles}>
-                      <span className={lignes.pastille}>{a.enCours}</span>
+                      <span className={lignes.pastille}>{a.retiree}</span>
                     </div>
-                  </div>
-                ) : null}
+                  ) : (
+                    <>
+                      {annonce.destinataires === null ? (
+                        <div className={lignes.pastilles}>
+                          <span className={lignes.pastille}>{a.enCours}</span>
+                        </div>
+                      ) : null}
+                      <button
+                        type="button"
+                        className="bouton bouton-secondaire"
+                        disabled={retrait.isPending}
+                        onClick={() => setARetirer(annonce)}
+                      >
+                        {a.retirer}
+                      </button>
+                    </>
+                  )}
+                </div>
               </div>
             ))}
           </div>
@@ -248,6 +275,18 @@ export function Annonces() {
           setAConfirmer(null)
         }}
         onAnnuler={() => setAConfirmer(null)}
+      />
+      <DialogueConfirmation
+        ouvert={aRetirer !== null}
+        titre={aRetirer ? a.retirerTitre(aRetirer.titre) : ''}
+        message={a.retirerMessage}
+        libelleConfirmer={a.retirer}
+        libelleAnnuler={a.revenir}
+        onConfirmer={() => {
+          if (aRetirer) retrait.mutate(aRetirer.id)
+          setARetirer(null)
+        }}
+        onAnnuler={() => setARetirer(null)}
       />
     </div>
   )

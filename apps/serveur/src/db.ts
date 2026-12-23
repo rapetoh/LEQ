@@ -613,7 +613,8 @@ export interface Annonce {
 
 export async function lireAnnonce(ex: Executeur, id: string): Promise<Annonce | null> {
   const { rows } = await ex.query(
-    'select id, titre, corps, regions, destinataires, envoyes, echecs from public.annonces where id = $1',
+    // A withdrawn announcement reads as gone: its push is never sent.
+    'select id, titre, corps, regions, destinataires, envoyes, echecs from public.annonces where id = $1 and retiree_le is null',
     [id],
   )
   const row = rows[0]
