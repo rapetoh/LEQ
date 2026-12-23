@@ -191,7 +191,12 @@ the system does with it. Concretely:
 - A dictation prompt says what to say, not how to say it: no « comme tu l'expliquerais à une
   collègue », no « Le reste est gardé ».
 - A confirmation keeps one consequence, only if it cannot be undone or reaches other people
-  (« Une fois envoyée, elle ne peut plus être retirée. »). The question alone is often enough.
+  (« La notification déjà reçue reste sur les téléphones. », under « Retirer « … » ? »). The
+  question alone is often enough.
+- A failure panel says what happened and what is lost; its button says what comes next, and the
+  sentence does not say it again. « Un appel a coupé le micro. Cette partie ne compte pas. » over
+  « Reprendre », never « …, tu peux la reprendre. » over the same button (2026-12-23, three
+  panels of La Ville and « En direct »).
 - A « how it works » list is the product describing itself: the face-à-face's « Comment ça se
   passe » in three steps is gone; Rétor's card says « Il défend une thèse. À toi de la
   contredire. » and the button does the rest.

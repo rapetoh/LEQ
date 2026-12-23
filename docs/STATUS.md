@@ -3032,9 +3032,11 @@ the simulator against production with « Camille » (revoked from a second sign-
 - When the phone held an account and lost it without the person signing out, Aujourd'hui says
   « Tu as été déconnecté·e · Reconnecte-toi pour retrouver ta série et tes points. » and opens
   « Retrouve ton profil. ». The card goes when an account signs in again. A scene that loses its
-  session stops at once with « Tu as été déconnecté·e. Cette partie ne compte pas : reconnecte-toi
-  pour la rejouer. » and « Me reconnecter » (the stack usually resets to Aujourd'hui first, where
-  the card says it).
+  session stops at once with « Tu as été déconnecté·e. Cette partie ne compte pas. » and « Me
+  reconnecter » (the stack usually resets to Aujourd'hui first, where the card says it). Read on
+  2026-12-23: « : reconnecte-toi pour la rejouer » said the button again, and so did « : tu peux
+  la reprendre » on the call panel and « : tu peux le rejouer » in « En direct »; all three cut
+  (STRINGS, point 7).
 - A word is cut into a phrase once, whatever order the recogniser lists the words in.
 
 Found on the way, fixed, each with a test that fails on the old code:

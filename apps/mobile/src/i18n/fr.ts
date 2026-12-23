@@ -508,7 +508,7 @@ export const fr = {
         'Sur ce téléphone, les mots ne sont pas reconnus. Ce segment se joue sans eux.',
       microRefuse: 'Le micro est coupé pour LEQ. Active-le dans les réglages pour jouer.',
       ouvrirReglages: 'Ouvrir les réglages',
-      interrompu: 'Un appel a coupé le micro. Le segment ne compte pas : tu peux le rejouer.',
+      interrompu: 'Un appel a coupé le micro. Le segment ne compte pas.',
       objectifs: {
         aucunBlanc: 'Aucun blanc',
         aucuneBequille: 'Aucun mot béquille',
@@ -1353,12 +1353,11 @@ export const fr = {
       motsRefuses:
         'Les mots ne sont pas reconnus sur ce téléphone. Vérifie que la reconnaissance vocale est autorisée pour LEQ dans les réglages.',
       ouvrirReglages: 'Ouvrir les réglages',
-      interrompu: 'Un appel a coupé le micro. Cette partie ne compte pas : tu peux la reprendre.',
+      interrompu: 'Un appel a coupé le micro. Cette partie ne compte pas.',
       reprendre: 'Reprendre',
       rienEntendu:
         'Aucune parole entendue. Vérifie que rien ne couvre le micro, puis rejoue. Cette partie ne compte pas.',
-      deconnecte:
-        'Tu as été déconnecté·e. Cette partie ne compte pas : reconnecte-toi pour la rejouer.',
+      deconnecte: 'Tu as été déconnecté·e. Cette partie ne compte pas.',
       meReconnecter: 'Me reconnecter',
       rejouer: 'Rejouer',
       horsLigne: "Pas de réseau. Ton résultat s'affichera dès qu'il revient.",
