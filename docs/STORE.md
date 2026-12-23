@@ -59,6 +59,14 @@ submitted**. The lines marked **Roch** need a decision or an account he holds.
 > **Ta série et tes points**
 > Parle chaque jour pour faire grandir ta série, et échange tes points contre les contenus de
 > Rebecca, coach en prise de parole.
+>
+> **Complet**
+> Avec Complet, les scènes à voix haute sont sans limite et les face-à-face plus nombreux et plus
+> longs. Abonnement au mois ou à l'année, 7 jours offerts, renouvellement automatique, résiliable
+> à tout moment dans les réglages de ton compte Apple.
+>
+> Conditions d'utilisation : https://app.liebeneloquence.com/conditions
+> Confidentialité : https://app.liebeneloquence.com/confidentialite
 
 **Keywords, 100 characters** (no spaces after commas, Apple counts them)
 
