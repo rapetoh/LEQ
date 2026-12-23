@@ -29,7 +29,7 @@ submitted**. The lines marked **Roch** need a decision or an account he holds.
 
 **Promotional text, 170 characters max**
 
-> Entretien d'embauche, plaidoirie, discours de mariage : entraîne-toi à voix haute dans des
+> Entretien d'embauche, plaidoirie, discours de mariage : entraîne-toi à voix haute dans des
 > scènes de la vie réelle. Après chaque prise, tu sais quoi travailler.
 
 **Description**
@@ -37,7 +37,7 @@ submitted**. The lines marked **Roch** need a decision or an account he holds.
 > LEQ t'entraîne à parler en public, quelques minutes par jour.
 >
 > **La Ville**
-> Plus de 500 scènes de la vie réelle : un entretien à la banque, une plaidoirie au tribunal, un
+> Plus de 500 scènes de la vie réelle : un entretien à la banque, une plaidoirie au tribunal, un
 > toast à la salle des fêtes, une chronique à la radio. Tu parles à voix haute, les personnages te
 > répondent, et tu gagnes la scène en convainquant.
 >
@@ -46,15 +46,16 @@ submitted**. The lines marked **Roch** need a decision or an account he holds.
 > travailler ensuite.
 >
 > **Les duels**
-> Défie un proche sur le même sujet. Chacun répond de son côté, en 48 h. La personne invitée peut
+> Défie un proche sur un même sujet. Chacun répond de son côté, sous 48 h. La personne invitée peut
 > répondre sans installer l'application.
 >
 > **Le face-à-face**
-> Débats contre Rétor : il défend une thèse, tu la contredis, il répond à ce que tu viens de dire.
+> Débats contre Rétor : il défend une thèse, tu la contredis, il répond à ce que tu viens de dire.
 > À la fin, tu reçois un débrief écrit.
 >
 > **Ta voix**
-> Chaque prise est analysée puis effacée. Seuls tes résultats sont conservés.
+> Chaque prise est analysée puis effacée, celle d'un duel à la fin du duel. Seuls tes résultats
+> sont conservés.
 >
 > **Ta série et tes points**
 > Parle chaque jour pour faire grandir ta série, et échange tes points contre les contenus de
@@ -65,8 +66,8 @@ submitted**. The lines marked **Roch** need a decision or an account he holds.
 > longs. Abonnement au mois ou à l'année, 7 jours offerts, renouvellement automatique, résiliable
 > à tout moment dans les réglages de ton compte Apple.
 >
-> Conditions d'utilisation : https://app.liebeneloquence.com/conditions
-> Confidentialité : https://app.liebeneloquence.com/confidentialite
+> Conditions d'utilisation : https://app.liebeneloquence.com/conditions
+> Confidentialité : https://app.liebeneloquence.com/confidentialite
 
 **Keywords, 100 characters** (no spaces after commas, Apple counts them)
 
@@ -74,7 +75,7 @@ submitted**. The lines marked **Roch** need a decision or an account he holds.
 
 **What's new, first version**
 
-> La première version de LEQ : La Ville, les duels, le face-à-face et un retour après chaque prise.
+> La première version de LEQ : La Ville, les duels, le face-à-face et un retour après chaque prise.
 
 ## 3. App Store privacy labels
 
