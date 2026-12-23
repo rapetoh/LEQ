@@ -177,7 +177,7 @@ describe('the duel from a house', () => {
   it("says what the person's own house lacks before « Défier » can be tapped", async () => {
     mockManque = 'partie'
     const { ecran } = await rendre()
-    expect(ecran.getByText('Termine ta première scène pour pouvoir défier.')).toBeTruthy()
+    expect(ecran.getByText('Termine ta première scène pour défier.')).toBeTruthy()
     await act(async () => fireEvent.press(ecran.getByText('Défier')))
     expect(mockPousser).not.toHaveBeenCalled()
   })
@@ -187,7 +187,9 @@ describe('the duel from a house', () => {
     const { ecran } = await rendre()
     await act(async () =>
       fireEvent.press(
-        ecran.getByText('Ta maison est cachée. Rends-la visible dans les Réglages pour défier.'),
+        ecran.getByText(
+          'Active «\u202fApparaître dans la ville\u202f» dans les Réglages pour défier.',
+        ),
       ),
     )
     expect(mockPousser).toHaveBeenCalledWith('/reglages')
@@ -198,7 +200,7 @@ describe('the duel from a house', () => {
     mockManque = 'partie'
     const { ecran } = await rendre()
     expect(ecran.getByText('Avec un compte')).toBeTruthy()
-    expect(ecran.queryByText('Termine ta première scène pour pouvoir défier.')).toBeNull()
+    expect(ecran.queryByText('Termine ta première scène pour défier.')).toBeNull()
   })
 
   it('goes to the duel already open instead of offering a second one', async () => {

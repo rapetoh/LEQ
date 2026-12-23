@@ -3000,9 +3000,12 @@ du nouveau duel (sans le créer : la personne en face est réelle). Ce qui a cha
   quartier (aucune scène terminée, ou la maison cachée dans les Réglages) écrivait son sujet,
   touchait « Créer le duel », et lisait seulement là `hors_du_quartier`. La fiche lit maintenant
   `ma_maison()` (migration `20261223140000_ma_maison`, poussée ; `quartier.sql` 148 sur 148 sur
-  le projet hébergé) : le bouton reste éteint et la ligne dessous dit ce qui manque ; « Ta maison
-  est cachée… » ouvre les Réglages. Vérifié : maison cachée, la ligne, les Réglages, la maison
-  rendue visible, « Défier » rallumé au retour dans la ville.
+  le projet hébergé) : le bouton reste éteint et la ligne dessous dit ce qui manque ; « Active
+  « Apparaître dans la ville » dans les Réglages pour défier. » ouvre les Réglages. Vérifié :
+  maison cachée, la ligne, les Réglages, la maison rendue visible, « Défier » rallumé au retour
+  dans la ville. Relu le 2026-12-23 : « Ta maison est cachée. » redisait la phrase suivante, qui
+  nomme maintenant l'interrupteur tel qu'il est écrit dans les Réglages ; « pour pouvoir
+  défier » devient « pour défier ».
 - **Le profil d'une autre personne.** Après une déconnexion, l'invité suivant lisait sur l'écran
   du compte « TON PROFIL 109 mots/min », le profil de la personne partie : le téléphone gardait
   son premier profil, ses réponses et son prénom. La déconnexion les efface (les réglages du
