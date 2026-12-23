@@ -49,6 +49,15 @@ function refusDefinitif(erreur: unknown): boolean {
   return statut === 400 || statut === 403 || statut === 404 || statut === 413 || statut === 422
 }
 
+/**
+ * The person is no longer signed in on this phone (`poster` in donnees.ts answers 401 only once
+ * the session could not be renewed): nothing said from now on can be judged, so the step stops
+ * instead of waiting for a network that is fine (2026-12-23).
+ */
+function sessionFinie(erreur: unknown): boolean {
+  return (erreur as { statut?: unknown } | null)?.statut === 401
+}
+
 export interface PhraseEntendue {
   t: number
   texte: string
@@ -115,6 +124,7 @@ export class Seance {
   private readonly encours = new Set<Promise<void>>()
   private motsRecus = false
   private finie = false
+  private surSessionFinie: (() => void) | null = null
 
   constructor(private readonly options: OptionsSeance = {}) {
     this.guet = options.guetter?.length ? new CompteurExpressions(options.guetter) : null
@@ -143,6 +153,17 @@ export class Seance {
       surInterruption,
       ...(surSansMots ? { surErreurMots: () => surSansMots() } : {}),
     })
+  }
+
+  /** Told once when the judge says the person is no longer signed in. */
+  quandSessionFinie(f: () => void): void {
+    this.surSessionFinie = f
+  }
+
+  private sessionPerdue(): void {
+    const f = this.surSessionFinie
+    this.surSessionFinie = null
+    f?.()
   }
 
   /** The step starts now: its clock, its silences, its audience. */
@@ -268,7 +289,9 @@ export class Seance {
         this.jugees.push(j)
         this.options.surJugee?.(j, phrase)
       })
-      .catch(() => undefined)
+      .catch((erreur: unknown) => {
+        if (sessionFinie(erreur)) this.sessionPerdue()
+      })
       .finally(() => {
         this.lectureEnCours = false
       })
@@ -282,7 +305,10 @@ export class Seance {
   private couperPhrase(): void {
     const nouveaux = this.motsEnCours()
     if (nouveaux.length === 0) return
-    this.coupeA = nouveaux[nouveaux.length - 1]!.fin
+    // Past every word just cut, whatever order the recogniser listed them in: a word given to a
+    // phrase is never given to the next one (a revised word listed last with an earlier time cut
+    // the same phrase again on every tick, 2026-12-23).
+    this.coupeA = Math.max(...nouveaux.map((m) => Math.max(m.debut, m.fin)))
     this.motsLus = 0
     const texte = nouveaux
       .map((m) => m.brut)
@@ -315,7 +341,8 @@ export class Seance {
       })
       .catch((erreur: unknown) => {
         console.warn('ville: phrase non jugée', phrase.texte.length, messageDe(erreur))
-        if (refusDefinitif(erreur)) this.jugees.push({ t: phrase.t, cites: [] })
+        if (sessionFinie(erreur)) this.sessionPerdue()
+        else if (refusDefinitif(erreur)) this.jugees.push({ t: phrase.t, cites: [] })
         else this.enAttente.push(phrase)
       })
     this.encours.add(travail)
@@ -329,7 +356,18 @@ export class Seance {
    * are waited for (a few seconds at most), and those that failed are tried once more. Those that
    * still fail stay in line: `rejuger` tries them again when the network is back.
    */
-  async fermer({ garderSession = false }: { garderSession?: boolean } = {}): Promise<BilanSeance> {
+  fermer(options: { garderSession?: boolean } = {}): Promise<BilanSeance> {
+    // Once: the clock running out and « J'ai fini » can land together, and a second close
+    // counted the last silence twice (« 0:00 · silence de 5,4 s » on two lines, 2026-12-23).
+    this.fermeture ??= this.fermerUneFois(options)
+    return this.fermeture
+  }
+
+  private fermeture: Promise<BilanSeance> | null = null
+
+  private async fermerUneFois({
+    garderSession = false,
+  }: { garderSession?: boolean } = {}): Promise<BilanSeance> {
     this.dureeFinale = this.temps()
     this.couperPhrase()
     this.finie = true
@@ -349,7 +387,12 @@ export class Seance {
     const juger = this.options.juger
     if (juger && this.enAttente.length > 0) {
       const restantes: PhraseEntendue[] = []
+      let horsSession = false
       for (const phrase of this.enAttente.splice(0)) {
+        if (horsSession) {
+          restantes.push(phrase)
+          continue
+        }
         try {
           const contexte = this.phrases
             .filter((p) => p.t < phrase.t)
@@ -360,7 +403,11 @@ export class Seance {
           this.jugees.push(j)
           this.options.surJugee?.(j, phrase)
         } catch (erreur) {
-          if (refusDefinitif(erreur)) this.jugees.push({ t: phrase.t, cites: [] })
+          if (sessionFinie(erreur)) {
+            horsSession = true
+            this.sessionPerdue()
+            restantes.push(phrase)
+          } else if (refusDefinitif(erreur)) this.jugees.push({ t: phrase.t, cites: [] })
           else restantes.push(phrase)
         }
       }

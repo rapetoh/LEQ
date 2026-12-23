@@ -91,6 +91,14 @@ describe('the result of a play', () => {
     ])
   })
 
+  it('says a silence once, even when it was recorded twice (2026-12-23)', () => {
+    const blanc = { t: 1, genre: 'blanc' as const, detail: '4.0', effet: -9 }
+    const lignes = lignesAffichees([], [blanc, { ...blanc, effet: -1 }], 2)
+    expect(lignes).toEqual([
+      { texte: t('ville.resultat.silence', { temps: '0:01', duree: '4' }), ok: false },
+    ])
+  })
+
   it('has no filler line when none was heard', () => {
     expect(ligneBequilles([{ t: 3, genre: 'blanc', detail: '5', effet: -1 }])).toBeNull()
   })

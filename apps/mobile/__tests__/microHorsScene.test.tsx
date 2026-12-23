@@ -45,6 +45,7 @@ jest.mock('@/services/ville/seance', () => ({
     constructor() {
       mockJournal.creees += 1
     }
+    quandSessionFinie() {}
     async ouvrir() {
       await mockOuvrir()
       mockJournal.ouvertes += 1

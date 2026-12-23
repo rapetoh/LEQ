@@ -567,7 +567,13 @@ function Scene({
           ) : null}
 
           {phase === 'echec' && echec ? (
-            <Echec echec={echec} bas={insets.bottom} onReprendre={reprendre} onQuitter={quitter} />
+            <Echec
+              echec={echec}
+              bas={insets.bottom}
+              onReprendre={reprendre}
+              onReconnecter={() => router.replace('/accueil/compte?mode=connexion')}
+              onQuitter={quitter}
+            />
           ) : null}
 
           {phase === 'resultat' ? (
@@ -687,11 +693,13 @@ function Echec({
   echec,
   bas,
   onReprendre,
+  onReconnecter,
   onQuitter,
 }: {
   echec: EchecEtape
   bas: number
   onReprendre: () => void
+  onReconnecter: () => void
   onQuitter: () => void
 }) {
   const reglages = echec === 'micro' || echec === 'mots'
@@ -704,13 +712,17 @@ function Echec({
             ? t('ville.scene.motsRefuses')
             : echec === 'interrompu'
               ? t('ville.scene.interrompu')
-              : t('ville.scene.rienEntendu')}
+              : echec === 'session'
+                ? t('ville.scene.deconnecte')
+                : t('ville.scene.rienEntendu')}
       </Texte>
       {reglages ? (
         <Bouton
           libelle={t('ville.scene.ouvrirReglages')}
           onPress={() => void Linking.openSettings()}
         />
+      ) : echec === 'session' ? (
+        <Bouton libelle={t('ville.scene.meReconnecter')} onPress={onReconnecter} relief />
       ) : (
         <Bouton
           libelle={echec === 'interrompu' ? t('ville.scene.reprendre') : t('ville.scene.rejouer')}

@@ -59,15 +59,22 @@ export function resumer(
   }
 }
 
-/** The two longest silences past what the difficulty allows. */
+/** The two longest silences past what the difficulty allows, each said once. */
 export function silencesLongs(
   moments: readonly Moment[],
   blancMaxS: number,
 ): { t: number; duree: number }[] {
+  const vus = new Set<string>()
   return moments
     .filter((m) => m.genre === 'blanc')
     .map((m) => ({ t: m.t, duree: Number(m.detail ?? 0) }))
     .filter((b) => b.duree > blancMaxS)
+    .filter((b) => {
+      const cle = `${b.t.toFixed(1)}:${b.duree.toFixed(1)}`
+      if (vus.has(cle)) return false
+      vus.add(cle)
+      return true
+    })
     .sort((a, b) => b.duree - a.duree)
     .slice(0, 2)
 }

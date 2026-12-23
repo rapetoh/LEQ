@@ -33,6 +33,7 @@ import { ICONES } from '@/components/ville/FicheLieu'
 import { useAnimationsReduites } from '@/hooks/useAnimationsReduites'
 import { t } from '@/i18n/fr'
 import { useActualisation } from '@/services/actualisation'
+import { useSession } from '@/services/supabase'
 import { useEstAnonyme } from '@/services/compte'
 import { jourDuSujet, useClassement, useMaPrise, useMesDuels, useSujet } from '@/services/arene'
 import { useConfiguration, useDrapeaux } from '@/services/configuration'
@@ -124,6 +125,7 @@ export default function Aujourdhui() {
         .join(' · ')
     : (annonces.data?.[0]?.titre ?? (lienReservation !== '' ? t('rebecca.individuelCourt') : null))
   const espaceBarre = useEspaceBarreOnglets()
+  const { sessionPerdue } = useSession()
   const profil = useProfil()
   const prenom = profil.data?.prenom?.trim()
   const derniere = useDerniereMesure()
@@ -221,6 +223,38 @@ export default function Aujourdhui() {
             ) : null}
           </View>
         </Animated.View>
+
+        {sessionPerdue ? (
+          <Animated.View {...entree(1)}>
+            <Appui
+              accessibilityRole="button"
+              accessibilityLabel={`${t('aujourdhui.deconnecte')}. ${t('aujourdhui.deconnecteDetail')}`}
+              onPress={() => router.push('/accueil/compte?mode=connexion')}
+              style={[styles.duel, { backgroundColor: theme.heroCarte }]}
+            >
+              <View style={styles.duelIcone}>
+                <Icone
+                  sf="person.crop.circle"
+                  material="account-circle"
+                  taille={20}
+                  couleur={couleurs.or}
+                />
+              </View>
+              <View style={styles.colonne}>
+                <Text style={styles.duelTitre}>{t('aujourdhui.deconnecte')}</Text>
+                <Text style={styles.duelDetail}>{t('aujourdhui.deconnecteDetail')}</Text>
+              </View>
+              <View style={styles.flecheRonde}>
+                <Icone
+                  sf="arrow.right"
+                  material="arrow-forward"
+                  taille={16}
+                  couleur={couleurs.bleuNuit}
+                />
+              </View>
+            </Appui>
+          </Animated.View>
+        ) : null}
 
         <Animated.View {...entree(1)} style={styles.zoneSemaine}>
           {serie.data ? (

@@ -3016,6 +3016,47 @@ du nouveau duel (sans le créer : la personne en face est réelle). Ce qui a cha
   en cache ce qui avait été lu pour l'invité : la ville a rouvert l'éditeur de personnage d'un
   compte qui en avait un, sans son titre. Quand la personne change, tout est relu.
 
+## Une session perdue n'est plus « Pas de réseau » (2026-12-23)
+
+The tribunal scene froze at 0:00 on the Pro Max simulator, then said « Pas de réseau » with an
+endless « Réessayer ». Cause, proven: « Se déconnecter » on another phone used Supabase's default
+global sign-out, which revoked every session of the account. PostgREST kept accepting the access
+token until it expired, the server's `getUser` refused it at once (401 on every phrase, about ten
+a second while speaking), and the app read the 401 as a network failure. What ships, walked on
+the simulator against production with « Camille » (revoked from a second sign-in, then reconnected):
+
+- « Se déconnecter » signs out this phone only (`scope: 'local'`); deleting the account stays global.
+- A 401 from the server renews the session once. A renewal the account refuses signs this phone
+  out locally; a renewal that could not be asked (no network) keeps the session and waits.
+- A phone left without a session opens a guest session, as on the first launch.
+- When the phone held an account and lost it without the person signing out, Aujourd'hui says
+  « Tu as été déconnecté·e · Reconnecte-toi pour retrouver ta série et tes points. » and opens
+  « Retrouve ton profil. ». The card goes when an account signs in again. A scene that loses its
+  session stops at once with « Tu as été déconnecté·e. Cette partie ne compte pas : reconnecte-toi
+  pour la rejouer. » and « Me reconnecter » (the stack usually resets to Aujourd'hui first, where
+  the card says it).
+- A word is cut into a phrase once, whatever order the recogniser lists the words in.
+
+Found on the way, fixed, each with a test that fails on the old code:
+
+- **The app aborted** when the recogniser failed the instant a scene began: the step gave the
+  audio session back while the recorder was still opening, and iOS killed the app (AURemoteIO RPC
+  timeout, two crash reports on 2026-12-23). A stop now waits for the recorder to open. Same race
+  on a phone if the person closes the scene at that instant.
+- **A silence listed twice** on the result (« 0:01 · silence de 4 s » on two lines): the plea's
+  verdict already records each long silence with its cost, and the step added the session's
+  silences again. Also, the clock and « J'ai fini » landing together closed the step twice; it
+  closes once.
+- **A cited piece that is neither decisive nor harmful** drew a small dot whose text started
+  further left than the other lines; every mark now sits in one 18 pt column.
+
+Simulator note: on Xcode 27 the iOS simulators re-download the French on-device speech model at
+boot as a cryptex they cannot mount, so recognition fails with kLSRErrorDomain 300. Moving
+`MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/c5e101a2….asset`
+out of the device's data and rebooting gives server recognition for the next scenes. Release
+builds on a phone require on-device recognition and check that it is supported, so this is
+simulator only.
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites du jour sont levées sur le projet

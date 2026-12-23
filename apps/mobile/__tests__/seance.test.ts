@@ -5,10 +5,17 @@ import type { TexteReconnu } from '../modules/leq-ecoute'
 
 const voix = { parle: true, silenceS: 0, niveauDb: -30 }
 let surTexte: ((t: TexteReconnu) => void) | null = null
+let mockEvenement: ((e: { type: string; apresSilenceS?: number }) => void) | null = null
 
 jest.mock('@/services/microJeu', () => ({
   MicroJeu: class {
-    ecoute = { surEvenement: () => () => undefined, etat: () => voix }
+    ecoute = {
+      surEvenement: (f: typeof mockEvenement) => {
+        mockEvenement = f
+        return () => undefined
+      },
+      etat: () => voix,
+    }
     motsDisponibles = true
     async demarrer(o: { surTexte: (t: TexteReconnu) => void }) {
       surTexte = o.surTexte
@@ -153,5 +160,86 @@ describe('Seance', () => {
     // The refused phrase counts as judged with nothing in it; the one the network lost waits.
     expect(bilan.nonJugees).toBe(1)
     expect(bilan.jugees).toHaveLength(1)
+  })
+
+  it('cuts a word once, whatever order the recogniser lists the words in (2026-12-23)', async () => {
+    const textes: string[] = []
+    const seance = new Seance({
+      juger: async (_c, p) => {
+        textes.push(p.texte)
+        return []
+      },
+    })
+    await seance.ouvrir(() => undefined)
+    seance.demarrer()
+    // A revised word listed last with an earlier time than the word before it.
+    surTexte!({
+      texte: 'aucune signature photo',
+      definitif: false,
+      mots: [
+        { mot: 'aucune', debut: 1, fin: 1.3 },
+        { mot: 'signature', debut: 1.4, fin: 2 },
+        { mot: 'photo', debut: 0.5, fin: 0.9 },
+      ],
+    })
+    voix.parle = false
+    voix.silenceS = 0.8
+    for (let i = 0; i < 20; i += 1) {
+      seance.avancer(0.1)
+      await jest.advanceTimersByTimeAsync(100)
+    }
+    expect(seance.phrasesDites()).toHaveLength(1)
+    expect(textes.filter((t) => t === 'aucune signature photo')).toHaveLength(1)
+  })
+
+  it('stops at once when the person is no longer signed in, and keeps the phrase', async () => {
+    const finie = Object.assign(new Error('session'), { statut: 401 })
+    const appels: string[] = []
+    const seance = new Seance({
+      juger: async (_c, p) => {
+        appels.push(p.texte)
+        return Promise.reject(finie)
+      },
+    })
+    const surFin = jest.fn()
+    seance.quandSessionFinie(surFin)
+    await seance.ouvrir(() => undefined)
+    seance.demarrer()
+    surTexte!({ ...provisoire(6), definitif: true })
+    await jest.advanceTimersByTimeAsync(10)
+    expect(surFin).toHaveBeenCalledTimes(1)
+
+    // Two more phrases fail the same way: told once, and the end tries the queue only once more.
+    for (const debut of [5, 8]) {
+      surTexte!({
+        texte: 'et puis',
+        definitif: true,
+        mots: [
+          { mot: 'et', debut, fin: debut + 0.2 },
+          { mot: 'puis', debut: debut + 0.3, fin: debut + 0.5 },
+        ],
+      })
+      await jest.advanceTimersByTimeAsync(10)
+    }
+    const fermeture = seance.fermer()
+    await jest.advanceTimersByTimeAsync(7000)
+    await fermeture
+    expect(surFin).toHaveBeenCalledTimes(1)
+    expect(appels).toHaveLength(3)
+  })
+
+  it("closes once when the clock and « J'ai fini » land together (2026-12-23)", async () => {
+    const seance = new Seance({ juger: async () => [] })
+    await seance.ouvrir(() => undefined)
+    seance.demarrer()
+    mockEvenement!({ type: 'parole', apresSilenceS: 0 })
+    await jest.advanceTimersByTimeAsync(500)
+    mockEvenement!({ type: 'silence' })
+    voix.parle = false
+    await jest.advanceTimersByTimeAsync(5400)
+
+    const [a, b] = await Promise.all([seance.fermer(), seance.fermer()])
+    expect(a.blancs).toHaveLength(1)
+    expect(b).toBe(a)
   })
 })

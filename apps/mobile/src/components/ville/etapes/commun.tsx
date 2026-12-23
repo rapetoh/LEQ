@@ -86,7 +86,7 @@ export interface ParoleEtape {
   raison?: string
 }
 
-export type EchecEtape = 'micro' | 'mots' | 'interrompu' | 'rien'
+export type EchecEtape = 'micro' | 'mots' | 'interrompu' | 'rien' | 'session'
 
 export interface ContexteScene {
   scenarioId: string
@@ -317,24 +317,27 @@ export function LigneResultat({ ligne }: { ligne: LigneBilan }) {
   return (
     <View style={styles.ligneResultat}>
       <View style={styles.ligne}>
-        <Icone
-          sf={
-            ok === true
-              ? 'checkmark.circle.fill'
-              : ok === false
-                ? 'xmark.circle.fill'
-                : 'circle.fill'
-          }
-          material={ok === true ? 'check-circle' : ok === false ? 'cancel' : 'circle'}
-          taille={ok === null ? 8 : 18}
-          couleur={
-            ok === true
-              ? couleurs.vertSurNuit
-              : ok === false
-                ? couleurs.orangeSurNuit
-                : couleurs.encre2
-          }
-        />
+        {/* One column for every mark, so a plain fact's small dot keeps its text aligned. */}
+        <View style={styles.marqueLigne}>
+          <Icone
+            sf={
+              ok === true
+                ? 'checkmark.circle.fill'
+                : ok === false
+                  ? 'xmark.circle.fill'
+                  : 'circle.fill'
+            }
+            material={ok === true ? 'check-circle' : ok === false ? 'cancel' : 'circle'}
+            taille={ok === null ? 8 : 18}
+            couleur={
+              ok === true
+                ? couleurs.vertSurNuit
+                : ok === false
+                  ? couleurs.orangeSurNuit
+                  : couleurs.encre2
+            }
+          />
+        </View>
         <Text style={[styles.ligneTexte, ok === false && styles.ligneManquee]}>{ligne.texte}</Text>
       </View>
       {ligne.detail ? <Text style={styles.ligneDetail}>{ligne.detail}</Text> : null}
@@ -649,15 +652,19 @@ export function useSeanceEtape() {
         if (seance.current === s) seance.current = null
         return null
       }
+      let fini = false
+      const arreterSur = (e: EchecEtape) => {
+        if (fini) return
+        fini = true
+        arreterBoucle()
+        // The step's own ending, if one is under way, finds no session and gives no result.
+        if (seance.current === s) seance.current = null
+        void s.abandonner()
+        if (minuteries.vivant()) surEchec(e)
+      }
+      // Signed out while speaking: nothing more can be judged, the step stops at once.
+      s.quandSessionFinie(() => arreterSur('session'))
       try {
-        let fini = false
-        const arreterSur = (e: EchecEtape) => {
-          if (fini) return
-          fini = true
-          arreterBoucle()
-          void s.abandonner()
-          if (minuteries.vivant()) surEchec(e)
-        }
         await s.ouvrir(
           () => arreterSur('interrompu'),
           motsRequis ? () => arreterSur('mots') : undefined,
@@ -722,7 +729,7 @@ export function useSeanceEtape() {
     const s = seance.current
     if (!s) return null
     const bilan = await s.fermer({ garderSession: true })
-    return minuteries.vivant() ? bilan : null
+    return minuteries.vivant() && seance.current === s ? bilan : null
   }, [arreterBoucle, minuteries])
 
   /** Judges again the phrases the network missed; nothing once the screen is gone. */
@@ -730,7 +737,7 @@ export function useSeanceEtape() {
     const s = seance.current
     if (!s) return null
     const bilan = await s.rejuger()
-    return minuteries.vivant() ? bilan : null
+    return minuteries.vivant() && seance.current === s ? bilan : null
   }, [minuteries])
 
   /** Gives the session back once the step's last sound has played. */
@@ -776,6 +783,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   ligneManquee: { color: couleurs.encre3 },
+  marqueLigne: { width: 18, alignItems: 'center' },
   ligneResultat: { gap: 2 },
   ligneDetail: { ...typographie.petit, color: couleurs.encre2, paddingLeft: 28 },
   bulle: {

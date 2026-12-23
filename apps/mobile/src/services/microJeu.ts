@@ -48,6 +48,8 @@ export class MicroJeu {
   private sourdJusqua = 0
   /** Releases the guard (services/gardeMicro.ts) once the microphone stops. */
   private lacher: (() => void) | null = null
+  /** The native recorder opening: a stop waits for it rather than pulling the audio from under it. */
+  private ouverture: Promise<unknown> | null = null
 
   async demarrer(options: OptionsMicroJeu = {}): Promise<void> {
     let jeton: JetonMicro
@@ -104,14 +106,21 @@ export class MicroJeu {
       },
     )
     recorder.onError((erreur) => console.warn('jeu: erreur micro', erreur.message))
-    const demarrage = await recorder.start()
+    const ouverture = recorder.start()
+    this.ouverture = ouverture.catch(() => undefined)
+    let demarrage: Awaited<typeof ouverture>
+    try {
+      demarrage = await ouverture
+    } finally {
+      this.ouverture = null
+    }
     this.recorder = recorder
     if (demarrage.status === 'error') {
-      await this.arreter()
+      await this.liberer()
       throw new ErreurMicroJeu(demarrage.message)
     }
     if (this.abandonne) {
-      await this.arreter()
+      await this.liberer()
       return
     }
     // The screen may have gone while the native layer was starting: the guard refuses, and the
@@ -124,7 +133,7 @@ export class MicroJeu {
         },
       })
     } catch (erreur) {
-      await this.arreter()
+      await this.liberer()
       throw new ErreurMicroJeu(messageDe(erreur))
     }
     AudioManager.observeAudioInterruptions(true)
@@ -142,40 +151,56 @@ export class MicroJeu {
    * Stops listening. With `garderSession`, the session stays claimed so the end of the game can
    * still play its jingle; `rendreSession` gives it back afterwards.
    */
-  async arreter({ garderSession = false }: { garderSession?: boolean } = {}): Promise<void> {
+  async arreter(options: { garderSession?: boolean } = {}): Promise<void> {
+    this.abandonne = true
+    // A stop that lands while the recorder is opening (the recogniser failing at once, the person
+    // leaving at that instant) waits for it: the audio session given back under a recorder still
+    // opening made iOS abort the app (AURemoteIO, 2026-12-23). Once open, demarrer sees the stop.
+    if (this.ouverture) await this.ouverture
+    await this.liberer(options)
+  }
+
+  /** Each piece is taken before the first await, so two stops never close the same thing twice. */
+  private async liberer({
+    garderSession = false,
+  }: { garderSession?: boolean } = {}): Promise<void> {
     this.abandonne = true
     this.lacher?.()
     this.lacher = null
     this.interruption?.remove()
     this.interruption = undefined
+    const recorder = this.recorder
+    this.recorder = null
+    const mots = this.motsDisponibles
+    this.motsDisponibles = false
+    const abonnements = this.abonnements
+    this.abonnements = []
     try {
-      this.recorder?.clearOnAudioReady()
-      this.recorder?.clearOnError()
-      await this.recorder?.stop()
+      recorder?.clearOnAudioReady()
+      recorder?.clearOnError()
+      await recorder?.stop()
     } catch (erreur) {
       console.warn('jeu: arrêt du micro', messageDe(erreur))
     }
-    this.recorder = null
-    if (this.motsDisponibles) {
+    if (mots) {
       try {
         await LeqEcoute?.arreter()
       } catch (erreur) {
         console.warn('jeu: arrêt de la reconnaissance', messageDe(erreur))
       }
     }
-    this.motsDisponibles = false
-    for (const a of this.abonnements) a.remove()
-    this.abonnements = []
+    for (const a of abonnements) a.remove()
     if (!garderSession) await this.rendreSession()
   }
 
   async rendreSession(): Promise<void> {
+    const reclamation = this.reclamation
+    this.reclamation = null
     try {
-      await rendreSessionAudio(this.reclamation)
+      await rendreSessionAudio(reclamation)
     } catch {
       // Best effort, as for the debate: nothing useful is left to do if it refuses.
     }
-    this.reclamation = null
   }
 }
 

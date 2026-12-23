@@ -6,7 +6,7 @@ import type { QueryClient } from '@tanstack/react-query'
 
 import { file } from './prises'
 import { CLES } from './stockage'
-import { supabase, useSession } from './supabase'
+import { oublierCompteSurTelephone, supabase, useSession } from './supabase'
 
 /**
  * What the phone keeps for the person signed in: the first minute done, its profile, answers and
@@ -23,16 +23,19 @@ const CLES_PERSONNELLES = [
 ]
 
 /**
- * Signs out; the caller then re-bootstraps the session, which opens an anonymous one. The takes
- * still waiting are sent first, under this account; what cannot leave now (no network) is
- * dropped, never sent later under whoever uses the phone next.
+ * Signs this phone out; the caller then re-bootstraps the session, which opens an anonymous one.
+ * The person's other phones stay signed in: a global sign-out ended their sessions too, and a
+ * scene under way there lost its judge (2026-12-23). The takes still waiting are sent first,
+ * under this account; what cannot leave now (no network) is dropped, never sent later under
+ * whoever uses the phone next.
  */
 export async function seDeconnecter(clientRequetes: QueryClient): Promise<void> {
   await file.envoyerEnAttente().catch(() => undefined)
   for (const entree of file.lire()) {
     if (entree.chemin) await file.annuler(entree.id).catch(() => undefined)
   }
-  await supabase.auth.signOut()
+  await oublierCompteSurTelephone()
+  await supabase.auth.signOut({ scope: 'local' })
   await AsyncStorage.multiRemove(CLES_PERSONNELLES).catch(() => undefined)
   clientRequetes.clear()
 }
@@ -48,6 +51,7 @@ export async function supprimerCompteEtToutOublier(clientRequetes: QueryClient):
   for (const entree of file.lire()) {
     if (entree.chemin) await file.annuler(entree.id).catch(() => undefined)
   }
+  await oublierCompteSurTelephone()
   await supabase.auth.signOut()
   await AsyncStorage.clear()
   clientRequetes.clear()

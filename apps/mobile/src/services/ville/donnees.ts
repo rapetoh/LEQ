@@ -14,6 +14,7 @@ import {
   type RetourPartie,
   type Scenario,
 } from '@leq/domaine'
+import { isAuthRetryableFetchError } from '@supabase/supabase-js'
 import { useQuery, type QueryClient, type UseQueryResult } from '@tanstack/react-query'
 import { z } from 'zod'
 
@@ -369,10 +370,13 @@ export class ErreurServeurVille extends Error {
   }
 }
 
-async function poster<T>(chemin: string, corps: unknown, delaiMs = 15_000): Promise<T> {
-  const { data } = await supabase.auth.getSession()
-  const jeton = data.session?.access_token
-  if (!jeton) throw new ErreurServeurVille(401, 'session')
+/** One request to the server; its status and its JSON body, read even when refused. */
+async function envoyer<T>(
+  chemin: string,
+  corps: unknown,
+  jeton: string,
+  delaiMs: number,
+): Promise<{ statut: number; ok: boolean; lu: { ok?: boolean; erreur?: string } & T }> {
   const controleur = new AbortController()
   const minuteur = setTimeout(() => controleur.abort(), delaiMs)
   try {
@@ -383,12 +387,48 @@ async function poster<T>(chemin: string, corps: unknown, delaiMs = 15_000): Prom
       signal: controleur.signal,
     })
     const lu = (await r.json().catch(() => ({}))) as { ok?: boolean; erreur?: string } & T
-    if (!r.ok || lu.ok === false)
-      throw new ErreurServeurVille(r.status, lu.erreur ?? `HTTP ${r.status}`)
-    return lu
+    return { statut: r.status, ok: r.ok && lu.ok !== false, lu }
   } finally {
     clearTimeout(minuteur)
   }
+}
+
+/**
+ * A new access token after the server refused the current one; « finie » when the account
+ * refuses to renew it too (the person was signed out from elsewhere, 2026-12-23): the phone then
+ * signs out as well, and opens a guest session (FournisseurSession). Null when the renewal could
+ * not be asked (no network): the request is worth trying again later.
+ */
+async function renouvelerSession(): Promise<string | 'finie' | null> {
+  const { data, error } = await supabase.auth.refreshSession()
+  if (data.session) return data.session.access_token
+  if (error && !isAuthRetryableFetchError(error)) {
+    await supabase.auth.signOut({ scope: 'local' }).catch(() => undefined)
+    return 'finie'
+  }
+  return null
+}
+
+/**
+ * Posts to the server under the person's session. A 401 means the session is over: the server
+ * refused the token and the account refused to renew it. Any other refusal keeps its status.
+ */
+async function poster<T>(chemin: string, corps: unknown, delaiMs = 15_000): Promise<T> {
+  const { data } = await supabase.auth.getSession()
+  const jeton = data.session?.access_token
+  if (!jeton) throw new ErreurServeurVille(401, 'session')
+  let r = await envoyer<T>(chemin, corps, jeton, delaiMs)
+  if (r.statut === 401) {
+    const nouveau = await renouvelerSession()
+    if (nouveau === 'finie') throw new ErreurServeurVille(401, 'session')
+    if (nouveau === null) throw new ErreurServeurVille(503, 'session_non_renouvelee')
+    r = await envoyer<T>(chemin, corps, nouveau, delaiMs)
+    // A token the account just renewed and the server still refuses: the fault is on our side,
+    // and the request is tried again later like any network failure.
+    if (r.statut === 401) throw new ErreurServeurVille(503, 'session_refusee')
+  }
+  if (!r.ok) throw new ErreurServeurVille(r.statut, r.lu.erreur ?? `HTTP ${r.statut}`)
+  return r.lu
 }
 
 /** Which targets a finished phrase carries, read by the judge of phrases. */

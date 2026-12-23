@@ -654,6 +654,9 @@ export const fr = {
   aujourdhui: {
     salutation: 'Salut, {{prenom}}',
     salutationSansPrenom: 'Salut',
+    // The phone lost the account without the person signing out (2026-12-23).
+    deconnecte: 'Tu as été déconnecté·e',
+    deconnecteDetail: 'Reconnecte-toi pour retrouver ta série et tes points.',
     defiDuJour: 'Ton défi du jour · {{minutes}} min',
     defiDuJourCourt: 'Ton défi du jour',
     points: '+{{points}} pts',
@@ -1354,6 +1357,9 @@ export const fr = {
       reprendre: 'Reprendre',
       rienEntendu:
         'Aucune parole entendue. Vérifie que rien ne couvre le micro, puis rejoue. Cette partie ne compte pas.',
+      deconnecte:
+        'Tu as été déconnecté·e. Cette partie ne compte pas : reconnecte-toi pour la rejouer.',
+      meReconnecter: 'Me reconnecter',
       rejouer: 'Rejouer',
       horsLigne: "Pas de réseau. Ton résultat s'affichera dès qu'il revient.",
       reessayer: 'Réessayer',

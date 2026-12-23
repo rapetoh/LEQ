@@ -3,7 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage'
 import { seDeconnecter } from '@/services/compte'
 import { file } from '@/services/prises'
 import { CLES } from '@/services/stockage'
-import { supabase } from '@/services/supabase'
+import { oublierCompteSurTelephone, supabase } from '@/services/supabase'
 
 // Signing out leaves the phone to the next person: the first profile, the answers of the first
 // minute and the cached name go with the account, and a take that could not be sent is dropped
@@ -11,6 +11,7 @@ import { supabase } from '@/services/supabase'
 
 jest.mock('@/services/supabase', () => ({
   supabase: { auth: { signOut: jest.fn(async () => ({ error: null })) } },
+  oublierCompteSurTelephone: jest.fn(async () => undefined),
   useSession: jest.fn(),
 }))
 jest.mock('@/services/prises', () => ({
@@ -44,7 +45,12 @@ describe('se déconnecter', () => {
     expect(await AsyncStorage.getItem(CLES.cacheProfil)).toBeNull()
     expect(await AsyncStorage.getItem(CLES.accueilTermine)).toBeNull()
     expect(await AsyncStorage.getItem(CLES.modeNuit)).toBe('true')
-    expect(supabase.auth.signOut).toHaveBeenCalled()
+    // This phone only: the person's other phones keep their session.
+    expect(supabase.auth.signOut).toHaveBeenCalledWith({ scope: 'local' })
+    // Asked for: the guest that follows is not told it was signed out.
+    expect((oublierCompteSurTelephone as jest.Mock).mock.invocationCallOrder[0]).toBeLessThan(
+      (supabase.auth.signOut as jest.Mock).mock.invocationCallOrder[0]!,
+    )
     expect(client.clear).toHaveBeenCalled()
   })
 

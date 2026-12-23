@@ -34,6 +34,8 @@ jest.mock('@/services/sessionAudio', () => ({
 import { ouvrirPorteMicro, reinitialiserGardeMicro } from '@/services/gardeMicro'
 // eslint-disable-next-line import/first
 import { ErreurMicroJeu, MicroJeu } from '@/services/microJeu'
+// eslint-disable-next-line import/first
+import { rendreSessionAudio } from '@/services/sessionAudio'
 
 describe('MicroJeu', () => {
   beforeEach(() => {
@@ -72,5 +74,26 @@ describe('MicroJeu', () => {
     finir({ status: 'success' })
     await expect(demarrage).rejects.toBeInstanceOf(ErreurMicroJeu)
     expect(mockEnregistreur.arrets).toBe(1)
+  })
+
+  // 2026-12-23: the recogniser failed the instant a scene began, the step stopped, and the audio
+  // session was given back while the recorder was still opening; iOS aborted the app.
+  it('keeps the audio session until a recorder that is opening has opened, then stops it once', async () => {
+    ouvrirPorteMicro()
+    let finir: (v: { status: string }) => void = () => undefined
+    mockEnregistreur.demarrer = () => new Promise((r) => (finir = r))
+    const micro = new MicroJeu()
+    const demarrage = micro.demarrer()
+    await new Promise<void>((r) => setImmediate(r))
+    ;(rendreSessionAudio as jest.Mock).mockClear()
+
+    const arret = micro.arreter()
+    await new Promise<void>((r) => setImmediate(r))
+    expect(rendreSessionAudio).not.toHaveBeenCalled()
+
+    finir({ status: 'success' })
+    await Promise.all([demarrage, arret])
+    expect(mockEnregistreur.arrets).toBe(1)
+    expect((rendreSessionAudio as jest.Mock).mock.calls.filter(([r]) => r !== null)).toEqual([[1]])
   })
 })

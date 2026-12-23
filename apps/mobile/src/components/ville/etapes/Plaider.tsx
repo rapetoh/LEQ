@@ -33,7 +33,6 @@ import {
   Feuille,
   horloge,
   momentsBequilles,
-  momentsBlancs,
   mesuresDe,
   Objectif,
   Objectifs,
@@ -152,7 +151,9 @@ export function EtapePlaider({ etape, index, ctx, surFin, surEchec }: PropsEtape
         mecanique: 'plaider',
         gagnee: v.gagnee,
         parlee: true,
-        moments: [...moments, ...momentsBlancs(b, reglage.blancMaxS), ...momentsBequilles(b)],
+        // The verdict's moments already hold each long silence, with what it cost the balance:
+        // adding the session's silences again listed them twice (2026-12-23).
+        moments: [...moments, ...momentsBequilles(b)],
         lignes,
         conseil: v.gagnee ? null : etape.conseil,
         decision: { par: etape.juge, texte },

@@ -14,6 +14,9 @@ export const CLES = {
   progresEnDirect: 'progres_en_direct',
   // The first name and the picture of the account signed in, so Moi draws them at once.
   cacheProfil: 'cache_profil',
+  // Set while an account is signed in on this phone, cleared by the sign-out the person asks
+  // for: a guest session with this still set means the phone lost the account on its own.
+  compteSurTelephone: 'compte_sur_telephone',
 } as const
 
 export type CleStockage = (typeof CLES)[keyof typeof CLES]
