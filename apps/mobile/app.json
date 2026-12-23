@@ -2,7 +2,7 @@
   "expo": {
     "name": "LEQ",
     "slug": "leq",
-    "version": "0.1.0",
+    "version": "1.0",
     "scheme": "leq",
     "orientation": "portrait",
     "icon": "./assets/marque/icone.png",
@@ -18,7 +18,7 @@
         "NSSpeechRecognitionUsageDescription": "Pour reconnaître tes mots pendant les jeux."
       },
       "usesAppleSignIn": true,
-      "buildNumber": "72"
+      "buildNumber": "73"
     },
     "android": {
       "package": "com.leqapp.mobile",

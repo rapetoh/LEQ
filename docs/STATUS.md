@@ -3059,6 +3059,13 @@ out of the device's data and rebooting gives server recognition for the next sce
 builds on a phone require on-device recognition and check that it is supported, so this is
 simulator only.
 
+- **Build 72**, archived from `/Users/roch/Desktop/LEQ-build72` at 902bbc4 (with af4e7a9) and
+  uploaded on 2026-12-23 by `xcodebuild -exportArchive` (« Uploaded LEQ », `CFBundleVersion` 72):
+  everything above. Still version 0.1.0, like every TestFlight build so far.
+- **Version 1.0 from build 73.** App Store Connect only attaches to a store version the builds
+  whose `CFBundleShortVersionString` matches it, and the store version is 1.0, so `app.json` says
+  `"version": "1.0"` (the exact string, not 1.0.0). Nothing in the app reads its version.
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites du jour sont levées sur le projet
