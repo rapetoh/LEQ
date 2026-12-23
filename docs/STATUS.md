@@ -3083,6 +3083,12 @@ code, then won on the simulator in Difficile (« Objection repoussée », no sil
 
 ## Next
 
+**Avant le 6 janvier 2027 (lu le 2026-12-23, ADR-014).** OpenAI arrête `gpt-4o-mini-tts` le 6 janvier
+(toutes les voix de LEQ), `gpt-4.1` et `gpt-4.1-mini` le 14 janvier (le juge des phrases, les
+personnages, Rétor, les retours, les dictées), `whisper-1` et `gpt-4o-mini-transcribe` le
+26 février. Le passage à `gpt-6-luna` ne coûte rien de plus ; la voix attend le oui de Roch et
+l'oreille de Rebecca.
+
 **À remettre avant la boutique (2026-09-19).** Les limites du jour sont levées sur le projet
 hébergé pour que Roch puisse essayer l'application sans être arrêté au bout de quelques minutes :
 `formules.etapes_par_jour` et `scenes_parlees_par_jour` = 0, `essais_max_etape_par_jour` et
