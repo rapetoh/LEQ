@@ -106,6 +106,62 @@ describe('Seance', () => {
     expect(textes.map((t) => t.split(' ').length)).toEqual([4, 8, 12])
   })
 
+  it('dates a phrase when it arrives, when the recogniser gave its words no time (2026-12-23)', async () => {
+    const jugees: { t: number; cites: string[] }[] = []
+    const seance = new Seance({
+      juger: async (_c, p) => (p.texte.includes('facture') ? ['facture'] : []),
+      surJugee: (j) => jugees.push(j),
+    })
+    await seance.ouvrir(() => undefined)
+    seance.demarrer()
+    await jest.advanceTimersByTimeAsync(10_000)
+    // Apple's older recogniser leaves the times of its provisional words at zero.
+    const mots = PHRASE.map((mot) => ({ mot, debut: 0, fin: 0 }))
+    surTexte!({ texte: PHRASE.join(' '), definitif: false, mots })
+    await jest.advanceTimersByTimeAsync(0)
+    voix.parle = false
+    voix.silenceS = 0.8
+    seance.avancer(0.1)
+    await jest.advanceTimersByTimeAsync(0)
+
+    expect(jugees.length).toBeGreaterThan(0)
+    for (const j of jugees) expect(j.t).toBeGreaterThanOrEqual(10)
+  })
+
+  it('dates a phrase when it arrives, when its time is far behind it (2026-12-23)', async () => {
+    const jugees: { t: number }[] = []
+    const seance = new Seance({
+      juger: async () => ['facture'],
+      surJugee: (j) => jugees.push(j),
+    })
+    await seance.ouvrir(() => undefined)
+    seance.demarrer()
+    await jest.advanceTimersByTimeAsync(45_000)
+    // A provisional result arriving at 45 s with its words dated around 17 s.
+    const mots = PHRASE.map((mot, i) => ({ mot, debut: 17 + i * 0.2, fin: 17.15 + i * 0.2 }))
+    surTexte!({ texte: PHRASE.join(' '), definitif: false, mots })
+    await jest.advanceTimersByTimeAsync(0)
+
+    expect(jugees.length).toBeGreaterThan(0)
+    for (const j of jugees) expect(j.t).toBeCloseTo(45, 0)
+  })
+
+  it('keeps the recognised time when it is just behind the text, as it should be', async () => {
+    const jugees: { t: number }[] = []
+    const seance = new Seance({
+      juger: async () => ['facture'],
+      surJugee: (j) => jugees.push(j),
+    })
+    await seance.ouvrir(() => undefined)
+    seance.demarrer()
+    await jest.advanceTimersByTimeAsync(20_000)
+    const mots = PHRASE.map((mot, i) => ({ mot, debut: 17 + i * 0.2, fin: 17.15 + i * 0.2 }))
+    surTexte!({ texte: PHRASE.join(' '), definitif: false, mots })
+    await jest.advanceTimersByTimeAsync(0)
+
+    expect(jugees[0]!.t).toBeCloseTo(17.15 + (PHRASE.length - 1) * 0.2, 1)
+  })
+
   it('cuts a breathless answer into phrases the judge accepts (2026-11-27)', async () => {
     const longueurs: number[] = []
     const seance = new Seance({

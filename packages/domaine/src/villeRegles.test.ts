@@ -4,6 +4,8 @@ import { EtapePlaiderSchema, ScenarioSchema, type EtapeDe } from './ville.js'
 import {
   avancerFoule,
   decouperPauses,
+  objectionAuBilan,
+  plaidoirieFinissable,
   secondesReflexe,
   verdictCouper,
   verdictPauses,
@@ -120,6 +122,40 @@ describe('plaider', () => {
       t: 90,
     })
     expect(long.etat.moments[0]?.genre).toBe('blanc')
+  })
+
+  it('ne se termine qu’une fois l’objection levée', () => {
+    const entree = (
+      objectionLevee: number | null,
+      phrases: { t: number; cites: string[] }[],
+      t: number,
+    ) => verdictPlaider(coq, 1, { phrases, blancs: [], objectionLevee, t }).etat
+    const avant = entree(null, [{ t: 8, cites: ['depuis_2015', 'arrivee_2023'] }], 25)
+    expect(avant.objection).toBe('a_venir')
+    expect(plaidoirieFinissable(avant, 25)).toBe(false)
+    // Once raised, the plea may end at once: the answer just said is read before the verdict.
+    expect(plaidoirieFinissable(entree(40, [], 45), 45)).toBe(true)
+    expect(plaidoirieFinissable(entree(40, [{ t: 48, cites: ['depuis_2015'] }], 49), 49)).toBe(true)
+  })
+
+  it('perd une plaidoirie finie avec l’objection encore debout, et la dit sans réponse', () => {
+    const v = verdictPlaider(coq, 1, {
+      phrases: [{ t: 8, cites: ['depuis_2015', 'arrivee_2023'] }],
+      blancs: [],
+      objectionLevee: 40,
+      t: 45,
+    })
+    expect(v.etat.objection).toBe('en_cours')
+    expect(v.gagnee).toBe(false)
+    expect(objectionAuBilan(v.etat.objection)).toBe('sans_reponse')
+    expect(objectionAuBilan('repondue')).toBe('repondue')
+    expect(objectionAuBilan('a_venir')).toBeNull()
+    expect(objectionAuBilan('aucune')).toBeNull()
+  })
+
+  it('se termine après vingt secondes quand rien ne vient l’objecter', () => {
+    expect(plaidoirieFinissable({ objection: 'aucune' }, 20)).toBe(false)
+    expect(plaidoirieFinissable({ objection: 'aucune' }, 21)).toBe(true)
   })
 })
 

@@ -166,19 +166,30 @@ export function horloge(s: number): string {
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`
 }
 
-/** Silences heard while a character speaks are the character's, not the person's. */
+/**
+ * Silences heard while a character speaks are the character's, not the person's. A silence that
+ * began before a line and ran through it is cut in two: the pause before the line and the time
+ * the person took to answer it, each kept only if it lasted (2026-12-23: a pause of a second
+ * before the objection counted the whole objection as the person's silence).
+ */
 export function sansLesRepliques(
   blancs: readonly Blanc[],
   plages: readonly [number, number][],
 ): Blanc[] {
+  const triees = [...plages].sort((x, y) => x[0] - y[0])
   const sortie: Blanc[] = []
+  const garder = (debut: number, fin: number) => {
+    if (fin - debut >= 0.8) sortie.push({ t: debut, duree: fin - debut })
+  }
   for (const b of blancs) {
     let debut = b.t
     const fin = b.t + b.duree
-    for (const [a, z] of plages) {
-      if (debut >= a && debut < z) debut = z
+    for (const [a, z] of triees) {
+      if (z <= debut || a >= fin) continue
+      garder(debut, a)
+      debut = Math.max(debut, z)
     }
-    if (fin - debut >= 0.8) sortie.push({ t: debut, duree: fin - debut })
+    garder(debut, fin)
   }
   return sortie
 }

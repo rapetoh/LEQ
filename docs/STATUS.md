@@ -3059,6 +3059,21 @@ out of the device's data and rebooting gives server recognition for the next sce
 builds on a phone require on-device recognition and check that it is supported, so this is
 simulator only.
 
+Found while taking the store's result screenshot, fixed, each with a test that fails on the old
+code, then won on the simulator in Difficile (« Objection repoussée », no silence line):
+
+- **Rétor's objection counted as the person's silence.** A silence that began a second before a
+  character's line kept its whole length, the line included (« silence de 12,1 s »). A silence is
+  now cut around every line it crosses (`sansLesRepliques`, used by Plaider, Répondre, Conversation).
+- **A plea could end before the objection** (« J'ai fini » at 20 s, the objection at 35 s) and win
+  without answering it, then show « Gagné » above « Objection restée sans réponse ». My decision:
+  « J'ai fini » shows once the objection has been raised (`plaidoirieFinissable`); a plea ended
+  with it standing left it unanswered (`objectionAuBilan`); an objection the clock never reached
+  gets no line. The button does not wait for the answer to be read, which forced a silence.
+- **An answer to the objection dated before it.** Apple's older recogniser (the simulator's, and
+  iPhones below iOS 26) gives provisional words a time of zero, or one tens of seconds stale. A
+  phrase whose time is not within 5 s before its arrival is dated on arrival (`finDe`).
+
 - **Build 72**, archived from `/Users/roch/Desktop/LEQ-build72` at 902bbc4 (with af4e7a9) and
   uploaded on 2026-12-23 by `xcodebuild -exportArchive` (« Uploaded LEQ », `CFBundleVersion` 72):
   everything above. Still version 0.1.0, like every TestFlight build so far.

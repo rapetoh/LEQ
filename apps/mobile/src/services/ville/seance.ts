@@ -39,6 +39,8 @@ const MS_ENTRE_LECTURES = 900
  * waited for « the network » forever (2026-11-27). About 280 characters, well under its limit.
  */
 const MOTS_PAR_PHRASE_MAX = 45
+/** A recognised word time further behind its text's arrival than this is taken as unknown. */
+const RETARD_MAX_S = 5
 
 /**
  * A refusal that comes back the same however often it is asked (the phrase, the scene): the
@@ -277,7 +279,7 @@ export class Seance {
     this.lectureEnCours = true
     const etiquette = this.options.etiqueter?.()
     const phrase: PhraseEntendue = {
-      t: this.versTemps(mots[mots.length - 1]!.fin),
+      t: this.finDe(mots),
       texte: mots.map((m) => m.brut).join(' '),
       ...(etiquette !== undefined ? { etiquette } : {}),
     }
@@ -302,6 +304,23 @@ export class Seance {
     return Math.max(0, s - (this.debutMs - this.debutMicroMs) / 1000)
   }
 
+  /**
+   * When the last word of a phrase was said, on the step's clock. Apple's older recogniser (the
+   * simulator's, and the one iPhones below iOS 26 use) can leave the times of its provisional
+   * words at zero, or stale by tens of seconds (seen on 2026-12-23: « autre » at 17 s, arriving at
+   * 45 s). A time that is not within a few seconds before the text's arrival is not one: the phrase
+   * is dated when its text arrives, a fraction of a second late, so a piece said after the
+   * objection is never read as said before it.
+   */
+  private finDe(mots: readonly Mot[]): number {
+    const maintenant = this.temps()
+    const fin = mots[mots.length - 1]!.fin
+    const reconnu = fin > 0 ? this.versTemps(fin) : null
+    return reconnu !== null && reconnu <= maintenant && reconnu >= maintenant - RETARD_MAX_S
+      ? reconnu
+      : maintenant
+  }
+
   private couperPhrase(): void {
     const nouveaux = this.motsEnCours()
     if (nouveaux.length === 0) return
@@ -317,7 +336,7 @@ export class Seance {
     if (normaliser(texte) === '' || this.debutMs === 0) return
     const etiquette = this.options.etiqueter?.()
     const phrase: PhraseEntendue = {
-      t: this.versTemps(nouveaux[nouveaux.length - 1]!.fin),
+      t: this.finDe(nouveaux),
       texte,
       ...(etiquette !== undefined ? { etiquette } : {}),
     }

@@ -166,6 +166,33 @@ export function verdictPlaider(
   return { gagnee: manquees.length === 0 && objectionOk && etat.balance >= 10, manquees, etat }
 }
 
+/**
+ * When « J'ai fini » may end a plea: after its first twenty seconds, and once the other side has
+ * raised its objection. Before 2026-12-23 the button came at twenty seconds and the objection at
+ * thirty-five, so a plea could end before the objection and win without the half of the brief
+ * that says « Réponds à l'objection ». The button does not wait for the answer to be read: the
+ * person who has answered stops talking, and a wait there would be counted as their silence. A
+ * plea ended with the objection still standing is a plea that left it unanswered.
+ */
+export function plaidoirieFinissable(
+  etat: Pick<EtatPlaider, 'objection'>,
+  tempsS: number,
+): boolean {
+  return tempsS > PLAIDOIRIE_MIN_S && etat.objection !== 'a_venir'
+}
+
+/** The objection as the result reports it: a plea that ended with it standing left it unanswered. */
+export function objectionAuBilan(
+  objection: EtatPlaider['objection'],
+): 'repondue' | 'sans_reponse' | null {
+  if (objection === 'repondue') return 'repondue'
+  if (objection === 'sans_reponse' || objection === 'en_cours') return 'sans_reponse'
+  return null
+}
+
+/** Seconds of plea before « J'ai fini » can show. */
+export const PLAIDOIRIE_MIN_S = 20
+
 // ── Répondre ──────────────────────────────────────────────────────────────────────────────
 
 export interface ReponseEntendue {

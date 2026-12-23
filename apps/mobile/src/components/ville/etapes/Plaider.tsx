@@ -4,6 +4,8 @@
 // the opposing character's voice, and has to be answered with a piece. At the end the judge
 // decides, in their own words, on the same reading the scales showed.
 import {
+  objectionAuBilan,
+  plaidoirieFinissable,
   REGLAGES_RANG,
   verdictPlaider,
   type Blanc,
@@ -138,8 +140,10 @@ export function EtapePlaider({ etape, index, ctx, surFin, surEchec }: PropsEtape
         if (p && p.poids !== 'decisive')
           lignes.push({ texte: t('ville.plaider.pieceCitee', { titre: p.titre }), ok: null })
       }
-      if (obj) {
-        const repondue = v.etat.objection === 'repondue'
+      // An objection the plea never reached (its time ran out first) is not reported at all.
+      const objection = objectionAuBilan(v.etat.objection)
+      if (objection) {
+        const repondue = objection === 'repondue'
         lignes.push({
           texte: repondue
             ? t('ville.plaider.objectionRepondue')
@@ -166,7 +170,7 @@ export function EtapePlaider({ etape, index, ctx, surFin, surEchec }: PropsEtape
         resultat: { balance: v.etat.balance, citees: v.etat.citees, objection: v.etat.objection },
       })
     },
-    [ctx, entree, etape, jouer, liberer, minuteries, obj, reglage.blancMaxS, surFin],
+    [ctx, entree, etape, jouer, liberer, minuteries, reglage.blancMaxS, surFin],
   )
 
   const finir = useCallback(async () => {
@@ -377,7 +381,9 @@ export function EtapePlaider({ etape, index, ctx, surFin, surEchec }: PropsEtape
           <View style={styles.dossierLive}>
             <Dossier pieces={etape.pieces} citees={etat.citees} hauteur={hauteurDossier} compact />
           </View>
-          {phase === 'direct' && temps > 20 ? <BoutonFini onPress={() => void finir()} /> : null}
+          {phase === 'direct' && plaidoirieFinissable(etat, temps) ? (
+            <BoutonFini onPress={() => void finir()} />
+          ) : null}
         </View>
       ) : null}
     </>

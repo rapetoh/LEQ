@@ -17,7 +17,7 @@ submitted**. The lines marked **Roch** need a decision or an account he holds.
 | App Store Connect id     | 6809261668                                                                                   |
 | Primary language         | French (France)                                                                              |
 | Category                 | Education, secondary Productivity                                                            |
-| Age rating               | 12+ (user-generated content in the Arena and duels, moderated)                               |
+| Age rating               | 9+ (12+ in Vietnam, Brazil and Korea), set in App Store Connect on 2026-12-23                |
 | Support e-mail           | join.leq@gmail.com                                                                           |
 | Support and privacy URLs | `https://app.liebeneloquence.com/confidentialite` and `/conditions` (domain live 2026-12-06) |
 
@@ -119,29 +119,27 @@ Same content, in Google's shape.
 
 ## 5. Notes for the reviewer
 
-> LEQ est en français. Pour tester :
+In English, as App Review reads it (saved in App Store Connect on 2026-12-23):
+
+> LEQ is in French. To test:
 >
-> 1. L'écran d'accueil propose un diagnostic sans compte. Appuyez sur « C'est parti », autorisez le
->    micro, répondez à trois questions et enregistrez une minute de parole. Le retour arrive en
->    moins d'une minute.
-> 2. Le compte n'est demandé qu'après, pour conserver le résultat.
-> 3. La Ville a son onglet. Les duels et le face-à-face sont dans l'onglet « L'Arène ».
-> 4. Pour créer un compte, « Continuer avec Apple » fonctionne avec n'importe quel identifiant
->    Apple.
-> 5. L'abonnement Complet s'ouvre depuis Moi, Mon compte, « Passer à Complet », et à chaque limite
->    atteinte (scènes à voix haute du jour, face-à-face du mois).
+> 1. The first screen offers a speaking diagnostic without an account: tap « C'est parti », go through the three short intro screens (or tap « Passer »), allow the microphone, answer three questions and speak for 60 to 90 seconds. The feedback arrives within a minute.
+> 2. An account is asked for only afterwards, to keep the result. « Continuer avec Apple » works with any Apple ID, so no demo account is needed.
+> 3. La Ville (the city tab) holds the spoken scenes. Duels and the face-à-face debate are in the « L'Arène » tab (flame icon).
+> 4. The Complet subscription opens from Moi > Mon abonnement, and whenever a limit is reached (spoken scenes of the day, face-à-face of the month).
 >
-> L'enregistrement est supprimé après analyse : c'est volontaire et décrit dans la politique de
-> confidentialité.
+> Recordings are deleted after analysis, except a duel's, which is deleted when the duel ends. The privacy policy says the same.
 
 No demo account (2026-12-23): sign-in is Apple, Google or a code sent by e-mail, there is no
 password to hand over, and Sign in with Apple works with the reviewer's own Apple ID, which is what
-line 4 tells them.
+line 2 tells them. The English (U.S.) page was removed on 2026-12-23: LEQ is French only and an
+empty second page blocks the submission. Content Rights: third-party content, rights held
+(Rebecca's photos and texts, Kenney CC0 sounds, OFL fonts, images generated for the project).
 
 ## 6. What is still open
 
-| Item                                            | Who                | Note                                                              |
-| ----------------------------------------------- | ------------------ | ----------------------------------------------------------------- |
-| Screenshots, 6.7" and 6.1"                      | Me                 | Taken from the simulator once the provisional content is replaced |
-| Provider DPAs                                   | **Roch**           | One per processor (`docs/EXTERNAL-SERVICES.md`)                   |
-| The sentence that defines "version one is done" | **Roch** + Rebecca | Chapter 18                                                        |
+| Item                                            | Who                | Note                                                            |
+| ----------------------------------------------- | ------------------ | --------------------------------------------------------------- |
+| Screenshots, iPhone 6.3" (1206 × 2622)          | Me                 | App Store Connect asks this size first since 2026; others scale |
+| Provider DPAs                                   | **Roch**           | One per processor (`docs/EXTERNAL-SERVICES.md`)                 |
+| The sentence that defines "version one is done" | **Roch** + Rebecca | Chapter 18                                                      |
