@@ -1201,7 +1201,7 @@ export const fr = {
     enCours: 'Envoi en cours',
     retirer: 'Retirer',
     retirerTitre: (titre: string) => `Retirer \u00ab\u202f${titre}\u202f\u00bb\u202f?`,
-    retirerMessage: "Elle disparaît de l'app. La notification déjà reçue reste sur les téléphones.",
+    retirerMessage: 'La notification déjà reçue reste sur les téléphones.',
     retiree: 'Retirée',
     annonceRetiree: 'Annonce retirée.',
     erreurRetrait: "L'annonce n'a pas pu être retirée.",

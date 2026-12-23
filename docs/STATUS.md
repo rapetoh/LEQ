@@ -2960,7 +2960,9 @@ reste sur les téléphones. La ligne reste marquée `retiree_le` : le plafond du
 toujours, et une annonce retirée avant son envoi ne part pas (`20261223100000`, poussée ;
 `lireAnnonce` côté serveur ; `retirerAnnonce` et la page Annonces). La confirmation d'envoi disait
 « Une fois envoyée, elle ne peut plus être retirée. », devenu faux : « Elle part tout de suite sur
-tous les téléphones. »
+tous les téléphones. ». La confirmation de retrait dit seulement « La notification déjà reçue reste
+sur les téléphones. » : « Elle disparaît de l'app. » redisait le bouton « Retirer » (relu le
+2026-12-23).
 
 ## Next
 
