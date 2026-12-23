@@ -25,6 +25,12 @@ export type NomTranscripteurFlux = (typeof TRANSCRIPTEURS_FLUX)[number]
 export const ADVERSAIRES = ['stub', 'openai'] as const
 export type NomAdversaire = (typeof ADVERSAIRES)[number]
 export const VOIX = ['stub', 'openai'] as const
+/**
+ * Rétor's live voice (ADR-015): a speech-to-speech model for apps that speak protocol 3. On by
+ * default: it needs the same key as the rest. `aucun` puts every answer back on the written path.
+ */
+export const RETORS_DIRECTS = ['aucun', 'openai'] as const
+export type NomRetorDirect = (typeof RETORS_DIRECTS)[number]
 export const JUGES = ['aucun', 'openai'] as const
 /** The screening of chapter 11 on public takes. On by default: it needs the same key as the rest. */
 export const MODERATEURS = ['aucun', 'openai'] as const
@@ -63,6 +69,7 @@ const SchemaEnv = z.object({
   TRANSCRIPTEUR_FLUX: z.enum(TRANSCRIPTEURS_FLUX).default('stub'),
   ADVERSAIRE: z.enum(ADVERSAIRES).default('stub'),
   VOIX: z.enum(VOIX).default('stub'),
+  RETOR_DIRECT: z.enum(RETORS_DIRECTS).default('openai'),
   /** The judged axes of the note. `aucun` while no key is wired: the measured half then carries it. */
   JUGE: z.enum(JUGES).default('aucun'),
   MODERATEUR: z.enum(MODERATEURS).default('openai'),
@@ -109,6 +116,7 @@ export interface Config {
   transcripteurFlux: NomTranscripteurFlux
   adversaire: NomAdversaire
   voix: NomVoix
+  retorDirect: NomRetorDirect
   juge: NomJuge
   moderateur: NomModerateur
   redacteur: NomRedacteur
@@ -165,6 +173,7 @@ export function chargerConfig(env: NodeJS.ProcessEnv = process.env): Config {
     transcripteurFlux: e.TRANSCRIPTEUR_FLUX,
     adversaire: e.ADVERSAIRE,
     voix: e.VOIX,
+    retorDirect: e.RETOR_DIRECT,
     juge: e.JUGE,
     moderateur: e.MODERATEUR,
     redacteur: e.REDACTEUR,

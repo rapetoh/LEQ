@@ -5,6 +5,7 @@ import { creerPool, echouerJob, reclamerJob, terminerJob, TYPES_JOB } from './db
 import {
   Conduite,
   choisirAdversaire,
+  choisirRetorDirect,
   choisirTranscripteurFlux,
   choisirVoix,
   type Canal,
@@ -47,6 +48,7 @@ async function principal(): Promise<void> {
     const supabase = creerClientSupabase(config.supabaseUrl, config.supabaseSecretKey)
     const journalDebat = creerLogger(config.logLevel, { module: 'debat' })
     const adversaire = choisirAdversaire(config.adversaire, config.openai)
+    const retorDirect = choisirRetorDirect(config.retorDirect, config.openai, journalDebat)
     debat = {
       creerConduite: (canal) =>
         new Conduite(
@@ -74,6 +76,7 @@ async function principal(): Promise<void> {
             ),
             adversaire,
             voix: choisirVoix(config.voix, config.openai),
+            retorDirect,
             log: journalDebat,
           },
           canal,

@@ -4,6 +4,7 @@ import { pino } from 'pino'
 import { Conduite, type Canal, type DebatOuvert, type DepotDebat } from './conduite.js'
 import {
   AdversaireStub,
+  RetorDirectStub,
   TranscripteurFluxStub,
   VoixStub,
   type FluxTranscription,
@@ -450,6 +451,7 @@ function monterAvecPilote(
   silenceMs = 60,
   voix: Voix = new VoixStub(),
   debat: Partial<DebatOuvert> = {},
+  retorDirect: RetorDirectStub | null = null,
 ) {
   const envoyes: MessageSortant[] = []
   const ecrits: Array<{ locuteur: string; texte: string }> = []
@@ -471,6 +473,7 @@ function monterAvecPilote(
       transcripteur,
       adversaire: new AdversaireStub(),
       voix,
+      retorDirect,
       log,
     },
     { envoyer: (message) => envoyes.push(message), fermer: () => undefined },
@@ -505,7 +508,7 @@ describe('la parole', () => {
     const { conduite, envoyes, types } = monterAvecPilote()
     await conduite.recevoir(BONJOUR)
     expect(types()).toEqual(['pret', 'a_toi'])
-    expect(envoyes[0]).toMatchObject({ silence_fin_tour_ms: 60, version: 2 })
+    expect(envoyes[0]).toMatchObject({ silence_fin_tour_ms: 60, version: 3, direct: false })
   })
 
   // The bug Roch hit: a pause of 700 ms ended the turn, so a person pausing to think was
@@ -678,5 +681,118 @@ describe('le temps de parole', () => {
       raison: 'plafond',
     })
     expect(envoyes.some((message) => message.type === 'termine')).toBe(true)
+  })
+})
+
+// --------------------------------------------------------------------------------------------
+// La voix en direct (ADR-015)
+// --------------------------------------------------------------------------------------------
+
+const BONJOUR_V3 = JSON.stringify({ type: 'bonjour', jeton: 'j', debat_id: 'd1', version: 3 })
+
+describe('la voix en direct', () => {
+  it('reste sur le chemin écrit pour une application qui ne dit pas sa version', async () => {
+    const direct = new RetorDirectStub()
+    const { conduite, envoyes } = monterAvecPilote(60, new VoixStub(), {}, direct)
+    await conduite.recevoir(BONJOUR)
+    await conduite.recevoir(AUDIO)
+    await conduite.recevoir(JSON.stringify({ type: 'fin_tour' }))
+    await conduite.attendre()
+    expect(envoyes[0]).toMatchObject({ direct: false })
+    expect(direct.sessions).toHaveLength(0)
+  })
+
+  it('répond de vive voix, puis écrit le tour de la personne avant le sien', async () => {
+    const direct = new RetorDirectStub()
+    const { conduite, envoyes, ecrits, types } = monterAvecPilote(60, new VoixStub(), {}, direct)
+    await conduite.recevoir(BONJOUR_V3)
+    expect(envoyes[0]).toMatchObject({ direct: true })
+    await conduite.recevoir(AUDIO)
+    await conduite.recevoir(JSON.stringify({ type: 'fin_tour' }))
+    await conduite.attendre()
+    // He heard the person's own voice, not a transcript of it.
+    expect(direct.sessions[0]!.octetsEntendus).toBeGreaterThan(0)
+    expect(ecrits.map((e) => e.locuteur)).toEqual(['utilisateur', 'retor'])
+    expect(ecrits[1]!.texte).toBe('Je maintiens ma position. Donne-moi un exemple précis.')
+    // His words come as he says them, and close with the whole answer.
+    expect(types()).toContain('reponse_partielle')
+    expect(types().indexOf('reponse_audio')).toBeLessThan(types().indexOf('reponse_texte'))
+    expect(types().filter((type) => type === 'a_toi')).toHaveLength(2)
+  })
+
+  it("s'arrête où la personne l'a coupé, et n'écrit que ce qu'elle a entendu", async () => {
+    const direct = new RetorDirectStub({ attenteMs: 40 })
+    const { conduite, envoyes, ecrits, types } = monterAvecPilote(60, new VoixStub(), {}, direct)
+    await conduite.recevoir(BONJOUR_V3)
+    await conduite.recevoir(AUDIO)
+    const tour = conduite.recevoir(JSON.stringify({ type: 'fin_tour' }))
+    await pause(60)
+    await conduite.recevoir(JSON.stringify({ type: 'reprendre_parole', entendu_ms: 1500 }))
+    await tour
+    await conduite.attendre()
+    expect(direct.sessions[0]!.coupures).toEqual([1500])
+    // Half of the answer heard: half of its words, ending as a sentence cut off ends.
+    expect(ecrits[1]).toEqual({ locuteur: 'retor', texte: 'Je maintiens ma position…' })
+    expect(envoyes.filter((m) => m.type === 'reponse_audio' && !m.fin).length).toBeLessThan(3)
+    expect(types().filter((type) => type === 'a_toi')).toHaveLength(2)
+  })
+
+  it("n'écrit rien pour lui quand il a été coupé avant qu'on l'entende", async () => {
+    const direct = new RetorDirectStub({ attenteMs: 40 })
+    const { conduite, ecrits, types } = monterAvecPilote(60, new VoixStub(), {}, direct)
+    await conduite.recevoir(BONJOUR_V3)
+    await conduite.recevoir(AUDIO)
+    const tour = conduite.recevoir(JSON.stringify({ type: 'fin_tour' }))
+    await pause(10)
+    await conduite.recevoir(JSON.stringify({ type: 'reprendre_parole', entendu_ms: 0 }))
+    await tour
+    await conduite.attendre()
+    expect(ecrits.map((e) => e.locuteur)).toEqual(['utilisateur'])
+    expect(types().filter((type) => type === 'a_toi')).toHaveLength(2)
+    // The next turn is the person's, and Rétor answers it.
+    await conduite.recevoir(AUDIO)
+    await conduite.recevoir(JSON.stringify({ type: 'fin_tour' }))
+    await conduite.attendre()
+    expect(ecrits.map((e) => e.locuteur)).toEqual(['utilisateur', 'utilisateur', 'retor'])
+  })
+
+  it('répond par écrit quand la voix en direct tombe, et la rouvre avec tout le débat', async () => {
+    const direct = new RetorDirectStub({ echouer: true })
+    const { conduite, ecrits, types } = monterAvecPilote(60, new VoixStub(), {}, direct)
+    await conduite.recevoir(BONJOUR_V3)
+    await conduite.recevoir(AUDIO)
+    await conduite.recevoir(JSON.stringify({ type: 'fin_tour' }))
+    await conduite.attendre()
+    expect(ecrits.map((e) => e.locuteur)).toEqual(['utilisateur', 'retor'])
+    expect(ecrits[1]!.texte).toContain('Je maintiens la thèse')
+    expect(types()).toContain('reponse_texte')
+    // A fresh session, which knows both turns.
+    expect(direct.sessions).toHaveLength(2)
+    expect(direct.sessions[1]!.memoire.map((t) => t.locuteur)).toEqual(['utilisateur', 'retor'])
+  })
+
+  it("n'appelle pas la voix en direct sur un tour que le plafond a fermé", async () => {
+    const direct = new RetorDirectStub()
+    const { conduite, envoyes } = monterAvecPilote(5000, new VoixStub(), { duree_max_s: 1 }, direct)
+    await conduite.recevoir(BONJOUR_V3)
+    await pendant(conduite, 1500, AUDIO)
+    await conduite.attendre()
+    expect(envoyes.some((message) => message.type === 'termine')).toBe(true)
+    expect(direct.sessions[0]!.reponses).toBe(0)
+  })
+
+  it('ne compte pas un micro fermé comme un silence', async () => {
+    const direct = new RetorDirectStub()
+    const { conduite, types } = monterAvecPilote(1000, new VoixStub(), {}, direct)
+    await conduite.recevoir(BONJOUR_V3)
+    await conduite.recevoir(JSON.stringify({ type: 'mains_libres', actif: true }))
+    await pendant(conduite, 200, AUDIO)
+    await pendant(conduite, 550, MUET)
+    expect(types()).toContain('parole')
+    // The countdown has started; the person pauses the debate before it runs out.
+    await conduite.recevoir(JSON.stringify({ type: 'micro', ouvert: false }))
+    await pause(900)
+    await conduite.attendre()
+    expect(types()).not.toContain('a_retor')
   })
 })

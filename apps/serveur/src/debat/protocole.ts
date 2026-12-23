@@ -15,11 +15,13 @@ export type {
   MessageARetor,
   MessageInterrompu,
   MessageMainsLibres,
+  MessageMicro,
   MessageMonTour,
   MessageParole,
   MessagePret,
   MessageReprendreParole,
   MessageReponseAudio,
+  MessageReponsePartielle,
   MessageReponseTexte,
   MessageSortant,
   MessageTemps,
@@ -63,6 +65,10 @@ export function lireMessageEntrant(brut: string): MessageEntrant | null {
       if (typeof depuis === 'number' && Number.isInteger(depuis) && depuis >= 0) {
         message.depuis_tour = depuis
       }
+      const version = valeur['version']
+      if (typeof version === 'number' && Number.isInteger(version) && version > 0) {
+        message.version = version
+      }
       return message
     }
     case 'audio': {
@@ -79,8 +85,16 @@ export function lireMessageEntrant(brut: string): MessageEntrant | null {
       const actif = valeur['actif']
       return typeof actif === 'boolean' ? { type: 'mains_libres', actif } : null
     }
-    case 'reprendre_parole':
-      return { type: 'reprendre_parole' }
+    case 'reprendre_parole': {
+      const entendu = valeur['entendu_ms']
+      return typeof entendu === 'number' && Number.isFinite(entendu) && entendu >= 0
+        ? { type: 'reprendre_parole', entendu_ms: Math.round(entendu) }
+        : { type: 'reprendre_parole' }
+    }
+    case 'micro': {
+      const ouvert = valeur['ouvert']
+      return typeof ouvert === 'boolean' ? { type: 'micro', ouvert } : null
+    }
     case 'terminer':
       return { type: 'terminer' }
     default:

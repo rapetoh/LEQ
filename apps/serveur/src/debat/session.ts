@@ -53,6 +53,8 @@ export type EvenementSession =
   | { type: 'tour_utilisateur'; texte: string; dureeS: number }
   /** Rétor answered. */
   | { type: 'tour_retor'; texte: string }
+  /** Rétor was cut off before a word of his answer was heard: nothing to write. */
+  | { type: 'tour_retor_vide' }
   | { type: 'utilisateur_termine' }
   /** The connection dropped, or a provider failed: our side, our cost. */
   | { type: 'coupure' }
@@ -162,6 +164,10 @@ export function avancer(etat: EtatSession, evenement: EvenementSession): Decisio
         cloturer: null,
       }
     }
+
+    case 'tour_retor_vide':
+      if (etat.phase !== 'reflexion') return rien
+      return { etat: { ...etat, phase: 'ecoute' }, envoyer: [], ecrire: null, cloturer: null }
 
     case 'utilisateur_termine':
       return fin(etat, 'utilisateur', 'terminee')

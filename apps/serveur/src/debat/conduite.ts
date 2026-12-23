@@ -25,6 +25,9 @@ import type {
   TranscripteurFlux,
   Voix,
   FluxTranscription,
+  RepliqueDirecte,
+  RetorDirect,
+  SessionDirecte,
   TourTranscrit,
 } from './fournisseurs.js'
 import {
@@ -143,6 +146,11 @@ export interface DependancesConduite {
   transcripteur: TranscripteurFlux
   adversaire: Adversaire
   voix: Voix
+  /**
+   * Rétor's live voice (ADR-015), for apps that speak protocol version 3. Absent, or for an older
+   * app, every answer takes the written path: the opponent writes it, then the voice says it.
+   */
+  retorDirect?: RetorDirect | null
   log: Logger
   delais?: DelaisConduite
 }
@@ -199,6 +207,17 @@ export class Conduite {
   private traitement: Promise<void> = Promise.resolve()
   /** What the providers consumed for this session, written with the close. */
   private readonly consommation = new CompteurConsommation()
+  /** Rétor's live voice for this debate, when the app speaks version 3 and the provider is on. */
+  private direct: SessionDirecte | null = null
+  /** The answer Rétor is saying on the live path, until it is written. */
+  private repliqueEnCours: RepliqueDirecte | null = null
+  /**
+   * Whether the person's microphone is open. Closed (muted, or the debate paused), the floor
+   * stays where it is and no silence counts against them: a closed microphone is not a silence.
+   */
+  private micOuvert = true
+  /** Why the floor last passed to Rétor. A turn closed by the cap is written and not answered. */
+  private raisonDernierTour: RaisonFinTour | null = null
 
   private readonly delais: DelaisConduite
 
@@ -227,7 +246,16 @@ export class Conduite {
       return Promise.resolve()
     }
     if (message.type === 'reprendre_parole') {
-      this.reprendreLaParole()
+      this.reprendreLaParole(message.entendu_ms)
+      return Promise.resolve()
+    }
+    // Closing the microphone stops a countdown at once, not after whatever the queue is doing.
+    if (message.type === 'micro') {
+      this.micOuvert = message.ouvert
+      if (!message.ouvert) {
+        this.arreterLeSilence()
+        this.enParole = false
+      }
       return Promise.resolve()
     }
     // The floor moves when the person says it moves, not when the queue gets round to it: what
@@ -267,7 +295,7 @@ export class Conduite {
   ): Promise<void> {
     switch (message.type) {
       case 'bonjour':
-        return this.ouvrir(message.jeton, message.debat_id)
+        return this.ouvrir(message.jeton, message.debat_id, message.version ?? 2)
       case 'audio': {
         // Only what is said while the floor is the person's belongs to their turn. A microphone
         // left open while Rétor speaks is not an argument, and it used to be transcribed into
@@ -278,8 +306,12 @@ export class Conduite {
         this.octetsDuTour += octets.byteLength
         this.ecouterLaSalle(octets)
         this.flux.ecrire(octets)
+        this.direct?.ecouter(octets)
         return
       }
+      case 'micro':
+        // Handled on arrival, never here.
+        return
       case 'mains_libres':
         this.mainsLibres = message.actif
         // Turning it off mid-silence must not let a countdown already running take the floor.
@@ -296,7 +328,7 @@ export class Conduite {
     }
   }
 
-  private async ouvrir(jeton: string, debatId: string): Promise<void> {
+  private async ouvrir(jeton: string, debatId: string, versionApp: number): Promise<void> {
     if (this.etat.phase !== 'connexion') return this.refuser('protocole')
     const utilisateurId = await this.deps.depot.utilisateurDuJeton(jeton)
     if (!utilisateurId) return this.refuser('jeton_invalide')
@@ -330,6 +362,7 @@ export class Conduite {
       typeof debat.silence_fin_tour_ms === 'number' && debat.silence_fin_tour_ms > 0
         ? debat.silence_fin_tour_ms
         : SILENCE_FIN_TOUR_MS
+    if (versionApp >= 3) this.ouvrirDirect()
     this.canal.envoyer({
       type: 'pret',
       version: VERSION_PROTOCOLE,
@@ -341,9 +374,32 @@ export class Conduite {
       tours: this.tours,
       silence_fin_tour_ms: this.silenceMs,
       provisoire: this.surStubs(),
+      direct: this.direct !== null,
     })
     this.ouvrirFlux()
     this.donnerLaParole()
+  }
+
+  /**
+   * Opens Rétor's live voice with the debate so far. Called at the start, and again when the
+   * provider dropped the session: the turns written since then go in as text.
+   */
+  private ouvrirDirect(): void {
+    const fournisseur = this.deps.retorDirect
+    if (!fournisseur || !this.debat) return
+    this.direct?.fermer()
+    try {
+      this.direct = fournisseur.ouvrir({
+        these: this.debat.these_texte,
+        ton: this.debat.ton_adversaire,
+        qui: this.debat.voix_adversaire === 'femme' ? 'femme' : 'homme',
+        tours: this.tours.map(({ locuteur, texte }) => ({ locuteur, texte })),
+        surConsommation: (partie) => this.consommation.direct(partie),
+      })
+    } catch (erreur) {
+      this.deps.log.warn({ err: erreur }, 'debat: voix en direct indisponible')
+      this.direct = null
+    }
   }
 
   /** A debate run on stubs is readable, but it is not a debate. The screen must say which. */
@@ -378,6 +434,7 @@ export class Conduite {
    */
   private ecouterLaSalle(octets: Uint8Array): void {
     if (this.cede || this.parole !== 'personne' || this.etat.phase !== 'ecoute') return
+    if (!this.micOuvert) return
     const niveau = rmsInt16(octets)
     const seuil = Math.max(SEUIL_PAROLE_RMS, this.bruitDeFond * 3)
     const instant = Date.now()
@@ -479,6 +536,7 @@ export class Conduite {
     // cleared when the floor comes back, because the voice loop is still unwinding then.
     this.repriseDemandee = false
     this.parole = 'retor'
+    this.raisonDernierTour = raison
     this.canal.envoyer({ type: 'a_retor', raison })
     return true
   }
@@ -488,6 +546,15 @@ export class Conduite {
     if (!this.flux) {
       this.finDeTourEnCours = false
       return
+    }
+    const direct = this.direct
+    if (direct) {
+      // A turn the cap closed is written and never answered; a turn with no voice in it is not
+      // a turn. The live voice answers everything else, as soon as the floor has passed.
+      if (direct.utilisable && this.aParle && this.raisonDernierTour !== 'plafond') {
+        return this.fermerLeTourEnDirect(direct)
+      }
+      direct.oublier()
     }
     let tour: TourTranscrit
     try {
@@ -507,9 +574,15 @@ export class Conduite {
    * would, and the floor is theirs again. What he had already said stays in the transcript: he
    * did say it, and the debrief reads the whole exchange.
    */
-  private reprendreLaParole(): void {
+  private reprendreLaParole(entenduMs?: number): void {
     if (this.cede || this.etat.phase === 'terminee' || this.parole !== 'retor') return
     this.repriseDemandee = true
+    // On the live path his answer is stopped where the phone stopped playing it, and the floor
+    // comes back once what he did say is written.
+    if (this.repliqueEnCours) {
+      this.repliqueEnCours.couper(entenduMs ?? 0)
+      return
+    }
     // While he is still being written (phase « reflexion ») the floor comes back with his text,
     // a second later, rather than leaving two turns being written at once.
     if (this.etat.phase === 'ecoute') this.donnerLaParole()
@@ -517,6 +590,104 @@ export class Conduite {
 
   private async tourDeLUtilisateur(texte: string, dureeS: number): Promise<void> {
     await this.appliquer(avancer(this.etat, { type: 'tour_utilisateur', texte, dureeS }))
+    await this.repondreParEcrit()
+  }
+
+  /**
+   * Rétor on the live path: he answers from the person's own voice, and his voice reaches the
+   * phone while their turn is still being transcribed. The order of the writes does not change:
+   * their turn is written first, then his, with the words the person heard.
+   */
+  private async fermerLeTourEnDirect(direct: SessionDirecte): Promise<void> {
+    const replique = direct.repondre()
+    this.repliqueEnCours = replique
+    const numero = this.etat.dernierTour + 2
+    let voixEnvoyee = false
+    const diffusion = (async () => {
+      for await (const morceau of parMorceau(
+        replique.morceaux,
+        this.delais.morceauVoixMs,
+        'voix en direct',
+      )) {
+        if (this.cede) {
+          replique.couper(0)
+          return
+        }
+        if (morceau.type === 'audio') {
+          voixEnvoyee = true
+          this.canal.envoyer({
+            type: 'reponse_audio',
+            numero,
+            donnees: encoderBase64(morceau.octets),
+            fin: false,
+          })
+        } else {
+          this.canal.envoyer({ type: 'reponse_partielle', numero, texte: morceau.texte })
+        }
+      }
+    })()
+    // A failure is read below, once the person's turn is written; never left unhandled.
+    diffusion.catch(() => undefined)
+
+    let tour: TourTranscrit
+    try {
+      tour = await avecDelai(this.flux!.terminer(), this.delais.finDeTourMs, 'fin de tour')
+    } catch (erreur) {
+      replique.couper(0)
+      this.repliqueEnCours = null
+      throw erreur
+    } finally {
+      this.finDeTourEnCours = false
+    }
+    this.octetsDuTour = 0
+
+    if (tour.texte.trim() === '') {
+      // Rétor was answering a noise. He stops, and the floor comes straight back.
+      replique.couper(0)
+      this.repliqueEnCours = null
+      await diffusion.catch(() => undefined)
+      this.canal.envoyer({ type: 'reponse_audio', numero, donnees: '', fin: true })
+      return this.donnerLaParole()
+    }
+    await this.appliquer(
+      avancer(this.etat, {
+        type: 'tour_utilisateur',
+        texte: tour.texte,
+        dureeS: Math.max(0, tour.dureeS),
+      }),
+    )
+    if (this.cede || !this.phaseEst('reflexion')) {
+      replique.couper(0)
+      this.repliqueEnCours = null
+      await diffusion.catch(() => undefined)
+      return
+    }
+
+    try {
+      await diffusion
+    } catch (erreur) {
+      this.deps.log.warn({ err: erreur }, 'debat: voix en direct en echec sur ce tour')
+      if (!voixEnvoyee && !this.repriseDemandee) {
+        // Nothing was said yet: the written path answers this turn, and the live voice is
+        // opened again with the whole debate for the next one.
+        this.repliqueEnCours = null
+        await this.repondreParEcrit()
+        this.ouvrirDirect()
+        return
+      }
+    }
+    this.repliqueEnCours = null
+    const dit = replique.texteDit()
+    this.canal.envoyer({ type: 'reponse_audio', numero, donnees: '', fin: true })
+    if (dit.texte === '') await this.appliquer(avancer(this.etat, { type: 'tour_retor_vide' }))
+    else await this.appliquer(avancer(this.etat, { type: 'tour_retor', texte: dit.texte }))
+    this.octetsDuTour = 0
+    if (!this.direct?.utilisable) this.ouvrirDirect()
+    if (!this.cede && this.parole === 'retor' && this.phaseEst('ecoute')) this.donnerLaParole()
+  }
+
+  /** Rétor on the written path: the opponent writes his answer, then the voice says it. */
+  private async repondreParEcrit(): Promise<void> {
     if (this.cede || this.etat.phase !== 'reflexion' || !this.debat) return
 
     const reponse = await avecDelai(
@@ -530,6 +701,12 @@ export class Conduite {
       'reponse de Retor',
     )
     await this.appliquer(avancer(this.etat, { type: 'tour_retor', texte: reponse }))
+    // The live voice keeps the whole debate: what was answered in writing goes into its memory.
+    if (this.direct?.utilisable) {
+      const [dernierDeLaPersonne] = this.tours.filter((t) => t.locuteur === 'utilisateur').slice(-1)
+      if (dernierDeLaPersonne) this.direct.memoriser(dernierDeLaPersonne)
+      this.direct.memoriser({ locuteur: 'retor', texte: reponse })
+    }
     await this.direAVoixHaute(this.etat.dernierTour, reponse)
     this.octetsDuTour = 0
     // Back to the person, and said out loud. A screen that has to guess this is a screen that
@@ -600,6 +777,10 @@ export class Conduite {
     this.arreterLeSilence()
     this.flux?.fermer()
     this.flux = null
+    this.repliqueEnCours?.couper(0)
+    this.repliqueEnCours = null
+    this.direct?.fermer()
+    this.direct = null
     if (!debatId) return this.canal.fermer()
     try {
       await this.deps.depot.cloturer(debatId, issue, this.session, this.consommation.lire())
@@ -619,6 +800,10 @@ export class Conduite {
     this.arreterLeSilence()
     this.flux?.fermer()
     this.flux = null
+    this.repliqueEnCours?.couper(0)
+    this.repliqueEnCours = null
+    this.direct?.fermer()
+    this.direct = null
     this.deps.log.warn({ debat_id: this.etat.debatId }, 'debat: session reprise ailleurs')
     this.canal.envoyer({
       type: 'erreur',
@@ -634,6 +819,8 @@ export class Conduite {
     if (this.cede) return
     if (this.etat.phase === 'terminee' || this.etat.phase === 'connexion') {
       this.flux?.fermer()
+      this.direct?.fermer()
+      this.direct = null
       return
     }
     await this.appliquer(avancer(this.etat, { type: 'coupure' }))

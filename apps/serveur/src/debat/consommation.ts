@@ -35,11 +35,29 @@ export interface ConsommationVoix {
   appels: number
 }
 
+/** Rétor's live voice (ADR-015): one speech-to-speech model, billed in tokens of each kind. */
+export interface ConsommationDirect {
+  modele: string
+  /** The person's audio and the debate's past audio, read again at every answer. */
+  jetons_audio_entree: number
+  jetons_audio_caches: number
+  /** The instructions and any turn written as text. */
+  jetons_texte_entree: number
+  jetons_texte_caches: number
+  /** His voice. */
+  jetons_audio_sortie: number
+  /** His words and the model's reasoning. */
+  jetons_texte_sortie: number
+  reponses: number
+}
+
 export interface ConsommationDebat {
   version: 1
   transcription: ConsommationTranscription
   retor: ConsommationTexte
   voix: ConsommationVoix
+  /** Present once Rétor has answered with the live voice. */
+  direct?: ConsommationDirect
   /** Added by the job that writes the note, after the session is closed. */
   debrief?: ConsommationTexte
 }
@@ -75,6 +93,26 @@ export class CompteurConsommation {
     v.caracteres += partie.caracteres
     v.audio_s = arrondir(v.audio_s + partie.audio_s)
     v.appels += partie.appels
+  }
+
+  direct(partie: ConsommationDirect): void {
+    const d = (this.total.direct ??= {
+      modele: partie.modele,
+      jetons_audio_entree: 0,
+      jetons_audio_caches: 0,
+      jetons_texte_entree: 0,
+      jetons_texte_caches: 0,
+      jetons_audio_sortie: 0,
+      jetons_texte_sortie: 0,
+      reponses: 0,
+    })
+    d.jetons_audio_entree += partie.jetons_audio_entree
+    d.jetons_audio_caches += partie.jetons_audio_caches
+    d.jetons_texte_entree += partie.jetons_texte_entree
+    d.jetons_texte_caches += partie.jetons_texte_caches
+    d.jetons_audio_sortie += partie.jetons_audio_sortie
+    d.jetons_texte_sortie += partie.jetons_texte_sortie
+    d.reponses += partie.reponses
   }
 
   lire(): ConsommationDebat {

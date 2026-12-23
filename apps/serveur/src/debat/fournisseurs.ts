@@ -9,6 +9,7 @@
  */
 import type { Logger } from '../log.js'
 import type {
+  ConsommationDirect,
   ConsommationTexte,
   ConsommationTranscription,
   ConsommationVoix,
@@ -161,6 +162,89 @@ export interface Voix {
 }
 
 // --------------------------------------------------------------------------------------------
+// Rétor's live voice
+// --------------------------------------------------------------------------------------------
+
+/**
+ * Rétor as one speech-to-speech model (ADR-015): he hears the person's turn and answers it out
+ * loud, with no transcript and no synthesis in between. The written path (an opponent, then a
+ * voice) took two and a half to three seconds from the end of a turn to his first word, and
+ * spoke with presets made for English; this one answers in under a second.
+ *
+ * The conductor still decides who holds the floor. The model never takes a turn on its own: it
+ * answers when it is asked to (`repondre`), and the turn it answers is the one the server
+ * closed. The person's words are still transcribed apart, for the screen and the debrief.
+ */
+export interface ContexteRetorDirect {
+  these: string
+  ton: string
+  qui: QuiParle
+  /** What was already said, oldest first: a resume, or turns answered on the written path. */
+  tours: ReadonlyArray<{ locuteur: 'utilisateur' | 'retor'; texte: string }>
+  surConsommation?: (partie: ConsommationDirect) => void
+}
+
+/** A piece of an answer as it comes: his voice (24 kHz PCM16 mono), or his words so far. */
+export type MorceauReplique =
+  { type: 'audio'; octets: Uint8Array } | { type: 'texte'; texte: string }
+
+export interface RepliqueDirecte {
+  /**
+   * His voice and his words, as the model makes them. Ends when he has finished, or at once when
+   * he is cut off. Throws when the provider fails.
+   */
+  readonly morceaux: AsyncIterable<MorceauReplique>
+  /**
+   * The person cut in after hearing `entenduMs` of the answer. The rest is not sent, and the
+   * model forgets it said it.
+   */
+  couper(entenduMs: number): void
+  /** What he said, set in the app's typography: all of it, or the words heard before the cut. */
+  texteDit(): { texte: string; coupe: boolean }
+}
+
+export interface SessionDirecte {
+  /** False once the provider has dropped the session. The conductor opens another one. */
+  readonly utilisable: boolean
+  /** One chunk of the person's 16 kHz PCM, while the floor is theirs. */
+  ecouter(octets: Uint8Array): void
+  /** Drops what was heard since the last answer: a turn that will not be answered. */
+  oublier(): void
+  /** Answers what was heard since the last answer. */
+  repondre(): RepliqueDirecte
+  /** A turn said on the written path, so the next live answer knows about it. */
+  memoriser(tour: { locuteur: 'utilisateur' | 'retor'; texte: string }): void
+  fermer(): void
+}
+
+export interface RetorDirect {
+  readonly nom: string
+  ouvrir(contexte: ContexteRetorDirect): SessionDirecte
+}
+
+/**
+ * The words of an answer the person heard, when they cut it off after `entenduMs` of `audioMs`.
+ * The model's transcript runs ahead of its voice, so the heard share of the audio picks the heard
+ * share of the words, rounded down to a whole word, and the line ends on « … » as a sentence cut
+ * off does. Nothing heard is nothing written.
+ */
+export function motsEntendus(texte: string, entenduMs: number, audioMs: number): string {
+  const mots = texte
+    .trim()
+    .split(/\s+/)
+    .filter((mot) => mot !== '')
+  if (mots.length === 0 || entenduMs <= 0 || audioMs <= 0) return ''
+  if (entenduMs >= audioMs) return texte.trim()
+  const nombre = Math.floor((mots.length * entenduMs) / audioMs)
+  if (nombre <= 0) return ''
+  const garde = mots
+    .slice(0, nombre)
+    .join(' ')
+    .replace(/[\s,;:.!?\u00a0\u202f]+$/u, '')
+  return `${garde}\u2026`
+}
+
+// --------------------------------------------------------------------------------------------
 // Stubs: the whole loop, no key, deterministic
 // --------------------------------------------------------------------------------------------
 
@@ -255,5 +339,98 @@ export class VoixStub implements Voix {
     const morceaux = Math.max(1, Math.ceil(texte.length / 40))
     for (let i = 0; i < morceaux; i += 1) yield new Uint8Array(0)
     surConsommation?.({ caracteres: texte.length, audio_s: 0, appels: 1 })
+  }
+}
+
+/**
+ * Rétor's live voice with no provider: three chunks of silence and a sentence, answered at once.
+ * Enough for the conductor's tests to run a whole live debate, cuts included.
+ */
+export class RetorDirectStub implements RetorDirect {
+  readonly nom = 'stub'
+  /** The sessions opened, newest last, so a test can look at what each one heard. */
+  readonly sessions: SessionDirecteStub[] = []
+
+  constructor(private readonly options: { echouer?: boolean; attenteMs?: number } = {}) {}
+
+  ouvrir(contexte: ContexteRetorDirect): SessionDirecte {
+    const session = new SessionDirecteStub(contexte, this.options)
+    this.sessions.push(session)
+    return session
+  }
+}
+
+export class SessionDirecteStub implements SessionDirecte {
+  utilisable = true
+  octetsEntendus = 0
+  reponses = 0
+  memoire: Array<{ locuteur: 'utilisateur' | 'retor'; texte: string }>
+  coupures: number[] = []
+
+  constructor(
+    contexte: ContexteRetorDirect,
+    private readonly options: { echouer?: boolean; attenteMs?: number },
+  ) {
+    this.memoire = [...contexte.tours]
+  }
+
+  ecouter(octets: Uint8Array): void {
+    this.octetsEntendus += octets.byteLength
+  }
+
+  oublier(): void {
+    this.octetsEntendus = 0
+  }
+
+  repondre(): RepliqueDirecte {
+    this.reponses += 1
+    const texte = 'Je maintiens ma position. Donne-moi un exemple précis.'
+    const echouer = this.options.echouer === true
+    const attenteMs = this.options.attenteMs ?? 0
+    let coupeA: number | null = null
+    let reveil: (() => void) | null = null
+    const session = this
+    // One second of voice per chunk, 48,000 bytes of 24 kHz PCM16.
+    const morceaux = (async function* (): AsyncIterable<MorceauReplique> {
+      if (echouer) throw new Error('stub: voix en direct indisponible')
+      for (let i = 0; i < 3; i += 1) {
+        if (attenteMs > 0) {
+          await new Promise<void>((resoudre) => {
+            reveil = resoudre
+            setTimeout(resoudre, attenteMs).unref?.()
+          })
+          reveil = null
+        }
+        if (coupeA !== null) return
+        yield {
+          type: 'texte',
+          texte: texte
+            .split(' ')
+            .slice(0, (i + 1) * 3)
+            .join(' '),
+        }
+        yield { type: 'audio', octets: new Uint8Array(48_000) }
+      }
+    })()
+    return {
+      morceaux,
+      couper: (entenduMs) => {
+        coupeA = entenduMs
+        session.coupures.push(entenduMs)
+        ;(reveil as (() => void) | null)?.()
+      },
+      texteDit: () =>
+        coupeA === null
+          ? { texte, coupe: false }
+          : { texte: motsEntendus(texte, coupeA, 3000), coupe: true },
+    }
+  }
+
+  memoriser(tour: { locuteur: 'utilisateur' | 'retor'; texte: string }): void {
+    this.memoire.push(tour)
+  }
+
+  fermer(): void {
+    this.utilisable = false
   }
 }

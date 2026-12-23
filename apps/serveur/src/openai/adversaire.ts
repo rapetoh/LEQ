@@ -29,7 +29,7 @@ const MODELE = 'gpt-4.1-mini'
  */
 const MODELE_DEBRIEF = 'gpt-4.1'
 
-const TONS: Record<string, string> = {
+export const TONS: Record<string, string> = {
   ferme:
     'Ferme : tu contredis sans détour, avec des arguments nets, sans jamais manquer de respect.',
   provocateur:

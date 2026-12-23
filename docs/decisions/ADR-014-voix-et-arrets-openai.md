@@ -18,7 +18,9 @@ called by the server (ADR-011):
   `apps/serveur/src/ville/voix.ts` synthesises a line the first time someone needs it and keeps it
   in the public bucket `ville-voix` under a hash of the voice and the words, so the next person
   pays nothing. The 134 characters share the provider's presets;
-- the lines La Ville writes live (« dialoguer », « debattre »): the same route, one new file per line;
+- the lines La Ville writes live (`/ville/replique`, `/ville/dire`): synthesised for each line and
+  sent back to the phone, never stored (corrected on 2026-12-23: this line first said they were
+  stored like the written ones);
 - Rétor in the face-à-face: `apps/serveur/src/openai/voix.ts`, streamed as PCM, presets onyx and sage.
 
 The voices are presets the provider describes as optimised for English, which is the robotic,
@@ -68,7 +70,9 @@ leaves free accounts with a second, different Rétor, or with none.
    or edits one. Size of the job: between 31,000 characters (the lines a character clearly says)
    and 120,000 (every text a scene may voice), so $1.30 to $5 on Flash, $2.50 to $10 on v3, once,
    plus her edits.
-2. **Live lines.** Two ways, Roch chooses:
+2. **Live lines.** Superseded for Rétor by ADR-015 (2026-12-23): he speaks on
+   `gpt-realtime-2.1-mini`, for every plan, chosen for the live view Roch asked for. The two ways
+   below stay as the record of the choice, and B still applies to La Ville's live replies:
    - **A. Realtime model, Complet** (Roch's point 2): Rétor on `gpt-realtime-2.1-mini`, speech to
      speech. Natural turn-taking, sub-second answers. It rebuilds the face-à-face (the server's
      floor, the counted speaking time, the 40-word answers, the transcript the debrief reads) and

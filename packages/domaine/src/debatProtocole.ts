@@ -17,7 +17,17 @@
  * coming and can keep the floor by speaking.
  */
 
-export const VERSION_PROTOCOLE = 2
+export const VERSION_PROTOCOLE = 3
+
+/**
+ * Version 3 (2026-12-23) adds Rétor's live voice: an app that says it speaks version 3 in
+ * `bonjour` gets Rétor from a speech-to-speech model, answering as soon as the floor passes.
+ * His words then come as he says them (`reponse_partielle`, then `reponse_texte` once he has
+ * finished or been cut off), after the first chunk of his voice rather than before it. The app
+ * may close its microphone without ending the turn (`micro`), and says how much of Rétor's
+ * answer was heard when it cuts him off, so the written turn holds what was said and no more.
+ * An app that does not say its version keeps the version 2 behaviour.
+ */
 
 // --------------------------------------------------------------------------------------------
 // App to server
@@ -31,6 +41,8 @@ export interface MessageBonjour {
   debat_id: string
   /** Turn number the app already has, so a resume sends back only what it is missing. */
   depuis_tour?: number
+  /** The protocol the app speaks. Absent from apps older than version 3. */
+  version?: number
 }
 
 /**
@@ -69,6 +81,20 @@ export interface MessageMainsLibres {
 /** The person takes the floor back while Rétor is speaking. His voice stops where it is. */
 export interface MessageReprendreParole {
   type: 'reprendre_parole'
+  /**
+   * How many milliseconds of his current answer the phone had played (version 3). The rest was
+   * never heard: it is not written, and Rétor does not remember having said it.
+   */
+  entendu_ms?: number
+}
+
+/**
+ * The person closed their microphone (muted, or paused the debate), or opened it again. The floor
+ * does not move: a closed microphone is not a silence, so no countdown runs while it is closed.
+ */
+export interface MessageMicro {
+  type: 'micro'
+  ouvert: boolean
 }
 
 export interface MessageTerminer {
@@ -81,6 +107,7 @@ export type MessageEntrant =
   | MessageMainsLibres
   | MessageFinTour
   | MessageReprendreParole
+  | MessageMicro
   | MessageTerminer
 
 // --------------------------------------------------------------------------------------------
@@ -116,6 +143,11 @@ export interface MessagePret {
    * broken one.
    */
   provisoire: boolean
+  /**
+   * True when Rétor answers with the live voice (version 3): his words come as he says them and
+   * he can be cut off by voice. False on the written path, where his text comes before his voice.
+   */
+  direct?: boolean
 }
 
 /** What the server hears, as it hears it. `partiel` means it may still change. */
@@ -158,9 +190,22 @@ export interface MessageMonTour {
   texte: string
 }
 
-/** Rétor's answer as text, sent before the voice so the app can show it at once. */
+/**
+ * Rétor's answer as text. On the written path it comes before the voice; on the live path it
+ * closes the answer, with the words the person heard when they cut him off.
+ */
 export interface MessageReponseTexte {
   type: 'reponse_texte'
+  numero: number
+  texte: string
+}
+
+/**
+ * Rétor's answer while he is saying it (version 3, live path): the whole text so far. The words
+ * run ahead of the voice, so the app shows them at the pace of what it has played.
+ */
+export interface MessageReponsePartielle {
+  type: 'reponse_partielle'
   numero: number
   texte: string
 }
@@ -205,6 +250,7 @@ export type MessageSortant =
   | MessageARetor
   | MessageMonTour
   | MessageReponseTexte
+  | MessageReponsePartielle
   | MessageReponseAudio
   | MessageTemps
   | MessageTermine
