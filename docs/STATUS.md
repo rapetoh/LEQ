@@ -2981,6 +2981,15 @@ builds de production, sans capture d'écran ni ligne de console. Politique de co
 conditions mises à jour (plantages en Allemagne, abonnements aux États-Unis, renouvellement
 automatique).
 
+Relu écran par écran le 2026-12-23. L'essai était dit quatre fois : une pastille « 7 jours
+offerts » sur chaque carte, le bouton, les conditions ; la pastille ne s'affiche plus que si les
+deux durées diffèrent sur l'essai. « renouvelé automatiquement » ne s'accordait à rien :
+« renouvellement automatique ». Le titre d'un abonné, « Complet est actif », se lisait comme un
+interrupteur : « Tu as Complet », aussi pour qui l'a reçu sans l'acheter (au lieu de « Complet »
+puis « Tu as déjà Complet. »). La fin d'un abonnement non renouvelé dit « Expire le … », comme les
+réglages de l'iPhone. Pages légales : « en cas de plantage », la promesse sur la voix couvre aussi
+les rapports, et l'essai gratuit « devient payant aux mêmes conditions ».
+
 ## Next
 
 **À remettre avant la boutique (2026-09-19).** Les limites du jour sont levées sur le projet

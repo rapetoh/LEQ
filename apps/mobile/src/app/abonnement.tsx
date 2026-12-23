@@ -108,6 +108,12 @@ export default function Abonnement() {
   }
 
   const abonne = store.data ?? null
+  // The button and the terms under it already say the trial: a card wears it only when the two
+  // durations differ on it, never the same pill on both.
+  const essaiDistinct =
+    offre.data?.annuel != null &&
+    offre.data?.mensuel != null &&
+    offre.data.annuel.joursEssai !== offre.data.mensuel.joursEssai
   const actif = achete || abonne !== null
 
   return (
@@ -133,7 +139,7 @@ export default function Abonnement() {
         <View style={styles.tete}>
           <Couronne taille={52} />
           <Text style={styles.titre} accessibilityRole="header">
-            {actif ? t('abonnement.actif', { nom }) : nom}
+            {actif || dejaLa ? t('abonnement.actif', { nom }) : nom}
           </Text>
           {abonne && !achete ? (
             <Text style={styles.sousTitre}>
@@ -143,9 +149,6 @@ export default function Abonnement() {
                   ? t('abonnement.renouvellement', { date: dateLongue.format(abonne.jusqua) })
                   : t('abonnement.fin', { date: dateLongue.format(abonne.jusqua) })}
             </Text>
-          ) : null}
-          {dejaLa && !actif ? (
-            <Text style={styles.sousTitre}>{t('abonnement.dejaOffert', { nom })}</Text>
           ) : null}
         </View>
 
@@ -198,6 +201,7 @@ export default function Abonnement() {
                 <CarteFormule
                   formule={offre.data.annuel}
                   libelle={t('abonnement.annuel')}
+                  essaiDistinct={essaiDistinct}
                   choisie={choisie === offre.data.annuel}
                   onChoisir={() => setDuree('annuel')}
                 />
@@ -206,6 +210,7 @@ export default function Abonnement() {
                 <CarteFormule
                   formule={offre.data.mensuel}
                   libelle={t('abonnement.mensuel')}
+                  essaiDistinct={essaiDistinct}
                   choisie={choisie === offre.data.mensuel}
                   onChoisir={() => setDuree('mensuel')}
                 />
@@ -264,11 +269,13 @@ function conditions(f: Formule): string {
 function CarteFormule({
   formule,
   libelle,
+  essaiDistinct,
   choisie,
   onChoisir,
 }: {
   formule: Formule
   libelle: string
+  essaiDistinct: boolean
   choisie: boolean
   onChoisir: () => void
 }) {
@@ -299,7 +306,7 @@ function CarteFormule({
       </View>
       <View style={styles.carteDroite}>
         <Text style={styles.prix}>{formule.prix}</Text>
-        {formule.joursEssai > 0 ? (
+        {essaiDistinct && formule.joursEssai > 0 ? (
           <View style={styles.pastille}>
             <Text style={styles.pastilleTexte}>
               {t('abonnement.joursOfferts', { n: formule.joursEssai })}

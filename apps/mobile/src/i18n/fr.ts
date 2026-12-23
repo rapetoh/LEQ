@@ -17,25 +17,24 @@ export const fr = {
     sAbonner: "S'abonner",
     // What Apple requires next to the button: the price after the trial, the renewal, how to stop.
     conditionsAn:
-      '{{prix}} par an, renouvelé automatiquement. Tu peux résilier à tout moment dans les réglages de ton compte Apple.',
+      '{{prix}} par an, renouvellement automatique. Tu peux résilier à tout moment dans les réglages de ton compte Apple.',
     conditionsMois:
-      '{{prix}} par mois, renouvelé automatiquement. Tu peux résilier à tout moment dans les réglages de ton compte Apple.',
+      '{{prix}} par mois, renouvellement automatique. Tu peux résilier à tout moment dans les réglages de ton compte Apple.',
     conditionsEssaiAn:
-      'Gratuit pendant {{n}} jours, puis {{prix}} par an, renouvelé automatiquement. Tu peux résilier à tout moment dans les réglages de ton compte Apple.',
+      'Gratuit pendant {{n}} jours, puis {{prix}} par an, renouvellement automatique. Tu peux résilier à tout moment dans les réglages de ton compte Apple.',
     conditionsEssaiMois:
-      'Gratuit pendant {{n}} jours, puis {{prix}} par mois, renouvelé automatiquement. Tu peux résilier à tout moment dans les réglages de ton compte Apple.',
+      'Gratuit pendant {{n}} jours, puis {{prix}} par mois, renouvellement automatique. Tu peux résilier à tout moment dans les réglages de ton compte Apple.',
     restaurer: 'Restaurer mes achats',
     conditions: 'Conditions',
     confidentialite: 'Confidentialité',
-    actif: '{{nom}} est actif',
+    actif: 'Tu as {{nom}}',
     renouvellement: 'Prochain renouvellement le {{date}}.',
-    fin: "Actif jusqu'au {{date}}.",
-    dejaOffert: 'Tu as déjà {{nom}}.',
+    fin: 'Expire le {{date}}.',
     gerer: 'Gérer mon abonnement',
     continuer: 'Continuer',
     indisponible: 'Les abonnements ne sont pas disponibles pour le moment.',
     echec: "L'achat n'a pas abouti. Réessaie dans un instant.",
-    enAttente: 'Ton achat attend une validation.',
+    enAttente: 'Ton achat est en attente de validation.',
     restaure: 'Ton abonnement est rétabli.',
     rienARestaurer: 'Aucun abonnement à rétablir sur ce compte Apple.',
     restaurationEchec: "La restauration n'a pas abouti. Réessaie dans un instant.",

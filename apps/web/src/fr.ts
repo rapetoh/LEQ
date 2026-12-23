@@ -116,8 +116,8 @@ export const fr = {
       {
         titre: 'Ce que LEQ conserve',
         paragraphes: [
-          "Ton adresse e-mail, ton prénom et ta photo si tu en ajoutes une, la région que tu choisis, tes réponses aux questions d'accueil, tes résultats, ta série, tes points, et ton abonnement si tu en prends un.",
-          "LEQ mesure aussi l'usage de l'application, comme les écrans ouverts, et reçoit un rapport quand elle plante, pour l'améliorer. Ces mesures ne contiennent ni ta voix ni ce que tu dis.",
+          "Ton adresse e-mail, ton prénom et ta photo si tu en ajoutes une, la région que tu choisis, tes réponses aux questions d'accueil, tes résultats, ta série, tes points et ton abonnement si tu en prends un.",
+          "LEQ mesure aussi l'usage de l'application, comme les écrans ouverts, et reçoit un rapport en cas de plantage, pour l'améliorer. Ces mesures et ces rapports ne contiennent ni ta voix ni ce que tu dis.",
         ],
       },
       {
@@ -160,7 +160,7 @@ export const fr = {
         titre: 'Les formules',
         paragraphes: [
           "LEQ propose une formule Gratuit et une formule Complet. L'abonnement Complet se souscrit, se paie et se résilie dans l'App Store ou Google Play, selon ton téléphone.",
-          "Il se renouvelle automatiquement à la fin de chaque période, sauf si tu le résilies au moins 24 heures avant. Un essai gratuit devient payant à son terme si tu ne l'as pas résilié.",
+          "Il se renouvelle automatiquement à la fin de chaque période, sauf si tu le résilies au moins 24 heures avant. À la fin d'un essai gratuit, il devient payant aux mêmes conditions.",
         ],
       },
       {

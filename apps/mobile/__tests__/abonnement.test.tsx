@@ -116,9 +116,11 @@ describe('l’offre Complet', () => {
     expect(ecran.getByText('Soit 5,00 € par mois')).toBeTruthy()
     expect(ecran.getByText('7,99 €')).toBeTruthy()
     expect(ecran.getByText('Essayer 7 jours gratuitement')).toBeTruthy()
+    // Both durations have the same trial: the button and the terms say it, no pill on the cards.
+    expect(ecran.queryByText('7 jours offerts')).toBeNull()
     expect(
       ecran.getByText(
-        'Gratuit pendant 7 jours, puis 59,99 € par an, renouvelé automatiquement. Tu peux résilier à tout moment dans les réglages de ton compte Apple.',
+        'Gratuit pendant 7 jours, puis 59,99 € par an, renouvellement automatique. Tu peux résilier à tout moment dans les réglages de ton compte Apple.',
       ),
     ).toBeTruthy()
   })
@@ -130,7 +132,7 @@ describe('l’offre Complet', () => {
     expect(ecran.getByText(/puis 7,99 € par mois/)).toBeTruthy()
     await act(async () => fireEvent.press(ecran.getByText('Essayer 7 jours gratuitement')))
     expect(acheter).toHaveBeenCalledWith(MENSUEL)
-    expect(ecran.getByText('Complet est actif')).toBeTruthy()
+    expect(ecran.getByText('Tu as Complet')).toBeTruthy()
     await act(async () => fireEvent.press(ecran.getByText('Continuer')))
     expect(mockBack).toHaveBeenCalled()
   })
@@ -139,7 +141,7 @@ describe('l’offre Complet', () => {
     ;(acheter as jest.Mock).mockResolvedValue('annule')
     const ecran = await rendre()
     await act(async () => fireEvent.press(ecran.getByText('Essayer 7 jours gratuitement')))
-    expect(ecran.queryByText('Complet est actif')).toBeNull()
+    expect(ecran.queryByText('Tu as Complet')).toBeNull()
     expect(ecran.queryByText(/n'a pas abouti/)).toBeNull()
   })
 
@@ -159,7 +161,7 @@ describe('l’offre Complet', () => {
       formule: 'complet',
       store: { jusqua: new Date('2027-01-30T10:00:00Z'), renouvele: true },
     })
-    expect(ecran.getByText('Complet est actif')).toBeTruthy()
+    expect(ecran.getByText('Tu as Complet')).toBeTruthy()
     expect(ecran.getByText('Prochain renouvellement le 30 janvier 2027.')).toBeTruthy()
     expect(ecran.queryByText('Essayer 7 jours gratuitement')).toBeNull()
     await act(async () => fireEvent.press(ecran.getByText('Gérer mon abonnement')))
@@ -168,8 +170,16 @@ describe('l’offre Complet', () => {
 
   it('ne vend pas Complet à qui l’a déjà reçu', async () => {
     const ecran = await rendre({ formule: 'complet' })
-    expect(ecran.getByText('Tu as déjà Complet.')).toBeTruthy()
+    expect(ecran.getByText('Tu as Complet')).toBeTruthy()
+    expect(ecran.queryByText('Complet')).toBeNull()
     expect(ecran.queryByText('Essayer 7 jours gratuitement')).toBeNull()
+  })
+
+  it('marque l’essai sur la seule durée qui en a un', async () => {
+    const ecran = await rendre({
+      offre: { annuel: ANNUEL, mensuel: { ...MENSUEL, joursEssai: 0 } },
+    })
+    expect(ecran.getAllByText('7 jours offerts')).toHaveLength(1)
   })
 
   it('le dit quand le magasin ne répond pas', async () => {
