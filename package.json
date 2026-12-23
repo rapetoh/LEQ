@@ -11,6 +11,7 @@
     "node": ">=22"
   },
   "scripts": {
+    "postinstall": "patch-package",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "lint": "npm run lint --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
@@ -22,6 +23,7 @@
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.3.7",
+    "patch-package": "^8.0.1",
     "prettier": "^3.6.2",
     "typescript": "~6.0.3"
   }

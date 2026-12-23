@@ -42,6 +42,13 @@ Rétor is one speech-to-speech session per debate on OpenAI's Realtime API,
 Measured on 2026-12-23 with a French turn: first audio 0.6 to 0.7 s after the floor passed on
 `gpt-realtime-2.1-mini`, 1.5 s on `gpt-realtime-2.1`. Cutting at 3 s was acknowledged at once.
 
+**Reasoning effort is `low`.** Measured the same day on a real debate with the default effort,
+the model spent 150 to 230 reasoning tokens before speaking: 1.2 to 1.7 s to the first audio, and
+1.8 s on the simulator's first turn. At `low` it spends 30 to 75 and speaks after 0.66 to 0.94 s,
+with answers as pointed (read side by side on the same turns). A warm-up response at session
+start saved almost nothing and is not used. Locally, a scripted second turn was heard 0.77 s after
+the floor passed.
+
 ## Cost
 
 Prices of 2026-12-23, per 1M tokens: audio in $10 (cached $0.30), audio out $20, text in $0.60,

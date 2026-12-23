@@ -1,0 +1,72 @@
+diff --git a/node_modules/react-native-audio-api/ios/audioapi/ios/system/AudioEngine.mm b/node_modules/react-native-audio-api/ios/audioapi/ios/system/AudioEngine.mm
+index d91ed60..68d962f 100644
+--- a/node_modules/react-native-audio-api/ios/audioapi/ios/system/AudioEngine.mm
++++ b/node_modules/react-native-audio-api/ios/audioapi/ios/system/AudioEngine.mm
+@@ -26,6 +26,8 @@
+ @interface AudioEngine () {
+   std::mutex _engineLock;
+   BOOL _isRebuildingAudioEngine;
++  // LEQ: whether Apple's voice processing is on for the current engine's input.
++  BOOL _leqTraitementVoix;
+ }
+ 
+ @property (nonatomic, strong)
+@@ -57,6 +59,41 @@ static AudioEngine *_sharedInstance = nil;
+   }
+ 
+   self.audioEngine = [[AVAudioEngine alloc] init];
++  _leqTraitementVoix = NO;
++}
++
++// LEQ: Apple's voice processing (echo cancellation, gain control) follows the session's mode. A
++// voice chat session, the face-à-face, has to hear the person over the voice the phone itself is
++// playing, so they can cut in by speaking. Every other recording keeps the raw microphone its
++// measures are made on. The engine is stopped for the switch, as Apple requires, and restarted
++// if it was running.
++- (void)leqAlignerTraitementVoix
++{
++  if (self.audioEngine == nil) {
++    return;
++  }
++  BOOL voulu = [[AVAudioSession sharedInstance].mode isEqualToString:AVAudioSessionModeVoiceChat];
++  if (voulu == _leqTraitementVoix) {
++    return;
++  }
++  AVAudioInputNode *entree = self.audioEngine.inputNode;
++  if (entree == nil) {
++    return;
++  }
++  BOOL tournait = [self.audioEngine isRunning];
++  if (tournait) {
++    [self.audioEngine stop];
++  }
++  NSError *erreur = nil;
++  if ([entree setVoiceProcessingEnabled:voulu error:&erreur]) {
++    _leqTraitementVoix = voulu;
++  } else {
++    NSLog(@"LEQ: voice processing %d refused: %@", voulu, [erreur debugDescription]);
++  }
++  if (tournait) {
++    [self.audioEngine prepare];
++    [self.audioEngine startAndReturnError:&erreur];
++  }
+ }
+ 
+ - (void)destroyAudioEngine
+@@ -186,6 +223,8 @@ static AudioEngine *_sharedInstance = nil;
+     return YES;
+   }
+ 
++  [self leqAlignerTraitementVoix];
++
+   AVAudioFormat *inputFormat = [self currentInputConnectionFormat];
+ 
+   if (inputFormat == nil) {
+@@ -458,6 +497,7 @@ static AudioEngine *_sharedInstance = nil;
+       self.sessionDeactivationInvalidatedGraph) {
+     [self rebuildAudioEngineAndResumeIfNeeded];
+   } else {
++    [self leqAlignerTraitementVoix];
+     [self materializeTrackedNodesIfNeeded];
+   }
+ 

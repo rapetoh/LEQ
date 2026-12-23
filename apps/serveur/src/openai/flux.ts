@@ -70,6 +70,8 @@ interface EvenementServeur {
   delta?: string
   transcript?: string
   error?: { message?: string }
+  /** The sentence a commit made, and the one a transcript belongs to. */
+  item_id?: string
   /** Speech boundaries from the server's voice detection, in milliseconds of audio sent. */
   audio_start_ms?: number
   audio_end_ms?: number
@@ -111,8 +113,16 @@ export class TranscripteurFluxOpenAI implements TranscripteurFlux {
     let debutParoleMs: number | null = null
     /** Milliseconds of audio sent since the session opened, the clock the boundaries use. */
     let envoyeMs = 0
-    /** Resolved by the next completed sentence, when `terminer` is waiting for one. */
-    let resoudreFin: (() => void) | null = null
+    /**
+     * Sentences the provider has closed and not yet transcribed. Its own voice detection
+     * commits a sentence at every pause, and the words come back up to a second later: a turn
+     * closed in between used to come back empty, and the person's whole turn was lost.
+     */
+    const enTranscription = new Set<string>()
+    /** A commit was sent and the provider has not said yet which sentence it made. */
+    let commitDemande = false
+    /** Called by every event that can end the wait in `terminer`; `force` ends it whatever. */
+    let resoudreFin: ((force?: boolean) => void) | null = null
 
     const assembler = () => [tour, courant].filter((piece) => piece !== '').join(' ')
 
@@ -169,8 +179,17 @@ export class TranscripteurFluxOpenAI implements TranscripteurFlux {
           return
         case 'input_audio_buffer.committed':
           octetsDepuisCommit = 0
+          commitDemande = false
+          if (evenement.item_id) enTranscription.add(evenement.item_id)
+          resoudreFin?.()
+          return
+        case 'conversation.item.input_audio_transcription.failed':
+          if (evenement.item_id) enTranscription.delete(evenement.item_id)
+          this.log?.warn({ message: evenement.error?.message }, 'openai realtime: phrase perdue')
+          resoudreFin?.()
           return
         case 'conversation.item.input_audio_transcription.completed': {
+          if (evenement.item_id) enTranscription.delete(evenement.item_id)
           const piece = (evenement.transcript ?? courant).trim()
           courant = ''
           octetsDepuisCommit = 0
@@ -180,14 +199,13 @@ export class TranscripteurFluxOpenAI implements TranscripteurFlux {
           options.surConsommation?.(jetonsDuSegment(evenement.usage))
           options.surSegment({ texte: assembler(), definitif: true })
           resoudreFin?.()
-          resoudreFin = null
           return
         }
         case 'error':
           this.log?.warn({ message: evenement.error?.message }, 'openai realtime: erreur')
           // A refused commit must not leave the turn waiting for words that will never come.
-          resoudreFin?.()
-          resoudreFin = null
+          commitDemande = false
+          resoudreFin?.(true)
           return
         default:
           return
@@ -196,13 +214,11 @@ export class TranscripteurFluxOpenAI implements TranscripteurFlux {
 
     socket.on('error', (erreur) => {
       this.log?.warn({ err: erreur }, 'openai realtime: socket en erreur')
-      resoudreFin?.()
-      resoudreFin = null
+      resoudreFin?.(true)
     })
     socket.on('close', () => {
       ferme = true
-      resoudreFin?.()
-      resoudreFin = null
+      resoudreFin?.(true)
     })
 
     const envoyerAudio = (octets: Uint8Array) => {
@@ -251,31 +267,36 @@ export class TranscripteurFluxOpenAI implements TranscripteurFlux {
       },
       terminer: async () => {
         if (ferme || !ouvert) return recolter()
-        // Nothing has been said since the provider closed its last sentence: the turn is
-        // already whole, and committing an empty buffer would only earn an error.
-        if (octetsDepuisCommit < OCTETS_MIN_COMMIT && courant === '') return recolter()
+        // Nothing has been said since the provider closed its last sentence, and that sentence
+        // is transcribed: the turn is already whole, and committing an empty buffer would only
+        // earn an error.
+        const aCommiter = octetsDepuisCommit >= OCTETS_MIN_COMMIT
+        if (!aCommiter && courant === '' && enTranscription.size === 0) return recolter()
         await new Promise<void>((resoudre) => {
-          const minuteur = setTimeout(() => {
+          const finir = () => {
+            clearTimeout(minuteur)
             resoudreFin = null
             resoudre()
-          }, ATTENTE_DERNIER_MOT_MS)
-          minuteur.unref?.()
-          resoudreFin = () => {
-            clearTimeout(minuteur)
-            resoudre()
           }
-          if (octetsDepuisCommit >= OCTETS_MIN_COMMIT) {
+          const minuteur = setTimeout(finir, ATTENTE_DERNIER_MOT_MS)
+          minuteur.unref?.()
+          resoudreFin = (force) => {
+            if (force || (!commitDemande && enTranscription.size === 0)) finir()
+          }
+          if (aCommiter) {
             // The floor passes while the person is mid-sentence: end the turn early rather than
             // wait for a silence the provider has not seen.
+            commitDemande = true
             socket.send(JSON.stringify({ type: 'input_audio_buffer.commit' }))
+          } else {
+            resoudreFin()
           }
         })
         return recolter()
       },
       fermer: () => {
         ferme = true
-        resoudreFin?.()
-        resoudreFin = null
+        resoudreFin?.(true)
         try {
           socket.close(1000, 'fin')
         } catch {

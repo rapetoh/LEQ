@@ -9,6 +9,7 @@ import {
   QuotaDebatsSchema,
   TheseSchema,
   TranscriptionDebatSchema,
+  VERSION_PROTOCOLE,
   type Debat,
   type MessageEntrant,
   type MessageSortant,
@@ -190,7 +191,13 @@ export class ClientDebat {
     this.socket = socket
     socket.onopen = () => {
       this.surEtat('ouverte')
-      this.envoyer({ type: 'bonjour', jeton, debat_id: debatId, depuis_tour: depuisTour })
+      this.envoyer({
+        type: 'bonjour',
+        jeton,
+        debat_id: debatId,
+        depuis_tour: depuisTour,
+        version: VERSION_PROTOCOLE,
+      })
     }
     socket.onmessage = (evenement) => {
       if (typeof evenement.data !== 'string') return

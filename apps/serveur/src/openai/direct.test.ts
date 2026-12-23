@@ -82,10 +82,15 @@ describe('la voix en direct de Rétor', () => {
       // drained
     }
     const reglage = recus.find((e) => e.type === 'session.update') as unknown as {
-      session: { audio: { input: { turn_detection: unknown }; output: { voice: string } } }
+      session: {
+        reasoning: { effort: string }
+        audio: { input: { turn_detection: unknown }; output: { voice: string } }
+      }
     }
     expect(reglage.session.audio.input.turn_detection).toBeNull()
     expect(reglage.session.audio.output.voice).toBe('cedar')
+    // Thinking long before speaking is a second of silence in a conversation.
+    expect(reglage.session.reasoning.effort).toBe('low')
     session.fermer()
   })
 

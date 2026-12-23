@@ -3081,6 +3081,55 @@ code, then won on the simulator in Difficile (« Objection repoussée », no sil
   whose `CFBundleShortVersionString` matches it, and the store version is 1.0, so `app.json` says
   `"version": "1.0"` (the exact string, not 1.0.0). Nothing in the app reads its version.
 
+## Le face-à-face devient une voix (2026-12-23)
+
+Roch rated the face-à-face -5 out of 10: a text chat with audio attached. What ships (the server's
+live route is in 3204a17, ADR-015):
+
+- **The screen is a live voice view** (`face-a-face/[debatId].tsx`, `components/debat/OrbeVoix.tsx`).
+  One shape in the middle moves with the voice of whoever speaks: gold for the person, blue for
+  Rétor, turning while he thinks, still and matte when the microphone is off or the debate is
+  paused. One status line says who has the floor. The written exchange opens under « Texte »; his
+  words appear in it at the pace of his voice. Micro, Mains libres, Pause, Terminer (confirmed).
+  Leaving the app pauses the debate. Entry in `docs/DESIGN-PASS.md`.
+- **Rétor answers live** on `gpt-realtime-2.1-mini` when the server says protocol 3 (`pret.direct`),
+  and the phone keeps listening while he speaks, with Apple's echo cancellation (`patches/`
+  applies voice processing in the debate's `voiceChat` session, applied by `postinstall`). A voice
+  over his stops him on the phone at once, `reprendre_parole.entendu_ms` tells the server where,
+  and the written turn keeps only the words heard, ending on « … » (`texteCoupe` mirrors the
+  server's `motsEntendus`). Against the server in production today (protocol 2) the app keeps the
+  written path, and its replies appear word by word at an estimated pace.
+- **Reasoning effort `low`**: first audio 0.66 to 0.94 s instead of 1.2 to 1.7 s (ADR-015).
+
+Found while driving the real providers, fixed, each with a test that fails on the old code:
+
+- **A turn lost to the transcriber** (production today): the provider commits a sentence at each
+  pause and sends its words up to a second later. « J'ai fini » pressed in between closed the turn
+  empty, and Rétor answered as if the person had said nothing. `terminer` now waits for every
+  committed sentence (3 s cap) (`openai/flux.ts`, `flux.test.ts`).
+- **A dead microphone after « Reprendre le débat »**: the new screen opened its recorder while the
+  old one was still closing the shared audio engine. A debate's audio now waits for the previous
+  one to hand the engine back (`debatAudio.ts`, `debatAudio.test.ts`).
+
+Walked on the iPhone 18 Pro simulator against a local server: with the real providers, the
+person's turn, « Rétor réfléchit », « Rétor te répond », 13 s of his voice through the speakers
+with no false cut; with stubs, mute, pause and resume (the server gets `micro` false then true),
+the text panel, the end confirmation and « Analyse du débat ». Not seen on a phone yet: a cut by
+voice with sound (the Mac's output was muted) and the hands-free ring.
+
+**Open, Roch only:** the server's `fly deploy` was refused by the permission check on
+2026-12-23. Until it runs, production stays on protocol 2 and keeps the lost-turn bug; build 74
+must not ship before it. **Rebecca** hears `cedar` and `marin` before the store build.
+
+**App Store Connect and RevenueCat (2026-12-23).** Paid Apps agreement active. The two
+subscriptions exist in group « Complet »: `leq_complet_mensuel` 7,99 € and `leq_complet_annuel`
+59,99 €, 7 days free, 175 territories, « Prepare for Submission »; they are attached to version
+1.0 once a build is selected on it. RevenueCat: products, entitlement `complet`, offering
+`default`, webhook « Serveur LEQ » active. The « Configuration temporaire » API key is revoked;
+revoking the « Serveur LEQ » key was refused by the permission check and it stays. The App Store
+Server Notifications URL (Production and Sandbox, version 2) waits for Roch's RevenueCat password
+to reveal it (LEQ iOS, Apple Server to Server notification settings).
+
 ## Next
 
 **Avant le 6 janvier 2027 (lu le 2026-12-23, ADR-014).** OpenAI arrête `gpt-4o-mini-tts` le 6 janvier
@@ -3113,17 +3162,18 @@ spoken), 529 scenes, all `provisoire`. No grid published (three drafts, none by 
 play on the hosted project dates from 2026-11-14. What stands between this and the store, in order:
 
 1. **Roch, and only Roch.**
-   - The RevenueCat account: without it Complet cannot be bought and the app launches free only.
-   - A Sentry account and its DSN: crash reporting.
-   - A lawyer reads the statement and the conditions published in `apps/web`.
-   - Backups: the Supabase free plan keeps none; Pro is the decision before real users.
-   - The Resend account (decided 2026-10-10, Roch comes back to it): sign-in codes still leave from the test Gmail; free plan capped at 100 e-mails a day.
-   - The test announcement « Roch est hyper belle!!! », visible to everyone; he said « not yet ».
-2. **Rebecca, through Roch.** Publish a grid (it scores the duels, the Arena and the first take)
-   and read the 529 provisional scenes, or correct them in her admin.
+   - `fly deploy` of the server (protocol 3 and the lost-turn fix), refused to me on 2026-12-23. Build 74 waits for it.
+   - His RevenueCat password, to reveal the App Store Server Notifications URL; I paste it into App Store Connect.
+   - The Resend account before launch (decided 2026-10-10): sign-in codes still leave from the test Gmail; free plan capped at 100 e-mails a day.
+   - Decided on 2026-12-23: Sentry and RevenueCat are set up, no Supabase Pro, no lawyer, Android parked, the test announcement is mine to retire.
+2. **Rebecca, through Roch.** Publish a grid (it scores the duels, the Arena and the first take),
+   read the 529 provisional scenes, or correct them in her admin, and hear Rétor's voices
+   (`cedar`, `marin`) before the store build.
 3. **Me, at the store.** `activer-essai.mjs --eteindre` (the plan limits mean what they sell, and a new person starts La Ville with three places);
-   the screenshots (`docs/STORE.md` was rewritten for La Ville on 2026-12-06); the
-   first Android build, never run on a device.
+   the screenshots (`docs/STORE.md` was rewritten for La Ville on 2026-12-06); build 74 from a
+   clean worktree once the server is deployed, then the two subscriptions attached to 1.0; the
+   live La Ville replies off `gpt-4o-mini-tts` before 6 January, `gpt-4.1` before 14 January,
+   the transcriber before 26 February (ADR-014).
 
 ## Acceptance lists of later phases (from the plan, expanded before each phase starts)
 

@@ -50,6 +50,14 @@ const OCTETS_MIN_COMMIT = 100 * OCTETS_PAR_MS
  */
 const JETONS_MAX_REPONSE = 1500
 
+/**
+ * How much the model thinks before it speaks. Left to itself it spent 150 to 230 tokens on it and
+ * started talking 1.2 to 1.7 s after the floor passed; at « low », 30 to 75 tokens and 0.66 to
+ * 0.94 s, with answers as pointed (measured on 2026-12-23, five turns each). A debate is a
+ * conversation: the second of silence costs more than the depth it buys.
+ */
+const EFFORT_REFLEXION = 'low'
+
 /** How long the session may take to open before an answer gives up on it. */
 const OUVERTURE_MAX_MS = 8_000
 
@@ -292,6 +300,7 @@ class SessionDirecteOpenAI implements SessionDirecte {
           output_modalities: ['audio'],
           instructions: consigneDirecte(this.contexte),
           max_output_tokens: JETONS_MAX_REPONSE,
+          reasoning: { effort: EFFORT_REFLEXION },
           audio: {
             input: {
               format: { type: 'audio/pcm', rate: 24000 },

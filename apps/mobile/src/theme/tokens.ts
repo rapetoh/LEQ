@@ -48,6 +48,14 @@ export const couleurs = {
   socleTouche: '#c8d3e6',
   orangeSocle: '#c24300',
   blanc: '#FFFFFF',
+  // Rétor's voice in the face-à-face: a cool blue that goes white at the heart, against the
+  // person's gold (components/debat/OrbeVoix.tsx).
+  voixRetor: '#6E95E6',
+  voixRetorClair: '#9DB8F2',
+  voixRetorPale: '#C9D8FA',
+  voixRetorBlanc: '#F4F7FF',
+  voixToiPale: '#FFF4DC',
+  voixToiVoile: '#FFE0A8',
 } as const
 
 export const rayons = {
