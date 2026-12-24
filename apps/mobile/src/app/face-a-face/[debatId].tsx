@@ -24,7 +24,6 @@ import { AnneauProgression } from '@/components/AnneauProgression'
 import { useBarreEtatClaire } from '@/components/BarreEtat'
 import { Bulle } from '@/components/Bulle'
 import { OrbeVoix, type ModeOrbe } from '@/components/debat/OrbeVoix'
-import { PortraitRetor } from '@/components/PortraitRetor'
 import { Bouton } from '@/components/ui/Bouton'
 import { Icone, type NomMaterial, type NomSF } from '@/components/ui/Icone'
 import { Titre } from '@/components/ui/Titre'
@@ -58,6 +57,9 @@ import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
 type Phase = 'connexion' | 'a_toi' | 'reflexion' | 'retor' | 'interrompu' | 'termine'
 
 type Ligne = { numero: number; locuteur: 'utilisateur' | 'retor'; texte: string }
+
+/** Rétor from the city, head and shoulders, drawn by `store/art.mjs` (`retorBuste`). */
+const BUSTE_RETOR = require('../../../assets/arene/retor-buste.png')
 
 const SILENCE_PAR_DEFAUT_MS = 2200
 /** How often the shape is fed the loudness of whoever speaks. */
@@ -349,6 +351,12 @@ export default function FaceAFace() {
     if (phase === 'termine' || phase === 'interrompu') void audio.current.fermerMicro()
   }, [phase])
 
+  // Over, it goes straight to the debrief, which waits for the analysis itself. A screen between
+  // the two said « Analyse du débat » above a « Voir le débrief » that opened on the same wait.
+  useEffect(() => {
+    if (phase === 'termine') router.replace(`/face-a-face/${debatId}/debrief`)
+  }, [phase, debatId, router])
+
   useEffect(() => {
     const sonore = audio.current
     let vivant = true
@@ -606,12 +614,6 @@ export default function FaceAFace() {
           >
             {t('debat.debriefEnCoursDetail')}
           </Text>
-          <View style={styles.actionsCentre}>
-            <Bouton
-              libelle={t('debat.voirDebrief')}
-              onPress={() => router.replace(`/face-a-face/${debatId}/debrief`)}
-            />
-          </View>
         </View>
       </FondSombre>
     )
@@ -705,10 +707,6 @@ export default function FaceAFace() {
               {restantes === null ? '--:--' : formater(restantes)}
             </Text>
           </View>
-          <View style={styles.identite}>
-            <PortraitRetor taille={26} />
-            <Text style={[styles.identiteNom, { color: theme.heroTexte }]}>{t('debat.retor')}</Text>
-          </View>
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={texteVisible ? t('debat.masquerTexte') : t('debat.afficherTexte')}
@@ -760,7 +758,13 @@ export default function FaceAFace() {
           layout={LinearTransition.duration(320)}
           style={[styles.scene, texteVisible ? styles.sceneRangee : styles.sceneColonne]}
         >
-          <OrbeVoix mode={mode} niveau={niveau} compte={compte} taille={tailleOrbe} />
+          <OrbeVoix
+            mode={mode}
+            niveau={niveau}
+            compte={compte}
+            taille={tailleOrbe}
+            portrait={BUSTE_RETOR}
+          />
           <View style={[styles.etat, texteVisible && styles.etatRangee]}>
             <Text
               accessibilityRole="header"
@@ -1085,8 +1089,6 @@ const styles = StyleSheet.create({
     lineHeight: 17,
     fontVariant: ['tabular-nums'],
   },
-  identite: { flexDirection: 'row', alignItems: 'center', gap: 7 },
-  identiteNom: { fontFamily: polices.bold, fontSize: 15, lineHeight: 20 },
   pastille: {
     flexDirection: 'row',
     alignItems: 'center',

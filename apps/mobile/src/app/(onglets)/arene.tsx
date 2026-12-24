@@ -579,8 +579,11 @@ export function PorteFaceAFace() {
   const aOffrir = useFormuleAOffrir(quota.data?.formule)
   const restantes = quota.data?.restants ?? null
   const aReprendre = reprise.data ?? null
-  // A session still open is the one on the resume card, not a past debate.
-  const passes = (mesDebats.data ?? []).filter((debat) => debat.statut !== 'ouverte')
+  // A session still open is the one on the resume card, not a past debate; one left before the
+  // person said a word is not a debate they held, and it read « 1 min de parole ».
+  const passes = (mesDebats.data ?? []).filter(
+    (debat) => debat.statut !== 'ouverte' && debat.secondes_parlees > 0,
+  )
 
   return (
     <>

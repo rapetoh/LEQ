@@ -1003,7 +1003,6 @@ export const fr = {
     debriefRelire: 'Relire le débat',
     debriefMasquer: 'Masquer le débat',
     debriefAutre: 'Un autre débat',
-    voirDebrief: 'Voir le débrief',
 
     // Refus.
     refusTitre: 'Le débat ne peut pas commencer',

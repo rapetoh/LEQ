@@ -1,7 +1,8 @@
 import { useEffect } from 'react'
-import { StyleSheet, View } from 'react-native'
+import { StyleSheet, View, type ImageSourcePropType } from 'react-native'
 import Animated, {
   useAnimatedProps,
+  useAnimatedStyle,
   useFrameCallback,
   useSharedValue,
   withTiming,
@@ -15,6 +16,10 @@ import { couleurs } from '@/theme/tokens'
 // middle, that moves with whoever is speaking. Rétor is cool, blue going white at the heart; the
 // person is the app's gold. While he thinks the shape turns slowly on itself; paused or waiting
 // for the line, it dims and barely breathes. Nothing here is a chat.
+//
+// Rétor's face sits at its heart (2026-12-24): a person who debates looks at the one they argue
+// with, and a shape alone did not say who that was. The shape is the ring of voice around him,
+// blue when he speaks, gold when he listens to the person.
 //
 // It is drawn on the UI thread: the loudness arrives as a shared value, ten to thirty times a
 // second, and the shape follows it with a fast attack and a slower release, the way a level meter
@@ -93,9 +98,14 @@ type Props = {
   compte: SharedValue<number>
   /** The diameter of the shape at rest. The drawing leaves room around it for the halo. */
   taille: number
+  /** The face at the heart of the shape, round, inside the ring of voice. */
+  portrait?: ImageSourcePropType
 }
 
-export function OrbeVoix({ mode, niveau, compte, taille }: Props) {
+/** The face's diameter against the shape's: the voice keeps a ring around it, wider as it rises. */
+const PART_PORTRAIT = 0.8
+
+export function OrbeVoix({ mode, niveau, compte, taille, portrait }: Props) {
   const cote = Math.round(taille * 1.5)
   const c = cote / 2
   const rayon = taille / 2
@@ -141,6 +151,11 @@ export function OrbeVoix({ mode, niveau, compte, taille }: Props) {
   // back a little. Dimming it harder lets the night show through and turns the gold to mud.
   const ensemble = useAnimatedProps(() => ({ opacity: 1 - repos.value * 0.1 }))
   const coeur = useAnimatedProps(() => ({ opacity: 1 - repos.value * 0.75 }))
+  // He leans into his own voice a little and steps back with the shape when the debate rests.
+  const visage = useAnimatedStyle(() => ({
+    opacity: 1 - repos.value * 0.3,
+    transform: [{ scale: 1 + amplitude.value * teinte.value * 0.04 - repos.value * 0.03 }],
+  }))
   const decompte = useAnimatedProps(() => ({
     strokeDashoffset: circonference * (1 - compte.value),
     opacity: compte.value > 0 ? 1 : 0,
@@ -212,10 +227,26 @@ export function OrbeVoix({ mode, niveau, compte, taille }: Props) {
           animatedProps={decompte}
         />
       </Svg>
+      {portrait ? (
+        <Animated.Image
+          source={portrait}
+          accessibilityIgnoresInvertColors
+          style={[
+            styles.portrait,
+            {
+              width: taille * PART_PORTRAIT,
+              height: taille * PART_PORTRAIT,
+              borderRadius: (taille * PART_PORTRAIT) / 2,
+            },
+            visage,
+          ]}
+        />
+      ) : null}
     </View>
   )
 }
 
 const styles = StyleSheet.create({
   cadre: { alignItems: 'center', justifyContent: 'center' },
+  portrait: { position: 'absolute', overflow: 'hidden' },
 })

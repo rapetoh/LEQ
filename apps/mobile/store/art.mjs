@@ -78,6 +78,18 @@ export const IMAGES = {
       camera: { position: [-0.25, 0.75, 2.7], cible: [0, 0.64, 0], fov: 31 },
     },
   },
+  // Not for the store: the app's face of Rétor at the heart of the face-à-face's voice shape,
+  // copied to assets/arene/retor-buste.png.
+  retorBuste: {
+    taille: [200, 200],
+    commande: {
+      type: 'portrait',
+      perso: 'retor',
+      expression: 'neutre',
+      cap: 0.15,
+      camera: { position: [-0.15, 0.9, 2.5], cible: [0, 0.78, 0], fov: 30 },
+    },
+  },
   // The judge, pleased: the case is won.
   jugeJoie: {
     taille: [402, 560],

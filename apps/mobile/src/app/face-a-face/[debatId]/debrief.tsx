@@ -62,12 +62,12 @@ export default function Debrief() {
   const hautTranscription = useRef(0)
   const hautTours = useRef(new Map<number, number>())
   const rafraichir = debat.refetch
-  // Read as soon as there is a note: the count of turns sits under the title, and a tapped
-  // moment opens the debate at its turn.
+  // Read at once, the debate being over: the count of turns sits under the title, a tapped
+  // moment opens the debate at its turn, and a debate where nobody spoke offers nothing to reread.
   const transcription = useQuery({
     queryKey: ['transcription_debat', debatId],
     queryFn: () => chargerTranscription(debatId),
-    enabled: debatId !== '' && (relire || debrief !== null),
+    enabled: debatId !== '',
     staleTime: 60_000,
   })
 
@@ -250,21 +250,24 @@ export default function Debrief() {
           </Pressable>
         ) : null}
 
-        <Pressable
-          accessibilityRole="button"
-          onPress={() => setRelire((ouvert) => !ouvert)}
-          style={({ pressed }) => [styles.relire, pressed && { opacity: 0.85 }]}
-        >
-          <Text style={[typographie.corpsFort, { color: theme.voix }]}>
-            {relire ? t('debat.debriefMasquer') : t('debat.debriefRelire')}
-          </Text>
-          <Icone
-            sf={relire ? 'chevron.up' : 'chevron.down'}
-            material={relire ? 'expand-less' : 'expand-more'}
-            taille={16}
-            couleur={theme.voix}
-          />
-        </Pressable>
+        {/* A debate where nobody spoke has nothing to read again. */}
+        {tours.length === 0 ? null : (
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => setRelire((ouvert) => !ouvert)}
+            style={({ pressed }) => [styles.relire, pressed && { opacity: 0.85 }]}
+          >
+            <Text style={[typographie.corpsFort, { color: theme.voix }]}>
+              {relire ? t('debat.debriefMasquer') : t('debat.debriefRelire')}
+            </Text>
+            <Icone
+              sf={relire ? 'chevron.up' : 'chevron.down'}
+              material={relire ? 'expand-less' : 'expand-more'}
+              taille={16}
+              couleur={theme.voix}
+            />
+          </Pressable>
+        )}
 
         {relire ? (
           <View
@@ -292,7 +295,8 @@ export default function Debrief() {
           <Bouton
             libelle={t('commun.retour')}
             variante="secondaire"
-            onPress={() => allerAOnglet('moi')}
+            // Back to the Arène, where the face-à-face's door is (it was on Moi until December).
+            onPress={() => allerAOnglet('arene')}
           />
         </View>
       </DefilementVerre>

@@ -135,6 +135,17 @@ describe('la porte du face-à-face', () => {
     expect(ecran.queryByText('Comment ça se passe')).toBeNull()
   })
 
+  it('ne liste pas un débat quitté avant d’avoir parlé', async () => {
+    const ecran = await rendre({
+      passes: [
+        debat('d1', 'Le mérite est un mythe.', 'terminee', 190),
+        debat('d2', 'Une thèse quittée.', 'terminee', 0),
+      ],
+    })
+    expect(ecran.getByText('« Le mérite est un mythe. »')).toBeTruthy()
+    expect(ecran.queryByText('« Une thèse quittée. »')).toBeNull()
+  })
+
   it('ouvre le débrief du débat qu’on touche', async () => {
     const ecran = await rendre({
       passes: [debat('d1', 'Le mérite est un mythe.', 'terminee', 190)],

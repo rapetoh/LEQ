@@ -3208,6 +3208,19 @@ says who did not come (« Personne n'a rejoint », « Rebecca n'a pas répondu �
 answered reads « Pas de réponse », and the page ends on « Relancer le duel », which opens the same
 subject again. Walked on the iPhone 18 Pro Max simulator.
 
+**Rétor's face in the face-à-face (2026-12-24).** The debate showed an abstract shape while the
+door showed Rétor; the reason recorded for the voice view (a person who debates looks at their
+opponent) asked for his face. His head and shoulders, rendered from La Ville
+(`assets/arene/retor-buste.png`, recipe `retorBuste` in `store/art.mjs`), sit at the heart of
+`OrbeVoix`, the shape now a ring of voice around him, blue when he speaks, gold when he listens;
+the header's small portrait went. The end goes straight to the debrief (the screen between said
+« Analyse du débat » over a « Voir le débrief » that opened on the same wait), « Relire le débat »
+shows only when there is a turn to read, the debrief's « Retour » leads to L'Arène instead of Moi
+(the door moved there in December), and a debate left before the first word is no longer listed
+as « 1 min de parole » (it costs no session either, read on the door). Walked on the iPhone 18
+Pro Max simulator with two debates opened and ended at once; the blue state was looked at by
+forcing it locally for one screenshot, not committed.
+
 ## Next
 
 **Avant le 6 janvier 2027 (lu le 2026-12-23, ADR-014).** OpenAI arrête `gpt-4o-mini-tts` le 6 janvier
