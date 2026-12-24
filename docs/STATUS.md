@@ -3197,6 +3197,17 @@ taller body. Every chair, armchair, bench, desk and seated place in them now com
 the tables in each decor (rendered before and after; Nadia's face on the bank internship walked on
 the iPhone 18 Pro Max simulator). Reaches the phones with the next build.
 
+**Premium pass, first two screens (2026-12-24).** The Arène's Face-à-face drew « Commencer le
+débat » at a third of its size, off centre: iOS's own label fitting (`adjustsFontSizeToFit`) had
+sized it once and never grew it back. `Bouton` now measures its label itself (full size when it
+fits, never under four fifths, `libelleBouton.test.tsx`), so no button can do it again. An expired
+duel said the same fact four times (« Personne n'a répondu à temps » on the badge and again,
+truncated to a stray « | », in the list; « Le duel a expiré », « Tu n'as pas répondu à temps » and
+« Pas encore de réponse » on its page) and offered nothing to do. It now wears « Expiré », the line
+says who did not come (« Personne n'a rejoint », « Rebecca n'a pas répondu »…), a seat that never
+answered reads « Pas de réponse », and the page ends on « Relancer le duel », which opens the same
+subject again. Walked on the iPhone 18 Pro Max simulator.
+
 ## Next
 
 **Avant le 6 janvier 2027 (lu le 2026-12-23, ADR-014).** OpenAI arrête `gpt-4o-mini-tts` le 6 janvier

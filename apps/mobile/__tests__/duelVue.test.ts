@@ -103,7 +103,18 @@ describe('the line under a duel', () => {
     )
     expect(ligneEtat(duel({ ...clos, verdict: 'egalite' }), MAINTENANT)).toBe('Égalité')
     expect(ligneEtat(duel({ ...clos, verdict: 'sans_verdict' }), MAINTENANT)).toBe('Sans verdict')
-    expect(ligneEtat(duel({ statut: 'expire' }), MAINTENANT)).toBe("Personne n'a répondu à temps")
+  })
+
+  it('an expired duel says who did not come, not « expiré » a second time', () => {
+    const expire = { statut: 'expire' as const }
+    expect(ligneEtat(duel({ ...expire, adversaire: null }), MAINTENANT)).toBe(
+      "Personne n'a rejoint",
+    )
+    expect(ligneEtat(duel({ ...expire, moi: cote(true) }), MAINTENANT)).toBe(
+      "Rebecca n'a pas répondu",
+    )
+    expect(ligneEtat(duel({ ...expire, lui: cote(true) }), MAINTENANT)).toBe("Tu n'as pas répondu")
+    expect(ligneEtat(duel(expire), MAINTENANT)).toBe("Personne n'a répondu")
   })
 })
 

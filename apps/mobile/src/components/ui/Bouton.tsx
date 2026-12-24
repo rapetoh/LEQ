@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import {
   ActivityIndicator,
   Platform,
@@ -38,7 +38,9 @@ type Props = {
 }
 
 // A label stays on one line: a long one shrinks a little (to four fifths) rather than wrapping
-// inside a 56 point button, as the mockup never shows a two-line button.
+// inside a 56 point button, as the mockup never shows a two-line button. The shrink is measured
+// here, not left to iOS: its own fitting (`adjustsFontSizeToFit`) drew « Commencer le débat » at
+// a third of its size in the Arène on 2026-12-24 and never grew it back.
 export function Bouton({
   libelle,
   onPress,
@@ -98,6 +100,7 @@ export function Bouton({
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={libelle}
       accessibilityState={{ disabled: inactif, busy: chargement }}
       {...(accessibilityHint ? { accessibilityHint } : {})}
       disabled={inactif}
@@ -117,25 +120,59 @@ export function Bouton({
         <View style={styles.avecIcone}>
           {icone}
           <Text
-            style={[typographie.bouton, { color: couleurTexte }]}
+            style={[typographie.bouton, styles.libelleIcone, { color: couleurTexte }]}
             numberOfLines={1}
-            adjustsFontSizeToFit
-            minimumFontScale={0.8}
           >
             {libelle}
           </Text>
         </View>
       ) : (
-        <Text
-          style={[typographie.bouton, { color: couleurTexte }]}
-          numberOfLines={1}
-          adjustsFontSizeToFit
-          minimumFontScale={0.8}
-        >
-          {libelle}
-        </Text>
+        <Libelle texte={libelle} couleur={couleurTexte} />
       )}
     </Pressable>
+  )
+}
+
+/** The smallest a label may get, against its full size. */
+const ECHELLE_MIN = 0.8
+
+/**
+ * The label on one line: drawn at full size when it fits, otherwise shrunk just enough, never
+ * under four fifths. Its full width is read from a copy nobody sees, laid out in a wide box.
+ */
+function Libelle({ texte, couleur }: { texte: string; couleur: string }) {
+  const [place, setPlace] = useState(0)
+  const [plein, setPlein] = useState(0)
+  const echelle = place > 0 && plein > place ? Math.max(ECHELLE_MIN, place / plein) : 1
+  return (
+    <View style={styles.libelle} onLayout={(e) => setPlace(e.nativeEvent.layout.width)}>
+      <Text
+        style={[
+          typographie.bouton,
+          { color: couleur },
+          echelle < 1 && {
+            fontSize: typographie.bouton.fontSize * echelle,
+            lineHeight: typographie.bouton.lineHeight * echelle,
+          },
+        ]}
+        numberOfLines={1}
+      >
+        {texte}
+      </Text>
+      <View
+        style={styles.mesure}
+        pointerEvents="none"
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+      >
+        <Text
+          style={[typographie.bouton, styles.mesureTexte]}
+          onLayout={(e) => setPlein(e.nativeEvent.layout.width)}
+        >
+          {texte}
+        </Text>
+      </View>
+    </View>
   )
 }
 
@@ -149,6 +186,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   avecIcone: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  libelleIcone: { flexShrink: 1 },
+  // The label's box spans the button, so its width is the room the label has.
+  libelle: { alignSelf: 'stretch', alignItems: 'center' },
+  mesure: { position: 'absolute', top: 0, left: 0, width: 2000, opacity: 0 },
+  mesureTexte: { alignSelf: 'flex-start' },
   // The mockup's orange glow: 0 10px 24px at 30 percent.
   lueur: Platform.select({
     ios: {

@@ -30,8 +30,13 @@ export function badgeDuel(duel: Pick<DuelVue, 'statut'>): BadgeDuel {
 /** The status line of a duel in the list, with what is left of the 48 h while it is open. */
 export function ligneEtat(duel: DuelVue, maintenant: Date = new Date()): string {
   const nom = nomAdversaire(duel)
-  // A finished duel wears its badge; the line under it says the outcome, never « Terminé » again.
-  if (duel.statut === 'expire') return t('duel.ligne.expire')
+  // A finished duel wears its badge; the line under it says the outcome, never the badge again.
+  if (duel.statut === 'expire') {
+    if (!duel.adversaire) return t('duel.ligne.expireSansAdversaire')
+    if (duel.moi.a_parle) return t('duel.ligne.expireSansReponse', { nom })
+    if (duel.lui.a_parle) return t('duel.ligne.expireSansMaReponse')
+    return t('duel.ligne.expirePersonne')
+  }
   if (duel.statut === 'clos') {
     switch (issueDuel(duel)) {
       case 'gagne':

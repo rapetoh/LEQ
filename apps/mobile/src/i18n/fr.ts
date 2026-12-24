@@ -841,7 +841,11 @@ export const fr = {
       perdu: '{{nom}} gagne',
       egalite: 'Égalité',
       sansVerdict: 'Sans verdict',
-      expire: "Personne n'a répondu à temps",
+      // An expired duel wears « Expiré »; the line says who did not come.
+      expireSansAdversaire: "Personne n'a rejoint",
+      expireSansReponse: "{{nom}} n'a pas répondu",
+      expireSansMaReponse: "Tu n'as pas répondu",
+      expirePersonne: "Personne n'a répondu",
     },
     // C5 · Défier un ami, or the player of a house (« Le quartier »).
     nouveauTitre: 'Défier un ami',
@@ -855,9 +859,11 @@ export const fr = {
     // C6 · Le duel.
     ouvert: 'En cours',
     termine: 'Terminé',
+    expire: 'Expiré',
     toi: 'Toi',
     aParle: 'Réponse envoyée',
     pasEncoreParle: 'Pas encore de réponse',
+    pasDeReponse: 'Pas de réponse',
     vainqueur: 'Vainqueur',
     invitationCorps: 'La personne invitée peut répondre sans installer LEQ.',
     envoyerInvitation: "Envoyer l'invitation",
@@ -884,10 +890,8 @@ export const fr = {
     motsParMin: 'mots/min',
     bequilles: 'béquilles',
     silences: 'silences tenus',
-    expireTitre: 'Le duel a expiré',
-    expireSansReponse: "{{nom}} n'a pas répondu à temps.",
-    expireSansMaReponse: "Tu n'as pas répondu à temps.",
     revanche: 'Revanche, même sujet',
+    relancer: 'Relancer le duel',
   },
   debat: {
     // E0 · La porte, sur Moi.

@@ -179,15 +179,31 @@ describe('le duel, écran par état', () => {
     expect(ecran.queryByText('Tu gagnes.')).toBeNull()
   })
 
-  it('says who stayed silent when the duel expired', async () => {
+  it('says who stayed silent when the duel expired, once, and offers to play it again', async () => {
     const ecran = await rendre({
       statut: 'expire',
       clos_le: new Date().toISOString(),
       moi: cote(true, { chemin_audio: 'a/1.m4a' }),
       lui: cote(false),
     })
-    expect(ecran.getByText('Le duel a expiré')).toBeTruthy()
-    expect(ecran.getByText("Rebecca n'a pas répondu à temps.")).toBeTruthy()
+    expect(ecran.getByText('Expiré')).toBeTruthy()
+    expect(ecran.getByText('Pas de réponse')).toBeTruthy()
+    expect(ecran.queryByText(/encore/)).toBeNull()
+    expect(ecran.queryByText(/a expiré/)).toBeNull()
+    expect(ecran.getByText('Relancer le duel')).toBeTruthy()
+  })
+
+  it('an expired invitation nobody took says so in the empty seat', async () => {
+    const ecran = await rendre({
+      statut: 'expire',
+      adversaire: null,
+      clos_le: new Date().toISOString(),
+      moi: cote(false),
+      lui: cote(false),
+    })
+    expect(ecran.getByText("Personne n'a rejoint")).toBeTruthy()
+    expect(ecran.queryByText('Place libre')).toBeNull()
+    expect(ecran.getByText('Relancer le duel')).toBeTruthy()
   })
 })
 

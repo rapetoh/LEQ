@@ -789,10 +789,14 @@ function LigneDuel({ duel, premiere }: { duel: DuelVue; premiere: boolean }) {
   const aToi = duel.statut === 'ouvert' && duel.adversaire !== null && !duel.moi.a_parle
   const badge = badgeDuel(duel)
   const nom = nomAdversaire(duel)
+  // Nobody took the seat and the time is up: that is the row's title, and the badge says the rest.
+  const personne = !duel.adversaire && duel.statut === 'expire'
+  const seul = personne ? t('duel.ligne.expireSansAdversaire') : t('duel.sansAdversaire')
+  const etat = personne ? null : ligneEtat(duel)
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={duel.adversaire ? t('duel.vs', { nom }) : t('duel.sansAdversaire')}
+      accessibilityLabel={duel.adversaire ? t('duel.vs', { nom }) : seul}
       onPress={() => router.push(`/duel/${duel.id}`)}
       style={({ pressed }) => [pressed && { opacity: 0.8 }]}
     >
@@ -820,7 +824,7 @@ function LigneDuel({ duel, premiere }: { duel: DuelVue; premiere: boolean }) {
                 {` ${nom}`}
               </>
             ) : (
-              t('duel.sansAdversaire')
+              seul
             )}
           </Text>
           <Text style={[typographie.petit, { color: theme.texteSecondaire }]} numberOfLines={2}>
@@ -846,19 +850,21 @@ function LigneDuel({ duel, premiere }: { duel: DuelVue; premiere: boolean }) {
                     { color: badge === 'termine' ? theme.succes : theme.texteTertiaire },
                   ]}
                 >
-                  {badge === 'termine' ? t('duel.termine') : t('duel.ligne.expire')}
+                  {badge === 'termine' ? t('duel.termine') : t('duel.expire')}
                 </Text>
               </View>
             ) : null}
-            <Text
-              style={[
-                styles.etatDuel,
-                { color: aToi ? couleurs.rouge : theme.texteTertiaire, flex: 1 },
-              ]}
-              numberOfLines={1}
-            >
-              {ligneEtat(duel)}
-            </Text>
+            {etat ? (
+              <Text
+                style={[
+                  styles.etatDuel,
+                  { color: aToi ? couleurs.rouge : theme.texteTertiaire, flex: 1 },
+                ]}
+                numberOfLines={1}
+              >
+                {etat}
+              </Text>
+            ) : null}
           </View>
         </View>
         <View

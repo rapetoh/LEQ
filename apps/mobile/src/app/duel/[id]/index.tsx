@@ -172,16 +172,24 @@ export default function EcranDuel() {
             prenom={profil.data?.prenom ?? null}
             avatar={urlAvatar(profil.data?.avatar_chemin)}
             cote={duel.moi}
+            fini={duel.statut !== 'ouvert'}
             vainqueur={issue === 'gagne'}
             ecoute={ecoute}
             onEcouter={() => void ecouter(duel.moi)}
           />
           <Siege
-            nom={duel.adversaire ? nom : t('duel.sansAdversaire')}
+            nom={
+              duel.adversaire
+                ? nom
+                : duel.statut === 'ouvert'
+                  ? t('duel.sansAdversaire')
+                  : t('duel.ligne.expireSansAdversaire')
+            }
             avatar={urlAvatar(duel.adversaire?.avatar)}
             prenom={duel.adversaire?.prenom ?? null}
             vide={!duel.adversaire}
             cote={duel.lui}
+            fini={duel.statut !== 'ouvert'}
             vainqueur={issue === 'perdu'}
             /* Their answer opens when mine is in: the seat carries a closed control, so the rule
              is read on the thing itself instead of being explained in a sentence. */
@@ -206,24 +214,14 @@ export default function EcranDuel() {
             onCopier={() => void copier()}
             onParler={() => router.push(`/duel/${duel.id}/prise`)}
           />
-        ) : duel.statut === 'expire' ? (
-          <Carte teinte="douce" style={styles.bloc}>
-            <Text style={[typographie.titreCarte, { color: theme.texte }]}>
-              {t('duel.expireTitre')}
-            </Text>
-            <Text style={[typographie.corps, { color: theme.texteSecondaire }]}>
-              {duel.moi.a_parle
-                ? t('duel.expireSansReponse', { nom })
-                : t('duel.expireSansMaReponse')}
-            </Text>
-          </Carte>
-        ) : (
+        ) : duel.statut === 'clos' ? (
           <Verdict duel={duel} nom={nom} />
-        )}
+        ) : null}
 
-        {duel.statut !== 'ouvert' && duel.adversaire ? (
+        {/* The badge and the seats already say how it ended; what is left is the way back in. */}
+        {duel.statut !== 'ouvert' ? (
           <Bouton
-            libelle={t('duel.revanche')}
+            libelle={duel.statut === 'expire' ? t('duel.relancer') : t('duel.revanche')}
             chargement={revanche}
             onPress={() => void relancer()}
           />
@@ -256,7 +254,7 @@ function Badge({ badge }: { badge: 'termine' | 'expire' }) {
         couleur={couleur}
       />
       <Text style={[styles.badgeTexte, { color: couleur }]}>
-        {fini ? t('duel.termine') : t('duel.ligne.expire')}
+        {fini ? t('duel.termine') : t('duel.expire')}
       </Text>
     </View>
   )
@@ -270,6 +268,7 @@ function Siege({
   avatar = null,
   vide = false,
   cote,
+  fini = false,
   vainqueur,
   verrouille = false,
   ecoute,
@@ -281,6 +280,8 @@ function Siege({
   avatar?: string | null
   vide?: boolean
   cote: CoteDuel
+  /** The duel is over: a seat that never answered has no « encore » left. */
+  fini?: boolean
   vainqueur: boolean
   /** Their answer is in and mine is not: the control is closed until I have answered. */
   verrouille?: boolean
@@ -294,7 +295,9 @@ function Siege({
   const duree = dureeCourte(cote.duree_s)
   const etat = cote.a_parle
     ? [t('duel.aParle'), duree].filter(Boolean).join(' · ')
-    : t('duel.pasEncoreParle')
+    : fini
+      ? t('duel.pasDeReponse')
+      : t('duel.pasEncoreParle')
   const enLecture = ecoute?.prise === cote.prise_id
   return (
     <View
