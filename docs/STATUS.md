@@ -3221,6 +3221,14 @@ as « 1 min de parole » (it costs no session either, read on the door). Walked 
 Pro Max simulator with two debates opened and ended at once; the blue state was looked at by
 forcing it locally for one screenshot, not committed.
 
+**The Bureau interview seen over a shoulder, not through a head (2026-12-24).** On a tall phone
+with the intro sheet up, the interview's camera (`entretien` in `decors/travail.js`) sat so close
+behind the candidate that their hair filled a third of the stage and Nadia showed only a face.
+The camera is higher and further back: Nadia at her desk, head and shoulders, the candidate's head
+in the bottom corner. Tried four cameras at the phone's proportions with the intro's margins
+(`marges` on a decor in `store/art/entree.ts`) before the app; reaches the phones with the next
+build.
+
 ## Next
 
 **Avant le 6 janvier 2027 (lu le 2026-12-23, ADR-014).** OpenAI arrête `gpt-4o-mini-tts` le 6 janvier

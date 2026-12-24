@@ -47,6 +47,8 @@ export type CommandeArt =
       temps?: number
       /** A warm spot from the camera onto its target: the stage light falling on a hall. */
       projecteur?: { couleur: string; intensite: number; angle: number }
+      /** The screen the app covers above and below (fractions of its height), as in a scene. */
+      marges?: [number, number]
     }
   | {
       type: 'portrait'
@@ -120,14 +122,18 @@ window.__art = async (c) => {
       aspect,
       c.vue,
     )
-    decor.definirMarges(0, 0, true)
+    decor.definirMarges(c.marges?.[0] ?? 0, c.marges?.[1] ?? 0, true)
     appliquerMoment(decor.scene, c.moment, decor.scene.background instanceof THREE.Color)
     for (const { cle, action } of c.actions ?? []) {
       decor.acteur(cle)?.agir(action, () => null)
     }
     const pas = 1 / 30
     for (let t = 0; t < (c.temps ?? 2); t += pas) decor.avancer(t, pas)
-    if (c.camera) viser(decor.camera, c.camera)
+    if (c.camera) {
+      viser(decor.camera, c.camera)
+      // A scene's framing (the faces kept inside the band) is drawn again from this camera.
+      if (c.marges) decor.definirMarges(c.marges[0], c.marges[1], true)
+    }
     if (c.projecteur && c.camera) {
       const spot = new THREE.SpotLight(
         c.projecteur.couleur,

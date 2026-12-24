@@ -60,7 +60,9 @@ export function bureau(scene) {
     vue: 'large',
     vues: {
       large: vue([4.6, 6.4, 8.6], [-0.2, 0.9, -0.8], 34),
-      entretien: vue([0.7, 1.9, 2.6], [0.4, 1.2, -1.4], 36),
+      // Over the candidate's shoulder, high and back enough that their head stays in a corner:
+      // closer, on a tall phone, it filled a third of the picture (2026-12-24).
+      entretien: vue([1.0, 2.5, 3.2], [0.4, 0.95, -1.4], 34),
       presentation: vue([2.0, 2.4, 3.4], [-1.6, 1.5, -2.2], 36),
     },
   }
