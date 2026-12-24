@@ -9,6 +9,9 @@ import { a, boite, cylindre, mat } from '../kit.js'
 /** The top of a seat, in metres. */
 export const ASSISE = 0.3
 
+/** The top of a table at that scale: a seated person's face clears it. */
+export const PLATEAU = 0.56
+
 /** The height of a seated place on a seat whose top is at `y`: the thighs rest on it. */
 export function surSiege(y = ASSISE) {
   return y - 0.04

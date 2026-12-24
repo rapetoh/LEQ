@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import { a, boite, cylindre, mat } from '../kit.js'
 import { fond, parquet, piece } from '../interieur.js'
 import { faisceau, fauteuilBureau, gradins, micro, panneau, panneauxAcoustiques, rideaux, table } from '../mobilier.js'
+import { ASSISE, PLATEAU, surSiege } from './amenagement.js'
 import { lumiereInterieure, place, vue } from './commun.js'
 
 /**
@@ -21,8 +22,11 @@ export function radio(scene) {
   scene.add(a(boite(0.1, 1.5, 3.2, 0.02, mat('#9fc4ea', { transparent: true, opacity: 0.3, roughness: 0.1 })), -L / 2 + 0.6, 1.75, -1.2))
   scene.add(a(boite(0.12, 0.08, 3.3, 0.02, '#1b1c22'), -L / 2 + 0.6, 2.5, -1.2))
   scene.add(a(boite(0.12, 0.08, 3.3, 0.02, '#1b1c22'), -L / 2 + 0.6, 1.0, -1.2))
-  scene.add(a(boite(0.9, 0.08, 2.6, 0.02, '#1b1c22'), -L / 2 + 0.2, 0.9, -1.2))
-  place(scene, 'realisateur', -L / 2 + 0.25, 0.05, -1.2, Math.PI / 2, { assis: true })
+  scene.add(a(boite(0.9, 0.08, 2.6, 0.02, '#1b1c22'), -L / 2 + 0.2, PLATEAU + 0.1, -1.2))
+  const siegeRegie = fauteuilBureau('#33415c', { h: ASSISE + 0.1 })
+  siegeRegie.rotation.y = Math.PI / 2
+  scene.add(a(siegeRegie, -L / 2 + 0.25, 0, -1.2))
+  place(scene, 'realisateur', -L / 2 + 0.25, surSiege(ASSISE + 0.1), -1.2, Math.PI / 2, { assis: true })
   // The on-air light above the door.
   const allume = boite(1.3, 0.34, 0.1, 0.06, mat('#e8463a', { emissive: '#ff3b2e', emissiveIntensity: 0.9 }))
   a(allume, 2.4, 2.8, -P / 2 + 0.08)
@@ -32,16 +36,16 @@ export function radio(scene) {
   scene.add(sur)
   // The round desk with two microphones on arms.
   const bureau = new THREE.Group()
-  bureau.add(a(cylindre(1.25, 1.25, 0.08, '#e9dcc6', 40), 0, 0.78, 0))
-  bureau.add(a(cylindre(0.9, 1.0, 0.76, '#2b2f3a', 32), 0, 0.38, 0))
+  bureau.add(a(cylindre(1.25, 1.25, 0.08, '#e9dcc6', 40), 0, PLATEAU - 0.04, 0))
+  bureau.add(a(cylindre(0.9, 1.0, PLATEAU - 0.08, '#2b2f3a', 32), 0, (PLATEAU - 0.08) / 2, 0))
   const m1 = micro({ bureau: true })
-  a(m1, -0.2, 0.82, 0.6)
+  a(m1, -0.2, PLATEAU, 0.6)
   m1.rotation.y = Math.PI + 0.4
   const m2 = micro({ bureau: true })
-  a(m2, 0.25, 0.82, -0.6)
+  a(m2, 0.25, PLATEAU, -0.6)
   m2.rotation.y = 0.5
   bureau.add(m1, m2)
-  for (const [x, z] of [[-0.55, 0.15], [0.6, -0.1]]) bureau.add(a(boite(0.3, 0.22, 0.02, 0.01, '#1b1c22'), x, 0.92, z))
+  for (const [x, z] of [[-0.55, 0.15], [0.6, -0.1]]) bureau.add(a(boite(0.3, 0.22, 0.02, 0.01, '#1b1c22'), x, PLATEAU + 0.1, z))
   a(bureau, 0.8, 0, -0.4)
   scene.add(bureau)
   for (const [x, z, r] of [[0.4, 0.95, Math.PI + 0.35], [1.2, -1.75, 0.15]]) {
@@ -50,8 +54,8 @@ export function radio(scene) {
     a(f, x, 0, z)
     scene.add(f)
   }
-  place(scene, 'animateur', 0.4, 0.05, 0.95, Math.PI + 0.35, { assis: true })
-  place(scene, 'invite', 1.2, 0.05, -1.75, 0.15, { assis: true })
+  place(scene, 'animateur', 0.4, surSiege(), 0.95, Math.PI + 0.35, { assis: true })
+  place(scene, 'invite', 1.2, surSiege(), -1.75, 0.15, { assis: true })
   lumiereInterieure(scene, { cle: [-6, 10, 8], etendue: 8, intensite: 2.8, ciel: '#f2f5ff', sol: '#3a3f4a' })
   return {
     vue: 'large',

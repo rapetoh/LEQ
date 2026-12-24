@@ -139,24 +139,39 @@ empty second page blocks the submission. Content Rights: third-party content, ri
 ## 6. Screenshots
 
 App Store Connect asks one size for an iPhone-only app since 2026, « iPhone with Dynamic Island
-(medium display) », 1206 × 2622, and scales it to the others. The captures are the simulator's,
-taken on 2026-12-23 against production with the screens' account (« Camille »), in
-`apps/mobile/store/captures/`; the status icons of `07-gagne` (no service, battery not charging)
-were redrawn from `06`'s so the seven match. `node apps/mobile/store/cadrer.mjs` frames them in this order with
-these captions (it reads this table), into `apps/mobile/store/sortie/`, which is not committed.
+(medium display) », 1206 × 2622, and scales it to the others. The set was redrawn on 2026-12-24
+after the first one (a caption over a phone outline, seven times) was rejected as flat.
 
-| Order | Capture                  | Caption                                 |
-| ----- | ------------------------ | --------------------------------------- |
-| 1     | `06-scene-en-direct.jpg` | Parle, les personnages te répondent     |
-| 2     | `03-toute-la-ville.jpg`  | Plus de 500 scènes de la vie réelle     |
-| 3     | `07-gagne.jpg`           | Convaincs et gagne la scène             |
-| 4     | `04-scene.jpg`           | Quatre niveaux, de Facile à Expert      |
-| 5     | `05-dossier.jpg`         | Plaide avec les pièces du dossier       |
-| 6     | `01-aujourdhui.jpg`      | Quelques minutes par jour, à voix haute |
-| 7     | `02-ville.jpg`           | Chaque lieu a ses scènes                |
+**Art direction.** A night stage under a warm light, in the app's colours. An orange voice line
+leaves the dot of « LEQ. » on the first picture, runs along the bottom of all seven, louder where
+the moment is loud, and ends in a full stop on the last: the series reads as one strip in search
+results. Each picture has one claim in Manrope ExtraBold, its key words in gold, and large crops of
+the app's real screens without a phone outline or a status bar; the piece that matters (a line, a
+verdict, a question) comes forward at a larger scale. The characters are the city's own, drawn by
+`apps/mobile/store/art.mjs` from `packages/ville`.
 
-The first three are the ones search results show, so they carry what LEQ is: speaking to
-characters who answer, a city of real situations, a scene won by convincing.
+The captures are the simulator's, taken on 2026-12-24 against production with the screens'
+account (« Camille »), in `apps/mobile/store/captures/`. `node apps/mobile/store/composer.mjs`
+draws the set into `apps/mobile/store/sortie/` (not committed), reading the claims below; the
+words in bold are the gold ones, `<br>` is where the line breaks.
+
+| Order | Claim                                       | What it shows                                                 |
+| ----- | ------------------------------------------- | ------------------------------------------------------------- |
+| 1     | Entraîne-toi à<br>**parler en public**      | The hall seen from the lectern, every face turned to you      |
+| 2     | Objection !<br>**À toi de répondre**        | Rétor objects in the middle of a plea; his line comes forward |
+| 3     | Plus de **500 scènes**<br>de la vie réelle  | The whole city, the Radio and the Salle des fêtes open on it  |
+| 4     | **Contredis Rétor.**<br>Il ne lâche rien    | Rétor, the thesis he defends, the tone he takes               |
+| 5     | Convaincs le juge,<br>**gagne la scène**    | « Gagné », the president's sentence, the judge pleased        |
+| 6     | Entretien demain ?<br>**Répète-le ce soir** | The job interview at the Bureau, Nadia's first question       |
+| 7     | Chaque jour,<br>**une nouvelle scène**      | The home: today's scene, the streak, the last scene played    |
+
+The first three are the ones search results show: what LEQ is, the live exchange with a character
+who pushes back, and a city of real situations.
+
+Uploaded to version 1.0 on 2026-12-24. While the version sits in a draft submission, App Store
+Connect hides the screenshots' Remove and Upload controls: to change them, delete « iOS App 1.0 »
+from the draft (its group and subscriptions stay), swap the pictures, then « Add for Review » →
+the same draft. That rebuilds the draft and sends nothing to Apple.
 
 ## 7. What is still open
 

@@ -4,6 +4,7 @@ import * as THREE from 'three'
 import { a, boite, cylindre, mat } from '../kit.js'
 import { carrelage, fenetreMurGauche, fond, plante, piece } from '../interieur.js'
 import { ecranMural, fauteuilBureau, ordinateur, panneau, table, verre } from '../mobilier.js'
+import { PLATEAU, surSiege } from './amenagement.js'
 import { lumiereInterieure, place, vue } from './commun.js'
 
 /**
@@ -24,13 +25,13 @@ export function bureau(scene) {
   const ecran = ecranMural(2.2, 1.25)
   a(ecran, -0.6, 1.75, -P / 2 + 0.06)
   scene.add(ecran)
-  const t = table(3.6, 1.3, '#f4f1ea', 0.76, '#cfd4de')
+  const t = table(3.6, 1.3, '#f4f1ea', PLATEAU, '#cfd4de')
   a(t, 0.2, 0, -0.4)
   scene.add(t)
-  scene.add(a(ordinateur(), 1.55, 0.79, -0.75))
-  scene.add(a(verre(), -0.4, 0.79, -0.2))
-  scene.add(a(verre(), 1.4, 0.79, 0.0))
-  scene.add(a(boite(0.3, 0.02, 0.22, 0.01, '#fbfbf8'), -0.9, 0.8, 0.0))
+  scene.add(a(ordinateur(), 1.55, PLATEAU + 0.03, -0.75))
+  scene.add(a(verre(), -0.4, PLATEAU + 0.03, -0.2))
+  scene.add(a(verre(), 1.4, PLATEAU + 0.03, 0.0))
+  scene.add(a(boite(0.3, 0.02, 0.22, 0.01, '#fbfbf8'), -0.9, PLATEAU + 0.04, 0.0))
   // Chairs: one at the head, three along the far side, two face to face for an interview.
   const sieges = [
     [2.35, -0.4, -Math.PI / 2],
@@ -45,12 +46,12 @@ export function bureau(scene) {
     a(f, x, 0, z)
     scene.add(f)
   }
-  place(scene, 'manager', 2.35, 0.05, -0.4, -Math.PI / 2, { assis: true })
-  place(scene, 'collegue1', -0.7, 0.05, -1.4, 0, { assis: true })
-  place(scene, 'collegue2', 0.4, 0.05, -1.4, 0, { assis: true })
-  place(scene, 'collegue3', 1.5, 0.05, -1.4, 0, { assis: true })
-  place(scene, 'recruteur', 0.4, 0.05, -1.4, 0, { assis: true })
-  place(scene, 'candidat', 0.2, 0.05, 0.75, Math.PI, { assis: true })
+  place(scene, 'manager', 2.35, surSiege(), -0.4, -Math.PI / 2, { assis: true })
+  place(scene, 'collegue1', -0.7, surSiege(), -1.4, 0, { assis: true })
+  place(scene, 'collegue2', 0.4, surSiege(), -1.4, 0, { assis: true })
+  place(scene, 'collegue3', 1.5, surSiege(), -1.4, 0, { assis: true })
+  place(scene, 'recruteur', 0.4, surSiege(), -1.4, 0, { assis: true })
+  place(scene, 'candidat', 0.2, surSiege(), 0.75, Math.PI, { assis: true })
   place(scene, 'presentateur', -2.1, 0, -2.2, 0.45)
   scene.add(plante(3.8, -3.1, 1.4))
   scene.add(plante(-3.6, 2.8, 1.1))
@@ -85,7 +86,7 @@ export function incubateur(scene) {
   a(enseigne, 0.4, 3.1, -P / 2 + 0.06)
   scene.add(enseigne)
   // The investors' table at the back, facing the speaker and the camera.
-  const t = table(3.4, 0.9, '#2b2f3a', 0.76, '#2b2f3a')
+  const t = table(3.4, 0.9, '#2b2f3a', PLATEAU, '#2b2f3a')
   a(t, 0.4, 0, -1.6)
   scene.add(t)
   for (let i = 0; i < 3; i++) {
@@ -93,8 +94,8 @@ export function incubateur(scene) {
     const f = fauteuilBureau('#FF5E01')
     a(f, x, 0, -2.35)
     scene.add(f)
-    place(scene, `investisseur${i + 1}`, x, 0.05, -2.35, 0, { assis: true })
-    scene.add(a(verre(), x + 0.25, 0.79, -1.4))
+    place(scene, `investisseur${i + 1}`, x, surSiege(), -2.35, 0, { assis: true })
+    scene.add(a(verre(), x + 0.25, PLATEAU + 0.03, -1.4))
   }
   place(scene, 'orateur', 0.2, 0, 0.9, Math.PI - 0.2)
   scene.add(a(cylindre(0.35, 0.35, 0.02, '#FFBD59', 24), 0.2, 0.011, 0.9))
@@ -107,7 +108,7 @@ export function incubateur(scene) {
       f.rotation.y = -Math.PI / 2 - 0.3
       a(f, x, 0, z)
       scene.add(f)
-      place(scene, `public${r * 3 + i + 1}`, x, 0.05, z, -Math.PI / 2 - 0.3, { assis: true })
+      place(scene, `public${r * 3 + i + 1}`, x, surSiege(), z, -Math.PI / 2 - 0.3, { assis: true })
     }
   }
   scene.add(plante(4.3, -3.4, 1.5))

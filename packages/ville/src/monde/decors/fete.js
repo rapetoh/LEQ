@@ -4,6 +4,7 @@ import * as THREE from 'three'
 import { a, boite, cylindre, mat, sphere } from '../kit.js'
 import { carrelage, fenetreMurGauche, fond, piece, plante } from '../interieur.js'
 import { chaise, fauteuilBureau, guirlande, ordinateur, tableNappee, telephoneFixe, verre } from '../mobilier.js'
+import { PLATEAU, surSiege } from './amenagement.js'
 import { lumiereInterieure, place, vue } from './commun.js'
 
 /**
@@ -21,17 +22,17 @@ export function salleDesFetes(scene) {
   const tete = tableNappee(4.2, 0.9, '#fbf8f2')
   a(tete, 0, 0, -P / 2 + 1.6)
   scene.add(tete)
-  for (const x of [-1.2, 0.4, 1.2]) scene.add(a(verre('#e7f0f7', '#f4d35e'), x, 0.79, -P / 2 + 1.5))
+  for (const x of [-1.2, 0.4, 1.2]) scene.add(a(verre('#e7f0f7', '#f4d35e'), x, PLATEAU + 0.03, -P / 2 + 1.5))
   const gateau = new THREE.Group()
   gateau.add(a(cylindre(0.28, 0.3, 0.2, '#fbf6ec', 24), 0, 0.1, 0), a(cylindre(0.2, 0.22, 0.16, '#f2c9b8', 24), 0, 0.28, 0))
   gateau.add(a(sphere(0.04, mat('#e8463a'), 10), 0, 0.4, 0))
-  a(gateau, -0.4, 0.78, -P / 2 + 1.55)
+  a(gateau, -0.4, PLATEAU + 0.02, -P / 2 + 1.55)
   scene.add(gateau)
   for (const [nom, x] of [['honneur1', -1.0], ['honneur2', 1.0]]) {
     const c = chaise('#c7714d')
     a(c, x, 0, -P / 2 + 1.0)
     scene.add(c)
-    place(scene, nom, x, 0.05, -P / 2 + 1.0, 0, { assis: true })
+    place(scene, nom, x, surSiege(), -P / 2 + 1.0, 0, { assis: true })
   }
   place(scene, 'orateur', 2.6, 0, -P / 2 + 1.5, -0.5)
   let k = 0
@@ -48,8 +49,8 @@ export function salleDesFetes(scene) {
         c.rotation.y = cote * -Math.PI / 2
         a(c, cx, 0, z)
         scene.add(c)
-        place(scene, `invite${k + 1}`, cx, 0.05, z, cote * -Math.PI / 2, { assis: true })
-        scene.add(a(verre('#e7f0f7', '#a8323a'), x + cote * 0.3, 0.79, z))
+        place(scene, `invite${k + 1}`, cx, surSiege(), z, cote * -Math.PI / 2, { assis: true })
+        scene.add(a(verre('#e7f0f7', '#a8323a'), x + cote * 0.3, PLATEAU + 0.03, z))
         k++
       }
     }
@@ -75,17 +76,17 @@ export function telephone(scene, options = {}) {
   scene.add(piece({ l: L, p: P, h: 3.0, mur: options.mur ?? '#eef1f6', soubassement: 0, sol: new THREE.MeshStandardMaterial({ color: '#c9ced8', roughness: 0.7 }) }))
   scene.add(fenetreMurGauche(-0.4, 1.7, 1.2, 1.4, -L / 2))
   // The desk between the caller and the camera: we see them across it.
-  scene.add(a(boite(1.6, 0.06, 0.8, 0.02, '#e9dcc6'), 0.2, 0.76, -0.2))
-  scene.add(a(boite(0.08, 0.76, 0.7, 0.02, '#2b2f3a'), -0.5, 0.38, -0.2))
-  scene.add(a(boite(0.08, 0.76, 0.7, 0.02, '#2b2f3a'), 0.9, 0.38, -0.2))
+  scene.add(a(boite(1.6, 0.06, 0.8, 0.02, '#e9dcc6'), 0.2, PLATEAU, -0.2))
+  scene.add(a(boite(0.08, PLATEAU, 0.7, 0.02, '#2b2f3a'), -0.5, PLATEAU / 2, -0.2))
+  scene.add(a(boite(0.08, PLATEAU, 0.7, 0.02, '#2b2f3a'), 0.9, PLATEAU / 2, -0.2))
   const o = ordinateur()
   o.rotation.y = Math.PI
-  scene.add(a(o, 0.55, 0.79, -0.05))
-  scene.add(a(telephoneFixe(), -0.2, 0.79, -0.25))
+  scene.add(a(o, 0.55, PLATEAU + 0.03, -0.05))
+  scene.add(a(telephoneFixe(), -0.2, PLATEAU + 0.03, -0.25))
   const f = fauteuilBureau()
   a(f, 0.2, 0, -0.95)
   scene.add(f)
-  place(scene, 'appelant', 0.2, 0.05, -0.95, 0, { assis: true, echelle: 1.1 })
+  place(scene, 'appelant', 0.2, surSiege(), -0.95, 0, { assis: true, echelle: 1.1 })
   scene.add(plante(1.8, -1.5, 1.2))
   lumiereInterieure(scene, { cle: [-6, 9, 7], etendue: 6, ciel: '#f4f7ff', sol: '#3a3f4a' })
   return {

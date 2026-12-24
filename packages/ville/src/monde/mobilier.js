@@ -1,6 +1,7 @@
 // Furniture the decors share: seats, tables, a lectern, microphones, a wall screen, tiered
 // benches, a stage's curtains and lights. Each piece faces +z, sits on y = 0, in metres.
 import * as THREE from 'three'
+import { ASSISE, PLATEAU, surSiege } from './decors/amenagement.js'
 import { a, boite, cylindre, mat, maille, sphere, texture } from './kit.js'
 
 export const BOIS = '#8a5a3c'
@@ -8,19 +9,24 @@ export const BOIS_CLAIR = '#c9a27a'
 export const BOIS_SOMBRE = '#5e3a26'
 export const METAL = '#2b2f3a'
 
-export function chaise(couleur = '#114DA8', { dossier = true } = {}) {
+// Seats and tables are at the city's scale (`ASSISE`, `PLATEAU`): its people have short legs, and
+// on a chair built for a taller body they sank until the table hid their face (2026-12-24).
+
+/** A chair facing +z, its seat's top at `h`; the seated person sits at `surSiege(h)`. */
+export function chaise(couleur = '#114DA8', { dossier = true, h = ASSISE } = {}) {
   const g = new THREE.Group()
-  g.add(a(boite(0.46, 0.07, 0.44, 0.04, couleur), 0, 0.47, 0))
-  if (dossier) g.add(a(boite(0.46, 0.5, 0.07, 0.04, couleur), 0, 0.76, -0.2))
-  for (const x of [-0.19, 0.19]) for (const z of [-0.17, 0.17]) g.add(a(cylindre(0.022, 0.022, 0.46, METAL, 8), x, 0.23, z))
+  g.add(a(boite(0.46, 0.07, 0.44, 0.04, couleur), 0, h - 0.035, 0))
+  if (dossier) g.add(a(boite(0.46, 0.42, 0.07, 0.04, couleur), 0, h + 0.21, -0.2))
+  for (const x of [-0.19, 0.19]) for (const z of [-0.17, 0.17]) g.add(a(cylindre(0.022, 0.022, h - 0.07, METAL, 8), x, (h - 0.07) / 2, z))
   return g
 }
 
-export function fauteuilBureau(couleur = '#33415c') {
+/** An office chair facing +z, its seat's top at `h`. */
+export function fauteuilBureau(couleur = '#33415c', { h = ASSISE } = {}) {
   const g = new THREE.Group()
-  g.add(a(boite(0.52, 0.1, 0.5, 0.05, couleur), 0, 0.5, 0))
-  g.add(a(boite(0.5, 0.62, 0.1, 0.05, couleur), 0, 0.86, -0.23))
-  g.add(a(cylindre(0.03, 0.03, 0.42, METAL, 8), 0, 0.25, 0))
+  g.add(a(boite(0.52, 0.1, 0.5, 0.05, couleur), 0, h - 0.05, 0))
+  g.add(a(boite(0.5, 0.52, 0.1, 0.05, couleur), 0, h + 0.27, -0.23))
+  g.add(a(cylindre(0.03, 0.03, h - 0.14, METAL, 8), 0, 0.04 + (h - 0.14) / 2, 0))
   g.add(a(cylindre(0.26, 0.26, 0.04, METAL, 12), 0, 0.04, 0))
   return g
 }
@@ -34,7 +40,7 @@ export function table(l = 1.6, p = 0.8, couleur = BOIS_CLAIR, h = 0.78, pieds = 
 }
 
 /** A long table with a cloth falling to the floor, for a party or a panel. */
-export function tableNappee(l = 3, p = 0.9, nappe = '#fbf8f2', h = 0.76) {
+export function tableNappee(l = 3, p = 0.9, nappe = '#fbf8f2', h = PLATEAU) {
   const g = new THREE.Group()
   g.add(a(boite(l, h, p, 0.04, nappe), 0, h / 2, 0))
   g.add(a(boite(l + 0.04, 0.03, p + 0.04, 0.01, nappe), 0, h, 0))
@@ -122,11 +128,11 @@ export function gradins({ rangs = 3, n = 6, ecart = 0.75, profondeur = 0.9, pas 
     for (let i = 0; i < n; i++) {
       const x = -((n - 1) * ecart) / 2 + i * ecart
       const s = new THREE.Group()
-      s.add(a(boite(0.5, 0.1, 0.45, 0.04, couleur), 0, 0.45, 0))
-      s.add(a(boite(0.5, 0.48, 0.08, 0.04, couleur), 0, 0.72, -0.2))
+      s.add(a(boite(0.5, 0.1, 0.45, 0.04, couleur), 0, ASSISE - 0.05, 0))
+      s.add(a(boite(0.5, 0.4, 0.08, 0.04, couleur), 0, ASSISE + 0.22, -0.2))
       a(s, x, y, z)
       g.add(s)
-      places.push({ x, y: y + 0.05, z, rang: r })
+      places.push({ x, y: y + surSiege(), z, rang: r })
     }
   }
   return { groupe: g, places }

@@ -4,6 +4,7 @@ import * as THREE from 'three'
 import { a, boite, cylindre, mat } from '../kit.js'
 import { fenetreMurGauche, fond, parquet, piece, plante } from '../interieur.js'
 import { BOIS, BOIS_SOMBRE, chaise, ecranMural, gradins, micro, panneau, pupitre, table, tableNappee } from '../mobilier.js'
+import { PLATEAU, surSiege } from './amenagement.js'
 import { lumiereInterieure, place, vue } from './commun.js'
 
 /**
@@ -31,7 +32,7 @@ export function mairie(scene, options = {}) {
     ['elu2', 2.2, -2.6, -0.3],
   ]
   for (const [nom, x, z, r] of elus) {
-    const t = tableNappee(1.9, 0.8, '#2f6b55', 0.78)
+    const t = tableNappee(1.9, 0.8, '#2f6b55')
     t.rotation.y = r
     a(t, x, 0, z + 0.55)
     scene.add(t)
@@ -39,9 +40,9 @@ export function mairie(scene, options = {}) {
     c.rotation.y = r
     a(c, x, 0, z)
     scene.add(c)
-    place(scene, nom, x, 0.05, z, r, { assis: true })
+    place(scene, nom, x, surSiege(), z, r, { assis: true })
   }
-  place(scene, 'opposante', 3.9, 0.05, -1.9, -0.7, { assis: true })
+  place(scene, 'opposante', 3.9, surSiege(), -1.9, -0.7, { assis: true })
   const co = chaise('#5e3a26')
   co.rotation.y = -0.7
   a(co, 3.9, 0, -1.9)
@@ -70,7 +71,7 @@ export function mairie(scene, options = {}) {
     c.rotation.y = Math.PI
     a(c, x, 0, z)
     scene.add(c)
-    place(scene, `${nom}${i + 1}`, x, 0.05, z, Math.PI, { assis: true })
+    place(scene, `${nom}${i + 1}`, x, surSiege(), z, Math.PI, { assis: true })
   }
   scene.add(plante(-4.6, -3.6, 1.4))
   lumiereInterieure(scene)
@@ -112,7 +113,7 @@ export function fac(scene) {
   scene.add(p)
   place(scene, 'orateur', -0.4, 0.3, -P / 2 + 1.25, 0.15)
   // The panel's table on the right, facing the platform.
-  const tj = table(2.6, 0.8, BOIS, 0.76)
+  const tj = table(2.6, 0.8, BOIS, PLATEAU)
   tj.rotation.y = 0.5
   a(tj, 3.4, 0, -0.6)
   scene.add(tj)
@@ -123,7 +124,7 @@ export function fac(scene) {
     c.rotation.y = Math.PI + 0.5
     a(c, x, 0, z)
     scene.add(c)
-    place(scene, `jury${i + 1}`, x, 0.05, z, Math.PI + 0.5, { assis: true })
+    place(scene, `jury${i + 1}`, x, surSiege(), z, Math.PI + 0.5, { assis: true })
   }
   // The tiered benches, backs to the wide view.
   const { groupe, places } = gradins({ rangs: 3, n: 4, ecart: 0.85, profondeur: 1.0, pas: 0.35, couleur: '#7a4e8c', sol: BOIS })

@@ -4,6 +4,7 @@
 import * as THREE from 'three'
 import { a, boite, cylindre, groupe, mat, maille } from '../kit.js'
 import { cage, fenetreMurGauche, fond, piece, plante, texture } from '../interieur.js'
+import { ASSISE, surSiege } from './amenagement.js'
 import { lumiereInterieure, place, vue } from './commun.js'
 
 const BOIS = '#8a5a3c'
@@ -134,16 +135,16 @@ export function tribunal(scene, options = {}) {
   // Public benches at the front.
   for (let r = 0; r < 2; r++) {
     const banc = new THREE.Group()
-    banc.add(a(boite(3.4, 0.1, 0.55, 0.03, BOIS), 0, 0.5, 0))
-    banc.add(a(boite(3.4, 0.6, 0.08, 0.03, BOIS), 0, 0.85, -0.26))
-    for (const x of [-1.55, 1.55]) banc.add(a(boite(0.08, 0.5, 0.5, 0.02, BOIS_SOMBRE), x, 0.25, 0))
+    banc.add(a(boite(3.4, 0.1, 0.55, 0.03, BOIS), 0, ASSISE - 0.05, 0))
+    banc.add(a(boite(3.4, 0.5, 0.08, 0.03, BOIS), 0, ASSISE + 0.25, -0.26))
+    for (const x of [-1.55, 1.55]) banc.add(a(boite(0.08, ASSISE - 0.1, 0.5, 0.02, BOIS_SOMBRE), x, (ASSISE - 0.1) / 2, 0))
     banc.rotation.y = Math.PI
     a(banc, -1.1, 0, 2.3 + r * 1.2)
     scene.add(banc)
   }
-  place(scene, 'client', -0.4, 0.05, 2.35, Math.PI, { assis: true })
+  place(scene, 'client', -0.4, surSiege(), 2.35, Math.PI, { assis: true })
   place(scene, 'client_debout', 1.55, 0, 1.0, -0.35)
-  place(scene, 'public', -2.1, 0.05, 3.55, Math.PI, { assis: true })
+  place(scene, 'public', -2.1, surSiege(), 3.55, Math.PI, { assis: true })
   scene.add(plante(4.6, -4.0, 1.4))
   scene.add(plante(-4.7, 3.9, 1.2))
 

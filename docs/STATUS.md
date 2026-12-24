@@ -301,7 +301,7 @@ Written before the work started. Cahier chapter 10, plan Phase 8. Everything shi
 
 1. Store material
    - [x] `docs/STORE.md`: the French listing (subtitle, promotional text, description, keywords), the App Store privacy labels and the Play Data safety answers, each line naming the table or bucket it comes from so it can be checked against the contract, and the notes for the reviewer
-   - [x] Screenshots: seven, framed and captioned, uploaded to version 1.0 on 2026-12-24 (App Store Connect asks one size now, 1206 × 2622); captions and order in `docs/STORE.md`, generator in `apps/mobile/store/`
+   - [x] Screenshots: seven, redrawn and uploaded to version 1.0 on 2026-12-24 (App Store Connect asks one size now, 1206 × 2622); art direction, claims and order in `docs/STORE.md` section 6, pictures by `apps/mobile/store/art.mjs`, set by `apps/mobile/store/composer.mjs`
 2. Legal
    - [x] The honest draft of the chapter 2 statement, in `apps/web`, saying out loud that a lawyer has not read it yet
    - [ ] A lawyer reads it (**Roch**)
@@ -3138,10 +3138,17 @@ Server Notifications URL (Production and Sandbox, version 2) waits for Roch's Re
 to reveal it (LEQ iOS, Apple Server to Server notification settings).
 
 **Version 1.0 in App Store Connect (2026-12-24).** Build 74 is selected on it and saved. The seven
-screenshots are uploaded in the order of `docs/STORE.md` (« iPhone with Dynamic Island, medium
-display », 1206 × 2622, the only size App Store Connect asks of an iPhone-only app; it scales them
-to the others): the simulator captures of 2026-12-23 in a phone outline on the night blue, one
-caption each, made by `node apps/mobile/store/cadrer.mjs`. Not submitted for review.
+screenshots are in the order of `docs/STORE.md` (« iPhone with Dynamic Island, medium display »,
+1206 × 2622, the only size App Store Connect asks of an iPhone-only app; it scales them to the
+others). The first set (a caption over a phone outline, seven times) was rejected the same day as
+flat and replaced in the evening by a set with its own art direction: a night stage, the city's
+characters drawn from `packages/ville` by `apps/mobile/store/art.mjs`, large crops of the real
+screens with the line that matters brought forward, one orange voice line running through the
+seven, one claim each; `node apps/mobile/store/composer.mjs` draws it from the captures of
+2026-12-24. Reviewed at full size and at search-result size beside Duet, Speak and Finch. To swap
+the pictures the version had to leave the draft submission (the screenshots are read-only while it
+is in one) and was added back to the same draft: 4 items, « Ready for Review ». Not submitted for
+review.
 
 **The two subscriptions are attached to version 1.0 (2026-12-24).** App Store Connect no longer has
 a section for it on the version page: « Add for Review » on the group, then on each subscription,
@@ -3180,6 +3187,15 @@ The simulators' French recognition model is no longer mounted since the evening 
 (`kLSRErrorDomain` 300, the cryptex of `com.apple.siri.asr.assistant.fr_FR` is on disk but not
 grafted, a reboot does not bring it back), so a spoken scene now stops at « Les mots ne sont pas
 reconnus » on both simulators: the walk ran with that check bypassed locally, not committed.
+
+**Seated characters no longer sink behind their table (2026-12-24).** Found while drawing the store
+set: at the Bureau, the Incubateur, the Radio, the Fac's jury, the Mairie and the Téléphone, a
+seated person showed only the top of the head above the desk. Those decors predate `ASSISE`, the
+city's seat height for its short-legged people: their chairs, desks and places were built for a
+taller body. Every chair, armchair, bench, desk and seated place in them now comes from `ASSISE`,
+`PLATEAU` (the new table height in `decors/amenagement.js`) and `surSiege()`, and the faces clear
+the tables in each decor (rendered before and after; Nadia's face on the bank internship walked on
+the iPhone 18 Pro Max simulator). Reaches the phones with the next build.
 
 ## Next
 
