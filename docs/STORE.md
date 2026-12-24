@@ -136,10 +136,31 @@ line 2 tells them. The English (U.S.) page was removed on 2026-12-23: LEQ is Fre
 empty second page blocks the submission. Content Rights: third-party content, rights held
 (Rebecca's photos and texts, Kenney CC0 sounds, OFL fonts, images generated for the project).
 
-## 6. What is still open
+## 6. Screenshots
 
-| Item                                            | Who                | Note                                                            |
-| ----------------------------------------------- | ------------------ | --------------------------------------------------------------- |
-| Screenshots, iPhone 6.3" (1206 × 2622)          | Me                 | App Store Connect asks this size first since 2026; others scale |
-| Provider DPAs                                   | **Roch**           | One per processor (`docs/EXTERNAL-SERVICES.md`)                 |
-| The sentence that defines "version one is done" | **Roch** + Rebecca | Chapter 18                                                      |
+App Store Connect asks one size for an iPhone-only app since 2026, « iPhone with Dynamic Island
+(medium display) », 1206 × 2622, and scales it to the others. The captures are the simulator's,
+taken on 2026-12-23 against production with the screens' account (« Camille »), in
+`apps/mobile/store/captures/`; the status icons of `07-gagne` (no service, battery not charging)
+were redrawn from `06`'s so the seven match. `node apps/mobile/store/cadrer.mjs` frames them in this order with
+these captions (it reads this table), into `apps/mobile/store/sortie/`, which is not committed.
+
+| Order | Capture                  | Caption                                 |
+| ----- | ------------------------ | --------------------------------------- |
+| 1     | `06-scene-en-direct.jpg` | Parle, les personnages te répondent     |
+| 2     | `03-toute-la-ville.jpg`  | Plus de 500 scènes de la vie réelle     |
+| 3     | `07-gagne.jpg`           | Convaincs et gagne la scène             |
+| 4     | `04-scene.jpg`           | Quatre niveaux, de Facile à Expert      |
+| 5     | `05-dossier.jpg`         | Plaide avec les pièces du dossier       |
+| 6     | `01-aujourdhui.jpg`      | Quelques minutes par jour, à voix haute |
+| 7     | `02-ville.jpg`           | Chaque lieu a ses scènes                |
+
+The first three are the ones search results show, so they carry what LEQ is: speaking to
+characters who answer, a city of real situations, a scene won by convincing.
+
+## 7. What is still open
+
+| Item                                            | Who                | Note                                            |
+| ----------------------------------------------- | ------------------ | ----------------------------------------------- |
+| Provider DPAs                                   | **Roch**           | One per processor (`docs/EXTERNAL-SERVICES.md`) |
+| The sentence that defines "version one is done" | **Roch** + Rebecca | Chapter 18                                      |

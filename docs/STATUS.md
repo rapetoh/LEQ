@@ -301,7 +301,7 @@ Written before the work started. Cahier chapter 10, plan Phase 8. Everything shi
 
 1. Store material
    - [x] `docs/STORE.md`: the French listing (subtitle, promotional text, description, keywords), the App Store privacy labels and the Play Data safety answers, each line naming the table or bucket it comes from so it can be checked against the contract, and the notes for the reviewer
-   - [ ] Screenshots in both required sizes, taken once Rebecca's content replaces the provisional banks
+   - [x] Screenshots: seven, framed and captioned, uploaded to version 1.0 on 2026-12-24 (App Store Connect asks one size now, 1206 × 2622); captions and order in `docs/STORE.md`, generator in `apps/mobile/store/`
 2. Legal
    - [x] The honest draft of the chapter 2 statement, in `apps/web`, saying out loud that a lawyer has not read it yet
    - [ ] A lawyer reads it (**Roch**)
@@ -3137,6 +3137,12 @@ revoking the « Serveur LEQ » key was refused by the permission check and it st
 Server Notifications URL (Production and Sandbox, version 2) waits for Roch's RevenueCat password
 to reveal it (LEQ iOS, Apple Server to Server notification settings).
 
+**Version 1.0 in App Store Connect (2026-12-24).** Build 74 is selected on it and saved. The seven
+screenshots are uploaded in the order of `docs/STORE.md` (« iPhone with Dynamic Island, medium
+display », 1206 × 2622, the only size App Store Connect asks of an iPhone-only app; it scales them
+to the others): the simulator captures of 2026-12-23 in a phone outline on the night blue, one
+caption each, made by `node apps/mobile/store/cadrer.mjs`. Not submitted for review.
+
 ## Next
 
 **Avant le 6 janvier 2027 (lu le 2026-12-23, ADR-014).** OpenAI arrête `gpt-4o-mini-tts` le 6 janvier
@@ -3175,8 +3181,7 @@ play on the hosted project dates from 2026-11-14. What stands between this and t
 2. **Rebecca, through Roch.** Publish a grid (it scores the duels, the Arena and the first take),
    and read the 529 provisional scenes, or correct them in her admin.
 3. **Me, at the store.** `activer-essai.mjs --eteindre` (the plan limits mean what they sell, and a new person starts La Ville with three places);
-   the screenshots (`docs/STORE.md` was rewritten for La Ville on 2026-12-06); build 74 from a
-   clean worktree once the server is deployed, then the two subscriptions attached to 1.0; the
+   the two subscriptions attached to 1.0 (build 74 is selected on it since 2026-12-24); the
    live La Ville replies off `gpt-4o-mini-tts` before 6 January, `gpt-4.1` before 14 January,
    the transcriber before 26 February (ADR-014).
 
