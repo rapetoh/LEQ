@@ -67,6 +67,24 @@ it('shows the scene in its place and opens it on a touch', async () => {
   expect(mockPush).toHaveBeenCalledWith({ pathname: '/ville/scene/[id]', params: { id: 's1' } })
 })
 
+const JUGER = { id: 'a1', titre: 'Juger', mecanique: 'juger' }
+const sceneDeJuger = (parlee: boolean) => ({
+  isPending: false,
+  data: { ...VILLE, activites: [JUGER], affaire_du_jour: { ...VILLE.affaire_du_jour, parlee } },
+})
+
+it('says aloud a « Juger » scene that ends on a sentence said aloud', async () => {
+  useMaVilleMock.mockReturnValue(sceneDeJuger(true))
+  const ecran = await rendre()
+  expect(ecran.getByText('Juger · À voix haute')).toBeTruthy()
+})
+
+it('says « Sans parler » only for a scene with no step said aloud', async () => {
+  useMaVilleMock.mockReturnValue(sceneDeJuger(false))
+  const ecran = await rendre()
+  expect(ecran.getByText('Juger · Sans parler')).toBeTruthy()
+})
+
 it("opens the city once the day's spoken scenes are played", async () => {
   useMaVilleMock.mockReturnValue({
     isPending: false,

@@ -1,4 +1,4 @@
-import { estParlee, type Mecanique, type Rang, type Serie } from '@leq/domaine'
+import type { Mecanique, Rang, Serie } from '@leq/domaine'
 import { BlurView } from 'expo-blur'
 import { useRouter } from 'expo-router'
 import type { ReactNode } from 'react'
@@ -47,7 +47,7 @@ import { useAnnonces, useAteliers } from '@/services/rebecca'
 import { useMaVille } from '@/services/ville/donnees'
 import { nomNiveau } from '@/services/ville/niveaux'
 import { RATIO_VIGNETTE, VIGNETTE_VILLE, vignetteDuLieu } from '@/services/ville/vignettes'
-import { scenesRestantes } from '@/services/ville/voixHaute'
+import { sceneParlee, scenesRestantes } from '@/services/ville/voixHaute'
 import {
   etatAujourdhui,
   minutesDe,
@@ -634,20 +634,15 @@ export function CarteSceneDuJour() {
   const activite = ville.data.activites.find((a) => a.id === scene.activite_id) ?? null
   const mecanique = (activite?.mecanique ?? null) as Mecanique | null
   const icone = mecanique ? (ICONES[mecanique] ?? null) : null
-  const parlee = mecanique ? estParlee(mecanique) : null
+  const parlee = sceneParlee(scene.parlee, activite)
   // The tier's spoken scenes are all played today: the scene waits for tomorrow, the city is open.
   const parJour = ville.data.voix_haute?.par_jour ?? 0
-  const finie = parlee === true && scenesRestantes(ville.data.voix_haute) === 0
+  const finie = parlee && scenesRestantes(ville.data.voix_haute) === 0
   const genre = activite
     ? {
         sf: icone?.sf ?? 'sparkles',
         material: icone?.material ?? 'auto-awesome',
-        texte: [
-          activite.titre,
-          parlee === null ? null : t(parlee ? 'ville.scene.aVoixHaute' : 'ville.scene.sansParler'),
-        ]
-          .filter(Boolean)
-          .join(' · '),
+        texte: `${activite.titre} · ${t(parlee ? 'ville.scene.aVoixHaute' : 'ville.scene.sansParler')}`,
       }
     : null
 
@@ -698,7 +693,7 @@ function CarteDerniereScene() {
   const meilleur = r.meilleur_rang ?? 0
   if (r.issue === 'gagnee' && meilleur >= 4) return null
   const activite = ville.data.activites.find((a) => a.id === r.activite_id) ?? null
-  const parlee = activite ? estParlee(activite.mecanique as Mecanique) : false
+  const parlee = sceneParlee(r.parlee, activite)
   if (parlee && scenesRestantes(ville.data.voix_haute) === 0) return null
   const lieu = ville.data.lieux.find((l) => l.cle === r.lieu)?.nom ?? null
   const etat =

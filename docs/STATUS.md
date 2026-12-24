@@ -3229,6 +3229,18 @@ in the bottom corner. Tried four cameras at the phone's proportions with the int
 (`marges` on a decor in `store/art/entree.ts`) before the app; reaches the phones with the next
 build.
 
+**Spoken or silent, read from the scene (2026-12-24).** The home labelled « Le concert du samedi »
+« Juger · Sans parler » while its sheet said « À voix haute », and the Tribunal's sheet put « Sans
+parler » on « Juger » and « Observer », whose three scenes each end on a sentence said aloud (6 of
+the 47 « Choisir » scenes too). Both guessed from the activity's mechanic. `ma_ville()` now says it
+from each scene's steps, through the same `scenario_parle` that already orders the day's case:
+`parlee` on the day's case and on `reprendre`, `parlees` per activity (migration
+`20261224100000_ville_parlee.sql`, replayed on PGlite with two new checks in
+`supabase/tests/ville-pglite.sql`). A place's sheet says « Sans parler » only when none of an
+activity's scenes is spoken. The app reads the mechanic as before until the database says it, so
+the build works on either side of the push. **Not yet on the hosted database**: the push was
+refused by the session's permission check on 2026-12-24 and waits for Roch's go.
+
 ## Next
 
 **Avant le 6 janvier 2027 (lu le 2026-12-23, ADR-014).** OpenAI arrête `gpt-4o-mini-tts` le 6 janvier

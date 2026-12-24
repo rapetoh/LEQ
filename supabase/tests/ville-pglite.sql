@@ -116,6 +116,16 @@ insert into public.parties (utilisateur_id, scenario_id, activite_id, rang, issu
   select '22222222-2222-2222-2222-222222222222', s.id, s.activite_id, 1, 'perdue', 60, true, now(), 'Europe/Paris' from public.scenarios s where s.cle = 'coq';
 select 'affaire du jour de B, 3 scenes parlees jouees (false attendu)' as verif, public.ma_ville() -> 'voix_haute' as voix_haute,
   (select public.scenario_parle(contenu) from public.scenarios where id = (public.ma_ville() -> 'affaire_du_jour' ->> 'scenario_id')::uuid) as parlee;
+select 'parlee de l''affaire du jour et de reprendre, lu de la scene (deux fois oui attendu)' as verif,
+  (public.ma_ville() -> 'affaire_du_jour' ->> 'parlee')::boolean
+    = (select public.scenario_parle(contenu) from public.scenarios where id = (public.ma_ville() -> 'affaire_du_jour' ->> 'scenario_id')::uuid) as jour,
+  (public.ma_ville() -> 'reprendre' ->> 'parlee')::boolean
+    = (select public.scenario_parle(contenu) from public.scenarios where id = (public.ma_ville() -> 'reprendre' ->> 'scenario_id')::uuid) as reprendre;
+select 'parlees par activite, compte des scenes parlees (aucun ecart attendu)' as verif, count(*) as ecarts
+  from jsonb_array_elements(public.ma_ville() -> 'activites') x
+ where (x ->> 'parlees')::int <> (select count(*) from public.scenarios s
+          where s.activite_id = (x ->> 'id')::uuid and s.actif and (s.proprietaire_id is null or s.proprietaire_id = auth.uid())
+            and public.scenario_parle(s.contenu));
 reset role;
 update public.configuration set valeur = 'true'::jsonb where cle = 'ville_tout_ouvert';
 set role authenticated;

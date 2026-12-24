@@ -55,6 +55,8 @@ const ActiviteVueSchema = z.object({
   competences: z.array(z.string()),
   ordre: z.number(),
   scenarios: z.number(),
+  /** Of those, the scenes with a step played aloud (`scenario_parle`), since 2026-12-24. */
+  parlees: z.number().optional(),
   gagnes: z.number(),
 })
 export type ActiviteVue = z.infer<typeof ActiviteVueSchema>
@@ -81,6 +83,8 @@ const AffaireDuJourSchema = z.object({
   titre: z.string(),
   accroche: z.string().nullable(),
   lieu: z.string(),
+  /** The scene has a step played aloud, read from the scene itself (2026-12-24). */
+  parlee: z.boolean().optional(),
 })
 
 export const MaVilleSchema = z.object({
@@ -108,6 +112,7 @@ export const MaVilleSchema = z.object({
       issue: z.enum(['gagnee', 'perdue']),
       joue_le: z.string(),
       meilleur_rang: z.number().nullable(),
+      parlee: z.boolean().optional(),
     })
     .nullable()
     .default(null),

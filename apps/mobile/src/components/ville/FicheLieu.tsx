@@ -1,7 +1,7 @@
 // A place of the city as its sheet shows it: its name and line, where the person stands in its
 // career, what opens it when it is closed, and its activities, each with how many of its scenes
 // are won. The same content serves the sheet over the map and the list shown when the map cannot.
-import { estParlee, type Mecanique } from '@leq/domaine'
+import type { Mecanique } from '@leq/domaine'
 import { useRouter } from 'expo-router'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 
@@ -12,6 +12,7 @@ import { Icone } from '@/components/ui/Icone'
 import { t } from '@/i18n/fr'
 import { nombreEntier } from '@/services/nombres'
 import type { ActiviteVue, CarriereVue, LieuVu, MaVille } from '@/services/ville/donnees'
+import { activiteSilencieuse } from '@/services/ville/voixHaute'
 import { useTheme } from '@/theme/ThemeProvider'
 import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
 
@@ -180,7 +181,12 @@ function Carriere({ carriere, accord }: { carriere: CarriereVue; accord: 'il' | 
       : 1
   return (
     <View style={styles.carriere}>
-      <Degrade de={couleurs.bleu} a={couleurs.bleuNuit} rayon={rayons.xl} id={`carriere-${carriere.cle}`} />
+      <Degrade
+        de={couleurs.bleu}
+        a={couleurs.bleuNuit}
+        rayon={rayons.xl}
+        id={`carriere-${carriere.cle}`}
+      />
       <Halo couleur={couleurs.or} intensite={0.16} style={styles.carriereHalo} />
       <View style={styles.carriereTete}>
         <Text style={styles.carriereNom}>{carriere.nom.toUpperCase()}</Text>
@@ -211,7 +217,7 @@ function CarteActivite({ activite, onPress }: { activite: ActiviteVue; onPress: 
   const theme = useTheme()
   const mecanique = activite.mecanique as Mecanique
   const icone = ICONES[mecanique] ?? ICONES.plaider!
-  const silencieuse = !estParlee(mecanique)
+  const silencieuse = activiteSilencieuse(activite)
   const gagnees = activite.gagnes > 0
   const encreTrophee = theme.sombre ? couleurs.orangeSurNuit : couleurs.rouge
   return (
@@ -247,10 +253,7 @@ function CarteActivite({ activite, onPress }: { activite: ActiviteVue; onPress: 
               couleur={gagnees ? encreTrophee : theme.texteTertiaire}
             />
             <Text
-              style={[
-                styles.compteTexte,
-                { color: gagnees ? encreTrophee : theme.texteTertiaire },
-              ]}
+              style={[styles.compteTexte, { color: gagnees ? encreTrophee : theme.texteTertiaire }]}
             >
               {t('ville.lieu.gagnees', { n: activite.gagnes, total: activite.scenarios })}
             </Text>
