@@ -3130,8 +3130,8 @@ face. The choice is gone from build 74 (ADR-015).
 
 **App Store Connect and RevenueCat (2026-12-23).** Paid Apps agreement active. The two
 subscriptions exist in group « Complet »: `leq_complet_mensuel` 7,99 € and `leq_complet_annuel`
-59,99 €, 7 days free, 175 territories, « Prepare for Submission »; they are attached to version
-1.0 once a build is selected on it. RevenueCat: products, entitlement `complet`, offering
+59,99 €, 7 days free, 175 territories; attached to version 1.0 in a draft submission on
+2026-12-24 (below). RevenueCat: products, entitlement `complet`, offering
 `default`, webhook « Serveur LEQ » active. The « Configuration temporaire » API key is revoked;
 revoking the « Serveur LEQ » key was refused by the permission check and it stays. The App Store
 Server Notifications URL (Production and Sandbox, version 2) waits for Roch's RevenueCat password
@@ -3142,6 +3142,30 @@ screenshots are uploaded in the order of `docs/STORE.md` (« iPhone with Dynamic
 display », 1206 × 2622, the only size App Store Connect asks of an iPhone-only app; it scales them
 to the others): the simulator captures of 2026-12-23 in a phone outline on the night blue, one
 caption each, made by `node apps/mobile/store/cadrer.mjs`. Not submitted for review.
+
+**The two subscriptions are attached to version 1.0 (2026-12-24).** App Store Connect no longer has
+a section for it on the version page: « Add for Review » on the group, then on each subscription,
+then on the version, puts them in one draft submission (App Review, Drafts: iOS 1.0, 4 items, the
+build 74, the group « LEQ Complet » and the two subscriptions, « Ready for Review »). Nothing is
+sent to Apple until « Submit for Review » in that draft. The subscriptions' review screenshots now
+show the offer as the App Store serves it (they showed the RevenueCat test store's prices).
+
+**The offer read against the App Store (2026-12-24).** Build 74's code built for the simulator,
+then the development client run with the App Store key: the products load with the store's
+prices (US storefront on the simulator: 49,99 $ and 6,99 $), the monthly plan offers « Essayer 7
+jours gratuitement » with the terms under it, a guest is sent to create an account at the button.
+**Open: the yearly plan comes without its free week.** App Store Connect lists « Free for the
+first week » on both plans in the 175 territories, but StoreKit returns the yearly product with
+no introductory offer (RevenueCat: « Product does not have trial or introductory price »), so
+the screen, which reads the store, shows « S'abonner » on the plan it selects first and the
+« 7 jours offerts » pill on the monthly one. Since iOS 26.4 a yearly subscription carries billing
+plans (« 1 Year Upfront », and « Monthly with a 12-Month Commitment », not set up), and Apple
+attaches offers per billing plan; RevenueCat 5.105 reads a plain product's trial from
+`subscription.introductoryOffer`. The offer was deleted and created again on 2026-12-24 (one
+week, 175 territories, no end): still absent an hour later. To read again on the next build or
+in TestFlight before the store; if it holds, the question goes to RevenueCat and Apple with the
+product id. On the web there is nothing to buy (the App Store sells Complet): the terms page and
+the admin's Formules and Abonnements pages render at 1280 and 390 px with no console error.
 
 ## Next
 
@@ -3181,7 +3205,7 @@ play on the hosted project dates from 2026-11-14. What stands between this and t
 2. **Rebecca, through Roch.** Publish a grid (it scores the duels, the Arena and the first take),
    and read the 529 provisional scenes, or correct them in her admin.
 3. **Me, at the store.** `activer-essai.mjs --eteindre` (the plan limits mean what they sell, and a new person starts La Ville with three places);
-   the two subscriptions attached to 1.0 (build 74 is selected on it since 2026-12-24); the
+   the yearly plan's free week, which StoreKit does not serve yet (above); the
    live La Ville replies off `gpt-4o-mini-tts` before 6 January, `gpt-4.1` before 14 January,
    the transcriber before 26 February (ADR-014).
 
