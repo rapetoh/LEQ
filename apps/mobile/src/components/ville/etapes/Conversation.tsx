@@ -47,6 +47,8 @@ import {
   TitreFeuille,
   useSeanceEtape,
   Vitre,
+  useMesureHaut,
+  useMesureBas,
 } from './commun'
 
 const VUES_FACE = ['face', 'entretien', 'invite', 'appel', 'client', 'adverse', 'large']
@@ -72,6 +74,8 @@ function texteDuTour(s: Seance, depuis: number): string {
 // ── Dialoguer ─────────────────────────────────────────────────────────────────────────────
 
 export function EtapeDialoguer({ etape, index, ctx, surFin, surEchec }: PropsEtape<'dialoguer'>) {
+  const mesurerHaut = useMesureHaut()
+  const mesurerBas = useMesureBas()
   const reglage = REGLAGES_RANG[ctx.rang]
   const { lancer, arreter, liberer, jouer, seance, minuteries } = useSeanceEtape()
   const [phase, setPhase] = useState<'brief' | 'direct'>('brief')
@@ -288,7 +292,7 @@ export function EtapeDialoguer({ etape, index, ctx, surFin, surEchec }: PropsEta
 
   return (
     <>
-      <View style={[styles.haut, { top: ctx.haut }]} pointerEvents="none">
+      <View style={[styles.haut, { top: ctx.haut }]} onLayout={mesurerHaut} pointerEvents="none">
         <Vitre>
           <View style={styles.ligneHaut}>
             <Text style={styles.etiquette}>
@@ -302,7 +306,7 @@ export function EtapeDialoguer({ etape, index, ctx, surFin, surEchec }: PropsEta
         </Vitre>
         <Replique nom={ctx.nom(etape.avec)} texte={ligne} attente={qui === 'attente'} />
       </View>
-      <View style={[styles.bas, { paddingBottom: ctx.bas + espaces.s }]}>
+      <View style={[styles.bas, { paddingBottom: ctx.bas + espaces.s }]} onLayout={mesurerBas}>
         {qui === 'personne' || qui === 'attente' ? (
           <RetourVoix
             niveau={qui === 'personne' ? voix.niveau : 0}
@@ -334,6 +338,8 @@ export function EtapeDialoguer({ etape, index, ctx, surFin, surEchec }: PropsEta
 // ── Débattre ──────────────────────────────────────────────────────────────────────────────
 
 export function EtapeDebattre({ etape, index, ctx, surFin, surEchec }: PropsEtape<'debattre'>) {
+  const mesurerHaut = useMesureHaut()
+  const mesurerBas = useMesureBas()
   const reglage = REGLAGES_RANG[ctx.rang]
   const dureeTour = Math.round(etape.duree_tour_s * reglage.duree)
   const { compte, lancer, arreter, liberer, jouer, seance, minuteries } = useSeanceEtape()
@@ -561,7 +567,7 @@ export function EtapeDebattre({ etape, index, ctx, surFin, surEchec }: PropsEtap
 
   return (
     <>
-      <View style={[styles.haut, { top: ctx.haut }]} pointerEvents="none">
+      <View style={[styles.haut, { top: ctx.haut }]} onLayout={mesurerHaut} pointerEvents="none">
         {compte === 0 ? (
           <Vitre>
             <View style={styles.ligneHaut}>
@@ -592,7 +598,7 @@ export function EtapeDebattre({ etape, index, ctx, surFin, surEchec }: PropsEtap
         {qui === 'attente' ? <Replique nom={ctx.nom(etape.adversaire)} attente /> : null}
       </View>
       <CompteARebours n={compte} />
-      <View style={[styles.bas, { paddingBottom: ctx.bas + espaces.s }]}>
+      <View style={[styles.bas, { paddingBottom: ctx.bas + espaces.s }]} onLayout={mesurerBas}>
         {qui === 'personne' && compte === 0 ? (
           <RetourVoix
             niveau={voix.niveau}

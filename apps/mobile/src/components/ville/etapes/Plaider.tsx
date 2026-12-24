@@ -49,11 +49,15 @@ import {
   Vitre,
   type LigneBilan,
   type PropsEtape,
+  useMesureHaut,
+  useMesureBas,
 } from './commun'
 
 type Phase = 'brief' | 'direct' | 'fin' | 'reseau' | 'decision'
 
 export function EtapePlaider({ etape, index, ctx, surFin, surEchec }: PropsEtape<'plaider'>) {
+  const mesurerHaut = useMesureHaut()
+  const mesurerBas = useMesureBas()
   const { height } = useWindowDimensions()
   const reglage = REGLAGES_RANG[ctx.rang]
   const dureeBase = Math.round(etape.duree_s * reglage.duree)
@@ -339,7 +343,7 @@ export function EtapePlaider({ etape, index, ctx, surFin, surEchec }: PropsEtape
 
   return (
     <>
-      <View style={[styles.haut, { top: ctx.haut }]} pointerEvents="none">
+      <View style={[styles.haut, { top: ctx.haut }]} onLayout={mesurerHaut} pointerEvents="none">
         {phase === 'decision' ? (
           decision ? (
             <Replique nom={ctx.nom(etape.juge)} texte={decision} />
@@ -371,7 +375,7 @@ export function EtapePlaider({ etape, index, ctx, surFin, surEchec }: PropsEtape
       <CompteARebours n={compte} />
 
       {phase === 'direct' || phase === 'fin' ? (
-        <View style={[styles.bas, { paddingBottom: ctx.bas + espaces.s }]}>
+        <View style={[styles.bas, { paddingBottom: ctx.bas + espaces.s }]} onLayout={mesurerBas}>
           <RetourVoix
             niveau={voix.niveau}
             parle={voix.parle}

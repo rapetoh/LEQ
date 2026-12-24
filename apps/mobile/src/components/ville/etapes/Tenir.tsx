@@ -36,11 +36,15 @@ import {
   Vitre,
   type LigneBilan,
   type PropsEtape,
+  useMesureHaut,
+  useMesureBas,
 } from './commun'
 
 const DEPART = 0.2
 
 export function EtapeTenir({ etape, ctx, surFin, surEchec }: PropsEtape<'tenir'>) {
+  const mesurerHaut = useMesureHaut()
+  const mesurerBas = useMesureBas()
   const reglage = REGLAGES_RANG[ctx.rang]
   const duree = Math.round(etape.duree_s * reglage.duree)
   const taille = Math.max(1, ctx.tailleFoule)
@@ -230,7 +234,7 @@ export function EtapeTenir({ etape, ctx, surFin, surEchec }: PropsEtape<'tenir'>
 
   return (
     <>
-      <View style={[styles.haut, { top: ctx.haut }]} pointerEvents="none">
+      <View style={[styles.haut, { top: ctx.haut }]} onLayout={mesurerHaut} pointerEvents="none">
         {compte === 0 ? (
           <Vitre>
             <View style={styles.ligne}>
@@ -268,7 +272,11 @@ export function EtapeTenir({ etape, ctx, surFin, surEchec }: PropsEtape<'tenir'>
       </View>
       <CompteARebours n={compte} />
       {phase === 'direct' && compte === 0 ? (
-        <View style={[styles.bas, { paddingBottom: ctx.bas + espaces.m }]} pointerEvents="none">
+        <View
+          style={[styles.bas, { paddingBottom: ctx.bas + espaces.m }]}
+          onLayout={mesurerBas}
+          pointerEvents="none"
+        >
           <RetourVoix
             niveau={voix.niveau}
             parle={voix.parle}

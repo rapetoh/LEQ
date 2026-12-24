@@ -40,6 +40,7 @@ import { CompetencesPartie } from '@/components/ville/CompetencesPartie'
 import {
   Feuille,
   HauteurFeuille,
+  HauteurHaut,
   Replique,
   Surtitre,
   Texte,
@@ -237,17 +238,23 @@ function Scene({
   const [touchable, setTouchable] = useState(false)
   // The sheet's height, so the camera keeps the stage's subject above it. Small changes (a
   // caption's second line) are not worth moving the camera for.
-  const hauteurEnvoyee = useRef(0)
+  // What a step lays over the top (the live readings, a character's line) counts the same way:
+  // the camera keeps the faces between the two.
   const [hauteurFeuille, setHauteurFeuille] = useState(0)
+  const [hauteurHaut, setHauteurHaut] = useState(0)
   const surHauteurFeuille = useCallback(
-    (h: number) => {
-      if (Math.abs(h - hauteurEnvoyee.current) < 24) return
-      hauteurEnvoyee.current = h
-      setHauteurFeuille(h)
-      envoyer({ type: 'marges', haut: (insets.top + 56) / height, bas: h / height })
-    },
-    [envoyer, height, insets.top],
+    (h: number) => setHauteurFeuille((avant) => (Math.abs(h - avant) < 24 ? avant : h)),
+    [],
   )
+  const surHauteurHaut = useCallback(
+    (h: number) => setHauteurHaut((avant) => (h !== 0 && Math.abs(h - avant) < 24 ? avant : h)),
+    [],
+  )
+  useEffect(() => {
+    if (hauteurFeuille === 0 && hauteurHaut === 0) return
+    const haut = insets.top + 56 + (hauteurHaut > 0 ? hauteurHaut + espaces.s : 0)
+    envoyer({ type: 'marges', haut: haut / height, bas: hauteurFeuille / height })
+  }, [envoyer, hauteurFeuille, hauteurHaut, height, insets.top])
   const surToucher = useCallback(
     (f: ((cle: string, place: string) => void) | null) => {
       toucher.current = f
@@ -444,159 +451,163 @@ function Scene({
 
   return (
     <HauteurFeuille.Provider value={surHauteurFeuille}>
-      <FondSombre>
-        <View style={styles.ecran}>
-          <PageVille
-            ref={page}
-            onEvenement={surEvenement}
-            interactif={touchable}
-            fond={couleurs.bleuNuit}
-            style={StyleSheet.absoluteFill}
-          />
-          {!decorVu ? (
-            <Animated.View
-              exiting={FadeOut.duration(450)}
-              style={[StyleSheet.absoluteFill, styles.voile, { paddingBottom: hauteurFeuille }]}
-              pointerEvents="none"
-            >
-              <Patience clair />
-            </Animated.View>
-          ) : null}
+      <HauteurHaut.Provider value={surHauteurHaut}>
+        <FondSombre>
+          <View style={styles.ecran}>
+            <PageVille
+              ref={page}
+              onEvenement={surEvenement}
+              interactif={touchable}
+              fond={couleurs.bleuNuit}
+              style={StyleSheet.absoluteFill}
+            />
+            {!decorVu ? (
+              <Animated.View
+                exiting={FadeOut.duration(450)}
+                style={[StyleSheet.absoluteFill, styles.voile, { paddingBottom: hauteurFeuille }]}
+                pointerEvents="none"
+              >
+                <Patience clair />
+              </Animated.View>
+            ) : null}
 
-          <View style={[styles.barre, { top: insets.top + espaces.xs }]}>
-            <Pressable
-              onPress={quitter}
-              hitSlop={12}
-              style={styles.fermer}
-              accessibilityRole="button"
-              accessibilityLabel={t('commun.fermer')}
-            >
-              <BlurView intensity={40} tint="dark" style={StyleSheet.absoluteFill} />
-              <Icone sf="xmark" material="close" taille={16} couleur={couleurs.blanc} />
-            </Pressable>
-            {phase === 'etape' && contenu.etapes.length > 1 ? (
-              <View style={styles.pastille}>
-                <Text style={styles.pastilleTexte}>
-                  {t('ville.scene.etape', { i: index + 1, n: contenu.etapes.length })}
-                </Text>
-              </View>
+            <View style={[styles.barre, { top: insets.top + espaces.xs }]}>
+              <Pressable
+                onPress={quitter}
+                hitSlop={12}
+                style={styles.fermer}
+                accessibilityRole="button"
+                accessibilityLabel={t('commun.fermer')}
+              >
+                <BlurView intensity={40} tint="dark" style={StyleSheet.absoluteFill} />
+                <Icone sf="xmark" material="close" taille={16} couleur={couleurs.blanc} />
+              </Pressable>
+              {phase === 'etape' && contenu.etapes.length > 1 ? (
+                <View style={styles.pastille}>
+                  <Text style={styles.pastilleTexte}>
+                    {t('ville.scene.etape', { i: index + 1, n: contenu.etapes.length })}
+                  </Text>
+                </View>
+              ) : null}
+            </View>
+
+            {phase === 'intro' ? (
+              <Feuille bas={insets.bottom} style={{ maxHeight: Math.round(height * 0.8) }}>
+                <ScrollView
+                  contentContainerStyle={styles.defile}
+                  showsVerticalScrollIndicator={false}
+                >
+                  {activite && lieu ? (
+                    <Surtitre>{`${lieu.nom} · ${activite.titre}`}</Surtitre>
+                  ) : null}
+                  <TitreFeuille>{scenario.titre}</TitreFeuille>
+                  <Texte>{contenu.situation}</Texte>
+                  {/* No difficulty to pick on a scene that cannot start today. */}
+                  {voixHauteFinie ? null : (
+                    <View style={styles.niveaux}>
+                      <Text style={styles.etiquette}>
+                        {t('ville.scene.difficulte').toUpperCase()}
+                      </Text>
+                      <View style={styles.echelle}>
+                        {RANGS.map((r) => (
+                          <Niveau
+                            key={r}
+                            rang={r}
+                            ouvert={r <= plafond}
+                            choisi={r === rang}
+                            onChoisir={() => {
+                              if (r !== rang) vibrerLeger()
+                              setRang(r)
+                            }}
+                          />
+                        ))}
+                      </View>
+                      {plafond < 4 ? (
+                        <Texte faible>
+                          {t('ville.scene.niveauFerme', { niveau: nomNiveau(plafond) })}
+                        </Texte>
+                      ) : null}
+                    </View>
+                  )}
+                  <Meta parle={parle} secondes={dureeEstimeeS(contenu, rang)} />
+                  {parle && reste !== null && reste > 0 ? (
+                    <Texte faible>
+                      {reste === 1
+                        ? t('ville.voixHaute.restanteUne')
+                        : t('ville.voixHaute.restantes', { n: reste })}
+                    </Texte>
+                  ) : null}
+                </ScrollView>
+                {voixHauteFinie ? (
+                  <>
+                    <VoixHauteFinie parJour={parJour} />
+                    <Bouton libelle={t('ville.scene.retourVille')} onPress={quitter} relief />
+                  </>
+                ) : (
+                  <Bouton libelle={t('ville.scene.jeMeLance')} onPress={() => jouer(rang)} relief />
+                )}
+              </Feuille>
+            ) : null}
+
+            {phase === 'etape' && etape ? (
+              <Etape
+                key={`${manche}-${index}`}
+                etape={etape}
+                index={index}
+                ctx={ctx}
+                surFin={surFin}
+                surEchec={surEchec}
+              />
+            ) : null}
+
+            {bruitDemande ? (
+              <Feuille bas={insets.bottom}>
+                <Texte>{t('ville.scene.bruit')}</Texte>
+                <Bouton
+                  libelle={t('ville.scene.continuerQuandMeme')}
+                  onPress={() => repondreBruit(true)}
+                  relief
+                />
+                <Bouton
+                  libelle={t('ville.scene.retourVille')}
+                  onPress={() => repondreBruit(false)}
+                  variante="texte"
+                />
+              </Feuille>
+            ) : null}
+
+            {phase === 'echec' && echec ? (
+              <Echec
+                echec={echec}
+                bas={insets.bottom}
+                onReprendre={reprendre}
+                onReconnecter={() => router.replace('/accueil/compte?mode=connexion')}
+                onQuitter={quitter}
+              />
+            ) : null}
+
+            {phase === 'resultat' ? (
+              <Resultat
+                resultats={resultats}
+                rang={rang}
+                enregistrement={enregistrement}
+                serieValidee={serieValidee}
+                voixHauteFinie={voixHauteFinie ? parJour : null}
+                retour={retour}
+                nom={nom}
+                competences={activite?.competences ?? []}
+                avant={avant}
+                hauteur={Math.round(height * 0.84)}
+                bas={insets.bottom}
+                onRejouer={() => jouer(rang)}
+                onSuivant={rang < 4 ? () => jouer((rang + 1) as Rang) : null}
+                onQuitter={quitter}
+                onReessayer={() => void enregistrer(resultats, lien.current)}
+              />
             ) : null}
           </View>
-
-          {phase === 'intro' ? (
-            <Feuille bas={insets.bottom} style={{ maxHeight: Math.round(height * 0.8) }}>
-              <ScrollView
-                contentContainerStyle={styles.defile}
-                showsVerticalScrollIndicator={false}
-              >
-                {activite && lieu ? <Surtitre>{`${lieu.nom} · ${activite.titre}`}</Surtitre> : null}
-                <TitreFeuille>{scenario.titre}</TitreFeuille>
-                <Texte>{contenu.situation}</Texte>
-                {/* No difficulty to pick on a scene that cannot start today. */}
-                {voixHauteFinie ? null : (
-                  <View style={styles.niveaux}>
-                    <Text style={styles.etiquette}>
-                      {t('ville.scene.difficulte').toUpperCase()}
-                    </Text>
-                    <View style={styles.echelle}>
-                      {RANGS.map((r) => (
-                        <Niveau
-                          key={r}
-                          rang={r}
-                          ouvert={r <= plafond}
-                          choisi={r === rang}
-                          onChoisir={() => {
-                            if (r !== rang) vibrerLeger()
-                            setRang(r)
-                          }}
-                        />
-                      ))}
-                    </View>
-                    {plafond < 4 ? (
-                      <Texte faible>
-                        {t('ville.scene.niveauFerme', { niveau: nomNiveau(plafond) })}
-                      </Texte>
-                    ) : null}
-                  </View>
-                )}
-                <Meta parle={parle} secondes={dureeEstimeeS(contenu, rang)} />
-                {parle && reste !== null && reste > 0 ? (
-                  <Texte faible>
-                    {reste === 1
-                      ? t('ville.voixHaute.restanteUne')
-                      : t('ville.voixHaute.restantes', { n: reste })}
-                  </Texte>
-                ) : null}
-              </ScrollView>
-              {voixHauteFinie ? (
-                <>
-                  <VoixHauteFinie parJour={parJour} />
-                  <Bouton libelle={t('ville.scene.retourVille')} onPress={quitter} relief />
-                </>
-              ) : (
-                <Bouton libelle={t('ville.scene.jeMeLance')} onPress={() => jouer(rang)} relief />
-              )}
-            </Feuille>
-          ) : null}
-
-          {phase === 'etape' && etape ? (
-            <Etape
-              key={`${manche}-${index}`}
-              etape={etape}
-              index={index}
-              ctx={ctx}
-              surFin={surFin}
-              surEchec={surEchec}
-            />
-          ) : null}
-
-          {bruitDemande ? (
-            <Feuille bas={insets.bottom}>
-              <Texte>{t('ville.scene.bruit')}</Texte>
-              <Bouton
-                libelle={t('ville.scene.continuerQuandMeme')}
-                onPress={() => repondreBruit(true)}
-                relief
-              />
-              <Bouton
-                libelle={t('ville.scene.retourVille')}
-                onPress={() => repondreBruit(false)}
-                variante="texte"
-              />
-            </Feuille>
-          ) : null}
-
-          {phase === 'echec' && echec ? (
-            <Echec
-              echec={echec}
-              bas={insets.bottom}
-              onReprendre={reprendre}
-              onReconnecter={() => router.replace('/accueil/compte?mode=connexion')}
-              onQuitter={quitter}
-            />
-          ) : null}
-
-          {phase === 'resultat' ? (
-            <Resultat
-              resultats={resultats}
-              rang={rang}
-              enregistrement={enregistrement}
-              serieValidee={serieValidee}
-              voixHauteFinie={voixHauteFinie ? parJour : null}
-              retour={retour}
-              nom={nom}
-              competences={activite?.competences ?? []}
-              avant={avant}
-              hauteur={Math.round(height * 0.84)}
-              bas={insets.bottom}
-              onRejouer={() => jouer(rang)}
-              onSuivant={rang < 4 ? () => jouer((rang + 1) as Rang) : null}
-              onQuitter={quitter}
-              onReessayer={() => void enregistrer(resultats, lien.current)}
-            />
-          ) : null}
-        </View>
-      </FondSombre>
+        </FondSombre>
+      </HauteurHaut.Provider>
     </HauteurFeuille.Provider>
   )
 }

@@ -3167,6 +3167,20 @@ in TestFlight before the store; if it holds, the question goes to RevenueCat and
 product id. On the web there is nothing to buy (the App Store sells Complet): the terms page and
 the admin's Formules and Abonnements pages render at 1280 and 390 px with no console error.
 
+**A character's line no longer covers their face (2026-12-24).** Roch, on the App Store capture of
+« Le colis jamais livré »: Rétor's objection sat on his face, and the microphone hid the first
+words of the transcript. The camera kept faces between the header and the bottom sheet only; what
+a step lays over the top (the readings, a character's line) was not counted. Every spoken step's
+top layer and live bottom panel now report their height (`useMesureHaut`, `useMesureBas` in
+`etapes/commun.tsx`), the scene sends both to the decor as `marges`, and the decor's existing face
+framing does the rest (`margesScene.test.tsx`). The microphone's halo grew to 1.9 times the button
+and now stops at 1.3, inside its slot. Walked on the iPhone 18 Pro Max simulator: Rétor raises his
+hand with his whole face between his line and the voice row, then the camera returns to the bar.
+The simulators' French recognition model is no longer mounted since the evening of 2026-12-23
+(`kLSRErrorDomain` 300, the cryptex of `com.apple.siri.asr.assistant.fr_FR` is on disk but not
+grafted, a reboot does not bring it back), so a spoken scene now stops at « Les mots ne sont pas
+reconnus » on both simulators: the walk ran with that check bypassed locally, not committed.
+
 ## Next
 
 **Avant le 6 janvier 2027 (lu le 2026-12-23, ADR-014).** OpenAI arrête `gpt-4o-mini-tts` le 6 janvier

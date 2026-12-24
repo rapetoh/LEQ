@@ -13,7 +13,14 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native'
+import {
+  StyleSheet,
+  Text,
+  View,
+  type LayoutChangeEvent,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native'
 import Animated, {
   FadeIn,
   FadeInUp,
@@ -255,6 +262,35 @@ export const FOND_FEUILLE = '#071A3D'
  */
 export const HauteurFeuille = createContext<((hauteur: number) => void) | null>(null)
 
+/**
+ * Told the height of what a step lays over the top of the stage (the live readings, a
+ * character's line), so the camera keeps faces below it. Without it the line covered the face
+ * of the one saying it (Rétor's objection, 2026-12-24).
+ */
+export const HauteurHaut = createContext<((hauteur: number) => void) | null>(null)
+
+/** For a step's top layer: its height goes to the camera, and back to nothing when it leaves. */
+export function useMesureHaut(): (e: LayoutChangeEvent) => void {
+  const surHauteur = useContext(HauteurHaut)
+  useEffect(() => () => surHauteur?.(0), [surHauteur])
+  return useCallback(
+    (e: LayoutChangeEvent) => surHauteur?.(e.nativeEvent.layout.height),
+    [surHauteur],
+  )
+}
+
+/**
+ * For a step's live panel at the bottom (the voice, the file, the buttons), which is not a
+ * `Feuille`: the camera keeps the stage above it as it does above a sheet.
+ */
+export function useMesureBas(): (e: LayoutChangeEvent) => void {
+  const surHauteur = useContext(HauteurFeuille)
+  return useCallback(
+    (e: LayoutChangeEvent) => surHauteur?.(e.nativeEvent.layout.height),
+    [surHauteur],
+  )
+}
+
 export function Feuille({
   children,
   bas,
@@ -474,7 +510,9 @@ export function RetourVoix({
     halo.set(withTiming(parle ? niveau : 0, { duration: 90 }))
   }, [halo, niveau, parle])
   const styleHalo = useAnimatedStyle(() => ({
-    transform: [{ scale: 1 + halo.get() * 0.9 }],
+    // The halo stays inside its slot: grown to twice the button, it covered the first words of
+    // the transcript (2026-12-24).
+    transform: [{ scale: 1 + halo.get() * 0.3 }],
     opacity: 0.25 + halo.get() * 0.55,
   }))
   const vide = texte.trim() === ''

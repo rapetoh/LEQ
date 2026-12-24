@@ -32,11 +32,13 @@ import {
   TitreFeuille,
   Vitre,
   type PropsEtape,
+  useMesureHaut,
 } from './commun'
 
 // ── Observer ──────────────────────────────────────────────────────────────────────────────
 
 export function EtapeObserver({ etape, ctx, surFin }: PropsEtape<'observer'>) {
+  const mesurerHaut = useMesureHaut()
   const minuteries = useMinuteries()
   const [phase, setPhase] = useState<'consigne' | 'regarde'>('consigne')
   const duree = Math.round(etape.duree_s * REGLAGES_RANG[ctx.rang].duree)
@@ -86,7 +88,11 @@ export function EtapeObserver({ etape, ctx, surFin }: PropsEtape<'observer'>) {
     )
   }
   return (
-    <View style={[styles.hautCentre, { top: ctx.haut }]} pointerEvents="none">
+    <View
+      style={[styles.hautCentre, { top: ctx.haut }]}
+      onLayout={mesurerHaut}
+      pointerEvents="none"
+    >
       <Vitre style={styles.vitreObserver}>
         <Text style={styles.observerTitre}>{t('ville.observer.regarde')}</Text>
         <Text style={styles.observerReste}>{`${reste} s`}</Text>
@@ -127,6 +133,7 @@ export function occurrencesEstimees(texte: string, cibles: readonly string[], du
 }
 
 export function EtapeReperer({ etape, ctx, surFin }: PropsEtape<'reperer'>) {
+  const mesurerHaut = useMesureHaut()
   const minuteries = useMinuteries()
   const [phase, setPhase] = useState<'consigne' | 'chargement' | 'ecoute' | 'indisponible'>(
     'consigne',
@@ -242,7 +249,11 @@ export function EtapeReperer({ etape, ctx, surFin }: PropsEtape<'reperer'>) {
 
   return (
     <>
-      <View style={[styles.hautCentre, { top: ctx.haut }]} pointerEvents="none">
+      <View
+        style={[styles.hautCentre, { top: ctx.haut }]}
+        onLayout={mesurerHaut}
+        pointerEvents="none"
+      >
         <Vitre>
           <Text style={styles.observerTitre}>{ctx.nom(etape.voix)}</Text>
           <View style={styles.puces}>

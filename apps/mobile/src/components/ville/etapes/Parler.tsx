@@ -55,6 +55,8 @@ import {
   TitreFeuille,
   useSeanceEtape,
   Vitre,
+  useMesureHaut,
+  useMesureBas,
 } from './commun'
 
 const VUES_SCENE = ['micro', 'scene', 'orateur', 'miroir', 'large']
@@ -155,6 +157,8 @@ function Prompteur({ mots, lecture }: { mots: readonly MotAffiche[]; lecture: Le
 }
 
 export function EtapeDire({ etape, ctx, surFin, surEchec }: PropsEtape<'dire'>) {
+  const mesurerHaut = useMesureHaut()
+  const mesurerBas = useMesureBas()
   const decoupe = useMemo(() => decouperTexte(etape.texte), [etape.texte])
   const cible = Math.round(cibleDire(etape, ctx.rang))
   const { compte, lancer, arreter, liberer, jouer, minuteries } = useSeanceEtape()
@@ -308,7 +312,7 @@ export function EtapeDire({ etape, ctx, surFin, surEchec }: PropsEtape<'dire'>) 
 
   return (
     <>
-      <View style={[styles.haut, { top: ctx.haut }]} pointerEvents="none">
+      <View style={[styles.haut, { top: ctx.haut }]} onLayout={mesurerHaut} pointerEvents="none">
         {compte === 0 ? (
           <>
             <Vitre style={styles.ligneVitre}>
@@ -321,7 +325,7 @@ export function EtapeDire({ etape, ctx, surFin, surEchec }: PropsEtape<'dire'>) 
       </View>
       <CompteARebours n={compte} />
       {phase === 'direct' && compte === 0 && temps > 5 ? (
-        <View style={[styles.bas, { paddingBottom: ctx.bas + espaces.s }]}>
+        <View style={[styles.bas, { paddingBottom: ctx.bas + espaces.s }]} onLayout={mesurerBas}>
           <RetourVoix
             niveau={voix.niveau}
             parle={voix.parle}
@@ -344,6 +348,8 @@ const GROUPES_CONNECTEURS: readonly (readonly string[])[] = [
 ]
 
 export function EtapeImproviser({ etape, index, ctx, surFin, surEchec }: PropsEtape<'improviser'>) {
+  const mesurerHaut = useMesureHaut()
+  const mesurerBas = useMesureBas()
   const reglage = REGLAGES_RANG[ctx.rang]
   const duree = Math.round(etape.duree_s * reglage.duree)
   const [sujet] = useState(() => etape.sujets[Math.floor(Math.random() * etape.sujets.length)]!)
@@ -584,7 +590,7 @@ export function EtapeImproviser({ etape, index, ctx, surFin, surEchec }: PropsEt
 
   return (
     <>
-      <View style={[styles.haut, { top: ctx.haut }]} pointerEvents="none">
+      <View style={[styles.haut, { top: ctx.haut }]} onLayout={mesurerHaut} pointerEvents="none">
         {phase === 'prepa' ? (
           <Vitre>
             <Text style={styles.etiquette}>{t('ville.improviser.prepareToi').toUpperCase()}</Text>
@@ -626,7 +632,11 @@ export function EtapeImproviser({ etape, index, ctx, surFin, surEchec }: PropsEt
         ) : null}
       </View>
       <CompteARebours n={compte} />
-      <View style={[styles.bas, { paddingBottom: ctx.bas + espaces.m }]} pointerEvents="none">
+      <View
+        style={[styles.bas, { paddingBottom: ctx.bas + espaces.m }]}
+        onLayout={mesurerBas}
+        pointerEvents="none"
+      >
         {phase === 'direct' && compte === 0 ? (
           <RetourVoix
             niveau={voix.niveau}
@@ -656,6 +666,8 @@ export function pauseAvantLaFin(blancs: readonly Blanc[], dernierMot: number): b
 }
 
 export function EtapeRaconter({ etape, index, ctx, surFin, surEchec }: PropsEtape<'raconter'>) {
+  const mesurerHaut = useMesureHaut()
+  const mesurerBas = useMesureBas()
   const reglage = REGLAGES_RANG[ctx.rang]
   const duree = Math.round(etape.duree_s * reglage.duree)
   const [cartes] = useState(() =>
@@ -853,7 +865,7 @@ export function EtapeRaconter({ etape, index, ctx, surFin, surEchec }: PropsEtap
 
   return (
     <>
-      <View style={[styles.haut, { top: ctx.haut }]} pointerEvents="none">
+      <View style={[styles.haut, { top: ctx.haut }]} onLayout={mesurerHaut} pointerEvents="none">
         {compte === 0 ? (
           <Vitre>
             <Text style={styles.chrono}>{horloge(Math.max(0, duree - temps))}</Text>
@@ -868,7 +880,7 @@ export function EtapeRaconter({ etape, index, ctx, surFin, surEchec }: PropsEtap
         ) : null}
       </View>
       <CompteARebours n={compte} />
-      <View style={[styles.bas, { paddingBottom: ctx.bas + espaces.s }]}>
+      <View style={[styles.bas, { paddingBottom: ctx.bas + espaces.s }]} onLayout={mesurerBas}>
         {phase === 'direct' && compte === 0 ? (
           <RetourVoix
             niveau={voix.niveau}
@@ -905,6 +917,8 @@ function consigneExercice(e: Exercice, rang: Rang): string {
 }
 
 export function EtapeEchauffer({ etape, ctx, surFin, surEchec }: PropsEtape<'echauffer'>) {
+  const mesurerHaut = useMesureHaut()
+  const mesurerBas = useMesureBas()
   const reglage = reglagesEchauffer(ctx.rang)
   const { compte, lancer, arreter, liberer, jouer, minuteries } = useSeanceEtape()
   const [phase, setPhase] = useState<'brief' | 'direct' | 'fin'>('brief')
@@ -1104,7 +1118,7 @@ export function EtapeEchauffer({ etape, ctx, surFin, surEchec }: PropsEtape<'ech
   const e = etape.exercices[indice]!
   return (
     <>
-      <View style={[styles.haut, { top: ctx.haut }]} pointerEvents="none">
+      <View style={[styles.haut, { top: ctx.haut }]} onLayout={mesurerHaut} pointerEvents="none">
         {compte === 0 ? (
           <Vitre>
             <Text style={styles.etiquette}>
@@ -1148,7 +1162,11 @@ export function EtapeEchauffer({ etape, ctx, surFin, surEchec }: PropsEtape<'ech
       </View>
       <CompteARebours n={compte} />
       {phase === 'direct' && compte === 0 ? (
-        <View style={[styles.bas, { paddingBottom: ctx.bas + espaces.m }]} pointerEvents="none">
+        <View
+          style={[styles.bas, { paddingBottom: ctx.bas + espaces.m }]}
+          onLayout={mesurerBas}
+          pointerEvents="none"
+        >
           <RetourVoix
             niveau={voix.niveau}
             parle={voix.parle}

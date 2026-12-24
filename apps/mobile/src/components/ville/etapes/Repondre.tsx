@@ -44,6 +44,8 @@ import {
   TitreFeuille,
   useSeanceEtape,
   Vitre,
+  useMesureHaut,
+  useMesureBas,
 } from './commun'
 
 type Phase = 'brief' | 'direct' | 'fin' | 'reseau'
@@ -63,6 +65,8 @@ export const VUES_INTERLOCUTEUR = [
 ]
 
 export function EtapeRepondre({ etape, index, ctx, surFin, surEchec }: PropsEtape<'repondre'>) {
+  const mesurerHaut = useMesureHaut()
+  const mesurerBas = useMesureBas()
   const reglage = REGLAGES_RANG[ctx.rang]
   const { compte, lancer, arreter, rejuger, liberer, jouer, seance, minuteries } = useSeanceEtape()
   const n = etape.questions.length
@@ -321,7 +325,7 @@ export function EtapeRepondre({ etape, index, ctx, surFin, surEchec }: PropsEtap
   const max = q.duree_max_s * reglage.duree
   return (
     <>
-      <View style={[styles.haut, { top: ctx.haut }]} pointerEvents="none">
+      <View style={[styles.haut, { top: ctx.haut }]} onLayout={mesurerHaut} pointerEvents="none">
         {compte === 0 ? (
           <>
             <Vitre>
@@ -339,7 +343,7 @@ export function EtapeRepondre({ etape, index, ctx, surFin, surEchec }: PropsEtap
       </View>
       <CompteARebours n={compte} />
       {phase === 'direct' && tour === 'ecoute' ? (
-        <View style={[styles.bas, { paddingBottom: ctx.bas + espaces.s }]}>
+        <View style={[styles.bas, { paddingBottom: ctx.bas + espaces.s }]} onLayout={mesurerBas}>
           <RetourVoix
             niveau={voix.niveau}
             parle={voix.parle}
