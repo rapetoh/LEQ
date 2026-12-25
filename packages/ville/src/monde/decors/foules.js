@@ -68,17 +68,19 @@ export function marche(scene) {
   h.scale.setScalar(0.95)
   a(h, -1.5, 0.17, -4.2)
   scene.add(h)
-  // The person's own stall, front and centre.
+  // The person's own stall, front and centre. The counter comes to the chest: at 0.8 the fruit
+  // rose above the seller's mouth seen from the street.
+  const H_ETAL = 0.62
   const etal = new THREE.Group()
-  etal.add(a(boite(2.4, 0.8, 0.9, 0.04, '#b98a5e'), 0, 0.4, 0))
+  etal.add(a(boite(2.4, H_ETAL, 0.9, 0.04, '#b98a5e'), 0, H_ETAL / 2, 0))
   const s = store(2.5, C.orange, '#fff6ea')
   a(s, 0, 2.0, -0.85)
   etal.add(s)
   for (const x of [-1.15, 1.15]) etal.add(a(boite(0.07, 2.0, 0.07, 0.02, C.bois), x, 1.0, -0.4))
   const fruits = ['#e8463a', '#f28c38', '#7cc25e', '#f4d35e']
   fruits.forEach((f, i) => {
-    etal.add(a(boite(0.5, 0.16, 0.5, 0.03, '#d8b48a'), -0.84 + i * 0.56, 0.88, 0.12))
-    for (let k = 0; k < 6; k++) etal.add(a(new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 6), new THREE.MeshStandardMaterial({ color: f, roughness: 0.6 })), -1.0 + i * 0.56 + (k % 3) * 0.16, 1.0, 0.0 + Math.floor(k / 3) * 0.2))
+    etal.add(a(boite(0.5, 0.16, 0.5, 0.03, '#d8b48a'), -0.84 + i * 0.56, H_ETAL + 0.08, 0.12))
+    for (let k = 0; k < 6; k++) etal.add(a(new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 6), new THREE.MeshStandardMaterial({ color: f, roughness: 0.6 })), -1.0 + i * 0.56 + (k % 3) * 0.16, H_ETAL + 0.2, 0.0 + Math.floor(k / 3) * 0.2))
   })
   a(etal, 0, 0.17, -0.2)
   scene.add(etal)

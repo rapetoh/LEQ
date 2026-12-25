@@ -605,6 +605,10 @@ that only render when there is data.
   `npm run strings`; without `--verifier` it writes the content migration named in `generer.mjs` (`MIGRATION`; a pushed one is never rewritten, the next change takes a new stamp),
   which inserts only the rows that do not exist. A change to a row already pushed ships as a new
   data migration guarded by `provisoire = true`, never by regenerating that file.
+- **Faces hidden by the decor.** `node packages/ville/outils/visages.mjs` builds every scene of the
+  bank with its cast, from the view it opens on, and lists the faces a piece of decor stands in front
+  of (glass and light beams do not count); it exits 1 when there is one. Run it after changing a
+  decor, a place or a view. It needs the Chrome playwright installs and is not in `npm run check`.
 - **Migrations without Docker.** `node supabase/tests/rejouer-pglite.mjs [checks.sql]` replays
   every migration on an in-memory Postgres (PGlite) with stand-ins for Supabase's schemas and
   roles, then runs the checks file and prints its selects. `supabase/tests/ville-pglite.sql` checks

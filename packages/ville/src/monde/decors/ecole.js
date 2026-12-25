@@ -229,7 +229,11 @@ export function ecole(scene) {
     vues: {
       large: vue([1.2, 7.6, 10.4], [-0.1, 0.8, -1.3], 46),
       tableau: vue([0.4, 1.95, 3.2], [-0.45, 1.15, -3.8], 38),
-      classe: vue([-0.2, 4.7, -5.3], [0.0, 0.35, -0.6], 50),
+      // The class seen from the board, over the speaker's shoulder. It stood behind the back wall,
+      // which filled the bottom of the picture.
+      classe: vue([-0.6, 2.7, -4.45], [0.1, 0.55, -0.4], 52),
     },
+    // A lesson has its pupils; a meeting after school (`large`) has none.
+    figurants: { places: Array.from({ length: 12 }, (_, i) => `eleve${i + 1}`), vues: ['classe', 'tableau'] },
   }
 }

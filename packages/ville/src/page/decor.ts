@@ -42,6 +42,11 @@ interface ResultatDecor {
   vue: string
   vues: Record<string, Vue>
   foule?: { spots: Spot[]; entrees: { x: number; z: number }[]; echelle: number }
+  /**
+   * Seats the decor fills when nobody is cast there, when the scene opens on a view that shows the
+   * room in use: a person who speaks to a class faces pupils, never empty desks.
+   */
+  figurants?: { places: string[]; vues: string[] }
 }
 
 interface MarquePlace {
@@ -79,6 +84,7 @@ export class DecorVivant {
   private arrivee: Vue
   private transition = 1
   private readonly passants: Passant[] = []
+  private readonly figurants = new Set<string>()
   private presents = 0
   readonly tailleFoule: number
   /** The listeners of « Lis la salle », by key. */
@@ -128,6 +134,28 @@ export class DecorVivant {
       if (acteur && a.geste && a.geste !== 'aucun') acteur.poser(a.geste as GestePublic)
     }
 
+    // The extras, in the seats nobody plays, for a view that shows the room in use. Not the host's
+    // to address: a tap on one is not told.
+    const figurants = resultat.figurants
+    const nomVue = vueDepart && this.vues[vueDepart] ? vueDepart : resultat.vue
+    if (figurants?.vues.includes(nomVue)) {
+      const prises = new Set(this.placeDe.values())
+      figurants.places.forEach((nom, k) => {
+        const marque = marques.get(nom)
+        if (!marque || prises.has(nom)) return
+        // A child's seat (smaller than 1) never gets a beard or a suit; a step of 7 walks the
+        // whole list before a look comes back.
+        const enfant = (marque.userData.place as MarquePlace).echelle < 1
+        const looks = (PASSANTS as Apparence[]).filter(
+          (l) => !enfant || (!l.barbe && l.tenue !== 'tailleur'),
+        )
+        const cle = `figurant:${nom}`
+        this.figurants.add(cle)
+        this.marques.set(cle, marque)
+        this.placer(cle, marque, looks[(k * 7 + 3) % looks.length]!)
+      })
+    }
+
     // The crowd: everyone starts away; the host brings them in.
     const foule = resultat.foule
     this.tailleFoule = foule ? foule.spots.length : 0
@@ -157,6 +185,7 @@ export class DecorVivant {
     rayon.setFromCamera(ndc, this.camera)
     let meilleur: { cle: string; d: number } | null = null
     for (const [cle, acteur] of this.acteurs) {
+      if (this.figurants.has(cle)) continue
       const boite = new THREE.Box3().setFromObject(acteur.figure)
       // A little wider than the body, so a quick tap on a small figure still lands.
       boite.expandByScalar(0.08)

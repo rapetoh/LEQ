@@ -3241,6 +3241,19 @@ activity's scenes is spoken. The app reads the mechanic as before until the data
 the build works on either side of the push. **Not yet on the hosted database**: the push was
 refused by the session's permission check on 2026-12-24 and waits for Roch's go.
 
+**No face behind the decor (2026-12-24).** The Tribunal's intro showed the pleader's eyes over the
+bar: its rail stood at 1.05 m while a standing character's eyes are at 0.87. A new tool,
+`packages/ville/outils/visages.mjs`, builds the 529 scenes from the view each opens on and lists the
+faces a piece of decor hides. It found three real cases and fixes went in for each: the bar is at
+0.55 (under the chin) and the judge's camera rises above the bench, so Rétor, the bar and the bench
+of the parties are in frame instead of sky and the president's head; the School's `classe` view
+stood behind the back wall and looked at empty desks, it now looks over the speaker's shoulder from
+inside the room, and the decor seats pupils in the seats nobody plays when a scene opens on a lesson
+(`figurants` in a decor's result, `classe` and `tableau` for the School, never `large`, which is the
+after-school meeting); the market stall comes to the seller's chest, its fruit no longer above their
+mouth. The tool now reports 0 of 529. Checked on the simulator (« Le concert du samedi », « Le retour
+de récré », « Les dernières fraises »); reaches the phones with the next build.
+
 ## Next
 
 **Avant le 6 janvier 2027 (lu le 2026-12-23, ADR-014).** OpenAI arrête `gpt-4o-mini-tts` le 6 janvier

@@ -112,11 +112,13 @@ export function tribunal(scene, options = {}) {
   place(scene, 'adverse', 2.55, 0, 0.15, -0.75)
   place(scene, 'partie_adverse', 4.15, 0, 0.6, -0.75)
 
-  // The bar, where the person pleads.
+  // The bar, where the person pleads. Its rail is just under the chin of someone standing (eyes
+  // at 0.87, chin at 0.6): at 1.05 it crossed the pleader's face seen from the bench.
+  const H_BARRE = 0.55
   const barre = new THREE.Group()
-  barre.add(a(boite(1.6, 0.08, 0.14, 0.03, BOIS), 0, 1.05, 0))
-  for (const x of [-0.7, 0.7]) barre.add(a(boite(0.1, 1.05, 0.1, 0.02, BOIS_SOMBRE), x, 0.52, 0))
-  barre.add(a(boite(1.6, 0.06, 0.14, 0.02, BOIS_SOMBRE), 0, 0.3, 0))
+  barre.add(a(boite(1.6, 0.07, 0.14, 0.03, BOIS), 0, H_BARRE, 0))
+  for (const x of [-0.7, 0.7]) barre.add(a(boite(0.1, H_BARRE, 0.1, 0.02, BOIS_SOMBRE), x, H_BARRE / 2, 0))
+  barre.add(a(boite(1.6, 0.05, 0.14, 0.02, BOIS_SOMBRE), 0, 0.18, 0))
   barre.rotation.y = 0.15
   a(barre, 0.4, 0, -0.4)
   scene.add(barre)
@@ -154,7 +156,10 @@ export function tribunal(scene, options = {}) {
     vues: {
       large: vue([2.6, 11.2, 14.2], [-0.3, 0.9, -0.5]),
       barre: vue([1.5, 2.3, 3.1], [0, 1.7, -3.2], 40),
-      juge: vue([-0.1, 3.2, -4.3], [0.9, 1.15, 0.8]),
+      // From above the bench: Rétor at his table, the bar, the bench of the parties, the gavel in
+      // front. Lower, the room's open front showed as sky and the president's head filled half
+      // a tall phone.
+      juge: vue([0.8, 4.6, -4.4], [1.5, 0.5, 0.5], 50),
       // Rétor seen from the front, aimed at his face.
       adverse: vue([0.3, 1.6, 2.7], [2.45, 0.95, 0.15], 34),
       // From behind the bar, aimed at the judge's face, the person's head below.
