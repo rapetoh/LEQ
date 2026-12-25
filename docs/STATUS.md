@@ -3137,7 +3137,7 @@ revoking the « Serveur LEQ » key was refused by the permission check and it st
 Server Notifications URL (Production and Sandbox, version 2) waits for Roch's RevenueCat password
 to reveal it (LEQ iOS, Apple Server to Server notification settings).
 
-**Version 1.0 in App Store Connect (2026-12-24).** Build 74 is selected on it and saved. The seven
+**Version 1.0 in App Store Connect (2026-12-24).** Build 75 is selected on it and saved (74 until the evening). The seven
 screenshots are in the order of `docs/STORE.md` (« iPhone with Dynamic Island, medium display »,
 1206 × 2622, the only size App Store Connect asks of an iPhone-only app; it scales them to the
 others). The first set (a caption over a phone outline, seven times) was rejected the same day as
@@ -3259,8 +3259,10 @@ by `xcodebuild -exportArchive` (« Upload succeeded », `CFBundleVersion` 75). I
 pass of the day: button labels at their size, the expired duel said once, Rétor's face in the
 face-à-face and the end going straight to the debrief, the seated characters, the Bureau and
 Tribunal cameras, the full class, the market stall, and the spoken flag read from the scene (the
-mechanic until the migration is pushed). Version 1.0 in App Store Connect still has build 74
-selected; 75 replaces it there once processed, through the same draft swap as the screenshots.
+mechanic until the migration is pushed). Processed the same evening and selected on version 1.0
+in place of 74, through the same draft swap as the screenshots: « iOS App 1.0 » out of the draft,
+74 removed, 75 added, saved, « Add for Review » into the same draft. The draft holds its four items
+again, « Ready for Review »; nothing was submitted.
 
 ## Next
 
