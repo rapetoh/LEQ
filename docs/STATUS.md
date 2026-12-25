@@ -3254,6 +3254,14 @@ after-school meeting); the market stall comes to the seller's chest, its fruit n
 mouth. The tool now reports 0 of 529. Checked on the simulator (« Le concert du samedi », « Le retour
 de récré », « Les dernières fraises »); reaches the phones with the next build.
 
+**Build 75 (2026-12-24)**, archived from `/Users/roch/Desktop/LEQ-build75` at 8e9863f and uploaded
+by `xcodebuild -exportArchive` (« Upload succeeded », `CFBundleVersion` 75). It carries the premium
+pass of the day: button labels at their size, the expired duel said once, Rétor's face in the
+face-à-face and the end going straight to the debrief, the seated characters, the Bureau and
+Tribunal cameras, the full class, the market stall, and the spoken flag read from the scene (the
+mechanic until the migration is pushed). Version 1.0 in App Store Connect still has build 74
+selected; 75 replaces it there once processed, through the same draft swap as the screenshots.
+
 ## Next
 
 **Avant le 6 janvier 2027 (lu le 2026-12-23, ADR-014).** OpenAI arrête `gpt-4o-mini-tts` le 6 janvier
