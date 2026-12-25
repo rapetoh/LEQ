@@ -3147,7 +3147,12 @@ screens with the line that matters brought forward, one orange voice line runnin
 seven, one claim each; `node apps/mobile/store/composer.mjs` draws it from the captures of
 2026-12-24. Reviewed at full size and at search-result size beside Duet, Speak and Finch. To swap
 the pictures the version had to leave the draft submission (the screenshots are read-only while it
-is in one) and was added back to the same draft: 4 items, « Ready for Review ». Not submitted for
+is in one) and was added back to the same draft: 4 items, « Ready for Review ». Shots 6 and 7 were
+retaken that night and swapped the same way: 6 had the candidate's hair over Nadia's cheek (a
+capture taken before the interview camera moved), it now sets her in a pool of light from the
+scene's opening with the corrected camera, her first question above (the simulator's recognizer
+fails to start, so the question step itself could not be captured again); 7 said « Juger · Sans
+parler », it says « À voix haute » now that `ma_ville()` reads it from the scene. Not submitted for
 review.
 
 **The two subscriptions are attached to version 1.0 (2026-12-24).** App Store Connect no longer has
@@ -3238,8 +3243,9 @@ from each scene's steps, through the same `scenario_parle` that already orders t
 `20261224100000_ville_parlee.sql`, replayed on PGlite with two new checks in
 `supabase/tests/ville-pglite.sql`). A place's sheet says « Sans parler » only when none of an
 activity's scenes is spoken. The app reads the mechanic as before until the database says it, so
-the build works on either side of the push. **Not yet on the hosted database**: the push was
-refused by the session's permission check on 2026-12-24 and waits for Roch's go.
+the build works on either side of the push. Pushed to the hosted database the same evening on
+Roch's go (it was the only pending migration): the home reads « Juger · À voix haute » for « Le
+concert du samedi » and the Tribunal's sheet no longer marks « Juger » as silent.
 
 **No face behind the decor (2026-12-24).** The Tribunal's intro showed the pleader's eyes over the
 bar: its rail stood at 1.05 m while a standing character's eyes are at 0.87. A new tool,

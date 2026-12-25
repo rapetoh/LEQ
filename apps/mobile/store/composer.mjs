@@ -98,6 +98,10 @@ function decoupe(
 const fondu = (haut, bas) =>
   `-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 ${haut}%,#000 ${100 - bas}%,transparent 100%);box-shadow:none;`
 
+/** A pool of light on a face: the crop dissolves into the night all around it, no straight edge. */
+const projecteur =
+  '-webkit-mask-image:radial-gradient(ellipse 58% 44% at 50% 55%,#000 65%,transparent 100%);box-shadow:none;'
+
 /** The sheets of the city's places: their background, and their close button at the top right. */
 const FEUILLE = '#F4F3EE'
 const FERMER = [1180, 860, 110, 110, FEUILLE]
@@ -211,13 +215,16 @@ const PANNEAUX = [
       ${personnage('jugeJoie', { gauche: -100, haut: 1330, hauteur: 1110 })}
       ${decoupe('gagne', [40, 1770, 1240, 470], { gauche: 450, haut: 1600, largeur: 720, rayon: 40, classe: 'ressort' })}`,
   }),
-  // 6. Real life: the job interview edge to edge, Nadia's question brought forward.
+  // 6. Real life: the job interview edge to edge, Nadia's question brought forward. The stage is
+  // the scene's opening (the interview camera of 2026-12-24, the candidate's head kept out of the
+  // crop); the question is the same scene's first one.
   () => ({
-    lumiere: 'none',
+    lumiere:
+      'radial-gradient(1000px 900px at 50% 62%, rgba(255,189,89,0.22), rgba(255,189,89,0) 70%)',
     corps: `
       <h1 class="titre">${titre(6)}</h1>
-      ${decoupe('entretien', [120, 1150, 1200, 1250], { gauche: 0, haut: 880, largeur: 1206, rayon: 0, style: fondu(18, 10) })}
-      ${decoupe('entretien', [49, 553, 1124, 250], { gauche: 30, haut: 640, largeur: 1146, rayon: 46, classe: 'ressort' })}`,
+      ${decoupe('entretien', [120, 330, 1096, 1230], { gauche: 0, haut: 880, largeur: 1206, rayon: 0, style: projecteur })}
+      ${decoupe('entretien-question', [48, 554, 1126, 245], { gauche: 30, haut: 640, largeur: 1146, rayon: 58, classe: 'ressort' })}`,
   }),
   // 7. Every day: the home, today's scene brought forward.
   () => ({
