@@ -3169,7 +3169,7 @@ show the offer as the App Store serves it (they showed the RevenueCat test store
 then the development client run with the App Store key: the products load with the store's
 prices (US storefront on the simulator: 49,99 $ and 6,99 $), the monthly plan offers « Essayer 7
 jours gratuitement » with the terms under it, a guest is sent to create an account at the button.
-**Open: the yearly plan comes without its free week.** App Store Connect lists « Free for the
+**Closed on 2026-12-26: the yearly plan has its free week.** Read again from StoreKit on the simulator (the development build on the App Store key): both products come back « eligible » for the group's introductory offer, the « Product does not have trial » line is gone, and the plans screen offers « Essayer 7 jours gratuitement », then the yearly price, on the yearly plan it selects first. The offer recreated on 2026-12-24 had needed more than an hour to reach StoreKit. Kept for the record: **the yearly plan came without its free week.** App Store Connect lists « Free for the
 first week » on both plans in the 175 territories, but StoreKit returns the yearly product with
 no introductory offer (RevenueCat: « Product does not have trial or introductory price »), so
 the screen, which reads the store, shows « S'abonner » on the plan it selects first and the
@@ -3285,8 +3285,11 @@ ffmpeg (`Lavf59.27.100`). Crédits ElevenLabs : 43 367 sur 131 000, remis à zé
 `/diagnostic` sur le simulateur, contre la production : réplique gardée, tons, réplique en direct,
 débat, enregistrement et audio du face-à-face, tout passe.
 
-**Build 76 (2026-12-26)** : « Réserver ma séance » et « Le ton juste » qui cadre celui qui parle,
-de face (7a26396).
+**Build 76 (2026-12-26)**, archivé depuis `/Users/roch/Desktop/LEQ-build76` à 921e68c et envoyé
+par `xcodebuild -exportArchive` (« Upload succeeded », `CFBundleVersion` 76) : « Réserver ma
+séance » et « Le ton juste » qui cadre celui qui parle, de face. Le premier archivage s'est arrêté
+sur « Auth token is required » de Sentry : `apps/mobile/.env.sentry-build-plugin` n'avait pas été
+copié dans le worktree (ajouté à la recette du RUNBOOK).
 
 ## Next
 
@@ -3329,8 +3332,7 @@ play on the hosted project dates from 2026-11-14. What stands between this and t
 2. **Rebecca, through Roch.** Publish a grid (it scores the duels, the Arena and the first take),
    and read the 529 provisional scenes, or correct them in her admin.
 3. **Me, at the store.** `activer-essai.mjs --eteindre` (the plan limits mean what they sell, and a new person starts La Ville with three places);
-   the yearly plan's free week, which StoreKit does not serve yet (above); the transcriber
-   before 26 February (ADR-014).
+   the transcriber before 26 February (ADR-014).
 
 ## Acceptance lists of later phases (from the plan, expanded before each phase starts)
 
