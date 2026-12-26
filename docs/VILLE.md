@@ -159,6 +159,14 @@ duration stretched, the voice unchanged), measured again, and only then said aga
 became `el4jeu|voice id|register|ton|text`; `apps/serveur/scripts/voix-ville.ts` voices every
 stored line of the bank ahead of time.
 
+**The one who speaks, face to the person (2026-12-26).** The step kept the scene's opening view,
+drawn for the scene and not for the voice: at the market it framed the person's own back, Yvon
+cut at the edge, and a speaker at a desk or a microphone came out small or in profile. Each round
+now frames its speaker as a room to read is framed, from the front (where they face), the
+person's own character hidden, face and chest in the band above the sheet, the speaker saying
+the line into the camera (`cadrerSur` with `yeux`). Rendered on one scene of each of the 15
+setups of the bank's 40 rounds; a voice from off stage keeps the scene's view.
+
 **Lis la salle: a room you can read on a phone.** The camera is the person's eyes: it looks from
 the person's own character towards the room (their figure leaves the picture), 20° above the
 listeners, rising only as far as it takes for no face to hide behind another head (heads tested

@@ -93,6 +93,8 @@ export class DecorVivant {
   private sujets: string[] | null = null
   /** A room being read: framed again when the panel under it changes height. */
   private salle: string[] | null = null
+  /** The room framed again keeps the way it was asked for. */
+  private salleYeux = false
   /** The pieces of decor hidden because they stood between the camera and a face. */
   private caches: THREE.Object3D[] = []
   private readonly signesAffiches = new Map<string, THREE.Sprite>()
@@ -200,11 +202,12 @@ export class DecorVivant {
   }
 
   /**
-   * Frames the people at these places together. A room to read (« Lis la salle ») is framed from
-   * where its listeners look, low enough to see their faces; any other cast keeps the direction
-   * the current view looks from and is seen from above.
+   * Frames the people at these places together. A room to read (« Lis la salle ») and anyone
+   * framed `yeux` (the one who speaks in « Le ton juste ») are seen through the person's eyes, low
+   * enough to see their faces; any other cast keeps the direction the current view looks from and
+   * is seen from above.
    */
-  cadrerSur(places: string[]): void {
+  cadrerSur(places: string[], yeux = false): void {
     this.montrerCaches()
     const cles = [...this.placeDe].filter(([, p]) => places.includes(p)).map(([c]) => c)
     const acteurs = cles.flatMap((c) => {
@@ -218,9 +221,10 @@ export class DecorVivant {
       this.lumiereSalle = new THREE.HemisphereLight('#fff4e6', '#5a463a', 1.6)
       this.scene.add(this.lumiereSalle)
     }
-    if (acteurs.some((a) => this.auditeurs.has(a.cle))) {
+    if (yeux || acteurs.some((a) => this.auditeurs.has(a.cle))) {
       this.salle = places
-      this.cadrerSalle(acteurs)
+      this.salleYeux = yeux
+      this.cadrerSalle(acteurs, yeux)
       return
     }
     this.salle = null
@@ -253,7 +257,7 @@ export class DecorVivant {
    * the camera, their posture (looking away, head down) on top, and fits the band above the panel
    * from the top of the head to the chest, where crossed arms and a phone are.
    */
-  private cadrerSalle(acteurs: { cle: string; acteur: Acteur }[]): void {
+  private cadrerSalle(acteurs: { cle: string; acteur: Acteur }[], yeux = false): void {
     const q = new THREE.Quaternion()
     const centreSalle = new THREE.Vector3()
     const regard = new THREE.Vector3()
@@ -272,7 +276,10 @@ export class DecorVivant {
     const depuisToi = toi
       ? centreSalle.clone().sub(toi.figure.getWorldPosition(new THREE.Vector3())).setY(0)
       : null
-    if (depuisToi && depuisToi.length() >= 1.5) horizontal.copy(depuisToi).normalize()
+    // Someone speaking to the person is seen from the front, where they face: from the person's
+    // own place, a speaker at a desk or a microphone facing the room came out in profile.
+    if (yeux && regard.length() >= 0.45) horizontal.copy(regard).negate().normalize()
+    else if (depuisToi && depuisToi.length() >= 1.5) horizontal.copy(depuisToi).normalize()
     else if (regard.length() >= 0.45) horizontal.copy(regard).negate().normalize()
     else {
       this.camera.getWorldDirection(horizontal)
@@ -342,6 +349,10 @@ export class DecorVivant {
     }
     if (!choix) return
     tourner(choix.position)
+    // And they say it to the person: to the camera.
+    if (yeux)
+      for (const { acteur } of acteurs)
+        acteur.agir({ nom: 'regarder', cible: 'camera' }, () => this.camera)
     for (const o of this.decorDevant(choix.position, acteurs)) {
       o.visible = false
       this.caches.push(o)
@@ -646,7 +657,7 @@ export class DecorVivant {
     }
     this.projeter()
     // A room being read is framed again for the band it now has.
-    if (this.salle) this.cadrerSur(this.salle)
+    if (this.salle) this.cadrerSur(this.salle, this.salleYeux)
   }
 
   /**

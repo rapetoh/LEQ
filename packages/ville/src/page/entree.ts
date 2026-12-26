@@ -166,7 +166,7 @@ function executer(c: Commande): void {
       break
     }
     case 'cadrerSur':
-      if (courante?.genre === 'decor') courante.vivante.cadrerSur(c.places)
+      if (courante?.genre === 'decor') courante.vivante.cadrerSur(c.places, c.yeux === true)
       break
     case 'touchable':
       touchable = c.actif

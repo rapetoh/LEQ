@@ -176,8 +176,11 @@ export type Commande =
   /** For a crowd: how many of the decor's passers-by stand listening (0 to its maximum). */
   | { type: 'foule'; presents: number }
   | { type: 'apercu'; reglages: ReglagesLieu; acteur: Apparence | null }
-  /** The camera frames these places together, keeping the direction it looks from. */
-  | { type: 'cadrerSur'; places: string[] }
+  /**
+   * The camera frames these places together, keeping the direction it looks from. `yeux`: seen
+   * through the person's eyes, as a room to read is (« Le ton juste »: the one who speaks).
+   */
+  | { type: 'cadrerSur'; places: string[]; yeux?: boolean }
   /** Taps on the people of a decor are told to the host (`acteurTouche`). */
   | { type: 'touchable'; actif: boolean }
   /** A ring on the floor under someone: picked, right, wrong, or none. */

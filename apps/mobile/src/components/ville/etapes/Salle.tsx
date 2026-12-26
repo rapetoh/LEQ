@@ -24,7 +24,7 @@ import { prechargerLigne } from '@/services/ville/voix'
 import { vibrerErreur, vibrerLeger, vibrerSucces } from '@/services/vibrations'
 import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
 
-import { Feuille, Replique, Surtitre, Texte, TitreFeuille, type PropsEtape } from './commun'
+import { cadrer, Feuille, Replique, Surtitre, Texte, TitreFeuille, type PropsEtape } from './commun'
 
 /** A seed drawn once per play: the order the versions and the moves show in. */
 function useGraine(): number {
@@ -94,8 +94,19 @@ export function EtapeEcouterTon({ etape, ctx, surFin }: PropsEtape<'ecouter_ton'
     [plateau, m, jouees, minuteries],
   )
 
+  // The one who speaks, seen from the front and saying it to the person. The scene's opening view
+  // was drawn for the scene, not for the voice: at the market it framed the person's own back.
+  // A voice from off stage keeps the scene's own view.
+  const { envoyer, decor } = ctx
   useEffect(() => {
     plateau.agir(m.par, { nom: 'regarder', cible: 'toi' })
+    const place = decor.distribution.find((d) => d.personnage === m.par)?.place
+    if (place) envoyer({ type: 'cadrerSur', places: [place], yeux: true })
+    else cadrer(ctx, ...(decor.vue ? [decor.vue] : []), 'large')
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [envoyer, decor, plateau, m.par])
+
+  useEffect(() => {
     // A beat once the sheet is up, then the versions one after the other.
     const annuler = minuteries.apres(400, () => void ecouter(jouees[0] ?? 0, false))
     return () => {
@@ -103,7 +114,7 @@ export function EtapeEcouterTon({ etape, ctx, surFin }: PropsEtape<'ecouter_ton'
       tour.current += 1
       plateau.arreter()
     }
-  }, [plateau, ecouter, m.par, jouees, minuteries])
+  }, [plateau, ecouter, jouees, minuteries])
 
   const prendre = (i: number) => {
     if (revele) return
