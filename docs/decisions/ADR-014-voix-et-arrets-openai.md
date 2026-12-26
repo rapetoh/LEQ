@@ -90,9 +90,10 @@ leaves free accounts with a second, different Rétor, or with none.
 
 ## What waits for whom
 
-- **Roch**: the ElevenLabs account and plan (Creator for the first month to generate everything,
-  then Starter), the API key into Fly secrets, and the choice between A and B. Until then nothing
-  is bought or wired.
+- **Done 2026-12-26**: Roch opened ElevenLabs on Creator; the restricted key is staged on Fly
+  (`docs/EXTERNAL-SERVICES.md`).
+- **Roch**: whether to drop to Starter once every written line is voiced, on the measured live
+  use. The choice between A and B was settled for Rétor by ADR-015.
 - **Rebecca**: hears a handful of French voices on a few of her scenes and picks them.
 - **Me, no new spend**: the `gpt-6-luna` move with the judge re-measured; the generation script
   and the provider switch, ready to run on Roch's yes.

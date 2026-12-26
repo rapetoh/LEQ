@@ -21,7 +21,7 @@ Prices and plan limits were read on 2026-09-06 and change; the note says where t
 | Gmail (SMTP)                                                         | The e-mails Supabase Auth sends (codes, confirmations)       | Roch (join.leq@gmail.com, app password)            | Configured 2026-09-13 in `supabase/config.toml`; a transactional provider replaces it before launch         | Google                                           | Google terms                           |
 | Anthropic                                                            | Claude (the plan's language model)                           | Roch                                               | Superseded by OpenAI (ADR-011)                                                                              | US                                               | Not needed                             |
 | STT candidates: Deepgram, Gladia, AssemblyAI                         | Transcription, batch and streaming                           | Roch                                               | Bench kept in `packages/moteur/bench`, not run; OpenAI chosen without it (ADR-011)                          | Varies, bench criterion                          | Only if one is ever chosen             |
-| TTS candidates: ElevenLabs, Azure Speech, Google Cloud TTS, Cartesia | Rétor's voice (Phase 8)                                      | Roch                                               | Not created; OpenAI's voice is in use (ADR-011)                                                             | Varies                                           | Lower sensitivity (no user audio)      |
+| TTS candidates: ElevenLabs, Azure Speech, Google Cloud TTS, Cartesia | Rétor's voice (Phase 8)                                      | Roch                                               | ElevenLabs Creator since 2026-12-26 (below); not wired yet, OpenAI's voice is in use                        | Varies                                           | Lower sensitivity (no user audio)      |
 | GitHub                                                               | Repository and Actions CI                                    | Roch (rapetoh)                                     | Repo exists, CI file pushed, first run not checked                                                          | US                                               | Not needed for user data (code only)   |
 | Mozilla Common Voice                                                 | French corpus for the STT bench                              | n/a                                                | Not downloaded                                                                                              | n/a                                              | CC0 dataset, licence check             |
 
@@ -131,6 +131,16 @@ Status: the bench was not run. OpenAI was chosen on 2026-09-13 for both modes (A
 ## Text-to-speech candidates (Phase 8)
 
 Only Rétor's text is sent; no user audio. Sensitivity is low; the criteria are French voice quality, streaming or sentence-chunked latency, EU hosting and price per character. Candidates: ElevenLabs (US, EU residency on enterprise plans, best French voices to verify), Azure Speech (EU regions including France Central), Google Cloud Text-to-Speech (EU regions), OpenAI TTS (US), Cartesia (US, low latency). Status: OpenAI's `gpt-4o-mini-tts` is in use (ADR-011); the others were not tried.
+
+**ElevenLabs, opened on 2026-12-26.** Roch created the account with join.leq@gmail.com and pays the
+Creator plan ($11 the first month, then $22 a month, 131,000 credits a month; the API reports no way
+to extend the limit, so nothing is billed beyond the plan). One API key, « Serveur LEQ », restricted
+to Text to Speech, Voices (read), Models and User, capped at 121,000 credits per refresh period,
+never expiring. It is in `apps/serveur/.env` (git-ignored) and staged on `leq-serveur`
+(`fly secrets import --stage`), so it reaches the machines with the deploy that carries the
+ElevenLabs code. Content generated on a paid plan keeps its commercial licence after a downgrade
+or a cancellation (ElevenLabs help centre, read 2026-12-26), so Starter is possible once every
+written line is voiced; that is Roch's call, on the measured live use.
 
 ## Expo push, local notifications
 
