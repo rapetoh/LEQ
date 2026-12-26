@@ -3134,8 +3134,11 @@ subscriptions exist in group « Complet »: `leq_complet_mensuel` 7,99 € and `
 2026-12-24 (below). RevenueCat: products, entitlement `complet`, offering
 `default`, webhook « Serveur LEQ » active. The « Configuration temporaire » API key is revoked;
 revoking the « Serveur LEQ » key was refused by the permission check and it stays. The App Store
-Server Notifications URL (Production and Sandbox, version 2) waits for Roch's RevenueCat password
-to reveal it (LEQ iOS, Apple Server to Server notification settings).
+Server Notifications URL is set (2026-12-26): Roch typed his RevenueCat password to reveal it (LEQ
+iOS, Apple Server to Server notification settings) and it is saved in App Store Connect as the
+Production and the Sandbox URL, both version 2, read back identical through the App Store Connect
+API. RevenueCat reads « No notifications received » until Apple sends the first one, on the next
+purchase, renewal or cancellation; to read again after a TestFlight purchase.
 
 **Version 1.0 in App Store Connect (2026-12-24).** Build 75 is selected on it and saved (74 until the evening). The seven
 screenshots are in the order of `docs/STORE.md` (« iPhone with Dynamic Island, medium display »,
@@ -3302,7 +3305,6 @@ spoken), 529 scenes, all `provisoire`. No grid published (three drafts, none by 
 play on the hosted project dates from 2026-11-14. What stands between this and the store, in order:
 
 1. **Roch, and only Roch.**
-   - His RevenueCat password, to reveal the App Store Server Notifications URL; I paste it into App Store Connect.
    - The Resend account before launch (decided 2026-10-10): sign-in codes still leave from the test Gmail; free plan capped at 100 e-mails a day.
    - Decided on 2026-12-23: Sentry and RevenueCat are set up, no Supabase Pro, no lawyer, Android parked, the test announcement is mine to retire.
 2. **Rebecca, through Roch.** Publish a grid (it scores the duels, the Arena and the first take),
