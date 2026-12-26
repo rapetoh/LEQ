@@ -3273,6 +3273,21 @@ in place of 74, through the same draft swap as the screenshots: « iOS App 1.0 �
 74 removed, 75 added, saved, « Add for Review » into the same draft. The draft holds its four items
 again, « Ready for Review »; nothing was submitted.
 
+**Les voix d'ElevenLabs en production (2026-12-26, ADR-014).** Serveur déployé à deec108 depuis
+`/Users/roch/Desktop/LEQ-voix` (`VOIX=elevenlabs`, `ELEVENLABS_API_KEY` sur les machines ; le
+face-à-face dit `voix: elevenlabs` au démarrage). Migration `20261226100000` poussée : Camille
+Nguyen, Mme Fournier, Mme Guérin et Fanta Diaby ont une voix de femme. `scripts/voix-ville.ts` a
+dit d'avance les 647 répliques gardées de la banque (389 simples, 258 versions de « Le ton
+juste ») : 0 échec, 38 905 crédits ; 247 versions sur 250 mesurées dans leur registre, dont 154
+après un remodelage par Praat, les 3 autres gardent la prise la plus proche. Le remodelage tourne
+aussi sur l'image Fly : les prises que le serveur a faites lui-même portent l'encodeur de son
+ffmpeg (`Lavf59.27.100`). Crédits ElevenLabs : 43 367 sur 131 000, remis à zéro le 26 janvier.
+`/diagnostic` sur le simulateur, contre la production : réplique gardée, tons, réplique en direct,
+débat, enregistrement et audio du face-à-face, tout passe.
+
+**Build 76 (2026-12-26)** : « Réserver ma séance » et « Le ton juste » qui cadre celui qui parle,
+de face (7a26396).
+
 ## Next
 
 **Les arrêts d'OpenAI de janvier 2027 (ADR-014, fait le 2026-12-26).** `gpt-4.1` et
