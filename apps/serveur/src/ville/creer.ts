@@ -37,10 +37,11 @@ import {
   REGLES_ECRITURE,
   typographier,
   type ConfigOpenAI,
+  MODELE_TEXTE,
 } from '../openai/client.js'
 
 /** The drafting model: the one every dictation of the admin uses. */
-export const MODELE_SCENE = 'gpt-4.1'
+export const MODELE_SCENE = MODELE_TEXTE
 
 // ── What the model is told ────────────────────────────────────────────────────────────────
 

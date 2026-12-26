@@ -3,7 +3,7 @@
 // The verdict is computed on the phone from the same readings the audience showed; this file
 // never touches it. It writes what comes after: one sentence on the scene, what worked and what
 // to take again, each on the person's own words with the moment they said them, and the one
-// thing to work on. The model is the face-à-face debrief's (gpt-4.1), and so are the checks: a
+// thing to work on. The model is the face-à-face debrief's, and so are the checks: a
 // quote has to be in what the person said, word for word, or the moment is dropped; every
 // sentence the model writes goes through the shapes docs/STRINGS.md bans, is rewritten once, and
 // what still carries one is dropped. The scene's content (the pieces, the questions, the advice
@@ -28,10 +28,11 @@ import {
   REGLES_RETOUR,
   typographier,
   type ConfigOpenAI,
+  MODELE_TEXTE,
 } from '../openai/client.js'
 import { typographierReplique } from './modele.js'
 
-const MODELE_RETOUR = process.env.VILLE_MODELE_RETOUR ?? 'gpt-4.1'
+const MODELE_RETOUR = process.env.VILLE_MODELE_RETOUR ?? MODELE_TEXTE
 
 /** At most this many moments of each kind reach the screen. */
 export const MOMENTS_MAX = 2

@@ -12,7 +12,13 @@ import {
   type Scenario,
 } from '@leq/domaine'
 
-import { appelerJson, REGLES_ECRITURE, typographier, type ConfigOpenAI } from '../openai/client.js'
+import {
+  appelerJson,
+  REGLES_ECRITURE,
+  typographier,
+  type ConfigOpenAI,
+  MODELE_TEXTE,
+} from '../openai/client.js'
 import { demandeCorrection, problemesEcriture } from './creer.js'
 import { typographierReplique } from './modele.js'
 
@@ -20,7 +26,7 @@ interface ReponseChat {
   choices?: { message?: { content?: string } }[]
 }
 
-const MODELE = process.env.VILLE_MODELE_GENERATION ?? 'gpt-4.1'
+const MODELE = process.env.VILLE_MODELE_GENERATION ?? MODELE_TEXTE
 
 /** The kinds of moment the city can prepare, each with its activity, mechanic and stage. */
 export const GENRES = {

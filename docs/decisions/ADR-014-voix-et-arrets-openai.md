@@ -1,7 +1,6 @@
 # ADR-014: A human voice, and the OpenAI models that stop in January 2027
 
-Status: Proposed, waiting for Roch's yes on everything that costs money, and for Rebecca's ear on
-the voice
+Status: Accepted on 2026-12-26 (Decision below); proposed on 2026-12-23
 Date: 2026-12-23
 
 ## Context
@@ -88,12 +87,66 @@ leaves free accounts with a second, different Rétor, or with none.
    (OpenAI has none with word timings; ElevenLabs Scribe, Deepgram and AssemblyAI do, as does the
    phone's own SpeechTranscriber from iOS 26). A provider decision, so Roch's.
 
+## Decision (2026-12-26)
+
+**Text.** Every call written for `gpt-4.1` or `gpt-4.1-mini` names `MODELE_TEXTE` (`gpt-6-luna`,
+`apps/serveur/src/openai/client.ts`). `gpt-6-luna` refuses `max_tokens` and accepts a temperature
+only when it does not reason, so `appeler` sends `reasoning_effort: 'none'` and
+`max_completion_tokens` for a `gpt-6` model unless the call asks otherwise. The judge of phrases,
+re-measured on the 30 labelled phrases of 2026-11: `gpt-4.1-mini` 27/30 at a 907 ms median,
+`gpt-6-luna` 28, 29 and 28/30 over three runs at 730 to 830 ms.
+
+**Voices.** ElevenLabs, opened on Creator (121,000 credits a month, no overage, the key capped at
+the same figure). Eleven v4 for every line kept in `ville-voix` and for « Le ton juste »; Eleven v4
+Turbo (about 0.24 s to the first byte, half the credits) for what is said now: La Ville's live
+replies, a voice heard in the admin, and Rétor on the written path of the builds before ADR-015.
+Rétor's live voice stays `gpt-realtime-2.1-mini` (ADR-015). Without `ELEVENLABS_API_KEY` the
+OpenAI path still answers, until 6 January.
+
+The characters keep their voice names (`personnages.voix`, what Rebecca picks among in her admin),
+and each name now stands for a French voice of the ElevenLabs library, chosen for a native accent
+and a conversational delivery (`VOIX_FRANCAISES`, `apps/serveur/src/elevenlabs/voix.ts`):
+
+| Name    | Voice   | Who carries it                                      |
+| ------- | ------- | --------------------------------------------------- |
+| onyx    | Martin  | deep and calm: the judge, the investors, the bosses |
+| echo    | Marcel  | warm: the neighbour, the mayor, a colleague         |
+| verse   | Victor  | young and casual: students, a waiter                |
+| ash     | Anthony | frank and energetic: Rétor, the radio, the coaches  |
+| fable   | Denis   | fifty and calm: a professor, the grandfathers       |
+| ballad  | Nova    | deep and unhurried: the market, the older men       |
+| alloy   | Max     | thirty and relaxed: the friends, the craftsmen      |
+| coral   | Émilie  | warm and natural: most women of the city            |
+| shimmer | Koraly  | expressive: the recruiter, directors, teachers      |
+| sage    | Ingrid  | calm and grounded: the clerk, nurses, grandmothers  |
+| nova    | Emma    | twenty-seven and lively: the best friend, a lawyer  |
+
+Four women carried a man's name (Camille Nguyen, Mme Fournier, Mme Guérin on alloy, Fanta Diaby
+on ballad); migration `20261226100000_voix_des_personnages.sql` moves them, on provisional rows
+only. The voices are my design call, under Roch's rule that the voice is not Rebecca's item: the
+line « Rebecca approves the voice before it ships » of the context above no longer stands, and
+she changes a character's voice in her admin like any other field.
+
+A stored line's file name now carries the provider and the ElevenLabs voice (`el4|…`), so no
+OpenAI file is replayed: every line is made again, ahead of time by
+`apps/serveur/scripts/voix-ville.ts`, then on first use for what Rebecca writes later.
+
+**« Le ton juste » on v4.** Eleven v4 takes no sentence of instructions and has no speed setting:
+it is directed by short English audio tags in square brackets. The French direction a round
+carries becomes one to three tags, once per direction (`gpt-6-luna`, `elevenlabs/jeu.ts`); the
+register adds its own tag and its stability, and a calm take has its commas and full stops held
+as pauses. Measured on 12 takes against the register bounds (`registres.ts`): tags alone hit 4
+or 5 of 12, every lively take but flat ones at 7 to 19 semitones and calm ones at 3.8 to 5
+syllables a second. So a take that misses is reshaped before a new one is paid for:
+`prosodie/modeler.py` scales the melody's distance to its median and stretches the duration with
+Praat, the timbre unchanged (flat 7.7 to 4.4 and 9.6 to 4.6 semitones; calm 12.8 semitones at
+4.67 syllables a second to 9.6 at 3.27; 110 to 170 ms). The reshaped take is measured like any
+other, and a new take follows only if it still misses.
+
 ## What waits for whom
 
-- **Done 2026-12-26**: Roch opened ElevenLabs on Creator; the restricted key is staged on Fly
-  (`docs/EXTERNAL-SERVICES.md`).
+- **Done 2026-12-26**: Roch opened ElevenLabs on Creator; the restricted key is on Fly
+  (`docs/EXTERNAL-SERVICES.md`); the text and voice moves above.
 - **Roch**: whether to drop to Starter once every written line is voiced, on the measured live
   use. The choice between A and B was settled for Rétor by ADR-015.
-- **Rebecca**: hears a handful of French voices on a few of her scenes and picks them.
-- **Me, no new spend**: the `gpt-6-luna` move with the judge re-measured; the generation script
-  and the provider switch, ready to run on Roch's yes.
+- **Before 26 February**: the word-timed transcription of point 4, Roch's provider decision.

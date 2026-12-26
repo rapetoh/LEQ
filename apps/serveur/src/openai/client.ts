@@ -24,6 +24,39 @@ export class ErreurOpenAI extends Error {
 
 const DELAI_MS = 60_000
 
+/**
+ * The text model of every call that wrote for gpt-4.1 or gpt-4.1-mini, which OpenAI stops on
+ * 14 January 2027 (ADR-014). Same price band as the mini one, and as quick once told not to reason.
+ */
+export const MODELE_TEXTE = 'gpt-6-luna'
+
+/**
+ * gpt-6 reasons before it answers unless told not to, refuses `max_tokens`, and takes a
+ * temperature only when it does not reason. The calls were written for gpt-4.1, which answered at
+ * once: each keeps its body, and this turns it into what the model accepts, without reasoning
+ * unless the call asks for it.
+ */
+export function adapterCorpsChat(corps: Record<string, unknown>): Record<string, unknown> {
+  const modele = typeof corps.model === 'string' ? corps.model : ''
+  if (!modele.startsWith('gpt-6')) return corps
+  const { max_tokens: plafond, ...reste } = corps
+  const adapte: Record<string, unknown> = { reasoning_effort: 'none', ...reste }
+  if (plafond !== undefined && adapte.max_completion_tokens === undefined)
+    adapte.max_completion_tokens = plafond
+  if (adapte.reasoning_effort !== 'none') delete adapte.temperature
+  return adapte
+}
+
+function corpsAdapte(chemin: string, init: RequestInit): RequestInit {
+  if (chemin !== '/v1/chat/completions' || typeof init.body !== 'string') return init
+  try {
+    const corps = JSON.parse(init.body) as Record<string, unknown>
+    return { ...init, body: JSON.stringify(adapterCorpsChat(corps)) }
+  } catch {
+    return init
+  }
+}
+
 export function baseDe(config: ConfigOpenAI): string {
   return (config.base ?? 'https://api.openai.com').replace(/\/$/, '')
 }
@@ -38,7 +71,7 @@ export async function appeler(
   const minuteur = setTimeout(() => controleur.abort(), init.delaiMs ?? DELAI_MS)
   try {
     const reponse = await fetch(`${baseDe(config)}${chemin}`, {
-      ...init,
+      ...corpsAdapte(chemin, init),
       headers: { Authorization: `Bearer ${config.cle}`, ...(init.headers ?? {}) },
       signal: controleur.signal,
     })

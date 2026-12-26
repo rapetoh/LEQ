@@ -44,10 +44,13 @@ import {
   RedacteurFicheOpenAI,
 } from './ville/fiches.js'
 import { synthetiser } from './ville/voix.js'
+import type { ConfigElevenLabs } from './elevenlabs/voix.js'
 
 export function creerOperationsAssistant(
   pool: pg.Pool,
   openai: ConfigOpenAI,
+  /** The voices she hears when she picks one for a character (ADR-014). */
+  elevenlabs: ConfigElevenLabs | null = null,
 ): Record<string, OperationAssistant> {
   const regles = new ProposeurOpenAI(openai)
   const exercices = new ProposeurExercicesOpenAI(openai)
@@ -189,7 +192,9 @@ export function creerOperationsAssistant(
     // `parametres.activite` is the game as the dialog holds it, absent for a new one.
     activite: operationActivite(pool, fiche),
     // A character's voice, heard in the dialog before she picks it.
-    ecoute: operationEcoute((voix, texte) => synthetiser(openai, voix, texte)),
+    ecoute: operationEcoute((voix, texte) =>
+      synthetiser({ openai, elevenlabs }, voix, texte, undefined, {}, true),
+    ),
   }
 }
 

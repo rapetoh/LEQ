@@ -124,6 +124,35 @@ export interface PriseAuRegistre {
   mesure: MesureTon | null
   essais: number
   atteint: boolean
+  /** The kept take was reshaped (melody narrowed or widened, pace slowed), not said again. */
+  remodelee?: boolean
+}
+
+/** How to reshape a take: its melody's distance to the median and its duration, as factors. */
+export interface Facteurs {
+  melodie: number
+  tempo: number
+}
+
+/** Reshapes a spoken line: the melody and the pace change, the voice does not. */
+export type Remodeleur = (audio: Uint8Array, facteurs: Facteurs) => Promise<Uint8Array>
+
+/**
+ * What brings a take that missed its register inside it, aiming a little within the bounds so
+ * the measure after the reshaping lands there: a flat take kept at 4.5 semitones, a calm one at 9
+ * and 3.1 syllables a second, a lively one at 13. Null when there is nothing to change, or no
+ * pitch to work on (a whisper). Widening stops at 1.6 and slowing at 0.7: past them the voice
+ * stops sounding like the same person.
+ */
+export function facteursVers(registre: RegistreTon, m: MesureTon): Facteurs | null {
+  const c = CIBLES_REGISTRE[registre]
+  const plage = m.plage_demi_tons
+  if (plage === null || plage <= 0) return null
+  const viser: Record<RegistreTon, number> = { plat: 4.5, pose: 9, vif: 13 }
+  const melodie =
+    plage > c.plageMax || plage < c.plageMin ? Math.min(1.6, viser[registre] / plage) : 1
+  const tempo = m.debit > c.debitMax ? Math.max(0.7, 3.1 / m.debit) : 1
+  return melodie === 1 && tempo === 1 ? null : { melodie, tempo }
 }
 
 /**
@@ -134,10 +163,31 @@ export async function direAuRegistre(
   registre: RegistreTon,
   dire: (relance: Relance | null) => Promise<Uint8Array>,
   mesurer: (audio: Uint8Array) => Promise<MesureTon>,
-  { essais = 3, budgetMs = 16_000, maintenant = () => Date.now() } = {},
+  {
+    essais = 3,
+    budgetMs = 16_000,
+    maintenant = () => Date.now(),
+    remodeler,
+  }: {
+    essais?: number
+    budgetMs?: number
+    maintenant?: () => number
+    /** Tried on a take that missed, before a new take is asked for. */
+    remodeler?: Remodeleur | undefined
+  } = {},
 ): Promise<PriseAuRegistre> {
   const debut = maintenant()
-  let meilleure: { audio: Uint8Array; mesure: MesureTon; ecart: number } | null = null
+  let meilleure: {
+    audio: Uint8Array
+    mesure: MesureTon
+    ecart: number
+    remodelee: boolean
+  } | null = null
+  const garder = (audio: Uint8Array, mesure: MesureTon, remodelee: boolean) => {
+    const ecart = ecartAuRegistre(registre, mesure)
+    if (!meilleure || ecart < meilleure.ecart) meilleure = { audio, mesure, ecart, remodelee }
+    return ecart
+  }
   let relance: Relance | null = null
   let n = 0
   while (n < essais) {
@@ -151,13 +201,26 @@ export async function direAuRegistre(
       // The take cannot be checked here: it is said as it came rather than not at all.
       return { audio, mesure: null, essais: n, atteint: false }
     }
-    const ecart = ecartAuRegistre(registre, mesure)
-    if (!meilleure || ecart < meilleure.ecart) meilleure = { audio, mesure, ecart }
-    if (ecart === 0) break
+    if (garder(audio, mesure, false) === 0) break
+    const facteurs = remodeler ? facteursVers(registre, mesure) : null
+    if (remodeler && facteurs) {
+      try {
+        const remodele = await remodeler(audio, facteurs)
+        if (garder(remodele, await mesurer(remodele), true) === 0) break
+      } catch {
+        // A reshaping that fails leaves the take as it was; a new one is asked for.
+      }
+    }
     relance = relanceApres(registre, mesure)
   }
   const m = meilleure!
-  return { audio: m.audio, mesure: m.mesure, essais: n, atteint: m.ecart === 0 }
+  return {
+    audio: m.audio,
+    mesure: m.mesure,
+    essais: n,
+    atteint: m.ecart === 0,
+    remodelee: m.remodelee,
+  }
 }
 
 export type MesureurTon = (audio: Uint8Array, texte: string) => Promise<MesureTon>

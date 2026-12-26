@@ -19,9 +19,14 @@ import {
   type PropositionRegle,
   type QuestionRegle,
 } from '@leq/domaine'
-import { appelerJson, redresserApostrophes, type ConfigOpenAI } from '../openai/client.js'
+import {
+  appelerJson,
+  redresserApostrophes,
+  type ConfigOpenAI,
+  MODELE_TEXTE,
+} from '../openai/client.js'
 
-export const MODELE_DICTEE = 'gpt-4.1'
+export const MODELE_DICTEE = MODELE_TEXTE
 
 /** A défi of the bank, as the model needs to recognise it from how Rebecca names it. */
 export interface DefiDictee {

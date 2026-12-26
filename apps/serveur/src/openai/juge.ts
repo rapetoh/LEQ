@@ -18,9 +18,10 @@ import {
   REGLES_RETOUR,
   typographier,
   type ConfigOpenAI,
+  MODELE_TEXTE,
 } from './client.js'
 
-const MODELE = 'gpt-4.1-mini'
+const MODELE = MODELE_TEXTE
 
 interface ReponseChat {
   choices?: Array<{ message?: { content?: string | null } }>

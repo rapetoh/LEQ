@@ -64,7 +64,7 @@ function transport(...reponses: unknown[]) {
 }
 
 describe('RedacteurOpenAI', () => {
-  it('writes the feedback in one call, with gpt-4.1 and a strict schema', async () => {
+  it('writes the feedback in one call, with gpt-6-luna and a strict schema', async () => {
     const t = transport(reponse(PROPRE))
     const consomme: number[] = []
     const retour = await new RedacteurOpenAI(CONFIG, { transport: t.envoyer }).rediger({
@@ -73,7 +73,7 @@ describe('RedacteurOpenAI', () => {
     })
     expect(t.corps).toHaveLength(1)
     expect(t.corps[0]?.['model']).toBe(MODELE_RETOUR)
-    expect(MODELE_RETOUR).toBe('gpt-4.1')
+    expect(MODELE_RETOUR).toBe('gpt-6-luna')
     expect(consomme).toEqual([2100])
     expect(retour?.forces).toHaveLength(2)
     expect(retour?.a_reprendre[0]?.citation).toBe("c'est, euh, c'est le moment où")

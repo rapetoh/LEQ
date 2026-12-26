@@ -86,6 +86,7 @@ try {
   const flux = new TranscripteurFluxOpenAI(config)
   const octets = readFileSync(pcm)
   const t1 = Date.now()
+  // The conductor closes a turn by calling `terminer`, once the whole sentence was sent.
   const fin = await new Promise((resoudre, rejeter) => {
     const minuteur = setTimeout(() => rejeter(new Error('rien en 40 s')), 40_000)
     let partiels = 0
@@ -94,17 +95,17 @@ try {
       surSegment: (s) => {
         if (!s.definitif) partiels += 1
       },
-      surFinDeTour: (texte) => {
-        clearTimeout(minuteur)
-        resoudre({ texte, partiels })
-      },
     })
     // 100 ms chunks, as the phone does.
     const pas = 3200
     let i = 0
     const envoyer = () => {
       if (i >= octets.length) {
-        void session.terminer()
+        session.terminer().then((tour) => {
+          clearTimeout(minuteur)
+          session.fermer()
+          resoudre({ texte: tour.texte, partiels })
+        }, rejeter)
         return
       }
       session.ecrire(octets.subarray(i, i + pas))
@@ -139,18 +140,19 @@ try {
     these: 'Il faut dire la vérité à tout prix.',
     ton: 'ferme',
     tours: [
-      { locuteur: 'utilisateur', texte: transcription.texte },
-      { locuteur: 'retor', texte: reponse },
+      { numero: 1, locuteur: 'utilisateur', texte: transcription.texte },
+      { numero: 2, locuteur: 'retor', texte: reponse },
       {
+        numero: 3,
         locuteur: 'utilisateur',
         texte: "Rendre service, c'est justement dire ce que l'autre ne veut pas entendre.",
       },
     ],
   })
   verifier(
-    debrief.moments.length >= 1 && debrief.axe.length > 10,
+    debrief.moments.length >= 1 && (debrief.levier?.conseil.length ?? 0) > 10,
     'et écrit un débrief',
-    `${debrief.moments.length} moment(s) · axe : « ${debrief.axe.slice(0, 80)} »`,
+    `${debrief.moments.length} moment(s) · levier : « ${debrief.levier?.conseil.slice(0, 80)} »`,
   )
   verifier(debrief.provisoire === false, 'qui est un vrai débrief')
 

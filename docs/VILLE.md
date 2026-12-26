@@ -149,6 +149,16 @@ their words, not their register, set them apart, and Facile plays the right one 
 furthest register. Rebecca's creator sets the register on every version and is sent back a draft
 whose round has one register only.
 
+**Since 2026-12-26, on Eleven v4 (ADR-014).** The voice takes no sentence of direction: the
+French `ton` becomes one to three English audio tags, once per direction, the register adds its
+own tag and stability, and a calm take has its commas and full stops held as pauses
+(`apps/serveur/src/elevenlabs/jeu.ts`). The tags alone reached 4 or 5 registers of 12 (flat takes
+at 7 to 19 semitones, calm ones at 3.8 to 5 syllables a second), so a take that misses is first
+reshaped by Praat (`prosodie/modeler.py`: the melody scaled toward the register's middle, the
+duration stretched, the voice unchanged), measured again, and only then said again. The store key
+became `el4jeu|voice id|register|ton|text`; `apps/serveur/scripts/voix-ville.ts` voices every
+stored line of the bank ahead of time.
+
 **Lis la salle: a room you can read on a phone.** The camera is the person's eyes: it looks from
 the person's own character towards the room (their figure leaves the picture), 20° above the
 listeners, rising only as far as it takes for no face to hide behind another head (heads tested

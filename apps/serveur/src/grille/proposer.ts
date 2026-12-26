@@ -22,9 +22,10 @@ import {
   redresserApostrophes,
   REGLES_ECRITURE,
   type ConfigOpenAI,
+  MODELE_TEXTE,
 } from '../openai/client.js'
 
-export const MODELE_GRILLE = 'gpt-4.1'
+export const MODELE_GRILLE = MODELE_TEXTE
 
 /**
  * The measures a drafted grid may read, with what each one is and where it usually lands. Raw

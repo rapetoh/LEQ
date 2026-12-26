@@ -19,10 +19,11 @@ import type { Hono } from 'hono'
 import { z } from 'zod'
 
 import type { Executeur } from '../db.js'
+import type { ConfigElevenLabs } from '../elevenlabs/voix.js'
 import type { ConfigOpenAI } from '../openai/client.js'
 import { jugerPhrase, repliquer, tourDebat, verdictDebat } from './modele.js'
 import { ecrireRendezVous } from './rendezVous.js'
-import type { MesureTon, MesureurTon } from './registres.js'
+import type { MesureTon, MesureurTon, Remodeleur } from './registres.js'
 import { ecrireRetour, redacteurOpenAI, RetourVide, type RedacteurRetour } from './retour.js'
 import { synthetiser, voixDe } from './voix.js'
 
@@ -30,6 +31,8 @@ export interface DependancesVille {
   utilisateurDuJeton(jeton: string): Promise<string | null>
   db: Executeur
   openai: ConfigOpenAI
+  /** The characters' voices (ADR-014); without it they are OpenAI's. */
+  elevenlabs?: ConfigElevenLabs | null
   supabase: SupabaseClient
   /** Writes the retour of a scene; the OpenAI model by default, a fake one in tests. */
   retour?: RedacteurRetour
@@ -38,12 +41,15 @@ export interface DependancesVille {
    * tone is said once, unchecked.
    */
   mesurerTon?: MesureurTon
+  /** Reshapes a take that missed its register (Praat) before a new one is asked for. */
+  remodelerTon?: Remodeleur
   /** Told how each new take of a tone measured. */
   journalTon?: (p: {
     registre: RegistreTon
     mesure: MesureTon | null
     essais: number
     atteint: boolean
+    remodelee?: boolean | undefined
   }) => void
 }
 
@@ -286,6 +292,7 @@ export function routesVille(app: Hono, d: DependancesVille): void {
   }
   const redacteur = d.retour ?? redacteurOpenAI(d.openai)
   const voixHaute = new VoixHaute(d.db)
+  const voix = { openai: d.openai, elevenlabs: d.elevenlabs ?? null }
   const qui = async (jeton: string | undefined) => {
     const t = (jeton ?? '').replace(/^Bearer\s+/i, '')
     return t === '' ? null : d.utilisateurDuJeton(t)
@@ -337,7 +344,7 @@ export function routesVille(app: Hono, d: DependancesVille): void {
         dernierTour: corps.data.dernier,
       })
       const audio = corps.data.audio
-        ? await synthetiser(d.openai, p.voix, r.texte).catch(() => null)
+        ? await synthetiser(voix, p.voix, r.texte, undefined, {}, true).catch(() => null)
         : null
       return c.json({ ok: true, ...r, audio: audio ? Buffer.from(audio).toString('base64') : null })
     }
@@ -359,7 +366,7 @@ export function routesVille(app: Hono, d: DependancesVille): void {
         phrase: corps.data.phrase,
       })
       const audio = corps.data.audio
-        ? await synthetiser(d.openai, p.voix, r.texte).catch(() => null)
+        ? await synthetiser(voix, p.voix, r.texte, undefined, {}, true).catch(() => null)
         : null
       return c.json({ ok: true, ...r, audio: audio ? Buffer.from(audio).toString('base64') : null })
     }
@@ -378,9 +385,10 @@ export function routesVille(app: Hono, d: DependancesVille): void {
     const registre = ton
       ? (corps.data.registre ?? (await registreDuTon(d.db, ton).catch(() => undefined)))
       : undefined
-    const url = await voixDe(d.openai, d.supabase, p.voix, texte, ton, {
+    const url = await voixDe(voix, d.supabase, p.voix, texte, ton, {
       registre,
       mesurer: d.mesurerTon,
+      remodeler: d.remodelerTon,
       ...(d.journalTon ? { surPrise: d.journalTon } : {}),
     })
     return c.json({ ok: true, url })
@@ -395,7 +403,7 @@ export function routesVille(app: Hono, d: DependancesVille): void {
     if (!corps.success) return c.json({ ok: false, erreur: 'requete' }, 400)
     const p = await lirePersonnage(d.db, corps.data.personnage)
     if (!p) return c.json({ ok: false, erreur: 'introuvable' }, 404)
-    const audio = await synthetiser(d.openai, p.voix, corps.data.texte)
+    const audio = await synthetiser(voix, p.voix, corps.data.texte, undefined, {}, true)
     return c.json({ ok: true, audio: Buffer.from(audio).toString('base64') })
   })
 

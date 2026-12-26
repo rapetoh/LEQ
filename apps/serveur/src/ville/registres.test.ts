@@ -4,6 +4,7 @@ import {
   CIBLES_REGISTRE,
   direAuRegistre,
   ecartAuRegistre,
+  facteursVers,
   mesurerTon,
   mesureurTon,
   relanceApres,
@@ -127,6 +128,30 @@ describe('direAuRegistre', () => {
     expect(r.essais).toBe(1)
   })
 
+  it('reshapes a take that missed before asking for a new one', async () => {
+    const p = prises([9, 4])
+    const vus: { melodie: number; tempo: number }[] = []
+    const r = await direAuRegistre('plat', p.dire, p.mesurer, {
+      remodeler: async (_audio, f) => {
+        vus.push(f)
+        return new Uint8Array([1])
+      },
+    })
+    expect(r).toMatchObject({ essais: 1, atteint: true, remodelee: true })
+    expect(vus).toEqual([{ melodie: 0.5, tempo: 1 }])
+    expect(p.relances).toEqual([null])
+  })
+
+  it('asks for a new take when the reshaping fails', async () => {
+    const p = prises([9, 5])
+    const r = await direAuRegistre('plat', p.dire, p.mesurer, {
+      remodeler: async () => {
+        throw new Error('praat')
+      },
+    })
+    expect(r).toMatchObject({ essais: 2, atteint: true, remodelee: false })
+  })
+
   it('uses a take as it came when it cannot be measured', async () => {
     const r = await direAuRegistre(
       'vif',
@@ -136,6 +161,20 @@ describe('direAuRegistre', () => {
       },
     )
     expect(r).toMatchObject({ essais: 1, atteint: false, mesure: null })
+  })
+})
+
+describe('facteursVers', () => {
+  it('narrows a flat take, slows a calm one, widens a lively one', () => {
+    expect(facteursVers('plat', mesure(9, 5))).toEqual({ melodie: 0.5, tempo: 1 })
+    expect(facteursVers('pose', mesure(9, 4))).toEqual({ melodie: 1, tempo: 3.1 / 4 })
+    expect(facteursVers('vif', mesure(6.5, 5))).toEqual({ melodie: 1.6, tempo: 1 })
+  })
+
+  it('leaves a take inside its register, and a whisper, as they are', () => {
+    expect(facteursVers('pose', mesure(8, 3))).toBeNull()
+    expect(facteursVers('plat', mesure(null, 4))).toBeNull()
+    expect(facteursVers('pose', mesure(8, 9))).toEqual({ melodie: 1, tempo: 0.7 })
   })
 })
 

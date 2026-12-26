@@ -20,14 +20,15 @@ import {
   REGLES_RETOUR,
   typographier,
   type ConfigOpenAI,
+  MODELE_TEXTE,
 } from './client.js'
 
-const MODELE = 'gpt-4.1-mini'
+const MODELE = MODELE_TEXTE
 /**
  * The note is a judgement read once per debate, where Rétor's answers are many and must be fast.
  * The larger model costs about a cent more per debate and judges the arguments far better.
  */
-const MODELE_DEBRIEF = 'gpt-4.1'
+const MODELE_DEBRIEF = MODELE_TEXTE
 
 export const TONS: Record<string, string> = {
   ferme:

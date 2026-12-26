@@ -3275,11 +3275,15 @@ again, « Ready for Review »; nothing was submitted.
 
 ## Next
 
-**Avant le 6 janvier 2027 (lu le 2026-12-23, ADR-014).** OpenAI arrête `gpt-4o-mini-tts` le 6 janvier
-(toutes les voix de LEQ), `gpt-4.1` et `gpt-4.1-mini` le 14 janvier (le juge des phrases, les
-personnages, Rétor, les retours, les dictées), `whisper-1` et `gpt-4o-mini-transcribe` le
-26 février. Le passage à `gpt-6-luna` ne coûte rien de plus ; la voix attend le oui de Roch et
-l'oreille de Rebecca.
+**Les arrêts d'OpenAI de janvier 2027 (ADR-014, fait le 2026-12-26).** `gpt-4.1` et
+`gpt-4.1-mini` (arrêtés le 14 janvier) sont remplacés partout par `gpt-6-luna` : le juge des
+phrases fait 28 à 29 sur 30 contre 27 avant, et `scripts/verif-openai.mjs` passe en entier contre
+l'API. `gpt-4o-mini-tts` (arrêté le 6 janvier) est remplacé par ElevenLabs : Eleven v4 pour les
+répliques gardées et « Le ton juste », v4 Turbo pour ce qui se dit sur le moment, une voix
+française derrière chaque nom de voix des personnages ; Rétor en direct reste sur
+`gpt-realtime-2.1-mini` (ADR-015). Restent `whisper-1` et `gpt-4o-mini-transcribe`, arrêtés le
+26 février : le remplaçant avec le temps de chaque mot est une décision de fournisseur, celle de
+Roch.
 
 **À remettre avant la boutique (2026-09-19).** Les limites du jour sont levées sur le projet
 hébergé pour que Roch puisse essayer l'application sans être arrêté au bout de quelques minutes :
@@ -3310,9 +3314,8 @@ play on the hosted project dates from 2026-11-14. What stands between this and t
 2. **Rebecca, through Roch.** Publish a grid (it scores the duels, the Arena and the first take),
    and read the 529 provisional scenes, or correct them in her admin.
 3. **Me, at the store.** `activer-essai.mjs --eteindre` (the plan limits mean what they sell, and a new person starts La Ville with three places);
-   the yearly plan's free week, which StoreKit does not serve yet (above); the
-   live La Ville replies off `gpt-4o-mini-tts` before 6 January, `gpt-4.1` before 14 January,
-   the transcriber before 26 February (ADR-014).
+   the yearly plan's free week, which StoreKit does not serve yet (above); the transcriber
+   before 26 February (ADR-014).
 
 ## Acceptance lists of later phases (from the plan, expanded before each phase starts)
 

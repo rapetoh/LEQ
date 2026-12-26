@@ -2,13 +2,37 @@
 // a conversation. Each line is synthesised the first time someone needs it and stored in the
 // public bucket `ville-voix` under a name derived from the voice and the words, so the second
 // person to play the scene pays nothing and waits for nothing.
+//
+// Since 2026-12-26 the voices are ElevenLabs' (ADR-014) whenever its key is set: OpenAI stops the
+// voice model below on 6 January 2027, and its English presets were the robotic sound Roch heard.
+// The OpenAI path stays for a machine without that key, until then.
 import { createHash } from 'node:crypto'
 
 import type { RegistreTon } from '@leq/domaine'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
+import { balisesDuTon, prise } from '../elevenlabs/jeu.js'
+import {
+  MODELE_VOIX,
+  MODELE_VOIX_DIRECT,
+  parlerEnEntier,
+  voixFrancaise,
+  type ConfigElevenLabs,
+} from '../elevenlabs/voix.js'
 import { appeler, type ConfigOpenAI } from '../openai/client.js'
-import { direAuRegistre, type MesureTon, type MesureurTon, type Relance } from './registres.js'
+import {
+  direAuRegistre,
+  type MesureTon,
+  type MesureurTon,
+  type Relance,
+  type Remodeleur,
+} from './registres.js'
+
+export interface ConfigVoix {
+  openai: ConfigOpenAI
+  /** With it every line is ElevenLabs'; the direction of a tone is still read by OpenAI. */
+  elevenlabs?: ConfigElevenLabs | null | undefined
+}
 
 const BUCKET = 'ville-voix'
 
@@ -57,13 +81,34 @@ export interface Jeu {
 }
 
 export async function synthetiser(
-  config: ConfigOpenAI,
+  config: ConfigVoix,
   preset: string,
   texte: string,
   /** How to say it (« Le ton juste »); the conversational default otherwise. */
   ton?: string,
   jeu: Jeu = {},
+  /** Said now, in a conversation or in the admin: the quick model, a lighter file. */
+  direct = false,
 ): Promise<Uint8Array> {
+  if (config.elevenlabs) {
+    const voix = voixFrancaise(preset)
+    if (ton) {
+      const p = prise(texte, await balisesDuTon(config.openai, ton), jeu.registre, jeu.relance)
+      return parlerEnEntier(config.elevenlabs, {
+        voix,
+        texte: p.texte,
+        modele: MODELE_VOIX,
+        format: 'mp3_44100_128',
+        stabilite: p.stabilite,
+      })
+    }
+    return parlerEnEntier(config.elevenlabs, {
+      voix,
+      texte,
+      modele: direct ? MODELE_VOIX_DIRECT : MODELE_VOIX,
+      format: direct ? 'mp3_44100_64' : 'mp3_44100_128',
+    })
+  }
   const instructions = ton
     ? [
         `${JEU}${ton}`,
@@ -73,7 +118,7 @@ export async function synthetiser(
         .filter(Boolean)
         .join('\n')
     : CONSIGNE
-  const reponse = await appeler(config, '/v1/audio/speech', {
+  const reponse = await appeler(config.openai, '/v1/audio/speech', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -93,10 +138,17 @@ export function cheminVoix(
   texte: string,
   ton?: string,
   registre?: RegistreTon,
+  elevenlabs = false,
 ): string {
-  // `jeu3` names the direction, the model and the register check: the takes made before, never
-  // measured and often alike, are not reused.
-  const cle = ton ? `jeu3|${preset}|${registre ?? ''}|${ton}|${texte}` : `${preset}|${texte}`
+  // `el4` names the provider, the model and the voice behind the name, so no file made by
+  // another voice is replayed; `jeu3` named the OpenAI direction and its register check.
+  const cle = elevenlabs
+    ? ton
+      ? `el4jeu|${voixFrancaise(preset)}|${registre ?? ''}|${ton}|${texte}`
+      : `el4|${voixFrancaise(preset)}|${texte}`
+    : ton
+      ? `jeu3|${preset}|${registre ?? ''}|${ton}|${texte}`
+      : `${preset}|${texte}`
   return `${createHash('sha256').update(cle).digest('hex').slice(0, 40)}.mp3`
 }
 
@@ -104,12 +156,15 @@ export interface OptionsVoix {
   registre?: RegistreTon | undefined
   /** Measures a take; without it a line is said once, as it comes. */
   mesurer?: MesureurTon | undefined
+  /** Reshapes a take that missed its register, before a new one is asked for. */
+  remodeler?: Remodeleur | undefined
   /** Told how each new take of a tone measured, for the logs. */
   surPrise?: (p: {
     registre: RegistreTon
     mesure: MesureTon | null
     essais: number
     atteint: boolean
+    remodelee?: boolean | undefined
   }) => void
 }
 
@@ -118,7 +173,7 @@ const enCours = new Map<string, Promise<string>>()
 
 /** The public address of a spoken line, synthesising and storing it the first time. */
 export async function voixDe(
-  config: ConfigOpenAI,
+  config: ConfigVoix,
   supabase: SupabaseClient,
   preset: string,
   texte: string,
@@ -126,7 +181,7 @@ export async function voixDe(
   options: OptionsVoix = {},
 ): Promise<string> {
   const registre = ton ? options.registre : undefined
-  const chemin = cheminVoix(preset, texte, ton, registre)
+  const chemin = cheminVoix(preset, texte, ton, registre, Boolean(config.elevenlabs))
   const deja = enCours.get(chemin)
   if (deja) return deja
   const promesse = (async () => {
@@ -136,13 +191,14 @@ export async function voixDe(
     let audio: Uint8Array
     if (ton && registre && options.mesurer) {
       const mesurer = options.mesurer
-      const prise = await direAuRegistre(
+      const faite = await direAuRegistre(
         registre,
         (relance) => synthetiser(config, preset, texte, ton, { registre, relance }),
         (a) => mesurer(a, texte),
+        { remodeler: options.remodeler },
       )
-      options.surPrise?.({ registre, ...prise })
-      audio = prise.audio
+      options.surPrise?.({ registre, ...faite })
+      audio = faite.audio
     } else {
       audio = await synthetiser(config, preset, texte, ton, { registre })
     }

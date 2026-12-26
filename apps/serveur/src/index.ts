@@ -1,4 +1,6 @@
 // Entry point. HTTP always; the worker loop only when PROCESS=worker.
+import path from 'node:path'
+
 import { chargerConfig } from './config.js'
 import * as db from './db.js'
 import { creerPool, echouerJob, reclamerJob, terminerJob, TYPES_JOB } from './db.js'
@@ -12,6 +14,7 @@ import {
 } from './debat/index.js'
 import { creerOperationsAssistant } from './assistant.js'
 import { creerDecodeur } from './audio/decoder.js'
+import { remodeleurPraat } from './audio/modeleur.js'
 import { ExtracteurProsodiePraat } from './audio/prosodie.js'
 import { mesureurTon } from './ville/registres.js'
 import type { DependancesVille } from './ville/routes.js'
@@ -75,7 +78,7 @@ async function principal(): Promise<void> {
               journalDebat,
             ),
             adversaire,
-            voix: choisirVoix(config.voix, config.openai),
+            voix: choisirVoix(config.voix, config.openai, config.elevenlabs),
             retorDirect,
             log: journalDebat,
           },
@@ -96,7 +99,7 @@ async function principal(): Promise<void> {
         },
         transcrire: async (audio) =>
           (await transcripteur.transcrire({ ...audio, langue: 'fr' })).texte,
-        operations: creerOperationsAssistant(pool, config.openai),
+        operations: creerOperationsAssistant(pool, config.openai, config.elevenlabs),
       }
     }
     // La Ville: same key, same pool, the same check of the person's token as the face-à-face.
@@ -109,6 +112,7 @@ async function principal(): Promise<void> {
         },
         db: pool,
         openai: config.openai,
+        elevenlabs: config.elevenlabs,
         supabase,
         // « Le ton juste »: each take measured with the same tools as a person's takes.
         mesurerTon: mesureurTon(
@@ -119,6 +123,13 @@ async function principal(): Promise<void> {
             delaiMs: 20_000,
           }),
         ),
+        // A take that missed its register is reshaped by Praat before a new one is paid for.
+        remodelerTon: remodeleurPraat({
+          ffmpegPath: config.ffmpegPath,
+          pythonPath: config.pythonPath,
+          scriptPath: path.join(path.dirname(config.prosodieScript), 'modeler.py'),
+          delaiMs: 20_000,
+        }),
         journalTon: (p) => journalTon.info(p, 'prise de ton'),
       }
     }

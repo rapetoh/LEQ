@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  adapterCorpsChat,
   contientContraste,
   contientFormuleInterdite,
   contientVocabulaireInterne,
@@ -75,5 +76,32 @@ describe('la typographie de ce que la personne lit', () => {
     expect(typographier('Une idée: une phrase? Oui.')).toBe(
       'Une idée\u00a0: une phrase\u202f? Oui.',
     )
+  })
+})
+
+// gpt-4.1 stops on 14 January 2027 (ADR-014). Its calls keep their body and gpt-6 is given what it
+// accepts: no reasoning, so the temperature holds, and a ceiling under the name it takes.
+describe('le corps d’un appel écrit pour gpt-4.1, envoyé à gpt-6', () => {
+  it('ne raisonne pas, garde la température et renomme le plafond', () => {
+    expect(
+      adapterCorpsChat({ model: 'gpt-6-luna', temperature: 0.3, max_tokens: 900, messages: [] }),
+    ).toEqual({
+      model: 'gpt-6-luna',
+      reasoning_effort: 'none',
+      temperature: 0.3,
+      max_completion_tokens: 900,
+      messages: [],
+    })
+  })
+
+  it('laisse un appel qui demande à raisonner raisonner, sans température', () => {
+    expect(
+      adapterCorpsChat({ model: 'gpt-6-luna', reasoning_effort: 'low', temperature: 0.2 }),
+    ).toEqual({ model: 'gpt-6-luna', reasoning_effort: 'low' })
+  })
+
+  it('ne touche pas aux autres modèles', () => {
+    const corps = { model: 'gpt-5.5', temperature: 0, max_tokens: 10 }
+    expect(adapterCorpsChat(corps)).toBe(corps)
   })
 })

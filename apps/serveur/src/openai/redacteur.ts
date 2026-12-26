@@ -26,10 +26,11 @@ import {
   REGLES_ECRITURE,
   REGLES_RETOUR,
   type ConfigOpenAI,
+  MODELE_TEXTE,
 } from './client.js'
 
 /** The debrief's model: it reads a transcript and judges it far better than the mini one. */
-export const MODELE_RETOUR = 'gpt-4.1'
+export const MODELE_RETOUR = MODELE_TEXTE
 
 /** One call's deadline. A feedback of this size comes back in five to fifteen seconds. */
 export const DELAI_APPEL_RETOUR_MS = 35_000

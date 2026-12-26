@@ -2,6 +2,7 @@
 // speaks. Only the stubs exist until the bench picks the providers and the keys arrive; the
 // switch is the single place where that changes (decision 13 of the plan).
 import type { NomAdversaire, NomRetorDirect, NomTranscripteurFlux, NomVoix } from '../config.js'
+import { VoixElevenLabs, type ConfigElevenLabs } from '../elevenlabs/voix.js'
 import type { Logger } from '../log.js'
 import { AdversaireOpenAI } from '../openai/adversaire.js'
 import { RetorDirectOpenAI } from '../openai/direct.js'
@@ -51,12 +52,19 @@ export function choisirTranscripteurFlux(
   }
 }
 
-export function choisirVoix(nom: NomVoix, openai: ConfigOpenAI | null): Voix {
+export function choisirVoix(
+  nom: NomVoix,
+  openai: ConfigOpenAI | null,
+  elevenlabs: ConfigElevenLabs | null = null,
+): Voix {
   switch (nom) {
     case 'stub':
       return new VoixStub()
     case 'openai':
       return new VoixOpenAI(exigerCle('VOIX', openai))
+    case 'elevenlabs':
+      if (!elevenlabs) throw new Error('VOIX=elevenlabs demande ELEVENLABS_API_KEY')
+      return new VoixElevenLabs(elevenlabs)
   }
 }
 

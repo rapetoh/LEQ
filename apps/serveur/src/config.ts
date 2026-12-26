@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import { z } from 'zod'
 import type { ConfigRevenueCat } from './abonnements/revenuecat.js'
+import type { ConfigElevenLabs } from './elevenlabs/voix.js'
 
 export const PROCESSUS = ['worker', 'temps-reel'] as const
 export type Processus = (typeof PROCESSUS)[number]
@@ -24,7 +25,8 @@ export const TRANSCRIPTEURS_FLUX = ['stub', 'openai'] as const
 export type NomTranscripteurFlux = (typeof TRANSCRIPTEURS_FLUX)[number]
 export const ADVERSAIRES = ['stub', 'openai'] as const
 export type NomAdversaire = (typeof ADVERSAIRES)[number]
-export const VOIX = ['stub', 'openai'] as const
+/** Rétor's voice on the written path. `elevenlabs` since 2026-12-26 (ADR-014). */
+export const VOIX = ['stub', 'openai', 'elevenlabs'] as const
 /**
  * Rétor's live voice (ADR-015): a speech-to-speech model for apps that speak protocol 3. On by
  * default: it needs the same key as the rest. `aucun` puts every answer back on the written path.
@@ -76,6 +78,8 @@ const SchemaEnv = z.object({
   REDACTEUR: z.enum(REDACTEURS).default('openai'),
   OPENAI_API_KEY: z.string().min(1).optional(),
   OPENAI_BASE_URL: z.url().optional(),
+  /** The French voices (ADR-014). With it every line La Ville says is ElevenLabs'. */
+  ELEVENLABS_API_KEY: z.string().min(1).optional(),
   FFMPEG_PATH: z.string().min(1).default('ffmpeg'),
   // Built bundle of apps/web, served by the public process. Unset means no public pages,
   // which is what a local worker or a developer's machine wants.
@@ -121,6 +125,7 @@ export interface Config {
   moderateur: NomModerateur
   redacteur: NomRedacteur
   openai: { cle: string; base?: string } | null
+  elevenlabs: ConfigElevenLabs | null
   ffmpegPath: string
   dossierWeb: string | undefined
   dossierAdmin: string | undefined
@@ -180,6 +185,7 @@ export function chargerConfig(env: NodeJS.ProcessEnv = process.env): Config {
     openai: e.OPENAI_API_KEY
       ? { cle: e.OPENAI_API_KEY, ...(e.OPENAI_BASE_URL ? { base: e.OPENAI_BASE_URL } : {}) }
       : null,
+    elevenlabs: e.ELEVENLABS_API_KEY ? { cle: e.ELEVENLABS_API_KEY } : null,
     ffmpegPath: e.FFMPEG_PATH,
     dossierWeb: e.DOSSIER_WEB,
     dossierAdmin: e.DOSSIER_ADMIN,

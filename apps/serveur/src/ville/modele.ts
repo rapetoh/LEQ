@@ -12,14 +12,15 @@ import {
   redresserApostrophes,
   typographier,
   type ConfigOpenAI,
+  MODELE_TEXTE,
 } from '../openai/client.js'
 
 interface ReponseChat {
   choices?: { message?: { content?: string } }[]
 }
 
-const MODELE_JUGE = process.env.VILLE_MODELE_JUGE ?? 'gpt-4.1-mini'
-const MODELE_PERSONNAGE = process.env.VILLE_MODELE_PERSONNAGE ?? 'gpt-4.1-mini'
+const MODELE_JUGE = process.env.VILLE_MODELE_JUGE ?? MODELE_TEXTE
+const MODELE_PERSONNAGE = process.env.VILLE_MODELE_PERSONNAGE ?? MODELE_TEXTE
 
 async function json<T>(
   config: ConfigOpenAI,
