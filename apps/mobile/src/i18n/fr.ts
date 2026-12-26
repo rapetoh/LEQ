@@ -1271,7 +1271,7 @@ export const fr = {
     detailTitre: 'Avec Rebecca, ce mois-ci',
     retour: "Retour à Aujourd'hui",
     individuelCourt: 'Une heure en tête-à-tête',
-    reserverSeance: 'Réserver sur son site',
+    reserverSeance: 'Réserver ma séance',
     teteATeteEtiquette: 'Séance individuelle',
     ceMois: 'Ce mois-ci',
     etiquetteAccueil: 'Avec Rebecca',

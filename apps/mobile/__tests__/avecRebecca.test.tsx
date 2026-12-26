@@ -54,7 +54,7 @@ describe('Avec Rebecca', () => {
     const ouvrir = jest.spyOn(Linking, 'openURL').mockResolvedValue(true)
     const ecran = await rendre()
     expect(ecran.getByText('Une heure en tête-à-tête')).toBeTruthy()
-    await act(async () => fireEvent.press(ecran.getByText('Réserver sur son site')))
+    await act(async () => fireEvent.press(ecran.getByText('Réserver ma séance')))
     expect(ouvrir).toHaveBeenCalledWith('https://liebeneloquence.com/')
   })
 
