@@ -3355,6 +3355,18 @@ anonyme neuf : 3 lieux ouverts sur 23, `voix_haute` à 3 par jour, formule Gratu
 supprimé ensuite). Les comptes d'essai existants sont soumis aux mêmes limites ; la commande sans
 `--eteindre` les relève de nouveau.
 
+**Version 1.0 soumise à Apple (2026-12-27).** L'image 5 (le duel, « Tu gagnes. », « Vainqueur »,
+trois libellés que l'écran du duel affiche) est revenue : la fiche porte **huit images**, 1 à 8,
+relues après rechargement ; l'image 9 attend toujours la masterclass de Rebecca. Pour les
+remplacer, la version est sortie du brouillon de soumission (les captures y sont verrouillées),
+puis y est revenue. Le brouillon portait quatre éléments : l'app 1.0 (76), le groupe LEQ
+Complet, LEQ Complet annuel et LEQ Complet mensuel, tous deux « Ready for Review ». Soumis :
+« 4 Items Submitted », la version est « Waiting for Review » ; aucune déclaration ni accord n'a
+été demandé. Sortie : **« Manually release this version »**, donc rien n'est en ligne à
+l'approbation, la mise en vente est un clic de plus. Avant la soumission, les écrans du build 76
+qui n'avaient jamais lu une prise notée l'ont été en test (`retour.test.tsx` : « Grille de
+Rebecca · 22,9 sur 30 », les sept axes et leurs notes, en duel aussi).
+
 ## Next
 
 **Les arrêts d'OpenAI de janvier 2027 (ADR-014, fait le 2026-12-26).** `gpt-4.1` et
@@ -3396,9 +3408,9 @@ play on the hosted project dates from 2026-11-14. What stands between this and t
 2. **Rebecca, through Roch.** Read grid version 1 (published 2026-12-27 by me, hers to keep or
    replace with « Nouvelle version à partir de la 1 »), and read the 529 provisional scenes, or
    correct them in her admin. Store picture 9 goes back in when the masterclass reward is hers.
-3. **Me, at the store.** Store picture 5 back in the set (the grid is published and a duel names
-   its winner), then the submission of version 1.0; the transcriber before 26 February
-   (ADR-014). The plan limits are back since 2026-12-27.
+3. **Me, at the store.** Version 1.0 is waiting for review since 2026-12-27 (eight pictures,
+   plan limits back, manual release); answer App Review if it writes; the transcriber before
+   26 February (ADR-014).
 
 ## Acceptance lists of later phases (from the plan, expanded before each phase starts)
 

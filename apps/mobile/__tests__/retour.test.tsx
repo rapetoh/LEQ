@@ -115,7 +115,8 @@ const MESURES = {
 
 const REDACTION: RetourEcrit = {
   version: 1,
-  bilan: "Tu as dit qui tu es dès la première seconde, puis tu as relancé ton idée avec deux béquilles.",
+  bilan:
+    'Tu as dit qui tu es dès la première seconde, puis tu as relancé ton idée avec deux béquilles.',
   forces: [
     {
       titre: 'Tu as tout posé dès la première phrase',
@@ -267,6 +268,71 @@ describe('le retour écrit', () => {
     } finally {
       mockPeutRevenir = false
     }
+  })
+})
+
+// The published grid of 2026-12-27, as production stores a take it scored: seven axes, a note
+// with two decimals over 30. No test had rendered a scored take before the grid went live.
+describe('une prise notée sur la grille', () => {
+  const CRITERES = {
+    debit: 'Débit',
+    mots_bequilles: 'Mots béquilles',
+    silences_respiration: 'Silences et respiration',
+    energie_voix: 'Énergie de la voix',
+    structure_propos: 'Structure du propos',
+    conviction: 'Conviction et engagement',
+    usage_je: 'Usage du « je »',
+  }
+  function notee(extra: Partial<DonneesRetour> = {}): DonneesRetour {
+    const base = donnees()
+    return {
+      ...base,
+      evaluation: {
+        ...base.evaluation!,
+        note_totale: 22.92,
+        note_max: 30,
+        sous_notes: {
+          debit: { score: 2.33, max: 5 },
+          mots_bequilles: { score: 5, max: 5 },
+          silences_respiration: { score: 3.8, max: 5 },
+          energie_voix: { score: 2.33, max: 5 },
+          structure_propos: { score: 5, max: 5 },
+          conviction: { score: 4, max: 5 },
+          usage_je: { score: 5, max: 5 },
+        },
+      },
+      criteres: CRITERES,
+      ...extra,
+    }
+  }
+
+  it('dit la note sur 30 avec une virgule, à côté du défi réussi', async () => {
+    const base = notee()
+    const ecran = await rendre({
+      ...base,
+      resultat: 'etape_validee',
+      etape: {
+        ...base.etape,
+        ordre: 2,
+        nb_etapes_acte: 5,
+        tentative_validante_id: 't1',
+        acte: { statut: 'en_cours' },
+      } as unknown as DonneesRetour['etape'],
+    })
+    expect(
+      ecran.getByText(
+        `Se présenter sans se presser · ${t('defi.resultat.grille', { note: '22,9', max: '30' })}`,
+      ),
+    ).toBeTruthy()
+  })
+
+  it('nomme chaque axe et sa note, en duel aussi', async () => {
+    const ecran = await rendre(notee({ type: 'duel', duel_id: 'd1', etape: null }))
+    expect(ecran.getByText(t('defi.resultat.entendu'))).toBeTruthy()
+    for (const nom of Object.values(CRITERES)) expect(ecran.getByText(nom)).toBeTruthy()
+    expect(ecran.getAllByText('5 / 5')).toHaveLength(3)
+    expect(ecran.getByText('3,8 / 5')).toBeTruthy()
+    expect(ecran.getAllByText('2,3 / 5')).toHaveLength(2)
   })
 })
 
