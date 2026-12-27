@@ -3291,6 +3291,30 @@ séance » et « Le ton juste » qui cadre celui qui parle, de face. Le premier 
 sur « Auth token is required » de Sentry : `apps/mobile/.env.sentry-build-plugin` n'avait pas été
 copié dans le worktree (ajouté à la recette du RUNBOOK).
 
+**Version 1.0 prête, non soumise (2026-12-27).** Build 76 remplace 75 sur la version 1.0 : la
+version est sortie du brouillon de soumission, 75 retiré, 76 choisi, enregistré, puis remise dans
+le même brouillon, qui porte quatre éléments prêts (l'app 1.0 (76), le groupe LEQ Complet, ses
+deux abonnements) ; statut « Ready for Review ». Rien n'est soumis : « Submit for Review » est le
+geste de Roch. La Chine continentale est déjà hors de la disponibilité (174 pays sur 175), donc
+les bandeaux AIGC et « Security Assessment » ne la concernent pas.
+
+Les captures de la fiche sont le jeu H de `~/Desktop/LEQ captures App Store/H - La nuance`
+(1206 × 2622, le seul emplacement iPhone utilisé), validé par Roch le 2026-12-27, **sept images
+sur neuf** : 1, 2, 3, 4, 6, 7, 8. Règle : la fiche ne montre que ce que l'application fait le
+jour du lancement. L'image 5 montre un duel avec « Tu gagnes. » et un vainqueur : sans grille
+publiée, chaque duel se clôt « Sans verdict », elle revient le jour où la grille de Rebecca est
+publiée. L'image 9 montre « La masterclass » avec une photo : la récompense est `provisoire`, sans
+image (`image_chemin` nul), et la vidéo n'est pas confirmée par Rebecca ; elle revient quand la
+récompense est la sienne.
+
+Lu en production le même jour : **aucune grille publiée**, la seule est le brouillon v1 du
+2026-09-12, jamais modifié depuis (7 critères, dont 3 sans règle : structure, conviction, usage
+du « je »). Corrigé : `--eteindre` ne dépend pas de la grille. `validation_sans_grille` ne joue
+que sur les étapes du parcours de défis (`appliquer_resultat`, type `etape`), et avec `ville`
+allumé l'onglet Défis et la carte du défi d'« Aujourd'hui » sont masqués ; La Ville est jugée
+par le modèle, les duels sans grille se clôturent « Sans verdict ». `--eteindre` n'a pas tourné
+le 2026-12-27 : la commande a été refusée par la vérification des permissions de la session.
+
 ## Next
 
 **Les arrêts d'OpenAI de janvier 2027 (ADR-014, fait le 2026-12-26).** `gpt-4.1` et
@@ -3329,9 +3353,11 @@ play on the hosted project dates from 2026-11-14. What stands between this and t
 1. **Roch, and only Roch.**
    - The Resend account before launch (decided 2026-10-10): sign-in codes still leave from the test Gmail; free plan capped at 100 e-mails a day.
    - Decided on 2026-12-23: Sentry and RevenueCat are set up, no Supabase Pro, no lawyer, Android parked, the test announcement is mine to retire.
-2. **Rebecca, through Roch.** Publish a grid (it scores the duels, the Arena and the first take),
-   and read the 529 provisional scenes, or correct them in her admin.
-3. **Me, at the store.** `activer-essai.mjs --eteindre` (the plan limits mean what they sell, and a new person starts La Ville with three places);
+2. **Rebecca, through Roch.** Publish a grid (it scores the duels, the Arena and the first take;
+   read on 2026-12-27: still the 2026-09-12 draft, unpublished), and read the 529 provisional
+   scenes, or correct them in her admin. Store picture 5 goes back in when the grid is published,
+   picture 9 when the masterclass reward is hers.
+3. **Me, at the store.** `activer-essai.mjs --eteindre` (the plan limits mean what they sell, and a new person starts La Ville with three places; it does not wait for the grid, 2026-12-27);
    the transcriber before 26 February (ADR-014).
 
 ## Acceptance lists of later phases (from the plan, expanded before each phase starts)
