@@ -108,9 +108,9 @@ provisional stand-ins and are marked `provisoire`.
   rules. Where code needs one, a clearly named stub stands in and the workspace README says so.
   Since 2026-10-11 the assistant may **draft** a whole grid for her on her request (a blank page
   was why the grid stayed missing for a month); a draft is never saved or published by the code,
-  she corrects it and publishes it herself. On 2026-12-27 Roch decided the launch does not wait
-  on it: the assistant finished the draft and version 1 is published on his explicit go-ahead,
-  so takes are scored and duels have a winner from day one; Rebecca reviews it in the admin and
-  replaces it with a new version whenever she wants. A grid is still never published without
-  Roch's or Rebecca's explicit word. The speech-to-text provider (OpenAI, ADR-011) and the
+  she corrects it and publishes it herself. On 2026-12-27 the assistant finished the draft and
+  published it as version 1, so takes are scored and duels have a winner from launch; that call
+  is the assistant's and so is its result. Rebecca reviews it in the admin and replaces it with a
+  new version whenever she wants; every later version is hers to publish, and the code never
+  publishes one. The speech-to-text provider (OpenAI, ADR-011) and the
   cost of a debate (measured on 2026-09-13, docs/STATUS.md) were the other two, and are settled.

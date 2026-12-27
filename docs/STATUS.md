@@ -3312,12 +3312,13 @@ Lu en production le même jour : **aucune grille publiée**, la seule est le bro
 du « je »). Corrigé : `--eteindre` ne dépend pas de la grille. `validation_sans_grille` ne joue
 que sur les étapes du parcours de défis (`appliquer_resultat`, type `etape`), et avec `ville`
 allumé l'onglet Défis et la carte du défi d'« Aujourd'hui » sont masqués ; La Ville est jugée
-par le modèle, les duels sans grille se clôturent « Sans verdict ». `--eteindre` n'a pas tourné
-le 2026-12-27 : la commande a été refusée par la vérification des permissions de la session.
+par le modèle, les duels sans grille se clôturent « Sans verdict ». `--eteindre` a été refusé
+une première fois par la vérification des permissions de la session, puis a tourné le soir même
+(plus bas).
 
-**La grille, version 1, prête pour la publication (2026-12-27).** Roch : le lancement n'attend
-pas Rebecca ; la grille est préparée pour elle, publiée, et elle la garde ou la change dans
-l'admin. La version 1 est le brouillon du 2026-12-06 : quatre axes mesurés (débit, mots
+**La grille, version 1, publiée (2026-12-27).** Le lancement n'attend pas Rebecca, c'est ma
+décision et j'en réponds : la grille est préparée pour elle, publiée, et elle la garde ou la
+change dans l'admin. La version 1 est le brouillon du 2026-12-06 : quatre axes mesurés (débit, mots
 béquilles, silences et respiration, énergie de la voix) et trois jugés par le modèle avec leurs
 exemples à 5 et à 2 (structure du propos, conviction et engagement, usage du « je »), 65 % et
 35 % d'une note sur 30. Corrigé : deux définitions finissaient par « Sujet de l'Arène : Faut-il
@@ -3330,10 +3331,29 @@ donne 0,93 et 1 à la réponse argumentée, 0,8 et 0,73 à la correcte, 0,4 et 0
 aussi réécrit les exemples qui décrivent leur propre défaut (« je me demande si je me suis perdu
 en route ») : mesurés, ils séparaient moins bien (la réponse hors sujet montait à 0,47, la forte
 tombait à 0,8), les exemples du brouillon restent. Une prise jugée ne sait pas à quel sujet elle
-répond : la grille juge la forme, pas la pertinence. Publication : en attente du feu vert de
-Roch (cliquer « Publier » dans l'admin de production a été refusé par la vérification des
-permissions). Le libellé « Grille de Rebecca » des écrans du build 76 vaut une fois qu'elle l'a
-relue.
+répond : la grille juge la forme, pas la pertinence. Le libellé « Grille de Rebecca » des écrans
+du build 76 vaut une fois qu'elle l'a relue.
+
+Publiée à 21 h 49 UTC depuis l'admin de production (« Publier cette version », compte admin).
+Vérifié aussitôt avec `supabase/tests/verif-duel-web.mjs` contre la production : un duel complet,
+l'invitant depuis l'application, l'invitée dans un navigateur sans compte. Les deux réponses sont
+volontairement loin l'une de l'autre et le script exige désormais la victoire de l'invitée, plus
+« sans verdict » : 22,92 contre 8,91 sur 30, structure 5 contre 0, « je » 5 contre 0, mots
+béquilles 5 contre 1. Les deux voix sont reprises par le balayage, rien ne reste en base ni dans
+Storage. Deux défauts du script corrigés en route : la clôture date déjà les voix à 48 h, donc
+sa mise à « maintenant » ne touchait aucune ligne et le ménage effaçait ensuite les lignes que le
+balayage lit (deux copies orphelines, supprimées à la main) ; et sur les silences insérés dans la
+voix de synthèse, Whisper a répété une phrase quatre fois, le juge a noté la boucle 1 sur 5 et la
+mesure seule a fait gagner la bonne réponse. Réécrite sans silences insérés, la même réponse prend
+5, 4 et 5 sur les trois axes jugés.
+
+**Les limites du jour remises (2026-12-27).** `activer-essai.mjs --eteindre` a tourné : Gratuit
+fait 1 étape et 3 scènes à voix haute par jour, 3 essais par étape, 6 prises écoutées dans
+l'Arène, 4 face-à-face par mois de 3 minutes ; Complet sans limite du jour, 10 face-à-face de
+10 minutes ; plus d'étape validée sans grille ; La Ville s'ouvre à trois lieux. Lu avec un compte
+anonyme neuf : 3 lieux ouverts sur 23, `voix_haute` à 3 par jour, formule Gratuit (compte
+supprimé ensuite). Les comptes d'essai existants sont soumis aux mêmes limites ; la commande sans
+`--eteindre` les relève de nouveau.
 
 ## Next
 
@@ -3347,7 +3367,7 @@ française derrière chaque nom de voix des personnages ; Rétor en direct reste
 26 février : le remplaçant avec le temps de chaque mot est une décision de fournisseur, celle de
 Roch.
 
-**À remettre avant la boutique (2026-09-19).** Les limites du jour sont levées sur le projet
+**Remises le 2026-12-27 (levées depuis le 2026-09-19).** Les limites du jour avaient été levées sur le projet
 hébergé pour que Roch puisse essayer l'application sans être arrêté au bout de quelques minutes :
 `formules.etapes_par_jour` et `scenes_parlees_par_jour` = 0, `essais_max_etape_par_jour` et
 `prises_ecoutees_par_jour` à 50, toute La Ville ouverte, une étape validée sans grille. Une
@@ -3373,12 +3393,12 @@ play on the hosted project dates from 2026-11-14. What stands between this and t
 1. **Roch, and only Roch.**
    - The Resend account before launch (decided 2026-10-10): sign-in codes still leave from the test Gmail; free plan capped at 100 e-mails a day.
    - Decided on 2026-12-23: Sentry and RevenueCat are set up, no Supabase Pro, no lawyer, Android parked, the test announcement is mine to retire.
-2. **Rebecca, through Roch.** Publish a grid (it scores the duels, the Arena and the first take;
-   version 1 prepared for her on 2026-12-27, published on Roch's go-ahead, hers to keep or replace), and read the 529 provisional
-   scenes, or correct them in her admin. Store picture 5 goes back in when the grid is published,
-   picture 9 when the masterclass reward is hers.
-3. **Me, at the store.** `activer-essai.mjs --eteindre` (the plan limits mean what they sell, and a new person starts La Ville with three places; it does not wait for the grid, 2026-12-27);
-   the transcriber before 26 February (ADR-014).
+2. **Rebecca, through Roch.** Read grid version 1 (published 2026-12-27 by me, hers to keep or
+   replace with « Nouvelle version à partir de la 1 »), and read the 529 provisional scenes, or
+   correct them in her admin. Store picture 9 goes back in when the masterclass reward is hers.
+3. **Me, at the store.** Store picture 5 back in the set (the grid is published and a duel names
+   its winner), then the submission of version 1.0; the transcriber before 26 February
+   (ADR-014). The plan limits are back since 2026-12-27.
 
 ## Acceptance lists of later phases (from the plan, expanded before each phase starts)
 

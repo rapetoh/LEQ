@@ -13,6 +13,12 @@
  *
  * EMAIL is the person who sends the invitation, from the application. The one who answers is
  * created here, anonymous, exactly as the browser creates them. Everything is removed at the end.
+ *
+ * The two answers are far apart on purpose: the inviter rushes through fillers and « on », the
+ * invitee announces a plan, tells what happened to them and concludes. Scored on the published
+ * grid, the invitee has to win. A duel that closes on any other verdict is a failure. The
+ * structured answer is spoken by the French voice with no inserted silences: on synthetic
+ * silences Whisper repeated one sentence four times and the judge rightly scored the loop.
  */
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
@@ -38,23 +44,40 @@ function verifier(condition, texte, detail = '') {
   if (!condition) echecs += 1
 }
 
-function parler(dossier, nom, phrase) {
+function parler(dossier, nom, phrase, motsParMinute) {
   const aiff = join(dossier, `${nom}.aiff`)
   const m4a = join(dossier, `${nom}.m4a`)
-  execFileSync('say', ['-v', nom === 'a' ? 'Thomas' : 'Amelie', '-o', aiff, phrase], {
-    stdio: 'pipe',
-  })
+  execFileSync(
+    'say',
+    ['-v', nom === 'a' ? 'Amelie' : 'Thomas', '-r', String(motsParMinute), '-o', aiff, phrase],
+    { stdio: 'pipe' },
+  )
   execFileSync(
     'ffmpeg',
     ['-loglevel', 'error', '-i', aiff, '-ac', '1', '-ar', '22050', '-b:a', '32k', m4a],
     { stdio: 'pipe' },
   )
-  return readFileSync(m4a)
+  const duree = execFileSync(
+    'ffprobe',
+    ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', m4a],
+    { encoding: 'utf8' },
+  )
+  return { octets: readFileSync(m4a), dureeS: Math.round(Number(duree)) }
 }
 
 const dossier = mkdtempSync(join(tmpdir(), 'leq-duel-'))
-const voixA = parler(dossier, 'a', "J'ai invité quelqu'un à me contredire, et j'attends.")
-const voixB = parler(dossier, 'b', "On m'a envoyé un lien, alors je réponds sans rien installer.")
+const voixA = parler(
+  dossier,
+  'a',
+  "Euh, bah du coup, on sait pas trop, en fait. Euh, on reçoit des invitations, voilà, du coup on répond ou pas, ça dépend, euh, en fait c'est un peu compliqué, du coup. Bah voilà, on fait comme on peut, euh, voilà quoi.",
+  240,
+)
+const voixB = parler(
+  dossier,
+  'b',
+  "Je réponds toujours à une invitation que je n'ai pas demandée, et je vais te dire pourquoi, en deux raisons. D'abord, une invitation, c'est quelqu'un qui a pensé à moi. L'an dernier, une collègue que je connaissais à peine m'a invité à son pot de départ. J'y suis allé à reculons. Ce soir-là, j'ai rencontré la personne qui m'a proposé mon poste actuel. Ensuite, répondre ne veut pas dire accepter. Je peux dire non, poliment, et la porte reste ouverte. Ma conclusion est simple : je réponds, toujours. Et toi, la prochaine fois qu'on t'invite sans que tu l'aies demandé, réponds. Tu ne sais pas ce qui t'attend.",
+  160,
+)
 
 const base = new pg.Client({
   connectionString: `postgresql://postgres.${ref}:${encodeURIComponent(mdpBase)}@aws-1-eu-west-1.pooler.supabase.com:5432/postgres`,
@@ -131,7 +154,7 @@ try {
   verifier(Boolean(erreurArene), "et il n'obtient rien sur une prise qui n'est pas la sienne")
 
   // Both takes, sent the way each side sends them.
-  for (const [client, uid, octets, quoi] of [
+  for (const [client, uid, { octets, dureeS }, quoi] of [
     [app, inviteurId, voixA, "l'invitant"],
     [web, anonId, voixB, "l'invité"],
   ]) {
@@ -151,7 +174,7 @@ try {
       enregistre_le: new Date().toISOString(),
       fuseau_horaire: 'Europe/Paris',
       decalage_minutes: 120,
-      duree_s: 8,
+      duree_s: dureeS,
       chemin_audio: chemin,
       statut: 'envoyee',
     })
@@ -187,16 +210,38 @@ try {
     'et tous les deux ont du son',
   )
 
-  // The verdict, which the app says out loud is automatic and read on Rebecca's grid.
-  const { rows: verdict } = await base.query('select public.cloturer_duel($1) as gagnant', [duelId])
-  verifier(
-    ['inviteur', 'invite', 'egalite', 'sans_verdict'].includes(verdict[0]?.gagnant),
-    'le duel se clôt sur un verdict',
-    verdict[0]?.gagnant,
+  // The second answer closes the duel; if it is still open, the sweeper's call closes it.
+  const { rows: avant } = await base.query('select statut from public.duels where id = $1', [
+    duelId,
+  ])
+  if (avant[0]?.statut === 'ouvert') {
+    await base.query('select public.cloturer_duel($1)', [duelId])
+  }
+  const { rows: notes } = await base.query(
+    `select t.id, e.note_totale, e.sous_notes, e.grille_id
+       from public.tentatives t join public.evaluations e on e.tentative_id = t.id
+      where t.id = any($1::uuid[])`,
+    [tentatives.map((t) => t.id)],
   )
-  // Until Rebecca publishes her grid there is nothing to compare, and the honest outcome is to
-  // say so. What must never happen is `expire`: both of these people spoke.
-  verifier(verdict[0]?.gagnant !== 'expire', "et jamais sur « personne n'a répondu »")
+  for (const [i, t] of tentatives.entries()) {
+    const n = notes.find((x) => x.id === t.id)
+    const detail = n
+      ? Object.entries(n.sous_notes ?? {})
+          .map(([k, v]) => `${k} ${v.score}/${v.max}`)
+          .join(', ')
+      : ''
+    verifier(
+      n?.note_totale != null && n?.grille_id != null,
+      `la prise ${i + 1} est notée sur la grille publiée`,
+      `${n?.note_totale ?? 'sans note'} · ${detail}`,
+    )
+  }
+  // The verdict, which the app says is automatic and read on Rebecca's grid. The invitee gave
+  // the structured, lived answer; anything but her win means the grid does not separate them.
+  const { rows: verdict } = await base.query('select verdict from public.duels where id = $1', [
+    duelId,
+  ])
+  verifier(verdict[0]?.verdict === 'invite', "le duel désigne l'invitée", verdict[0]?.verdict)
 
   const { rows: apres } = await base.query(
     `select statut, verdict,
@@ -211,12 +256,13 @@ try {
   verifier(false, 'le duel par le navigateur va jusqu’au bout', erreur.message)
 } finally {
   // The public copies belong to the worker: Storage refuses a direct delete, and it is right to.
-  // A closed duel already dates them, so the sweeper is asked to pass and then waited on.
+  // A closed duel dates them for the length of a duel; the date is brought to now, the sweeper
+  // is asked to pass, and it is waited on before the rows it reads are removed.
   const copies = tentatives.map((t) => t.cheminPublic).filter(Boolean)
   if (copies.length > 0) {
     await base.query(
       `update public.prises_publiques set date_suppression = now()
-        where duel_id = $1 and date_suppression is null`,
+        where duel_id = $1 and audio_supprime_le is null`,
       [duelId],
     )
     await base.query(
