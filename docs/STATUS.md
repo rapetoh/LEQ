@@ -3315,6 +3315,26 @@ allumé l'onglet Défis et la carte du défi d'« Aujourd'hui » sont masqués ;
 par le modèle, les duels sans grille se clôturent « Sans verdict ». `--eteindre` n'a pas tourné
 le 2026-12-27 : la commande a été refusée par la vérification des permissions de la session.
 
+**La grille, version 1, prête pour la publication (2026-12-27).** Roch : le lancement n'attend
+pas Rebecca ; la grille est préparée pour elle, publiée, et elle la garde ou la change dans
+l'admin. La version 1 est le brouillon du 2026-12-06 : quatre axes mesurés (débit, mots
+béquilles, silences et respiration, énergie de la voix) et trois jugés par le modèle avec leurs
+exemples à 5 et à 2 (structure du propos, conviction et engagement, usage du « je »), 65 % et
+35 % d'une note sur 30. Corrigé : deux définitions finissaient par « Sujet de l'Arène : Faut-il
+dire la vérité à tout prix ? », et le modèle notait alors chaque prise contre ce sujet (une
+réponse sur le foot prenait 0 en structure sous ce brouillon). Une note sur la version dit à
+Rebecca d'où elle vient et comment la changer (« Nouvelle version à partir de la 1 »). Mesuré
+avant publication : sur les 10 prises de production mesurées avec les mesures actuelles, la part
+mesurée va de 0,52 à 0,84 ; sur cinq réponses au même sujet, passées deux fois, la part jugée
+donne 0,93 et 1 à la réponse argumentée, 0,8 et 0,73 à la correcte, 0,4 et 0,4 à la plate. J'ai
+aussi réécrit les exemples qui décrivent leur propre défaut (« je me demande si je me suis perdu
+en route ») : mesurés, ils séparaient moins bien (la réponse hors sujet montait à 0,47, la forte
+tombait à 0,8), les exemples du brouillon restent. Une prise jugée ne sait pas à quel sujet elle
+répond : la grille juge la forme, pas la pertinence. Publication : en attente du feu vert de
+Roch (cliquer « Publier » dans l'admin de production a été refusé par la vérification des
+permissions). Le libellé « Grille de Rebecca » des écrans du build 76 vaut une fois qu'elle l'a
+relue.
+
 ## Next
 
 **Les arrêts d'OpenAI de janvier 2027 (ADR-014, fait le 2026-12-26).** `gpt-4.1` et
@@ -3354,7 +3374,7 @@ play on the hosted project dates from 2026-11-14. What stands between this and t
    - The Resend account before launch (decided 2026-10-10): sign-in codes still leave from the test Gmail; free plan capped at 100 e-mails a day.
    - Decided on 2026-12-23: Sentry and RevenueCat are set up, no Supabase Pro, no lawyer, Android parked, the test announcement is mine to retire.
 2. **Rebecca, through Roch.** Publish a grid (it scores the duels, the Arena and the first take;
-   read on 2026-12-27: still the 2026-09-12 draft, unpublished), and read the 529 provisional
+   version 1 prepared for her on 2026-12-27, published on Roch's go-ahead, hers to keep or replace), and read the 529 provisional
    scenes, or correct them in her admin. Store picture 5 goes back in when the grid is published,
    picture 9 when the masterclass reward is hers.
 3. **Me, at the store.** `activer-essai.mjs --eteindre` (the plan limits mean what they sell, and a new person starts La Ville with three places; it does not wait for the grid, 2026-12-27);
