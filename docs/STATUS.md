@@ -3315,6 +3315,22 @@ allumé l'onglet Défis et la carte du défi d'« Aujourd'hui » sont masqués ;
 par le modèle, les duels sans grille se clôturent « Sans verdict ». `--eteindre` n'a pas tourné
 le 2026-12-27 : la commande a été refusée par la vérification des permissions de la session.
 
+**Un duel se termine par un gagnant, avec ou sans grille (2026-12-27).** Roch : « you can't
+launch the app without the duels ». Les duels n'ont jamais été masqués (drapeau `duels` allumé),
+mais sans grille publiée chaque duel se clôturait « Sans verdict ». Chaque prise de duel reçoit
+maintenant la note de l'analyse seule, sur 100 (`evaluations.note_modele`) : le modèle lit le
+sujet, la transcription et les mesures, et note la réponse (répondre au sujet 30, argumenter 30,
+construire 20, dire 20), à température 0, à côté du retour écrit. `cloturer_duel()` prend la
+grille quand elle note les deux prises, la note de l'analyse sinon, jamais l'une contre l'autre,
+et `duels.juge` dit laquelle (`grille`, `analyse`). Le jour où Rebecca publie sa grille, elle
+reprend la main sans rien changer. Aucun écran du duel ne nomme sa grille : « Verdict de
+l'analyse », « Tu gagnes. », les mesures ; le build 76 l'affiche tel quel. Étalonné contre le
+modèle sur un même sujet, deux passages chacun : réponse argumentée avec un exemple 92 et 94,
+réponse plate avec des « euh » 48 et 43, hors sujet 8 et 8. Migration
+`20261227100000_duel_juge_par_l_analyse.sql`, 89 assertions de `arene.sql` sur PGlite (la suite
+s'arrête plus loin sur `duels_eteints`, le drapeau n'existe pas dans les migrations rejouées),
+`verif-duel-web.mjs` attend désormais un gagnant et la meilleure réponse devant.
+
 ## Next
 
 **Les arrêts d'OpenAI de janvier 2027 (ADR-014, fait le 2026-12-26).** `gpt-4.1` et

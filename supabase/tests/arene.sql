@@ -239,6 +239,7 @@ select lives_ok($$ select public.publier_prise((select tb from duelprises)) $$, 
 reset role; select tests_leq.deconnecter();
 -- The second answer closes the duel on the spot (2026-09-18); the cron's call finds it closed.
 select is((select verdict from public.duels where id = (select id from duel)), 'invite', 'the higher grid total wins, and the app says the verdict is automatic');
+select is((select juge from public.duels where id = (select id from duel)), 'grille', 'the duel records that the grid decided');
 select is(public.cloturer_duel((select id from duel)), null, 'a closed duel is not closed twice');
 -- Two people who both spoke are never told that nobody answered. Deciding presence on the grid
 -- total did exactly that on a project where no grid is published: both notes null, both read as
@@ -266,6 +267,33 @@ select is((select verdict from public.duels where id = (select id from duel_sans
   'the duel closes saying the analysis could not separate them');
 select is((select statut from public.duels where id = (select id from duel_sans_note)), 'clos',
   'closed, and not expired: nobody stayed silent');
+select is((select juge from public.duels where id = (select id from duel_sans_note)), null,
+  'nobody decided a duel without a verdict');
+
+-- No grid, and the analysis' own scores decide (2026-12-27): a duel ends with a winner. A grid
+-- total on one side only is never compared with an analysis score on the other.
+select tests_leq.connecter('11111111-1111-4111-8111-111111111111', false, 'utilisateur');
+create temp table duel_analyse as select * from public.creer_duel('Sans grille');
+grant select on duel_analyse to authenticated;
+reset role; select tests_leq.deconnecter();
+update public.duels set invite_id = '22222222-2222-4222-8222-222222222222'
+ where id = (select id from duel_analyse);
+create temp table prises_analyse as select
+  tests_leq.prise_analysee((select a from ctx), 'duel', (select id from duel_analyse), 24) as ta,
+  tests_leq.prise_analysee((select b from ctx), 'duel', (select id from duel_analyse), null) as tb;
+grant select on prises_analyse to authenticated;
+update public.evaluations set note_modele = 58 where tentative_id = (select ta from prises_analyse);
+update public.evaluations set note_modele = 71 where tentative_id = (select tb from prises_analyse);
+select tests_leq.connecter('11111111-1111-4111-8111-111111111111', false, 'utilisateur');
+select lives_ok($$ select public.publier_prise((select ta from prises_analyse)) $$, 'A answers a duel with no grid');
+reset role; select tests_leq.deconnecter();
+select tests_leq.connecter('22222222-2222-4222-8222-222222222222', false, 'utilisateur');
+select lives_ok($$ select public.publier_prise((select tb from prises_analyse)) $$, 'and B answers it too');
+reset role; select tests_leq.deconnecter();
+select is((select verdict from public.duels where id = (select id from duel_analyse)), 'invite',
+  'the higher score of the analysis wins, even though A alone had a grid total');
+select is((select juge from public.duels where id = (select id from duel_analyse)), 'analyse',
+  'and the duel records that the analysis decided, not the grid');
 select is((select count(*) from public.prises_publiques where duel_id = (select id from duel) and date_suppression is null), 0::bigint, 'the duel audio is marked for deletion at closing');
 -- an invitee without the app answers by the link, as an anonymous principal (chapter 11) ------------
 select tests_leq.connecter('11111111-1111-4111-8111-111111111111', false, 'utilisateur');

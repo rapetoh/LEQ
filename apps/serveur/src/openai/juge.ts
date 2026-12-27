@@ -32,6 +32,14 @@ export class JugeOpenAI implements Juge {
 
   constructor(private readonly config: ConfigOpenAI) {}
 
+  noterPrise(contexte: {
+    sujet: string | null
+    transcription: { texte: string }
+    mesures: Mesures
+  }): Promise<number | null> {
+    return noterPriseDuel(this.config, contexte)
+  }
+
   async juger(contexte: {
     transcription: { texte: string }
     mesures: Mesures
@@ -142,6 +150,97 @@ ${REGLES_RETOUR}`
         (o) => !contientFormuleInterdite(o.remarque) && !contientVocabulaireInterne(o.remarque),
       )
     return { sous_notes, hors_grille }
+  }
+}
+
+/**
+ * What the analysis reads of the delivery, for its own score of a duel take: the measures the
+ * machine heard, never a guess from the text. A value the take did not produce is left out.
+ */
+export function lignesMesures(m: Mesures): string {
+  const ligne = (libelle: string, valeur: number | null | undefined, unite: string) =>
+    typeof valeur === 'number' && Number.isFinite(valeur)
+      ? `- ${libelle} : ${Math.round(valeur * 10) / 10} ${unite}`
+      : null
+  return [
+    ligne('Durée de parole', m.duree_parole_s, 's'),
+    ligne('Débit', m.debit?.mots_par_minute, 'mots par minute'),
+    ligne('Mots béquilles', m.mots_bequilles?.par_minute, 'par minute'),
+    ligne('Silences tenus', m.silences?.tenus_par_minute, 'par minute'),
+    ligne('Hésitations', m.silences?.hesitations_par_minute, 'par minute'),
+  ]
+    .filter(Boolean)
+    .join('\n')
+}
+
+/**
+ * The analysis' own score of a duel take, out of 100, without Rebecca's grid (2026-12-27). Two
+ * people answer the same subject, each take is scored on its own with the same reading, and the
+ * higher score wins the duel while the grid cannot decide (`cloturer_duel`). The reading is the
+ * one a coach gives an answer to a question: does it answer, does it argue, is it built, is it
+ * said well. Temperature 0, so the same take scores the same twice.
+ */
+export async function noterPriseDuel(
+  config: ConfigOpenAI,
+  contexte: { sujet: string | null; transcription: { texte: string }; mesures: Mesures },
+): Promise<number | null> {
+  const texte = contexte.transcription.texte.trim()
+  if (texte === '') return 0
+  const systeme = `Tu notes une réponse orale à un duel d'entraînement à la prise de parole. Deux personnes répondent chacune de leur côté au même sujet ; chaque réponse est notée seule, de la même façon, et la meilleure note gagne. Tu reçois le sujet, la transcription écrite de la réponse et ce que la machine a mesuré de la voix.
+
+Donne une note entière de 0 à 100, selon ces quatre points :
+- Répondre au sujet (30 points) : une position claire sur la question posée, tenue jusqu'au bout.
+- Argumenter (30 points) : des raisons, au moins un exemple concret ou vécu, une idée développée plutôt qu'énumérée.
+- Construire (20 points) : une entrée en matière, un développement, une fin qui conclut.
+- Dire (20 points) : des phrases complètes et précises, un débit posé, peu de mots béquilles, des silences tenus plutôt que des hésitations, d'après les mesures.
+
+Repères : 90 et plus, une réponse qu'un coach citerait en exemple ; autour de 65, une réponse correcte et claire, sans relief ; autour de 40, une réponse qui effleure le sujet ou ne s'appuie sur rien ; 15 et moins, presque rien de dit, ou rien sur le sujet. Une réponse courte mais juste vaut plus qu'une réponse longue qui tourne autour.
+
+Tu notes ce qui a été dit, jamais la personne. Tu ne notes pas l'orthographe : c'est une transcription de l'oral.`
+  const utilisateur = `Sujet du duel : ${contexte.sujet ?? '(non précisé)'}
+
+Mesures de la voix :
+${lignesMesures(contexte.mesures) || '(aucune)'}
+
+Transcription de la réponse :
+${texte}`
+  const lu = await appelerJson<ReponseChat>(
+    config,
+    '/v1/chat/completions',
+    {
+      model: MODELE,
+      temperature: 0,
+      messages: [
+        { role: 'system', content: systeme },
+        { role: 'user', content: utilisateur },
+      ],
+      response_format: {
+        type: 'json_schema',
+        json_schema: {
+          name: 'note_duel',
+          strict: true,
+          schema: {
+            type: 'object',
+            additionalProperties: false,
+            required: ['note'],
+            properties: { note: { type: 'integer', minimum: 0, maximum: 100 } },
+          },
+        },
+      },
+    },
+    40_000,
+  )
+  return lireNoteDuel(lu.choices?.[0]?.message?.content)
+}
+
+/** The score out of the model's answer, held between 0 and 100; null when there is none. */
+export function lireNoteDuel(brut: string | null | undefined): number | null {
+  try {
+    const valeur = (JSON.parse(brut ?? '{}') as { note?: unknown }).note
+    if (typeof valeur !== 'number' || !Number.isFinite(valeur)) return null
+    return Math.min(100, Math.max(0, Math.round(valeur)))
+  } catch {
+    return null
   }
 }
 

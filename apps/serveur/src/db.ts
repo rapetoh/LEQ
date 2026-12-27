@@ -161,6 +161,11 @@ export interface NouvelleEvaluation {
    * retry that failed to write one never erases the one an earlier run wrote.
    */
   redaction?: RetourEcrit | null
+  /**
+   * A duel take only: the analysis' own score of the take, out of 100, without the grid. Absent
+   * or null when none was given: a retry that failed to give one never erases an earlier one.
+   */
+  note_modele?: number | null
 }
 
 // ---------------------------------------------------------------------------
@@ -997,8 +1002,8 @@ export async function enregistrerAnalyseEtEvaluation(
     await client.query(
       `insert into public.evaluations (tentative_id, grille_id, version_grille, sous_notes,
                                        note_totale, note_mesure, note_jugement, hors_grille,
-                                       seuil_reussite, redaction, note_max)
-       values ($1, $2, $3, $4::jsonb, $5, $7, $8, $9::jsonb, $6, $10::jsonb, $11)
+                                       seuil_reussite, redaction, note_max, note_modele)
+       values ($1, $2, $3, $4::jsonb, $5, $7, $8, $9::jsonb, $6, $10::jsonb, $11, $12)
        on conflict (tentative_id) do update
          set grille_id = excluded.grille_id,
              version_grille = excluded.version_grille,
@@ -1009,7 +1014,8 @@ export async function enregistrerAnalyseEtEvaluation(
              hors_grille = excluded.hors_grille,
              seuil_reussite = excluded.seuil_reussite,
              note_max = excluded.note_max,
-             redaction = coalesce(excluded.redaction, public.evaluations.redaction)`,
+             redaction = coalesce(excluded.redaction, public.evaluations.redaction),
+             note_modele = coalesce(excluded.note_modele, public.evaluations.note_modele)`,
       [
         evaluation.tentative_id,
         evaluation.grille_id,
@@ -1022,6 +1028,7 @@ export async function enregistrerAnalyseEtEvaluation(
         JSON.stringify(evaluation.hors_grille),
         evaluation.redaction ? JSON.stringify(evaluation.redaction) : null,
         evaluation.note_max,
+        evaluation.note_modele ?? null,
       ],
     )
     const resultat = await client.query('select public.appliquer_resultat($1) as resultat', [
