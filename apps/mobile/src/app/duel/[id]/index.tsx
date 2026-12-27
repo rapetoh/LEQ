@@ -34,9 +34,8 @@ import { couleurs, espaces, polices, rayons, typographie } from '@/theme/tokens'
 // C6 · Le duel. Two seats face to face: the person and the other side, each with whether they
 // have spoken and, once the duel is closed, their take to hear. Under them, what happens now:
 // an invitation to send, a take to record, a wait, or the verdict. The duel is private and the
-// verdict is rendered by the analysis: on Rebecca's grid when it scores both takes, on the
-// analysis' own score of each take otherwise (2026-12-27), so the screen names neither; with no
-// score at all it says so and puts the two takes' measures side by side. A duel from a neighbour's house
+// verdict is rendered by the analysis on Rebecca's grid; while her grid is not in place the
+// screen says so and puts the two takes' measures side by side. A duel from a neighbour's house
 // (« Le quartier ») has its opponent from the start: no link to send, each side answers here.
 
 // Where the public pages live: Rebecca's domain, the address a person invited to a duel reads.
@@ -453,7 +452,7 @@ function Ouvert({
   )
 }
 
-/** The closed duel: the analysis' verdict, or the truth when nothing could score the takes. */
+/** The closed duel: the verdict on Rebecca's grid, or the truth while there is none. */
 function Verdict({ duel, nom }: { duel: DuelVue; nom: string }) {
   const theme = useTheme()
   const issue = issueDuel(duel)

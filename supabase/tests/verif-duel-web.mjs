@@ -53,14 +53,8 @@ function parler(dossier, nom, phrase) {
 }
 
 const dossier = mkdtempSync(join(tmpdir(), 'leq-duel-'))
-// Two answers of clearly different worth, so the verdict has something to separate (2026-12-27:
-// without a grid the analysis' own scores decide).
-const voixA = parler(dossier, 'a', "Oui. Enfin je sais pas. Ça dépend. Voilà.")
-const voixB = parler(
-  dossier,
-  'b',
-  "Oui, il faut répondre, même à une invitation qu'on n'a pas demandée. La semaine dernière, une collègue m'a invité à un déjeuner que je n'attendais pas. J'ai répondu, poliment, que je ne pouvais pas venir, et nous travaillons mieux ensemble depuis. Ne pas répondre, c'est laisser l'autre dans le doute. Répondre, même non, c'est le respecter.",
-)
+const voixA = parler(dossier, 'a', "J'ai invité quelqu'un à me contredire, et j'attends.")
+const voixB = parler(dossier, 'b', "On m'a envoyé un lien, alors je réponds sans rien installer.")
 
 const base = new pg.Client({
   connectionString: `postgresql://postgres.${ref}:${encodeURIComponent(mdpBase)}@aws-1-eu-west-1.pooler.supabase.com:5432/postgres`,
@@ -193,34 +187,24 @@ try {
     'et tous les deux ont du son',
   )
 
-  // The second answer closed the duel (`publier_prise`); the cron's call finds it closed. The
-  // verdict is the grid's when it can score both takes, the analysis' own scores otherwise
-  // (2026-12-27), and `sans_verdict` only when neither can. Never `expire`: both people spoke.
-  const { rows: notes } = await base.query(
-    `select t.utilisateur_id, e.note_totale, e.note_modele
-       from public.tentatives t join public.evaluations e on e.tentative_id = t.id
-      where t.duel_id = $1`,
-    [duelId],
-  )
+  // The verdict, which the app says out loud is automatic and read on Rebecca's grid.
+  const { rows: verdict } = await base.query('select public.cloturer_duel($1) as gagnant', [duelId])
   verifier(
-    notes.length === 2 && notes.every((n) => n.note_modele !== null),
-    "chaque prise a la note de l'analyse",
-    notes.map((n) => n.note_modele).join(' / '),
+    ['inviteur', 'invite', 'egalite', 'sans_verdict'].includes(verdict[0]?.gagnant),
+    'le duel se clôt sur un verdict',
+    verdict[0]?.gagnant,
   )
+  // Until Rebecca publishes her grid there is nothing to compare, and the honest outcome is to
+  // say so. What must never happen is `expire`: both of these people spoke.
+  verifier(verdict[0]?.gagnant !== 'expire', "et jamais sur « personne n'a répondu »")
+
   const { rows: apres } = await base.query(
-    `select statut, verdict, juge,
+    `select statut, verdict,
             (select count(*)::int from public.prises_publiques
               where duel_id = $1 and date_suppression is null) as sans_date
        from public.duels where id = $1`,
     [duelId],
   )
-  verifier(
-    ['inviteur', 'invite', 'egalite'].includes(apres[0]?.verdict),
-    'le duel se clôt sur un gagnant',
-    `${apres[0]?.verdict} (${apres[0]?.juge})`,
-  )
-  verifier(apres[0]?.verdict === 'invite', "et c'est la meilleure réponse qui gagne")
-  verifier(['grille', 'analyse'].includes(apres[0]?.juge), 'et le duel dit qui a jugé')
   verifier(apres[0]?.statut === 'clos', 'le duel est fermé')
   verifier(apres[0]?.sans_date === 0, 'et les deux voix sont datées pour effacement')
 } catch (erreur) {

@@ -14,7 +14,6 @@ import {
   construireEvaluation,
   type DependancesAnalyse,
   type DepotAnalyse,
-  type Juge,
 } from './analyserTentative.js'
 import { MESURES_PRISE, TRANSCRIPTION_PRISE } from '../retour/fixtures/prise.js'
 import type { ContexteRetour, Redacteur } from '../retour/redaction.js'
@@ -556,80 +555,5 @@ describe('le retour écrit', () => {
     const faux = construireFaux()
     await analyserTentative(faux.deps, ID, { log, dernierEssai: false })
     expect(faux.ecrits.evaluation?.redaction).toBeNull()
-  })
-})
-
-describe("la note de l'analyse, pour un duel", () => {
-  function avecJuge(faux: Faux, noterPrise: NonNullable<Juge['noterPrise']>, delai?: number) {
-    const contextes: Parameters<NonNullable<Juge['noterPrise']>>[0][] = []
-    const deps: DependancesAnalyse = {
-      ...faux.deps,
-      depot: {
-        ...faux.deps.depot,
-        lireSujet: async () => ({
-          titre: null,
-          consigne: null,
-          focus: null,
-          format: null,
-          texte_a_lire: null,
-          jeu: null,
-          reponses: null,
-          sujet_duel: "Faut-il toujours dire ce qu'on pense ?",
-          sujet_arene: null,
-          consigne_arene: null,
-        }),
-      },
-      juge: {
-        nom: 'faux',
-        juger: async () => ({ sous_notes: {}, hors_grille: [] }),
-        noterPrise: async (contexte) => {
-          contextes.push(contexte)
-          return noterPrise(contexte)
-        },
-      },
-      ...(delai ? { delaiNoteAnalyseMs: delai } : {}),
-    }
-    return { deps, contextes }
-  }
-
-  it("écrit la note d'une prise de duel avec son évaluation, sur le sujet du duel", async () => {
-    const faux = construireFaux({ tentative: { ...tentative(), type: 'duel' } })
-    const { deps, contextes } = avecJuge(faux, async () => 72)
-    expect(await analyserTentative(deps, ID, { log, dernierEssai: false })).toBe('analysee')
-    expect(faux.ecrits.evaluation?.note_modele).toBe(72)
-    expect(faux.ecrits.evaluation?.note_totale).toBeNull()
-    expect(contextes[0]?.sujet).toBe("Faut-il toujours dire ce qu'on pense ?")
-    expect(contextes[0]?.transcription.texte).toBe('bonjour')
-  })
-
-  it("n'en donne pas à une prise qui n'est pas un duel", async () => {
-    const faux = construireFaux({ tentative: { ...tentative(), type: 'etape' } })
-    const { deps, contextes } = avecJuge(faux, async () => 72)
-    await analyserTentative(deps, ID, { log, dernierEssai: false })
-    expect(contextes).toHaveLength(0)
-    expect(faux.ecrits.evaluation?.note_modele).toBeNull()
-  })
-
-  it('termine la prise sans note quand le modèle tombe en panne', async () => {
-    const faux = construireFaux({ tentative: { ...tentative(), type: 'duel' } })
-    const { deps } = avecJuge(faux, async () => {
-      throw new Error('HTTP 500')
-    })
-    expect(await analyserTentative(deps, ID, { log, dernierEssai: false })).toBe('analysee')
-    expect(faux.ecrits.evaluation?.note_modele).toBeNull()
-    expect(faux.journal).toContain('statut:retour_disponible')
-  })
-
-  it("n'attend pas un modèle qui ne répond pas", async () => {
-    const faux = construireFaux({ tentative: { ...tentative(), type: 'duel' } })
-    const { deps } = avecJuge(faux, () => new Promise<number | null>(() => undefined), 20)
-    expect(await analyserTentative(deps, ID, { log, dernierEssai: false })).toBe('analysee')
-    expect(faux.ecrits.evaluation?.note_modele).toBeNull()
-  })
-
-  it('ne demande rien sans juge, comme avant', async () => {
-    const faux = construireFaux({ tentative: { ...tentative(), type: 'duel' } })
-    await analyserTentative(faux.deps, ID, { log, dernierEssai: false })
-    expect(faux.ecrits.evaluation?.note_modele).toBeNull()
   })
 })

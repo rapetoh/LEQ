@@ -77,17 +77,6 @@ export interface Juge {
     criteres: readonly CritereGrille[]
     criteresCouverts: readonly string[]
   }): Promise<Jugement>
-  /**
-   * The analysis' own score of a duel take, out of 100, from the subject, the transcript and the
-   * measures, without the grid (2026-12-27). It decides the duel when the grid cannot score both
-   * takes (`cloturer_duel`, `duels.juge = 'analyse'`), never enters the grid's note and is never
-   * presented as Rebecca's. Null when there is nothing to score.
-   */
-  noterPrise?(contexte: {
-    sujet: string | null
-    transcription: { texte: string }
-    mesures: Mesures
-  }): Promise<number | null>
 }
 
 /** The database operations the pipeline needs, implemented by db.ts and faked in tests. */
@@ -157,8 +146,6 @@ export interface DependancesAnalyse {
   redacteur?: Redacteur
   /** How long a take may wait for its written feedback, all calls included. */
   delaiRetourEcritMs?: number
-  /** How long a duel take may wait for the analysis' own score. */
-  delaiNoteAnalyseMs?: number
 }
 
 /**
@@ -166,9 +153,6 @@ export interface DependancesAnalyse {
  * (35 s); this one is the guarantee that a take never waits longer, whatever the provider does.
  */
 export const DELAI_RETOUR_ECRIT_MS = 80_000
-
-/** How long a duel take may wait for the analysis' own score; it runs beside the feedback. */
-export const DELAI_NOTE_ANALYSE_MS = 60_000
 
 export type ResultatAnalyse =
   'analysee' | 'introuvable' | 'deja_traitee' | 'reprise_apres_suppression'
@@ -376,13 +360,10 @@ export async function analyserTentative(
     // The written feedback: what worked and what to take again, quoted from the take, and one
     // thing to try next. Never in the note and never a verdict. Written before the transaction
     // so the person is told their feedback is ready once it is all there.
-    const [redaction, noteModele] = await Promise.all([
-      redigerRetour(deps, tentative, transcription, mesures, log),
-      noterSansGrille(deps, tentative, transcription, mesures, log),
-    ])
+    const redaction = await redigerRetour(deps, tentative, transcription, mesures, log)
     const resultat = await depot.enregistrerAnalyseEtEvaluation(
       analyse,
-      { ...evaluation, redaction, note_modele: noteModele },
+      { ...evaluation, redaction },
       resultatJeu,
     )
     log.info(
@@ -499,42 +480,13 @@ export async function redigerRetour(
   }
 }
 
-/**
- * The analysis' own score of a duel take, or null. Only a duel take gets one: it is what decides
- * the duel while Rebecca's grid cannot. Never throws and never waits past its budget: without a
- * judge, a provider down or slow, the take carries on and the duel closes as it did before.
- */
-export async function noterSansGrille(
-  deps: DependancesAnalyse,
-  tentative: Tentative,
-  transcription: Transcription,
-  mesures: Mesures,
-  log: Logger,
-): Promise<number | null> {
-  const juge = deps.juge
-  if (tentative.type !== 'duel' || !juge?.noterPrise) return null
-  try {
-    const ligne = deps.depot.lireSujet ? await deps.depot.lireSujet(tentative.id) : null
-    const note = await avecDelai(
-      juge.noterPrise({
-        sujet: sujetDepuisLigne('duel', ligne)?.titre ?? null,
-        transcription,
-        mesures,
-      }),
-      deps.delaiNoteAnalyseMs ?? DELAI_NOTE_ANALYSE_MS,
-    )
-    log.info({ modele: juge.nom, note_modele: note }, 'note de l analyse')
-    return note
-  } catch (erreur) {
-    log.warn({ err: erreur, modele: juge.nom }, 'note de l analyse indisponible')
-    return null
-  }
-}
-
 function avecDelai<T>(promesse: Promise<T>, delaiMs: number): Promise<T> {
   let minuteur: ReturnType<typeof setTimeout> | undefined
   const delai = new Promise<never>((_, rejeter) => {
-    minuteur = setTimeout(() => rejeter(new Error(`pas de reponse en ${delaiMs} ms`)), delaiMs)
+    minuteur = setTimeout(
+      () => rejeter(new Error(`retour ecrit: pas de reponse en ${delaiMs} ms`)),
+      delaiMs,
+    )
   })
   return Promise.race([promesse, delai]).finally(() => clearTimeout(minuteur))
 }
